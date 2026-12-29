@@ -340,70 +340,6 @@ exports.citations = {
             ]
         }
     ],
-    "For which app does this habit fail?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-10",
-            "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
-            "grade": "moderate",
-            "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 17,
-                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
-                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
-                    "authors": "Charlotte Kobiella et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 8,
-                    "title": "\"Can you feel the vibes?\": An exploration of novice programmer engagement with vibe coding",
-                    "url": "https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop",
-                    "authors": "Kiev Gama et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 23,
-                    "title": "When end users can build: AI-assisted application development and the new accountability gap in digital health",
-                    "url": "https://consensus.app/papers/details/34f30ad83a065b71be43d16148760387/?utm_source=claude_desktop",
-                    "authors": "Bo Xie",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-66",
-            "claim": "An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 17,
-                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
-                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
-                    "authors": "Charlotte Kobiella et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 44,
-                    "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
-                    "url": "https://consensus.app/papers/details/6d214776eb2f5e12bfb853b2c1a5a47f/?utm_source=claude_desktop",
-                    "authors": "Jie Li et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 55,
-                    "title": "Do Novices Struggle with AI Web Design? An Eye-Tracking Study of Full-Site Generation Tools",
-                    "url": "https://consensus.app/papers/details/7bdd47ea170452fb9f9b0aea96a4c304/?utm_source=claude_desktop",
-                    "authors": "Chen Chu et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "For which bug did the rule cut off real progress?": [
         {
             "area": "vibe_coding",
@@ -489,6 +425,25 @@ exports.citations = {
                     "title": "Boardwalk: Towards a Framework for Creating Board Games with LLMs",
                     "url": "https://consensus.app/papers/details/1b724acc60bb5231a7dc6e56c4fd7938/?utm_source=claude_desktop",
                     "authors": "Á. G. Becker et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Going by the history, what kind of team does the second one look like?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-17",
+            "claim": "Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks",
+            "grade": "moderate",
+            "boundary": "FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "FeatBench: Evaluating Coding Agents on Feature Implementation for Vibe Coding",
+                    "url": "https://consensus.app/papers/details/c71080e4ca49567ab301358e8d69fad8/?utm_source=claude_desktop",
+                    "authors": "Haoru Chen et al.",
                     "year": 2025
                 }
             ]
@@ -1766,25 +1721,6 @@ exports.citations = {
             ]
         }
     ],
-    "What kind of team does the second one look like in the history?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-17",
-            "claim": "Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks",
-            "grade": "moderate",
-            "boundary": "FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 15,
-                    "title": "FeatBench: Evaluating Coding Agents on Feature Implementation for Vibe Coding",
-                    "url": "https://consensus.app/papers/details/c71080e4ca49567ab301358e8d69fad8/?utm_source=claude_desktop",
-                    "authors": "Haoru Chen et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "What might the gym be unable to find out about a feature now?": [
         {
             "area": "vibe_coding",
@@ -2017,7 +1953,7 @@ exports.citations = {
             ]
         }
     ],
-    "What will these agents lack, however many attempts they make?": [
+    "What will these agents still be missing, however many attempts they make?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-63",
@@ -2208,6 +2144,32 @@ exports.citations = {
                     "title": "Inducing Code Change in LLM Self-Debugging: Effects on Program Repair",
                     "url": "https://consensus.app/papers/details/c93dbee03a875d88a5b895f125b81374/?utm_source=claude_desktop",
                     "authors": "Jindae Kim",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What would show that the AI is right?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-80",
+            "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
+            "grade": "moderate",
+            "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Deployability-Centric Infrastructure-as-Code Generation: Fail, Learn, Refine, and Succeed through LLM-Empowered DevOps Simulation",
+                    "url": "https://consensus.app/papers/details/b0dd04e49da75fdb861abeba5284538f/?utm_source=claude_desktop",
+                    "authors": "Tianyi Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 93,
+                    "title": "FDE-Bench: Evaluating LLM Agents for Deployment Environment Configuration",
+                    "url": "https://consensus.app/papers/details/09e6de89ed9e59b0a7e878ffe53c62f0/?utm_source=claude_desktop",
+                    "authors": "Wei-Hang Ding et al.",
                     "year": 2026
                 }
             ]
@@ -2626,6 +2588,70 @@ exports.citations = {
             ]
         }
     ],
+    "Which app does this habit not work for?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-10",
+            "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
+            "grade": "moderate",
+            "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
+                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
+                    "authors": "Charlotte Kobiella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 8,
+                    "title": "\"Can you feel the vibes?\": An exploration of novice programmer engagement with vibe coding",
+                    "url": "https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop",
+                    "authors": "Kiev Gama et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 23,
+                    "title": "When end users can build: AI-assisted application development and the new accountability gap in digital health",
+                    "url": "https://consensus.app/papers/details/34f30ad83a065b71be43d16148760387/?utm_source=claude_desktop",
+                    "authors": "Bo Xie",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-66",
+            "claim": "An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
+                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
+                    "authors": "Charlotte Kobiella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 44,
+                    "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
+                    "url": "https://consensus.app/papers/details/6d214776eb2f5e12bfb853b2c1a5a47f/?utm_source=claude_desktop",
+                    "authors": "Jie Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 55,
+                    "title": "Do Novices Struggle with AI Web Design? An Eye-Tracking Study of Full-Site Generation Tools",
+                    "url": "https://consensus.app/papers/details/7bdd47ea170452fb9f9b0aea96a4c304/?utm_source=claude_desktop",
+                    "authors": "Chen Chu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which app's last start tells you the least about starting it today?": [
         {
             "area": "vibe_coding",
@@ -2829,7 +2855,7 @@ exports.citations = {
             ]
         }
     ],
-    "Which change to the agent's work tackles the cause?": [
+    "Which change to how the agent works tackles the cause?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-94",
@@ -3221,32 +3247,6 @@ exports.citations = {
             ]
         }
     ],
-    "Which evidence would show that the AI is right?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-80",
-            "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
-            "grade": "moderate",
-            "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 92,
-                    "title": "Deployability-Centric Infrastructure-as-Code Generation: Fail, Learn, Refine, and Succeed through LLM-Empowered DevOps Simulation",
-                    "url": "https://consensus.app/papers/details/b0dd04e49da75fdb861abeba5284538f/?utm_source=claude_desktop",
-                    "authors": "Tianyi Zhang et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 93,
-                    "title": "FDE-Bench: Evaluating LLM Agents for Deployment Environment Configuration",
-                    "url": "https://consensus.app/papers/details/09e6de89ed9e59b0a7e878ffe53c62f0/?utm_source=claude_desktop",
-                    "authors": "Wei-Hang Ding et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which explanation for the failures can you cross off?": [
         {
             "area": "vibe_coding",
@@ -3280,7 +3280,7 @@ exports.citations = {
             ]
         }
     ],
-    "Which explanation for the first failure do the ten new tries speak against?": [
+    "Which explanation for the first failure do the ten new tries make unlikely?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-62",
@@ -3464,25 +3464,6 @@ exports.citations = {
                     "title": "Vibe Coding in Software Development: A Multivocal Literature Review",
                     "url": "https://consensus.app/papers/details/772ef77321155db0a9f76a22319e4ac5/?utm_source=claude_desktop",
                     "authors": "Shahbaz Siddeeq et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which further test shows whether the maps will appear for the firm?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-65",
-            "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
-            "grade": "moderate",
-            "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 53,
-                    "title": "AI-Generated Code Is Not Reproducible (Yet): An Empirical Study of Execution Reliability in LLM-Based Coding Agents",
-                    "url": "https://consensus.app/papers/details/30bf2827d99a51dcbc57c6a952d5047d/?utm_source=claude_desktop",
-                    "authors": "Bhanu Prakash Vangala et al.",
                     "year": 2026
                 }
             ]
@@ -4039,7 +4020,7 @@ exports.citations = {
             ]
         }
     ],
-    "Which of the AI's jobs can hide a flaw even if it makes no slip in any of them?": [
+    "Which of the AI's jobs can hide a flaw even if the AI does all of them without a slip?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-21",
@@ -4216,7 +4197,7 @@ exports.citations = {
             ]
         }
     ],
-    "Which of these passed fixes should you trust the least?": [
+    "Which of these passing fixes should you trust the least?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-07",
@@ -4781,7 +4762,7 @@ exports.citations = {
             ]
         }
     ],
-    "Which question to him would have revealed the flaw beforehand?": [
+    "Which question would have brought out the flaw if you'd asked him beforehand?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-08",
@@ -5135,6 +5116,25 @@ exports.citations = {
                     "title": "Building a research-software catalog with a coding agent: from hackathon prototype to public deployment",
                     "url": "https://consensus.app/papers/details/72f2cef22cdd579b86c41d34852cee6f/?utm_source=claude_desktop",
                     "authors": "Kazuyoshi Yoshimi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which test should you run next to see whether the maps will appear for the firm?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-65",
+            "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "AI-Generated Code Is Not Reproducible (Yet): An Empirical Study of Execution Reliability in LLM-Based Coding Agents",
+                    "url": "https://consensus.app/papers/details/30bf2827d99a51dcbc57c6a952d5047d/?utm_source=claude_desktop",
+                    "authors": "Bhanu Prakash Vangala et al.",
                     "year": 2026
                 }
             ]

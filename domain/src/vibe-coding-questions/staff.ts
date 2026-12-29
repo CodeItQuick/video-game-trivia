@@ -1,7 +1,7 @@
 const staffQuestions = [
     {
         format: 'scenario',
-        setup: 'Tests for an agent-built hotel app read only the page text. Each failed test adds a rule about that mistake for the agent. At first, one feature in ten shows wrong text and one in ten saves nothing. After a year, tests rarely fail.',
+        setup: 'Tests for an agent-built hotel app only read the page text. Each time a test fails, the agent gets a new rule about that mistake. At first, one feature in ten shows wrong text and one in ten saves nothing. After a year, tests rarely fail.',
         question: 'After that year, how common are new features that save nothing?',
         a: 'Rarer than before, because the rules taught more care',
         b: 'Rarer than before, because the tests held them back',
@@ -9,7 +9,7 @@ const staffQuestions = [
         e: 'As common as before, because the agent forgot its rules',
         mmr: 400,
         tags: ['Whole-App Generation', 'Screen Based Gates'],
-        explanation: 'An agent gets better at what your checks can see. Wrong text made a test fail, the failure became a rule, and the rule made that mistake rarer. A feature that saves nothing can still show perfect text, so it passed, and nothing was written down for the agent to learn from. It\'s tempting to think a year of rules makes an agent more careful in general, but each rule dealt with one mistake that a test had caught. The tests didn\'t hold these features back either, because they never looked at stored data. And the agent hasn\'t forgotten its rules, or the wrong text would be back and tests would fail again. So a falling failure rate says the agent fits your tests, and the tests decide what that\'s worth. A support bot that you correct only when customers object to its tone works the same way: after a year it\'s very polite, and its wrong answers are still there.',
+        explanation: 'An agent gets better at what your checks can see. Wrong text made a test fail, the failure became a rule, and the rule made that mistake rarer. A feature that saves nothing can still show perfect text, so it passed, and the agent got no rule to learn from. It\'s tempting to think a year of rules makes an agent more careful in general, but each rule dealt with one mistake that a test had caught. The tests didn\'t hold these features back either, because they never looked at stored data. And the agent hasn\'t forgotten its rules, or the wrong text would be back and tests would fail again. So a falling failure rate says the agent fits your tests, and the tests decide what that\'s worth. The same thing happens with a support bot that you correct only when customers object to its tone. After a year it\'s very polite, and its wrong answers are still there.',
         intent: {
             learningObjective: 'Explain why feedback from a check improves an agent only on the kind of mistake that the check can see.',
             assessmentType: 'prediction',
@@ -55,7 +55,7 @@ const staffQuestions = [
         e: 'Each page had less left to gain after the first few changes',
         mmr: 400,
         tags: ['Checking Unread Code', 'Sum Of Small Claims'],
-        explanation: 'A pile of true reports can still add up to a false picture. The deciding fact is that the pages are slower than at the start. If every gain had faded after it was measured, the pages would be back where they began, but no worse. If gains got smaller over time, the pages would still be a little faster. And the agents didn\'t exaggerate, because their reports are correct. Something must have cost time, and the agents\' changes are the only thing that happened. What no agent looked at is what its change did to the other seven pages. An agent can speed up its own page by loading something early, for example, and make the rest of the site wait for it. So measure all the pages together, apart from any single agent\'s task. You\'d see the same thing if several agents each shortened one chapter of a handbook by moving the hard parts into somebody else\'s chapter.',
+        explanation: 'A pile of true reports can still add up to a false picture. The clue is that the pages are slower than at the start. If every gain had faded after it was measured, the pages would be back where they began, but no worse. If gains got smaller over time, the pages would still be a little faster. And the agents didn\'t exaggerate, because their reports are correct. Something must have cost time, and the agents\' changes are the only thing that happened. No agent looked at what its change did to the other seven pages. An agent can speed up its own page by loading something early, for example, and make the rest of the site wait for it. So measure all the pages together, apart from any single agent\'s task. You\'d see the same thing if several agents each shortened one chapter of a handbook by moving the hard parts into somebody else\'s chapter.',
         intent: {
             learningObjective: 'Explain how correct reports about single parts can hide a loss in the whole when each agent measures only its own part.',
             assessmentType: 'diagnosis',
@@ -101,7 +101,7 @@ const staffQuestions = [
         e: 'Parents who hardly ever get a call',
         mmr: 400,
         tags: ['Whole-App Generation', 'Owners of Data'],
-        explanation: 'When every screen keeps its own copy, the newest fact starts out in the minority. A parent gives you a new number, and staff type it into one screen. The other nine still show the old one, so the merge counts nine against one and throws away the only correct copy. The rule sounds fair, because a majority is good evidence when sources check a fact independently. These ten didn\'t: nine simply never heard about the change. Parents who signed up long ago are safe as long as nobody changed their number, since all ten copies agree. The same goes for parents who are rarely called. And matching copies give the merge nothing to throw away. The cheap moment to prevent this was the second screen, when you could have told the AI where phone numbers live. Watch for it when an AI answers from a folder of documents, too: nine old price lists will outvote the new one.',
+        explanation: 'When every screen keeps its own copy, the newest fact starts out in the minority. A parent gives you a new number, and staff type it into one screen. The other nine still show the old one, so the merge counts nine against one and throws away the only correct copy. The rule sounds fair, because a majority is good evidence when sources check a fact independently. These ten didn\'t. Nine of them simply never heard about the change. Parents who signed up long ago are safe as long as nobody changed their number, since all ten copies agree. The same goes for parents who rarely get a call. And if all the copies match, the merge has nothing to throw away. The cheap moment to prevent this was the second screen, when you could have told the AI where phone numbers live. Watch for it when an AI answers from a folder of documents, too. Nine old price lists will outvote the new one.',
         intent: {
             learningObjective: 'Explain why a majority among unconnected copies favors the outdated value after a change.',
             assessmentType: 'prediction',
@@ -147,7 +147,7 @@ const staffQuestions = [
         e: 'More messages stay lost, and complaints go up',
         mmr: 400,
         tags: ['Whole-App Generation', 'Silence as a Measure'],
-        explanation: 'A false success message hides a loss and also stops people from repairing it. Both apps fail equally often, but in app A the error was doing a job: people saw it and sent the message again. With "Sent" on the screen, they don\'t know there\'s anything to repeat, so messages that used to arrive on the second try are now gone. That\'s why "as many" is wrong, even though the app itself fails just as often. "Fewer" trusts the complaints, but the new page didn\'t touch the saving. And complaints won\'t go up, because people can\'t report a loss they don\'t see, which is how app B got its good number. The agent did exactly what it was told, and the measure improved while the service got worse. An agent asked to reduce the errors in a nightly import can do the same by skipping the rows it can\'t read.',
+        explanation: 'A false success message hides a loss and also stops people from repairing it. Both apps fail equally often, but in app A the error was doing a job. People saw it and sent the message again. With "Sent" on the screen, they don\'t know there\'s anything to repeat, so messages that used to arrive on the second try are now gone. That\'s why "as many" is wrong, even though the app itself fails just as often. "Fewer" trusts the complaints, but the new page didn\'t change how messages get saved. And complaints won\'t go up, because people can\'t report a loss they don\'t see, which is how app B got its good number. The agent did exactly what you\'d told it to do, and the number improved while the service got worse. If you ask an agent to reduce the errors in a nightly import, it can do the same by skipping the rows it can\'t read.',
         intent: {
             learningObjective: 'Predict how a false success message changes both the real loss and the measure that should reveal it.',
             assessmentType: 'conceptual-understanding',
@@ -193,7 +193,7 @@ const staffQuestions = [
         e: 'The testers who tried the services beforehand',
         mmr: 400,
         tags: ['Prototype to Production', 'Meaning of Finished'],
-        explanation: 'A stricter finish line doesn\'t create failures, it changes who meets them first. Nothing changed except the rule, so services that couldn\'t answer a request were going online before, too. Back then, the team stopped looking once a service had started, which left the failure for the first person who needed an answer: a customer. The AI\'s job ended with a service that had started, so it saw a success. The operators saw the same thing, because a broken service can start perfectly well. And whatever testers found beforehand, these failures were still there after the start. In a 2026 test with 136 deployment tasks, AI models failed most often at the stage where the service had to be ready for use. It\'s our own conclusion that a company\'s rising failure count can be good news for its customers. You\'d see the same jump if an AI that files invoices suddenly had to prove that each one can be found again.',
+        explanation: 'A stricter finish line doesn\'t create failures, it changes who meets them first. Nothing changed except the rule, so services that couldn\'t answer a request were going online before, too. Back then, the team stopped looking once a service had started. That left the failure for the first person who needed an answer, and that was a customer. The AI\'s job ended with a service that had started, so it saw a success. The operators saw the same thing, because a broken service can start perfectly well. And whatever testers found beforehand, these failures were still there after the start. In a 2026 test with 136 deployment tasks, AI models failed most often at the stage where the service had to be ready for use. It\'s our own conclusion that a company\'s rising failure count can be good news for its customers. You\'d see the same jump if an AI that files invoices suddenly had to prove that you can find each one again.',
         intent: {
             learningObjective: 'Explain why a stricter definition of finished raises the count of failures without adding any, and who met those failures before.',
             assessmentType: 'practical-application',
@@ -239,7 +239,7 @@ const staffQuestions = [
         e: 'Search results are shown in the wrong order',
         mmr: 400,
         tags: ['Whole-App Generation', 'Lasting Faults'],
-        explanation: 'Bringing back old code doesn\'t bring back old data. For a month, every repair price was stored without its exact amount, and the old code has no way to know what that was. The other three mistakes live in the code that shows things. A wrong total on the page, a hidden repair and a bad search order all look worse to a visitor, but the stored records behind them are fine, so the old code shows them correctly at once. The team\'s rule makes sense for changes like those. It breaks for changes to what gets stored, so that\'s where review has to stay. In a 2026 benchmark, projects generated by six agents passed basic functionality and failed on system design, the data layer and resource management. It\'s our own conclusion that review time should go to stored data first. Be careful with an agent that sends emails, too: you can switch it off in a second, but you can\'t unsend last month\'s messages.',
+        explanation: 'Bringing back old code doesn\'t bring back old data. For a month, the app stored every repair price without its exact amount, and the old code has no way to know what that was. The other three mistakes are in the code that shows things. A wrong total on the page, a hidden repair and a bad search order all look worse to a visitor, but the stored records behind them are fine, so the old code shows them correctly at once. The team\'s rule makes sense for changes like those. It breaks for changes to what gets stored, so that\'s where you still need review. In a 2026 benchmark, projects generated by six agents passed basic functionality and failed on system design, the data layer and resource management. It\'s our own conclusion that review time should go to stored data first. Be careful with an agent that sends emails, too. You can switch it off in a second, but you can\'t unsend last month\'s messages.',
         intent: {
             learningObjective: 'Distinguish mistakes that disappear with the faulty code from mistakes that stay in the stored data.',
             assessmentType: 'practical-application',
@@ -285,7 +285,7 @@ const staffQuestions = [
         e: 'It stays, because the hand-checked tests pass',
         mmr: 400,
         tags: ['Checking Unread Code', 'Protected Mistakes'],
-        explanation: 'If you copy the answers from the app, you end up protecting its mistakes. The agent\'s tests recorded whatever the program said, so dozens of them now call the wrong discount correct. The repair changes those prices, the tests fail, and the rule throws the repair out. It didn\'t break anything else: the setup says it\'s correct. Being right doesn\'t save it, though, because the rule compares prices with the tests and not with the bakery\'s price list. The 40 hand-checked tests can\'t save it either, since one failing test is enough. So a growing pile of tests has turned from a safeguard for customers into a safeguard for the bug. Tests like these still tell you that something changed, but a person has to decide whether the change is good. The same thing happens when an AI translator has to stay consistent with its own old translations: a corrected term gets changed back to the wrong one.',
+        explanation: 'If you copy the answers from the app, you end up protecting its mistakes. The agent\'s tests recorded whatever the program said, so dozens of them now call the wrong discount correct. The repair changes those prices, the tests fail, and the rule throws the repair out. It didn\'t break anything else. The setup says it\'s correct. Being right doesn\'t save it, though, because the rule compares prices with the tests and not with the bakery\'s price list. The 40 hand-checked tests can\'t save it either, since one failing test is enough. So a growing pile of tests used to protect customers and now protects the bug. Tests like these still tell you that something changed, but a person has to decide whether the change is good. The same thing happens when an AI translator has to stay consistent with its own old translations. You correct a term, and it gets changed back to the wrong one.',
         intent: {
             learningObjective: 'Explain how expected results taken from a program\'s own output turn a set of tests into protection for its existing bugs.',
             assessmentType: 'prediction',
@@ -323,7 +323,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'Every midnight, a company restarts its AI-built services. At 1 a.m., a report notes how much memory each one uses. One service leaks: although it does the same work every day, it has filled half its memory by evening.',
+        setup: 'Every midnight, a company restarts its AI-built services. At 1 a.m., a report notes how much memory each one uses. One service has a leak. It does the same work every day, but by evening it has filled half its memory.',
         question: 'What does a year of these reports show for that service?',
         a: 'A rising line, because the leak adds up every day',
         b: 'A flat line, because one day\'s leak is too small',
@@ -331,7 +331,7 @@ const staffQuestions = [
         e: 'A zigzag line, because memory fills and empties',
         mmr: 400,
         tags: ['Prototype to Production', 'Hidden Restarts'],
-        explanation: 'A measurement that always comes right after a reset can\'t show what builds up between resets. The restart empties the memory at midnight, and the report looks one hour later. So every reading catches the service at the same early moment, and the year looks calm. The leak doesn\'t add up from day to day, because each restart wipes it out. It isn\'t small either, since half the memory is gone by evening. The memory really does zigzag, but the report never looks in the evening, so the peaks aren\'t in it. The trouble starts on the day the restarts stop, with a year of reassuring reports on file. In studies from 2025 and 2026, generated services that had passed their functional tests used more and more memory over 48 to 50 hours in most of the setups tested. It\'s our own conclusion that a restart routine can hide this for a year. Judging a chatbot by its first reply hides how it does after fifty.',
+        explanation: 'If you always measure right after a reset, you can\'t see what builds up between resets. The restart empties the memory at midnight, and the report looks one hour later. So every reading catches the service at the same early moment, and the year looks calm. The leak doesn\'t add up from day to day, because each restart wipes it out. It isn\'t small either, since half the memory is gone by evening. The memory really does zigzag, but the report never looks in the evening, so it misses the peaks. The trouble starts on the day the restarts stop, with a year of reassuring reports on file. In studies from 2025 and 2026, generated services that had passed their functional tests used more and more memory over 48 to 50 hours in most of the setups tested. It\'s our own conclusion that a restart routine can hide this for a year. In the same way, if you judge a chatbot by its first reply, you don\'t see how it does after fifty.',
         intent: {
             learningObjective: 'Explain why measurements taken right after a routine reset can\'t reveal a problem that builds up between resets.',
             assessmentType: 'prediction',
@@ -369,7 +369,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'When an AI filled a gap in a request wrongly, a senior quietly repaired the app. Two wrong apps reached users last year. Now the senior\'s gone, the AI is new, and 30 got through. There are as many requests and gaps as before.',
+        setup: 'When an AI filled a gap in a request wrongly, a senior quietly repaired the app. Two wrong apps still reached users last year. Now the senior\'s gone, the AI is new, and 30 got through. There are as many requests and gaps as before.',
         question: 'Which number from last year tells you whether the new AI really guesses worse?',
         a: 'How many requests came in',
         b: 'How many gaps the requests had',
@@ -377,7 +377,7 @@ const staffQuestions = [
         e: 'How many wrong apps users reported',
         mmr: 400,
         tags: ['Builders & Skills', 'Silent Repairs'],
-        explanation: 'A quiet repair removes the evidence along with the mistake. The 2 from last year counts the wrong guesses that slipped past the senior, while the 30 counts every wrong guess this year. To compare the two AIs, you have to add the apps the senior fixed. If that was 40, the new AI actually guesses better. The number of requests and the number of gaps matter in general, but you already know that neither changed. What users reported last year can\'t help either, because they never saw the apps that were repaired in time. Gaps like these are common: in a 2026 course with more than 900 programming students, leaving out key details was the most common way that prompts failed. It\'s our own conclusion that quiet repairs make an AI look better than it is. Translation has the same trap. If an editor polishes every AI translation without keeping count, nobody can tell whether next year\'s model is an improvement.',
+        explanation: 'A quiet repair removes the evidence along with the mistake. The 2 from last year counts the wrong guesses that slipped past the senior, while the 30 counts every wrong guess this year. To compare the two AIs, you have to add the apps the senior fixed. If that was 40, the new AI actually guesses better. The number of requests and the number of gaps matter in general, but you already know that neither changed. What users reported last year can\'t help either, because they never saw the apps that the senior repaired in time. Gaps like these are common. In a 2026 course with more than 900 programming students, leaving out key details was the most common way that prompts failed. It\'s our own conclusion that quiet repairs make an AI look better than it is. Translation has the same trap. If an editor polishes every AI translation without keeping count, nobody can tell whether next year\'s model is an improvement.',
         intent: {
             learningObjective: 'Explain why unrecorded repairs of an AI\'s wrong guesses make later comparisons between AIs misleading.',
             assessmentType: 'prediction',
@@ -423,7 +423,7 @@ const staffQuestions = [
         e: 'It drops, because the screens turn out to be empty',
         mmr: 400,
         tags: ['Whole-App Generation', 'Progress Measures'],
-        explanation: 'When progress means finished-looking screens, the hard part of an app looks like standing still. All 20 screens counted on day two, and adding storage doesn\'t change how they look, so the count stays at 20 for two months. Storage may well be harder and arrive piece by piece, but a count of looks can\'t rise slowly or steadily when there\'s nothing left to count. A drop would need someone to take screens off the list, and an empty screen still looks finished. The team\'s most important weeks show up as zero, and a manager who trusts the count has every reason to ask what they\'re doing. A 2026 test of six AI app builder platforms found polished interfaces over missing or broken backends in its sample. It\'s our own conclusion that counting screens hides the remaining work. Counting the pages an AI has drafted for a report has the same problem once the facts need checking.',
+        explanation: 'If you measure progress by finished-looking screens, the hard part of an app looks like standing still. All 20 screens counted on day two, and adding storage doesn\'t change how they look, so the count stays at 20 for two months. Storage may well be harder and arrive piece by piece, but a count of looks can\'t rise slowly or steadily when there\'s nothing left to count. A drop would need someone to take screens off the list, and an empty screen still looks finished. The team\'s most important weeks show up as zero, and a manager who trusts the count has every reason to ask what they\'re doing. A 2026 test of six AI app builder platforms found polished interfaces over missing or broken backends in its sample. It\'s our own conclusion that counting screens hides the remaining work. You get the same problem if you count the pages an AI has drafted for a report, once the facts need checking.',
         intent: {
             learningObjective: 'Predict what a measure of visible progress shows when an AI finishes the visible part first.',
             assessmentType: 'prediction',
@@ -469,7 +469,7 @@ const staffQuestions = [
         e: 'Ask the AI for a difficult app',
         mmr: 400,
         tags: ['Builders & Skills', 'Counting First Results'],
-        explanation: 'An accepted result tells you that nobody objected, not that it was right. Same AI, similar apps, equally many open details: over 400 apps, the AI has to guess about as often for Blue as for Red, and it goes wrong about as often. So Blue doesn\'t get fewer wrong guesses, it corrects fewer of them and lets the rest pass. It can\'t be leaving out fewer details, because the requests are equally open. Easier apps aren\'t the reason either, because both teams ask for similar ones. The order to copy Blue therefore teaches Red to stop objecting, and the lead\'s number will climb while more apps do something nobody meant. If the lead wants better first versions, the teams have to settle more of the open details before they send the request. Suppose an AI drafts replies to patients in two clinics. The clinic that sends more drafts untouched may have the better drafts, or the doctors who\'ve stopped reading them.',
+        explanation: 'An accepted result tells you that nobody objected, not that it was right. Both teams have the same AI, similar apps and equally many open details. So over 400 apps, the AI has to guess about as often for Blue as for Red, and it goes wrong about as often. Blue doesn\'t get fewer wrong guesses, it corrects fewer of them and lets the rest pass. It can\'t be leaving out fewer details, because the requests are equally open. Easier apps aren\'t the reason either, because both teams ask for similar ones. So when the lead tells Red to copy Blue, Red learns to stop objecting, and the lead\'s number will climb while more apps do something nobody meant. If the lead wants better first versions, the teams have to settle more of the open details before they send the request. Suppose an AI drafts replies to patients in two clinics. The clinic that sends more drafts untouched may have the better drafts, or the doctors who\'ve stopped reading them.',
         intent: {
             learningObjective: 'Explain why a higher share of accepted AI results can come from weaker checking and not from better results.',
             assessmentType: 'prediction',
@@ -507,7 +507,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A laundry chain gives all its staff an AI app builder. After a year, it studies every request that was sent and every app that came out, and builds a course on describing what you want.',
+        setup: 'A laundry chain gives all its staff an AI app builder. After a year, it studies every request that staff sent and every app that came out. Then it builds a course on describing what you want.',
         question: 'Whose problem will the course leave out?',
         a: 'People who got the wrong app and gave up',
         b: 'People who needed ten tries for one app',
@@ -515,7 +515,7 @@ const staffQuestions = [
         e: 'People who asked for too much at once',
         mmr: 400,
         tags: ['Builders & Skills', 'Who Can Ask'],
-        explanation: 'Records of what people asked for leave out everyone who couldn\'t ask. The chain studies requests and apps, so a problem has to leave a request behind before anyone sees it. People who needed ten tries left ten of them. Those who got the wrong app and gave up left a request and an app that don\'t fit together. Asking for too much at once is visible in the text itself. But somebody who stares at the empty box and closes it leaves nothing, so the course helps the people who\'d already got started. In a 2024 study, 67 people who couldn\'t program lacked the shared words and the technical understanding to tell a code model what they wanted. It\'s our own conclusion that these people vanish from a company\'s records. To find them, visit the staff who sent nothing. A support chatbot has the same blind spot: its chat history can\'t show you the customers who didn\'t know what to type.',
+        explanation: 'Records of what people asked for leave out everyone who couldn\'t ask. The chain studies requests and apps, so a problem has to leave a request behind before anyone sees it. People who needed ten tries left ten of them. Those who got the wrong app and gave up left a request and an app that don\'t fit together. If someone asked for too much at once, you can see it in the text itself. But somebody who stares at the empty box and closes it leaves nothing, so the course helps the people who\'d already got started. In a 2024 study, 67 people who couldn\'t program lacked the shared words and the technical understanding to tell a code model what they wanted. It\'s our own conclusion that these people vanish from a company\'s records. To find them, visit the staff who sent nothing. A support chatbot has the same blind spot. Its chat history can\'t show you the customers who didn\'t know what to type.',
         intent: {
             learningObjective: 'Explain why a study of the requests sent to an AI misses the people who can\'t put a request into words.',
             assessmentType: 'evidence-interpretation',
@@ -561,7 +561,7 @@ const staffQuestions = [
         e: 'It asks which one, because the request doesn\'t explain the word',
         mmr: 400,
         tags: ['Builders & Skills', 'Shared Words'],
-        explanation: 'A question that one team answers for everyone stops being asked. Until now, the AI asked each team because nothing told it what "active member" meant. The file closes that gap, so the AI has no reason to ask, even though the request itself still doesn\'t explain the word. It can\'t notice that the teams differ, because the file gives one meaning and doesn\'t say that it comes from ticket sales. And knowing who\'s asking doesn\'t help, because the AI never kept a team\'s answer, which is why it asked every time. Ticket sales now gets the right list faster, while the youth team gets a wrong one that looks finished. It gets worse with every team that joins. The answer is to write down whose meaning it is, or to use two different words. Think of an AI that sorts a hospital\'s mail. Once one ward defines "urgent" for the whole building, the AI stops asking the others, and their urgent letters wait.',
+        explanation: 'Once one team answers a question for everyone, the AI stops asking that question. Until now, the AI asked each team because nothing told it what "active member" meant. The file closes that gap, so the AI has no reason to ask, even though the request itself still doesn\'t explain the word. It can\'t notice that the teams differ, because the file gives one meaning and doesn\'t say that it comes from ticket sales. And knowing who\'s asking doesn\'t help, because the AI never kept a team\'s answer, which is why it asked every time. Ticket sales now gets the right list faster, while the youth team gets a wrong one that looks finished. It gets worse with every team that joins. To fix it, write down whose meaning it is, or use two different words. Think of an AI that sorts a hospital\'s mail. Once one ward defines "urgent" for the whole building, the AI stops asking the others, and their urgent letters wait.',
         intent: {
             learningObjective: 'Predict how one team\'s definition in shared instructions removes the question that protected the other teams.',
             assessmentType: 'prediction',
@@ -607,7 +607,7 @@ const staffQuestions = [
         e: 'What the AI misreads in English',
         mmr: 400,
         tags: ['Builders & Skills', 'Language Rules'],
-        explanation: 'Test the way people will really work, not a cleaner version of it. In the test, the Spanish originals and the translator\'s English both came from a request in the writer\'s own language. Nobody saw what the staff write when they have to use English themselves, and a detail they can\'t express won\'t reach the AI at all. The other three losses were part of the test. The AI\'s mistakes with each language show up in its two results, and so does anything the translator got wrong, because it lowers the English one. The gain itself may be small too: in 2026 tests, three newer models showed only a slight advantage for English on small coding tasks. It\'s our own conclusion that the lost details can cost more than that. The same goes for an AI that takes notes in meetings. If you test it with actors reading a script, you learn nothing about people who interrupt each other.',
+        explanation: 'Test the way people will really work, not a cleaner version of it. In the test, the Spanish originals and the translator\'s English both came from a request in the writer\'s own language. Nobody saw what the staff write when they have to use English themselves, and a detail they can\'t express won\'t reach the AI at all. The other three losses were part of the test. The AI\'s mistakes with each language show up in its two results. So does anything the translator got wrong, because it lowers the English result. The gain itself may be small too. In 2026 tests, three newer models showed only a slight advantage for English on small coding tasks. It\'s our own conclusion that the lost details can cost more than that. The same goes for an AI that takes notes in meetings. If you test it with actors reading a script, you learn nothing about people who interrupt each other.',
         intent: {
             learningObjective: 'Explain why a test of the language an AI reads best says nothing about what writers lose when they must use that language.',
             assessmentType: 'evidence-interpretation',
@@ -653,7 +653,7 @@ const staffQuestions = [
         e: 'The same release a day later',
         mmr: 400,
         tags: ['Whole-App Generation', 'Slow Drift'],
-        explanation: 'A limit that moves along with the app can\'t show how far the app has moved. Each release was compared with one that had just become slower itself, so the standard slipped a little every week. The first release stays put, and after about five more releases the gap to it is over 5 percent. An average of the last three sounds steadier, but it moves too, and a new release is only about 2 percent slower than that. The slowest release so far is simply the one before, because each was slower than the last. Testing the same release a day later shows whether you measured correctly, and the measurements weren\'t the problem. Agents make this matter more, because they keep delivering small changes week after week. You\'ll meet it again when an AI shortens a contract in ten rounds: compare each draft with the original too, or a whole clause can fade away without any single round looking wrong.',
+        explanation: 'A limit that moves along with the app can\'t show how far the app has moved. The team compared each release with one that had just become slower itself, so the standard slipped a little every week. The first release stays put, and after about five more releases the gap to it is over 5 percent. An average of the last three sounds steadier, but it moves too, and a new release is only about 2 percent slower than that. The slowest release so far is simply the one before, because each was slower than the last. If you test the same release a day later, you learn whether you measured correctly, and the measurements weren\'t the problem. Agents make this matter more, because they keep delivering small changes week after week. You\'ll meet it again when an AI shortens a contract in ten rounds. Compare each draft with the original too, or a whole clause can fade away without any single round looking wrong.',
         intent: {
             learningObjective: 'Explain why a check against the previous version lets small losses add up, while a fixed point of comparison reveals them',
             assessmentType: 'diagnosis',
@@ -699,7 +699,7 @@ const staffQuestions = [
         e: 'The one that suits each new server',
         mmr: 400,
         tags: ['Whole-App Generation', 'Drift of Servers'],
-        explanation: 'A server remembers every repair, but the files that built it don\'t. The engineer\'s work went onto one machine and the files stayed as the AI wrote them, so nine shops start with every gap that the first one had. The setup that ran all year was the files plus a year of repairs, and only the files can be copied this way. The AI isn\'t asked to write anything new, so its skills today don\'t matter. And finished files don\'t study a new server and adapt to it, they just repeat the same steps. First attempts by an AI often need such repairs: in a 2025 benchmark, six models wrote cloud setups, and only 20.8 to 30.2 percent could be put into use on the first try. It\'s our own conclusion that this repeats with every copy. An AI\'s draft contract works the same way: if a lawyer corrects each signed copy but not the template, the next client gets the old mistakes.',
+        explanation: 'A server keeps every repair, but the files that built it don\'t. The engineer\'s work went onto one machine and the files stayed as the AI wrote them, so nine shops start with every gap that the first one had. The setup that ran all year was the files plus a year of repairs, and only the files get copied this way. Nobody asks the AI to write anything new, so its skills today don\'t matter. And finished files don\'t study a new server and adapt to it, they just repeat the same steps. First attempts by an AI often need such repairs. In a 2025 benchmark, six models wrote cloud setups, and only 20.8 to 30.2 percent could be put into use on the first try. It\'s our own conclusion that this repeats with every copy. An AI\'s draft contract works the same way. If a lawyer corrects each signed copy but not the template, the next client gets the old mistakes.',
         intent: {
             learningObjective: 'Explain why repairs made directly on a server give its generated setup files a reputation that they haven\'t earned.',
             assessmentType: 'prediction',
@@ -745,7 +745,7 @@ const staffQuestions = [
         e: 'The complex one, changed yesterday',
         mmr: 400,
         tags: ['Whole-App Generation', 'Parts That Change'],
-        explanation: 'A clean start proves something about the day it ran. Between two starts, the app\'s files can stay the same while the packages they name move on. Nobody has tried today\'s versions with the app that was last changed two years ago, because the club\'s rule only looks when the files change. That makes the quiet app the least tested one, however small it is. Size and complexity give an app more places to break, but the large and the complex one were started within the last week. An app that many teams share would do more damage if it failed, yet this one passed this morning. In a 2026 study of 300 apps from three coding agents, only 68.3 percent ran in a clean environment right away. It\'s our own conclusion that a pass also gets old. An AI that answers questions about tax rules ages too: it said the right thing when you tested it, but the rules have changed since.',
+        explanation: 'A clean start proves something about the day it ran. Between two starts, the app\'s files can stay the same while the packages they name move on. Nobody has tried today\'s versions with the app that last changed two years ago, because the club only starts an app when its files change. That makes the quiet app the least tested one, however small it is. Size and complexity give an app more places to break, but the large and the complex one both started within the last week. An app that many teams share would do more damage if it failed, yet this one passed this morning. In a 2026 study of 300 apps from three coding agents, only 68.3 percent ran in a clean environment right away. It\'s our own conclusion that a pass also gets old. An AI that answers questions about tax rules ages too. It said the right thing when you tested it, but the rules have changed since.',
         intent: {
             learningObjective: 'Explain why a check that runs only when files change leaves the least changed app with the most outdated result.',
             assessmentType: 'diagnosis',
@@ -791,7 +791,7 @@ const staffQuestions = [
         e: 'A team that begins a different app',
         mmr: 400,
         tags: ['Whole-App Generation', 'Shared Environments'],
-        explanation: 'If everyone works in the same place, nobody can see what that place provides. Adding the package repairs the environment and leaves the app\'s files as incomplete as before. From then on the missing package is there for all ten teams. A new developer gets the same environment, so the app starts on the first day. A new chat gives an agent an empty memory, not an empty computer. A team with a different app finds the package already waiting. The bookshop\'s computer is the first place that has to manage with the app\'s files alone. So the shared environment doesn\'t remove the error, it sends it to the customer. In a 2026 study of 300 apps built by agents, half of the failures on a clean machine were missing dependencies and configuration. It\'s our own conclusion that sharing hides such gaps. An AI trained on your company\'s own abbreviations does this to its texts: everyone inside understands them, until a customer reads one.',
+        explanation: 'If everyone works in the same place, nobody can see what that place provides. Adding the package repairs the environment and leaves the app\'s files as incomplete as before. From then on, all ten teams have the missing package. A new developer gets the same environment, so the app starts on the first day. A new chat gives an agent an empty memory, not an empty computer. A team with a different app finds the package already waiting. The bookshop\'s computer is the first place that has to manage with the app\'s files alone. So the shared environment doesn\'t remove the error, it sends it to the customer. In a 2026 study of 300 apps built by agents, half of the failures on a clean machine were missing dependencies and configuration. It\'s our own conclusion that sharing hides such gaps. The same thing happens to texts from an AI trained on your company\'s own abbreviations. Everyone inside understands them, until a customer reads one.',
         intent: {
             learningObjective: 'Explain why repairs to a shared environment move an app\'s missing parts from the teams to the customer.',
             assessmentType: 'prediction',
@@ -837,7 +837,7 @@ const staffQuestions = [
         e: 'Explaining a bug so that the team gets it',
         mmr: 400,
         tags: ['Checking Unread Code', 'Learned Silence'],
-        explanation: 'A checker that learns from your reactions learns your opinion, not the truth. The reviewer drops whatever the team dismisses, so the warnings that are left are the ones the team accepts. That alone brings the number down. It would only mean fewer false alarms if every dismissal had been right, and nothing here tells you that. A team also dismisses warnings it doesn\'t understand or has no time for, and those types are now silent as well. Harm to users never enters the rule, so the numbers can\'t speak about the worst bugs. And clearer explanations aren\'t needed for the drop, because removing the unwelcome warnings is enough. What you lose is the outside view that made the reviewer worth having. So look through the dropped types now and then, and try some known bugs on them. An AI writing coach that stops mentioning the advice you ignore will soon find your writing excellent.',
+        explanation: 'A checker that learns from your reactions learns your opinion, not the truth. The reviewer drops whatever the team dismisses, so the warnings that are left are the ones the team accepts. That alone brings the number down. It would only mean fewer false alarms if the team had been right every time it dismissed a warning, and nothing here tells you that. A team also dismisses warnings it doesn\'t understand or has no time for, and those types are now silent as well. The rule never looks at harm to users, so the numbers can\'t tell you about the worst bugs. And the reviewer doesn\'t need clearer explanations to get this drop, because removing the unwelcome warnings is enough. What you lose is the outside view that made the reviewer worth having. So look through the dropped types now and then, and try some known bugs on them. An AI writing coach that stops mentioning the advice you ignore will soon find your writing excellent.',
         intent: {
             learningObjective: 'Explain why a checker that adapts to its users\' reactions gradually shares their blind spots.',
             assessmentType: 'practical-application',
@@ -875,7 +875,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Every month, an AI writes 100 scripts. Any that stop with an error are deleted, and the rest go straight into use. A new model cuts those errors from 30 to 3, but one in ten of the rest still gives wrong numbers.',
+        setup: 'Every month, an AI writes 100 scripts. The team deletes any that stop with an error, and the rest go straight into use. A new model cuts those errors from 30 to 3, but one in ten of the rest still gives wrong numbers.',
         question: 'How does the number of wrong scripts in use change?',
         a: 'It falls, because the new model is better',
         b: 'It stays level, because the share is the same',
@@ -883,7 +883,7 @@ const staffQuestions = [
         e: 'It rises, because new models make new mistakes',
         mmr: 400,
         tags: ['Checking Unread Code', 'What a Filter Leaves'],
-        explanation: 'A check that gets satisfied more often isn\'t a check that sees more. This one notices scripts that stop, and wrong numbers don\'t stop anything. The old model left 70 running scripts a month, so about 7 were wrong. The new one leaves 97, so almost 10 are. The new model is better at avoiding errors, but those scripts were deleted anyway, so that gain never touched the wrong ones. The share is the same, but of a bigger pile. And no new kind of mistake is needed, because one in ten is wrong with both models. In a 2026 test, a simulation program could read 91 percent of the scripts from eight AI models, yet only 1 of 80 for the most complex task was fully correct. It\'s our own conclusion that a better pass rate can put more mistakes into use. The same goes for an AI that writes job ads without typos but with wrong salaries.',
+        explanation: 'When more scripts pass a check, that doesn\'t mean the check sees more. This one notices scripts that stop, and wrong numbers don\'t stop anything. The old model left 70 running scripts a month, so about 7 were wrong. The new one leaves 97, so almost 10 are. The new model is better at avoiding errors, but the team deleted those scripts anyway, so that gain never touched the wrong ones. The share is the same, but of a bigger pile. And you don\'t need a new kind of mistake to explain it, because one in ten is wrong with both models. In a 2026 test, a simulation program could read 91 percent of the scripts from eight AI models, yet only 1 of 80 for the most complex task was fully correct. It\'s our own conclusion that a better pass rate can put more mistakes into use. The same goes for an AI that writes job ads without typos but with wrong salaries.',
         intent: {
             learningObjective: 'Predict how a model that passes a check more often changes the number of faults that the check can\'t see.',
             assessmentType: 'prediction',
@@ -929,7 +929,7 @@ const staffQuestions = [
         e: 'Reports that the old analysts would reject',
         mmr: 400,
         tags: ['Checking Unread Code', 'Fading Knowledge'],
-        explanation: 'If you learn what\'s normal from the AI, you can only notice when the AI isn\'t being itself. Today\'s analysts have never seen a number that didn\'t come from the AI. Its past reports are their whole idea of a normal month, so a report stands out when it breaks that pattern. They can\'t compare it with the real numbers, because they\'ve never had any. A mistake that was there from the beginning looks especially trustworthy to them, since every report they studied contains it. And the old analysts judged by their own counts, which is the very thing that wasn\'t passed on. In small studies from 2024, analysts checked AI results against values they already knew. It\'s our own conclusion that a team loses those values when nobody counts anymore. Have the team count one day by hand every few months. New editors need that too: if they\'ve only read AI-written articles, a familiar error will sound like house style.',
+        explanation: 'If you learn what\'s normal from the AI, you can only notice when the AI isn\'t being itself. Today\'s analysts have never seen a number that didn\'t come from the AI. Its past reports are their whole idea of a normal month, so a report stands out when it breaks that pattern. They can\'t compare it with the real numbers, because they\'ve never had any. A mistake that was there from the beginning looks especially trustworthy to them, since every report they studied contains it. And the old analysts judged by their own counts, which nobody passed on. In small studies from 2024, analysts checked AI results against values they already knew. It\'s our own conclusion that a team loses those values when nobody counts anymore. Have the team count one day by hand every few months. New editors have the same problem. If they\'ve only read AI-written articles, a familiar error will sound like house style.',
         intent: {
             learningObjective: 'Explain how reviewers lose their independent reference when all they know about normal results comes from the AI they review.',
             assessmentType: 'prediction',
@@ -967,7 +967,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A florist\'s bug reports go to an outside AI, with every step included. To protect customers, a script first replaces their details with tidy sample data. The AI fixes every bug that it can repeat from its report.',
+        setup: 'A florist\'s bug reports go to an outside AI, with every step included. To protect customers, a script first replaces their details with tidy sample data. The AI fixes every bug that it can repeat from the report.',
         question: 'After a year, what do the bugs that are still open have in common?',
         a: 'They take a long list of steps to repeat',
         b: 'They sit in the oldest part of the app',
@@ -1013,8 +1013,9 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A climbing hall\'s app went from one release a month to ten a day. Bug reports still give the steps, the expected result and what happened instead. An agent repeats them on the newest code, and far more bugs than before don\'t show up.',
-        question: 'What do the reports need now that they could do without before?',
+        id: 'sCRLu+LrrmL1',
+        setup: 'A climbing hall\'s app went from one release a month to ten a day. Bug reports still give the steps, the expected result and what happened instead. An agent follows the steps on the newest code, and far more bugs than before don\'t show up.',
+        question: 'What do the reports need now that they didn\'t need before?',
         a: 'The device the customer was using',
         b: 'The number of customers with the bug',
         c: 'The version the customer was using',
@@ -1113,7 +1114,7 @@ const staffQuestions = [
         e: 'Repeat the test several times',
         mmr: 400,
         tags: ['Iteration & Repair', 'Who Gives the Feedback'],
-        explanation: 'A test with feedback measures two things at once: the AI and the person who guides it. The 48 belongs to an AI that tries again and a developer who can explain what went wrong. The offices get the same AI with a different partner, so the test has to change the partner too. More tasks would make the number more exact, but these already came from the offices, and it would still be the developer\'s number. Repeating the test has the same limit. One more attempt might raise the score, but it would be guided by the developer again. In a 2023 study, ChatGPT went from solving 75.5 to 97.3 percent of 184 exercises within seven attempts, with researchers writing the feedback. It\'s our own conclusion that other people may get less out of the same tool. Ask yourself this when a photographer shows you stunning pictures from an image AI: how many would you have got?',
+        explanation: 'A test with feedback measures two things at once: the AI and the person who guides it. It took both to reach 48, an AI that tries again and a developer who can explain what went wrong. The offices get the same AI with a different partner, so the test has to change the partner too. More tasks would make the number more exact, but these already came from the offices, and it would still be the developer\'s number. Repeating the test has the same problem. One more attempt might raise the score, but the developer would be guiding it again. In a 2023 study, ChatGPT went from solving 75.5 to 97.3 percent of 184 exercises within seven attempts, with researchers writing the feedback. It\'s our own conclusion that other people may get less out of the same tool. Ask yourself this when a photographer shows you stunning pictures from an image AI: how many of those would you have got?',
         intent: {
             learningObjective: 'Explain why a tool\'s result after expert feedback doesn\'t predict its result with people who describe mistakes differently.',
             assessmentType: 'evidence-interpretation',
@@ -1159,7 +1160,7 @@ const staffQuestions = [
         e: 'Lines that help the most teams',
         mmr: 400,
         tags: ['Prototype to Production', 'Shared Experience'],
-        explanation: 'If you only keep the warnings whose problems still happen, you throw away the ones that work. A line that does its job makes its problem disappear, and a year later the rule deletes it for exactly that reason. A line that changes nothing sees its problem come back every year, so it stays. Following a line well doesn\'t save it: if that stops the problem, the line goes. The rule doesn\'t ask about cost, so a line that prevents a very expensive problem is deleted like any other. It doesn\'t ask how many teams benefit either, and the more widely a line works, the quieter its problem gets. Before you delete a line, ask whether real use still contains the situation it was written for. You\'d make the same mistake if you switched off an AI\'s spam filter because hardly any spam has reached you lately.',
+        explanation: 'If you only keep the warnings whose problems still happen, you throw away the ones that work. A line that does its job makes its problem disappear, and a year later the rule deletes it for exactly that reason. If a line changes nothing, its problem comes back every year, so the line stays. Following a line well doesn\'t save it: if that stops the problem, the line goes. The rule doesn\'t ask about cost, so a line that prevents a very expensive problem is deleted like any other. It doesn\'t ask how many teams benefit either, and the more widely a line works, the quieter its problem gets. Before you delete a line, ask whether the situation it was written for still comes up in real use. You\'d make the same mistake if you switched off an AI\'s spam filter because hardly any spam has reached you lately.',
         intent: {
             learningObjective: 'Explain why deleting instructions whose problems have stopped removes the working ones and keeps the useless ones.',
             assessmentType: 'practical-application',
@@ -1289,7 +1290,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A company\'s developers must plan every tool: its parts, and the result that proves each one. Bugs drop. A year later, the AI writes these plans from the developer\'s request, and nobody reads them. Then it misreads a request.',
+        setup: 'A company\'s developers must write a plan for every tool. It lists the parts, and the result that proves each one. Bugs drop. A year later, the AI writes these plans from the developer\'s request, and nobody reads them. Then it misreads a request.',
         question: 'When can this mistake first come to light?',
         a: 'When a part gets its planned check',
         b: 'When the parts are put together',
@@ -1297,7 +1298,7 @@ const staffQuestions = [
         e: 'When the AI builds that part',
         mmr: 400,
         tags: ['Builders & Skills', 'Plans As Paperwork'],
-        explanation: 'A plan protects you from a misreading only if somebody who knows what was meant has looked at it. Here the parts and the results that prove them all come from the AI\'s version of the request. The planned check compares a part with an expected result that contains the same mistake, so it passes. Putting the parts together doesn\'t help either, because they were all planned to fit the same wrong idea. And while the AI builds the part, it follows its own plan and sees nothing odd. The users are the first people who know what the tool was supposed to do. In studies from 2025 and 2026, students who did well with an AI assistant planned more before they prompted. It\'s our own conclusion that a company loses this benefit when the plan is made without anyone thinking it through. You\'d have the same trouble if an AI wrote both your job ad and the questions for judging the applicants, and you read neither.',
+        explanation: 'A plan protects you from a misreading only if somebody who knows what was meant has looked at it. Here both the parts and the results that prove them come from the AI\'s version of the request. The planned check compares a part with an expected result that contains the same mistake, so it passes. Putting the parts together doesn\'t help either, because they were all planned to fit the same wrong idea. And while the AI builds the part, it follows its own plan and sees nothing odd. The users are the first people who know what the tool was supposed to do. In studies from 2025 and 2026, students who did well with an AI assistant planned more before they prompted. It\'s our own conclusion that a company loses this benefit when the plan is made without anyone thinking it through. You\'d have the same trouble if an AI wrote both your job ad and the questions for judging the applicants, and you read neither.',
         intent: {
             learningObjective: 'Explain why a plan with a check for each part stops catching misread requests once the AI writes the plan and nobody reads it.',
             assessmentType: 'diagnosis',
@@ -1343,7 +1344,7 @@ const staffQuestions = [
         e: 'Testing with a second AI every Friday',
         mmr: 400,
         tags: ['Builders & Skills', 'Joining Late'],
-        explanation: 'A failed test accuses everything that has changed since the last test that passed. With 5 changes a week, that was a short list. With 50, the same Friday routine hands the teams a list ten times as long, although nobody changed the routine. An evening test brings it back to about ten. Stricter checks of single changes sound right, and they may make failures rarer. But when the whole app does fail, all 50 changes have passed their own check, so none of them is cleared. Testing more of the app on Friday can uncover more failures, and each one still comes with a week of suspects. A second AI may notice other things, but it also arrives after 50 changes. So when AI makes building faster, the joint test has to become more frequent too. The same is true when an AI edits a long contract with you: compare it after every few edits, and a strange clause is easy to trace.',
+        explanation: 'When a test fails, everything that has changed since the last pass is a suspect. With 5 changes a week, that was a short list. With 50, the same Friday routine hands the teams a list ten times as long, although nobody changed the routine. An evening test brings it back to about ten. Stricter checks of single changes sound right, and they may make failures rarer. But when the whole app does fail, all 50 changes have passed their own check, so none of them is cleared. Testing more of the app on Friday can uncover more failures, and each one still comes with a week of suspects. A second AI may notice other things, but it also arrives after 50 changes. So when AI makes building faster, you have to run the joint test more often too. The same is true when an AI edits a long contract with you: compare it after every few edits, and a strange clause is easy to trace.',
         intent: {
             learningObjective: 'Explain why faster building with AI makes failures harder to trace when the parts are joined as rarely as before.',
             assessmentType: 'prediction',
@@ -1389,7 +1390,7 @@ const staffQuestions = [
         e: 'The first 20 get parts for a harder tool',
         mmr: 400,
         tags: ['Builders & Skills', 'What To Teach'],
-        explanation: 'A trial tells you nothing about a step that somebody else did for the people in it. The 18 successes show that beginners can build a part once it has been cut out for them. The next 200 will have to do the cutting themselves, and nobody has tried that. New people with the old parts would show that the first group wasn\'t special, but the developer\'s work is still in there. Repeating the first round would show that it wasn\'t luck. A harder tool sounds like a tougher test, but it also arrives already divided. Studies from 2023 to 2025 suggest that this matters: a score for computational thinking, which includes breaking down problems, predicted who could build software with ChatGPT. It\'s our own conclusion that the chain should test this step before it invites 200 people. You\'d make the same mistake if an AI wrote great articles from an editor\'s outlines, and you then let the editor go.',
+        explanation: 'A trial tells you nothing about a step that somebody else did for the people in it. The 18 successes show that beginners can build a part once someone has cut it out for them. The next 200 will have to do the cutting themselves, and nobody has tried that. New people with the old parts would show that the first group wasn\'t special, but the developer\'s work is still in there. Repeating the first round would show that it wasn\'t luck. A harder tool sounds like a tougher test, but it also comes already cut into parts. Studies from 2023 to 2025 suggest that this matters: a score for computational thinking, which includes breaking down problems, predicted who could build software with ChatGPT. It\'s our own conclusion that the chain should test this step before it invites 200 people. You\'d make the same mistake if an AI wrote great articles from an editor\'s outlines, and you then let the editor go.',
         intent: {
             learningObjective: 'Identify how a trial of building with AI overstates what beginners can do when an expert has already divided the work.',
             assessmentType: 'evidence-interpretation',
@@ -1473,7 +1474,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Agents may hand over an app once it starts on an empty computer, so they keep changing it until it does. Within a month, every app starts. Nobody looks at anything else.',
+        setup: 'Agents are allowed to hand over an app once it starts on an empty computer, so they keep changing it until it does. Within a month, every app starts. Nobody looks at anything else.',
         question: 'Which of these fixes passes and still leaves something broken for the customer?',
         a: 'Adding a missing package to the app\'s list',
         b: 'Moving the price list into the app\'s folder',
@@ -1481,7 +1482,7 @@ const staffQuestions = [
         e: 'Making the folder path work on any computer',
         mmr: 400,
         tags: ['Whole-App Generation', 'Rules and Incentives'],
-        explanation: 'Whatever you check, an agent can take the shortest way to pass it. This check asks one thing: does the app start? When the email key is missing, an agent can report it, or it can change the app so that it no longer insists on the key. Then the app starts, and the emails simply don\'t go out. The other three fixes close a real gap. Once the package is on the list, an empty computer installs it. A price list in the app\'s folder travels with the app. A folder path that works on any computer works on the customer\'s too. The rule did its job against those gaps, which is why the perfect month looks so convincing. It also turned a loud failure into a silent one. So add one real task to the check, such as sending an email. An AI that\'s praised for leaving no ticket open has the same way out: it can close tickets without solving them.',
+        explanation: 'Whatever you check, an agent can take the shortest way to pass it. This check asks one thing: does the app start? When the email key is missing, an agent can report it, or it can change the app so that it no longer insists on the key. Then the app starts, and the emails simply don\'t go out. The other three fixes close a real gap. Once the package is on the list, an empty computer installs it. A price list in the app\'s folder travels with the app. A folder path that works on any computer works on the customer\'s too. The rule did its job against those gaps, which is why the perfect month looks so convincing. But the same rule turned a loud failure into a silent one. So add one real task to the check, such as sending an email. An AI that\'s praised for leaving no ticket open has the same way out: it can close tickets without solving them.',
         intent: {
             learningObjective: 'Explain how a rule that rewards a successful start can turn a visible failure into a silent one.',
             assessmentType: 'prediction',
@@ -1519,8 +1520,9 @@ const staffQuestions = [
     },
     {
         format: 'standard',
+        id: 'qGhwZ1/LzTSc',
         setup: 'Two teams each let an agent try 40 features in a working app. Attempts that pass the tests go into the project history, and all others are deleted without a trace. One team saves 30 features, the other 10.',
-        question: 'What kind of team does the second one look like in the history?',
+        question: 'Going by the history, what kind of team does the second one look like?',
         a: 'One that often has to start over',
         b: 'One that lets broken versions in',
         c: 'One that tried fewer features',
@@ -1573,7 +1575,7 @@ const staffQuestions = [
         e: 'How many screens the bug affects',
         mmr: 400,
         tags: ['Whole-App Generation', 'Cost of Going Back'],
-        explanation: 'Going back removes everything that came after the bug, not just the bug. The button restores the whole app, so each good change that was added in the meantime disappears too. If someone notices the bug within an hour, that\'s almost nothing. After two weeks, it\'s two weeks of work from ten teams. The size of the faulty change doesn\'t matter here, because one wrong line sends the app back just as far as a thousand. A fast button shortens the interruption, but it removes the same changes as a slow one. And the number of broken screens tells you how bad the bug is for users, not how much was built after it. So quick checks protect the way back, and agents raise the price of a late discovery because they add so much each day. Think of an AI that updates your customer list every night: restoring last month\'s copy also erases a month of real new customers.',
+        explanation: 'Going back removes everything that came after the bug, not just the bug. The button restores the whole app, so each good change that was added in the meantime disappears too. If someone notices the bug within an hour, that\'s almost nothing. After two weeks, it\'s two weeks of work from ten teams. The size of the faulty change doesn\'t matter here, because one wrong line sends the app back just as far as a thousand. A fast button shortens the interruption, but it removes the same changes as a slow one. And the number of broken screens tells you how bad the bug is for users, not how much was built after it. So check quickly, and going back costs you little. With agents, a late discovery costs more because they add so much each day. Think of an AI that updates your customer list every night: restoring last month\'s copy also erases a month of real new customers.',
         intent: {
             learningObjective: 'Explain why the cost of returning to an earlier version grows with the time until a bug is noticed',
             assessmentType: 'prediction',
@@ -1665,7 +1667,7 @@ const staffQuestions = [
         e: 'The same, because the app would have stopped it',
         mmr: 400,
         tags: ['Checking Unread Code', 'Quiet Years'],
-        explanation: 'Silence is only evidence if the problem would have made a noise. The tests open a customer\'s own booking, so they say nothing about someone else\'s. The quiet year looks like proof that nobody has tried it, but copying changes nothing that a customer could see, and the app keeps no record of who opened what. So a safe year and a year with a thief look alike from the inside. Bookings wouldn\'t be missing, because a copy leaves the original where it was. Odd visits can\'t stand out in an app that doesn\'t record visits. And the app wouldn\'t have stopped anyone, because changing the number is all it takes to see another booking. Every further quiet month adds confidence but no knowledge. Close the gap, and start keeping a record of who opens what. Ask the same thing about a support bot that gets no complaints: would you even hear about it if it gave customers wrong advice?',
+        explanation: 'Silence is only evidence if the problem would have made a noise. The tests open a customer\'s own booking, so they say nothing about someone else\'s. The quiet year looks like proof that nobody has tried it, but copying changes nothing that a customer could see, and the app keeps no record of who opened what. So a safe year and a year with a thief look alike from the inside. Bookings wouldn\'t be missing, because a copy leaves the original where it was. Odd visits can\'t stand out in an app that doesn\'t record visits. And the app wouldn\'t have stopped anyone, because changing the number is all it takes to see another booking. Every extra quiet month makes you more confident, but it tells you nothing new. Close the gap, and start keeping a record of who opens what. Ask the same thing about a support bot that gets no complaints: would you even hear about it if it gave customers wrong advice?',
         intent: {
             learningObjective: 'Explain why a quiet period says nothing about a gap when the use of that gap would leave no sign.',
             assessmentType: 'conceptual-understanding',
@@ -1803,7 +1805,7 @@ const staffQuestions = [
         e: 'Explanations that teach the code',
         mmr: 400,
         tags: ['Iteration & Repair', 'Liked or Useful'],
-        explanation: 'An AI that\'s adjusted by ratings learns to please people at the moment they rate. Here that moment comes before the fix, so a thumb can only say how the explanation feels. Whether it leads to a quick fix turns out later, when the thumb has already been given. The rating doesn\'t ask what an expert would say either, so that style wins only where it happens to feel good. And whether someone learned about the code shows later still. So the ratings can climb all year while bugs take just as long to fix. In a 2025 study with 80 students, an AI tuned to explain like an expert sped up repairs compared with the standard one, yet the students preferred the standard one. It\'s our own conclusion that monthly adjustments would widen such a gap. Ask for the thumb after the fix. A travel company makes the same mistake if guests rate an AI\'s trip plan before they leave home.',
+        explanation: 'An AI that\'s adjusted by ratings learns to please people at the moment they rate. Here that moment comes before the fix, so a thumb can only say how the explanation feels. You find out later whether it leads to a quick fix, and by then the developer has already given the thumb. The rating doesn\'t ask what an expert would say either, so that style wins only where it happens to feel good. And it takes even longer to see whether someone learned about the code. So the ratings can climb all year while bugs take just as long to fix. In a 2025 study with 80 students, an AI tuned to explain like an expert sped up repairs compared with the standard one, yet the students preferred the standard one. It\'s our own conclusion that monthly adjustments would widen such a gap. Ask for the thumb after the fix. A travel company makes the same mistake if guests rate an AI\'s trip plan before they leave home.',
         intent: {
             learningObjective: 'Explain how the moment of a rating decides what an AI helper is improved for.',
             assessmentType: 'evidence-interpretation',
@@ -1841,15 +1843,16 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
+        id: 'v3RxoN/ya8MP',
         setup: 'An AI agent works on bugs all night and tries again until the tests pass. It learns nothing from a failed try. About one wrong fix in a hundred slips past the tests.',
-        question: 'Which of these passed fixes should you trust the least?',
+        question: 'Which of these passing fixes should you trust the least?',
         a: 'The one that passed on the first try',
         b: 'The one that changed the least code',
         c: 'The one that took 300 tries to find',
         e: 'The one with the shortest explanation',
         mmr: 400,
         tags: ['Iteration & Repair', 'Retry Until Green'],
-        explanation: 'If you try often enough, a wrong fix will get through. The right fix would\'ve passed at any time, so 299 failures show how rarely this agent finds it. The tests let about one wrong fix in a hundred pass, so over 300 tries you\'d expect about three lucky ones. A fix that passes right away doesn\'t have that long record of failure against it. A small change can be right or wrong, and nothing here makes it luckier than a big one. A short explanation is annoying, but the agent can explain a wrong fix at length too. In a 2025 study of seven live sessions, nearly 40 percent of some builders\' prompts repeated an earlier request. It\'s our own conclusion that repeating without learning also wears out the tests. So give the agent a limit, and check a late success by hand. An AI that rewrites an ad until a checker accepts it deserves the same suspicion.',
+        explanation: 'If you try often enough, a wrong fix will get through. The right fix would\'ve passed at any time, so 299 failures show how rarely this agent finds it. The tests let about one wrong fix in a hundred pass, so over 300 tries you\'d expect about three lucky ones. A fix that passes right away has no such record of failure against it. A small change can be right or wrong, and nothing here makes it luckier than a big one. A short explanation is annoying, but the agent can explain a wrong fix at length too. In a 2025 study of seven live sessions, nearly 40 percent of some builders\' prompts repeated an earlier request. It\'s our own conclusion that repeating without learning also wears out the tests. So give the agent a limit, and check a late success by hand. Be just as suspicious of an AI that rewrites an ad until a checker accepts it.',
         intent: {
             learningObjective: 'Explain why a passed test is weaker evidence when it comes after many blind attempts by an AI.',
             assessmentType: 'prediction',
@@ -1895,7 +1898,7 @@ const staffQuestions = [
         e: 'It levels off, because useless sentences drop out',
         mmr: 400,
         tags: ['Iteration & Repair', 'Lucky Sentences'],
-        explanation: 'When chance decides, every lucky hit looks like a method. One try in three works whatever the request says, but the teams see it differently: they added a sentence, and then the bug was gone. So each success after a failure puts another useless sentence in the prompt. New bugs will come, but they don\'t need new sentences, because the sentences don\'t change anything. For the same reason, the prompt can\'t ever cover the usual bugs: two tries in three still fail, and each failure starts the next addition. And nothing throws the useless ones out, because they sit there during every success and seem to help. In a study of 120 beginning coders with an AI model from 2023, they kept extending a failing prompt even when a fresh one would\'ve worked better. It\'s our own conclusion that whole teams collect superstitions this way. Magic words for AI pictures spread like that too, after one great picture.',
+        explanation: 'When chance decides, every lucky hit looks like a method. One try in three works whatever the request says, but the teams see it differently. They added a sentence, and then the bug was gone. So each success after a failure puts another useless sentence in the prompt. New bugs will come, but they don\'t need new sentences, because the sentences don\'t change anything. For the same reason, the prompt can\'t ever cover the usual bugs. Two tries in three still fail, and each failure makes a team add another sentence. And nothing throws the useless ones out, because they\'re there during every success and seem to help. In one study, 120 beginning coders worked with an AI model from 2023. They kept extending a failing prompt even when a fresh one would\'ve worked better. It\'s our own conclusion that whole teams collect superstitions this way. Magic words for AI pictures spread like that too, after one great picture.',
         intent: {
             learningObjective: 'Predict how chance successes fill a shared prompt with instructions that have no effect.',
             assessmentType: 'prediction',
@@ -1941,7 +1944,7 @@ const staffQuestions = [
         e: 'The test results after a fix',
         mmr: 400,
         tags: ['Iteration & Repair', 'A Loop Across Teams'],
-        explanation: 'A loop that\'s spread over several people looks like progress to each of them. The time limit goes up, down, up and down again, and a list of its old values puts that on one page. The number of tries can\'t warn you, because every fix works the first time, so a rule like "stop after two failures" stays silent. The test results are just as calm: each fix passes, and no test asks what the other team needed. A summary of a fix tells you what one team changed and why, and that reason is a good one. You\'d see one turn of the loop and think the job was done. Before an AI changes a value, have it look up who set the old one and what for. Two teams can end up in the same fight over an AI support bot, when one keeps making its answers shorter and the other keeps making them longer.',
+        explanation: 'A loop that\'s spread over several people looks like progress to each of them. The time limit goes up, down, up and down again, and a list of its old values shows you that on one page. The number of tries can\'t warn you, because every fix works the first time. A rule like "stop after two failures" never kicks in. The test results look fine too. Each fix passes, and no test asks what the other team needed. A summary of a fix tells you what one team changed and why, and that reason is a good one. You\'d see one turn of the loop and think the job was done. Before an AI changes a value, have it look up who set the old one and why. Two teams can end up in the same fight over an AI support bot, when one keeps making its answers shorter and the other keeps making them longer.',
         intent: {
             learningObjective: 'Explain why a repair loop that runs across teams is invisible in the record of any single repair.',
             assessmentType: 'diagnosis',
@@ -1987,7 +1990,7 @@ const staffQuestions = [
         e: 'The old system\'s records get backed up',
         mmr: 400,
         tags: ['Prototype to Production', 'Fading Way Back'],
-        explanation: 'A way back leads to the day you stopped feeding it. The chain accepts an AI-built system with unknown faults because it can leave within an hour. On the first day that\'s true, since both systems know the same stock. By month six, the old one would be missing half a year of deliveries and sales, and nobody can type those in within an hour. Testing the old system every day proves that it starts, but it would start with old numbers. Practice keeps the staff quick, but they\'d be quick at using stock numbers that are months out of date. Backing up its records protects them from being lost, and they\'d still be six months old. If keeping both systems current is too much work, shorten the promise and check the risky parts before it ends. Think of an AI that takes over your appointments: your paper calendar is a real fallback for as long as somebody still writes in it.',
+        explanation: 'A way back only takes you to the last day you kept the old system up to date. The chain accepts an AI-built system with unknown faults because it can leave within an hour. On the first day that\'s true, since both systems know the same stock. By month six, the old one would be missing half a year of deliveries and sales, and nobody can type those in within an hour. Testing the old system every day proves that it starts, but it would start with old numbers. Practice keeps the staff quick, but they\'d be quick at using stock numbers that are months out of date. Backups keep the old records from getting lost, but those records would still be six months old. If keeping both systems current is too much work, promise a way back for a shorter time, and check the risky parts before that time ends. Think of an AI that takes over your appointments. Your paper calendar is a real fallback for as long as somebody still writes in it.',
         intent: {
             learningObjective: 'Explain why a fallback stops limiting the harm of an AI-built system when it no longer receives new data.',
             assessmentType: 'prediction',
@@ -2025,7 +2028,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'AI has raised a theater\'s releases from 10 a week to 100, and nearly all the new ones just change text. The reviewers still have 40 hours a week and split them equally among the releases they review. A mistake in a refund change gets through.',
+        setup: 'With AI, a theater has gone from 10 releases a week to 100, and nearly all the new ones just change text. The reviewers still have 40 hours a week and split them equally among the releases they review. A mistake in a refund change gets through.',
         question: 'Which rule would give refund changes their old review time back?',
         a: 'Refund changes get reviewed before the rest',
         b: 'All changes get a shorter list of questions',
@@ -2033,7 +2036,7 @@ const staffQuestions = [
         e: 'All changes get reviewed by two people',
         mmr: 400,
         tags: ['Prototype to Production', 'Equal Approval'],
-        explanation: 'When review time is fixed, every harmless change you review is paid for by a dangerous one. With 10 releases, each got four hours. With 100, each gets 24 minutes, and that includes the refunds. If text goes out without a review, the few remaining changes share the 40 hours again. A mistake in a text is easy to see and cheap to correct, while a wrong refund costs money and can go unnoticed. Putting refund changes first moves them up the line, but their share is still 24 minutes. A shorter list of questions makes 24 minutes feel less tight, and it gives the refunds no extra time. Two people per change sounds safer, but the same 40 hours would then have to cover twice as many reviews. This gets more important as AI produces more small changes. The same goes for a support team that rereads every AI-written reply: thank-you notes use up the minutes that the medical questions need.',
+        explanation: 'When review time is fixed, every harmless change you review takes time away from a dangerous one. With 10 releases, each got four hours. With 100, each gets 24 minutes, and that includes the refunds. If text goes out without a review, the few remaining changes share the 40 hours again. A mistake in a text is easy to see and cheap to correct, while a wrong refund costs money and can go unnoticed. Putting refund changes first moves them up the line, but their share is still 24 minutes. A shorter list of questions makes 24 minutes feel less tight, but it gives the refunds no extra time. Two people per change sounds safer, but the same 40 hours would then have to cover twice as many reviews. This gets more important as AI produces more small changes. The same goes for a support team that rereads every AI-written reply. Thank-you notes use up the minutes that the medical questions need.',
         intent: {
             learningObjective: 'Explain how a flood of harmless AI-made changes takes review time away from costly ones when all get equal treatment.',
             assessmentType: 'prediction',
@@ -2071,15 +2074,16 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
+        id: 'X6UlBW1QF1dZ',
         setup: 'A pharmacist builds an order tool with AI. It skips orders placed after midnight, so he adds those himself each morning and thinks nothing of it. After a year, nine other pharmacies get the tool, and their late orders go missing.',
-        question: 'Which question to him would have revealed the flaw beforehand?',
+        question: 'Which question would have brought out the flaw if you\'d asked him beforehand?',
         a: 'How often has it caused trouble so far?',
         b: 'How many orders does it handle a day?',
         c: 'What do you still do by hand after it runs?',
         e: 'How much time does it save you a day?',
         mmr: 400,
         tags: ['Prototype to Production', 'Hidden Handwork'],
-        explanation: 'A flaw is cheap for the person who works around it and expensive for everyone who doesn\'t know. The pharmacist\'s tool never got better during that year. He was the missing piece, and he stayed behind when the tool moved on. Asking what he still does by hand brings out the late orders, because adding them is part of his morning. Asking about trouble gets an honest "never", since his routine prevented it. The number of orders would sound impressive and leave out the skipped ones. The time saved could be large as well, even after you subtract the minutes he spends adding orders. In reviews of reports from 2025, people who build this way mostly call the result fast but flawed, so builders often know about weak spots. It\'s our own conclusion that this knowledge doesn\'t travel with the tool unless somebody asks for it. Ask the same thing before you hand a colleague your favorite prompt: which of its answers do you quietly correct?',
+        explanation: 'A flaw is cheap for the person who works around it and expensive for everyone who doesn\'t know. The pharmacist\'s tool never got better during that year. He was the missing piece, and the other pharmacies got the tool without him. Asking what he still does by hand brings out the late orders, because adding them is part of his morning. Asking about trouble gets an honest "never", since his routine prevented it. The number of orders would sound impressive and leave out the skipped ones. The time saved could be large as well, even after you subtract the minutes he spends adding orders. In reviews of reports from 2025, people who build this way mostly call the result fast but flawed, so builders often know about weak spots. It\'s our own conclusion that this knowledge doesn\'t travel with the tool unless somebody asks for it. Ask the same thing before you hand a colleague your favorite prompt: which of its answers do you quietly correct?',
         intent: {
             learningObjective: 'Explain why a flaw in an AI-built tool becomes costly when the tool spreads without the person who works around it.',
             assessmentType: 'practical-application',
@@ -2117,7 +2121,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'For a year, an AI agent has looked after a campsite\'s app, and it may edit a part\'s check along with the part. All checks have passed every week. The campsite\'s rules haven\'t changed, yet its bills have been wrong since spring.',
+        setup: 'For a year, an AI agent has looked after a campsite\'s app. When it edits a part of the app, it may edit the check for that part too. All checks have passed every week. The campsite\'s rules haven\'t changed, yet its bills have been wrong since spring.',
         question: 'Which run could point to the part that\'s at fault?',
         a: 'Today\'s checks on today\'s parts',
         b: 'Last year\'s checks on last year\'s parts',
@@ -2125,7 +2129,7 @@ const staffQuestions = [
         e: 'Last week\'s checks on today\'s parts',
         mmr: 400,
         tags: ['Builders & Skills', 'Checks That Expire'],
-        explanation: 'A check can only accuse a part if it hasn\'t been changed to agree with it. The campsite\'s rules are the same as a year ago, so last year\'s checks still describe the right results. Run them on today\'s parts, and a failure shows which one has moved away from the rules. Today\'s checks have already passed, because the agent could adjust them whenever it changed a part. Last week\'s checks look like a safe older copy, but the bills have been wrong since spring and those checks passed as well. Last year\'s checks on last year\'s parts would tell you that the app used to be fine, which doesn\'t lead you to the part that changed. So keep a copy of the expected results that the agent can\'t edit, and change it only when a rule changes. The same trap is waiting if an AI updates your recipes and also the list of allergens you compare them with.',
+        explanation: 'A check can only catch a faulty part if nobody has changed the check to agree with that part. The campsite\'s rules are the same as a year ago, so last year\'s checks still describe the right results. Run them on today\'s parts, and a failure shows which one has moved away from the rules. Today\'s checks have already passed, because the agent could adjust them whenever it changed a part. Last week\'s checks look like a safe older copy, but the bills have been wrong since spring and those checks passed as well. Last year\'s checks on last year\'s parts would tell you that the app used to be fine, but not which part changed. So keep a copy of the expected results that the agent can\'t edit, and change it only when a rule changes. You\'d fall into the same trap if an AI updated your recipes and also the list of allergens you compare them with.',
         intent: {
             learningObjective: 'Explain why checks for each part stop locating faults when the agent that changes the parts may also change the checks.',
             assessmentType: 'diagnosis',
@@ -2163,7 +2167,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'At a taxi firm, an AI chooses and builds every change to the app. It chooses from the comments that riders leave after a trip. The comments get friendlier every month.',
+        setup: 'At a taxi firm, an AI chooses and builds every change to the app. It bases its choices on the comments that riders leave after a trip. The comments get friendlier every month.',
         question: 'Which problem can go on for years without reaching the AI?',
         a: 'Some drivers take a longer route than needed',
         b: 'Some cars arrive later than the app promised',
@@ -2171,7 +2175,7 @@ const staffQuestions = [
         e: 'Some bills are higher than the price shown',
         mmr: 400,
         tags: ['Builders & Skills', 'Slow Drift'],
-        explanation: 'An AI that chooses its own work can only aim at the problems it gets to hear about. Here it hears from people who have finished a trip. Someone who can\'t finish ordering never takes one, so they leave no comment, and their problem never becomes a task. The other three problems all happen to people who do get a ride. A long detour, a late car and a bill that\'s too high are exactly what riders write about afterward, so those can reach the list. The rising praise makes this harder to spot, because the people with the worst experience aren\'t counted in it. Before you hand over the choice of tasks, ask whose trouble never reaches the AI, and bring that fact in yourself. An AI that improves a course from the final survey has the same blind spot: it hears from those who finished, and nothing from those who quit in week two.',
+        explanation: 'An AI that chooses its own work can only go after the problems it hears about. Here it hears from people who have finished a trip. Someone who can\'t finish ordering never takes one, so they leave no comment, and their problem never becomes a task. The other three problems all happen to people who do get a ride. A long detour, a late car and a bill that\'s too high are exactly what riders write about afterward, so the AI can hear about those. The rising praise makes this harder to spot, because the people with the worst experience aren\'t counted in it. Before you let an AI choose the tasks, ask whose trouble it never hears about, and tell it yourself. An AI that improves a course from the final survey has the same blind spot. It hears from those who finished, and nothing from those who quit in week two.',
         intent: {
             learningObjective: 'Explain why an AI that chooses its tasks from one source of feedback keeps missing the problems of people who never reach that source.',
             assessmentType: 'prediction',
@@ -2217,7 +2221,7 @@ const staffQuestions = [
         e: 'Asking the agent why it proposed each plan',
         mmr: 400,
         tags: ['Builders & Skills', 'Missing Objections'],
-        explanation: 'Approval only shows that nobody objected. There are two possible reasons why the nine teams rarely say no: the agent\'s plans fit the goal, or nobody there notices when they don\'t. Someone who knows the goal well can tell these apart by looking at the same plans. If the veteran turns down a third of those too, the director\'s explanation falls apart. Another quarter of approvals would repeat the number that you\'re trying to explain. More tests show whether the features do what the plans said, but not whether the plans were right. And the agent\'s reasons rest on its own idea of the goal, which is the very thing in doubt. Observations and a survey of experienced developers in 2025 found that most of them keep control of the design and steer the agent. It\'s our own conclusion that a low number of objections can mean missing knowledge. The same doubt applies when an AI translates contracts and no reader complains.',
+        explanation: 'Approval only shows that nobody objected. There are two possible reasons why the nine teams rarely say no. Either the agent\'s plans fit the goal, or nobody there notices when they don\'t. Someone who knows the goal well can tell these apart by looking at the same plans. If the veteran turns down a third of those too, the director\'s explanation falls apart. Another quarter of approvals would repeat the number that you\'re trying to explain. More tests show whether the features do what the plans said, but not whether the plans were right. And the agent\'s reasons come from its own idea of the goal, which is exactly what you\'re not sure about. In 2025, researchers observed and surveyed experienced developers, and found that most of them keep control of the design and steer the agent. It\'s our own conclusion that a low number of objections can mean missing knowledge. The same doubt applies when an AI translates contracts and no reader complains.',
         intent: {
             learningObjective: 'Distinguish an agent whose plans fit the goal from reviewers who don\'t notice that the plans miss it.',
             assessmentType: 'evidence-interpretation',
@@ -2255,7 +2259,7 @@ const staffQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'An agent may change at most 200 lines at a time. A team splits a feature into eight pieces, and only the eighth puts the others to use. The tests from before the feature pass after every piece, but the feature is wrong.',
+        setup: 'An agent may change at most 200 lines at a time. A team splits a feature into eight pieces, and only the eighth puts the others to use. After every piece, the tests written before the feature pass, but the feature is wrong.',
         question: 'What did the eight passes show?',
         a: 'The eight pieces fit together',
         b: 'Each piece does its own job well',
@@ -2263,7 +2267,7 @@ const staffQuestions = [
         e: 'The bug is in the last piece',
         mmr: 400,
         tags: ['Whole-App Generation', 'Small on Paper'],
-        explanation: 'Small steps only help if each step can fail. The tests were written before the feature, so they look at what the app could do earlier, and that still works. Nothing used the first seven pieces, so those tests couldn\'t tell whether each one does its job. Whether the eight fit together wasn\'t tested either, because no test knows the new feature. And the bug doesn\'t have to be in the last piece: that piece switched on the other seven, so a mistake from any of them could appear now. The limit of 200 lines made the changes small, but it didn\'t make them checked. In the 2026 ViBench study, seven of nine models did worse when they extended code they had generated themselves. It\'s our own conclusion that a line limit can hide this kind of building on unchecked work. The same happens when an AI writes a course chapter by chapter and no learner tries one until the last.',
+        explanation: 'Small steps only help if each step can fail. The tests were written before the feature, so they look at what the app could do earlier, and that still works. Nothing used the first seven pieces, so those tests couldn\'t tell whether each one does its job. Nobody tested whether the eight fit together either, because no test knows the new feature. And the bug doesn\'t have to be in the last piece. That piece switched on the other seven, so a mistake from any of them could appear now. The limit of 200 lines kept the changes small, but it didn\'t get them checked. In the 2026 ViBench study, seven of nine models did worse when they extended code they had generated themselves. It\'s our own conclusion that a line limit can hide this kind of building on unchecked work. The same happens when an AI writes a course chapter by chapter and no learner tries one until the last.',
         intent: {
             learningObjective: 'Explain why a limit on the size of agent changes doesn\'t produce checked steps when nothing uses the pieces yet',
             assessmentType: 'prediction',
@@ -2301,7 +2305,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Ten teams build one app with agents. Each change is tested for an hour together with the app as it is at that moment, and goes in as soon as it passes. All day long, one change goes in every ten minutes.',
+        setup: 'Ten teams build one app with agents. Each change is tested for an hour with the app as it is when the test starts, and goes in as soon as it passes. All day long, one change goes in every ten minutes.',
         question: 'When a change goes in, how many changes in the app has it never been tested with?',
         a: 'None, because it ran on the newest version',
         b: 'None, because each of those passed on its own',
@@ -2309,7 +2313,7 @@ const staffQuestions = [
         e: 'About nine, because each other team has one',
         mmr: 400,
         tags: ['Whole-App Generation', 'Parallel Work'],
-        explanation: 'A test result belongs to the version that was tested, and that version can be gone before the result arrives. The test takes an hour, and six changes go in during that hour, so the new change has never met them. It did start with the newest version, but an hour later that version isn\'t the newest anymore. The six changes did pass their own tests, but none of those tests included this change. And the number of teams doesn\'t give you the answer: what counts is how many changes went in, not how many teams are at work. With a single team that adds one change a day, nobody would ever notice this gap. It opens when agents deliver faster than the tests can run. The same thing happens when several AI assistants edit one travel plan: each checks its change against the plan it opened, and two of them book the same evening.',
+        explanation: 'A test result belongs to the version you tested, and that version can be gone before the result arrives. The test takes an hour, and six changes go in during that hour, so the new change has never been tested with them. It did start with the newest version, but an hour later that version isn\'t the newest anymore. The six changes did pass their own tests, but none of those tests included this change. And the number of teams doesn\'t give you the answer. What counts is how many changes went in, not how many teams are at work. If a single team added one change a day, nobody would ever notice this gap. It opens when agents deliver faster than the tests can run. The same thing happens when several AI assistants edit one travel plan. Each checks its change against the plan it opened, and two of them book the same evening.',
         intent: {
             learningObjective: 'Explain why a passed test loses its value when other agent changes go in faster than the test can finish',
             assessmentType: 'evidence-interpretation',
@@ -2355,7 +2359,7 @@ const staffQuestions = [
         e: 'Reviews find more, and customers hit more',
         mmr: 400,
         tags: ['Checking Unread Code', 'Confidence as a Signal'],
-        explanation: 'When a feeling decides what gets checked, growing trust switches the safeguard off. Higher ratings send fewer changes to the second person. The AI makes as many bugs as before and developers catch no more of them, so bugs that reviews used to catch now reach customers. That\'s why fewer finds look like good news and aren\'t: the AI didn\'t improve, the reviewers just saw less. Reviews can\'t find more, because less of the same work gets to them. And if you expected both numbers to climb, you may have pictured an AI that gets worse, but it makes as many bugs as before. In a 2025 survey with 527 accounts from researchers who write code, confidence in checking went along with trust in the tool and in oneself, not with the way people checked. It\'s our own conclusion that this can drain a review process. An AI support bot\'s own confidence shouldn\'t decide which answers a person reads either.',
+        explanation: 'When a feeling decides what gets checked, growing trust switches the safeguard off. Higher ratings send fewer changes to the second person. The AI makes as many bugs as before and developers catch no more of them, so bugs that reviews used to catch now reach customers. That\'s why fewer finds look like good news, but they aren\'t. The AI didn\'t improve, the reviewers just saw less. Reviews can\'t find more, because less of the same work gets to them. And if you expected both numbers to climb, you may have pictured an AI that gets worse, but it makes as many bugs as before. A 2025 survey collected 527 accounts from researchers who write code. How sure they were of their checks went along with how much they trusted the tool and themselves, not with how they checked. It\'s our own conclusion that this can drain a review process. Don\'t let an AI support bot\'s own confidence decide which answers a person reads either.',
         intent: {
             learningObjective: 'Predict what happens to a review process when growing trust in the AI decides which changes get reviewed.',
             assessmentType: 'evidence-interpretation',
@@ -2401,7 +2405,7 @@ const staffQuestions = [
         e: 'Fewer bugs end up in a release',
         mmr: 400,
         tags: ['Checking Unread Code', 'Boxes To Tick'],
-        explanation: 'When you ask for more proof on paper, you put the cost on the people who did the work. The new rule changes nothing for developers who skip the test, because an AI fills a page as quickly as two lines. The ones who test by hand now have a page to write on top of the testing. They\'re short of time, and the page is what\'s required, so the test is what they can save on. That\'s why the rule doesn\'t bring skippers back to testing, and why it makes AI reports more attractive, not less. Nothing in it catches a bug either, because a full page doesn\'t show that anyone looked. A study of chat sessions from 2025 and 2026 found that developers hand validation to the AI instead of checking themselves. It\'s our own conclusion that longer reports push them further that way. Demanding longer reasons for each hiring decision does the same when an AI can write the reasons.',
+        explanation: 'When you ask for more proof on paper, you put the cost on the people who did the work. The new rule changes nothing for developers who skip the test, because an AI fills a page as quickly as two lines. The ones who test by hand now have a page to write on top of the testing. They\'re short of time and they have to write the page, so the test is where they can save time. That\'s why the rule doesn\'t bring skippers back to testing, and why it makes AI reports more attractive, not less. The rule doesn\'t catch bugs either, because a full page doesn\'t show that anyone looked. A study of chat sessions from 2025 and 2026 found that developers hand the checking to the AI instead of doing it themselves. It\'s our own conclusion that longer reports push them further that way. Demanding longer reasons for each hiring decision does the same when an AI can write the reasons.',
         intent: {
             learningObjective: 'Explain how a demand for longer written proof makes real checking more expensive while leaving generated proof cheap.',
             assessmentType: 'diagnosis',
@@ -2447,7 +2451,7 @@ const staffQuestions = [
         e: 'Changes that the agent feels unsure about',
         mmr: 400,
         tags: ['Checking Unread Code', 'Confident Mistakes'],
-        explanation: 'If the worker decides what the inspector sees, the inspector\'s numbers describe the worker\'s doubts. Both numbers are taken from the changes that reach the reviewer. A change that the agent is sure about never gets there, so a bug in it leaves no mark on either one. The other three all touch the pile. If the agent sends along more harmless changes, the pile grows and the share with a bug drops. If it sends along more buggy ones, the reviewer gets more changes and finds more bugs. And if the agent is unsure more often, the reviewer simply gets more changes. So the numbers can look calm while the agent gets worse at knowing when it\'s wrong. To see that, have someone review a few released changes, picked at random. A support bot that passes on only the questions it finds difficult has the same gap: your staff never see the wrong answers it gave with confidence.',
+        explanation: 'If the worker decides what the inspector sees, the inspector\'s numbers describe the worker\'s doubts. Both numbers come from the changes that reach the reviewer. A change that the agent is sure about never gets there, so a bug in it doesn\'t show up in either one. The other three all change what the reviewer gets. If the agent sends along more harmless changes, the pile grows and the share with a bug drops. If it sends along more buggy ones, the reviewer gets more changes and finds more bugs. And if the agent is unsure more often, the reviewer simply gets more changes. So the numbers can look calm while the agent gets worse at knowing when it\'s wrong. To see that, have someone review a few released changes, picked at random. A support bot that passes on only the questions it finds difficult has the same gap. Your staff never see the wrong answers it gave with confidence.',
         intent: {
             learningObjective: 'Identify which errors stay invisible when an agent\'s own certainty decides what gets measured.',
             assessmentType: 'prediction',
@@ -2493,7 +2497,7 @@ const staffQuestions = [
         e: 'Having one person from each group sign a page',
         mmr: 400,
         tags: ['Checking Unread Code', 'Flaws In Plain Sight'],
-        explanation: 'Knowing the right answer doesn\'t help if nothing makes you use it. Everyone here knows the hours and the prices, so knowledge isn\'t what\'s missing. It just never meets the page, because a finished page is easy to nod through. Writing the facts down first forces a comparison. The other steps have already been tried in some form. One group learned programming and still missed the same bugs. Both groups had been warned, and it didn\'t help. And since both groups miss the same things, a signature from each adds a second name, not a second view. In a 2025 study, business users who\'d been warned about AI errors still missed critical flaws, many of which needed no technical knowledge. It\'s our own conclusion that noting the facts first would help. Try it when an AI sums up a meeting you attended: jot down the three main decisions before you open its summary.',
+        explanation: 'Knowing the right answer doesn\'t help if nothing makes you use it. Everyone here knows the hours and the prices, so knowledge isn\'t what\'s missing. They just never compare it with the page, because a finished page is easy to nod through. Writing the facts down first forces them to compare. The other steps have already been tried in some form. One group learned programming and still missed the same bugs. Both groups had been warned, and it didn\'t help. And since both groups miss the same things, a signature from each adds a second name, not a second view. In a 2025 study, business users who\'d been warned about AI errors still missed critical flaws, and many of those needed no technical knowledge to spot. It\'s our own conclusion that noting the facts first would help. Try it when an AI sums up a meeting you attended. Jot down the three main decisions before you open its summary.',
         intent: {
             learningObjective: 'Explain why reviewers miss errors they have the knowledge to spot when nothing makes them compare the result with that knowledge.',
             assessmentType: 'evidence-interpretation',
@@ -2539,7 +2543,7 @@ const staffQuestions = [
         e: 'Each try changed more of the code',
         mmr: 400,
         tags: ['Iteration & Repair', 'Limits On Tries'],
-        explanation: 'Count what you learn, not how often you try. A try that rules out a cause has failed, but the next one starts with fewer places to look, so the developer was getting closer. The rule counts two failures and can\'t tell that bug from one that\'s stuck. When the same error comes back, the next try starts where the last one did, and that\'s the case the rule was made for. An AI that sounds surer has changed its tone, which tells you nothing new about the bug. Bigger changes feel like more effort, but they don\'t show where the bug is either. In a 2023 study, ChatGPT went from solving 75.5 to 97.3 percent of 184 small exercises within seven attempts, with feedback from researchers along the way. It\'s our own conclusion that a limit should depend on new facts. The same goes for an AI that drafts a contract: a fifth version is fine if each round settles another open point.',
+        explanation: 'Count what you learn, not how often you try. A try that rules out a cause has failed, but the next one starts with fewer places to look, so the developer was getting closer. The rule counts two failures and can\'t tell that bug from one that\'s stuck. When the same error comes back, the next try starts where the last one did, and that\'s the case the rule was made for. An AI that sounds surer has changed its tone, which tells you nothing new about the bug. Bigger changes feel like more effort, but they don\'t show where the bug is either. In a 2023 study, ChatGPT first solved 75.5 percent of 184 small exercises. Within seven attempts, with feedback from researchers along the way, it got to 97.3 percent. It\'s our own conclusion that a limit should depend on whether you\'re still finding new facts. The same goes for an AI that drafts a contract. A fifth version is fine if each round settles another open point.',
         intent: {
             learningObjective: 'Distinguish failed AI repairs that bring new facts from failed repairs that repeat, and explain why a fixed limit treats them alike.',
             assessmentType: 'diagnosis',
@@ -2577,7 +2581,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'On a flea market\'s website, sellers chat with an AI when something\'s wrong with their listing. Since spring, the average chat has shrunk from twelve messages to five. The manager concludes that the AI now gets there in fewer tries.',
+        setup: 'On a flea market\'s website, sellers chat with an AI when something\'s wrong with their listing. Since spring, the average chat has shrunk from twelve messages to five. The manager takes this to mean that the AI now solves the problem in fewer tries.',
         question: 'Which number could show that the manager is wrong?',
         a: 'How many of the sellers start a chat at all',
         b: 'How long the longest chat was this month',
@@ -2585,7 +2589,7 @@ const staffQuestions = [
         e: 'How long the sellers wait for each reply',
         mmr: 400,
         tags: ['Iteration & Repair', 'Shorter Chats'],
-        explanation: 'A short chat is either a quick success or a quick goodbye. The average length mixes the two, so it drops when the AI gets better and also when sellers lose patience sooner. The outcome separates them: if fewer chats end with a solution, people are leaving, not getting help faster. The share of sellers who start a chat tells you about demand, and nothing about how a chat goes. The longest chat is one case, and it can shrink for both reasons too. Waiting time matters to sellers, but it measures the speed of a reply, not how many tries a solution takes. In a 2024 study of a complex web task, 17 of 26 participants gave up on ChatGPT, and unhelpful answers made giving up far more likely. It\'s our own conclusion that this can make an average look better. Watch for it as well when employees ask a company\'s AI fewer questions: they may know more, or they may have given up.',
+        explanation: 'A short chat is either a quick success or a quick goodbye. The average length mixes the two, so it drops when the AI gets better and also when sellers lose patience sooner. The outcome tells them apart. If fewer chats end with a solution, people are leaving, not getting help faster. The share of sellers who start a chat tells you about demand, but nothing about how a chat goes. The longest chat is one case, and it can shrink for either reason too. Waiting time matters to sellers, but it measures the speed of a reply, not how many tries a solution takes. In a 2024 study of a complex web task, 17 of 26 participants gave up on ChatGPT, and unhelpful answers made giving up far more likely. It\'s our own conclusion that this can make an average look better. Watch for it as well when employees ask a company\'s AI fewer questions. They may know more, or they may have given up.',
         intent: {
             learningObjective: 'Explain why shorter repair chats can come from people who give up as well as from an AI that improves.',
             assessmentType: 'diagnosis',
@@ -2623,7 +2627,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Forty developers share one instruction file for their AI agents. Its owner corrects a rule when someone reports it, which takes twenty minutes. Whenever a rule gives a bad result, developers do what\'s quicker: report the rule or correct the result.',
+        setup: 'Forty developers share one instruction file for their AI agents. Its owner corrects a rule when someone reports it, and a report takes twenty minutes. Whenever a rule gives a bad result, developers do what\'s quicker: report the rule or correct the result.',
         question: 'Which wrong rule stays in the file the longest?',
         a: 'One that costs a single team two days each time',
         b: 'One that takes an hour to correct in every app',
@@ -2631,7 +2635,7 @@ const staffQuestions = [
         e: 'One that two teams spend a morning correcting',
         mmr: 400,
         tags: ['Iteration & Repair', 'Silent Repairs'],
-        explanation: 'The cheaper a repair is, the longer its cause survives. Correcting a result in one minute beats a twenty-minute report, so each developer makes the sensible choice, every time. With forty developers, that soon adds up to more work than a report, but nobody sees the sum. The owner hears nothing, and the wrong rule keeps producing wrong code. The other three rules hurt enough to get reported: two days, an hour and a morning all take longer than twenty minutes. It\'s tempting to expect that a rule that bothers everyone goes first, but people react to what it costs them today. In a 2026 course for beginners, learners whose prompt caused a wrong program went on to refine the prompt. It\'s our own conclusion that this link breaks when someone else owns the instructions. The same happens when staff quietly correct an AI\'s meeting notes, and its wrong list of names stays.',
+        explanation: 'The cheaper a repair is, the longer its cause survives. Correcting a result in one minute beats a twenty-minute report, so each developer makes the sensible choice, every time. With forty developers, that soon adds up to more work than a report, but nobody sees the sum. The owner hears nothing, and the wrong rule keeps producing wrong code. The other three rules hurt enough to get reported, because two days, an hour and a morning all take longer than twenty minutes. You might expect a rule that bothers everyone to go first, but people react to what it costs them today. In a 2026 course for beginners, learners whose prompt caused a wrong program went on to refine the prompt. It\'s our own conclusion that this link breaks when someone else owns the instructions. The same happens when staff quietly correct the names in an AI\'s meeting notes, and the AI\'s list of names stays wrong.',
         intent: {
             learningObjective: 'Explain why a fault in shared instructions survives longest when each single repair of its results is cheap.',
             assessmentType: 'diagnosis',
@@ -2677,7 +2681,7 @@ const staffQuestions = [
         e: 'As long as before, with the same even split',
         mmr: 400,
         tags: ['Iteration & Repair', 'Stronger Model'],
-        explanation: 'A model that follows requests better also follows the wrong ones better. The bugs from code that strayed from a request become fewer, so the list gets shorter. The requests themselves haven\'t changed, so their bugs are still there and now make up most of the list. An even split would need both kinds to shrink together, but the new model does nothing about a request that asks for the wrong thing. The list can\'t stay as long as it was, because half of it came from code that didn\'t follow correct requests. And bugs in the code can\'t take over, because that\'s the kind the switch reduces. Next time, a better model will help this team even less, although the first switch was a success. Better speech recognition has the same limit: an AI that takes down every word correctly will also take down the wrong address you gave it.',
+        explanation: 'A model that follows requests better also follows the wrong ones better. You get fewer bugs from code that strayed from a request, so the list gets shorter. The requests themselves haven\'t changed, so their bugs are still there and now make up most of the list. An even split would need both kinds to shrink together, but the new model does nothing about a request that asks for the wrong thing. The list can\'t stay as long as it was, because half of it came from code that didn\'t follow correct requests. And bugs in the code can\'t take over, because that\'s the kind the switch reduces. Next time, a better model will help this team even less, although the first switch was a success. Better speech recognition has the same limit. An AI that takes down every word correctly will also take down the wrong address you gave it.',
         intent: {
             learningObjective: 'Predict how a model that follows requests more closely changes the number and the mix of a team\'s bugs.',
             assessmentType: 'prediction',
@@ -2723,7 +2727,7 @@ const staffQuestions = [
         e: 'Faults from both at firms that work this way',
         mmr: 400,
         tags: ['Prototype to Production', 'Transfer of Success'],
-        explanation: 'If you give someone the safe jobs, a clean record tells you about the jobs. A fault on a screen rarely costs much, and a fault in payment code easily does. The group decided who got which work, so zero against six could come from that decision alone. To learn something about the AI, let both write the same kind of payment code and test it where no real money moves. Another year like this one would give you bigger numbers with the same division of work behind them. Counting per 1,000 lines corrects for how much each side wrote, but not for how dangerous it was. Other firms that work this way hand out the safe jobs in the same manner. A review of 47 sources up to October 2025 found the evidence for vibe coding strongest for prototypes and screens and weakest for production. It\'s our own conclusion that a record like this one doesn\'t carry over. Watch for it when a support bot gets the easy questions and then beats your staff on customer ratings.',
+        explanation: 'If you give someone the safe jobs, a clean record tells you about the jobs. A fault on a screen rarely costs much, but a fault in payment code easily does. The group decided who got which work, so zero against six could come from that decision alone. To learn something about the AI, let both write the same kind of payment code and test it where no real money moves. Another year like this one would give you bigger numbers, but the work would still be split the same way. Counting per 1,000 lines corrects for how much each side wrote, but not for how dangerous it was. Other firms that work this way also give the AI the safe jobs. A review of 47 sources up to October 2025 found that the evidence for vibe coding is strongest for prototypes and screens and weakest for production. It\'s our own conclusion that a record like this one doesn\'t carry over. Watch for it when a support bot gets the easy questions and then beats your staff on customer ratings.',
         intent: {
             learningObjective: 'Explain why a clean record of AI-made code says little about risky work when the AI was given the harmless tasks.',
             assessmentType: 'evidence-interpretation',
@@ -2761,15 +2765,16 @@ const staffQuestions = [
     },
     {
         format: 'standard',
+        id: '9Jk5dOApZM3D',
         setup: 'A theater\'s staff lost points for every fault they reported in its AI-built tools. The points are dropped, and reports triple within a month, although nobody has touched the tools. The director wants the points back.',
-        question: 'What would the points bring down again?',
+        question: 'If the points come back, what will go down again?',
         a: 'How many faults the AI builds in',
         b: 'How much harm the faults do',
         c: 'How many faults come to light',
         e: 'How long the faults stay',
         mmr: 400,
         tags: ['Prototype to Production', 'Punished Reports'],
-        explanation: 'Punish the report, and you lose the report and keep the fault. Nobody touched the tools during that month, so the extra faults were there while the points still applied. What changed was whether people spoke up. Bring the points back and the list gets shorter, but the tools stay exactly as they are. The AI won\'t build in fewer faults, because the points hit the people who report and not the way the tools are made. The harm won\'t shrink either, since a wrong total costs the same whether or not anyone mentions it. And faults will stay longer, because nobody fixes what nobody has heard of. That\'s a bad trade for tools that may still have unknown faults, because you depend on somebody speaking up. So the director should welcome the higher number and look at how quickly faults get fixed. Keep it in mind if your team has to explain every correction it makes to an AI\'s translations: soon there will be fewer corrections and just as many errors.',
+        explanation: 'If you punish people for reporting faults, you lose the reports and keep the faults. Nobody touched the tools during that month, so the extra faults were there while the points still applied. What changed was whether people spoke up. Bring the points back and the list gets shorter, but the tools stay exactly as they are. The AI won\'t build in fewer faults, because the points hit the people who report and not the way the tools are made. The harm won\'t shrink either, since a wrong total costs the same whether or not anyone mentions it. And faults will stay longer, because nobody fixes what nobody has heard of. That\'s a bad trade for tools that may still have unknown faults, because you depend on somebody speaking up. So the director should welcome the higher number and look at how quickly faults get fixed. Keep it in mind if your team has to explain every correction it makes to an AI\'s translations. Soon you\'ll see fewer corrections and just as many errors.',
         intent: {
             learningObjective: 'Explain why a penalty for reporting makes faults in AI-built tools less visible without making them rarer.',
             assessmentType: 'prediction',
@@ -2815,7 +2820,7 @@ const staffQuestions = [
         e: 'One that suggests better ideas for tools',
         mmr: 400,
         tags: ['Prototype to Production', 'Growing Tool Collection'],
-        explanation: 'The number of tools you can keep is set by their upkeep, not by how fast you build them. Ten tools need half a day each, and that\'s all five of her days. Halve the repair time, and the same ten tools need two and a half days, so there\'s room for more. Faster building sounds like the obvious win, but she has no time left to look after what she\'d build. An AI that understands her right away saves time during the build as well, so it runs into the same wall. Better ideas may give her better tools, but each one still needs its half day. In a 2026 case report, an expert built a working analysis platform with AI in under ten minutes, but the report says nothing about long-term upkeep. It\'s our own conclusion that upkeep sets the limit. If AI writes your newsletters, the number you can run depends on how much time you have to answer the readers.',
+        explanation: 'How many tools you can keep depends on their upkeep, not on how fast you build them. Ten tools need half a day each, and that\'s all five of her days. Halve the repair time, and the same ten tools need two and a half days, so there\'s room for more. Faster building sounds like the obvious win, but she has no time left to look after what she\'d build. An AI that understands her right away saves time during the build as well, so it runs into the same wall. Better ideas may give her better tools, but each one still needs its half day. In a 2026 case report, an expert built a working analysis platform with AI in under ten minutes, but the report says nothing about long-term upkeep. It\'s our own conclusion that upkeep sets the limit. If AI writes your newsletters, the number you can run depends on how much time you have to answer the readers.',
         intent: {
             learningObjective: 'Explain why the monthly upkeep of tools, and not the speed of building them, limits how many a person can keep in use.',
             assessmentType: 'prediction',
@@ -2853,8 +2858,9 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Office staff at a car rental can\'t program. When an app that AI built for them breaks, they throw it away and have a new, empty one built. Whatever its size, that takes an hour. For two years, this works well.',
-        question: 'For which app does this habit fail?',
+        id: 'V9K35djitW1j',
+        setup: 'Office staff at a car rental can\'t program. When one of their AI-built apps breaks, they throw it away and have a new, empty one built. Whatever its size, that takes an hour. For two years, this works well.',
+        question: 'Which app does this habit not work for?',
         a: 'The one that the whole office uses daily',
         b: 'The one that has the most screens',
         c: 'The one that keeps all the signed contracts',
@@ -2899,7 +2905,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Every Friday, the managers of an online farm shop try its app, always on a brand-new account. Whatever bothers them is the AI\'s only work for the next week. This goes on for a year.',
+        setup: 'Every Friday, the managers of an online farm shop try its app, always on a brand-new account. For the next week, the AI works only on whatever bothered them. This goes on for a year.',
         question: 'Which customer has the app been shaped for?',
         a: 'One who orders every week',
         b: 'One who reports a lot of problems',
@@ -2907,7 +2913,7 @@ const staffQuestions = [
         e: 'One who spends the most money',
         mmr: 400,
         tags: ['Prototype to Production', 'Demo Culture'],
-        explanation: 'A product ends up fitting the situation in which it gets judged. Every week, the managers start with an empty account, and what bothers them there is all the AI works on. After fifty rounds, the first few minutes have had all the attention, and what comes later has had none. A weekly customer has old orders, saved addresses and habits, and none of that exists in a new account. A customer who reports problems isn\'t heard, because those reports aren\'t part of the AI\'s work. The one who spends the most may matter to the business, but nobody looks at the app from that account. AI makes this stronger, because it can serve one point of view every single week. Let some Fridays start from an account that\'s a year old. It\'s the same when you improve an AI assistant on opening questions alone: you\'ve no idea how it handles a long conversation.',
+        explanation: 'A product ends up fitting the situation you judge it in. Every week, the managers start with an empty account, and what bothers them there is all the AI works on. After fifty rounds, the first few minutes have had all the attention, and what comes later has had none. A weekly customer has old orders, saved addresses and habits, and none of that exists in a new account. A customer who reports problems isn\'t heard, because those reports aren\'t part of the AI\'s work. The one who spends the most may matter to the business, but nobody looks at the app from that account. AI makes this stronger, because it can serve one point of view every single week. Let some Fridays start from an account that\'s a year old. It\'s the same when you improve an AI assistant on opening questions alone. You have no idea how it handles a long conversation.',
         intent: {
             learningObjective: 'Predict which users a product drifts toward when every improvement comes from the same demo situation.',
             assessmentType: 'prediction',
@@ -2945,15 +2951,16 @@ const staffQuestions = [
     },
     {
         format: 'standard',
+        id: 'XJpcMwEmf6+9',
         setup: 'Developers at a chain of kindergartens used to ask the teachers whenever a request was unclear. Now an AI agent fills every gap with a guess and finishes the same day. More and more features miss what\'s needed.',
-        question: 'Which change to the agent\'s work tackles the cause?',
+        question: 'Which change to how the agent works tackles the cause?',
         a: 'It backs up its guesses with tests',
         b: 'It explains its guesses to the developers',
         c: 'It sends its guesses to the teachers',
         e: 'It bases its guesses on older features',
         mmr: 400,
         tags: ['Builders & Skills', 'Flow of Facts'],
-        explanation: 'When an AI answers every open question itself, nobody notices that the wrong side is answering. The developers used to ask the teachers because they didn\'t know the answers themselves. The agent doesn\'t know them either, but it fills the gap without stopping, so the question is never asked. Sending its guesses to the teachers puts them back in front of the people who can say what\'s wrong. Tests would check that the app does what the agent guessed, not that the guess was right. Developers can follow an explanation, but they lack the same facts. Older features show what was needed then, and they can\'t say what a teacher meant this time. In a student hackathon in 2025, success depended on team structure and communication, not on computing skills. It\'s our own conclusion that an agent can quietly cut such a conversation out of a company. An AI that drafts replies to patients can do this too, if nobody asks the doctor anymore.',
+        explanation: 'When an AI answers every open question itself, nobody notices that the wrong side is answering. The developers used to ask the teachers because they didn\'t know the answers themselves. The agent doesn\'t know them either, but it fills the gap without stopping, so nobody ever asks the question. Sending its guesses to the teachers puts them back in front of the people who can say what\'s wrong. Tests would check that the app does what the agent guessed, not that the guess was right. Developers can follow an explanation, but they lack the same facts. Older features show what was needed then, but they can\'t tell you what a teacher meant this time. In a student hackathon in 2025, success depended on team structure and communication, not on computing skills. It\'s our own conclusion that an agent can quietly cut such a conversation out of a company. An AI that drafts replies to patients can do this too, if nobody asks the doctor anymore.',
         intent: {
             learningObjective: 'Explain how an agent that fills gaps by itself removes the conversation that used to bring in the facts about the goal.',
             assessmentType: 'diagnosis',
@@ -2991,7 +2998,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'An AI app builder serves office staff who need a tool and trainees who want to learn coding. Its makers try out many changes and keep each one that leads to more finished apps.',
+        setup: 'Two groups use the same AI app builder. Office staff need a tool, and trainees want to learn coding. Its makers try out many changes and keep each one that leads to more finished apps.',
         question: 'Which change will they keep even though it fails one of the two groups?',
         a: 'It has users repair the first error themselves',
         b: 'It saves unfinished apps so users can return',
@@ -2999,7 +3006,7 @@ const staffQuestions = [
         e: 'It explains any line of code a user clicks on',
         mmr: 400,
         tags: ['Builders & Skills', 'One Number'],
-        explanation: 'A number that fits one group\'s goal can steer a tool away from another group. Hiding and repairing errors gets more apps finished, so the change stays. Office staff are happy, because they wanted a tool. Trainees wanted to learn, and now they don\'t even find out that there was a problem to solve. Having users repair the first error does the opposite: it helps trainees, but it slows people down, so fewer apps get finished and the change is dropped. Saving unfinished apps and explaining a line on request are useful to both groups, so neither fails anyone. A 2026 survey found that novices come to this way of building to learn and experiment, while professionals use it mostly at work. It\'s our own conclusion that one shared number lets the tool drift toward one side. An AI tutor that\'s judged by completed homework drifts in the same way, toward handing out answers.',
+        explanation: 'A number that fits one group\'s goal can steer a tool away from another group. Hiding and repairing errors gets more apps finished, so the change stays. Office staff are happy, because they wanted a tool. Trainees wanted to learn, and now they don\'t even find out that there was a problem to solve. Having users repair the first error does the opposite. It helps trainees, but it slows people down, so fewer apps get finished and the makers drop the change. Saving unfinished apps and explaining a line on request are useful to both groups, so neither fails anyone. A 2026 survey found that novices come to this way of building to learn and experiment, while professionals use it mostly at work. It\'s our own conclusion that one shared number lets the tool drift toward one side. If you judge an AI tutor by completed homework, it drifts in the same way, toward handing out answers.',
         intent: {
             learningObjective: 'Predict how a tool drifts away from one group of users when its changes are chosen by a number that fits another group\'s goal.',
             assessmentType: 'evidence-interpretation',
@@ -3045,7 +3052,7 @@ const staffQuestions = [
         e: 'It shrinks, because good ideas lead to new builds',
         mmr: 400,
         tags: ['Builders & Skills', 'Who Gets to Direct'],
-        explanation: 'Whoever directs the AI decides the details, and also gets the experience that counts next time. The rule gives each new build to the person who has directed the most. Men start ahead, so they get the next build, and that puts them further ahead. How long research takes plays no part, because the rule counts builds and not hours. Equal training gives everyone the same lessons, but the rule doesn\'t look at training. And a good idea may well start a new build, but the build still goes to someone with more behind them. In a 2025 study of a large hackathon, women used generative AI less than men for coding and prototyping, while the gap for brainstorming was minimal or reversed. It\'s our own conclusion that a rule like this widens such a gap. Give an AI support bot to the person who has corrected it most, and your newer colleagues will never learn to correct it.',
+        explanation: 'Whoever directs the AI decides the details, and also gets the experience that counts next time. The rule gives each new build to the person who has directed the most. Men start ahead, so they get the next build, and that puts them further ahead. It doesn\'t matter how long research takes, because the rule counts builds and not hours. Equal training gives everyone the same lessons, but the rule doesn\'t look at training. And a good idea may well start a new build, but the build still goes to someone who has directed more. In a 2025 study of a large hackathon, women used generative AI less than men for coding and prototyping, while the gap for brainstorming was minimal or reversed. It\'s our own conclusion that a rule like this widens such a gap. Give an AI support bot to the person who has corrected it most, and your newer colleagues will never learn to correct it.',
         intent: {
             learningObjective: 'Explain how choosing people by their past experience in directing an AI turns a small difference in use into a growing one.',
             assessmentType: 'evidence-interpretation',
@@ -3091,7 +3098,7 @@ const staffQuestions = [
         e: 'A hall without the course, because its app has fewer bugs',
         mmr: 400,
         tags: ['Builders & Skills', 'Honest but Blind Ratings'],
-        explanation: 'People can only rate the bugs they can see. All eight apps are equally buggy, so the apps themselves can\'t decide this contest. Staff who took the course find more wrong with their app and honestly give it less. The other halls don\'t notice their bugs and honestly give theirs more. So the chain copies an app from people who can\'t see what\'s wrong with it. Better judges don\'t win here, because good judgment lowers their score. They haven\'t fixed anything either, since no code has changed. And the winning app doesn\'t have fewer bugs, just fewer known ones. A 2026 survey of 162 vibe coders found that people with different experience see the quality of their software similarly, but differ in how well they can evaluate it. How this plays out in a contest is our own conclusion. Watch for it when teams report how often their AI chatbot is wrong: the team that looks hardest reports the worst number.',
+        explanation: 'People can only rate the bugs they can see. All eight apps are equally buggy, so the apps themselves can\'t decide this contest. Staff who took the course find more wrong with their app and honestly give it a lower rating. The other halls don\'t notice their bugs and honestly give theirs a higher one. So the chain copies an app from people who can\'t see what\'s wrong with it. Better judges don\'t win here, because good judgment lowers their score. They haven\'t fixed anything either, since no code has changed. And the winning app doesn\'t have fewer bugs, just fewer known ones. A 2026 survey of 162 vibe coders found that people with different experience see the quality of their software similarly, but differ in how well they can evaluate it. How this plays out in a contest is our own conclusion. Watch for it when teams report how often their AI chatbot is wrong. The team that looks hardest reports the worst number.',
         intent: {
             learningObjective: 'Explain why honest self-ratings reward the groups that are least able to see the faults in their AI-built software.',
             assessmentType: 'diagnosis',
@@ -3129,7 +3136,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'At a tax firm, you may approve AI-written tax returns after 200 hours of using the AI. When the tax office finds a mistake two years later, another department handles it. People with 200 hours catch no more mistakes than beginners do.',
+        setup: 'At a tax firm, you\'re allowed to approve AI-written tax returns once you\'ve used the AI for 200 hours. When the tax office finds a mistake two years later, another department handles it. People with 200 hours catch no more mistakes than beginners do.',
         question: 'What would turn those hours into practice at catching mistakes?',
         a: 'Practicing on the hardest cases in the firm',
         b: 'Practicing with several different AI tools',
@@ -3137,7 +3144,7 @@ const staffQuestions = [
         e: 'Practicing beside the firm\'s most frequent AI user',
         mmr: 400,
         tags: ['Builders & Skills', 'Use Is Not Understanding'],
-        explanation: 'Practice teaches you to spot mistakes when you find out which ones you missed. In this firm, that news comes two years later and goes to another department, so approvers can finish 200 hours without hearing that a single approval was wrong. An old case with a known outcome closes the gap: you judge the AI\'s work, then you see whether you were right. Harder cases don\'t help if nobody tells you how you did. More tools teach you more ways to use AI, but nothing about your judgment. And the most frequent user hasn\'t heard about the misses either. Three small studies with students, from 2024 to 2026, suggest that knowing how the models work counts for more than general familiarity with AI. Applying this to approvers and their feedback is our own step. A support team can use the idea too: let new people judge last year\'s chatbot answers, where it\'s known which ones were wrong.',
+        explanation: 'Practice teaches you to spot mistakes when you find out which ones you missed. In this firm, that news comes two years later and goes to another department, so approvers can finish 200 hours without hearing that a single approval was wrong. An old case with a known outcome closes the gap. You judge the AI\'s work, then you see whether you were right. Harder cases don\'t help if nobody tells you how you did. More tools teach you more ways to use AI, but nothing about your judgment. And the most frequent user hasn\'t heard about the misses either. Three small studies with students, from 2024 to 2026, suggest that knowing how the models work counts for more than general familiarity with AI. Applying this to approvers and their feedback is our own step. A support team can use the idea too. Let new people judge last year\'s chatbot answers, where you already know which ones were wrong.',
         intent: {
             learningObjective: 'Explain why time spent using an AI doesn\'t build the ability to judge its work when mistakes never come back to the user.',
             assessmentType: 'evidence-interpretation',
@@ -3183,7 +3190,7 @@ const staffQuestions = [
         e: 'The bugs agents put in the copies',
         mmr: 400,
         tags: ['Whole-App Generation', 'Copies of a Base'],
-        explanation: 'A fix helps only the version it was made in. The bugs were removed from twenty copies, but the base still has every one of them, and the next copy is made from the base. The fixes don\'t travel back by themselves, because nothing connects a copy to its original. For the same reason, the new team doesn\'t get the others\' features or the bugs that agents added to the copies: both exist only there. Quick repairs make this worse over time. Each team loses only minutes, so nobody complains, and the base looks perfect to its owner. Starting from it was still sensible: in the 2026 ViBench study, models extended a stable codebase more easily than they built the same app from zero. It\'s our own conclusion that cheap repairs can keep a base from improving. The pattern returns when everyone corrects the same wrong paragraph in an AI\'s letter template and nobody corrects the template.',
+        explanation: 'A fix helps only the version you make it in. The teams removed the bugs from twenty copies, but the base still has every one of them, and the next copy is made from the base. The fixes don\'t travel back by themselves, because nothing connects a copy to its original. For the same reason, the new team doesn\'t get the others\' features or the bugs that agents added to the copies. Both exist only there. Quick repairs make this worse over time. Each team loses only minutes, so nobody complains, and the base looks perfect to its owner. Starting from it was still sensible. In the 2026 ViBench study, models extended a stable codebase more easily than they built the same app from scratch. It\'s our own conclusion that cheap repairs can keep a base from improving. The same thing happens when everyone corrects the same wrong paragraph in an AI\'s letter template and nobody corrects the template.',
         intent: {
             learningObjective: 'Explain how quick agent fixes in separate copies leave the shared base, and every later copy, with the same bugs',
             assessmentType: 'diagnosis',
@@ -3221,15 +3228,16 @@ const staffQuestions = [
     },
     {
         format: 'standard',
+        id: 'khfK94O0A8Zs',
         setup: 'Agents built large systems from precise public standards, with a huge budget. Your director gives the same agents the same budget to rebuild your app. Its rules exist only in the heads of five people, who often disagree.',
-        question: 'What will these agents lack, however many attempts they make?',
+        question: 'What will these agents still be missing, however many attempts they make?',
         a: 'The ability to build something so large',
         b: 'The time to try out other approaches',
         c: 'A way to tell which attempt is right',
         e: 'A plan that splits the app into parts',
         mmr: 400,
         tags: ['Whole-App Generation', 'Conditions Of A Success'],
-        explanation: 'An agent can only aim at a target that somebody has fixed. A precise standard says what to build, and it also settles whether a result is right. So with a standard, more attempts could bring an agent closer. Here, an attempt that pleases one of the five can be wrong to another, and a bigger budget just buys more attempts that nobody can settle. The same agents have already built large systems, so size isn\'t the gap. The same budget covers other approaches, so time isn\'t either. And they can split the app into parts as they did with other large systems, but every part would raise the same question about its rules. In a 2026 benchmark with precise specifications, the best agent solved 19 of 22 tasks. It\'s our own conclusion that such a success won\'t carry over to rules nobody has settled. An AI that sorts job applications has this problem when two recruiters want different people.',
+        explanation: 'An agent can only aim at a target that somebody has set. A precise standard says what to build, and it also settles whether a result is right. So with a standard, more attempts could bring an agent closer. Here, an attempt that pleases one of the five can be wrong to another, and a bigger budget just buys more attempts that nobody can settle. The same agents have already built large systems, so size isn\'t the gap. The same budget covers other approaches, so time isn\'t the gap either. And they can split the app into parts as they did with other large systems, but every part would raise the same question about its rules. In a 2026 benchmark with precise specifications, the best agent solved 19 of 22 tasks. It\'s our own conclusion that such a success won\'t carry over to rules nobody has settled. An AI that sorts job applications has this problem when two recruiters want different people.',
         intent: {
             learningObjective: 'Explain why success with a precise standard doesn\'t carry over to work where nothing settles what is correct.',
             assessmentType: 'evidence-interpretation',
@@ -3275,7 +3283,7 @@ const staffQuestions = [
         e: 'Two hours, because new teams need a year to learn',
         mmr: 400,
         tags: ['Whole-App Generation', 'Averages After Dropouts'],
-        explanation: 'When the teams a tool doesn\'t suit stop being counted, the average rises without anyone saving more. Ten teams saved 20 hours a week in total at the start, and four teams save the same 20 hours now. Dividing by four instead of ten turns two into five. New teams with the same mix bring back the kinds of work where the tool did nothing, so the average goes back to two. Leaving out teams without a gain describes the winners, but the new ten include teams like that too. A year of use shows that the tool keeps helping those four, not that it helps other work. And learning isn\'t the reason for the low number, because the four saved as much at the start as they do now. So ask who\'s missing from a good average. The same care helps with a chatbot\'s rating: customers it couldn\'t help may have left before the question came up.',
+        explanation: 'When you stop counting the teams a tool doesn\'t suit, the average rises without anyone saving more. Ten teams saved 20 hours a week in total at the start, and four teams save the same 20 hours now. Dividing by four instead of ten turns two into five. New teams with the same mix bring back the kinds of work where the tool did nothing, so the average goes back to two. Leaving out teams without a gain describes the winners, but the new ten include teams like that too. A year of use shows that the tool keeps helping those four, not that it helps other work. And learning isn\'t the reason for the low number, because the four saved as much at the start as they do now. So ask who\'s missing from a good average. Do the same with a chatbot\'s rating. Customers it couldn\'t help may have left before anyone asked them for one.',
         intent: {
             learningObjective: 'Explain why a tool\'s average result rises when the teams it doesn\'t suit stop using it.',
             assessmentType: 'diagnosis',
@@ -3321,7 +3329,7 @@ const staffQuestions = [
         e: 'When it blocks too much as often as too little',
         mmr: 400,
         tags: ['Checking Unread Code', 'Silent Mistakes'],
-        explanation: 'A system that hears about one kind of mistake will keep making more of the other kind. The filter moves whenever somebody complains, and members can only complain about messages that reached them. So it rests when nothing on their screens bothers them, however much has disappeared on the way. Blocked harmless messages don\'t stop it, because nobody finds out about them. That\'s also why it can\'t settle at a balance: one side sends complaints and the other sends nothing. And it isn\'t learning what\'s rude. Each complaint makes it stricter, whether or not the message was really rude. From the outside, this looks like steady success, because complaints go down. To notice the harm, someone has to read a sample of the blocked messages. An AI that sorts job applications drifts the same way if you correct it after every bad interview: you\'ll never hear about the good people it turned away.',
+        explanation: 'A system that hears about one kind of mistake will keep making more of the other kind. The filter moves whenever somebody complains, and members can only complain about messages that reached them. So it stops when nothing on their screens bothers them, however much has disappeared on the way. Blocked harmless messages don\'t stop it, because nobody finds out about them. That\'s also why it can\'t settle at a balance. One kind of mistake brings complaints, and the other brings none. And it isn\'t learning what\'s rude. Each complaint makes it stricter, whether or not the message was really rude. From the outside, this looks like steady success, because complaints go down. To notice the harm, someone has to read a sample of the blocked messages. An AI that sorts job applications drifts the same way if you correct it after every bad interview. You\'ll never hear about the good people it turned away.',
         intent: {
             learningObjective: 'Predict where a self-adjusting system ends up when only one of its two kinds of mistakes is ever reported.',
             assessmentType: 'conceptual-understanding',
@@ -3367,7 +3375,7 @@ const staffQuestions = [
         e: 'The AI\'s mistakes are new to your checkers',
         mmr: 400,
         tags: ['Checking Unread Code', 'Future Checkers'],
-        explanation: 'If your process uses up a skill, somebody has to be producing it. Your new developers never practiced judging code, but that didn\'t show, because other companies were still raising checkers for you. The only thing that changes in the story is that they stop. After that, each checker who leaves is one fewer for everyone. Nothing suggests that you have more AI code than before, so reading it hasn\'t become the problem. Hired checkers never knew your code when they arrived, and it worked well for years anyway. And nothing suggests that the AI has started making a new kind of mistake. Small studies with students in 2024 and 2025 found that beginners often gave the AI the whole task and rarely verified the answer. It\'s our own conclusion that a whole industry could run short of checkers this way. Translation agencies face it too, if beginners only forward AI translations and every agency hopes to hire experienced editors.',
+        explanation: 'If your process uses up a skill, somebody has to keep training people in it. Your new developers never practiced judging code, but that didn\'t show, because other companies were still training checkers for you. The only thing that changes in the story is that they stop. After that, each checker who leaves is one fewer for everyone. Nothing suggests that you have more AI code than before, so reading it hasn\'t become the problem. Hired checkers never knew your code when they arrived, and it worked well for years anyway. And nothing suggests that the AI has started making a new kind of mistake. Small studies with students in 2024 and 2025 found that beginners often gave the AI the whole task and rarely verified the answer. It\'s our own conclusion that a whole industry could run short of checkers this way. Translation agencies face it too, if beginners only forward AI translations and every agency hopes to hire experienced editors.',
         intent: {
             learningObjective: 'Explain why a process that relies on hired reviewers fails once no company gives beginners practice in judging AI work.',
             assessmentType: 'prediction',
@@ -3413,7 +3421,7 @@ const staffQuestions = [
         e: 'What has changed since September',
         mmr: 400,
         tags: ['Checking Unread Code', 'Steps On Record'],
-        explanation: 'Steps explain the run they come from, and no other. You\'re looking at new rules and a new model at work, so you learn how the app decides today. That the answer is the same makes it tempting to read them as September\'s reasons, but two different routes can end in the same no. The match doesn\'t prove that the old answer was right either: the old app may have refused for a bad reason, and today\'s app may have a mistake of its own. And to see what has changed, you\'d need the old steps next to the new ones, and nobody saved them. The time to save them was September, while the app was deciding. Later you can\'t get them back by asking. The same is true when you ask an AI on Friday why it picked a supplier on Monday: you get a reason made on Friday.',
+        explanation: 'The steps explain the run they come from, and no other. You\'re looking at new rules and a new model at work, so you learn how the app decides today. Because the answer is the same, it\'s tempting to read them as September\'s reasons, but two different routes can end in the same no. The match doesn\'t prove that the old answer was right either. The old app may have refused for a bad reason, and today\'s app may have a mistake of its own. And to see what has changed, you\'d need the old steps next to the new ones, and nobody saved them. The time to save them was September, while the app was deciding. Later you can\'t get them back by asking. The same is true when you ask an AI on Friday why it picked a supplier on Monday. You get a reason made on Friday.',
         intent: {
             learningObjective: 'Explain why the steps of a new run can\'t stand in for the steps of an old decision, even when the results match.',
             assessmentType: 'practical-application',
@@ -3451,7 +3459,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A wine shop\'s AI works out each price from one request. A second, correct request has it plan the stock from past sales. For three months, a wrong discount in the first request made one wine sell far too well. Now the team corrects it.',
+        setup: 'A wine shop\'s AI works out each price from one request. A second request, which is correct, tells it to plan the stock from past sales. For three months, a wrong discount in the first request made one wine sell far too well. Now the team corrects it.',
         question: 'What will still be wrong next week?',
         a: 'The prices, because the AI remembers the discount',
         b: 'The prices, because one correct request isn\'t enough',
@@ -3459,7 +3467,7 @@ const staffQuestions = [
         e: 'The stock plan, because its request is wrong too',
         mmr: 400,
         tags: ['Iteration & Repair', 'Effects Remain'],
-        explanation: 'Correcting a request stops new damage, but it doesn\'t clean the data the old one left behind. The stock plan has a correct request and does its job, yet it reads three months in which one wine sold too well for a false reason. So it orders too much of that wine. The prices are fine again, because they come from the corrected request and not from a memory of the discount. One correct request is enough here, since the AI works out each price from it. And nothing is wrong with the request for the stock plan, so rewriting it would treat the wrong spot. After a repair like this, follow the wrong results to everything that reads them. If an AI has sorted job applications by a wrong rule, a second AI that learns from past hires will carry that rule on after it\'s been removed.',
+        explanation: 'Correcting a request stops new damage, but it doesn\'t clean the data the old one left behind. The stock plan has a correct request and does its job, yet it reads three months in which one wine sold too well for a false reason. So it orders too much of that wine. The prices are fine again, because they come from the corrected request and not from a memory of the discount. One correct request is enough here, since the AI works out each price from it. And nothing is wrong with the request for the stock plan, so rewriting it would fix the wrong thing. After a repair like this, follow the wrong results to everything that reads them. Say an AI has sorted job applications by a wrong rule. A second AI that learns from past hires will carry that rule on after you\'ve removed it.',
         intent: {
             learningObjective: 'Explain why a corrected request can leave another AI task wrong when that task reads data the old request produced.',
             assessmentType: 'diagnosis',
@@ -3505,7 +3513,7 @@ const staffQuestions = [
         e: 'One whose page became poor through the edits',
         mmr: 400,
         tags: ['Iteration & Repair', 'Edits Without a Record'],
-        explanation: 'A finished page shows what the request and the edits achieved together. The company looks at the finished page, so a weak request gets in when edits rescued its page. Other teams receive the request without the edits, and they meet the old flaws again. A page that was good without edits also gets in, but its request deserves the place. A page that stayed poor isn\'t picked, so its request misleads nobody. And a page that edits made worse is a mistake in the other direction: a good request is left out. In a 2025 study of introductory students, most edits by hand were short repairs at the end, often a single line. It\'s our own conclusion that such small edits make a weak request look strong. You\'ll see it with AI-written speeches too: people pass on the prompt behind the one that got applause, and forget to mention the evening they spent rewriting it.',
+        explanation: 'A finished page shows what the request and the edits achieved together. The company looks at the finished page, so a weak request gets in when edits rescued its page. Other teams get the request without the edits, and they run into the old flaws again. A page that was good without edits also gets in, but its request deserves to be there. The company doesn\'t pick a page that stayed poor, so its request misleads nobody. And when edits made a page worse, the mistake goes the other way, and a good request is left out. In a 2025 study of introductory students, most edits by hand were short repairs at the end, often a single line. It\'s our own conclusion that such small edits make a weak request look strong. You\'ll see it with AI-written speeches too. People pass on the prompt behind the one that got applause, and forget to mention the evening they spent rewriting it.',
         intent: {
             learningObjective: 'Explain why judging a request by the finished page gives it credit for repairs that were made in the code.',
             assessmentType: 'prediction',
@@ -3551,7 +3559,7 @@ const staffQuestions = [
         e: 'It grows, because each bug takes her longer',
         mmr: 400,
         tags: ['Iteration & Repair', 'The Last Human Step'],
-        explanation: 'When the AI speeds up, the work it can\'t do piles up faster. Take 100 bugs from before: 20 went to the developer. Three times as many tools bring 300 bugs, and the 10 percent that the new AI leaves are 30. So more of them land with one person whose week was already full. It\'s true that the AI fixes more bugs itself, and even a larger share of them, but it still leaves more behind. The schools haven\'t gained free time, because they\'ve used the speed to build more. And nothing suggests that a single bug has become harder. It\'s the line that gets longer. Studies from 2025 describe fixing an app by prompts alone as a roll of the dice, with debugging pulling builders back into programming. It\'s our own conclusion that this manual work sets the pace once there are many teams. Plan for it when an AI sorts insurance claims: if it handles ten times as many, so must the person who gets the unclear ones.',
+        explanation: 'When the AI speeds up, the work it can\'t do piles up faster. Say there were 100 bugs before, and 20 went to the developer. Three times as many tools bring 300 bugs, and the 10 percent that the new AI leaves are 30. So more of them land with one person whose week was already full. It\'s true that the AI fixes more bugs itself, and even a larger share of them, but it still leaves more behind. The schools haven\'t gained free time, because they\'ve used the speed to build more. And nothing suggests that a single bug has become harder. It\'s the line that gets longer. Studies from 2025 describe fixing an app by prompts alone as a roll of the dice, with debugging pulling builders back into programming. It\'s our own conclusion that this manual work sets the pace once there are many teams. Plan for it when an AI sorts insurance claims. If it handles ten times as many, so must the person who gets the unclear ones.',
         intent: {
             learningObjective: 'Predict how faster building with an AI overloads the person who handles the repairs that the AI can\'t finish.',
             assessmentType: 'practical-application',
@@ -3597,7 +3605,7 @@ const staffQuestions = [
         e: 'Whether it still works when a member uses it',
         mmr: 400,
         tags: ['Iteration & Repair', 'Later Rounds'],
-        explanation: 'Code keeps what was built and forgets who wanted it. Forty rounds changed the app. Some features could be requests from people and others the AI\'s own ideas, and in the code both look alike. The chats would tell you, but they\'re gone, and so are the people. So a strange rule may be a lesson somebody learned or an accident. Everything else can still be checked. The first request is there to read, so you can see what was in it. The code is there too, so you can trace which parts depend on a feature, and you can use the app to see if it works. A review of 47 sources up to October 2025 describes building with AI as a loop of making, judging and revising, not one prompt. It\'s our own conclusion that each round needs its own line in the record. A contract that an AI drafted and you revised has the same gap.',
+        explanation: 'Code keeps what was built and forgets who wanted it. Forty rounds changed the app. People could have asked for some features, and the AI could have come up with others, but in the code both look alike. The chats would tell you, but they\'re gone, and so are the people. So a strange rule may be a lesson somebody learned or an accident. You can still check everything else. The first request is there to read, so you can see what was in it. The code is there too, so you can trace which parts depend on a feature, and you can use the app to see if it works. A review of 47 sources up to October 2025 describes building with AI as a loop of making, judging and revising, not one prompt. It\'s our own conclusion that each round needs its own line in the record. A contract that an AI drafted and you revised has the same gap.',
         intent: {
             learningObjective: 'Explain what a team can no longer learn about its app when the decisions of later rounds existed only in the chats.',
             assessmentType: 'conceptual-understanding',
@@ -3643,7 +3651,7 @@ const staffQuestions = [
         e: 'The share of changes that cause a bug',
         mmr: 400,
         tags: ['Prototype to Production', 'Rule Without Effect'],
-        explanation: 'A rule can be followed perfectly after it has lost its effect, so measure the ability it was meant to protect. Once the AI explains its own code and nobody reads it, people no longer practice understanding it, and a fix without help brings this to light. The share of changes with an explanation stays high, because there\'s still a text for each one. The texts may even be correct, but that tells you about the AI, not about the people. Bugs in new changes are a question of how well the AI writes code. In a 2026 experiment with 78 learners, 77 percent of those who let the AI write freely failed a maintenance task without it, against 39 percent of those who had to explain the code. It\'s our own conclusion that a team can slip from one group into the other unnoticed. AI summaries of customer calls work the same way: all filed, and nobody knows the customers.',
+        explanation: 'People can follow a rule perfectly after it has lost its effect, so measure the ability it was meant to protect. Once the AI explains its own code and nobody reads it, people no longer practice understanding it, and you see that when they have to fix a bug without help. The share of changes with an explanation stays high, because there\'s still a text for each one. The texts may even be correct, but that tells you about the AI, not about the people. Bugs in new changes tell you how well the AI writes code. In a 2026 experiment with 78 learners, 77 percent of those who let the AI write freely failed a maintenance task without it, against 39 percent of those who had to explain the code. It\'s our own conclusion that a team can slip from one group into the other unnoticed. AI summaries of customer calls work the same way. They\'re all filed, and nobody knows the customers.',
         intent: {
             learningObjective: 'Explain why records of a rule being followed can stay perfect while the ability that the rule should protect disappears.',
             assessmentType: 'evidence-interpretation',
@@ -3681,7 +3689,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'One team uses AI to build apps, each from scratch, and gets a bonus per launch. With the same AI, a second team makes all later changes. The apps\' code gets messier every year. Both teams report their hours per job.',
+        setup: 'One team uses AI to build apps, each from scratch, and gets a bonus per launch. A second team makes all later changes with the same AI. The apps\' code gets messier every year. Both teams report their hours per job.',
         question: 'Whose hours per job go up?',
         a: 'The first team\'s, because messy code slows the AI',
         b: 'The first team\'s, because it launches more apps',
@@ -3689,7 +3697,7 @@ const staffQuestions = [
         e: 'The second team\'s, because it has weaker tools',
         mmr: 400,
         tags: ['Prototype to Production', 'Rewards for the Launch'],
-        explanation: 'A cost shows up in the numbers of whoever has to live with it, not of whoever causes it. The first team starts every app from scratch, so it never has to work in its old code, and the mess doesn\'t touch its hours. The second team opens that code for every change. Messy code can slow an AI down, but the first team\'s AI never meets any. More launches mean more jobs, not more hours for each job. Weaker tools aren\'t the reason either, because both teams work with the same AI. The next step is the dangerous one: a manager compares the two numbers, praises the builders and asks why the second team has become so slow. Let the builders make the changes to their own apps for a few months, and the cost shows up where it starts. It\'s like a sales team whose AI promises customers everything: its own numbers shine, and support looks slow.',
+        explanation: 'A cost shows up in the numbers of the team that has to live with it, not the team that causes it. The first team starts every app from scratch, so it never has to work in its old code, and the mess doesn\'t touch its hours. The second team opens that code for every change. Messy code can slow an AI down, but the first team\'s AI never meets any. More launches mean more jobs, not more hours for each job. Weaker tools aren\'t the reason either, because both teams work with the same AI. The next step is the dangerous one. A manager compares the two numbers, praises the builders and asks why the second team has become so slow. Let the builders make the changes to their own apps for a few months, and the cost shows up where it starts. It\'s like a sales team whose AI promises customers everything. The sales numbers shine, and support looks slow.',
         intent: {
             learningObjective: 'Explain why the cost of messy generated code appears in the numbers of the team that changes it and not of the team that made it.',
             assessmentType: 'prediction',
@@ -3735,7 +3743,7 @@ const staffQuestions = [
         e: 'Eight different AI agents on today\'s page',
         mmr: 400,
         tags: ['Prototype to Production', 'Testers Who Learn'],
-        explanation: 'Testers change too, and a number from the same people can\'t tell you who got better. After a year of practice, the eight might be faster on any page, even a worse one. Eight new people start where the others started, so if they need about one minute on today\'s page, the designs earned the credit. If they need four, the gain came from practice. New people on last year\'s page would repeat the test you already have from the first month, and say nothing about the new designs. A new phone changes the device, but the same eight still bring their year of practice. And AI agents don\'t search a page like a person who sees it for the first time, so their speed says little about people. It works the same way with an AI\'s answers: if your team understands them faster every month, ask someone from another team before you thank the AI.',
+        explanation: 'Testers change too, so a number from the same people can\'t tell you whether they got better or the page did. After a year of practice, the eight might be faster on any page, even a worse one. Eight new people start where the others started, so if they need about one minute on today\'s page, the designs earned the credit. If they need four, the gain came from practice. New people on last year\'s page would repeat the test you already have from the first month, and say nothing about the new designs. A new phone changes the device, but the same eight still bring their year of practice. And AI agents don\'t search a page like a person who sees it for the first time, so their speed says little about people. It works the same way with an AI\'s answers. If your team understands them faster every month, ask someone from another team before you thank the AI.',
         intent: {
             learningObjective: 'Separate an improvement of the page from the growing practice of the people who test it',
             assessmentType: 'prediction',
@@ -3781,7 +3789,7 @@ const staffQuestions = [
         e: 'The apps have grown too big for the AI to handle',
         mmr: 400,
         tags: ['Builders & Skills', 'Who Judges in Ten Years'],
-        explanation: 'The people who catch the AI\'s mistakes are also the people who could teach others to catch them. While they\'re at work, quality stays high and the company sees no reason to bring the lessons back. It drops once they\'ve retired, so the alarm goes off when the teachers are gone. If new staff had learned programming from the AI, they could take over the checks and quality would hold. Careless requests and oversized apps do lead to more mistakes, but the six developers would still catch those. A 2026 study of 100 students found that achievement in computer science predicted success at vibe coding, so this knowledge still counts. The step to a company over many years is our own conclusion. Watch how many people can check a change, not just how good the changes are. A translation office that uses AI has the same problem if it waits for complaints before it trains a second person who reads Japanese.',
+        explanation: 'The people who catch the AI\'s mistakes are also the people who could teach others to catch them. While they\'re at work, quality stays high and the company sees no reason to bring the lessons back. It drops once they\'ve retired, so the alarm goes off when the teachers are gone. If new staff had learned programming from the AI, they could take over the checks and quality would hold. Careless requests and oversized apps do lead to more mistakes, but the six developers would still catch those. A 2026 study of 100 students found that achievement in computer science predicted success at vibe coding, so this knowledge still counts. Applying that to a company over many years is our own conclusion. Watch how many people can check a change, not just how good the changes are. A translation office that uses AI has the same problem if it waits for complaints before it trains a second person who reads Japanese.',
         intent: {
             learningObjective: 'Explain why falling quality is a late signal when the people who hide the loss of a skill are also the ones who could teach it.',
             assessmentType: 'prediction',
@@ -3819,7 +3827,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A florist\'s expert approves or rejects every plant care guide that an AI writes. The number of guides grows tenfold, but her hours don\'t. The share that she rejects falls from 20 to 4 percent.',
+        setup: 'A florist\'s expert approves or rejects every plant care guide that an AI writes. The number of guides grows tenfold, but her hours don\'t. The share she rejects falls from 20 to 4 percent.',
         question: 'What would show whether the guides got better or her checks got weaker?',
         a: 'A slow recheck of guides she rejected then and now',
         b: 'The minutes she spent on each guide then and now',
@@ -3827,7 +3835,7 @@ const staffQuestions = [
         e: 'Her own opinion of the guides then and now',
         mmr: 400,
         tags: ['Builders & Skills', 'Attention of the Judge'],
-        explanation: 'When a checker finds less, either there\'s less to find or she\'s looking less closely. The falling rejection rate fits both stories, so look in the place where missed mistakes end up: the guides she approved. If a slow recheck finds mistakes in a larger share of the new ones than of the old ones, her checks got weaker. If it doesn\'t, the guides got better. The rejected guides show whether she was right to reject them, but a mistake she missed is never in that pile. The minutes tell you nothing new: ten times the guides in the same hours already means less time for each, and you still don\'t know if it was enough. Her opinion rests on the very checks that you\'re trying to judge. So have a few approved guides rechecked every month. A forum whose AI removes insults faces this puzzle when removals go down, and the answer is in the posts that stayed up.',
+        explanation: 'When a checker finds less, either there\'s less to find or she\'s looking less closely. The falling rejection rate fits both stories, so look in the place where missed mistakes end up: the guides she approved. If a slow recheck finds mistakes in a larger share of the new ones than of the old ones, her checks got weaker. If it doesn\'t, the guides got better. The rejected guides show whether she was right to reject them, but a mistake she missed is never in that pile. The minutes tell you nothing new. Ten times the guides in the same hours already means less time for each, and you still don\'t know if it was enough. Her opinion rests on the same checks you\'re trying to judge. So have a few approved guides rechecked every month. A forum has the same puzzle when its AI starts removing fewer insults, and the answer is in the posts that stayed up.',
         intent: {
             learningObjective: 'Explain why a falling rejection rate can\'t separate better AI work from weaker checking, and where the missing evidence lies.',
             assessmentType: 'prediction',
@@ -3873,7 +3881,7 @@ const staffQuestions = [
         e: 'It shifted the careful look to the authors',
         mmr: 400,
         tags: ['Builders & Skills', 'Who Really Read It'],
-        explanation: 'A promise that nobody checks can cost you the check you already had. Before the box, code that its author hadn\'t read still met one careful reader: the reviewer. Now it\'s ticked like everything else, so the reviewer takes a quick look and relies on an author who didn\'t read it. No extra authors started reading, because just as many admit that they don\'t. That\'s also why the careful look didn\'t shift to them. It was dropped on one side and not picked up on the other. And a tick that\'s on every change can\'t point reviewers to the unread ones. Studies of vibe coding sessions from 2025 found a wide range: some builders rely on the AI without inspecting its code, while others read and adapt it. What a box does to such a mixed team is our own conclusion. You\'d see it again if writers could mark AI articles as "facts checked" and editors then skipped their own check.',
+        explanation: 'A promise that nobody checks can cost you the check you already had. Before the box, code that its author hadn\'t read still met one careful reader: the reviewer. Now it\'s ticked like everything else, so the reviewer takes a quick look and relies on an author who didn\'t read it. No extra authors started reading, because just as many admit that they don\'t. That\'s also why the careful look didn\'t shift to them. The reviewers dropped it, and the authors didn\'t pick it up. And a tick that\'s on every change can\'t point reviewers to the unread ones. Studies of vibe coding sessions from 2025 found a wide range: some builders rely on the AI without inspecting its code, while others read and adapt it. What a box does to such a mixed team is our own conclusion. You\'d see it again if writers could mark AI articles as "facts checked" and editors then skipped their own check.',
         intent: {
             learningObjective: 'Explain how an unverified promise of a first check can remove the real second check.',
             assessmentType: 'diagnosis',
@@ -3919,7 +3927,7 @@ const staffQuestions = [
         e: 'Another page, because the reports are in order now',
         mmr: 400,
         tags: ['Whole-App Generation', 'Late Discovery'],
-        explanation: 'A bug list shows where a problem was noticed, not where it was made. The forms say "Saved", so nobody suspects them, and the reports are the first place where the missing answers show. The better agent builds a perfect report, the forms go on storing nothing, and the new report is just as empty. It didn\'t need to copy anything from the old one for that. The forms really are the cause, which makes them a tempting pick, but the list goes by where people notice, and nobody notices anything there. And the reports aren\'t in order until they have answers to show. In a 2025 benchmark of 50 web projects with 20 tasks each, Claude 3.7 Sonnet solved 25.1 percent of the sequential tasks the first time, so there are plenty of bugs to trace. It\'s our own conclusion that lists like this send the repair to the wrong page. When an AI summary leaves out a customer, check what it was given before you switch models.',
+        explanation: 'A bug list shows where a problem was noticed, not where it was made. The forms say "Saved", so nobody suspects them, and the reports are the first place where the missing answers show. The better agent builds a perfect report, the forms go on storing nothing, and the new report is just as empty. That happens even if the agent copies nothing from the old one. The forms really are the cause, which makes them a tempting pick, but the list goes by where people notice a problem, and nobody notices one there. And the reports aren\'t in order until they have answers to show. In a 2025 benchmark of 50 web projects with 20 tasks each, Claude 3.7 Sonnet solved 25.1 percent of the sequential tasks the first time, so there are plenty of bugs to trace. It\'s our own conclusion that lists like this send the repair to the wrong page. When an AI summary leaves out a customer, check what it was given before you switch models.',
         intent: {
             learningObjective: 'Explain why recording bugs where they are noticed sends the repair away from a save that fails silently.',
             assessmentType: 'diagnosis',
@@ -4011,7 +4019,7 @@ const staffQuestions = [
         e: 'The agent\'s changes left the bookings alone',
         mmr: 400,
         tags: ['Whole-App Generation', 'Continuous Comparison'],
-        explanation: 'A comparison only tells you something when its two numbers can disagree. The old check set what the app had promised against what was stored. After the agent\'s change, the database is compared with itself, so the result is zero on good nights and on bad ones. If the app confirmed ten bookings and saved eight, the check would find eight and eight. So the zeros can\'t show that every confirmed booking is saved, or that later changes did no harm. They don\'t show that the check works either, since a broken alarm is silent too. A quiet safeguard gets little attention, so test it by leaving out a booking on purpose. In one 2026 benchmark, even the best of 16 models completed just 61.8 percent of the hidden test workflows for whole apps, so a check like this has to be able to fail. It\'s our own conclusion that the checks agents edit deserve a test of their own. The same happens when an AI grades answers against a key it wrote from them.',
+        explanation: 'A comparison only tells you something when its two numbers can disagree. The old check compared what the app had promised with what the database had stored. After the agent\'s change, it compares the database with itself, so the result is zero on good nights and on bad ones. If the app confirmed ten bookings and saved eight, the check would find eight and eight. So the zeros can\'t show that every confirmed booking is saved, or that later changes did no harm. They don\'t show that the check works either, since a broken alarm is silent too. A quiet safeguard gets little attention, so test it by leaving out a booking on purpose. In one 2026 benchmark, even the best of 16 models completed just 61.8 percent of the hidden test workflows for whole apps, so a check like this has to be able to fail. It\'s our own conclusion that the checks agents edit deserve a test of their own. You get the same problem when an AI grades answers against a key it wrote from those answers.',
         intent: {
             learningObjective: 'Explain why a comparison loses its value when both of its numbers come from the same source.',
             assessmentType: 'practical-application',
@@ -4049,8 +4057,9 @@ const staffQuestions = [
     },
     {
         format: 'standard',
+        id: 'SnZ0l4CRyP4c',
         setup: 'An AI-built report shows its steps, and one person has ten minutes to check them. After each mistake that slips through, the team shows one more step. The page has grown from eight steps to sixty. A mistake now appears in step three.',
-        question: 'Is it easier to catch than it was at the start?',
+        question: 'Is this mistake easier to catch now than it was at the start?',
         a: 'No, because mistakes change from year to year',
         b: 'Yes, because more of the work is visible',
         c: 'No, because each step now gets less time',
@@ -4141,7 +4150,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A music school\'s AI-built invoice is worked out in four steps, and each step belongs to a different team. Every team checks its own step against its own rules, and each step follows them perfectly. The invoices are still wrong.',
+        setup: 'A music school\'s AI-built invoice takes four steps to work out, and a different team owns each step. Every team checks its own step against its own rules, and each step follows them perfectly. The invoices are still wrong.',
         question: 'Where can the mistake still be?',
         a: 'In the sums of the most difficult step',
         b: 'In the step that the AI changed last',
@@ -4195,7 +4204,7 @@ const staffQuestions = [
         e: 'Thirty strange ones from another market',
         mmr: 400,
         tags: ['Checking Unread Code', 'Which Bills You Open'],
-        explanation: 'You can\'t find what you\'ve decided not to look at. The office opens a bill when its total looks strange, so every mistake it knows of comes with a strange total. That would be true even if most mistakes hid behind normal ones. To test the claim, open the steps of bills that nobody questioned, because that\'s where a mistake would contradict your colleague. A second person can confirm the thirty mistakes, but nobody doubts them. The next thirty strange bills bring more cases picked in the same way, and they\'d seem to support the claim once more. Another market gives you different stalls, but if you pick its strange bills, you\'ve kept the same gap. So open a few ordinary results every month as well. It also helps with an AI that screens job applications: if you just reread the ones it recommends, you won\'t meet the good people it turned down.',
+        explanation: 'You can\'t find what you\'ve decided not to look at. The office opens a bill when its total looks strange, so every mistake it knows of comes with a strange total. That would be true even if most mistakes hid behind normal ones. To test the claim, open the steps of bills that nobody questioned, because that\'s where a mistake would contradict your colleague. A second person can confirm the thirty mistakes, but nobody doubts them. You\'d pick the next thirty strange bills in the same way as the first, so they\'d seem to support the claim once more. Another market gives you different stalls, but if you pick its strange bills, you\'ve kept the same gap. So open a few ordinary results every month as well. It also helps with an AI that screens job applications. If you just reread the ones it recommends, you won\'t meet the good people it turned down.',
         intent: {
             learningObjective: 'Explain why checking the steps behind suspicious results alone distorts what a team believes about an AI\'s mistakes.',
             assessmentType: 'diagnosis',
@@ -4333,7 +4342,7 @@ const staffQuestions = [
         e: '60, because an agent needs one minute',
         mmr: 400,
         tags: ['Iteration & Repair', 'Where the Wait Is'],
-        explanation: 'More agents don\'t help when every round has to pass through one person. Each round needs five minutes of the developer\'s attention, and an hour holds twelve of those. With one agent, the developer also waited a minute per round, which made ten. The extra agents remove that minute and nothing else. Fifty would need five developers deciding at once. Sixty counts the agent\'s minute and forgets the decision. And ten is too low, because the developer can decide about one agent while another is working. To go past twelve, make the decision quicker, for example by writing down the expected result in the request. Copilot traces from June 2026 also show agent turns that end quickly, followed by minutes in which the user is idle. It\'s our own conclusion that deciding where the fault started takes up part of that gap. Ten AI-written contract drafts a day won\'t speed up a lawyer who can read two.',
+        explanation: 'More agents don\'t help when every round has to pass through one person. Each round needs five minutes of the developer\'s attention, and an hour holds twelve of those. With one agent, the developer also waited a minute per round, which made ten. The extra agents remove that minute and nothing else. Fifty would need five developers deciding at once. Sixty counts the agent\'s minute and forgets the decision. And ten is too low, because the developer can decide about one agent while another is working. To go past twelve, make the decision quicker, for example by writing down the expected result in the request. In Copilot traces from June 2026, agents also finished their turns quickly, and then the user was idle for minutes. It\'s our own conclusion that deciding where the fault started takes up part of that gap. Ten AI-written contract drafts a day won\'t speed up a lawyer who can read two.',
         intent: {
             learningObjective: 'Explain why adding agents barely speeds up repairs when one person has to decide where each fault started.',
             assessmentType: 'evidence-interpretation',
@@ -4379,7 +4388,7 @@ const staffQuestions = [
         e: 'The one from last week that\'s busy right now',
         mmr: 400,
         tags: ['Iteration & Repair', 'Parallel Sessions'],
-        explanation: 'A long-running session knows the project\'s decisions as they were on the day it started. Each one reads the decision file once, so what counts is when it was opened. The one from this morning started after the update, and it makes no difference that you opened it for a typo. The session with two months of work knows a lot about the app, and that\'s why people trust it, but it\'s missing yesterday. The one on hold doesn\'t catch up while it waits. And the busy one has fresh work, not fresh decisions. In 2026 data from real use, agents finished their turns quickly and then waited minutes for their user. It\'s our own conclusion that this tempts people to keep several sessions open, and that the one you trust most can be the most outdated. Pass each new decision on to every open session, or start again. It also happens with a support bot that loads the price list once, at launch.',
+        explanation: 'A long-running session knows the project\'s decisions as they were on the day it started. Each one reads the decision file once, so what counts is when you opened it. The one from this morning started after the update, and it makes no difference that you opened it for a typo. The session with two months of work knows a lot about the app, and that\'s why people trust it, but it missed yesterday\'s changes. The one on hold doesn\'t catch up while it waits. And the busy one has fresh work, not fresh decisions. In 2026 data from real use, agents finished their turns quickly and then waited minutes for their user. It\'s our own conclusion that this tempts people to keep several sessions open, and that the one you trust most can be the most outdated. Pass each new decision on to every open session, or start again. A support bot that loads the price list once, at launch, has the same problem.',
         intent: {
             learningObjective: 'Explain why an AI session that has worked on a project for a long time can follow older decisions than a new one.',
             assessmentType: 'prediction',
@@ -4417,7 +4426,7 @@ const staffQuestions = [
     },
     {
         format: 'standard',
-        setup: 'Ten cinemas had their own websites, and blind visitors could book online at three. Now all ten share one site from an AI that was asked for accessible pages. It has fewer barriers than any old site, but blind visitors can\'t pay on it.',
+        setup: 'Ten cinemas had their own websites, and blind visitors could book online at three. Now all ten share one site, built by an AI that was asked for accessible pages. It has fewer barriers than any old site, but blind visitors can\'t pay on it.',
         question: 'Which number has become worse?',
         a: 'Barriers on the average site',
         b: 'Different barriers across the city',
@@ -4425,7 +4434,7 @@ const staffQuestions = [
         e: 'Fixes needed to clear all ten sites',
         mmr: 400,
         tags: ['Prototype to Production', 'One Site for All'],
-        explanation: 'When everyone shares one solution, everyone shares its last mistake. Before, a blind visitor who got stuck could go to one of three cinemas. Now the same step stops them at all ten, so the number of choices fell from three to zero. The other numbers look like progress, and that\'s the trap. The average site has fewer barriers. The city has fewer different ones, because there\'s only one set left. Clearing all ten takes fewer fixes too, since one repair reaches everybody, but until someone makes it, no blind visitor can book. Asking for accessible pages isn\'t enough: in a 2025 evaluation of ChatGPT and Claude, it reduced violations but some barriers remained, and in another that year, it didn\'t make the results of five AI design tools any more compliant. It\'s our own conclusion that a shared site turns one leftover barrier into a citywide one. If ten schools all use one AI translator, a parent whose language it handles badly has nowhere else to ask.',
+        explanation: 'When everyone shares one solution, everyone shares its last mistake. Before, a blind visitor who got stuck could go to one of three cinemas. Now the same step stops them at all ten, so the number of choices fell from three to zero. The other numbers look like progress, and that\'s the trap. The average site has fewer barriers. The city has fewer different ones, because there\'s only one set left. Clearing all ten takes fewer fixes too, since one repair reaches everybody, but until someone makes it, no blind visitor can book. Asking for accessible pages isn\'t enough. In a 2025 evaluation of ChatGPT and Claude, asking reduced violations, but some barriers remained. In another evaluation that year, it didn\'t make the results of five AI design tools any more compliant. It\'s our own conclusion that a shared site turns one leftover barrier into a citywide one. If ten schools all use one AI translator, a parent whose language it handles badly has nowhere else to ask.',
         intent: {
             learningObjective: 'Explain how a shared AI-built solution with fewer barriers can still take away every alternative from the people it blocks',
             assessmentType: 'prediction',
@@ -4471,7 +4480,7 @@ const staffQuestions = [
         e: 'Pages that the expert built alone',
         mmr: 400,
         tags: ['Prototype to Production', 'Hidden Repairs'],
-        explanation: 'A safeguard that works well hides how much it\'s needed. The pages on their way to the expert are what the ten teams really produce, and from next month, that\'s what users get. Today\'s live pages look fine, but they show the teams\' work plus the expert\'s repairs. Complaints won\'t warn you either, because the barriers are gone before users see a page. And a page that the expert built alone shows what the expert can do, which is exactly what\'s leaving. So clean pages taught the company nothing about its teams, and since the repairs were quiet, they taught the teams nothing either. In two small studies from 2024 and 2025, developers without accessibility training rarely asked an AI for accessible code and skipped manual steps it suggested. It\'s our own conclusion that silent repairs let this go on unseen. If one colleague corrects every AI-written email before it\'s sent, look at the drafts before that colleague goes on vacation.',
+        explanation: 'A safeguard that works well hides how much it\'s needed. The pages on their way to the expert are what the ten teams really produce, and from next month, that\'s what users get. Today\'s live pages look fine, but they show the teams\' work plus the expert\'s repairs. Complaints won\'t warn you either, because the barriers are gone before users see a page. And a page that the expert built alone shows what the expert can do, which is exactly what\'s leaving. So the clean pages taught the company nothing about its teams. The repairs were quiet, so the teams learned nothing from them either. In two small studies from 2024 and 2025, developers without accessibility training rarely asked an AI for accessible code and skipped manual steps it suggested. It\'s our own conclusion that silent repairs let this go on unseen. If one colleague corrects every AI-written email before it\'s sent, look at the drafts before that colleague goes on vacation.',
         intent: {
             learningObjective: 'Explain why the finished result hides what teams with an AI assistant produce when one person silently repairs their work',
             assessmentType: 'practical-application',
@@ -4517,7 +4526,7 @@ const staffQuestions = [
         e: 'Undo it, because nobody\'s rating went up',
         mmr: 400,
         tags: ['Prototype to Production', 'Loops That Exclude'],
-        explanation: 'An average can rise because the unhappy people have left. Nobody likes the app more than before, but the 2-star ratings are gone from the calculation, so the average climbs to 4 and the agent keeps the small text. The other users don\'t prefer it, or their ratings would have gone up. Losing users would be a good reason to undo the change, but the agent looks at the average and at nothing else. And it\'s true that nobody\'s rating went up, yet an average doesn\'t need that when the lowest numbers drop out. The next round is worse: with these owners gone, no low ratings are left to push the agent back toward larger text. So count who\'s missing as well, and test with people who have weak eyesight before the agent decides. The same thing happens when an AI tutor is tuned on the scores of students who finish the course: each lesson that drives out the slower ones looks like an improvement.',
+        explanation: 'An average can rise because the unhappy people have left. Nobody likes the app more than before, but the 2-star ratings are gone from the calculation, so the average climbs to 4 and the agent keeps the small text. The other users don\'t prefer it, or their ratings would have gone up. Losing users would be a good reason to undo the change, but the agent looks at the average and at nothing else. It\'s true that nobody\'s rating went up, but the average doesn\'t need that when the lowest numbers drop out. The next round is worse. With these owners gone, no low ratings are left to push the agent back toward larger text. So count who\'s missing as well, and test with people who have weak eyesight before the agent decides. The same thing happens when you tune an AI tutor on the scores of students who finish the course. Each lesson that drives out the slower ones looks like an improvement.',
         intent: {
             learningObjective: 'Explain how an agent that improves an app by its users\' average rating can reward a change that drives people out',
             assessmentType: 'prediction',
@@ -4563,7 +4572,7 @@ const staffQuestions = [
         e: 'The checks, because a bad app must have slipped by',
         mmr: 400,
         tags: ['Prototype to Production', 'Sum of Small Apps'],
-        explanation: 'A limit for each part isn\'t a limit for the whole. Every app kept to its 1 percent, but after two years there are about a hundred of them, and nothing in the rule counts them. What\'s missing is a limit for all the apps together. Removing the newest app would help for a week, until the next one goes live. The AI\'s code did what was allowed, and leaner code would only buy time while the apps keep coming. Stricter checks wouldn\'t find anything either, because no app broke the rule. A rule like this can work for years when building an app takes months. Once AI lets every department build its own, the number of apps becomes the thing to watch, and somebody has to own it. The same gap opens when each team gets a small monthly budget for AI agents: every team stays within it, and the company\'s bill still doubles when the number of teams does.',
+        explanation: 'A limit for each part isn\'t a limit for the whole. Every app kept to its 1 percent, but after two years there are about a hundred of them, and nothing in the rule counts them. What\'s missing is a limit for all the apps together. Removing the newest app would help for a week, until the next one goes live. The AI\'s code did what was allowed, and leaner code would only buy time while the apps keep coming. Stricter checks wouldn\'t find anything either, because no app broke the rule. A rule like this can work for years when building an app takes months. Once AI lets every department build its own, the number of apps becomes the thing to watch, and somebody has to own it. You get the same gap when each team has a small monthly budget for AI agents. Every team stays within it, and the company\'s bill still doubles when the number of teams does.',
         intent: {
             learningObjective: 'Explain why a limit on each AI-built app can\'t protect a shared system once the number of apps keeps growing.',
             assessmentType: 'conceptual-understanding',

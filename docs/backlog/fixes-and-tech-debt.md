@@ -2827,6 +2827,18 @@ one, the domain build failed three times with "unknown claim" after the reviews 
 - One command lists the claims of the lessons that no question uses, and the lessons with fewer than five keyed questions
 - Each command has a test, and `docs/question-quality/remediation.md` names both
 
+### QUIZ-1389 · The recycled-bank tests time out when the computer is busy
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the wording pass over the four Vibe Coding files on 2026-12-29. `server/tests/returning-player.test.js` failed in two runs of the
+server suite with "Test timed out in 5000ms", in the tests that use `sitUntilRecycled`. The file passed alone on the same code. Those tests play the 400 questions of
+`api-design` until the bank starts again, so each one is near the limit of 5 seconds. The change on that day did not touch `api-design`.
+
+**The cost:** a red server suite that says nothing about the change, so a person must run it again to know.
+
+**Acceptance Criteria:**
+- The full server suite passes three times in a row while the domain suite runs at the same time
+- The tests still show that a used bank starts again with all of its questions
+
 ---
 
 ## E61 — Domain Scripts
@@ -3169,3 +3181,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-1253 | A mistake from before the history disappears when its question is reworded | E2 Tech Debt | P3 | No |
 | QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | Yes |
 | QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | Yes |
+| QUIZ-1389 | The recycled-bank tests time out when the computer is busy | E2 Tech Debt | P3 | No |
