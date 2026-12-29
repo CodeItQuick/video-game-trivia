@@ -68,7 +68,7 @@ it puts the bank in place and it is the gate that says the quiz is complete.
 | Is the quiz wired end to end? | Is the claim worth testing? | Can the answer be guessed from form? |
 | The registry, the factory, the views, the build | The claims ledger | The `RawQuestion` text |
 | Counts questions, tiers and tags | Grades evidence | Rewrites stems and options |
-| `scripts/validate-quiz.mjs` | `.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs` | `domain/scripts/question-rules.mjs` |
+| `scripts/validate-quiz.mjs` | `.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs` | A fresh reader, with `reviewing-question-clarity` |
 
 A bank that this skill passes can still be unfair and unfounded. A bank those two
 pass can still be unreachable because nothing registered it.

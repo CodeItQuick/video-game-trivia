@@ -1,6 +1,6 @@
 // QUIZ-1249. Prints as JSON how often each question was shown, and how many defects the players
-// reported on it, by the key of the question. It holds no player and no comment. Give it to
-// `domain/scripts/rank-questions.mjs --usage`. It only reads the database.
+// reported on it, by the key of the question. It holds no player and no comment.
+// It only reads the database.
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);

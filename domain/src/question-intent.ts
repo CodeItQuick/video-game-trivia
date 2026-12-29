@@ -12,8 +12,7 @@ export const ASSESSMENT_TYPES: readonly string[] = [
 ];
 
 /**
-The technical difficulty of each tier. QUIZ-1340. This is the one map from a tier to its level, and
-docs/question-quality/difficulty.md says which reasoning each level needs. A question gets its level
+The technical difficulty of each tier. QUIZ-1340. This is the one map from a tier to its level. A question gets its level
 from the file that holds it, so it has no field for it.
 */
 export const DIFFICULTY_OF_TIER = {

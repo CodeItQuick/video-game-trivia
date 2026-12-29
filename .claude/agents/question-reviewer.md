@@ -1,6 +1,6 @@
 ---
 name: question-reviewer
-description: Does one task about quiz questions from one prompt file, such as a prompt of careful-answers.mjs. It has only Read and Write, so it starts with a small context.
+description: Does one task about quiz questions from one prompt file. It has only Read and Write, so it starts with a small context.
 tools: Read, Write
 model: inherit
 ---

@@ -64,8 +64,7 @@ first is decided in step 1 and is the single most consequential choice here.
 
 ## Place in the question workflow
 
-`docs/question-quality/workflow.md` shows the whole route from a research claim
-to a reviewed question. This skill is step 2.
+This skill is step 2 of the route from a research claim to a reviewed question.
 
 - **Owns:** the categories of a bank, its topic picker, and the size of each authoring round.
 - **Input:** a bank with free tags, and its ledger.
@@ -74,7 +73,7 @@ to a reviewed question. This skill is step 2.
   `keying-a-bank-to-its-ledger` for the evidence of each new question, then
   `sharpening-quiz-questions` for its words. `bank-grid.mjs` is the check.
 
-**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+**When two rules conflict, the higher requirement wins.** The
 order is: factual correctness, exactly one defensible answer, sufficient
 information, comprehension, practical relevance, distractor quality, resistance
 to guesses, brevity, consistent style. A lower requirement never overrides a
@@ -275,8 +274,8 @@ npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 
 
 `round.json` is an array of `{ file, claim?, question }` and the append writes
 the `<file>#<index>:key` reference into the ledger itself, so the reference
-and the question cannot disagree. Run `node domain/scripts/question-rules.mjs --rule QQ008` on each tier
-file between the append and the levelling: E21 saw 17 to 35 flags a round on
+and the question cannot disagree. Compare the length of the four answers
+between the append and the levelling: E21 saw 17 to 35 uneven questions a round on
 the first draft, all keys of three words against two-word distractors. The
 levelling script cannot touch `c` and refuses an index below `--from`, which
 is the round-2 question an unbounded run once rewrote. The entry diff replaces

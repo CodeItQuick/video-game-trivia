@@ -2,18 +2,16 @@
 //
 // The skill scripts import it with plain Node, with no build and no node_modules.
 // The domain commands import it with ts-node. Its types are in read-bank.d.mts.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
-import path from 'node:path';
 import { compileFunction } from 'node:vm';
 
 /**
 The folder of the banks, from the repository root. QUIZ-1166 changes this line.
 */
 export const BANKS_FOLDER = 'domain/src';
-const BANK_NAME = /-questions$/;
 
-export const DISPLAYED = ['a', 'b', 'c', 'e'];
+const DISPLAYED = ['a', 'b', 'c', 'e'];
 
 const QUESTION_FIELD = /(?<![\w.$])question["']?\s*:/;
 
@@ -99,67 +97,6 @@ export function readBankFile(file) {
     } catch (error) {
         throw new Error(`cannot read ${file}: ${error.message}`, { cause: error });
     }
-}
-
-/**
-Each question with its place, and with the text that a player sees apart from the rest.
-*/
-export function placed(file, questions) {
-    const bank = path.basename(path.dirname(path.resolve(file)));
-    return questions.map((raw, index) => ({
-        bank,
-        file,
-        index: index + 1,
-        setup: raw.setup ?? '',
-        question: raw.question,
-        format: raw.format,
-        options: { a: raw.a, b: raw.b, c: raw.c, e: raw.e },
-        explanation: raw.explanation ?? '',
-        tags: raw.tags ?? [],
-        intent: raw.intent,
-        raw,
-    }));
-}
-
-/**
-Each bank folder below the repository root, as a path that starts with `root`.
-*/
-export function bankFolders(root) {
-    const parent = path.join(root, BANKS_FOLDER);
-    return readdirSync(parent).filter(name => BANK_NAME.test(name)).map(name => path.join(parent, name));
-}
-
-function filesUnder(target) {
-    const names = statSync(target).isFile() ? [''] : readdirSync(target).filter(name => name.endsWith('.ts'));
-    return names.map(name => path.join(target, name));
-}
-
-/**
-The questions of a file or of a folder, and the surveys, which hold no key to check.
-*/
-export function readBanks(target) {
-    const read = filesUnder(target).map(file => ({ file, ...readBankFile(file) }));
-    const banks = read.filter(one => one.kind === 'bank').map(({ file, questions }) => ({ file, questions: placed(file, questions) }));
-    const surveys = read.filter(one => one.kind === 'survey').map(one => one.file);
-    return { banks, surveys };
-}
-
-/**
-The bank files of a target, for a gate script. A target that the gate cannot
-measure stops the command with exit code 2, because a count of 0 reads as a pass.
-*/
-export function banksForGate(target) {
-    try {
-        const { banks, surveys } = readBanks(target);
-        for (const file of surveys) {console.error(`${file} is a survey: its items have no key, and this command does not measure it`);}
-        if (banks.length > 0) {return banks;}
-        console.error(`${target} holds no question that this command can measure`);
-    } catch (error) {
-        console.error(error.message);
-    }
-    // Only a gate script calls this function, and each one is a command.
-    // eslint-disable-next-line unicorn/no-process-exit
-    return process.exit(2);
 }
 
 /**
