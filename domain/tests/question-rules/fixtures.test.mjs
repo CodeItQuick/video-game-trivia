@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { issuesOf, loadRules } from '../../scripts/question-rules/engine.mjs';
 import { readBankFile } from '../../scripts/read-bank.mjs';
 
-const FIXTURES = path.join(import.meta.dirname, '../../../docs/question-quality/fixtures');
+const FIXTURES = path.join(import.meta.dirname, '../fixtures/questions');
 const reviewed = readBankFile(path.join(FIXTURES, 'reviewed-questions.ts')).questions;
 const corrected = readBankFile(path.join(FIXTURES, 'corrected-questions.ts')).questions;
 

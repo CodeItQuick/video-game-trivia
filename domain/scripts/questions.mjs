@@ -3,8 +3,7 @@
 //
 //     node domain/scripts/questions.mjs <command> [target ...] [--changed] [--base <git ref>] [--json]
 //
-// docs/question-quality/commands.md lists the commands, their targets and their exit codes. This
-// file holds no check. It gives the targets and the flags to the script of each check.
+// This file holds no check. It gives the targets and the flags to the script of each check.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';

@@ -11,8 +11,7 @@ const RULE_PLACES = [
     'domain/scripts/question-text.mjs',
     'domain/scripts/read-bank.mjs',
     'domain/tests/question-rules/',
-    'docs/question-quality/fixtures/',
-    'docs/question-quality/rule-baseline.json',
+    'domain/tests/fixtures/questions/',
     `${SKILLS}evidence-based-practice-questions/scripts/validate-ledger.mjs`,
 ];
 

@@ -5,7 +5,7 @@ import { flagsOf } from '../scripts/question-rules/measure.mjs';
 import { loadRules } from '../scripts/question-rules/engine.mjs';
 import { readBanks, wordsOf } from '../scripts/read-bank.mjs';
 
-const FIXTURES = path.join(import.meta.dirname, '../../docs/question-quality/fixtures');
+const FIXTURES = path.join(import.meta.dirname, 'fixtures/questions');
 const read = name => readBanks(path.join(FIXTURES, `${name}-questions.ts`)).banks[0].questions;
 const tuning = read('effort-tuning');
 const heldOut = read('effort-held-out');

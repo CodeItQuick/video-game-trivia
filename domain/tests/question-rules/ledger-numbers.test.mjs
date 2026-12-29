@@ -283,7 +283,7 @@ describe('keyClaims', () => {
     });
 
     it('takes the place of the original of a fixture', () => {
-        const fixture = { bank: 'fixtures', file: 'docs/question-quality/fixtures/reviewed-questions.ts', index: 1, raw: { source: 'domain/src/demo-area-questions/junior.ts#4' } };
+        const fixture = { bank: 'fixtures', file: 'domain/tests/fixtures/questions/reviewed-questions.ts', index: 1, raw: { source: 'domain/src/demo-area-questions/junior.ts#4' } };
 
         expect(keyClaims(fixture, claimsOf)).toEqual([row]);
     });

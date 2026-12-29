@@ -63,8 +63,7 @@ full of references that resolve to nothing at runtime, which is the state
 
 ## Place in the question workflow
 
-`docs/question-quality/workflow.md` shows the whole route from a research claim
-to a reviewed question. This skill is step 1.
+This skill is step 1 of the route from a research claim to a reviewed question.
 
 - **Owns:** the technical research claims, and the grade of each claim.
 - **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
@@ -74,7 +73,7 @@ to a reviewed question. This skill is step 1.
   `keying-a-bank-to-its-ledger` links the questions to the claims. Below L2,
   another run of this skill for the next level.
 
-**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+**When two rules conflict, the higher requirement wins.** The
 order is: factual correctness, exactly one defensible answer, sufficient
 information, comprehension, practical relevance, distractor quality, resistance
 to guesses, brevity, consistent style. A lower requirement never overrides a

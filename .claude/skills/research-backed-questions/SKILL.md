@@ -49,8 +49,7 @@ how it should read.
 
 ## Place in the question workflow
 
-`docs/question-quality/workflow.md` shows the whole route from a research claim
-to a reviewed question. This skill is step 1.
+This skill is step 1 of the route from a research claim to a reviewed question.
 
 - **Owns:** the work-style items, and the evidence for each work-style factor.
 - **Input:** one work-style factor and its 11 items.
@@ -58,7 +57,7 @@ to a reviewed question. This skill is step 1.
 - **Next:** `sharpening-quiz-questions` for the form of an item, after an instruction to
   apply the verdicts. `validate-bank.mjs` is the check.
 
-**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+**When two rules conflict, the higher requirement wins.** The
 order is: factual correctness, exactly one defensible answer, sufficient
 information, comprehension, practical relevance, distractor quality, resistance
 to guesses, brevity, consistent style. A lower requirement never overrides a

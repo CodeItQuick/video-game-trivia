@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Repository } from './repository.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-coverage.mjs');
-const BASELINE = path.join(import.meta.dirname, '../../../docs/question-quality/vibe-coding-coverage-baseline.json');
+const BASELINE = path.join(import.meta.dirname, '../fixtures/questions/vibe-coding-coverage-baseline.json');
 const BANK = 'vibe-coding-questions';
 const FILE = `${BANK}/mid.ts`;
 const legacy = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };

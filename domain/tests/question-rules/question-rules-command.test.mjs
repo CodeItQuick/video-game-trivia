@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-rules.mjs');
 const LEDGER = path.join(import.meta.dirname, '../../../.claude/skills/evidence-based-practice-questions/scripts');
-const FIXTURES = path.join(import.meta.dirname, '../../../docs/question-quality/fixtures');
+const FIXTURES = path.join(import.meta.dirname, '../fixtures/questions');
 
 const clean = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };
 const twice = { question: 'Which other one?', a: 'one', b: 'One.', c: 'three', e: 'four' };

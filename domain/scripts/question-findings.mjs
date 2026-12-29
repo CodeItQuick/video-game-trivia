@@ -13,7 +13,7 @@ const SCHEMA = 'question-schema';
 const OBJECTIVES = 'objective-schema';
 
 /**
-What to do for each rule that can fail `questions:check`. docs/question-quality/commands.md names the owner of each one.
+What to do for each rule that can fail `questions:check`.
 */
 export const REPAIRS = {
     [SCHEMA]: 'Correct the id or the intent, as domain/src/question-intent.ts says',
@@ -25,7 +25,7 @@ export const REPAIRS = {
     QQ027: 'Write the learningObjective of the intent',
     QQ028: 'Write the rationale of each wrong answer in the intent',
     QQ029: 'Name a strong or moderate claim of the ledger of the area',
-    QQ037: 'State needsSoftwareKnowledge and reasoning in the intent, as docs/question-quality/difficulty.md says. Ask a recall question only in the junior or mid tier',
+    QQ037: 'State needsSoftwareKnowledge and reasoning in the intent, as domain/src/question-intent.ts says. Ask a recall question only in the junior or mid tier',
 };
 
 const LINE = /^(?:(QQ\d+) )?(?:(Error|Warning|Review) {2})?(\S.*?\.ts) #(\d+)(?: [a-z]+)?: (.+)$/gm;

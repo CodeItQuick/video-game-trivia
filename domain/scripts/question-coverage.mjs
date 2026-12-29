@@ -7,7 +7,7 @@
 //
 // A target is a bank file or a folder. With no target, the command reads all banks. It changes no bank.
 // `--objectives` names the folder of the catalogues and the mappings, and docs/learning-objectives is
-// the default. Both files of an area can be absent. docs/question-quality/coverage.md explains the output.
+// the default. Both files of an area can be absent.
 //
 // The warnings come from the words of the bank.
 //

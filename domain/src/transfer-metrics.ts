@@ -6,7 +6,6 @@ import { SUCCESS_INTERVALS } from './review-schedule.js';
 /**
 The numbers that say if a player can use an idea on a different problem, from the answers
 of all players and a mapping of the questions to objectives. QUIZ-1330.
-docs/question-quality/transfer-report.md says what each number means.
 */
 export type MappedQuestion = { questionKey: string; version: string; objectiveId: string; scenarioId: string };
 

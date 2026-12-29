@@ -518,7 +518,7 @@ result.
 
 **Progress on 2026-12-23:** `measure-reviews.mjs` and `references/grader-brief.md` exist, and each criterion
 except the first is met. The review ran on 10 of the 106 questions, two times, with one grader for each
-run. The result is in `docs/question-quality/regression-set.md`.
+run. The result was in `docs/question-quality/regression-set.md`, deleted on 2026-12-29.
 **Open:** the run on the whole set. Two runs of 106 questions are 212 agents, and one agent used about
 93,000 tokens.
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { bankFolders, readBanks, readBankText } from '../scripts/read-bank.mjs';
 
 const ROOT = path.join(import.meta.dirname, '..', '..');
-const FIXTURES = path.join(ROOT, 'docs/question-quality/fixtures');
+const FIXTURES = path.join(ROOT, 'domain/tests/fixtures/questions');
 
 const answers = "a: 'one', b: 'two', c: 'three', e: 'four'";
 
@@ -152,7 +152,7 @@ describe('readBanks', () => {
 
         expect(banks[0].questions).toHaveLength(10);
         expect(banks[0].questions[0]).toMatchObject({
-            bank: 'fixtures',
+            bank: 'questions',
             file,
             index: 1,
             setup: 'A meta-analysis of studies from 2019 to 2025 pools 27 effect sizes on how AI coding assistance changes developer productivity.',

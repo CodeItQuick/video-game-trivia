@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { aiAssistedDeveloperTrack } from '../src/role-track.js';
 import { readBankFile } from '../scripts/read-bank.mjs';
 
-const FIXTURES = path.join(import.meta.dirname, '../../docs/question-quality/fixtures');
+const FIXTURES = path.join(import.meta.dirname, 'fixtures/questions');
 const read = name => readBankFile(path.join(FIXTURES, name)).questions;
 const fixtures = read('reviewed-questions.ts');
 const tuning = read('tuning-questions.ts');

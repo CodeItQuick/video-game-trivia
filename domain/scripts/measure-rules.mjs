@@ -3,9 +3,9 @@
 //
 //     node domain/scripts/measure-rules.mjs [rule file or folder ...] [--group effort] [--save] [--json]
 //
-// docs/question-quality/regression-set.md describes the 106 questions. The report gives the
+// The set holds 106 questions, each with a verdict and its defects. The report gives the
 // held-out part apart, because nobody tunes a rule on it. `--save` writes the baseline
-// docs/question-quality/rule-baseline.json. Read the changes before you save them.
+// domain/tests/fixtures/questions/rule-baseline.json. Read the changes before you save them.
 // `--group effort` measures the 32 examples of QUIZ-1341 in place of the 106 questions, against their own baseline.
 // A target, such as question-rules/rules/qq001.mjs, limits the table and the changes to its rules.
 // A rule that the code no longer has is always in the changes.
@@ -22,7 +22,7 @@ import { readBanks } from './read-bank.mjs';
 
 const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const RULES = path.join(REPOSITORY, 'domain/scripts/question-rules/rules');
-const FIXTURES = path.join(REPOSITORY, 'docs/question-quality/fixtures');
+const FIXTURES = path.join(REPOSITORY, 'domain/tests/fixtures/questions');
 // The files of each group. A group has its own baseline, so one never changes the numbers of the other.
 const GROUPS = {
     judged: { originals: ['reviewed'], tuning: ['tuning'], heldOut: ['held-out'], corrected: ['corrected'], baseline: 'rule-baseline.json' },
@@ -97,7 +97,7 @@ async function main() {
     if (values.save && positionals.length > 0) {throw new Error('--save writes the baseline of all rules, so it takes no target');}
     if (!Object.hasOwn(GROUPS, values.group)) {throw new Error(`no group '${values.group}'. The groups are ${Object.keys(GROUPS).join(', ')}`);}
     const group = GROUPS[values.group];
-    const baseline = path.join(REPOSITORY, 'docs/question-quality', group.baseline);
+    const baseline = path.join(FIXTURES, group.baseline);
     const rules = await loadRules();
     const ids = positionals.length > 0 ? await ruleIdsOf(positionals) : new Set(rules.map(rule => rule.id));
     const originals = read(group.originals);

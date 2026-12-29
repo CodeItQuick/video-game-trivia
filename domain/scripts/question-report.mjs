@@ -6,7 +6,7 @@
 //
 // A target is a bank file or a folder. With no target, the report holds all banks. It joins the
 // results of question-rules.mjs and guess-keys.mjs, and it changes no bank file.
-// It compares each whole bank with docs/question-quality/bank-baseline.json. `--save` writes that
+// It compares each whole bank with domain/tests/fixtures/questions/bank-baseline.json. `--save` writes that
 // file. Read the changes before you save them.
 //
 // A bank that misses a share of the technical depth gets a Warning.
@@ -25,7 +25,7 @@ import { table } from './table.mjs';
 
 const { citationsByStem } = createRequire(import.meta.url)('../../server/src/domain/dist/generated/practice-citations.js');
 
-const BASELINE = path.join(REPOSITORY, 'docs/question-quality/bank-baseline.json');
+const BASELINE = path.join(REPOSITORY, 'domain/tests/fixtures/questions/bank-baseline.json');
 
 /**
 A claim that the intent names, or a claim of a ledger that names the question as its key. That ledger can be the one of another area.

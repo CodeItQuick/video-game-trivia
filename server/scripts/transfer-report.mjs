@@ -1,6 +1,6 @@
 // QUIZ-1330. Prints as JSON if a player can use an idea on a different problem, from a mapping of the
 // questions to objectives and a history of answers. The output names no player and no sitting, and it
-// holds no text of a player. docs/question-quality/transfer-report.md says what each number means.
+// holds no text of a player.
 //
 //     node server/scripts/transfer-report.mjs --mapping <mapping.json> --history <history.json>
 //     node --env-file=server/.env server/scripts/transfer-report.mjs --mapping <mapping.json> --database

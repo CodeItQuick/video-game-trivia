@@ -1,8 +1,8 @@
 // Ranks questions by how much each one needs a fix. QUIZ-1249. QUIZ-1346 added the depth.
 //
 // The level comes first, and a player report, the first role test, the displays and the number of
-// findings order the questions of one level. The categories are those of
-// docs/question-quality/precedence.md.
+// findings order the questions of one level. A category is the requirement that
+// a defect breaks, such as correctness.
 //
 // `shallow` is a question with a low depth. It breaks no rule alone, because the target for the depth is a share of the bank.
 export const LEVELS = ['critical', 'defect', 'shallow', 'cosmetic'];
