@@ -73,7 +73,10 @@ The "may" stays, because the source does not say that isolation always works.
 
 5. Read the four answers without the question. If one now stands out, fix it or restore
    the old words.
-6. In `domain/`, run `npm run check-questions -- --since main` and
+6. If the text of a `question` changed, run `npm run generate:citations` at the repository
+   root. Citations are found by that text, so without this step the build stops with "The
+   generated citations are stale", and a lesson can lose the question from its boss fight.
+7. In `domain/`, run `npm run check-questions -- --since main` and
    `npm test -- --run && npm run build && npm run lint`.
 
 Then tell the user which questions changed, with the old and new words, and which lines
