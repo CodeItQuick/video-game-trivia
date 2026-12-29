@@ -6,7 +6,7 @@ import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { afterAll, expect, test } from 'vitest';
 import { readBankFile } from '../scripts/read-bank.mjs';
-import { textKey } from '../src/question-key.ts';
+import { questionKey, textKey } from '../src/question-key.ts';
 import { catalogueProblems, coverageLines, lessonProblems, mappingProblems } from '../scripts/validate-objectives.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -251,10 +251,10 @@ test('the command names each defect of the invalid example and of its mapping', 
 test('the command finds a mapped question in the real bank', () => {
     const [first] = readBankFile(path.join(ROOT, 'domain/src/vibe-coding-questions/mid.ts')).questions;
     const answers = [first.a, first.b, first.c, '', first.e, ''];
-    const questionKey = textKey({ message: () => first.question, answer: slot => answers[slot] });
+    const asked = { message: () => first.question, answer: slot => answers[slot], id: () => first.id };
     const question = {
-        questionKey,
-        version: questionKey,
+        questionKey: questionKey(asked),
+        version: textKey(asked),
         file: 'mid.ts',
         objectiveId: 'vibe_coding.check-the-saved-data',
         scenarioId: 'vibe_coding.check-the-saved-data.stock-count',
