@@ -37,34 +37,34 @@
           "description": "A developer asks for a function that adds the prices of a cart. The API returns each price as a string, and the request does not say so."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.smart-enough-to-know",
-          "pattern": "belief-of-a-developer",
-          "description": "A developer says that the AI is smart and knows what they mean, so they do not explain every detail."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.two-repair-lists",
+          "pattern": "same-request-two-results",
+          "description": "The same short request in two new chats gives two repair lists in different orders."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.search-box-without-the-word",
-          "pattern": "missing-vocabulary",
-          "description": "A builder wants a certain behavior of a search box and does not know its technical name."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.guest-list-column-titles",
+          "pattern": "description-instead-of-term",
+          "description": "A builder describes how a hotel's guest list should scroll without knowing the technical name."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.remove-the-old-customers",
-          "pattern": "word-with-two-meanings",
-          "description": "An agent removes customers from an app, and the builder sees a shorter list."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.same-sentence-stronger-model",
+          "pattern": "what-stays-unknown",
+          "description": "A builder sends the same incomplete request to a stronger model after the first model picked the unwanted meaning."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.partner-refund-rules",
+          "id": "vibe_coding.say-what-the-ai-cannot-know.bike-maker-discounts",
           "pattern": "private-fact",
-          "description": "An app must follow rules of a partner company, and the first AI version has them wrong."
+          "description": "A bike workshop's invoice tool needs discount rules that a maker shares only by email."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.login-page-details",
+          "id": "vibe_coding.say-what-the-ai-cannot-know.check-out-after-check-in",
           "pattern": "detail-with-usual-answer",
-          "description": "A builder writes a short request for a login page and decides what to leave out."
+          "description": "A builder wonders whether a request for a hotel booking form must mention the order of the dates."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.free-hotel-rooms",
-          "pattern": "silent-choice",
-          "description": "An AI builds a page for a hotel at once, without a question to the builder."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.available-library-books",
+          "pattern": "case-that-splits-two-meanings",
+          "description": "An AI silently picks one of two meanings of \"available\" for a school library's book page."
         },
         {
           "id": "vibe_coding.say-what-the-ai-cannot-know.top-customers-echo",
@@ -211,29 +211,29 @@
           "description": "The import and the chart of a sales page each passed a check alone. Together, the chart shows the months in the wrong order."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.dream-page-or-task-list",
-          "pattern": "idea-to-tasks",
-          "description": "Two people ask an AI for the same app. One describes the idea, and the other lists small tasks."
+          "id": "vibe_coding.split-the-app-into-checkable-parts.first-screen-against-request",
+          "pattern": "checkable-request",
+          "description": "A builder tries the first screen that an AI made and compares it with the parts of the request."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.booking-app-wrong-price",
-          "pattern": "one-large-request",
-          "description": "An AI builds a complete booking app from one request, and one value on the last screen is wrong."
+          "id": "vibe_coding.split-the-app-into-checkable-parts.flea-market-payout",
+          "pattern": "first-wrong-result",
+          "description": "A tool with four parts gives a wrong payout, and the result of each part can be seen."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.guest-list-import",
+          "id": "vibe_coding.split-the-app-into-checkable-parts.six-lost-students",
           "pattern": "next-part-on-unchecked-part",
-          "description": "A developer asks an AI for a second part without a look at the result of the first part."
+          "description": "An AI builds a lesson plan from an imported list that has silently lost some names."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.four-small-tools",
+          "id": "vibe_coding.split-the-app-into-checkable-parts.four-dentist-tools",
           "pattern": "split-or-not",
-          "description": "A developer decides which of four small tools an AI can build in one piece."
+          "description": "A builder looks for the one tool out of four that has no result in the middle."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.order-form-and-list",
+          "id": "vibe_coding.split-the-app-into-checkable-parts.stall-booking-and-map",
           "pattern": "separate-chats-joined",
-          "description": "Two AI chats build two parts of one app, and the parts fail when they are connected."
+          "description": "Two AI chats build two parts that write the same stall in different ways."
         },
         {
           "id": "vibe_coding.split-the-app-into-checkable-parts.recipe-app-in-layers",
@@ -369,29 +369,29 @@
           "description": "A team chooses the next feature from its chat with the AI. The person who will use the tool each day did not see the chat."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.recipe-app-next-step",
-          "pattern": "advice-without-goal",
-          "description": "A developer asks an AI what to improve next in a recipe app and gives no facts about its users."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.bookshop-wish-list-reason",
+          "pattern": "source-of-a-reason",
+          "description": "An AI that saw only one question recommends a wish list for a bookshop and gives a reason about its customers."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.two-halves-of-an-event-app",
-          "pattern": "people-without-one-goal",
-          "description": "Two friends each direct an AI for one half of an event app, and they did not discuss its purpose."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.notes-only-one-ai-reads",
+          "pattern": "which-change",
+          "description": "Two people build one app with separate AIs, and a fact about the audience is only in the notes that one of the AIs reads."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.phone-number-in-and-out",
-          "pattern": "conflicting-directions",
-          "description": "Two students send opposite instructions about one form field to the same AI agent."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.laundry-prices-off-and-on",
+          "pattern": "obeying-is-not-agreeing",
+          "description": "Two laundry owners give one AI opposite requests about prices, and it carries out both in turn."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.hotel-site-remarks",
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.football-app-four-questions",
           "pattern": "finding-or-guess",
-          "description": "An AI evaluates the website of a small hotel and makes four remarks. It knows nothing about the guests."
+          "description": "An AI with full access to a football club's app, but no facts about its members, gets four questions."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.ward-shift-planner",
-          "pattern": "choice-of-speaker",
-          "description": "Three people share one AI chat, and a planner that runs well is not usable for the people on a hospital ward."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.laundry-list-wrong-order",
+          "pattern": "rejection-without-direction",
+          "description": "A laundry owner rejects the sorting of an AI-made list without saying which sorting is needed."
         },
         {
           "id": "vibe_coding.give-direction-to-the-one-with-the-facts.who-decides-next-build",
@@ -551,24 +551,24 @@
           "description": "A developer uses one AI tool for a throwaway chart and for a payment rule. The developer reads every line of one of them and none of the other."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.accountant-tests-the-invoices",
-          "pattern": "fault-and-observer",
-          "description": "An accountant without programming knowledge tests an invoice app from an AI."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.trainer-reads-the-plans",
+          "pattern": "what-the-expert-can-see",
+          "description": "A fitness trainer who can't program tests an app that writes training plans by reading them."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.same-mark-from-two-people",
-          "pattern": "equal-opinions",
-          "description": "A person without programming knowledge and a developer both praise the same AI-made app."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.receptionist-and-developer-agree",
+          "pattern": "skill-that-was-not-used",
+          "description": "A receptionist and a developer praise a gym app after they both only clicked through its screens."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.tidy-code-for-medicine-doses",
-          "pattern": "fault-and-observer",
-          "description": "A developer reviews tidy AI code for an app that plans doses of medicine."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.ferry-wind-limit",
+          "pattern": "mistake-in-the-request",
+          "description": "A developer approves a ferry wind warning app that correctly follows a wrong limit in the request."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.we-used-an-agent",
-          "pattern": "vague-report",
-          "description": "A teammate hands over a project and says that the team used a coding agent."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.charity-app-handover-note",
+          "pattern": "what-a-note-implies",
+          "description": "Somebody takes over a charity's app, and the notes only say that it was built with a coding agent."
         },
         {
           "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.smarter-or-better-trained",
@@ -739,29 +739,29 @@
           "description": "A dashboard shows twelve good-looking customers on its first day. Nobody imported a customer yet."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.polished-order-form",
-          "pattern": "polish-as-evidence",
-          "description": "A colleague trusts a shop website because its design has a lot of polish."
+          "id": "vibe_coding.check-the-data-behind-the-screen.contact-form-thank-you",
+          "pattern": "which-part-is-proved",
+          "description": "A contact form shows a thank-you message, and nothing else about it has been looked at."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.recipe-saved-message",
-          "pattern": "success-message",
-          "description": "A page of a recipe app shows a success message after a click on a new button."
+          "id": "vibe_coding.check-the-data-behind-the-screen.campsite-booking-other-phone",
+          "pattern": "evidence-at-the-other-end",
+          "description": "A new booking appears in the list on the laptop where it was entered, on a page that a whole campsite team will use."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.hidden-delete-button-principle",
+          "id": "vibe_coding.check-the-data-behind-the-screen.theater-refund-without-page",
           "pattern": "rule-on-the-page",
-          "description": "An AI hides a button to carry out a rule about who can delete a photo."
+          "description": "A clerk sends a refund request straight to the server after an AI hid the refund button on the page."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.club-app-remaining-faults",
-          "pattern": "where-faults-remain",
-          "description": "The basic functions of a generated club app work, and faults are probably left."
+          "id": "vibe_coding.check-the-data-behind-the-screen.pharmacy-same-name",
+          "pattern": "data-cannot-tell-apart",
+          "description": "A second customer with the same name signs up in a pharmacy app that finds prescriptions by name alone."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.no-orders-page",
+          "id": "vibe_coding.check-the-data-behind-the-screen.campsite-empty-morning-list",
           "pattern": "silent-failure",
-          "description": "A page shows an empty list after an AI added error handling."
+          "description": "A booking page shows an empty list after an AI replaced its error messages with an empty list."
         },
         {
           "id": "vibe_coding.check-the-data-behind-the-screen.note-after-reload-principle",
@@ -922,29 +922,29 @@
           "description": "A build tool reports success for a phone app. Nobody installed the result on a phone."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.friend-cannot-start-app",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.pdf-program-left-behind",
           "pattern": "unrecorded-install",
-          "description": "An app starts on the laptop where an agent built it and not on the laptop of a friend."
+          "description": "An app needs a separate program that an agent installed on one laptop, and only the app's folder is copied to a new computer."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.same-wrong-total-on-two-computers",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.same-wrong-fare-on-two-computers",
           "pattern": "fault-travels-with-the-files",
-          "description": "A generated app shows the same wrong total on the laptop of the builder and on an empty computer."
+          "description": "An app shows the same wrong taxi fare on the builder's laptop and on an empty computer."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.missing-menu-file",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.menu-folder-with-your-name",
           "pattern": "address-of-a-file",
-          "description": "A colleague receives all files of an app, and one file is not found."
+          "description": "A colleague receives an app whose code contains the exact folder of a file on the builder's laptop."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.running-but-no-page",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.running-shop-first-order",
           "pattern": "started-is-not-ready",
-          "description": "A hosting service shows a good status, and visitors see no page."
+          "description": "A hosting service reports that a shop's program has started, and an AI claims that customers can order."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.successful-phone-build",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.mistake-that-stops-a-build",
           "pattern": "build-as-evidence",
-          "description": "An agent reports a successful build of a phone app."
+          "description": "An agent reports a successful build of a phone app that nobody has opened."
         },
         {
           "id": "vibe_coding.start-the-app-on-a-clean-machine.new-folder-same-laptop",
@@ -1080,29 +1080,29 @@
           "description": "A fault appears after version 7. The same steps on the kept version 6 give the same fault."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.double-count-left-for-later",
-          "pattern": "postponed-base-fault",
-          "description": "A builder knows about a small fault in an app and asks an AI for three more features before the repair."
+          "id": "vibe_coding.grow-from-a-version-that-works.halved-report-after-count-fix",
+          "pattern": "workaround-outlives-fault",
+          "description": "An AI hides a double count by halving it in a report, and later corrects the count without touching the report."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.search-fails-after-date-filter",
-          "pattern": "change-touches-shared-code",
-          "description": "An AI adds a filter for dates to an app. The search, which worked one day before, now finds nothing."
+          "id": "vibe_coding.grow-from-a-version-that-works.older-features-after-date-filter",
+          "pattern": "change-spreads-through-shared-code",
+          "description": "An AI adds a date filter to a florist's app, and the builder wonders which older features it could have broken."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.large-order-after-discounts",
-          "pattern": "check-changed-with-the-code",
-          "description": "An AI adds discounts to an app. On the same day, the builder checks the app with a much larger order than before."
+          "id": "vibe_coding.grow-from-a-version-that-works.large-invoice-on-old-version",
+          "pattern": "same-test-both-versions",
+          "description": "A builder changes the app and the test invoice on the same day and wants to know which one explains the wrong total."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.undo-request-or-saved-version",
+          "id": "vibe_coding.grow-from-a-version-that-works.undo-by-another-edit",
           "pattern": "restore-versus-rewrite",
-          "description": "A round of AI work broke an app. The builder and a colleague choose different ways to go back."
+          "description": "A builder asks an AI to undo its change by editing, and wants proof that the old code is fully back."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.library-bookings-to-club-bookings",
-          "pattern": "extend-or-start-new",
-          "description": "A builder needs a booking app for a sports club and has a stable booking app for a library."
+          "id": "vibe_coding.grow-from-a-version-that-works.starting-point-for-climbing-app",
+          "pattern": "proven-base-versus-matching-subject",
+          "description": "A builder can give an AI one starting point for a climbing hall's booking app and compares four of them."
         },
         {
           "id": "vibe_coding.grow-from-a-version-that-works.twentieth-rule-in-one-round",
@@ -1269,29 +1269,29 @@
           "description": "A tool built the test app correctly one time. A second person gave it the same request and got an app that did not save."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.small-function-score",
-          "pattern": "score-on-small-tasks",
-          "description": "A model has a very high score in a test where it writes one small function at a time."
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.jobs-that-match-a-function-score",
+          "pattern": "match-job-to-test",
+          "description": "A model has a top score for writing small functions, and four jobs are compared with that test."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.rare-framework-new-job",
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.same-requests-rare-framework",
           "pattern": "change-of-framework",
-          "description": "A developer had good results with an AI in a popular framework and now works with a rare one."
+          "description": "A developer sends the same server requests to an AI again, but for a reliable framework that few people use."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.page-from-a-picture",
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.closed-menu-in-a-picture",
           "pattern": "look-without-behavior",
-          "description": "An AI builds a page with menus and tabs from one picture, and the look is almost the same."
+          "description": "An AI builds a florist's web page from one picture in which the menu is closed."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.comparison-from-last-year",
-          "pattern": "outdated-result",
-          "description": "A developer has the comparison of two AI tools from last year, and both tools now use new models."
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.one-tool-got-a-new-model",
+          "pattern": "outdated-half-of-a-comparison",
+          "description": "Two AI tools were compared in spring, and since then only one of them has moved to a new model."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.favorite-framework-trial",
-          "pattern": "trial-on-wrong-ground",
-          "description": "An AI tool picks its own framework in a trial, but the app must stay in a different one."
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.choices-left-to-the-tool",
+          "pattern": "fix-the-real-constraint",
+          "description": "A builder prepares a one-page trial of an AI tool and decides which choices the tool may make itself."
         },
         {
           "id": "vibe_coding.judge-a-tool-on-work-like-yours.first-app-was-perfect",
@@ -1448,19 +1448,19 @@
           "description": "A generated JavaScript function sorts three two-digit scores correctly. The developer cannot read the code, and wants to know if it compares the scores as numbers."
         },
         {
-          "id": "vibe_coding.check-against-a-known-answer.function-you-cannot-read",
-          "pattern": "known-result-or-opinion",
-          "description": "A developer cannot read a generated function and chooses how to judge if it does what they asked."
+          "id": "vibe_coding.check-against-a-known-answer.swim-fees-after-the-treasurer",
+          "pattern": "choose-the-reference",
+          "description": "A club member who can't read code wants to know whether an AI's fee program gives the right fee for one family."
         },
         {
-          "id": "vibe_coding.check-against-a-known-answer.two-invoice-sorters",
-          "pattern": "choose-between-versions",
-          "description": "A developer compares two generated programs with real invoices and gets one result from both."
+          "id": "vibe_coding.check-against-a-known-answer.museum-group-discount-versions",
+          "pattern": "input-that-separates",
+          "description": "A developer has two generated ticket programs that differ only in whether a group of exactly 10 gets a discount."
         },
         {
-          "id": "vibe_coding.check-against-a-known-answer.reasonable-sales-total",
-          "pattern": "plausible-result",
-          "description": "A developer accepts a total from a generated report because its size feels normal."
+          "id": "vibe_coding.check-against-a-known-answer.bakery-roll-total-looks-normal",
+          "pattern": "which-bug-is-visible",
+          "description": "A bakery judges an AI program's daily total of rolls only by whether the number looks normal."
         },
         {
           "id": "vibe_coding.check-against-a-known-answer.two-discount-chats",
@@ -1577,34 +1577,34 @@
           "description": "Two agents check the same generated dashboard against one line of the spec. One uses curl and reports a pass, and the other uses a browser and reports a failure."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.cost-script-no-error",
-          "pattern": "no-error-is-not-correct",
-          "description": "A generated script prints the monthly costs of a user and shows no error message."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.boxes-counted-twice",
+          "pattern": "wrong-step-runs-fine",
+          "description": "A generated script for a food bank counts every box twice and is then run."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.empty-picture-descriptions",
-          "pattern": "form-versus-meaning",
-          "description": "A generated page passes an accessibility tool, and a blind customer has a problem with its pictures."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.vet-photo-descriptions",
+          "pattern": "check-finds-its-own-kind-of-fault",
+          "description": "An automatic check looks for missing photo descriptions on a generated website for a vet."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.perfect-booking-screenshot",
-          "pattern": "visual-check-only",
-          "description": "An agent confirms with a picture that a generated booking page matches the design."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.unconnected-buy-button",
+          "pattern": "visual-check-of-behavior",
+          "description": "An AI checks a cinema's ticket page by its look while the Buy button has no action behind it."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.forty-signup-tests",
-          "pattern": "many-similar-tests",
-          "description": "An agent reports a large number of passed tests for a new signup form."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.forty-free-slots",
+          "pattern": "many-tests-one-situation",
+          "description": "Forty generated tests for a vet's booking page all use a free slot."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.card-game-first-turns",
-          "pattern": "short-playtest",
-          "description": "A developer plays the first turns of a generated card game and sees no problem."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.lobby-quiz-two-rounds",
+          "pattern": "try-stops-before-the-end",
+          "description": "Two people play the first two of ten rounds of a generated quiz game in a cinema lobby."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.polite-contact-form",
-          "pattern": "builder-tests-alone",
-          "description": "A builder tries a generated form many times before a stranger uses it."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.one-name-signup",
+          "pattern": "tries-share-the-assumption",
+          "description": "A builder tests a food bank's signup form only with names that match the instruction to the AI."
         },
         {
           "id": "vibe_coding.name-what-a-passed-check-did-not-see.shop-by-ear",
@@ -1799,39 +1799,39 @@
           "description": "A bookkeeper has one hour to check a generated tax page. The builder can give the code, the summary of the AI, or a set of worked cases."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.the-dashboard-works",
-          "pattern": "vague-requirement-two-testers",
-          "description": "Two agents test one app against the requirement that the dashboard works, and their reports disagree."
+          "id": "vibe_coding.get-a-check-that-is-independent.unsorted-cake-orders-two-verdicts",
+          "pattern": "same-facts-different-verdicts",
+          "description": "Two AI agents see the same unsorted list of cake orders and draw opposite conclusions about whether the page works."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.search-box-confirmed-twice",
-          "pattern": "repeated-claim",
-          "description": "A developer asks an AI to confirm that it tested a new search box, and the AI confirms it."
+          "id": "vibe_coding.get-a-check-that-is-independent.did-you-test-the-login",
+          "pattern": "which-evidence",
+          "description": "An AI says that it tested a login page, and nothing else is shown."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.booking-site-empty-report",
-          "pattern": "silent-tester",
-          "description": "A second AI tests a generated booking site and reports no faults."
+          "id": "vibe_coding.get-a-check-that-is-independent.museum-prices-in-blind-spot",
+          "pattern": "unknown-blind-spot",
+          "description": "An AI tester that can't recognize wrong prices checks a museum's ticket site whose only bugs are wrong prices."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.wrong-rule-in-code-and-tests",
-          "pattern": "same-author-tests",
-          "description": "An AI misreads one rule and then writes both the code and its tests."
+          "id": "vibe_coding.get-a-check-that-is-independent.corrected-swim-fee-old-test",
+          "pattern": "corrected-code-wrong-test",
+          "description": "A developer corrects an AI's misread age rule in the code of a swimming club but leaves the AI's test unchanged."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.reminder-emails-one-message",
-          "pattern": "request-for-observation",
-          "description": "An AI says that reminder emails work, and the developer wants to find out if this is true."
+          "id": "vibe_coding.get-a-check-that-is-independent.reminders-with-email-stand-in",
+          "pattern": "replaced-part-in-test",
+          "description": "An AI tests a site's reminders with a stand-in that accepts every message and sends nothing."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.web-shop-twenty-faults",
-          "pattern": "unverified-fault-list",
-          "description": "An AI tester sends a long list of faults, and another AI is ready to repair them."
+          "id": "vibe_coding.get-a-check-that-is-independent.cancel-button-fixed-untested",
+          "pattern": "fix-before-confirmation",
+          "description": "A coding AI rewrites a bakery site's Cancel button because of an AI tester's report that nobody confirmed."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.clear-explanation-of-code",
-          "pattern": "explanation-as-proof",
-          "description": "A developer cannot follow generated code and gets a very clear explanation from the AI."
+          "id": "vibe_coding.get-a-check-that-is-independent.rounding-explained-the-wrong-way",
+          "pattern": "description-contradicts-code",
+          "description": "An AI wrongly tells a developer that its code rounds prices up, while the unchanged code rounds them down."
         },
         {
           "id": "vibe_coding.get-a-check-that-is-independent.code-that-stops-double-bookings",
@@ -2004,24 +2004,24 @@
           "description": "A page calculates a grant from income, family size and region. There is room for one more line on the page before the result."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.sales-steps-or-raw-code",
-          "pattern": "steps-against-raw-code",
-          "description": "A person checks an AI analysis of sales data in steps or as one reply with code."
+          "id": "vibe_coding.ask-for-the-steps-between.saved-sales-steps",
+          "pattern": "steps-shown-after-the-work",
+          "description": "A person asks to see the saved in-between results of a sales analysis that an AI has already finished."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.customers-who-stopped",
+          "id": "vibe_coding.ask-for-the-steps-between.cars-out-today",
           "pattern": "rows-behind-a-total",
-          "description": "An AI gives one number about customers to a person who knows them well."
+          "description": "The owner of a car rental knows every car and gets a single total from an AI."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.shop-owner-query-steps",
+          "id": "vibe_coding.ask-for-the-steps-between.unpaid-student-search",
           "pattern": "steps-in-plain-words",
-          "description": "A shop owner who cannot read a query receives an explanation of it in steps."
+          "description": "A person who can't read a database search gets a list of its steps in plain words, without any results."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.hours-to-pay-tool",
-          "pattern": "value-between-two-steps",
-          "description": "A tool with two steps gives one wrong result, and a developer wants to know which step to repair."
+          "id": "vibe_coding.ask-for-the-steps-between.newsletter-in-three-steps",
+          "pattern": "predict-the-later-result",
+          "description": "A person corrects a date in an English text after an AI has already translated it into French."
         },
         {
           "id": "vibe_coding.ask-for-the-steps-between.five-steps-in-words",
@@ -2173,24 +2173,24 @@
           "description": "A generated notes page shows a JSON error because the reply is an HTML page. The AI names two possible causes and needs one more detail."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.save-button-does-not-work",
-          "pattern": "what-the-ai-cannot-find",
-          "description": "A developer tells an agent that can read the whole project only that the save button does not work."
+          "id": "vibe_coding.report-the-fault-with-its-facts.wrong-child-ticket-price",
+          "pattern": "code-lacks-the-intention",
+          "description": "Someone tells an agent that can read a cinema app's code only that the price for children is wrong."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.broken-export-chat",
-          "pattern": "missing-observation",
-          "description": "A developer tells the AI in a chat that an export from the same chat is broken."
+          "id": "vibe_coding.report-the-fault-with-its-facts.label-script-stopped",
+          "pattern": "author-did-not-see-the-run",
+          "description": "Someone runs a label script from a chat on their own computer and tells the AI only that it didn't work."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.date-leaves-the-form",
-          "pattern": "incomplete-fault-report",
-          "description": "A developer reports to an AI that a form loses a date."
+          "id": "vibe_coding.report-the-fault-with-its-facts.vet-date-goes-empty",
+          "pattern": "detail-that-separates-two-causes",
+          "description": "An AI has two possible causes for a date that disappears on a vet's booking page and needs a detail from the user."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.slow-page-blamed-on-database",
-          "pattern": "premature-diagnosis",
-          "description": "A developer with a slow page tells the AI which part to repair."
+          "id": "vibe_coding.report-the-fault-with-its-facts.slow-stock-list",
+          "pattern": "observation-versus-guess",
+          "description": "Someone reports a food bank's slow stock list to an AI without knowing the cause."
         },
         {
           "id": "vibe_coding.report-the-fault-with-its-facts.whole-log-two-suspects",
@@ -2332,29 +2332,29 @@
           "description": "The second repair failed too. This time an error text names a file that the builder did not know about."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.fourth-try-same-message",
+          "id": "vibe_coding.stop-a-repair-loop.night-fares-new-fact",
           "pattern": "repair-loop",
-          "description": "A developer asks for a fourth repair after three failed ones."
+          "description": "A developer chooses the next message after three failed repairs of taxi fares."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.new-chat-same-information",
+          "id": "vibe_coding.stop-a-repair-loop.same-facts-in-a-new-chat",
           "pattern": "fresh-prompt",
-          "description": "A colleague gets working code from a new chat after a long chat failed."
+          "description": "A developer moves the same facts from a chat with six failed corrections to a new chat."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.four-repairs-left-behind",
+          "id": "vibe_coding.stop-a-repair-loop.restore-before-four-fixes",
           "pattern": "return-to-good-version",
-          "description": "A developer has code with the changes of four failed AI repairs in it."
+          "description": "A developer restores the code from before four failed fixes and stays in the same chat."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.five-real-causes",
+          "id": "vibe_coding.stop-a-repair-loop.sixth-real-cause",
           "pattern": "overconfident-diagnosis",
-          "description": "An AI announces the real cause in each round, and the fault stays."
+          "description": "An AI announces in every round that it fixed the real cause, and a person then tries the page."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.clear-goal-failing-test",
+          "id": "vibe_coding.stop-a-repair-loop.goal-known-test-fails",
           "pattern": "clarify-or-trace",
-          "description": "An AI understands the goal of a developer, but its code still fails a test."
+          "description": "An AI repeats a developer's goal correctly, but its code still fails the same correct test."
         },
         {
           "id": "vibe_coding.stop-a-repair-loop.rule-of-two-attempts",
@@ -2524,34 +2524,34 @@
           "description": "The AI explains an error in clear words, and the builder feels that it is solved. Nothing in the app changed."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.message-gone-page-still-fails",
+          "id": "vibe_coding.repair-where-the-fault-started.booking-message-removed",
           "pattern": "symptom-as-goal",
-          "description": "A builder asks an AI to remove an error message from a page. The message disappears, and the page still does not save."
+          "description": "A builder asks an AI to remove a failure message from a booking page, and the bookings still aren't saved."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.reminder-one-day-too-late",
+          "id": "vibe_coding.repair-where-the-fault-started.farm-shop-closing-time",
           "pattern": "code-follows-wrong-request",
-          "description": "An app sends a reminder at the time that the request named. The customers need a different time."
+          "description": "A builder writes the wrong closing time in a request and asks an AI to compare the code with that request."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.currency-right-total-wrong",
+          "id": "vibe_coding.repair-where-the-fault-started.euros-and-double-fee",
           "pattern": "request-and-code-both-wrong",
-          "description": "A builder corrects a wrong currency in a request. The new page shows the right currency and a wrong total."
+          "description": "A price page has one mistake that the request asked for and one that the request didn't ask for."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.beginner-says-now-it-is-clear",
-          "pattern": "clear-explanation-same-speed",
-          "description": "An AI explains an error to a beginner in plain words. The beginner feels that it is clear and starts the repair."
+          "id": "vibe_coding.repair-where-the-fault-started.no-customer-212",
+          "pattern": "what-is-still-open",
+          "description": "An AI correctly explains an error about a customer who does not exist, and the source of the number is unknown."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.report-with-the-wrong-month",
+          "id": "vibe_coding.repair-where-the-fault-started.monthly-course-page",
           "pattern": "repair-downstream-of-request",
-          "description": "A builder corrects a wrong month in generated code by hand. One week later the builder uses the same request again."
+          "description": "A builder creates a new page each month from the same saved request, which contains a wrong number."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.one-wrong-word-on-a-button",
+          "id": "vibe_coding.repair-where-the-fault-started.rent-a-cat-button",
           "pattern": "last-mile-repair",
-          "description": "An AI built a page that is correct except for one word. The builder can see that word in the code."
+          "description": "An AI puts one wrong word on a button although the request names the right one, and the builder corrects it by hand."
         },
         {
           "id": "vibe_coding.repair-where-the-fault-started.repaired-line-comes-back",
@@ -2702,29 +2702,29 @@
           "description": "The AI finished a change, and the builder came back an hour later. The builder does not remember which check was still open."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.fault-from-last-night",
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.ticket-bug-second-session",
           "pattern": "lost-failed-attempts",
-          "description": "A developer continues the repair of a fault in a new AI session after two repairs failed the evening before."
+          "description": "A new session gets the same bug in a theater's ticket app after two failed fixes were undone and not written down."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.club-form-phone-number",
-          "pattern": "decision-in-old-chat",
-          "description": "A decision about phone numbers was made in an old AI chat, and a new session builds a form for the same app."
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.prices-in-cents",
+          "pattern": "explain-the-cause",
+          "description": "A decision about prices was made in one chat, and a new chat writes code that ignores it."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.print-shop-letters",
-          "pattern": "repeated-improvement",
-          "description": "New AI sessions change a slow but necessary step in an app that sends letters to a print shop."
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.pharmacy-label-wait",
+          "pattern": "reason-missing-from-code",
+          "description": "A new AI session reads code with an unexplained wait between two printed labels."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.file-for-next-session",
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.campsite-note-french-version",
           "pattern": "choice-of-note",
-          "description": "A developer chooses which line to put in a short file for the next AI session."
+          "description": "A developer decides which fact about a campsite app the next AI session couldn't find in the code."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.back-from-a-meeting",
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.theater-plan-after-break",
           "pattern": "return-after-pause",
-          "description": "A developer comes back to a finished agent turn after a meeting and does not remember the reason for the plan."
+          "description": "A developer returns to the same AI chat after three hours and has forgotten the reason for a plan."
         },
         {
           "id": "vibe_coding.keep-the-decisions-outside-the-chat.code-as-the-record",
@@ -2860,34 +2860,34 @@
           "description": "An invoicing app for one company gets a second company. The agent adds a company column, and both companies number their invoices from 1."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.one-day-demo",
-          "pattern": "where-the-work-goes",
-          "description": "A demo that an AI built in one day works, and the developer prepares it for real customers."
+          "id": "vibe_coding.list-what-production-adds.ferry-car-forty-one",
+          "pattern": "predict-the-missing-limit",
+          "description": "A generated ferry booking app was never told how many cars the boat holds, and more cars are booked than fit."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.app-after-the-first-demo",
-          "pattern": "change-of-effort",
-          "description": "A company wants to use an app after a good demo. The builder plans the next weeks."
+          "id": "vibe_coding.list-what-production-adds.charity-director-calls",
+          "pattern": "what-a-review-cannot-find",
+          "description": "An AI reviews its own donation app and doesn't know a habit of the charity that nobody wrote down."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.shop-with-pretend-payments",
-          "pattern": "stand-in-for-real-system",
-          "description": "A generated shop takes a demo payment. The payment company is not connected yet."
+          "id": "vibe_coding.list-what-production-adds.gym-pretend-door",
+          "pattern": "which-parts-were-compared",
+          "description": "A gym check-in app works with a pretend door system that the AI wrote from its own guess."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.club-address-book-samples",
-          "pattern": "invented-data",
-          "description": "A generated address book works with members that the AI invented. The club has an old list on paper and in files."
+          "id": "vibe_coding.list-what-production-adds.ferry-invented-passengers",
+          "pattern": "more-of-the-same-data",
+          "description": "An AI tests a ferry passenger list with 50 invented passengers and then with 5,000 more of the same kind."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.fast-app-after-one-year",
-          "pattern": "slow-growth",
-          "description": "An app was fast in its demo and is slow a year later. The code, the server and the number of users are the same."
+          "id": "vibe_coding.list-what-production-adds.gym-one-afternoon",
+          "pattern": "work-that-waits-for-a-date",
+          "description": "A builder uses every button of a new gym membership app during one afternoon."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.beautiful-ticket-shop",
-          "pattern": "polished-screen",
-          "description": "An AI tool makes a good-looking ticket shop, and the builder tries it alone. The first sale is near."
+          "id": "vibe_coding.list-what-production-adds.two-donation-pages",
+          "pattern": "compare-what-was-seen",
+          "description": "Somebody compares donation pages from two AI app builders and has only looked at them."
         },
         {
           "id": "vibe_coding.list-what-production-adds.second-dentist",
@@ -3065,24 +3065,24 @@
           "description": "An app can send a letter to each customer. A wrong page can be corrected, and a sent letter cannot."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.four-unread-small-apps",
-          "pattern": "same-unknown-other-use",
-          "description": "Four small apps come from an AI, and nobody read their code. They have very different uses."
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.plant-name-and-class-trip",
+          "pattern": "same-code-new-use",
+          "description": "A school wants to use an AI-written name picker for a decision with far more serious consequences."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.five-users-first",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.ten-hotel-guests-first",
           "pattern": "limited-release",
-          "description": "A developer plans to give a new version to a few people first and explains why."
+          "description": "A hotel gives an unread AI-built booking app to ten random guests before the other guests."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.crash-or-wrong-number",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.workshop-crash-and-low-price",
           "pattern": "visible-or-hidden-fault",
-          "description": "Two faults are possible in an AI-built app. One stops the app, and the other shows a wrong number."
+          "description": "Workshop staff are asked to report problems with a tool that has one visible bug and one hidden bug."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.page-color-and-emails",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.hotel-site-back-to-yesterday",
           "pattern": "action-without-return",
-          "description": "An AI adds a color change and a feature that sends emails. The two passed the same test and reach the same people."
+          "description": "A hotel goes back to yesterday's website after an AI added four things that each had a mistake."
         },
         {
           "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.twenty-careful-invoice-users",
@@ -3220,29 +3220,29 @@
           "description": "A shop built its app on a platform that keeps the files. The platform raises its price, and the owner has no copy."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.two-equal-apps-one-year-of-changes",
-          "pattern": "choice-between-equals",
-          "description": "Two AI-made apps behave the same today. One of them needs many changes next year."
+          "id": "vibe_coding.arrange-who-repairs-it-later.bookshop-fee-on-twelve-pages",
+          "pattern": "hidden-cost-of-copies",
+          "description": "An AI types the same delivery fee into twelve pages of a bookshop's website."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.bus-times-without-upkeep",
-          "pattern": "flawed-plan",
-          "description": "The owner of a page with live bus times plans no upkeep, because nobody will change the page."
+          "id": "vibe_coding.arrange-who-repairs-it-later.football-scores-go-missing",
+          "pattern": "untouched-but-broken",
+          "description": "An AI-made page with football scores from an outside service loses its scores after a year without any edits."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.learners-with-the-ai-switched-off",
-          "pattern": "predict-the-outcome",
-          "description": "Learners built a working app with an AI. They must now change it without the AI."
+          "id": "vibe_coding.arrange-who-repairs-it-later.mia-explains-and-tom-accepts",
+          "pattern": "compare-two-builders",
+          "description": "Two people have equally good AI-made apps, but only one explained the code, and now both must make a change without the AI."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.office-tool-in-unknown-language",
-          "pattern": "choice-that-limits-repair",
-          "description": "An AI builds and changes an office tool in a programming language that nobody in the office knows."
+          "id": "vibe_coding.arrange-who-repairs-it-later.laundry-tool-unreadable-code",
+          "pattern": "who-can-step-in",
+          "description": "An AI can't repair the prices in a laundry's tool, and nobody there can read the language of its code."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.builder-leaves-with-the-account",
-          "pattern": "incomplete-handover",
-          "description": "The builder of a booking app leaves. A colleague gets the code and good notes and must change the live app."
+          "id": "vibe_coding.arrange-who-repairs-it-later.bookshop-site-in-private-account",
+          "pattern": "code-without-access",
+          "description": "A bookshop employee has all the code and a working change, but the site runs in a former colleague's private account."
         },
         {
           "id": "vibe_coding.arrange-who-repairs-it-later.builder-tests-his-own-notes",
@@ -3380,29 +3380,29 @@
           "description": "A family photo app was tested by four students. The people who must use it change the text size of their phones to the largest value."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.one-more-shop-test",
+          "id": "vibe_coding.include-the-people-the-demo-left-out.mouse-only-calendar",
           "pattern": "test-in-another-way",
-          "description": "A shop page passed a test by five friends, and one more test is possible."
+          "description": "A calendar works for five testers who all use the one kind of control it supports."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.please-make-it-accessible",
+          "id": "vibe_coding.include-the-people-the-demo-left-out.larger-letters-stronger-colors",
           "pattern": "wish-is-not-result",
-          "description": "A builder adds one sentence about accessibility to a request for a page."
+          "description": "An AI answers a general accessibility request with two visual changes."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.twelve-buy-buttons",
+          "id": "vibe_coding.include-the-people-the-demo-left-out.gray-means-sold",
           "pattern": "context-lost-for-the-ear",
-          "description": "A shop page has twelve buttons with the same word. Sighted testers and an automatic check find no problem."
+          "description": "A page marks sold items by color alone, and a blind visitor hears the text."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.finished-library-site",
+          "id": "vibe_coding.include-the-people-the-demo-left-out.click-through-the-dentist-site",
           "pattern": "default-is-not-accessible",
-          "description": "A generated library site looks finished, and accessibility was not a topic."
+          "description": "A builder clicks through a generated site and meets only the bugs that affect a mouse user with good eyesight."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.one-letter-family-name",
+          "id": "vibe_coding.include-the-people-the-demo-left-out.fifty-made-up-people",
           "pattern": "shared-assumption",
-          "description": "A form rejects a real customer after a test by many people."
+          "description": "An AI tests its own form with people that it made up from the same assumption."
         },
         {
           "id": "vibe_coding.include-the-people-the-demo-left-out.two-problems-left",
