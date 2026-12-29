@@ -140,9 +140,6 @@ jobs:
       - *install
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
-        env:
-          # start:server sets this with the Windows `set`, which does nothing on Linux.
-          NODE_ENV: dev
 
   merge:
     # `needs` holds the merge until every check passes, so no branch rule is necessary.

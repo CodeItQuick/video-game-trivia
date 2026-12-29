@@ -2,8 +2,8 @@
   "name": "fastify",
   "type": "module",
   "scripts": {
-    "start:server": "cd server && set NODE_ENV=dev && node --env-file-if-exists=.env --env-file-if-exists=.env.local ./src/app.js",
-    "start:frontend": "cd frontend && set VITE_NODE_ENV=\"dev\" && npx vite",
+    "start:server": "cd server && node --env-file=dev.env --env-file-if-exists=.env --env-file-if-exists=.env.local ./src/app.js",
+    "start:frontend": "cd frontend && npx vite",
     "test": "npm run test:domain && npm run test:server && npm run test:frontend && npm run e2e",
     "test:domain": "cd domain && npm test -- --run",
     "test:server": "cd server && npm test -- --run",

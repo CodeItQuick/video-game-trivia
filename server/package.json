@@ -6,7 +6,7 @@
   "main": "index.ts",
   "scripts": {
     "test": "vitest",
-    "dev": "set NODE_ENV=dev && npm run build --prefix ../frontend && node --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
+    "dev": "npm run build --prefix ../frontend && node --env-file=dev.env --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
     "start": "npm run build --prefix ../frontend && node --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
     "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "check:schema": "node --env-file-if-exists=.env scripts/check-schema.mjs",
