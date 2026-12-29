@@ -785,6 +785,20 @@ with `Cannot find module`. Nobody can measure the strength of the tests of a dom
 
 ---
 
+### QUIZ-1388 · The wording skill does not regenerate the citations after a question changes
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the wording pass over the four Vibe Coding files on 2026-12-29. The pass reworded 23 questions. `npm run build` in `domain/` then
+stopped with "The generated citations are stale", and `tests/lessons.test.ts` failed. The citations are found by the text of the question, so a new wording
+loses its citation, and a lesson loses that question from its boss fight. `humanizing-question-wording` tells you to run the build, but not the
+generator that must run before it.
+
+**Value alone:** a person who follows the skill gets a green build after a question changes.
+
+**Acceptance Criteria:**
+- The process in `humanizing-question-wording/SKILL.md` runs `npm run generate:citations` at the repository root before the tests and the build, when the text of a question changed
+
+---
+
 ### QUIZ-1289 · QQ012 says that a benchmark has no name when the name is before "is a"
 **Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Shipped:** 2026-12-23. `rules/review-candidates.mjs` accepts a name before "is a" or "was a", and
@@ -5222,3 +5236,4 @@ that passed each review of E106.
 | QUIZ-1385 | Refuse a wrong draft with a clear message in each bank script | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1386 | Cover the draw, the titles and the setup screens with tests that can fail | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1387 | Mutation testing does not start in the domain package | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1388 | The wording skill does not regenerate the citations after a question changes | E101 Question Quality Regression Suite | P2 | No |
