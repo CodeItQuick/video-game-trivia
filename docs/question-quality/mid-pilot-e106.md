@@ -10,8 +10,8 @@ The new version is better on each aim of the epic, so do not stop. Do these thre
 1. **Let developers judge this file first (QUIZ-1348).** Only agents read it until now.
 2. **Decide how difficult the tier `mid` must be.** Blind reviewers now put 57 of 100 questions above Intermediate. The old version
    had 40. This is the main cost of the added depth.
-3. **Start with the new test in [the author brief](author-brief.md).** The first drafts were short, and 53 of 100 still needed no software
-   knowledge. A second draft corrected that. The rule of the second draft is now in the brief.
+3. **Start with the new test in the author brief** (deleted on 2026-12-29). The first drafts were short, and 53 of 100 still needed no software
+   knowledge. A second draft corrected that. The rule of the second draft was then in the brief.
 
 ## What changed
 

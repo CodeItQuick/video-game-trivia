@@ -3442,7 +3442,7 @@ that is about 784 agents and 72 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3461,7 +3461,7 @@ that is about 838 agents and 77 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3480,7 +3480,7 @@ that is about 666 agents and 61 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3499,7 +3499,7 @@ that is about 456 agents and 42 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3518,7 +3518,7 @@ that is about 490 agents and 45 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3537,7 +3537,7 @@ that is about 461 agents and 42 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3556,7 +3556,7 @@ that is about 284 agents and 26 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3575,7 +3575,7 @@ that is about 181 agents and 17 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3594,7 +3594,7 @@ that is about 265 agents and 24 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3613,7 +3613,7 @@ that is about 304 agents and 28 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3734,7 +3734,7 @@ that is about 211 agents and 19 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3753,7 +3753,7 @@ that is about 936 agents and 86 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3772,7 +3772,7 @@ that is about 769 agents and 71 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3791,7 +3791,7 @@ that is about 818 agents and 75 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3810,7 +3810,7 @@ that is about 593 agents and 54 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3829,7 +3829,7 @@ that is about 402 agents and 37 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3848,7 +3848,7 @@ that is about 475 agents and 44 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3867,7 +3867,7 @@ that is about 392 agents and 36 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3886,7 +3886,7 @@ that is about 441 agents and 41 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3905,7 +3905,7 @@ that is about 402 agents and 37 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3924,7 +3924,7 @@ that is about 314 agents and 29 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3943,7 +3943,7 @@ that is about 255 agents and 23 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3962,7 +3962,7 @@ that is about 319 agents and 29 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -3981,7 +3981,7 @@ that is about 260 agents and 24 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -4000,7 +4000,7 @@ that is about 230 agents and 21 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -4019,7 +4019,7 @@ that is about 235 agents and 22 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
@@ -4038,7 +4038,7 @@ that is about 221 agents and 20 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
 - The work starts only if QUIZ-1333 recommends to expand
-- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question goes through `designing-learning-objectives`, `sharpening-quiz-questions` and `reviewing-question-clarity`
 - Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change

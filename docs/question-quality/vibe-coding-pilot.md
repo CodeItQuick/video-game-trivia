@@ -2,7 +2,7 @@
 
 QUIZ-1333 replaced all 400 questions of the Vibe Coding bank on 2026-12-25. Each new question starts from a
 decision that a developer makes, and not from the finding of a study. This page holds the result, the cost and the
-recommendation. [The repeat procedure](remediation.md) is for the next bank.
+recommendation. The repeat procedure of this pilot was deleted on 2026-12-29.
 
 ## The recommendation: revise, then expand to one bank
 

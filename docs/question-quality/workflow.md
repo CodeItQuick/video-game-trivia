@@ -57,10 +57,7 @@ reasoning from the setup is enough to answer.
 
 `reviewing-question-clarity` gives each question to a fresh agent that does not know the key. Then it compares the reply
 with the key, the objective, the claim and the explanation. No check asks for a review, so a person decides when to run one.
-The reviews of the earlier procedure are in `docs/question-quality/reviews/`, and [the rubric](rubric.md) explains their scores.
-
-[The remediation of one bank file](remediation.md) is the order of the work for an old bank, with the cost
-of the pilot.
+The reviews of the earlier procedure were deleted on 2026-12-29. [The rubric](rubric.md) explains their scores.
 
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
