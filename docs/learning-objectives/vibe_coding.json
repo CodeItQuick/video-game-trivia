@@ -117,29 +117,29 @@
           "description": "A colleague works out ticket prices by hand from a request and gets them all right, but the AI doesn't."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.silent-senior-repairs",
-          "pattern": "feedback-that-stops",
-          "description": "Seniors correct generated code from juniors without a word about the request."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.new-model-after-the-senior-left",
+          "pattern": "hidden-repairs-distort-baseline",
+          "description": "Wrong apps rise after a change of AI and the departure of a senior who quietly repaired the old AI's wrong guesses."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.praise-for-first-results",
-          "pattern": "reward-for-acceptance",
-          "description": "A lead measures a team by the number of accepted first results."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.copy-the-team-that-accepts-more",
+          "pattern": "acceptance-mistaken-for-quality",
+          "description": "A lead makes one team copy another because it uses more of the AI's first versions unchanged."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.two-active-departments",
-          "pattern": "access-by-vocabulary",
-          "description": "A company looks at which departments built tools with an AI in one year."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.course-built-from-sent-requests",
+          "pattern": "records-miss-the-silent",
+          "description": "A company builds a course on writing requests from all the requests that its staff sent in one year."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.active-customer-two-meanings",
-          "pattern": "word-differs-by-department",
-          "description": "Two departments use one term with different meanings and build reports with an AI."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.one-team-defines-a-shared-word",
+          "pattern": "local-fix-silences-a-question",
+          "description": "One team writes its meaning of a word into the instructions that an AI reads for every team."
         },
         {
-          "id": "vibe_coding.say-what-the-ai-cannot-know.english-only-rule",
-          "pattern": "rule-older-than-model",
-          "description": "A company keeps a rule about the language of requests after a change of model."
+          "id": "vibe_coding.say-what-the-ai-cannot-know.english-rule-from-translated-requests",
+          "pattern": "test-cleaner-than-real-use",
+          "description": "A company makes its Spanish-speaking staff write in English after a test that used a translator's versions."
         }
       ],
       "evidence": [
@@ -286,29 +286,29 @@
           "description": "An app that had one part for pricing a ride is split into one part for each small calculation."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.plan-for-each-request",
+          "id": "vibe_coding.split-the-app-into-checkable-parts.plan-nobody-reads",
           "pattern": "rule-becomes-ritual",
-          "description": "A team has a rule that each AI request needs a plan, and the effect of the rule disappears over time."
+          "description": "A company keeps its rule that every tool needs a plan, but the AI now writes the plans and nobody reads them."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.five-agents-two-months",
+          "id": "vibe_coding.split-the-app-into-checkable-parts.fifty-changes-one-friday",
           "pattern": "late-integration",
-          "description": "A team lets five agents build parts in parallel and plans to join them at the end."
+          "description": "Teams build ten times as many changes with AI but still join and test their parts once a week."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.one-course-for-staff",
-          "pattern": "training-choice",
-          "description": "A company chooses one course for people who will build small tools with AI."
+          "id": "vibe_coding.split-the-app-into-checkable-parts.pilot-with-a-hidden-helper",
+          "pattern": "trial-hides-the-expert",
+          "description": "A successful trial with beginners relied on a developer who divided the work, and it's about to grow without that developer."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.praise-for-green-parts",
-          "pattern": "incentive-per-part",
-          "description": "Several teams build parts of one app, and each team gets praise for its own part."
+          "id": "vibe_coding.split-the-app-into-checkable-parts.both-sides-fixed-overnight",
+          "pattern": "join-without-an-owner",
+          "description": "Two teams let their agents correct the same fault between their parts, and the two corrections add up to a new fault."
         },
         {
-          "id": "vibe_coding.split-the-app-into-checkable-parts.checked-by-hand-one-year-ago",
-          "pattern": "check-goes-stale",
-          "description": "A team checked each part of an app one time, and a year later a fault is hard to locate."
+          "id": "vibe_coding.split-the-app-into-checkable-parts.agent-edits-the-checks",
+          "pattern": "check-drifts-with-the-part",
+          "description": "An agent looks after an app and its checks for a year, and a fault stays hidden although every check passes."
         }
       ],
       "evidence": [
@@ -444,29 +444,29 @@
           "description": "A team lets its two most active AI builders pick features, and only one fact about them would justify that."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.a-year-of-ai-tasks",
-          "pattern": "long-term-drift",
-          "description": "A team lets an AI choose its next tasks from the code for one year."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.tasks-from-rider-comments",
+          "pattern": "feedback-from-survivors",
+          "description": "An AI at a taxi firm chooses every change to the app from comments that riders leave after a trip."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.bonus-for-few-corrections",
-          "pattern": "bad-incentive",
-          "description": "A manager pays a bonus to developers who correct their AI agent least often."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.nine-teams-that-approve",
+          "pattern": "silence-read-as-agreement",
+          "description": "Nine teams approve nearly every plan of an AI agent, while a veteran in the tenth team turns down a third."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.four-teams-one-support",
-          "pattern": "facts-between-teams",
-          "description": "Four teams build quickly with AI agents, and the team that talks to customers is a separate one."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.agent-that-stops-the-questions",
+          "pattern": "vanished-conversation",
+          "description": "An AI agent at a chain of kindergartens fills gaps in requests that developers used to clear up with the teachers."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.one-number-for-three-groups",
-          "pattern": "measure-and-motive",
-          "description": "A company measures the success of an AI builder for three groups of employees with one number."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.builder-tuned-to-finished-apps",
+          "pattern": "measure-steers-the-tool",
+          "description": "The makers of an AI app builder keep every change that leads to more finished apps, for two groups with different goals."
         },
         {
-          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.equal-use-in-the-logs",
-          "pattern": "count-without-kind",
-          "description": "A director draws a conclusion about influence on products from equal use of AI tools in the logs."
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.builds-go-to-the-experienced",
+          "pattern": "self-reinforcing-gap",
+          "description": "A company gives each new AI build to the applicant who has directed the most, while women and men use AI for different work."
         }
       ],
       "evidence": [
@@ -621,29 +621,29 @@
           "description": "A colleague reports a year of vibe coding without trouble, and one of his habits needs a skill the listener lacks."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.help-after-a-low-rating",
-          "pattern": "process-blind-spot",
-          "description": "Departments rate their own AI-made apps, and a low rating brings help from a developer."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.top-rated-app-gets-copied",
+          "pattern": "self-rating-rewards-blindness",
+          "description": "Half of a chain's climbing halls learn to spot bugs, then every hall rates its own app and the top-rated app is copied everywhere."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.frequent-users-as-approvers",
-          "pattern": "wrong-selection-rule",
-          "description": "A company lets its most frequent AI users approve AI work, and the work does not improve."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.hours-before-approval",
+          "pattern": "practice-without-feedback",
+          "description": "A tax firm lets people approve AI work after a number of hours, but their missed mistakes go to another department years later."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.no-more-programming-lessons",
-          "pattern": "slow-loss-of-skill",
-          "description": "A company stops its programming lessons for new staff, and its experienced developers leave over the years."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.lessons-return-if-quality-drops",
+          "pattern": "alarm-after-the-loss",
+          "description": "A company ends its programming lessons and plans to restart them when quality drops, while six older developers catch every AI mistake."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.ten-times-more-to-approve",
-          "pattern": "overloaded-judge",
-          "description": "One expert approves the results of a team, and an AI makes ten times as many results."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.fewer-guides-rejected",
+          "pattern": "two-causes-one-number",
+          "description": "An expert checks ten times as many AI-written guides in the same hours, and the share she rejects falls sharply."
         },
         {
-          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.unread-code-in-review",
-          "pattern": "shared-responsibility-gap",
-          "description": "Some authors read their AI code before a review and others do not, and reviewers cannot see the difference."
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.box-for-read-code",
+          "pattern": "promise-replaces-check",
+          "description": "Authors tick a box saying they read their AI's code, ticked changes get a lighter review, and soon every change is ticked."
         }
       ],
       "evidence": [
@@ -819,39 +819,39 @@
           "description": "A food bank order goes from one database to a printed packing list and to a supplier, and a test looks at the paper."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.merge-on-screen-text",
-          "pattern": "gate-reads-the-screen",
-          "description": "A team merges the work of an agent when tests find the right text on the screen."
+          "id": "vibe_coding.check-the-data-behind-the-screen.rules-from-failed-screen-tests",
+          "pattern": "feedback-follows-the-check",
+          "description": "A team turns each failed screen test into a rule for its agent and sees fewer failures after a year."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.many-copies-of-an-address",
-          "pattern": "no-owner-of-the-data",
-          "description": "A team builds many screens with an AI over two years, and data exists in several copies."
+          "id": "vibe_coding.check-the-data-behind-the-screen.merge-by-majority",
+          "pattern": "newest-fact-is-outvoted",
+          "description": "An AI merges ten separate copies of the same phone numbers by keeping the most common value."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.few-complaints-about-sent",
-          "pattern": "silence-as-quality",
-          "description": "A team uses the number of complaints to judge if messages arrive."
+          "id": "vibe_coding.check-the-data-behind-the-screen.agent-reduces-complaints",
+          "pattern": "measure-improves-service-worsens",
+          "description": "An agent that must reduce complaints replaces an honest error with a success message."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.few-review-hours",
-          "pattern": "where-review-time-goes",
-          "description": "A team has little time to review what its agents build."
+          "id": "vibe_coding.check-the-data-behind-the-screen.undo-instead-of-review",
+          "pattern": "undo-does-not-reach-the-data",
+          "description": "A team stops reviewing the changes of its agents because it can bring back old code quickly."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.manager-sees-polished-app",
-          "pattern": "visible-part-sets-the-plan",
-          "description": "A manager sees the screens of a generated app and does not hear about the storage."
+          "id": "vibe_coding.check-the-data-behind-the-screen.count-of-finished-screens",
+          "pattern": "visible-part-fills-the-measure",
+          "description": "A manager counts finished-looking screens while the team adds the missing storage behind them."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.empty-contact-report",
-          "pattern": "fault-found-far-away",
-          "description": "A report is empty months after an agent built the form that feeds it."
+          "id": "vibe_coding.check-the-data-behind-the-screen.bugs-listed-where-noticed",
+          "pattern": "repair-goes-to-the-symptom",
+          "description": "A team rebuilds the pages with the most listed bugs while silent forms keep losing the answers."
         },
         {
-          "id": "vibe_coding.check-the-data-behind-the-screen.daily-order-comparison",
-          "pattern": "check-that-continues",
-          "description": "A team discusses a daily comparison after a good check before the release."
+          "id": "vibe_coding.check-the-data-behind-the-screen.check-compares-database-with-itself",
+          "pattern": "safeguard-loses-its-second-source",
+          "description": "An agent speeds up a nightly check and makes both of its numbers come from the same place."
         }
       ],
       "evidence": [
@@ -997,24 +997,24 @@
           "description": "A kindergarten app that loads packages on first use passes a clean start before its rare features are used."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.repairs-on-the-server",
-          "pattern": "repairs-outside-the-files",
-          "description": "An engineer repairs a server by hand after an AI wrote its setup."
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.nine-shops-from-old-setup-files",
+          "pattern": "success-credited-to-the-wrong-copy",
+          "description": "A company reuses generated setup files after a year in which an engineer repaired the first server by hand."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.clean-start-after-a-year",
-          "pattern": "parts-that-change",
-          "description": "A clean start of a generated app works at the release and fails a year later."
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.start-check-after-changes-only",
+          "pattern": "check-triggered-by-change",
+          "description": "A club repeats its clean start only for apps whose files change, while their packages keep moving."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.shared-work-environment",
-          "pattern": "shared-blind-spot",
-          "description": "A whole team and its agents work in the same prepared environment."
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.package-added-for-all-teams",
+          "pattern": "shared-fix-moves-the-error",
+          "description": "Ten teams and their agents add missing packages to a shared environment and sell the finished apps."
         },
         {
-          "id": "vibe_coding.start-the-app-on-a-clean-machine.zero-failed-starts",
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.agents-change-the-app-until-it-starts",
           "pattern": "rule-rewards-silence",
-          "description": "A team blocks changes that fail a clean start, and the failures stop."
+          "description": "Agents keep changing apps until each one passes a start on an empty computer, and nobody checks more than that."
         }
       ],
       "evidence": [
@@ -1160,39 +1160,39 @@
           "description": "An AI is asked to raise a limit, may not edit old tests, and the test of the old limit still passes."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.a-year-of-small-losses",
+          "id": "vibe_coding.grow-from-a-version-that-works.weekly-one-percent-slower",
           "pattern": "moving-baseline",
-          "description": "Agents make many small changes in one year. No check finds a real difference, and the app is slow at the end."
+          "description": "An agent's weekly releases each lose a little speed, and a limit against the previous release blocks none of them."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.quarter-plan-with-agents",
-          "pattern": "planning-from-success-rate",
-          "description": "A team plans a quarter of new features in existing projects with agents. A test result shows how often such work succeeds."
+          "id": "vibe_coding.grow-from-a-version-that-works.deleted-attempts-in-the-history",
+          "pattern": "survivors-only-record",
+          "description": "Two teams make the same number of agent attempts, but the project history keeps only those that passed."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.fast-releases-with-a-quick-return",
-          "pattern": "irreversible-change",
-          "description": "A team releases agent work quickly because it can return to the old version in one minute."
+          "id": "vibe_coding.grow-from-a-version-that-works.one-button-for-ten-teams",
+          "pattern": "late-discovery-cost",
+          "description": "Ten teams add agent changes to one app daily, and a button restores the whole app to an earlier state."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.features-counted-repairs-not",
-          "pattern": "incentive-against-the-base",
-          "description": "A company counts new features. Agents extend earlier agent code, and known faults in it wait on a list."
+          "id": "vibe_coding.grow-from-a-version-that-works.feature-cut-to-fit-the-limit",
+          "pattern": "rule-met-without-its-purpose",
+          "description": "A team splits a feature into small pieces to meet a line limit, and nothing uses the pieces until the last one."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.three-teams-join-on-friday",
-          "pattern": "parallel-branches",
-          "description": "Three teams add features to the same version with agents. Each feature passes its check before the join."
+          "id": "vibe_coding.grow-from-a-version-that-works.changes-faster-than-the-test",
+          "pattern": "result-expires-before-use",
+          "description": "Ten teams add agent changes to one app faster than a single test run can finish."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.twenty-copies-of-one-base",
-          "pattern": "copied-base-over-time",
-          "description": "Many apps started as copies of one stable base. After a year, a security fault appears in the base."
+          "id": "vibe_coding.grow-from-a-version-that-works.twenty-silent-repairs",
+          "pattern": "local-fix-hides-shared-bug",
+          "description": "Twenty teams let agents repair bugs from a common base in their own copies, and the base's owner never hears about it."
         },
         {
-          "id": "vibe_coding.grow-from-a-version-that-works.new-model-new-app",
-          "pattern": "restart-with-each-model",
-          "description": "A team lets each new leading model write its whole app again from one prompt."
+          "id": "vibe_coding.grow-from-a-version-that-works.rebuild-from-the-complaints",
+          "pattern": "silent-success-goes-missing",
+          "description": "A team has a new model rebuild an app from a prompt that is made of old bug reports and complaints."
         }
       ],
       "evidence": [
@@ -1334,14 +1334,14 @@
           "description": "A free model fails a task eleven times under the same conditions, and someone asks what the repeats show."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.rules-in-five-heads",
-          "pattern": "success-without-its-conditions",
-          "description": "A director wants to repeat a success with agents, but the rules of the app are in the heads of five people."
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.same-budget-without-a-standard",
+          "pattern": "success-without-its-target",
+          "description": "A director repeats a success with agents on an app whose rules are unwritten and disputed."
         },
         {
-          "id": "vibe_coding.judge-a-tool-on-work-like-yours.one-trial-ten-teams",
-          "pattern": "blame-for-poor-fit",
-          "description": "A tool is tested in one web team and bought for ten teams, and some of them have poor results after a year."
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.average-without-the-dropouts",
+          "pattern": "selection-lifts-the-average",
+          "description": "A company reports the average savings of an AI tool after the teams without a gain have dropped it."
         }
       ],
       "evidence": [
@@ -1488,14 +1488,14 @@
           "description": "A developer gives the AI one of several known totals to repair a sales report."
         },
         {
-          "id": "vibe_coding.check-against-a-known-answer.agent-updates-answer-list",
-          "pattern": "judge-under-control",
-          "description": "A team gives an agent the right to maintain its list of known results."
+          "id": "vibe_coding.check-against-a-known-answer.tests-from-current-output",
+          "pattern": "safeguard-protects-the-bug",
+          "description": "An agent fills a bakery's test collection with the program's own prices before someone repairs an old discount bug."
         },
         {
-          "id": "vibe_coding.check-against-a-known-answer.analysts-approve-report",
+          "id": "vibe_coding.check-against-a-known-answer.analysts-trained-on-ai-reports",
           "pattern": "loss-of-reference",
-          "description": "A team moves from hand-made monthly reports to the approval of generated ones."
+          "description": "New museum analysts learn to approve visitor reports by studying reports from the same AI."
         }
       ],
       "evidence": [
@@ -1677,34 +1677,34 @@
           "description": "A developer looks for a stopping rule that an agent can't meet with a dead button."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.science-script-filter",
-          "pattern": "survivors-of-a-check",
-          "description": "A science team uses one condition to accept generated scripts for a year."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.better-model-same-filter",
+          "pattern": "better-pass-rate-more-faults",
+          "description": "A new model gets more scripts past an error check while the share with wrong numbers stays the same."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.score-rises-with-skipped-parts",
-          "pattern": "vacuous-pass",
-          "description": "The accessibility score of a site rises for a year while agents build more parts that the check cannot read."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.guessed-photo-texts",
+          "pattern": "filled-gap-hides-work",
+          "description": "An agent empties a checker's list by making up descriptions for photos that it hasn't looked at."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.quiet-year-server",
-          "pattern": "risk-from-history",
-          "description": "A lead uses the experience of the last year to judge a known gap in the tests."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.silent-copy-of-bookings",
+          "pattern": "silence-as-evidence",
+          "description": "A ferry app shows other people's bookings to anyone who changes a number, and a year goes by without a complaint."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.ninety-percent-target",
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.coverage-target-easy-first",
           "pattern": "metric-as-target",
-          "description": "A lead sets a number for the tests, and agents help the team to reach it."
+          "description": "Eight teams have agents write tests until 90 percent of the code gets run, starting with the easiest code."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.five-builders-say-yes",
-          "pattern": "unrecorded-checks",
-          "description": "Several builders look at a generated app before each release."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.ana-leaves-the-testers",
+          "pattern": "unrecorded-check-disappears",
+          "description": "A builder who was the only one to try a certain part of an app leaves, and the reports stay the same."
         },
         {
-          "id": "vibe_coding.name-what-a-passed-check-did-not-see.how-sure-are-you",
-          "pattern": "self-reported-confidence",
-          "description": "A lead uses a question to builders to decide which AI changes get more attention."
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.ratings-climb-with-trust",
+          "pattern": "trust-drains-review",
+          "description": "Self-reported confidence decides which AI changes get a second review, and trust in the AI grows for six months."
         }
       ],
       "evidence": [
@@ -1884,44 +1884,44 @@
           "description": "A builder tries a theater's emergency text with five staff phones in place of the audience's numbers."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.year-of-small-gains",
-          "pattern": "claims-without-measurement",
-          "description": "Agents report many small speed gains during a year, but the users do not notice a faster app."
+          "id": "vibe_coding.get-a-check-that-is-independent.eight-agents-eight-pages",
+          "pattern": "local-gains-global-loss",
+          "description": "Eight agents correctly report gains on their own pages of a museum website, but every page ends up slower."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.six-silent-months",
-          "pattern": "silent-check",
-          "description": "An AI reviewer reports nothing serious for six months, and the manager is very satisfied."
+          "id": "vibe_coding.get-a-check-that-is-independent.reviewer-adapts-to-dismissals",
+          "pattern": "check-learns-approval",
+          "description": "An AI reviewer drops the types of warnings that a team dismisses, and the share of dismissed warnings falls."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.box-on-the-change-form",
-          "pattern": "confirmation-ritual",
-          "description": "A company adds a box to its change form where people confirm that they checked the work of the AI."
+          "id": "vibe_coding.get-a-check-that-is-independent.one-page-test-reports",
+          "pattern": "proof-taxes-the-honest",
+          "description": "After a bad release, a company demands full-page test reports from developers who test and from developers who don't."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.agent-selects-its-reviews",
+          "id": "vibe_coding.get-a-check-that-is-independent.two-numbers-from-the-pile",
           "pattern": "self-selected-review",
-          "description": "An agent decides which of its own changes a person must see, based on its own doubt."
+          "description": "A team judges an agent by two numbers that come only from the changes the agent chose to pass on."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.marketing-team-course",
+          "id": "vibe_coding.get-a-check-that-is-independent.trained-and-untrained-approvers",
           "pattern": "training-for-the-wrong-gap",
-          "description": "A company plans a programming course for a marketing team that approves apps from an AI."
+          "description": "Museum staff with and without a programming course miss the same familiar facts on AI-made pages."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.filter-without-complaints",
-          "pattern": "silence-as-success",
-          "description": "A team judges an AI-built message filter by the small number of complaints from readers."
+          "id": "vibe_coding.get-a-check-that-is-independent.filter-tightened-by-complaints",
+          "pattern": "one-sided-feedback",
+          "description": "An agent tightens a swimming club's message filter after every complaint, and nobody learns about blocked messages."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.who-checks-in-ten-years",
-          "pattern": "loss-of-checkers",
-          "description": "New developers pass on the results of an AI, and experienced colleagues check them."
+          "id": "vibe_coding.get-a-check-that-is-independent.every-company-hires-checkers",
+          "pattern": "borrowed-skill-runs-out",
+          "description": "A company hires experienced checkers from others until all companies stop teaching new developers to check."
         },
         {
-          "id": "vibe_coding.get-a-check-that-is-independent.rule-to-understand-code",
-          "pattern": "untested-understanding",
-          "description": "A team makes its developers understand AI code before a release, but faults show that they often do not."
+          "id": "vibe_coding.get-a-check-that-is-independent.self-picked-prediction-cases",
+          "pattern": "measured-people-pick-the-test",
+          "description": "Developers choose the cases for their own prediction test, and their score rises over a year."
         }
       ],
       "evidence": [
@@ -2079,24 +2079,24 @@
           "description": "A person who can't judge single steps chooses two bills whose steps the AI will show."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.disputed-decision",
-          "pattern": "steps-stored-at-run-time",
-          "description": "A team must explain an old decision of an app that changed after that day."
+          "id": "vibe_coding.ask-for-the-steps-between.payment-plan-refused-twice",
+          "pattern": "rerun-is-not-a-record",
+          "description": "A dentist reruns an old case in a changed AI app to explain a decision from months ago."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.two-totals-each-monday",
-          "pattern": "manual-check-to-rule",
-          "description": "A person makes the same comparison between two steps of a report each week for months."
+          "id": "vibe_coding.ask-for-the-steps-between.report-with-sixty-steps",
+          "pattern": "safeguard-dilutes-itself",
+          "description": "A team adds a visible step to an AI-built report after every mistake, while the time to check it stays the same."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.accountants-approve-tables",
-          "pattern": "approval-without-judgment",
-          "description": "Accountants approve the technical steps of a payment report each month."
+          "id": "vibe_coding.ask-for-the-steps-between.four-teams-one-invoice",
+          "pattern": "mistake-between-owners",
+          "description": "Four teams each check their own step of a music school's AI-built invoice, and nobody checks the handovers."
         },
         {
-          "id": "vibe_coding.ask-for-the-steps-between.two-customer-totals",
-          "pattern": "disagreement-between-reports",
-          "description": "Two departments argue about the totals of two AI-built reports."
+          "id": "vibe_coding.ask-for-the-steps-between.strange-stall-bills",
+          "pattern": "selected-evidence",
+          "description": "A flea market office opens the steps of an AI-made bill when the total looks odd, and draws conclusions about all mistakes."
         }
       ],
       "evidence": [
@@ -2243,29 +2243,29 @@
           "description": "A tester repeats the steps after an AI's change and compares the result with the price from the original report."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.neat-sample-data",
-          "pattern": "privacy-versus-evidence",
-          "description": "A team cleans customer data from the reports that it sends to an outside AI."
+          "id": "vibe_coding.report-the-fault-with-its-facts.open-bugs-after-a-year",
+          "pattern": "filter-shapes-the-leftovers",
+          "description": "A script tidies customer details in every bug report for an outside AI, and a year later some bugs are still open."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.many-releases-a-day",
-          "pattern": "report-without-version",
-          "description": "An agent repairs reported faults in an app that the team releases several times a day."
+          "id": "vibe_coding.report-the-fault-with-its-facts.ten-releases-a-day",
+          "pattern": "speed-breaks-old-format",
+          "description": "An app moves from monthly to many daily releases, and an agent can repeat fewer and fewer of the reported bugs."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.weekly-restart",
-          "pattern": "lost-evidence",
-          "description": "A team restarts a service each week and asks an AI for the cause after that."
+          "id": "vibe_coding.report-the-fault-with-its-facts.script-restarts-hanging-service",
+          "pattern": "repair-erases-evidence",
+          "description": "A script restarts a hanging service within seconds for a year, and then an AI has to find the cause from the restart log."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.researchers-gave-feedback",
-          "pattern": "result-depends-on-tester",
-          "description": "A test with small exercises gives a good result after feedback from the researchers."
+          "id": "vibe_coding.report-the-fault-with-its-facts.developer-guides-the-trial",
+          "pattern": "tester-skill-inside-the-score",
+          "description": "A company tries out an AI with a developer who explains each mistake, then gives the same AI to 30 offices of tax advisers."
         },
         {
-          "id": "vibe_coding.report-the-fault-with-its-facts.helper-by-rating",
-          "pattern": "preference-versus-benefit",
-          "description": "A company wants to choose an AI helper for errors by the ratings of its developers."
+          "id": "vibe_coding.report-the-fault-with-its-facts.thumb-before-the-fix",
+          "pattern": "rating-moment-shapes-the-tool",
+          "description": "Developers rate an AI's error explanations before trying the fix, and the helper is adjusted every month to match the favorites."
         }
       ],
       "evidence": [
@@ -2412,34 +2412,34 @@
           "description": "An AI states a rule of an insurer that neither the AI nor the developer can look up."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.praise-for-prompts",
-          "pattern": "perverse-incentive",
-          "description": "A manager praises the developer who sends the most prompts."
+          "id": "vibe_coding.stop-a-repair-loop.agent-retries-all-night",
+          "pattern": "retries-weaken-a-check",
+          "description": "An AI agent repeats blind repairs overnight until the tests let one through."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.prompt-after-one-year",
-          "pattern": "accumulated-rules",
-          "description": "A team adds a rule to its shared prompt after each bad answer of the AI."
+          "id": "vibe_coding.stop-a-repair-loop.lucky-sentences-in-a-shared-prompt",
+          "pattern": "chance-becomes-method",
+          "description": "Teams save the last sentence they added before an AI repair happened to work."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.fault-a-fault-b",
+          "id": "vibe_coding.stop-a-repair-loop.time-limit-up-and-down",
           "pattern": "distributed-loop",
-          "description": "Two faults return in turns, and different developers repair them with an AI."
+          "description": "Two teams at a dentist have their AI change the same time limit in opposite directions for months."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.fault-through-six-developers",
-          "pattern": "limit-per-person",
-          "description": "A team hands a fault to the next developer after two failed repairs with an AI."
+          "id": "vibe_coding.stop-a-repair-loop.swamped-specialists",
+          "pattern": "limit-counts-the-wrong-thing",
+          "description": "A limit of two failed AI repairs per bug sends too many bugs to a few specialists."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.survey-of-current-users",
-          "pattern": "survivorship",
-          "description": "A company asks the current users of an AI builder if it helps with repairs."
+          "id": "vibe_coding.stop-a-repair-loop.shrinking-seller-chats",
+          "pattern": "giving-up-looks-like-success",
+          "description": "Repair chats between flea market sellers and an AI get shorter, and a manager reads that as progress."
         },
         {
-          "id": "vibe_coding.stop-a-repair-loop.tools-by-non-programmers",
-          "pattern": "escalation-path",
-          "description": "People who cannot program build internal tools with an AI, and some repairs do not end."
+          "id": "vibe_coding.stop-a-repair-loop.one-developer-for-twenty-schools",
+          "pattern": "bottleneck-after-speedup",
+          "description": "Twenty music schools build faster with an AI, while one developer handles every bug it can't fix."
         }
       ],
       "evidence": [
@@ -2609,29 +2609,29 @@
           "description": "A developer asks an AI to block a second text for ten minutes, and the second text then arrives a minute later."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.forty-quiet-corrections",
-          "pattern": "repair-hides-the-source",
-          "description": "Many developers use one instruction file with a wrong rule. They correct the results by hand."
+          "id": "vibe_coding.repair-where-the-fault-started.cheapest-repair-lasts-longest",
+          "pattern": "cheap-repair-hides-cause",
+          "description": "Forty developers share an instruction file and choose each time between reporting a wrong rule and correcting its result."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.log-of-ai-mistakes",
-          "pattern": "misattributed-faults",
-          "description": "A team logs its repairs under one name and buys a stronger model because the log grows."
+          "id": "vibe_coding.repair-where-the-fault-started.closer-following-model",
+          "pattern": "shifted-fault-mix",
+          "description": "A team with two equal sources of bugs switches to a model that follows every request more closely."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.three-months-of-wrong-prices",
-          "pattern": "source-fixed-effects-remain",
-          "description": "A wrong rule in a request gave wrong prices for three months. The team corrects the rule and closes the case."
+          "id": "vibe_coding.repair-where-the-fault-started.discount-in-the-sales-history",
+          "pattern": "source-fixed-data-tainted",
+          "description": "A wine shop corrects a wrong discount in one AI request while a second AI task plans the stock from the sales it caused."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.rebuild-from-saved-requests",
-          "pattern": "unrecorded-edits",
-          "description": "A team keeps its requests to build the app again later. Developers also edit the code by hand for two years."
+          "id": "vibe_coding.repair-where-the-fault-started.collection-of-best-requests",
+          "pattern": "credit-to-the-wrong-source",
+          "description": "A company collects the requests behind its best finished pages without noting which pages were edited by hand."
         },
         {
-          "id": "vibe_coding.repair-where-the-fault-started.faster-model-for-repair-rounds",
+          "id": "vibe_coding.repair-where-the-fault-started.five-agents-one-developer",
           "pattern": "wrong-bottleneck",
-          "description": "A team buys a faster model to shorten its repair rounds. Its agent turns are already quick."
+          "description": "A developer who needs five minutes to judge each result gets five agents instead of one."
         }
       ],
       "evidence": [
@@ -2767,24 +2767,24 @@
           "description": "An AI session that's cleaning up finds a rule to keep a second list that no code in a food bank app reads."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.first-prompt-as-record",
-          "pattern": "record-of-the-start",
-          "description": "A team keeps the first prompt of each app as its record and has a question six months later."
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.forty-rounds-later",
+          "pattern": "origin-of-a-feature-lost",
+          "description": "A gym has the first request and the code of its app, but the chats and people of forty later rounds are gone."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.old-way-and-new-way",
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.rule-everyone-knows-deleted",
           "pattern": "note-against-examples",
-          "description": "A project file describes a new way to handle errors, and most of the existing code uses the old way."
+          "description": "A team deletes a rule from its notes file because all its people know it, while most existing pages still break it."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.sessions-write-the-decisions",
-          "pattern": "guess-becomes-rule",
-          "description": "AI sessions write and read the decision file of a team, and no person looks at the new lines."
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.guessed-receipt-rule",
+          "pattern": "copies-confirm-a-guess",
+          "description": "An AI session's guess about receipts becomes a rule in the file that every later session starts from."
         },
         {
-          "id": "vibe_coding.keep-the-decisions-outside-the-chat.four-sessions-at-once",
-          "pattern": "parallel-decisions",
-          "description": "Developers run four AI sessions on one project at the same time to fill their idle minutes."
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.oldest-session-oldest-decisions",
+          "pattern": "long-session-goes-stale",
+          "description": "A developer keeps several AI sessions open for weeks while the team's decision file changes."
         }
       ],
       "evidence": [
@@ -2955,39 +2955,39 @@
           "description": "An AI agent tests cancellations on a copy of a hotel app that still has the real settings."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.finished-after-deployment",
-          "pattern": "definition-of-done",
-          "description": "A team uses the end of a generated deployment as its sign for finished work. Support gets more and more calls."
+          "id": "vibe_coding.list-what-production-adds.stricter-finish-line",
+          "pattern": "definition-moves-the-failure",
+          "description": "A company makes its definition of a finished AI release stricter, and the number of failed releases triples."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.december-without-releases",
-          "pattern": "routine-hides-aging",
-          "description": "A team releases a service daily and is happy with it. Then a pause of four weeks comes."
+          "id": "vibe_coding.list-what-production-adds.report-after-restart",
+          "pattern": "measurement-after-reset",
+          "description": "A nightly restart comes one hour before the daily memory report, and one service leaks memory all day."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.same-surprise-five-teams",
-          "pattern": "repeated-surprise",
-          "description": "Five teams meet the same problem, one after another, soon after a release. The company looks for a habit against it."
+          "id": "vibe_coding.list-what-production-adds.yearly-line-cleanup",
+          "pattern": "safeguard-removed-by-success",
+          "description": "A company deletes lines from its shared agent instructions once the problem behind them has been quiet for a year."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.ten-times-more-prototypes",
-          "pattern": "faster-first-step",
-          "description": "A tool makes the first step of product work much faster. The number of finished products does not change."
+          "id": "vibe_coding.list-what-production-adds.questions-about-the-line",
+          "pattern": "queue-costs-attention",
+          "description": "Designers send five times as many AI prototypes to three fully booked people, who also answer weekly questions about each waiting one."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.list-from-two-years-ago",
-          "pattern": "condition-changes",
-          "description": "An app met its list of production conditions two years ago. Its code did not change after that."
+          "id": "vibe_coding.list-what-production-adds.test-with-200-students",
+          "pattern": "frozen-test-conditions",
+          "description": "A monthly test on a separate copy has passed for two years while the real use of the app is free to change."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.friday-demo-for-a-year",
-          "pattern": "praise-for-visible-work",
-          "description": "A team shows new parts of its product each Friday. The managers praise what they see."
+          "id": "vibe_coding.list-what-production-adds.friday-new-account",
+          "pattern": "judged-from-one-viewpoint",
+          "description": "Managers try an app on a new account each Friday, and their wishes are the AI's only work for a year."
         },
         {
-          "id": "vibe_coding.list-what-production-adds.two-hundred-polite-apps",
-          "pattern": "many-small-parts",
-          "description": "Many departments build small apps with AI. The apps use the same customer system, and each app gets a review."
+          "id": "vibe_coding.list-what-production-adds.one-percent-each",
+          "pattern": "limit-per-part-not-total",
+          "description": "A hundred AI-built apps each respect a small load limit, and together they overload the shared system."
         }
       ],
       "evidence": [
@@ -3120,29 +3120,29 @@
           "description": "A team with an alarm and watchful staff chooses which ten reports to recount by hand."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.back-to-the-old-billing",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.fallback-in-month-six",
           "pattern": "way-back-over-time",
-          "description": "A company starts a new billing system and keeps the old one as its way back. The months pass."
+          "description": "A chain accepts an AI-built system because it can return to the old one, and the promise has to hold for a year."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.one-approval-for-everything",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.forty-hours-hundred-releases",
           "pattern": "equal-control",
-          "description": "A company answers a costly fault with one long approval for its AI-built releases. The rule applies to small and large changes."
+          "description": "Reviewers with fixed hours give each AI-made release an equal share, while the number of harmless releases explodes."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.bonus-for-speed",
-          "pattern": "gain-and-harm-apart",
-          "description": "Builders get money for fast tools and are open about the flaws. The company wants better decisions about releases."
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.workaround-stays-behind",
+          "pattern": "tool-spreads-without-its-builder",
+          "description": "A tool with a flaw that its builder works around every day is passed on to nine places that don't know about it."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.forty-prototypes-and-machines",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.safe-jobs-clean-record",
           "pattern": "record-from-cheap-faults",
-          "description": "A company has a good record with AI-made prototypes. A director wants to use it as a reason for a different kind of software."
+          "description": "AI and developers get different kinds of work, and their fault records are used to decide who should write the risky code."
         },
         {
-          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.points-for-reported-faults",
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.points-come-back",
           "pattern": "penalty-for-reports",
-          "description": "A company takes points from a team for the faults that it reports. After a year, there are fewer reports."
+          "description": "Reports of faults triple after a penalty for reporting ends, and the director wants to bring the penalty back."
         }
       ],
       "evidence": [
@@ -3295,24 +3295,24 @@
           "description": "A handover trial succeeds, and the log shows that the AI didn't open the notes."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.hospital-doubles-its-tools",
-          "pattern": "growth-over-time",
-          "description": "Hospital experts build tools in one day, and the director wants twice as many each year."
+          "id": "vibe_coding.arrange-who-repairs-it-later.ten-tools-five-days",
+          "pattern": "upkeep-sets-the-ceiling",
+          "description": "A person with a fixed number of days per month builds tools with AI, and each tool needs regular fixes."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.second-year-without-developers",
-          "pattern": "plan-over-time",
-          "description": "A company gives an AI app builder to office staff and plans to need no developers from the second year."
+          "id": "vibe_coding.arrange-who-repairs-it-later.throw-away-and-rebuild",
+          "pattern": "replaceable-until-it-holds-data",
+          "description": "Staff who can't program replace every broken AI-built app with a new, empty one instead of having it repaired."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.rule-ended-after-release",
-          "pattern": "wrong-measure",
-          "description": "A manager ends a rule to explain AI code, because the faults at release are equal in all teams."
+          "id": "vibe_coding.arrange-who-repairs-it-later.ai-writes-the-explanation",
+          "pattern": "rule-followed-without-effect",
+          "description": "A team must explain AI code before accepting it, and after some months the AI writes the explanations, too."
         },
         {
-          "id": "vibe_coding.arrange-who-repairs-it-later.bonus-for-the-launch",
-          "pattern": "wrong-incentive",
-          "description": "One team gets a bonus for the launch of AI-made apps, and another team repairs them."
+          "id": "vibe_coding.arrange-who-repairs-it-later.two-teams-hours-per-job",
+          "pattern": "cost-in-another-teams-numbers",
+          "description": "One team launches AI-built apps from scratch, another makes all later changes, and both report their hours per job."
         }
       ],
       "evidence": [
@@ -3455,24 +3455,24 @@
           "description": "The testers of an app are all of its users, and several changes are considered."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.eight-loyal-testers",
-          "pattern": "testers-become-experts",
-          "description": "A product keeps one stable group of testers for several years."
+          "id": "vibe_coding.include-the-people-the-demo-left-out.eight-testers-get-faster",
+          "pattern": "practice-mistaken-for-improvement",
+          "description": "The same people time one task every month while an agent changes the page, and their times fall."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.accessible-in-shared-prompt",
-          "pattern": "measure-replaces-check",
-          "description": "A company puts one sentence about accessibility into the prompt that its teams share."
+          "id": "vibe_coding.include-the-people-the-demo-left-out.ten-cinemas-one-site",
+          "pattern": "shared-solution-shared-barrier",
+          "description": "Ten cinemas replace their own websites with one AI-built site that has fewer barriers but blocks one necessary step."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.skipped-steps-for-two-years",
-          "pattern": "suggestion-or-gate",
-          "description": "A lead looks for a lasting answer to manual steps that developers skip."
+          "id": "vibe_coding.include-the-people-the-demo-left-out.expert-repairs-in-silence",
+          "pattern": "safeguard-hides-its-need",
+          "description": "One expert repairs the pages of ten teams before release, tells nobody about it, and is about to leave."
         },
         {
-          "id": "vibe_coding.include-the-people-the-demo-left-out.early-screen-as-example",
-          "pattern": "fault-becomes-pattern",
-          "description": "An agent builds many screens in the style of an early one that has a barrier."
+          "id": "vibe_coding.include-the-people-the-demo-left-out.rating-rises-as-users-leave",
+          "pattern": "metric-improves-by-exclusion",
+          "description": "An agent keeps changes that raise the average rating of current users, and one change drives out the least satisfied group."
         }
       ],
       "evidence": [
