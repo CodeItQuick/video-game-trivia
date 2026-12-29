@@ -490,7 +490,8 @@ and the number of good questions that it flags.
 ---
 
 ### QUIZ-1201 · Measure the semantic review against the set
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-29. The user deleted the 106 judged questions and the scripts that measured a review. Reopen this ticket if the set returns.
 **Depends on:** QUIZ-1199, QUIZ-1222, QUIZ-1325, QUIZ-1328
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
 
@@ -677,7 +678,8 @@ holds the place and the smallest correction of each one. `assessment-types.md` s
 - The eval `keeps-context-over-word-count` offers no wider format
 
 ### QUIZ-1379 · Correct the numbers and the examples that E106 made old
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-29. The user deleted the pages of `docs/question-quality/` and `question-coverage.mjs`, so nothing is left to correct. Reopen this ticket if they return.
 **Discovered by:** the adversarial review of E106 on 2026-12-26, findings D5, D7, D9, D10, D11, M1, M3, M4, M5, F5, L3. `docs/notes/2026-12-26-e106-adversarial-review.md`
 holds the place and the smallest correction of each one. A page says that 69 of 400 questions pass Friction, and the number is 152. Two example lines never came from a command. The documented `--check` of the coverage baseline exits 1.
 
@@ -734,7 +736,8 @@ holds the place and the smallest correction of each one. 47 questions get a warn
 - The user decides if HL7, FHIR and EDI are known names
 
 ### QUIZ-1384 · Correct the count and the patterns of the guessing strategies
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-29. The user deleted `guess-keys.mjs` and its strategies. Reopen this ticket if the script returns.
 **Discovered by:** the adversarial review of E106 on 2026-12-26, findings H1, H2, H3, H4, H5. `docs/notes/2026-12-26-e106-adversarial-review.md`
 holds the place and the smallest correction of each one. The strategy "most careful" counts for banks with no measured choice, so two bank results and one topic say "Not proven" in place of "Revise first".
 
@@ -749,11 +752,12 @@ holds the place and the smallest correction of each one. The strategy "most care
 **Discovered by:** the adversarial review of E106 on 2026-12-26, findings J1, J2, J3, J4, J5, J6, J7, J9, J10. `docs/notes/2026-12-26-e106-adversarial-review.md`
 holds the place and the smallest correction of each one. `drafts-to-bank` refuses a single draft for 49 of the 50 positions of `dev-questions/junior-developer.ts`, which QUIZ-1306 needs. `append-questions.mjs` accepts a misspelled `claim` and writes no reference. A wrong file name gives a false pass in `claims-without-question`.
 
+**Changed 2026-12-29:** the user deleted `drafts-to-bank`, `bank-drafts.mjs` and `claims-without-question`. J1 (the row `code_quality-40` only), J5, J6 and J7 remain.
+
 **Value alone:** a command names the draft and the defect, and it writes no bank with a wrong reference.
 
 **Acceptance Criteria:**
 - Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
-- A single draft for each position of `dev-questions/junior-developer.ts` passes
 - The row `code_quality-40` of its ledger holds a correct reference
 
 ### QUIZ-1386 · Cover the draw, the titles and the setup screens with tests that can fail
@@ -2929,7 +2933,6 @@ research quiz.
 **Acceptance Criteria:**
 - A role test of ten questions holds no scored question whose key needs a study result that the setup does not give
 - An ungraded prediction is not one of the ten questions
-- `question-types/targets.json` gives scored `research-calibration` questions no share
 - It holds five or more practical or diagnosis questions, where the banks have
   them
 - A sitting avoids two questions with one objective and one scenario, and a run of one template. It can hold two
@@ -5048,7 +5051,7 @@ that passed each review of E106.
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | Yes |
-| QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
+| QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | Skipped |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | Yes |
@@ -5210,12 +5213,12 @@ that passed each review of E106.
 | QUIZ-1376 | Put the new findings in one report and in the pull request | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
 | QUIZ-1377 | Take the Vibe Coding bank through the new reviews | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
 | QUIZ-1378 | Correct the author pages that contradict the rules of E106 | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1379 | Correct the numbers and the examples that E106 made old | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1379 | Correct the numbers and the examples that E106 made old | E101 Question Quality Regression Suite | P3 | Skipped |
 | QUIZ-1380 | Keep each serious finding on words in the verdict of a review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1381 | Find the setup defects that the build accepts | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1382 | Give the reports and the ranking one meaning for each value | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1383 | Remove the wrong word warnings of QQ010 and QQ016 | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1384 | Correct the count and the patterns of the guessing strategies | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1384 | Correct the count and the patterns of the guessing strategies | E101 Question Quality Regression Suite | P3 | Skipped |
 | QUIZ-1385 | Refuse a wrong draft with a clear message in each bank script | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1386 | Cover the draw, the titles and the setup screens with tests that can fail | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1387 | Mutation testing does not start in the domain package | E101 Question Quality Regression Suite | P2 | No |

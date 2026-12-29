@@ -1,9 +1,6 @@
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { bankFolders, readBanks, readBankText } from '../scripts/read-bank.mjs';
+import { readBankText } from '../scripts/read-bank.mjs';
 
-const ROOT = path.join(import.meta.dirname, '..', '..');
-const FIXTURES = path.join(ROOT, 'domain/tests/fixtures/questions');
 
 const answers = "a: 'one', b: 'two', c: 'three', e: 'four'";
 
@@ -141,39 +138,5 @@ describe('readBankText', () => {
         const text = `export default [{ question: 'Which?', ${answers} }, { question: 'What?', a: 'one', b: 2, c: 'three' }];`;
 
         expect(() => readBankText(text)).toThrow('question #2 has no text in the answer b, e');
-    });
-});
-
-describe('readBanks', () => {
-    it('gives the place, the answers and the intent of a question, each in its own field', () => {
-        const file = path.join(FIXTURES, 'reviewed-questions.ts');
-
-        const { banks } = readBanks(file);
-
-        expect(banks[0].questions).toHaveLength(10);
-        expect(banks[0].questions[0]).toMatchObject({
-            bank: 'questions',
-            file,
-            index: 1,
-            setup: 'A meta-analysis of studies from 2019 to 2025 pools 27 effect sizes on how AI coding assistance changes developer productivity.',
-            question: 'Where was the productivity effect larger?',
-            tags: ['Productivity & Measurement', 'Measurement'],
-            intent: { assessmentType: 'evidence-interpretation' },
-        });
-        expect(banks[0].questions[0].options).toEqual({
-            a: 'Enterprise settings', b: 'Open-source settings', c: 'Controlled experiments', e: 'Production deployments',
-        });
-        expect(banks[0].questions[0].explanation).toContain('found a moderate effect, g = 0.33');
-    });
-
-    it('names each survey of a folder', () => {
-        const folder = bankFolders(ROOT).find(one => one.endsWith('leadership-questions'));
-
-        const { banks, surveys } = readBanks(folder);
-
-        expect(banks).toEqual([]);
-        expect(surveys.map(file => path.basename(file))).toEqual([
-            'analytical-intuitive.ts', 'assertive-collaborative.ts', 'directive-facilitative.ts', 'task-people.ts',
-        ]);
     });
 });

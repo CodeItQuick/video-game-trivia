@@ -22,13 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # The build compares the questions with `main`. The checkout is the merge of the pull
-      # request, so its first parent is `main`, and two commits are sufficient. QUIZ-1240.
-      - &full-checkout
+      - &checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 2
       - &node
         uses: actions/setup-node@v7
         with:
@@ -38,30 +35,39 @@ jobs:
         run: for dir in . domain server frontend; do (cd "$dir" && npm ci) || exit 1; done
       - run: npm run build
         working-directory: domain
-        env:
-          QUESTIONS_BASE: HEAD^1
 
-  # Fails on a changed question with no objective, no intent or no passed review, and names the
-  # repair. It reads the reviews in the repository, and it starts none. QUIZ-1332.
+  # Fails on a changed question with no objective or no intent, on a wrong evidence ledger, on an
+  # area whose citations are off, and on a wrong learning objective.
   check-questions:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - *full-checkout
+      # The checkout is the merge of the pull request, so its first parent is `main`, and two
+      # commits are sufficient. QUIZ-1240.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
       - *node
       - *install
-      - run: npm run questions:check -- --changed
-        env:
-          QUESTIONS_BASE: HEAD^1
+      - run: npm run check-questions -- --since HEAD^1
+        working-directory: domain
+      - name: Check each evidence ledger
+        run: |
+          failed=0
+          for ledger in docs/research/practice/*.md; do
+            [ "$(basename "$ledger")" = README.md ] && continue
+            node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs "$ledger" || failed=1
+          done
+          exit $failed
+      - run: node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs
+      - run: node domain/scripts/validate-objectives.mjs
 
   build-frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - &checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - *checkout
       - *node
       - *install
       - run: npm run build

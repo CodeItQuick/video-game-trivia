@@ -47,7 +47,7 @@ into the app (that is `adding-a-quiz`).
 | What does the evidence say? | Is the evidence reaching the player? | Can the answer be guessed from form? |
 | The ledger | The wiring between them | The `RawQuestion` text |
 | Stops before `domain/src/` | Owns `ENABLED_AREAS` and the reference column | Reads the keyed claim, and never grades a claim |
-| `validate-ledger.mjs` | `validate-citation-wiring.mjs` | `domain/scripts/question-rules.mjs` |
+| `validate-ledger.mjs` | `validate-citation-wiring.mjs` | A fresh reader, with `reviewing-question-clarity` |
 
 Use all three in order. This one is the checklist that spans them.
 
@@ -105,8 +105,7 @@ is longer" has no meaning and `research-backed-questions` owns the evidence.
 
 Check with
 `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`.
-The npm command is `npm run questions:validate-evidence -- docs/research/practice/<area>.md`. It runs this
-script, `validate-ledger.mjs` and the check of the citations.
+`validate-ledger.mjs` checks the ledger, and `npm run check:citations` checks the citations.
 
 - **The area is added to `ENABLED_AREAS` in `domain/scripts/generate-citations.mjs` on
   the first tier commit.** This is the one that fails silently and the reason for
@@ -193,18 +192,13 @@ Leave the other claims uncovered.
 ### 5. Convert one tier file
 
 Follow `sharpening-quiz-questions`. In the short form, the scenario goes in `setup`, `question` is one
-sentence, and each answer has one to five words. No two answers mean the same thing. Then the gate loop,
-which is where the time goes:
+sentence, and each answer has one to five words. No two answers mean the same thing. Then look for dashes:
 
 ```bash
-node domain/scripts/question-rules.mjs domain/src/<area>-questions
 grep -c "—\|–" domain/src/<area>-questions/*.ts
 ```
 
-**Expect to iterate, and expect the flag to move.** On `staff.ts#1` trimming four
-options to three words turned `c` into a quantity phrase; fixing that made
-`a` the odd one out; the third pass cleared it. Re-run after every fix rather
-than batching, or you will fix a flag you already moved.
+Compare the four answers by eye after each fix, because a shorter answer can make another one stand out.
 
 ### 6. Record the references and wire the area
 

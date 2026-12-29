@@ -274,8 +274,8 @@ npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 
 
 `round.json` is an array of `{ file, claim?, question }` and the append writes
 the `<file>#<index>:key` reference into the ledger itself, so the reference
-and the question cannot disagree. Run `node domain/scripts/question-rules.mjs --rule QQ008` on each tier
-file between the append and the levelling: E21 saw 17 to 35 flags a round on
+and the question cannot disagree. Compare the length of the four answers
+between the append and the levelling: E21 saw 17 to 35 uneven questions a round on
 the first draft, all keys of three words against two-word distractors. The
 levelling script cannot touch `c` and refuses an index below `--from`, which
 is the round-2 question an unbounded run once rewrote. The entry diff replaces

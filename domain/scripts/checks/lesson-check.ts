@@ -179,7 +179,7 @@ export function lessonProblems(
 type ClaimsById = ReturnType<typeof claimsById>;
 
 /**
-The claims of a lesson that no question uses, or whose grade a lesson cannot teach. claims-without-question.ts uses it too.
+The claims of a lesson that no question uses, or whose grade a lesson cannot teach.
 */
 export function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
     const { id } = lesson;
