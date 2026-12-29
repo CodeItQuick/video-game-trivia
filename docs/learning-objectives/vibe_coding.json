@@ -135,6 +135,11 @@
           "id": "vibe_coding.say-what-the-ai-cannot-know.translated-status",
           "pattern": "translated-request",
           "description": "An app translates German questions to English before a model writes SQL. The query for open invoices returns 0."
+        },
+        {
+          "id": "vibe_coding.say-what-the-ai-cannot-know.smart-enough-to-know",
+          "pattern": "belief-of-a-developer",
+          "description": "A developer says that the AI is smart and knows what they mean, so they do not explain every detail."
         }
       ],
       "evidence": [

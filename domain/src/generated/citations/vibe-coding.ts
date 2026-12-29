@@ -3463,32 +3463,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which fact does the prompt need so that your checkout gets the right total?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-87",
-            "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
-            "grade": "moderate",
-            "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 19,
-                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
-                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
-                    "authors": "S. Nguyen et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 108,
-                    "title": "Understanding Student Perceptions, Mistakes, and Debugging Approaches when Solving Natural Language Programming Tasks",
-                    "url": "https://consensus.app/papers/details/6dc5b18b8caf5840b21076403f948d05/?utm_source=claude_desktop",
-                    "authors": "K. Riegel et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which fault can hide behind this green test?": [
         {
             "area": "vibe_coding",
@@ -5408,6 +5382,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop",
                     "authors": "Kiev Gama et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why can the AI still build something that the developer did not want?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-87",
+            "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+            "grade": "moderate",
+            "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
+                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
+                    "authors": "S. Nguyen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 108,
+                    "title": "Understanding Student Perceptions, Mistakes, and Debugging Approaches when Solving Natural Language Programming Tasks",
+                    "url": "https://consensus.app/papers/details/6dc5b18b8caf5840b21076403f948d05/?utm_source=claude_desktop",
+                    "authors": "K. Riegel et al.",
+                    "year": 2026
                 }
             ]
         }

@@ -2,11 +2,11 @@
   "area": "vibe_coding",
   "questions": [
     {
-      "questionKey": "eRPbiLPuHWfp",
-      "version": "eRPbiLPuHWfp",
+      "questionKey": "fKzkIH7/FUcW",
+      "version": "fKzkIH7/FUcW",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
-      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.data-the-chat-cannot-see"
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.smart-enough-to-know"
     },
     {
       "questionKey": "HsNCqxaNdpjg",
