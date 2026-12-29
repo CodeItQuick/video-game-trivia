@@ -9,7 +9,7 @@ const juniorQuestions = [
         e: 'The request had no technical terms',
         mmr: 100,
         tags: ['Builders & Skills', 'Missing Details'],
-        explanation: 'Whatever your request leaves open, the AI decides. Your sentence says which bikes belong on the list, but not which one comes first. Both lists do what you asked, so neither chat misread anything. The second chat didn\'t learn from the first one either, because it was new and got the same sentence and nothing more. Technical terms wouldn\'t have helped, since the AI understood your everyday words and found the right bikes both times. What\'s missing is a decision, and you can add it in plain English: "Put the most urgent repair at the top." In a 2026 programming course with more than 900 students, leaving out key details was the most common reason that prompts failed. It\'s our own conclusion that the AI\'s choice can then change from one chat to the next. The same thing happens when you ask an AI to shorten a report: one version drops the examples, another drops the numbers, and both are shorter.',
+        explanation: 'Whatever your request leaves open, the AI decides. You said which bikes belong on the list, but not which one comes first. Both lists do what you asked, so neither chat misread anything. The second chat didn\'t learn from the first one either. It was new, and all it got was the same sentence. Technical terms wouldn\'t have helped, because the AI understood your everyday words and found the right bikes both times. What\'s missing is a decision, and you can add it in plain English: "Put the most urgent repair at the top." In a 2026 programming course with more than 900 students, leaving out key details was the most common reason prompts failed. Our own conclusion is that the AI\'s choice can then change from one chat to the next. The same thing happens when you ask an AI to shorten a report. One version drops the examples, another drops the numbers, and both are shorter.',
         intent: {
             learningObjective: 'Explain why the same request can produce different results that all match its words.',
             assessmentType: 'conceptual-understanding',
@@ -47,7 +47,7 @@ const juniorQuestions = [
     },
     {
         format: 'standard',
-        setup: 'A swimming club\'s treasurer always worked out the fees by hand, without mistakes. Now a program written by an AI does it, and you can\'t read its code. You run it for one family. Neither the rules nor the family have changed.',
+        setup: 'A swimming club\'s treasurer always worked out the fees by hand, without mistakes. Now a program written by an AI does it, and you can\'t read its code. You run it for one family. The rules haven\'t changed, and neither has the family.',
         question: 'What can you compare the result with to see if it\'s right?',
         a: 'The program\'s second run for the family',
         b: 'The AI\'s own example for the family',
@@ -55,7 +55,7 @@ const juniorQuestions = [
         e: 'The program\'s average for all families',
         mmr: 100,
         tags: ['Checking Unread Code', 'Known Answers'],
-        explanation: 'You can judge code you can\'t read if you already have the right answer from somewhere else. The treasurer\'s bill is that answer. It\'s known to be correct, nothing has changed since, and the program had no part in it. If the two amounts differ, the program is wrong. A second run follows the same code, so a mistake would simply come back. The AI\'s example comes from the same AI as the program, so both can contain the same misunderstanding of the rules. An average made by the program includes its mistakes, and a family\'s correct fee can be far from the average anyway. One matching bill doesn\'t prove every fee right. In a 2025 study with 18 users, showing test results visually helped people notice problems in data scripts written by an AI. Using an old bill as the check is our own suggestion. You can use the same trick on an AI translator: give it a text that already has a translation you trust.',
+        explanation: 'You can judge code you can\'t read if you already have the right answer from somewhere else. The treasurer\'s bill is that answer. You know it\'s correct, nothing has changed since, and the program had no part in it. If the two amounts differ, the program is wrong. A second run uses the same code, so you\'d get the same mistake again. The AI\'s example comes from the same AI as the program, so both can get the rules wrong in the same way. The program\'s average includes its own mistakes, and a family\'s correct fee can be far from the average anyway. One matching bill doesn\'t prove that every fee is right. In a 2025 study with 18 users, showing test results visually helped people notice problems in data scripts written by an AI. Checking against an old bill is our own suggestion. You can use the same trick on an AI translator: give it a text that already has a translation you trust.',
         intent: {
             learningObjective: 'Explain why a correct answer from outside the program lets a person judge generated code that they can\'t read',
             assessmentType: 'conceptual-understanding',
@@ -93,15 +93,16 @@ const juniorQuestions = [
     },
     {
         format: 'standard',
-        setup: 'An AI agent can read all the code of a cinema\'s app, but nothing else. You tell it: "The ticket price for children is wrong."',
+        id: 'gbUrXnXBAMAD',
+        setup: 'An AI agent can read all the code in a cinema\'s app, but nothing else. You tell it: "The ticket price for children is wrong."',
         question: 'What can the agent find out only from you?',
-        a: 'The price that the app asks children to pay',
+        a: 'The price the app charges children',
         b: 'The part of the app that works out the price',
-        c: 'The price that the cinema wants children to pay',
-        e: 'The age up to which the app gives a child\'s price',
+        c: 'The price the cinema wants to charge children',
+        e: 'The age limit the app uses for child tickets',
         mmr: 100,
         tags: ['Iteration & Repair', 'Fault Reports'],
-        explanation: 'Code shows what an app does, not what you wanted it to do. The agent can read which price the app asks children to pay, because the app has to get that number from its own code. It can search for the part that works out the price, even if you have no idea where that is. It can also read up to which age the app counts somebody as a child. All of this is in front of it. But the code can\'t say that the price is wrong, or what the right one would be. If you don\'t mention it, the agent has to guess, and it might swap one wrong price for another. So write what you expected next to what you got: "A child\'s ticket should be 6 dollars, but the app asks for 9." You face the same thing when an AI edits your speech and you say "the ending is wrong": it can read the ending, but not the one you have in mind.',
+        explanation: 'Code shows what an app does, not what you wanted it to do. The agent can see what the app charges children, because the app has to get that number from its own code. It can search for the part that works out the price, even if you have no idea where that is. It can also see the age limit the app uses for child tickets. The agent has all of this in front of it. But the code can\'t say that the price is wrong, or what the right one would be. If you don\'t tell the agent the right price, it has to guess, and it might swap one wrong price for another. So write what you expected next to what you got: "A child\'s ticket should be 6 dollars, but the app charges 9." You face the same thing when an AI edits your speech and you say "the ending is wrong". It can read the ending you have, but not the one you have in mind.',
         intent: {
             learningObjective: 'Explain why an AI that can read all the code still needs to be told the expected result',
             assessmentType: 'conceptual-understanding',
