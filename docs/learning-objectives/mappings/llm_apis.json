@@ -1,0 +1,2805 @@
+{
+  "area": "llm_apis",
+  "questions": [
+    {
+      "questionKey": "3vgZJiPYCC4s",
+      "version": "3vgZJiPYCC4s",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.travel-tools-grow"
+    },
+    {
+      "questionKey": "3EbLEkhuOseK",
+      "version": "3EbLEkhuOseK",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.swapped-digits-on-a-receipt"
+    },
+    {
+      "questionKey": "PeM0ffa1DDJ1",
+      "version": "PeM0ffa1DDJ1",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.refund-decision-before-reasons"
+    },
+    {
+      "questionKey": "XVKdf0WnD7hT",
+      "version": "XVKdf0WnD7hT",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.time-at-the-top"
+    },
+    {
+      "questionKey": "EOFMb1cWI/Ro",
+      "version": "EOFMb1cWI/Ro",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.guide-dog"
+    },
+    {
+      "questionKey": "Dfiei5BL68LS",
+      "version": "Dfiei5BL68LS",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.shop-chat-two-models"
+    },
+    {
+      "questionKey": "46gSlP+fdEgW",
+      "version": "46gSlP+fdEgW",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.receipt-totals-high-effort"
+    },
+    {
+      "questionKey": "0HCvYOgt7seC",
+      "version": "0HCvYOgt7seC",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.same-saved-answers"
+    },
+    {
+      "questionKey": "5XEY6QzO9kJQ",
+      "version": "5XEY6QzO9kJQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.table-for-two"
+    },
+    {
+      "questionKey": "GVDSTrZDUHJX",
+      "version": "GVDSTrZDUHJX",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.ten-bookings-at-once"
+    },
+    {
+      "questionKey": "anWFOwxmOD83",
+      "version": "anWFOwxmOD83",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.stock-bot-stops-looking"
+    },
+    {
+      "questionKey": "J2QvIRGsYGiY",
+      "version": "J2QvIRGsYGiY",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.hindi-city-name"
+    },
+    {
+      "questionKey": "/sVLp+LuCMbW",
+      "version": "/sVLp+LuCMbW",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.trip-page-lookups"
+    },
+    {
+      "questionKey": "aNzp12GBe80a",
+      "version": "aNzp12GBe80a",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.parking-signs-that-all-parse"
+    },
+    {
+      "questionKey": "2ld9Uk+yqZri",
+      "version": "2ld9Uk+yqZri",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.json-inside-a-code-fence"
+    },
+    {
+      "questionKey": "O7ks6ShcisVQ",
+      "version": "O7ks6ShcisVQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.half-a-recipe-card"
+    },
+    {
+      "questionKey": "HRe8Udmz5TQm",
+      "version": "HRe8Udmz5TQm",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.recipe-reply-speed"
+    },
+    {
+      "questionKey": "pdOQAh+nL+av",
+      "version": "pdOQAh+nL+av",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.boiled-egg"
+    },
+    {
+      "questionKey": "AlLiKLiXCGHl",
+      "version": "AlLiKLiXCGHl",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.returns-page-changed"
+    },
+    {
+      "questionKey": "fDdHHZWPR4js",
+      "version": "fDdHHZWPR4js",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.meeting-notes-emails"
+    },
+    {
+      "questionKey": "HtGDl1uCQFZB",
+      "version": "HtGDl1uCQFZB",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.ten-reviews-per-call"
+    },
+    {
+      "questionKey": "m12qyP/lXFxH",
+      "version": "m12qyP/lXFxH",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.five-tries-or-one"
+    },
+    {
+      "questionKey": "UPYvueHGbL9B",
+      "version": "UPYvueHGbL9B",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.long-invoice-short-question"
+    },
+    {
+      "questionKey": "vpR6efDNsKPv",
+      "version": "vpR6efDNsKPv",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.egg-question"
+    },
+    {
+      "questionKey": "QSBnwJZ12cWO",
+      "version": "QSBnwJZ12cWO",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.two-sizes-one-line"
+    },
+    {
+      "questionKey": "nMCOsx8yAAPi",
+      "version": "nMCOsx8yAAPi",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.lost-notice-email"
+    },
+    {
+      "questionKey": "sBk44qs+bfVt",
+      "version": "sBk44qs+bfVt",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.eleven-agents-start-together"
+    },
+    {
+      "questionKey": "nroADdprY9if",
+      "version": "nroADdprY9if",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.eighty-workers-backoff"
+    },
+    {
+      "questionKey": "T2y/52UNduUO",
+      "version": "T2y/52UNduUO",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.parcel-weight"
+    },
+    {
+      "questionKey": "WDnJjrO1q4eo",
+      "version": "WDnJjrO1q4eo",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.hotel-date-format"
+    },
+    {
+      "questionKey": "CqzgrVWe0urN",
+      "version": "CqzgrVWe0urN",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.use-the-model-for-real-decisions",
+      "scenarioId": "llm_apis.use-the-model-for-real-decisions.balance-button"
+    },
+    {
+      "questionKey": "2GDp2v1rUyf9",
+      "version": "2GDp2v1rUyf9",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.word-problems-in-strict-json"
+    },
+    {
+      "questionKey": "IeZ+X3gjPhSg",
+      "version": "IeZ+X3gjPhSg",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.routes-for-a-map-screen"
+    },
+    {
+      "questionKey": "aaaoeNKLDf4B",
+      "version": "aaaoeNKLDf4B",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.voice-notes-without-unsure"
+    },
+    {
+      "questionKey": "UE4hJHPcC8NL",
+      "version": "UE4hJHPcC8NL",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.travel-instructions"
+    },
+    {
+      "questionKey": "mJ63MVNLyt/x",
+      "version": "mJ63MVNLyt/x",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.meal-planner-mark"
+    },
+    {
+      "questionKey": "UGEWTo9p6EQh",
+      "version": "UGEWTo9p6EQh",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.rome-five-days"
+    },
+    {
+      "questionKey": "NMzOGnMfsuCE",
+      "version": "NMzOGnMfsuCE",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.travel-questions-small-first"
+    },
+    {
+      "questionKey": "0VhAI/zbeWDG",
+      "version": "0VhAI/zbeWDG",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.move-one-of-four-jobs"
+    },
+    {
+      "questionKey": "Th7ffBwe2sKR",
+      "version": "Th7ffBwe2sKR",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.invoice-total-on-page-one"
+    },
+    {
+      "questionKey": "XO/Hp9bwpDCN",
+      "version": "XO/Hp9bwpDCN",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.study-helper-counts"
+    },
+    {
+      "questionKey": "eZrhaDTUcNlv",
+      "version": "eZrhaDTUcNlv",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.blank-order-search"
+    },
+    {
+      "questionKey": "Jx5J4AB/ItUy",
+      "version": "Jx5J4AB/ItUy",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.translation-app-curve"
+    },
+    {
+      "questionKey": "sks6vr5jJCBg",
+      "version": "sks6vr5jJCBg",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.lunch-hour-refusals"
+    },
+    {
+      "questionKey": "+6X4ogTnRMxk",
+      "version": "+6X4ogTnRMxk",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.two-tables-reserved"
+    },
+    {
+      "questionKey": "Kc4B7v9oVZk1",
+      "version": "Kc4B7v9oVZk1",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.recipe-job-day"
+    },
+    {
+      "questionKey": "QTqsgphZg9Hg",
+      "version": "QTqsgphZg9Hg",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.billing-page-chat"
+    },
+    {
+      "questionKey": "KRL2KvQ3upHB",
+      "version": "KRL2KvQ3upHB",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.chinese-launch-test"
+    },
+    {
+      "questionKey": "CO2clNBU4+Ld",
+      "version": "CO2clNBU4+Ld",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.order-history-chain"
+    },
+    {
+      "questionKey": "wIWk82H7CnGI",
+      "version": "wIWk82H7CnGI",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.how-the-decoder-fits-a-schema"
+    },
+    {
+      "questionKey": "Y7l2L6JNB6he",
+      "version": "Y7l2L6JNB6he",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.feedback-without-closing-brackets"
+    },
+    {
+      "questionKey": "CrMTsQCM7pak",
+      "version": "CrMTsQCM7pak",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.price-list-of-500-products"
+    },
+    {
+      "questionKey": "btKDOXd6GZQy",
+      "version": "btKDOXd6GZQy",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.translation-grades"
+    },
+    {
+      "questionKey": "3R6g/lmWu369",
+      "version": "3R6g/lmWu369",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.dropped-chat"
+    },
+    {
+      "questionKey": "g6QQX3OHj+cI",
+      "version": "g6QQX3OHj+cI",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.airline-wait"
+    },
+    {
+      "questionKey": "j00hxwk0gT46",
+      "version": "j00hxwk0gT46",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.five-legal-summaries"
+    },
+    {
+      "questionKey": "OZOQJBpE4yKz",
+      "version": "OZOQJBpE4yKz",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.which-job-can-wait"
+    },
+    {
+      "questionKey": "nkIg7Hg2PzVr",
+      "version": "nkIg7Hg2PzVr",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.budget-raised-share-jumps"
+    },
+    {
+      "questionKey": "kAp0sabWbfYs",
+      "version": "kAp0sabWbfYs",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.ten-long-replies"
+    },
+    {
+      "questionKey": "e+kTRQ3Do0HG",
+      "version": "e+kTRQ3Do0HG",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.fifty-test-questions"
+    },
+    {
+      "questionKey": "dgDAK1l3SYiE",
+      "version": "dgDAK1l3SYiE",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.flights-and-packing-tips"
+    },
+    {
+      "questionKey": "aHwOf7SpOLl4",
+      "version": "aHwOf7SpOLl4",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.service-in-between"
+    },
+    {
+      "questionKey": "XccawZznntc5",
+      "version": "XccawZznntc5",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.recipe-and-invoice-apps"
+    },
+    {
+      "questionKey": "orqS2NK099L0",
+      "version": "orqS2NK099L0",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.mia-reads-the-differences"
+    },
+    {
+      "questionKey": "A2UF7zasDoXD",
+      "version": "A2UF7zasDoXD",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.input-token-bill"
+    },
+    {
+      "questionKey": "An1ENFgradm6",
+      "version": "An1ENFgradm6",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.parcel-already-delivered"
+    },
+    {
+      "questionKey": "J1pqm9QJqrFk",
+      "version": "J1pqm9QJqrFk",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.recipe-app-clean-tests"
+    },
+    {
+      "questionKey": "ZmzOwPfHVnzd",
+      "version": "ZmzOwPfHVnzd",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.store-hours-and-stacked-discounts"
+    },
+    {
+      "questionKey": "pLHn/TWGDrrQ",
+      "version": "pLHn/TWGDrrQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.price-with-and-without-tax"
+    },
+    {
+      "questionKey": "SJ0XJ+jMHovd",
+      "version": "SJ0XJ+jMHovd",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.twelve-flights-and-gates"
+    },
+    {
+      "questionKey": "/MCJxBj5Kpxg",
+      "version": "/MCJxBj5Kpxg",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.drop-oldest-message"
+    },
+    {
+      "questionKey": "ef40BeRmeJpo",
+      "version": "ef40BeRmeJpo",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.cancel-it"
+    },
+    {
+      "questionKey": "ZEd792ugyJ1I",
+      "version": "ZEd792ugyJ1I",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.top-of-the-ranking"
+    },
+    {
+      "questionKey": "HjG4AYFsTq50",
+      "version": "HjG4AYFsTq50",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.same-price-different-bill"
+    },
+    {
+      "questionKey": "E1VkPYqMvYKh",
+      "version": "E1VkPYqMvYKh",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.coin-flip-matches-router"
+    },
+    {
+      "questionKey": "GrkPS5ds3xwz",
+      "version": "GrkPS5ds3xwz",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.library-letters-six-folders"
+    },
+    {
+      "questionKey": "8vWGzFPjWdxQ",
+      "version": "8vWGzFPjWdxQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.photo-question-race"
+    },
+    {
+      "questionKey": "MUNyKhuEEG5C",
+      "version": "MUNyKhuEEG5C",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.homework-model-comparison"
+    },
+    {
+      "questionKey": "a14Ga7VGTxa5",
+      "version": "a14Ga7VGTxa5",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.labels-behind-reports"
+    },
+    {
+      "questionKey": "gmPX4hFZKqkW",
+      "version": "gmPX4hFZKqkW",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.three-more-tries"
+    },
+    {
+      "questionKey": "zuambQDS5UWN",
+      "version": "zuambQDS5UWN",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.sams-update-commit"
+    },
+    {
+      "questionKey": "7xFRCN9FEVnr",
+      "version": "7xFRCN9FEVnr",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.two-client-libraries"
+    },
+    {
+      "questionKey": "PMRO29zx0z9G",
+      "version": "PMRO29zx0z9G",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.long-order-record"
+    },
+    {
+      "questionKey": "6/z2QR1sOQi6",
+      "version": "6/z2QR1sOQi6",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.library-two-requests"
+    },
+    {
+      "questionKey": "+zftcps3vJZY",
+      "version": "+zftcps3vJZY",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.igbo-order-filter"
+    },
+    {
+      "questionKey": "KEGJkcp4OnGC",
+      "version": "KEGJkcp4OnGC",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.marking-exam-answers"
+    },
+    {
+      "questionKey": "n9TsYIW/VI2k",
+      "version": "n9TsYIW/VI2k",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.ticket-topics-and-replies"
+    },
+    {
+      "questionKey": "B3jZBI/7J33b",
+      "version": "B3jZBI/7J33b",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.guest-count-in-words"
+    },
+    {
+      "questionKey": "wcpvCYTf09Ke",
+      "version": "wcpvCYTf09Ke",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.recipe-chat-edits"
+    },
+    {
+      "questionKey": "h1sArACMFwHC",
+      "version": "h1sArACMFwHC",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.price-steps"
+    },
+    {
+      "questionKey": "g3LpNmIjoy6m",
+      "version": "g3LpNmIjoy6m",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.manual-cut-per-question"
+    },
+    {
+      "questionKey": "szFpF0zS/ehH",
+      "version": "szFpF0zS/ehH",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.three-sizes-two-tested"
+    },
+    {
+      "questionKey": "yyzZT0Je9Q17",
+      "version": "yyzZT0Je9Q17",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.pick-before-sending"
+    },
+    {
+      "questionKey": "/dqb7yOViYSJ",
+      "version": "/dqb7yOViYSJ",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.rush-hour-report"
+    },
+    {
+      "questionKey": "iYKTiYjZjx5T",
+      "version": "iYKTiYjZjx5T",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.friendly-news-summary"
+    },
+    {
+      "questionKey": "oYLBPlfa5R/j",
+      "version": "oYLBPlfa5R/j",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.one-word-spam-check"
+    },
+    {
+      "questionKey": "RUsnH4dujkWe",
+      "version": "RUsnH4dujkWe",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.math-app-limit"
+    },
+    {
+      "questionKey": "PntRDwyNbssU",
+      "version": "PntRDwyNbssU",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.long-invoices"
+    },
+    {
+      "questionKey": "9anVaamFfzo9",
+      "version": "9anVaamFfzo9",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.same-or-other-provider"
+    },
+    {
+      "questionKey": "n1+YSG8H3SbU",
+      "version": "n1+YSG8H3SbU",
+      "file": "junior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.repeating-line"
+    },
+    {
+      "questionKey": "b4kbumknnBo2",
+      "version": "b4kbumknnBo2",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.cooking-chat-turns"
+    },
+    {
+      "questionKey": "dMZCM/9jBxKZ",
+      "version": "dMZCM/9jBxKZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.parcel-tool-missing"
+    },
+    {
+      "questionKey": "0OQwOOtow30G",
+      "version": "0OQwOOtow30G",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.tax-puzzles-at-500-tokens"
+    },
+    {
+      "questionKey": "OcIiM5VIZX7g",
+      "version": "OcIiM5VIZX7g",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.two-models-swap-places"
+    },
+    {
+      "questionKey": "p3Inp2YAVlUX",
+      "version": "p3Inp2YAVlUX",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.policy-message-thanks"
+    },
+    {
+      "questionKey": "+FFX/xE/CGbd",
+      "version": "+FFX/xE/CGbd",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.long-reports"
+    },
+    {
+      "questionKey": "ihRvMnNK6CMs",
+      "version": "ihRvMnNK6CMs",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.refund-without-reply"
+    },
+    {
+      "questionKey": "LS37bERckJdi",
+      "version": "LS37bERckJdi",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.the-second-what"
+    },
+    {
+      "questionKey": "ntMJswCGiELX",
+      "version": "ntMJswCGiELX",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.parcel-logs"
+    },
+    {
+      "questionKey": "KmYJcEUGZlBA",
+      "version": "KmYJcEUGZlBA",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.ferry-date-review"
+    },
+    {
+      "questionKey": "gCh047f+4o8V",
+      "version": "gCh047f+4o8V",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.invented-invoice-tool"
+    },
+    {
+      "questionKey": "Vin1UdU5wcJW",
+      "version": "Vin1UdU5wcJW",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.self-check-bookings"
+    },
+    {
+      "questionKey": "P+O/Hs8SNdqu",
+      "version": "P+O/Hs8SNdqu",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.gym-visit-total"
+    },
+    {
+      "questionKey": "Pdtgi66NQsKi",
+      "version": "Pdtgi66NQsKi",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.dull-product-descriptions"
+    },
+    {
+      "questionKey": "b8r+BUeZhKRn",
+      "version": "b8r+BUeZhKRn",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.from-labels-to-task-lists"
+    },
+    {
+      "questionKey": "RDOzZhAUMc8u",
+      "version": "RDOzZhAUMc8u",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.return-codes-without-meaning"
+    },
+    {
+      "questionKey": "S5aPtf8vEBW+",
+      "version": "S5aPtf8vEBW+",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.error-and-score"
+    },
+    {
+      "questionKey": "Dhws6sibFH65",
+      "version": "Dhws6sibFH65",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.stock-lines"
+    },
+    {
+      "questionKey": "EdZdxhQCinNE",
+      "version": "EdZdxhQCinNE",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.trim-one-or-twenty"
+    },
+    {
+      "questionKey": "T5TbyElcHPjV",
+      "version": "T5TbyElcHPjV",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.homework-four-tries"
+    },
+    {
+      "questionKey": "6AimevMFBy0p",
+      "version": "6AimevMFBy0p",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.bank-chat-before-split"
+    },
+    {
+      "questionKey": "RyO0Py/7IR89",
+      "version": "RyO0Py/7IR89",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.half-price-within-a-day"
+    },
+    {
+      "questionKey": "IBzSIzn4gXnt",
+      "version": "IBzSIzn4gXnt",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.placing-the-cap"
+    },
+    {
+      "questionKey": "3Lkhgcg0WSt4",
+      "version": "3Lkhgcg0WSt4",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.typical-reply-planning"
+    },
+    {
+      "questionKey": "Q5xQvO9J9zNW",
+      "version": "Q5xQvO9J9zNW",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.traffic-and-weather"
+    },
+    {
+      "questionKey": "Ae7zVHTgMdYx",
+      "version": "Ae7zVHTgMdYx",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.eight-thousand-emails"
+    },
+    {
+      "questionKey": "E+mlGzDCi4Pu",
+      "version": "E+mlGzDCi4Pu",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.date-picker-commit"
+    },
+    {
+      "questionKey": "p+/s4RhoJpLS",
+      "version": "p+/s4RhoJpLS",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.laptop-and-server"
+    },
+    {
+      "questionKey": "/Qe+40NRbgBN",
+      "version": "/Qe+40NRbgBN",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.list-from-first-message"
+    },
+    {
+      "questionKey": "N4Lwsqt6iJnO",
+      "version": "N4Lwsqt6iJnO",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.best-of-five-scores"
+    },
+    {
+      "questionKey": "s2odBlDhL22y",
+      "version": "s2odBlDhL22y",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.cancel-eight-meetings"
+    },
+    {
+      "questionKey": "ngicpTxcyVNW",
+      "version": "ngicpTxcyVNW",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.nine-extra-seconds"
+    },
+    {
+      "questionKey": "7BVdXUmpGBiH",
+      "version": "7BVdXUmpGBiH",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.estimate-for-the-small-model"
+    },
+    {
+      "questionKey": "5V68diJnNOI+",
+      "version": "5V68diJnNOI+",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.severity-shift-after-monday"
+    },
+    {
+      "questionKey": "zqd2cnJ5SACZ",
+      "version": "zqd2cnJ5SACZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.guide-ten-or-four"
+    },
+    {
+      "questionKey": "kdpnULxf1UvV",
+      "version": "kdpnULxf1UvV",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.pharmacy-doses"
+    },
+    {
+      "questionKey": "iC3B5x8/pn8n",
+      "version": "iC3B5x8/pn8n",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.bank-chat-errors"
+    },
+    {
+      "questionKey": "nvAUF/ZMUQJ6",
+      "version": "nvAUF/ZMUQJ6",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.groups-of-past-questions"
+    },
+    {
+      "questionKey": "6opQbM9w0TJI",
+      "version": "6opQbM9w0TJI",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.part-numbers-get-worse"
+    },
+    {
+      "questionKey": "Y4aDVnA2v4co",
+      "version": "Y4aDVnA2v4co",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.forty-wrong-high-scores"
+    },
+    {
+      "questionKey": "wn/LSLQ8dGTR",
+      "version": "wn/LSLQ8dGTR",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.chart-break-even"
+    },
+    {
+      "questionKey": "N3ob6nJdcU2k",
+      "version": "N3ob6nJdcU2k",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.museum-kiosk"
+    },
+    {
+      "questionKey": "v/kH23HbeqVr",
+      "version": "v/kH23HbeqVr",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.train-paragraph"
+    },
+    {
+      "questionKey": "KmzTMJnPJ1Lq",
+      "version": "KmzTMJnPJ1Lq",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.twelve-open-threads"
+    },
+    {
+      "questionKey": "0qUIDV+WJ1+a",
+      "version": "0qUIDV+WJ1+a",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.four-prompt-copies"
+    },
+    {
+      "questionKey": "5qyzEG2FA1hC",
+      "version": "5qyzEG2FA1hC",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.stops-at-150-words"
+    },
+    {
+      "questionKey": "EsHQ2CYetTjw",
+      "version": "EsHQ2CYetTjw",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.monday-tuesday-tests"
+    },
+    {
+      "questionKey": "Xl5iaEcN8cfx",
+      "version": "Xl5iaEcN8cfx",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.critic-without-message"
+    },
+    {
+      "questionKey": "rTTL9D7hKQIT",
+      "version": "rTTL9D7hKQIT",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.five-fields-to-six-hundred"
+    },
+    {
+      "questionKey": "R1et5Fm8wkhS",
+      "version": "R1et5Fm8wkhS",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.short-keys-to-save-tokens"
+    },
+    {
+      "questionKey": "/1OYEBVxaAN2",
+      "version": "/1OYEBVxaAN2",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.one-retry-budget-for-ten"
+    },
+    {
+      "questionKey": "aN17Z/InidGj",
+      "version": "aN17Z/InidGj",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.bills-lost-in-two-steps"
+    },
+    {
+      "questionKey": "4N0c46RShxoz",
+      "version": "4N0c46RShxoz",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.refund-and-delivery-scores"
+    },
+    {
+      "questionKey": "L5pRnS5NbUf5",
+      "version": "L5pRnS5NbUf5",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.breakfast-count"
+    },
+    {
+      "questionKey": "31RCnhliFaUr",
+      "version": "31RCnhliFaUr",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.ten-times-longer-reply"
+    },
+    {
+      "questionKey": "TUVNhvV1vM6Z",
+      "version": "TUVNhvV1vM6Z",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.five-tries-cost-more"
+    },
+    {
+      "questionKey": "2jpYY++BcOlB",
+      "version": "2jpYY++BcOlB",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.translations-without-steps"
+    },
+    {
+      "questionKey": "hwKyOR6uv9ao",
+      "version": "hwKyOR6uv9ao",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.summaries-to-database-queries"
+    },
+    {
+      "questionKey": "J1pFdK1CyyqQ",
+      "version": "J1pFdK1CyyqQ",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.balance-and-mortgage"
+    },
+    {
+      "questionKey": "CqFhGOMx6VtP",
+      "version": "CqFhGOMx6VtP",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.morning-and-afternoon"
+    },
+    {
+      "questionKey": "qxx7GuYZ6jZz",
+      "version": "qxx7GuYZ6jZz",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.new-screen-old-choice"
+    },
+    {
+      "questionKey": "2kf/ed5ZaA2z",
+      "version": "2kf/ed5ZaA2z",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.french-or-english"
+    },
+    {
+      "questionKey": "ldsSW7ku4kex",
+      "version": "ldsSW7ku4kex",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.twenty-chats-crash"
+    },
+    {
+      "questionKey": "XMCXkpO+RlN6",
+      "version": "XMCXkpO+RlN6",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.ten-second-rule"
+    },
+    {
+      "questionKey": "fgP6IlZsTKJP",
+      "version": "fgP6IlZsTKJP",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.ana-meeting-weather"
+    },
+    {
+      "questionKey": "qpaCgoxmHav9",
+      "version": "qpaCgoxmHav9",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.required-field-belief"
+    },
+    {
+      "questionKey": "Wi/x/mozPHLK",
+      "version": "Wi/x/mozPHLK",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.step-by-step-expenses"
+    },
+    {
+      "questionKey": "VVhCRobUK9mD",
+      "version": "VVhCRobUK9mD",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.three-models-one-switch"
+    },
+    {
+      "questionKey": "3/ui+GYX6eme",
+      "version": "3/ui+GYX6eme",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.three-changes-in-one-day"
+    },
+    {
+      "questionKey": "XOVuVl1Pp5j7",
+      "version": "XOVuVl1Pp5j7",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.meter-readings-that-parse"
+    },
+    {
+      "questionKey": "acudY5IrgA5n",
+      "version": "acudY5IrgA5n",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.stored-flight-prices"
+    },
+    {
+      "questionKey": "N2Cta5KKeFqU",
+      "version": "N2Cta5KKeFqU",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.reasoning-left-out"
+    },
+    {
+      "questionKey": "UrlfvzqYz5el",
+      "version": "UrlfvzqYz5el",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.checked-carefully-badge"
+    },
+    {
+      "questionKey": "7gl6TAtiyUjL",
+      "version": "7gl6TAtiyUjL",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.puzzle-app-direct-only"
+    },
+    {
+      "questionKey": "LRx0OlZWjLK/",
+      "version": "LRx0OlZWjLK/",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.staff-mark-easy-or-hard"
+    },
+    {
+      "questionKey": "xTiv3drhYpqz",
+      "version": "xTiv3drhYpqz",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.twenty-dollars-a-point"
+    },
+    {
+      "questionKey": "yQC8wmPwjLAA",
+      "version": "yQC8wmPwjLAA",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.japan-plan-and-contract"
+    },
+    {
+      "questionKey": "6/kd73pIwvlU",
+      "version": "6/kd73pIwvlU",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.coding-tutor-scrolling"
+    },
+    {
+      "questionKey": "mePc7CdW8RpI",
+      "version": "mePc7CdW8RpI",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.voice-train-lookup"
+    },
+    {
+      "questionKey": "3htwvYNxByIg",
+      "version": "3htwvYNxByIg",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.six-line-change"
+    },
+    {
+      "questionKey": "Jc77XuTX97FP",
+      "version": "Jc77XuTX97FP",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.two-totals"
+    },
+    {
+      "questionKey": "nXZlQbF83ZSB",
+      "version": "nXZlQbF83ZSB",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.sixty-flagged-pairs"
+    },
+    {
+      "questionKey": "iqYXe8hNQYRk",
+      "version": "iqYXe8hNQYRk",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.somewhere-warm"
+    },
+    {
+      "questionKey": "BG0gQQEerDR6",
+      "version": "BG0gQQEerDR6",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.hotel-reviews-question"
+    },
+    {
+      "questionKey": "J2JU3MRV9dW0",
+      "version": "J2JU3MRV9dW0",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.right-maths-that-nobody-accepts"
+    },
+    {
+      "questionKey": "/pvM/1uB48J9",
+      "version": "/pvM/1uB48J9",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.two-seconds-or-nine"
+    },
+    {
+      "questionKey": "xSPfKXSswNuH",
+      "version": "xSPfKXSswNuH",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.unit-tests-on-saved-replies"
+    },
+    {
+      "questionKey": "KK2rGNbvNHet",
+      "version": "KK2rGNbvNHet",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.rome-to-oslo"
+    },
+    {
+      "questionKey": "tzgu/ZjxMuRl",
+      "version": "tzgu/ZjxMuRl",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.swapped-pages"
+    },
+    {
+      "questionKey": "smecq8+md9a1",
+      "version": "smecq8+md9a1",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.unusual-question-wait"
+    },
+    {
+      "questionKey": "+5VvAfuKFqza",
+      "version": "+5VvAfuKFqza",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.five-long-articles"
+    },
+    {
+      "questionKey": "d2EXoZEuVZa+",
+      "version": "d2EXoZEuVZa+",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.logic-puzzles-higher-limit"
+    },
+    {
+      "questionKey": "Tw3ZxyafYta1",
+      "version": "Tw3ZxyafYta1",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.you-get-what-you-pay-for"
+    },
+    {
+      "questionKey": "cqbjJ1HDPMoc",
+      "version": "cqbjJ1HDPMoc",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.one-point-at-thirty-times"
+    },
+    {
+      "questionKey": "34plbkpJar0S",
+      "version": "34plbkpJar0S",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.median-and-mean"
+    },
+    {
+      "questionKey": "a3JYHZKAbuOR",
+      "version": "a3JYHZKAbuOR",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.hotel-assistant-saving"
+    },
+    {
+      "questionKey": "b+OfefrC0MxL",
+      "version": "b+OfefrC0MxL",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.one-second-restart-rule"
+    },
+    {
+      "questionKey": "PPZZvX4LW04m",
+      "version": "PPZZvX4LW04m",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.crowd-at-the-backup"
+    },
+    {
+      "questionKey": "Ph8oHR0Kw01L",
+      "version": "Ph8oHR0Kw01L",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.often-or-long"
+    },
+    {
+      "questionKey": "ZWBBtPzzlEGO",
+      "version": "ZWBBtPzzlEGO",
+      "file": "mid.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.one-shared-module"
+    },
+    {
+      "questionKey": "NIUtl1M4ORHz",
+      "version": "NIUtl1M4ORHz",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.twenty-step-forecast"
+    },
+    {
+      "questionKey": "FhELkYTW31Jf",
+      "version": "FhELkYTW31Jf",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.prices-under-the-wrong-order"
+    },
+    {
+      "questionKey": "SdkUfDo+IFVi",
+      "version": "SdkUfDo+IFVi",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.one-summary-field-for-two-apps"
+    },
+    {
+      "questionKey": "5gusjOVdAvyZ",
+      "version": "5gusjOVdAvyZ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.three-harmless-additions"
+    },
+    {
+      "questionKey": "j09cPRH5iZCd",
+      "version": "j09cPRH5iZCd",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.one-short-manual"
+    },
+    {
+      "questionKey": "GKmAZKxcVh+E",
+      "version": "GKmAZKxcVh+E",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.raise-the-cut-off"
+    },
+    {
+      "questionKey": "xQV32oq31T/A",
+      "version": "xQV32oq31T/A",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.limit-outlives-its-model"
+    },
+    {
+      "questionKey": "oDLBiF/gaONi",
+      "version": "oDLBiF/gaONi",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.country-code-retries"
+    },
+    {
+      "questionKey": "9N1JntgHMKZh",
+      "version": "9N1JntgHMKZh",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.half-summaries"
+    },
+    {
+      "questionKey": "lWRRW001GNM8",
+      "version": "lWRRW001GNM8",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.one-second-reserve"
+    },
+    {
+      "questionKey": "EY4P5tOpIngT",
+      "version": "EY4P5tOpIngT",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.rate-checked-today"
+    },
+    {
+      "questionKey": "6MtJHg7KdhTZ",
+      "version": "6MtJHg7KdhTZ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.too-many-questions"
+    },
+    {
+      "questionKey": "nU8kOu0brxqW",
+      "version": "nU8kOu0brxqW",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.forty-invoices-script"
+    },
+    {
+      "questionKey": "LIX0WkBSxAIk",
+      "version": "LIX0WkBSxAIk",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.two-kinds-of-failed-refunds"
+    },
+    {
+      "questionKey": "tFvzJib91BeJ",
+      "version": "tFvzJib91BeJ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.best-of-thirty-key-sets"
+    },
+    {
+      "questionKey": "tzQyDoUuoJdQ",
+      "version": "tzQyDoUuoJdQ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.backup-for-eight-orders"
+    },
+    {
+      "questionKey": "4g5SSnh+38z7",
+      "version": "4g5SSnh+38z7",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.slow-judge"
+    },
+    {
+      "questionKey": "RzPtr+hEox5P",
+      "version": "RzPtr+hEox5P",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.longest-first"
+    },
+    {
+      "questionKey": "O4M5kOrfe/CI",
+      "version": "O4M5kOrfe/CI",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.sorted-help-pages"
+    },
+    {
+      "questionKey": "haI7b1UAwdjM",
+      "version": "haI7b1UAwdjM",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.vendor-demo-sixty-percent"
+    },
+    {
+      "questionKey": "uMPrBKM/7ne5",
+      "version": "uMPrBKM/7ne5",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.steps-on-both-models"
+    },
+    {
+      "questionKey": "wg8Bf7DFDu5z",
+      "version": "wg8Bf7DFDu5z",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.visa-question-and-spelling"
+    },
+    {
+      "questionKey": "QzBYN+kVbrjz",
+      "version": "QzBYN+kVbrjz",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.evenly-released-words"
+    },
+    {
+      "questionKey": "vYZKy316CJTn",
+      "version": "vYZKy316CJTn",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.forty-reports-one-shopper"
+    },
+    {
+      "questionKey": "8w0xSke8bDy9",
+      "version": "8w0xSke8bDy9",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.guess-before-the-end"
+    },
+    {
+      "questionKey": "9yIv9yUElhrP",
+      "version": "9yIv9yUElhrP",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.allergy-questions"
+    },
+    {
+      "questionKey": "sUpyXp5Q+NyP",
+      "version": "sUpyXp5Q+NyP",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.right-amount-rude-tone"
+    },
+    {
+      "questionKey": "zMrbridwzZVu",
+      "version": "zMrbridwzZVu",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.own-two-servers"
+    },
+    {
+      "questionKey": "J+dITfoD9Egv",
+      "version": "J+dITfoD9Egv",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.refund-number-path"
+    },
+    {
+      "questionKey": "oqA38o1cLEfh",
+      "version": "oqA38o1cLEfh",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.taxi-model-choice"
+    },
+    {
+      "questionKey": "M8FSCOZK5oeT",
+      "version": "M8FSCOZK5oeT",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.hotel-reasoning-gap"
+    },
+    {
+      "questionKey": "IOXxwK+PT5iG",
+      "version": "IOXxwK+PT5iG",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.guideline-that-skips-strong-models"
+    },
+    {
+      "questionKey": "O3R7Jub2+wsj",
+      "version": "O3R7Jub2+wsj",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.script-that-misses-sentences"
+    },
+    {
+      "questionKey": "GOPffB5W6j2r",
+      "version": "GOPffB5W6j2r",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.from-patients-to-families"
+    },
+    {
+      "questionKey": "BnFiV+3Ke4CY",
+      "version": "BnFiV+3Ke4CY",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.codes-and-holidays"
+    },
+    {
+      "questionKey": "Tw6rZ/j/M0O+",
+      "version": "Tw6rZ/j/M0O+",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.changing-prices"
+    },
+    {
+      "questionKey": "60D9I69H0OuI",
+      "version": "60D9I69H0OuI",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.slow-bank"
+    },
+    {
+      "questionKey": "GkSLtmnL61XV",
+      "version": "GkSLtmnL61XV",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.forced-brief-answers"
+    },
+    {
+      "questionKey": "V7sZU9zCVKwu",
+      "version": "V7sZU9zCVKwu",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.rewrites-and-explanations"
+    },
+    {
+      "questionKey": "mVHmhknAAn7n",
+      "version": "mVHmhknAAn7n",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.reviews-to-contracts"
+    },
+    {
+      "questionKey": "Ticg80ZuDGyh",
+      "version": "Ticg80ZuDGyh",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.same-three-facts"
+    },
+    {
+      "questionKey": "C4cbNZDRMXTO",
+      "version": "C4cbNZDRMXTO",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.old-phone-story"
+    },
+    {
+      "questionKey": "XiG1qO2b1Zb5",
+      "version": "XiG1qO2b1Zb5",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.twelve-descriptions"
+    },
+    {
+      "questionKey": "xxiYeQaqCSpk",
+      "version": "xxiYeQaqCSpk",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.cheap-large-model"
+    },
+    {
+      "questionKey": "ArP4gW/VNyrV",
+      "version": "ArP4gW/VNyrV",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.ninety-jobs-a-minute"
+    },
+    {
+      "questionKey": "GzWTfe1eAgSZ",
+      "version": "GzWTfe1eAgSZ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.fifteen-week-switch"
+    },
+    {
+      "questionKey": "qtUYZRvv1332",
+      "version": "qtUYZRvv1332",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.no-tool-fits"
+    },
+    {
+      "questionKey": "rCIp+L50Aqm6",
+      "version": "rCIp+L50Aqm6",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.script-needs-a-box"
+    },
+    {
+      "questionKey": "L/mvLm/kzMEp",
+      "version": "L/mvLm/kzMEp",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.use-the-model-for-real-decisions",
+      "scenarioId": "llm_apis.use-the-model-for-real-decisions.form-and-free-text"
+    },
+    {
+      "questionKey": "LOuuI7tdfCnn",
+      "version": "LOuuI7tdfCnn",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.eighty-back-on-fifty"
+    },
+    {
+      "questionKey": "5WeotoBC0JRO",
+      "version": "5WeotoBC0JRO",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.nine-seconds-against-two"
+    },
+    {
+      "questionKey": "GzNKE+/VEXBj",
+      "version": "GzNKE+/VEXBj",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.due-dates-that-stay-wrong"
+    },
+    {
+      "questionKey": "zJOUdBeyPhbN",
+      "version": "zJOUdBeyPhbN",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.planner-writer-checker"
+    },
+    {
+      "questionKey": "XW63sr7nGTYJ",
+      "version": "XW63sr7nGTYJ",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.house-estimate"
+    },
+    {
+      "questionKey": "K9lw9uEHPvvX",
+      "version": "K9lw9uEHPvvX",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.chemistry-grade"
+    },
+    {
+      "questionKey": "675WeyLEJPJs",
+      "version": "675WeyLEJPJs",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.billing-group-to-small-model"
+    },
+    {
+      "questionKey": "NbeseQp51zne",
+      "version": "NbeseQp51zne",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.recipes-and-flights"
+    },
+    {
+      "questionKey": "mr3D6enWk6n3",
+      "version": "mr3D6enWk6n3",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.one-page-old-choices"
+    },
+    {
+      "questionKey": "yNWooFjeMTN4",
+      "version": "yNWooFjeMTN4",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.average-length-load-test"
+    },
+    {
+      "questionKey": "WgooBWbtJcMI",
+      "version": "WgooBWbtJcMI",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.seventy-right-guesses"
+    },
+    {
+      "questionKey": "irCWSWwr+G8N",
+      "version": "irCWSWwr+G8N",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.guest-review-chain"
+    },
+    {
+      "questionKey": "xaDwvKM17z3X",
+      "version": "xaDwvKM17z3X",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.manager-blames-docs"
+    },
+    {
+      "questionKey": "sZ1v9nnTr/+t",
+      "version": "sZ1v9nnTr/+t",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.provider-a-or-b"
+    },
+    {
+      "questionKey": "GhS8q4MO3Y9L",
+      "version": "GhS8q4MO3Y9L",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.backup-too-small"
+    },
+    {
+      "questionKey": "n1t+Ktw9v8W9",
+      "version": "n1t+Ktw9v8W9",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.day-or-month-first"
+    },
+    {
+      "questionKey": "giD2CjiuruNP",
+      "version": "giD2CjiuruNP",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.paris-texas"
+    },
+    {
+      "questionKey": "ipvf8C1sQoP+",
+      "version": "ipvf8C1sQoP+",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.two-servers-one-name"
+    },
+    {
+      "questionKey": "He1lzke9mTdA",
+      "version": "He1lzke9mTdA",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.three-features-two-formats"
+    },
+    {
+      "questionKey": "F8B6VbzsGDUg",
+      "version": "F8B6VbzsGDUg",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.break-up-the-trio"
+    },
+    {
+      "questionKey": "zOLTDRh4NCHN",
+      "version": "zOLTDRh4NCHN",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-only-what-still-holds",
+      "scenarioId": "llm_apis.reuse-only-what-still-holds.student-delivery"
+    },
+    {
+      "questionKey": "piVQ75UYePoG",
+      "version": "piVQ75UYePoG",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.asked-again"
+    },
+    {
+      "questionKey": "QkXb0O5LKmcI",
+      "version": "QkXb0O5LKmcI",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.bank-fee-texts"
+    },
+    {
+      "questionKey": "mF/hRL4wvOQ2",
+      "version": "mF/hRL4wvOQ2",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.two-contracts"
+    },
+    {
+      "questionKey": "FmhbBlcN/GsL",
+      "version": "FmhbBlcN/GsL",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.two-models-then-eight"
+    },
+    {
+      "questionKey": "MH5vQ4PkHsQC",
+      "version": "MH5vQ4PkHsQC",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.five-identical-mistakes"
+    },
+    {
+      "questionKey": "hTp0LnG8LSK+",
+      "version": "hTp0LnG8LSK+",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.stronger-large-model"
+    },
+    {
+      "questionKey": "F9IrgcOZYIqe",
+      "version": "F9IrgcOZYIqe",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.hidden-reasoning-streaming"
+    },
+    {
+      "questionKey": "Av/GgQ0eKrzx",
+      "version": "Av/GgQ0eKrzx",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.four-times-the-reasoning"
+    },
+    {
+      "questionKey": "0D7xDqnyGtsH",
+      "version": "0D7xDqnyGtsH",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.cut-contracts"
+    },
+    {
+      "questionKey": "a/IrmImDGlUV",
+      "version": "a/IrmImDGlUV",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.two-local-services"
+    },
+    {
+      "questionKey": "X7maRlhjoWo3",
+      "version": "X7maRlhjoWo3",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.admin-page-prompt"
+    },
+    {
+      "questionKey": "ZbR483A0s9Od",
+      "version": "ZbR483A0s9Od",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.same-file-new-software"
+    },
+    {
+      "questionKey": "UAwD1bf6km+s",
+      "version": "UAwD1bf6km+s",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.where-to-try-scripts"
+    },
+    {
+      "questionKey": "ApvM2VqcC7Ck",
+      "version": "ApvM2VqcC7Ck",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.forgotten-amount"
+    },
+    {
+      "questionKey": "6OqTRdtrUc2Z",
+      "version": "6OqTRdtrUc2Z",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.twelve-items-to-a-shelf"
+    },
+    {
+      "questionKey": "fi9j5yKRXCDn",
+      "version": "fi9j5yKRXCDn",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.split-the-cost-of-json"
+    },
+    {
+      "questionKey": "VZtMTgoVa8B9",
+      "version": "VZtMTgoVa8B9",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.tokens-per-good-meal-plan"
+    },
+    {
+      "questionKey": "tJNzIgxQZPPM",
+      "version": "tJNzIgxQZPPM",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.new-scoring-model"
+    },
+    {
+      "questionKey": "QoMpX5XE3jSB",
+      "version": "QoMpX5XE3jSB",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.gym-two-lookups"
+    },
+    {
+      "questionKey": "A1cVE8VxW3Vm",
+      "version": "A1cVE8VxW3Vm",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.seventy-percent"
+    },
+    {
+      "questionKey": "xZJ6MH+8w0al",
+      "version": "xZJ6MH+8w0al",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.missing-refund-clause"
+    },
+    {
+      "questionKey": "OfJrCHrGSDmn",
+      "version": "OfJrCHrGSDmn",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.nightly-job-to-live-chat"
+    },
+    {
+      "questionKey": "dqKEOxxIhcZ8",
+      "version": "dqKEOxxIhcZ8",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.scores-80-90-99"
+    },
+    {
+      "questionKey": "dV7MmfTH2lYW",
+      "version": "dV7MmfTH2lYW",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.pause-with-words-left"
+    },
+    {
+      "questionKey": "ktLnBwEx3da9",
+      "version": "ktLnBwEx3da9",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.busy-and-quiet-limits"
+    },
+    {
+      "questionKey": "C+vtmHZck71N",
+      "version": "C+vtmHZck71N",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.name-number-orders"
+    },
+    {
+      "questionKey": "p1YpbuewX4sc",
+      "version": "p1YpbuewX4sc",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.second-mug"
+    },
+    {
+      "questionKey": "hJq+asQTUSWP",
+      "version": "hJq+asQTUSWP",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.half-price-gateway"
+    },
+    {
+      "questionKey": "BuxFb7JSW/W9",
+      "version": "BuxFb7JSW/W9",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.empty-reply-post"
+    },
+    {
+      "questionKey": "GPUTwTCkz9Nx",
+      "version": "GPUTwTCkz9Nx",
+      "file": "senior.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.old-model-twice"
+    },
+    {
+      "questionKey": "Jyyre3toRYP3",
+      "version": "Jyyre3toRYP3",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.property-assistant-release"
+    },
+    {
+      "questionKey": "4DhZ8o3oGnEq",
+      "version": "4DhZ8o3oGnEq",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.guard-for-the-old-model"
+    },
+    {
+      "questionKey": "F+dk7I9GlWFr",
+      "version": "F+dk7I9GlWFr",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.ticket-tool-grows"
+    },
+    {
+      "questionKey": "Y5euqw+AyvtY",
+      "version": "Y5euqw+AyvtY",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.use-the-model-for-real-decisions",
+      "scenarioId": "llm_apis.use-the-model-for-real-decisions.nightly-address-job"
+    },
+    {
+      "questionKey": "JjflqbXKnsnX",
+      "version": "JjflqbXKnsnX",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.forty-features-every-quarter"
+    },
+    {
+      "questionKey": "L0rWZ/llATam",
+      "version": "L0rWZ/llATam",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.reasoning-form-plan"
+    },
+    {
+      "questionKey": "ASzthZp7Z9cM",
+      "version": "ASzthZp7Z9cM",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.solved-three-times"
+    },
+    {
+      "questionKey": "op3suhHAtDch",
+      "version": "op3suhHAtDch",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.comments-block-release"
+    },
+    {
+      "questionKey": "NZsI04ZW9G0c",
+      "version": "NZsI04ZW9G0c",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.bugs-against-tests"
+    },
+    {
+      "questionKey": "DnlsqRhF4tj7",
+      "version": "DnlsqRhF4tj7",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.switched-on-thursday"
+    },
+    {
+      "questionKey": "A+ti0hn/pXSe",
+      "version": "A+ti0hn/pXSe",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.shape-what-tools-return",
+      "scenarioId": "llm_apis.shape-what-tools-return.search-hurts-calendar"
+    },
+    {
+      "questionKey": "nARBcowVwOcA",
+      "version": "nARBcowVwOcA",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.test-tools-as-users-meet-them",
+      "scenarioId": "llm_apis.test-tools-as-users-meet-them.partner-feeds-choice"
+    },
+    {
+      "questionKey": "g7tJAxSYtZKJ",
+      "version": "g7tJAxSYtZKJ",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.a-two-year-old-slowdown"
+    },
+    {
+      "questionKey": "hJjR7r142tQr",
+      "version": "hJjR7r142tQr",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.a-second-call-from-the-past"
+    },
+    {
+      "questionKey": "EyFcpPwVxsNa",
+      "version": "EyFcpPwVxsNa",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.price-lists-and-orders"
+    },
+    {
+      "questionKey": "B1txRHMBBgwv",
+      "version": "B1txRHMBBgwv",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.three-upgrades"
+    },
+    {
+      "questionKey": "isVB41VQ8ttu",
+      "version": "isVB41VQ8ttu",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.thanks-and-hello"
+    },
+    {
+      "questionKey": "obm6JpVOdQ08",
+      "version": "obm6JpVOdQ08",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.history-doubles"
+    },
+    {
+      "questionKey": "SDooXtwBo4o1",
+      "version": "SDooXtwBo4o1",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.more-chains-more-memory"
+    },
+    {
+      "questionKey": "W9+b1/MQSWgP",
+      "version": "W9+b1/MQSWgP",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.budget-up-every-year"
+    },
+    {
+      "questionKey": "xBcPQVHANeJu",
+      "version": "xBcPQVHANeJu",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.shared-list-eight-products"
+    },
+    {
+      "questionKey": "q33/A8ubC+tI",
+      "version": "q33/A8ubC+tI",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.budget-to-the-best-feature"
+    },
+    {
+      "questionKey": "IppS/grWbq4r",
+      "version": "IppS/grWbq4r",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.two-server-groups"
+    },
+    {
+      "questionKey": "mm6LcryTYkcu",
+      "version": "mm6LcryTYkcu",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.language-course-two-years"
+    },
+    {
+      "questionKey": "dgcmz1Bo+dsM",
+      "version": "dgcmz1Bo+dsM",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.dashboard-after-the-switch"
+    },
+    {
+      "questionKey": "N8V4wMt/KW2p",
+      "version": "N8V4wMt/KW2p",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.corrected-market-figures"
+    },
+    {
+      "questionKey": "bfqvmBGuh8am",
+      "version": "bfqvmBGuh8am",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.year-of-reports"
+    },
+    {
+      "questionKey": "y/6KNOL4QvBe",
+      "version": "y/6KNOL4QvBe",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.uptime-but-customers-leave"
+    },
+    {
+      "questionKey": "SydNON979AUL",
+      "version": "SydNON979AUL",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.lucky-warehouse"
+    },
+    {
+      "questionKey": "KRBwaQbDD1+2",
+      "version": "KRBwaQbDD1+2",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.remove-the-name-check"
+    },
+    {
+      "questionKey": "g/yskGUyN4/6",
+      "version": "g/yskGUyN4/6",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.a-prompt-moves-to-model-b"
+    },
+    {
+      "questionKey": "qE1OKkQJE4J3",
+      "version": "qE1OKkQJE4J3",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.measure-the-format-per-model",
+      "scenarioId": "llm_apis.measure-the-format-per-model.a-rule-from-the-base-model"
+    },
+    {
+      "questionKey": "VCw1qsgW0Pou",
+      "version": "VCw1qsgW0Pou",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.winners-the-app-cannot-read"
+    },
+    {
+      "questionKey": "Lf9D1PhPsTgh",
+      "version": "Lf9D1PhPsTgh",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.choose-what-to-keep-stored",
+      "scenarioId": "llm_apis.choose-what-to-keep-stored.agents-moved-in"
+    },
+    {
+      "questionKey": "AvU8vbDbbgOi",
+      "version": "AvU8vbDbbgOi",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.visa-page-first"
+    },
+    {
+      "questionKey": "FZZg4z2w3rOj",
+      "version": "FZZg4z2w3rOj",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.three-hundred-answers"
+    },
+    {
+      "questionKey": "9FZJHcWmRs8q",
+      "version": "9FZJHcWmRs8q",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.small-quiet-firms"
+    },
+    {
+      "questionKey": "mQzv3833FPrJ",
+      "version": "mQzv3833FPrJ",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.tuned-for-a-year"
+    },
+    {
+      "questionKey": "Eal2kD9WOyUX",
+      "version": "Eal2kD9WOyUX",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.expert-marks-two-years-old"
+    },
+    {
+      "questionKey": "c9Wk9JKzZgoU",
+      "version": "c9Wk9JKzZgoU",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.help-page-takes-the-easy-ones"
+    },
+    {
+      "questionKey": "hH9y19esEGZd",
+      "version": "hH9y19esEGZd",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.parcel-question-policy"
+    },
+    {
+      "questionKey": "LtJKCx48+NP/",
+      "version": "LtJKCx48+NP/",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.marks-for-nothing"
+    },
+    {
+      "questionKey": "SH6ujGZ3FWbu",
+      "version": "SH6ujGZ3FWbu",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.three-year-hosting-contract"
+    },
+    {
+      "questionKey": "ebkIXEqDpKbV",
+      "version": "ebkIXEqDpKbV",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.main-and-backup-afternoons"
+    },
+    {
+      "questionKey": "Jmh+qZkDmj43",
+      "version": "Jmh+qZkDmj43",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.pension-users"
+    },
+    {
+      "questionKey": "aftYSVzYjaKY",
+      "version": "aftYSVzYjaKY",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.four-normal-charts"
+    },
+    {
+      "questionKey": "lrVIcZ9SPM2E",
+      "version": "lrVIcZ9SPM2E",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.wedding-planner-steps"
+    },
+    {
+      "questionKey": "roM6ZvdCwmqh",
+      "version": "roM6ZvdCwmqh",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.one-errand-tests"
+    },
+    {
+      "questionKey": "KSduyi6Se2Xq",
+      "version": "KSduyi6Se2Xq",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.twelve-format-rules"
+    },
+    {
+      "questionKey": "9pU38wifPrVj",
+      "version": "9pU38wifPrVj",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.noon-on-your-own-server"
+    },
+    {
+      "questionKey": "SKYhXnavrBQv",
+      "version": "SKYhXnavrBQv",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.a-savings-report-to-copy"
+    },
+    {
+      "questionKey": "6U0R7aHfvFcC",
+      "version": "6U0R7aHfvFcC",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.many-companies"
+    },
+    {
+      "questionKey": "VpPHOn+ol0LG",
+      "version": "VpPHOn+ol0LG",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.new-seat-page"
+    },
+    {
+      "questionKey": "ehVGs75mtnRS",
+      "version": "ehVGs75mtnRS",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.refunds-vanish-from-log"
+    },
+    {
+      "questionKey": "AbBd4B88CW5o",
+      "version": "AbBd4B88CW5o",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-router-earns-it",
+      "scenarioId": "llm_apis.check-the-router-earns-it.within-budget-for-two-years"
+    },
+    {
+      "questionKey": "angz3LX7Y0qO",
+      "version": "angz3LX7Y0qO",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.medium-model-retires"
+    },
+    {
+      "questionKey": "2EShA+uNsqky",
+      "version": "2EShA+uNsqky",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.dashboard-only-large-model"
+    },
+    {
+      "questionKey": "N7f+ulXSmsuZ",
+      "version": "N7f+ulXSmsuZ",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.large-model-price-falls"
+    },
+    {
+      "questionKey": "MailoxnPf4We",
+      "version": "MailoxnPf4We",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.two-hosting-offers"
+    },
+    {
+      "questionKey": "+8L0ZGxkNnBv",
+      "version": "+8L0ZGxkNnBv",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.what-the-reader-sees",
+      "scenarioId": "llm_apis.what-the-reader-sees.three-years-of-phones"
+    },
+    {
+      "questionKey": "cY19eSZcNLOF",
+      "version": "cY19eSZcNLOF",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.partner-software-calls"
+    },
+    {
+      "questionKey": "pUi1Op7DY2mn",
+      "version": "pUi1Op7DY2mn",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.api-error-label"
+    },
+    {
+      "questionKey": "5YoT552Ye+HT",
+      "version": "5YoT552Ye+HT",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.recover-without-loss-or-repeats",
+      "scenarioId": "llm_apis.recover-without-loss-or-repeats.forty-tools-one-rule"
+    },
+    {
+      "questionKey": "rTI6GbMKwTtJ",
+      "version": "rTI6GbMKwTtJ",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-for-model-retirement",
+      "scenarioId": "llm_apis.plan-for-model-retirement.thirty-apps-one-notice"
+    },
+    {
+      "questionKey": "xkkKmmMGuC/r",
+      "version": "xkkKmmMGuC/r",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.offer-the-right-tools",
+      "scenarioId": "llm_apis.offer-the-right-tools.five-teams-one-list"
+    },
+    {
+      "questionKey": "g3mqwoywKj7s",
+      "version": "g3mqwoywKj7s",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.check-the-values-in-a-call",
+      "scenarioId": "llm_apis.check-the-values-in-a-call.critic-blocks-orders"
+    },
+    {
+      "questionKey": "q9IaTrgPGuyR",
+      "version": "q9IaTrgPGuyR",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.one-lookup-per-request"
+    },
+    {
+      "questionKey": "67zLkDhzcs5G",
+      "version": "67zLkDhzcs5G",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.separate-valid-from-correct",
+      "scenarioId": "llm_apis.separate-valid-from-correct.a-chart-stuck-at-zero"
+    },
+    {
+      "questionKey": "ZmTl0jHvlVnZ",
+      "version": "ZmTl0jHvlVnZ",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.suppliers-in-one-cell"
+    },
+    {
+      "questionKey": "W5GXqkucEBit",
+      "version": "W5GXqkucEBit",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-the-shape-to-the-data",
+      "scenarioId": "llm_apis.fit-the-shape-to-the-data.more-lists-every-month"
+    },
+    {
+      "questionKey": "WjLPq4uTEZIY",
+      "version": "WjLPq4uTEZIY",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.seventeen-misses"
+    },
+    {
+      "questionKey": "KFoMMfQQHNrc",
+      "version": "KFoMMfQQHNrc",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.january-and-june"
+    },
+    {
+      "questionKey": "FzgInzARRdWF",
+      "version": "FzgInzARRdWF",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.estimate-reuse-from-traffic",
+      "scenarioId": "llm_apis.estimate-reuse-from-traffic.museum-wordings"
+    },
+    {
+      "questionKey": "ZxADUHYHBGK1",
+      "version": "ZxADUHYHBGK1",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.pay-for-thinking-that-helps",
+      "scenarioId": "llm_apis.pay-for-thinking-that-helps.high-effort-by-default"
+    },
+    {
+      "questionKey": "YfbMKBeDrWCj",
+      "version": "YfbMKBeDrWCj",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.same-goal-for-five-products"
+    },
+    {
+      "questionKey": "rv0b2DWIPClv",
+      "version": "rv0b2DWIPClv",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.escalate-what-needs-it",
+      "scenarioId": "llm_apis.escalate-what-needs-it.new-model-every-few-months"
+    },
+    {
+      "questionKey": "00DMIxtItPgB",
+      "version": "00DMIxtItPgB",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.team-a-and-team-b"
+    },
+    {
+      "questionKey": "Ds39OlHPicnx",
+      "version": "Ds39OlHPicnx",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.usefulness-bonus"
+    },
+    {
+      "questionKey": "hu2lutr7m/9q",
+      "version": "hu2lutr7m/9q",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.how-a-wait-feels",
+      "scenarioId": "llm_apis.how-a-wait-feels.six-teams-one-number"
+    },
+    {
+      "questionKey": "hdfl/RwPs9ga",
+      "version": "hdfl/RwPs9ga",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.three-model-changes"
+    },
+    {
+      "questionKey": "yCA8rp431h0x",
+      "version": "yCA8rp431h0x",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.share-a-limited-quota",
+      "scenarioId": "llm_apis.share-a-limited-quota.six-teams-push"
+    },
+    {
+      "questionKey": "g4UrDqua6Y14",
+      "version": "g4UrDqua6Y14",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.locate-the-failing-layer",
+      "scenarioId": "llm_apis.locate-the-failing-layer.second-gateway-trial"
+    },
+    {
+      "questionKey": "vxLBTpX3BO3q",
+      "version": "vxLBTpX3BO3q",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.plan-work-of-many-calls",
+      "scenarioId": "llm_apis.plan-work-of-many-calls.payroll-weekly-tasks"
+    },
+    {
+      "questionKey": "bWL9hWptfIh8",
+      "version": "bWL9hWptfIh8",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.use-the-model-for-real-decisions",
+      "scenarioId": "llm_apis.use-the-model-for-real-decisions.home-page-half-seconds"
+    },
+    {
+      "questionKey": "qs5Y4PV2JP8i",
+      "version": "qs5Y4PV2JP8i",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.allergies-behind-closed-brackets"
+    },
+    {
+      "questionKey": "iMVWk+mTsBVt",
+      "version": "iMVWk+mTsBVt",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.weigh-the-price-of-valid-json",
+      "scenarioId": "llm_apis.weigh-the-price-of-valid-json.three-months-for-a-hundredth"
+    },
+    {
+      "questionKey": "CHg+22JipcGF",
+      "version": "CHg+22JipcGF",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.write-schemas-for-the-model",
+      "scenarioId": "llm_apis.write-schemas-for-the-model.sixty-columns-from-the-database"
+    },
+    {
+      "questionKey": "RRlnj/CB4nx2",
+      "version": "RRlnj/CB4nx2",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.leave-room-to-reason",
+      "scenarioId": "llm_apis.leave-room-to-reason.a-backup-nobody-scored"
+    },
+    {
+      "questionKey": "72/z5m00DsfX",
+      "version": "72/z5m00DsfX",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.keep-the-opening-stable",
+      "scenarioId": "llm_apis.keep-the-opening-stable.four-sections"
+    },
+    {
+      "questionKey": "HCxIW3LRnBst",
+      "version": "HCxIW3LRnBst",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "scenarioId": "llm_apis.reuse-an-answer-only-when-it-fits.hotel-forty-thousand"
+    },
+    {
+      "questionKey": "gZvSRSeWEjJA",
+      "version": "gZvSRSeWEjJA",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.predict-what-prompt-caching-saves",
+      "scenarioId": "llm_apis.predict-what-prompt-caching-saves.hundred-chats-test"
+    },
+    {
+      "questionKey": "bITwOuXX/aWC",
+      "version": "bITwOuXX/aWC",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.send-less-and-send-later",
+      "scenarioId": "llm_apis.send-less-and-send-later.new-offline-jobs-monthly"
+    },
+    {
+      "questionKey": "aH/Qfu8dlZD3",
+      "version": "aH/Qfu8dlZD3",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.fit-model-size-to-job",
+      "scenarioId": "llm_apis.fit-model-size-to-job.one-model-for-two-years"
+    },
+    {
+      "questionKey": "H+Fz4KZMbL/y",
+      "version": "H+Fz4KZMbL/y",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.pick-from-cheap-tries",
+      "scenarioId": "llm_apis.pick-from-cheap-tries.scorer-tuned-for-a-year"
+    },
+    {
+      "questionKey": "e7DJBw+zFpuh",
+      "version": "e7DJBw+zFpuh",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.one-percent-more-requests"
+    },
+    {
+      "questionKey": "sfmMDhNeq+kW",
+      "version": "sfmMDhNeq+kW",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.overlapping-the-work",
+      "scenarioId": "llm_apis.overlapping-the-work.chain-that-keeps-growing"
+    },
+    {
+      "questionKey": "rlmGD7MHMhXU",
+      "version": "rlmGD7MHMhXU",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.output-length-sets-call-time",
+      "scenarioId": "llm_apis.output-length-sets-call-time.rule-by-writing-speed"
+    },
+    {
+      "questionKey": "8VLkCfbQM4lG",
+      "version": "8VLkCfbQM4lG",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.queues-and-long-replies",
+      "scenarioId": "llm_apis.queues-and-long-replies.reports-that-can-wait"
+    },
+    {
+      "questionKey": "oVa6LUS7aIPU",
+      "version": "oVa6LUS7aIPU",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.record-what-the-integration-depends-on",
+      "scenarioId": "llm_apis.record-what-the-integration-depends-on.one-week-for-cleanup"
+    },
+    {
+      "questionKey": "XoLyzadtvnVM",
+      "version": "XoLyzadtvnVM",
+      "file": "staff.ts",
+      "objectiveId": "llm_apis.compare-models-reply-by-reply",
+      "scenarioId": "llm_apis.compare-models-reply-by-reply.no-lost-answers-rule"
+    }
+  ]
+}

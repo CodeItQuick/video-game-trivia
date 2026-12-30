@@ -1,0 +1,3467 @@
+{
+  "area": "llm_apis",
+  "objectives": [
+    {
+      "id": "llm_apis.offer-the-right-tools",
+      "category": "Tool Calling & Selection",
+      "action": "Decide which tools a model request should offer, and how to offer them",
+      "principle": "Every tool in the request is one more option to confuse with the right one, so a short list that fits the request beats the full catalog, as long as the right tool is on it.",
+      "prerequisites": [
+        "A tool is a function that the model can ask your code to run",
+        "Tool descriptions are sent to the model with the request"
+      ],
+      "misconception": "A model that sees every tool will pick the right one, and spare tools do no harm.",
+      "limits": [
+        "A short list fails when the search that builds it leaves out the right tool",
+        "The best length of the list depends on the model"
+      ],
+      "takeaway": "Offer the few tools that fit the request, and test new tools together with the whole list.",
+      "situations": [
+        {
+          "id": "llm_apis.offer-the-right-tools.travel-tools-grow",
+          "pattern": "predict-after-change",
+          "description": "A travel assistant gains 110 tools that its existing requests never need."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.billing-page-chat",
+          "pattern": "choose-the-tool-list",
+          "description": "A chat on a billing page belongs to an app with 90 tools."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.input-token-bill",
+          "pattern": "find-the-biggest-part",
+          "description": "A request sends 150 tool descriptions with each short message."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.parcel-tool-missing",
+          "pattern": "find-the-failing-step",
+          "description": "A search picks eight tools and often leaves out the right one."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.invented-invoice-tool",
+          "pattern": "replace-the-proposed-fix",
+          "description": "A prompt lists tools as text and the model writes a tool name that doesn't exist."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.list-from-first-message",
+          "pattern": "find-the-stale-choice",
+          "description": "A short tool list is fixed by the first message of the chat."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.two-servers-one-name",
+          "pattern": "trace-the-invented-name",
+          "description": "Two tool servers are joined and a new name appears that neither has."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.remove-the-name-check",
+          "pattern": "review-a-removal",
+          "description": "A team wants to drop a safety check after moving to a larger model."
+        },
+        {
+          "id": "llm_apis.offer-the-right-tools.five-teams-one-list",
+          "pattern": "set-the-rule",
+          "description": "Each team tests its new tool alone and the shared assistant declines."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy falls as more tools are offered at once, in 2025 and 2026 models. The best list length varies."
+        },
+        {
+          "claimId": "llm_apis-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A retrieved short list cut tool-description tokens by half or more and raised accuracy, in catalogs of 100 tools or more. The retriever becomes the bottleneck when it misses."
+        },
+        {
+          "claimId": "llm_apis-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Calls to tools that do not exist gather where the model writes raw JSON, and size does not prevent them. Ten hosted models in 2026."
+        },
+        {
+          "claimId": "llm_apis-13",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: offering every tool lets the model pick the right one. Searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.shape-what-tools-return",
+      "category": "Tool Calling & Selection",
+      "action": "Decide what the model should read from a tool result or an old conversation",
+      "principle": "A model uses tools less well when it has to work through large results and long conversations, so code should cut or compute what it can before the model reads.",
+      "prerequisites": [
+        "A tool result is added to the text that the model reads"
+      ],
+      "misconception": "Giving the model the complete result is always the safe choice.",
+      "limits": [
+        "Questions about the meaning of free text still need the model to read it",
+        "The best way to process a result depends on its size and the reasoning it needs"
+      ],
+      "takeaway": "Return the fields that the task needs, and let code do the counting and filtering.",
+      "situations": [
+        {
+          "id": "llm_apis.shape-what-tools-return.long-order-record",
+          "pattern": "shape-the-result",
+          "description": "An order lookup returns a huge record for a question about one date."
+        },
+        {
+          "id": "llm_apis.shape-what-tools-return.cooking-chat-turns",
+          "pattern": "explain-the-drop",
+          "description": "A cooking assistant calls its timer tool less reliably late in a long chat."
+        },
+        {
+          "id": "llm_apis.shape-what-tools-return.gym-visit-total",
+          "pattern": "move-the-work",
+          "description": "A model adds up 800 numbers from a tool result and gets it wrong."
+        },
+        {
+          "id": "llm_apis.shape-what-tools-return.five-fields-to-six-hundred",
+          "pattern": "judge-a-carry-over",
+          "description": "A test on tiny results is used to approve a huge one."
+        },
+        {
+          "id": "llm_apis.shape-what-tools-return.hotel-reviews-question",
+          "pattern": "match-the-method",
+          "description": "Code filters hotel fields well but not the meaning of guest reviews."
+        },
+        {
+          "id": "llm_apis.shape-what-tools-return.search-hurts-calendar",
+          "pattern": "find-the-owner",
+          "description": "One team's long results make another team's tool calls fail."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Function-calling accuracy fell as tool responses and conversations grew. One study of 2025 long-context models."
+        },
+        {
+          "claimId": "llm_apis-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Complex JSON responses stay hard, and the processing strategy changed results by 3 to 50 percent, in 15 models in 2025."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.plan-work-of-many-calls",
+      "category": "Tool Calling & Selection",
+      "action": "Predict how a task that needs several tool calls will behave, and shape it so that fewer calls depend on the model",
+      "principle": "Tasks get less reliable when calls depend on each other or when one reply needs many calls, so success on single calls does not describe the whole task.",
+      "prerequisites": [
+        "Some tool calls need the result of an earlier call",
+        "A model can ask for several calls in one reply"
+      ],
+      "misconception": "If each call works by itself, the whole task works too.",
+      "limits": [
+        "Errors inside a chain are not independent, so multiplying step rates can mislead",
+        "Independent calls can run at the same time without a loss"
+      ],
+      "takeaway": "Measure whole tasks, run independent calls together, and move fixed sequences into code.",
+      "situations": [
+        {
+          "id": "llm_apis.plan-work-of-many-calls.trip-page-lookups",
+          "pattern": "estimate-the-wait",
+          "description": "Three independent lookups of two seconds each on a trip page."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.order-history-chain",
+          "pattern": "find-the-dependency",
+          "description": "An assistant needs four lookups and one depends on another."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.best-of-five-scores",
+          "pattern": "match-the-measure",
+          "description": "Two models look alike when any of five attempts counts."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.cancel-eight-meetings",
+          "pattern": "choose-the-check",
+          "description": "A calendar assistant cancels six of eight meetings and says all done."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.ana-meeting-weather",
+          "pattern": "compare-the-failures",
+          "description": "An assistant fails on questions where one lookup feeds the next."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.twenty-step-forecast",
+          "pattern": "find-the-false-assumption",
+          "description": "A multiplied forecast for a long chain is far too low."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.forty-invoices-script",
+          "pattern": "explain-the-advantage",
+          "description": "An assistant can call tools one by one or write a script that uses them."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.refund-number-path",
+          "pattern": "move-the-dependency",
+          "description": "A fixed chain of three lookups fails when results are passed on."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.script-needs-a-box",
+          "pattern": "name-the-new-duty",
+          "description": "A product moves from fixed tool calls to scripts written by the model."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.where-to-try-scripts",
+          "pattern": "choose-the-feature",
+          "description": "Four features have different scores and different needs for tool calls."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.twelve-items-to-a-shelf",
+          "pattern": "reduce-the-calls",
+          "description": "A stock assistant leaves out some of twelve near-identical calls."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.property-assistant-release",
+          "pattern": "plan-the-release",
+          "description": "A product mixes single lookups and linked lookups with very different results."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.ticket-tool-grows",
+          "pattern": "explain-slow-decline",
+          "description": "A tool collects 30 optional fields over two years."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.wedding-planner-steps",
+          "pattern": "choose-the-dashboard",
+          "description": "A chain grows each quarter while its single calls look healthy."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.one-errand-tests",
+          "pattern": "update-the-test-set",
+          "description": "Users ask for more in one message than the tests ever do."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.one-lookup-per-request",
+          "pattern": "explain-the-growing-gap",
+          "description": "An assistant asks for five independent lookups one request at a time."
+        },
+        {
+          "id": "llm_apis.plan-work-of-many-calls.payroll-weekly-tasks",
+          "pattern": "plan-around-failure",
+          "description": "Two assistants have equal averages with failures that repeat or move around."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best of 14 models in 2024 and 2025 families answered 49.04 percent of queries that need one result for the next call."
+        },
+        {
+          "claimId": "llm_apis-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Success fell from 93 percent on single subtasks to 74 percent on clean 20-call chains in 19 models in 2026, and repeated runs separate models better than the best of five."
+        },
+        {
+          "claimId": "llm_apis-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The number of calls in one response lowered accuracy most, ahead of optional parameters and parameter count, in ten 2026 models."
+        },
+        {
+          "claimId": "llm_apis-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Running independent calls in parallel cut latency and cost in one 2023 study."
+        },
+        {
+          "claimId": "llm_apis-131",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Acting through executable code raised success by up to 20 percent in 17 models in 2024."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.check-the-values-in-a-call",
+      "category": "Tool Calling & Selection",
+      "action": "Find and prevent wrong values in a tool call that looks correct",
+      "principle": "A model can fill a tool call with a guessed, badly formatted or wrongly translated value, so something outside the model has to compare the values with the request and with what the tool accepts.",
+      "prerequisites": [
+        "A tool call has a tool name and a set of values",
+        "Code can check a call before it runs"
+      ],
+      "misconception": "A call with the right tool and valid fields is a correct call.",
+      "limits": [
+        "Instructions, templates and reviewers reduce errors and do not remove them",
+        "An option to ask can be used when nothing is missing"
+      ],
+      "takeaway": "Give the model a way to ask, and check its values against the user's words and the tool's rules.",
+      "situations": [
+        {
+          "id": "llm_apis.check-the-values-in-a-call.table-for-two",
+          "pattern": "trace-the-source",
+          "description": "A restaurant assistant books for two although nobody gave a number."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.hindi-city-name",
+          "pattern": "find-the-faulty-part",
+          "description": "A Hindi user asks for the weather in Delhi and the lookup finds nothing."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.parcel-weight",
+          "pattern": "choose-the-instruction",
+          "description": "A courier assistant guesses the weight when a customer leaves it out."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.hotel-date-format",
+          "pattern": "decide-what-to-trust",
+          "description": "A hotel search tool gets dates in the wrong format despite its description."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.chinese-launch-test",
+          "pattern": "choose-the-test",
+          "description": "An assistant tested in English is about to launch for users who write Chinese."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.igbo-order-filter",
+          "pattern": "pair-the-languages",
+          "description": "A user writes Igbo and the order tool accepts only English states."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.ferry-date-review",
+          "pattern": "find-what-a-check-misses",
+          "description": "A person approves calls that the live booking system rejects."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.self-check-bookings",
+          "pattern": "choose-the-reviewer",
+          "description": "An assistant that checks its own bookings misses most mistakes."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.critic-without-message",
+          "pattern": "find-the-missing-input",
+          "description": "A critic approves train bookings for the wrong day."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.required-field-belief",
+          "pattern": "correct-the-expectation",
+          "description": "A colleague marks a field as required and expects the model to ask."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.step-by-step-expenses",
+          "pattern": "choose-the-comparison",
+          "description": "A line that helped a maths helper is proposed for an expense bot."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.somewhere-warm",
+          "pattern": "add-an-option",
+          "description": "An assistant must always call a tool, and no tool fits a vague request."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.rate-checked-today",
+          "pattern": "verify-a-claimed-lookup",
+          "description": "A bot claims a lookup that its log doesn't contain."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.too-many-questions",
+          "pattern": "read-the-counts",
+          "description": "A new option to ask cuts wrong calls but gets used when nothing is missing."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.hotel-reasoning-gap",
+          "pattern": "read-the-reasoning",
+          "description": "A model reasons at length but never about the field it gets wrong."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.no-tool-fits",
+          "pattern": "design-a-signal",
+          "description": "A search leaves out the right tool and the model calls the closest one."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.day-or-month-first",
+          "pattern": "find-the-ambiguous-value",
+          "description": "Some dates from the model have one reading and one has two."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.paris-texas",
+          "pattern": "explain-the-silence",
+          "description": "A weather call succeeds for the wrong Paris and no alert goes off."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.forgotten-amount",
+          "pattern": "choose-the-comparison",
+          "description": "An expense app checks that amounts are valid but not where they came from."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.reasoning-form-plan",
+          "pattern": "check-the-plan",
+          "description": "A small relative gain is expected to meet a large goal."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.lucky-warehouse",
+          "pattern": "judge-the-ignored-errors",
+          "description": "A team wants to ignore wrong calls that still led to right answers."
+        },
+        {
+          "id": "llm_apis.check-the-values-in-a-call.critic-blocks-orders",
+          "pattern": "work-out-the-effect",
+          "description": "A critic with a small false alarm rate is about to block calls by itself."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2024 models tended to invent a missing required argument. Prompting them to ask improved the result."
+        },
+        {
+          "claimId": "llm_apis-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Frontier models often broke format rules in parameter descriptions, in one 2025 benchmark of 750 cases."
+        },
+        {
+          "claimId": "llm_apis-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A parameter error led to a wrong final answer about 62 percent of the time, and some agents reported results they never obtained. 13 models in 2026."
+        },
+        {
+          "claimId": "llm_apis-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Calls fail in Chinese, Hindi and Igbo mostly because values are written in the user's language. One 2026 benchmark."
+        },
+        {
+          "claimId": "llm_apis-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A separate critic raised accuracy by up to 13 percent in one 2025 study on one dataset."
+        },
+        {
+          "claimId": "llm_apis-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Explicit actions to defer or ask reduced tool hallucinations in one 2024 study on open models."
+        },
+        {
+          "claimId": "llm_apis-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Free-form reasoning was not enough and sometimes hurt, while structured templates cut errors by 3 to 12 percent relative. One 2025 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.test-tools-as-users-meet-them",
+      "category": "Tool Calling & Selection",
+      "action": "Choose tests that show how tool use fails under the conditions of the real product",
+      "principle": "One score on clean, separate tests hides which mistakes a model makes, what it does when a tool breaks, and what happens when two features are on together.",
+      "prerequisites": [
+        "A model can be tested on a fixed set of requests"
+      ],
+      "misconception": "A good score on working tools and separate features predicts how the product behaves.",
+      "limits": [
+        "The benchmarks cover specific models, so your own model needs its own tests"
+      ],
+      "takeaway": "Test with broken tools and with the live combination of settings, and sort the mistakes by kind.",
+      "situations": [
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.stock-bot-stops-looking",
+          "pattern": "isolate-the-setting",
+          "description": "A shop bot returns perfect JSON but stops calling its stock tool."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.parcel-already-delivered",
+          "pattern": "name-the-mistake",
+          "description": "A bot has the right tool result and tells the customer something else."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.recipe-app-clean-tests",
+          "pattern": "find-the-gap",
+          "description": "A recipe assistant was tested only with a price tool that always works."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.library-two-requests",
+          "pattern": "resolve-the-clash",
+          "description": "A library assistant's format setting blocks its lookup tool, and the app needs both."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.monday-tuesday-tests",
+          "pattern": "find-the-missing-test",
+          "description": "Two features pass alone and are released together."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.country-code-retries",
+          "pattern": "choose-the-lever",
+          "description": "An agent repeats a failing call because the error says nothing useful."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.taxi-model-choice",
+          "pattern": "weigh-the-mistakes",
+          "description": "One model makes fewer mistakes, and the other makes mistakes that do less harm."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.guard-for-the-old-model",
+          "pattern": "choose-the-comparison",
+          "description": "A model swap with equal scores breaks a product built around the old mistakes."
+        },
+        {
+          "id": "llm_apis.test-tools-as-users-meet-them.partner-feeds-choice",
+          "pattern": "weigh-two-conditions",
+          "description": "One model is better with working tools and the other with broken ones."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "19 models in 2026 with similar scores failed in different ways."
+        },
+        {
+          "claimId": "llm_apis-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Good results with clean tools did not predict recovery from tool failures, in two 2026 benchmarks. Recovery hints helped more than extra budget."
+        },
+        {
+          "claimId": "llm_apis-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several open-weight models stopped calling tools when a JSON Schema constraint was on, in one 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.use-the-model-for-real-decisions",
+      "category": "Tool Calling & Selection",
+      "action": "Decide which steps need a model to choose a function and which should be plain code",
+      "principle": "Letting a model choose a function adds waiting time to every request, so it pays only where the input is open enough to need interpretation.",
+      "prerequisites": [
+        "Code can call a function directly when the input is already structured"
+      ],
+      "misconception": "A model call that always returns the right function costs nothing worth counting.",
+      "limits": [
+        "The timing comes from local 7B and 8B models, so measure your own",
+        "Handing the choice to the model can shrink the code"
+      ],
+      "takeaway": "Count the wait for the whole request and the whole volume before you replace code with a model call.",
+      "situations": [
+        {
+          "id": "llm_apis.use-the-model-for-real-decisions.balance-button",
+          "pattern": "predict-after-change",
+          "description": "A banking app sends a button press to a local model that always picks the same function."
+        },
+        {
+          "id": "llm_apis.use-the-model-for-real-decisions.form-and-free-text",
+          "pattern": "split-the-traffic",
+          "description": "A search page takes a form and a free text box, both through a model."
+        },
+        {
+          "id": "llm_apis.use-the-model-for-real-decisions.nightly-address-job",
+          "pattern": "scale-a-small-test",
+          "description": "A nightly job that calls a model per row passes a small test."
+        },
+        {
+          "id": "llm_apis.use-the-model-for-real-decisions.home-page-half-seconds",
+          "pattern": "set-a-shared-limit",
+          "description": "Six teams each add a model step to the same page."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Function calling on three local 7B and 8B models added 200 to 800 ms per request with full schema adherence, and the codebase shrank by about a third. One 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.separate-valid-from-correct",
+      "category": "Structured Output & Schemas",
+      "action": "Tell apart what a schema guarantees about a reply and what still has to be checked",
+      "principle": "A schema fixes the shape of a reply. Whether the values are right, and whether the app can read a right answer, are two separate questions.",
+      "prerequisites": [
+        "What JSON and a schema are",
+        "That an app parses a model's reply"
+      ],
+      "misconception": "A reply that fits its schema is a correct reply",
+      "limits": [
+        "The losses under hard decoding were measured on small open models, not on frontier API models"
+      ],
+      "takeaway": "Score right values and readable replies separately, and put business rules in code.",
+      "situations": [
+        {
+          "id": "llm_apis.separate-valid-from-correct.swapped-digits-on-a-receipt",
+          "pattern": "predict-the-check",
+          "description": "A model swaps two digits of a receipt total and the reply still fits the schema."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.parking-signs-that-all-parse",
+          "pattern": "choose-the-measure",
+          "description": "Every reply about a parking sign fits the schema, and the team needs to know if the rules are right."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.json-inside-a-code-fence",
+          "pattern": "explain-the-error",
+          "description": "A model wraps right JSON in markdown code marks and the parser rejects it."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.voice-notes-without-unsure",
+          "pattern": "predict-the-side-effect",
+          "description": "A rule that allows only three labels removes the model's way to show that it can't tell."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.how-the-decoder-fits-a-schema",
+          "pattern": "explain-the-mechanism",
+          "description": "A developer sees that every reply fits and wants to know what the setting does."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.guest-count-in-words",
+          "pattern": "sort-the-failures",
+          "description": "A booking assistant makes several kinds of mistakes, and only one is a type error."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.meter-readings-that-parse",
+          "pattern": "follow-the-errors",
+          "description": "A parse failure used to trigger a question to the customer, and now no reply fails to parse."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.right-maths-that-nobody-accepts",
+          "pattern": "find-the-first-fix",
+          "description": "Most answers are right, but the model was never told the format the script needs."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.two-kinds-of-failed-refunds",
+          "pattern": "size-the-fix",
+          "description": "Most failed refunds are valid calls in the wrong order, and a few have a wrong type."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.eighty-back-on-fifty",
+          "pattern": "place-the-rule",
+          "description": "A refund fits the schema but is larger than the order it belongs to."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.winners-the-app-cannot-read",
+          "pattern": "repair-the-selection-process",
+          "description": "Models are ranked by people who read answers, and the app then fails on the winner."
+        },
+        {
+          "id": "llm_apis.separate-valid-from-correct.a-chart-stuck-at-zero",
+          "pattern": "find-the-dead-metric",
+          "description": "A chart of schema failures stays at zero for a year while wrong values increase."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Schema validity rose while answer accuracy fell on models under 3B."
+        },
+        {
+          "claimId": "llm_apis-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Validity reaches 100 percent on small models without a reliable gain in semantic accuracy."
+        },
+        {
+          "claimId": "llm_apis-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Type failures are rescued and wrong multi-step calls are not, on 0.6B to 4B models."
+        },
+        {
+          "claimId": "llm_apis-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Right answers can fail a strict JSON contract, in one study."
+        },
+        {
+          "claimId": "llm_apis-20",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a valid output is a correct one was searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.leave-room-to-reason",
+      "category": "Structured Output & Schemas",
+      "action": "Predict when a required format costs right answers, and give the model room to reason before it formats",
+      "principle": "A strict format can compete with solving the problem. The loss is larger when the task is near the model's limit, and reasoning before formatting recovers most of it.",
+      "prerequisites": [
+        "That a model writes its reply in order",
+        "That a reply has a length limit"
+      ],
+      "misconception": "The format only changes how the answer looks",
+      "limits": [
+        "Models with headroom absorb the cost",
+        "A reasoning field only wins back accuracy that the format took"
+      ],
+      "takeaway": "Put the reasoning before the answer, and score each model with the format it will ship with.",
+      "situations": [
+        {
+          "id": "llm_apis.leave-room-to-reason.refund-decision-before-reasons",
+          "pattern": "choose-the-schema-change",
+          "description": "A schema asks for a refund decision before the reasoning behind it."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.word-problems-in-strict-json",
+          "pattern": "explain-the-drop",
+          "description": "One changed line about the format lowers the number of right answers to word problems."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.routes-for-a-map-screen",
+          "pattern": "choose-the-order-of-steps",
+          "description": "A model plans routes well in text and worse in JSON, but the screen needs JSON."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.store-hours-and-stacked-discounts",
+          "pattern": "predict-where-it-hurts",
+          "description": "One model has an easy task and a hard task, and both are moving to JSON."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.marking-exam-answers",
+          "pattern": "rank-by-strictness",
+          "description": "A study app can pick between strict formats and free text with one fixed line."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.tax-puzzles-at-500-tokens",
+          "pattern": "read-the-clue-in-the-failures",
+          "description": "Most of the new failures of a small model have the exact length of the reply limit."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.estimate-for-the-small-model",
+          "pattern": "find-the-assumption",
+          "description": "A colleague carries the zero loss of a large model over to a small one."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.three-features-two-formats",
+          "pattern": "find-the-recoverable-gap",
+          "description": "Three features are scored in free text with reasoning and in a schema without it."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.twelve-format-rules",
+          "pattern": "manage-slow-growth",
+          "description": "Format rules pile up for a year, all are followed, and the answers slowly get worse."
+        },
+        {
+          "id": "llm_apis.leave-room-to-reason.a-backup-nobody-scored",
+          "pattern": "find-the-missing-test",
+          "description": "A small backup model takes over with a schema that was only scored on the main model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "JSON or XML output lowered reasoning accuracy and stricter formats lowered it more, mostly on 2024 models."
+        },
+        {
+          "claimId": "llm_apis-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning first recovers most of the loss, in five 2026 studies."
+        },
+        {
+          "claimId": "llm_apis-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models with headroom absorb the cost and models near their limits lose up to 36 points."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.measure-the-format-per-model",
+      "category": "Structured Output & Schemas",
+      "action": "Judge the effect of a format on the model, task and full prompt that will ship",
+      "principle": "The effect of a format belongs to a combination of model, task and prompt, so a result from one combination doesn't carry over to the next.",
+      "prerequisites": [
+        "How to compare two scores on the same tasks"
+      ],
+      "misconception": "Structured output has one effect that holds for every model",
+      "limits": [
+        "Most recent closed-weight API models show little or no cost",
+        "On GPT-4o most apparent effects weren't caused by the format"
+      ],
+      "takeaway": "Change one thing at a time, on your own model, and retire workarounds that no longer earn their cost.",
+      "situations": [
+        {
+          "id": "llm_apis.measure-the-format-per-model.ticket-topics-and-replies",
+          "pattern": "compare-two-tasks",
+          "description": "A model that sorts tickets and writes replies gets constrained decoding for both jobs."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.two-models-swap-places",
+          "pattern": "compare-in-the-shipped-format",
+          "description": "Two models trade places when the schema is switched on, and the app needs the schema."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.dull-product-descriptions",
+          "pattern": "choose-the-remedy",
+          "description": "The format is guaranteed but the quality of the writing fell, and the schema can't change."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.bills-lost-in-two-steps",
+          "pattern": "split-the-loss",
+          "description": "Three runs show how much each step of the format costs an open model."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.three-models-one-switch",
+          "pattern": "choose-the-control",
+          "description": "One schema option gives three models a gain, a loss and no change."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.three-changes-in-one-day",
+          "pattern": "design-the-comparison",
+          "description": "JSON output, a shorter prompt and a new model arrive on the same day and the score falls."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.three-harmless-additions",
+          "pattern": "sum-against-combination",
+          "description": "Three prompt additions cost almost nothing alone and a lot together."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.guideline-that-skips-strong-models",
+          "pattern": "test-a-rule-of-thumb",
+          "description": "A guideline tests schemas only on weak models, but the strong model is the one that loses."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.script-that-misses-sentences",
+          "pattern": "question-the-measure",
+          "description": "JSON seems to raise a score, but a script misread half of the wrong plain-text answers."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.break-up-the-trio",
+          "pattern": "find-the-smallest-fix",
+          "description": "Three prompt lines hurt together, and any pair with JSON is nearly harmless."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.split-the-cost-of-json",
+          "pattern": "design-the-missing-run",
+          "description": "Two parts of a JSON setup were only tested together, and the team wants the cost of each."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.forty-features-every-quarter",
+          "pattern": "judge-a-recurring-process",
+          "description": "A team switches formats every quarter on tiny leads that keep changing sides."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.a-second-call-from-the-past",
+          "pattern": "retire-a-workaround",
+          "description": "A two-call design made for an old open model is still in place on a hosted one."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.a-prompt-moves-to-model-b",
+          "pattern": "choose-the-migration-check",
+          "description": "A prompt that was harmless on one model loses many tasks on the next, though each line alone looks fine."
+        },
+        {
+          "id": "llm_apis.measure-the-format-per-model.a-rule-from-the-base-model",
+          "pattern": "question-an-inherited-rule",
+          "description": "A company rule rests on a gain seen on a kind of model that no product uses now."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The effect reversed between two models on 100 radiology cases."
+        },
+        {
+          "claimId": "llm_apis-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "No causal effect in 43 of 48 scenarios on GPT-4o."
+        },
+        {
+          "claimId": "llm_apis-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Harmless constraints combined into a larger loss on GPT-4o-mini. GPT-4.1 models largely resisted."
+        },
+        {
+          "claimId": "llm_apis-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Constrained decoding helped base models and hurt instruction-tuned ones on generation tasks."
+        },
+        {
+          "claimId": "llm_apis-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Closed models showed little cost. In open models most of the loss came from the format instruction."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.write-schemas-for-the-model",
+      "category": "Structured Output & Schemas",
+      "action": "Treat key names and field descriptions as instructions that the model reads",
+      "principle": "A schema is read by the model as well as by the parser, so its words can change the answers.",
+      "prerequisites": [
+        "That a schema has key names, types and descriptions"
+      ],
+      "misconception": "Names and descriptions in a schema are only documentation for developers",
+      "limits": [
+        "A wording that helps one model can hurt another"
+      ],
+      "takeaway": "Review and test a schema wording change the way you'd test a prompt change.",
+      "situations": [
+        {
+          "id": "llm_apis.write-schemas-for-the-model.price-with-and-without-tax",
+          "pattern": "spot-the-second-instruction",
+          "description": "The prompt and a field description disagree on whether a price includes tax."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.return-codes-without-meaning",
+          "pattern": "find-the-missing-information",
+          "description": "A schema allows three codes but never says what they mean."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.severity-shift-after-monday",
+          "pattern": "find-the-cause-among-changes",
+          "description": "Ratings shift though the prompt and model are the same, and four small changes went out."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.short-keys-to-save-tokens",
+          "pattern": "predict-the-side-effect",
+          "description": "Meaningful keys become k1 and k2, and the model gets no other hint of what they hold."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.unit-tests-on-saved-replies",
+          "pattern": "find-the-untested-part",
+          "description": "A key rename passes unit tests that never call the model."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.one-summary-field-for-two-apps",
+          "pattern": "resolve-two-constraints",
+          "description": "A shared field description suits one app and contradicts the prompt of another."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.best-of-thirty-key-sets",
+          "pattern": "find-the-limit-of-tuning",
+          "description": "Key names tuned on one model do worse than plain names on the next."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.due-dates-that-stay-wrong",
+          "pattern": "read-the-retry-curve",
+          "description": "One retry fixes many errors and further retries fix almost none, all in one field."
+        },
+        {
+          "id": "llm_apis.write-schemas-for-the-model.sixty-columns-from-the-database",
+          "pattern": "separate-two-owners",
+          "description": "Each database change alters what the model reads, and mistakes follow."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Descriptions that conflicted with the prompt cut accuracy by 5 to 45 points in one study."
+        },
+        {
+          "claimId": "llm_apis-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Changing only key wording moved accuracy up for some models and down for others."
+        },
+        {
+          "claimId": "llm_apis-130",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewriting a schema for the model raised extraction accuracy in one industry study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.fit-the-shape-to-the-data",
+      "category": "Structured Output & Schemas",
+      "action": "Choose an output shape that suits the data and the mistakes the shape invites",
+      "principle": "The shape of the output changes what goes wrong and what it costs: nesting invites misplaced values, lists of objects break more often, and flat rows don't need JSON.",
+      "prerequisites": [
+        "The difference between a flat table and nested data"
+      ],
+      "misconception": "One output format suits every feature",
+      "limits": [
+        "Success rates by shape come from two 2024 models",
+        "The comparison of formats is one 2026 study"
+      ],
+      "takeaway": "Keep shapes as flat as the data allows, and track failures per shape.",
+      "situations": [
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.price-list-of-500-products",
+          "pattern": "compare-the-formats",
+          "description": "A flat list of products can be written in several formats that differ in repeated text."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.twelve-flights-and-gates",
+          "pattern": "find-the-blind-spot",
+          "description": "A test finds every gate number in a nested reply but doesn't look at which flight it belongs to."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.from-labels-to-task-lists",
+          "pattern": "spot-the-odd-shape",
+          "description": "A colleague carries a success rate from one label over to outputs of other shapes."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.one-retry-budget-for-ten",
+          "pattern": "look-behind-the-average",
+          "description": "A manager gives ten features with different output shapes the same retry budget."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.prices-under-the-wrong-order",
+          "pattern": "treat-the-cause",
+          "description": "Real prices end up under the wrong order in a deeply nested reply."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.from-patients-to-families",
+          "pattern": "find-what-does-not-transfer",
+          "description": "A test on letters about one patient is used to judge letters about whole families."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.price-lists-and-orders",
+          "pattern": "set-a-lasting-rule",
+          "description": "A growing flat list and a strict nested order need a rule for output formats."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.suppliers-in-one-cell",
+          "pattern": "notice-the-outgrown-choice",
+          "description": "A flat product list gains a nested list of suppliers and stays in CSV."
+        },
+        {
+          "id": "llm_apis.fit-the-shape-to-the-data.more-lists-every-month",
+          "pattern": "explain-a-falling-total",
+          "description": "The rates for labels and lists hold steady while the share of lists grows."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Correct values went to the wrong place before values went wrong, on six 2026 models."
+        },
+        {
+          "claimId": "llm_apis-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "CSV and TSV did well on flat extraction, validated JSON where schema compliance matters."
+        },
+        {
+          "claimId": "llm_apis-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Lists and composite objects failed most, with success from 0 to 100 percent across tasks."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.weigh-the-price-of-valid-json",
+      "category": "Structured Output & Schemas",
+      "action": "Compare the full cost of ways to get readable JSON, including time, tokens, wrong answers and lost data",
+      "principle": "Every way to guarantee readable JSON has a price, and the price depends on the engine, the model and what happens to the failures.",
+      "prerequisites": [
+        "What a retry is",
+        "How to work out an average"
+      ],
+      "misconception": "The method with the fewest tokens or format errors is the cheapest",
+      "limits": [
+        "The slowdown was measured on local servers, not on hosted structured output",
+        "Optimized engines bring the slowdown near zero"
+      ],
+      "takeaway": "Count cost for each right answer, and measure again when the engine changes.",
+      "situations": [
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.half-a-recipe-card",
+          "pattern": "compare-two-outcomes",
+          "description": "A text reply and a JSON reply are both cut off, and only the JSON one is lost."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.feedback-without-closing-brackets",
+          "pattern": "choose-the-repair",
+          "description": "A tool stops the model early on purpose, and only the closing marks are missing."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.nine-extra-seconds",
+          "pattern": "locate-the-delay",
+          "description": "A reply of equal length takes far longer on a local server once decoding is constrained."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.two-seconds-or-nine",
+          "pattern": "compare-average-cost",
+          "description": "A fast format that sometimes fails competes with a slow one that never fails."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.backup-for-eight-orders",
+          "pattern": "combine-two-methods",
+          "description": "One method is more accurate and the other always parses, and they can be combined."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.nine-seconds-against-two",
+          "pattern": "isolate-the-difference",
+          "description": "Two teams with the same model, schema and machines see very different delays."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.tokens-per-good-meal-plan",
+          "pattern": "compute-the-real-cost",
+          "description": "A shorter reply is wrong more often, and wrong replies are generated again."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.a-two-year-old-slowdown",
+          "pattern": "revisit-an-old-decision",
+          "description": "A choice rested on a delay measured on software that has since been replaced."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.noon-on-your-own-server",
+          "pattern": "follow-the-load",
+          "description": "A setting that slows each reply also cuts how many replies a server finishes."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.a-savings-report-to-copy",
+          "pattern": "find-the-missing-number",
+          "description": "A report on fewer tokens and errors leaves out the people who fix wrong values."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.allergies-behind-closed-brackets",
+          "pattern": "follow-the-silent-loss",
+          "description": "A repair step hides cut-off replies while the lists keep growing."
+        },
+        {
+          "id": "llm_apis.weigh-the-price-of-valid-json.three-months-for-a-hundredth",
+          "pattern": "size-the-gain",
+          "description": "A much faster schema step would replace one that takes a hundredth of the reply time."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Constrained decoding took 3.6 to 8.2 times as long in one local setup."
+        },
+        {
+          "claimId": "llm_apis-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Plain JSON was more accurate and constrained JSON used the fewest tokens."
+        },
+        {
+          "claimId": "llm_apis-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Early stops leave incomplete JSON that simple rules can repair so that it parses."
+        },
+        {
+          "claimId": "llm_apis-129",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Optimized grammar engines brought the overhead near zero in end-to-end serving."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.keep-the-opening-stable",
+      "category": "Caching & Reuse",
+      "action": "Arrange and edit a prompt so that the part that stays the same comes first and keeps matching",
+      "principle": "A provider's prompt cache matches a request from its first token up to the first difference, so any early change throws away the reuse of everything after it",
+      "prerequisites": [
+        "A request is billed by its tokens",
+        "A chat request usually carries the earlier messages again"
+      ],
+      "misconception": "A shorter prompt, or one with mostly the same text, always gets more from the cache",
+      "limits": [
+        "Providers differ in minimum lengths, storage charges and expiry",
+        "Text that never repeats gains nothing from any order"
+      ],
+      "takeaway": "Put fixed text first, changing text last, and check the cached share after every prompt change",
+      "situations": [
+        {
+          "id": "llm_apis.keep-the-opening-stable.time-at-the-top",
+          "pattern": "reorder-prompt-parts",
+          "description": "A request starts with the current time, so its long fixed instructions never match an earlier request."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.meal-planner-mark",
+          "pattern": "place-the-boundary",
+          "description": "A prompt has two shared parts and two personal parts, and one boundary mark."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.drop-oldest-message",
+          "pattern": "predict-effect-of-trim",
+          "description": "A chat bot removes the first message on every turn."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.recipe-chat-edits",
+          "pattern": "compare-edits",
+          "description": "Four small edits to a stored chat differ in where they change the text."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.manual-cut-per-question",
+          "pattern": "predict-discount-loss",
+          "description": "A tool trims a shared manual differently for each question."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.trim-one-or-twenty",
+          "pattern": "compare-two-plans",
+          "description": "A chat can be trimmed a little every turn or a lot now and then."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.guide-ten-or-four",
+          "pattern": "compare-prices",
+          "description": "A cached full guide competes with a shorter guide that changes per question."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.stored-flight-prices",
+          "pattern": "find-wasted-storage",
+          "description": "Live prices that never repeat are added to the stored part of a request."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.one-short-manual",
+          "pattern": "satisfy-two-constraints",
+          "description": "A long shared manual must get shorter without losing the discount for repeated text."
+        },
+        {
+          "id": "llm_apis.keep-the-opening-stable.four-sections",
+          "pattern": "fix-between-teams",
+          "description": "Four teams improve their own prompt sections while the order defeats the cache."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Changing content at the end and tool results left out gave more consistent savings. One 2026 study, three providers."
+        },
+        {
+          "claimId": "llm_apis-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Trimming a prompt to each question cost 40.1 percent more than no optimization. One 2026 study on one model API."
+        },
+        {
+          "claimId": "llm_apis-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Truncating the context can halve the prefix cache hit ratio. Open serving stack, 2025."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.predict-what-prompt-caching-saves",
+      "category": "Caching & Reuse",
+      "action": "Predict which cost and which wait a prompt cache reduces, and when the saving disappears",
+      "principle": "A prompt cache saves the work of reading a repeated opening, and only while that work is still stored and still matches",
+      "prerequisites": [
+        "A model reads the prompt before it writes the first word",
+        "Input and output tokens can have different prices"
+      ],
+      "misconception": "Caching makes the whole call cheaper and faster by a fixed share, whatever the workload",
+      "limits": [
+        "Measured savings come from particular providers, models and prompt sizes",
+        "Reuse of text in the middle of a prompt needs special server support"
+      ],
+      "takeaway": "Work out how much of the cost and the wait comes from reading a repeated opening before you count on a saving",
+      "situations": [
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.travel-instructions",
+          "pattern": "identify-skipped-work",
+          "description": "A long fixed opening is sent with every new customer question."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.dropped-chat",
+          "pattern": "predict-effect-of-miss",
+          "description": "The server has dropped its processed form of a chat that the app sends again in full."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.long-reports",
+          "pattern": "calculate-share-of-cost",
+          "description": "A report writer has a short fixed input and a long, expensive output."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.ten-times-longer-reply",
+          "pattern": "scale-one-factor",
+          "description": "The prompt stays the same while the reply becomes ten times longer."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.swapped-pages",
+          "pattern": "trace-the-match",
+          "description": "Two requests contain the same pages in a different order."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.sorted-help-pages",
+          "pattern": "find-limit-of-fix",
+          "description": "Pages are sorted to help reuse, but the first page still differs."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.two-contracts",
+          "pattern": "diagnose-from-contrast",
+          "description": "Separately stored contracts work for single questions and fail for comparisons."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.history-doubles",
+          "pattern": "forecast-a-cliff",
+          "description": "A feature doubles the size of active chats beyond the memory of the server."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.visa-page-first",
+          "pattern": "order-by-popularity",
+          "description": "One help page is picked for most questions, but its place in the request varies."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.small-quiet-firms",
+          "pattern": "extend-assumption-to-new-mix",
+          "description": "A price based on one busy customer meets many quiet customers."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.seventeen-misses",
+          "pattern": "weigh-cheap-hits-and-costly-misses",
+          "description": "A budget assumes a perfect cache, but 17 of 100 requests miss it."
+        },
+        {
+          "id": "llm_apis.predict-what-prompt-caching-saves.hundred-chats-test",
+          "pattern": "judge-test-realism",
+          "description": "A load test repeats 100 chats and misses the wait that 20,000 chats cause."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Costs fell 41 to 80 percent and time to first token 13 to 31 percent with 10,000-token system prompts at three providers in 2026."
+        },
+        {
+          "claimId": "llm_apis-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Large first-token savings that vanish under memory pressure and barely change with output length. One 2026 benchmark on one GPU type."
+        },
+        {
+          "claimId": "llm_apis-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Exact-prefix reuse misses content that repeats after a different prefix. Joining saved segments naively hurt cross-document reasoning."
+        },
+        {
+          "claimId": "llm_apis-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The same study measured a cache hit rate near 0.83 for prompts below about 3,500 tokens. One 2026 study on one model API."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.reuse-an-answer-only-when-it-fits",
+      "category": "Caching & Reuse",
+      "action": "Judge whether a saved answer to a similar question is right for the new question",
+      "principle": "A likeness score measures how close two questions look, which is not the same as whether one answer is right for both",
+      "prerequisites": [
+        "A similarity model gives two texts a score",
+        "A cache can reuse an answer when the score passes a limit"
+      ],
+      "misconception": "Similar questions deserve the same answer, and a better similarity model settles the rest",
+      "limits": [
+        "On narrow, repetitive traffic most reuses can still be right",
+        "The studies cover particular similarity models and traffic"
+      ],
+      "takeaway": "Test reuse on your own questions at the limit you'll run, and check near misses outside the customer's wait",
+      "situations": [
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.guide-dog",
+          "pattern": "predict-cache-reply",
+          "description": "Two airline questions look nearly the same but have different rules."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.cancel-it",
+          "pattern": "predict-context-mixup",
+          "description": "Two customers send the same short message about different purchases."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.top-of-the-ranking",
+          "pattern": "choose-the-test",
+          "description": "A similarity model has a high public rank and needs a test for one cache."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.pharmacy-doses",
+          "pattern": "choose-the-fix",
+          "description": "A wrong pair scores higher for likeness than a right pair."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.refund-and-delivery-scores",
+          "pattern": "apply-a-fixed-limit",
+          "description": "A model orders matches perfectly but its scores sit at different heights."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.slow-judge",
+          "pattern": "place-slow-work",
+          "description": "A judge can rescue near misses but is too slow to run while a customer waits."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.bank-fee-texts",
+          "pattern": "compare-goal-with-guarantee",
+          "description": "A bank needs approved text in every fee reply, but new wordings are judged after the reply."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.new-scoring-model",
+          "pattern": "find-hidden-coupling",
+          "description": "A new similarity model is used with the limit tuned for the old one."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.three-upgrades",
+          "pattern": "change-direction-after-trend",
+          "description": "Three better-ranked scoring models haven't reduced wrong reuse."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.three-hundred-answers",
+          "pattern": "extend-reach-of-content",
+          "description": "Approved answers fit many more questions than the strict score lets through."
+        },
+        {
+          "id": "llm_apis.reuse-an-answer-only-when-it-fits.hotel-forty-thousand",
+          "pattern": "explain-growth-effect",
+          "description": "A cache that was safe with 200 saved questions makes mistakes with 40,000."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One static threshold gives no correctness guarantee and fails on critical details and conversational context. Three 2025 studies."
+        },
+        {
+          "claimId": "llm_apis-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A judge off the critical path served curated answers to 2.4 to 3.9 times more requests. One 2026 simulation."
+        },
+        {
+          "claimId": "llm_apis-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best offline ranking score often makes the worst cache at a fixed threshold. One 2026 study."
+        },
+        {
+          "claimId": "llm_apis-40",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that similar questions deserve the same answer, contradicted by later studies."
+        },
+        {
+          "claimId": "llm_apis-90",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the best offline ranking makes the best cache, contradicted in a 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.estimate-reuse-from-traffic",
+      "category": "Caching & Reuse",
+      "action": "Estimate what a cache of saved answers can take over from the way real requests repeat",
+      "principle": "The value of a saved answer depends on how often the same need comes back, whatever its wording, and on what each reuse saves",
+      "prerequisites": [
+        "A cache hit reuses saved work and a miss still calls the model"
+      ],
+      "misconception": "A cache takes a fixed share of any traffic, and the hit rate alone shows its value",
+      "limits": [
+        "Published hit rates belong to their own workloads",
+        "Reusing an answer also reuses its mistakes"
+      ],
+      "takeaway": "Read your logs by need, by feature and by customer before you forecast a saving",
+      "situations": [
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.recipe-reply-speed",
+          "pattern": "explain-speed-gap",
+          "description": "A recipe app returns saved answers in a tenth of the usual time."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.boiled-egg",
+          "pattern": "count-model-calls",
+          "description": "Ten questions contain one question asked four times."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.translation-grades",
+          "pattern": "explain-source-of-hits",
+          "description": "Thousands of learners translate the same few sentences."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.parcel-logs",
+          "pattern": "choose-the-evidence",
+          "description": "A developer has chat logs and wants to estimate the value of a cache."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.error-and-score",
+          "pattern": "compare-shelf-life",
+          "description": "Two questions repeat equally often, but only one keeps the same answer."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.stock-lines",
+          "pattern": "diagnose-two-failures",
+          "description": "Prompts follow one pattern with changing details, and two kinds of cache fail."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.bank-chat-errors",
+          "pattern": "turn-rate-into-people",
+          "description": "A high share of correct cached answers meets a high daily volume."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.breakfast-count",
+          "pattern": "find-flaw-in-count",
+          "description": "A log count of identical text splits one subject over many wordings."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.rome-to-oslo",
+          "pattern": "separate-plan-from-results",
+          "description": "A second booking follows the same steps with different details."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.unusual-question-wait",
+          "pattern": "split-an-average",
+          "description": "A lookup runs before every model call and the average wait drops."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.codes-and-holidays",
+          "pattern": "tune-per-group",
+          "description": "One likeness limit is too loose for one subject and too strict for another."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.slow-bank",
+          "pattern": "bound-the-gain",
+          "description": "Planning takes a small part of the time and an outside system takes the rest."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.chemistry-grade",
+          "pattern": "find-side-effect-of-reuse",
+          "description": "One model grade is copied to hundreds of learners with the same answer."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.asked-again",
+          "pattern": "question-the-metric",
+          "description": "Most repeated questions come from the same person right after a reply."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.gym-two-lookups",
+          "pattern": "order-two-checks",
+          "description": "A fast exact lookup and a slower lookup by meaning find different shares of repeats."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.thanks-and-hello",
+          "pattern": "replace-a-target",
+          "description": "A year of tuning for matches brought in short pleasantries and no savings."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.many-companies",
+          "pattern": "choose-the-right-scope",
+          "description": "Questions repeat across companies whose answers must stay separate."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.new-seat-page",
+          "pattern": "find-missing-record",
+          "description": "Stored steps keep pointing at a page that the site has replaced."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.refunds-vanish-from-log",
+          "pattern": "trace-lost-visibility",
+          "description": "A team picks its work from a log that no longer sees cached questions."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.january-and-june",
+          "pattern": "explain-a-falling-total",
+          "description": "A new feature with little repetition lowers the overall share from the cache."
+        },
+        {
+          "id": "llm_apis.estimate-reuse-from-traffic.museum-wordings",
+          "pattern": "find-cause-of-endless-work",
+          "description": "A team adds wordings for the same subjects by hand for three years."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Up to 68.8 percent fewer calls with more than 97 percent of hits correct on repetitive customer-service queries in 2023 and 2024."
+        },
+        {
+          "claimId": "llm_apis-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Hit rates of 40 to 60 percent in repetitive categories and 5 to 15 percent in volatile ones. One 2025 analysis."
+        },
+        {
+          "claimId": "llm_apis-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Hits came back 4 to 12 times faster, and one grading workload served 45.1 percent from the cache. 2025."
+        },
+        {
+          "claimId": "llm_apis-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 31 percent of queries repeat an earlier one. One 2024 study, and the share depends on the workload."
+        },
+        {
+          "claimId": "llm_apis-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Exact matching misses prompts that share a structure. One 2025 study on agent workflows."
+        },
+        {
+          "claimId": "llm_apis-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A design that uses links in meaning raised hits by 63 percent and token savings by 77 percent against GPTCache. One 2024 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.reuse-only-what-still-holds",
+      "category": "Caching & Reuse",
+      "action": "Decide which saved answers, or which steps of them, are still valid and which need new work",
+      "principle": "A saved result is only as good as the facts and steps it was built from, so reuse needs a link to those facts or a check of those steps",
+      "prerequisites": [
+        "An answer can be built from documents that change later"
+      ],
+      "misconception": "An answer that was right when it was saved stays right until someone deletes it",
+      "limits": [
+        "A link to the source page can't notice a new page",
+        "Checking steps needs something that can check them"
+      ],
+      "takeaway": "Save what each answer was built from, and redo only what fails",
+      "situations": [
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.returns-page-changed",
+          "pattern": "predict-after-source-change",
+          "description": "A help page changes but the answer saved from it doesn't."
+        },
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.rome-five-days",
+          "pattern": "choose-size-of-reuse",
+          "description": "One verdict for a five-day plan makes the app rewrite four good days."
+        },
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.price-steps",
+          "pattern": "explain-the-check",
+          "description": "A tool checks saved calculation steps against a new order."
+        },
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.changing-prices",
+          "pattern": "choose-invalidation-rule",
+          "description": "Some pages change at any hour while most stay the same for months."
+        },
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.house-estimate",
+          "pattern": "follow-dependencies",
+          "description": "The second of four dependent steps fails a check against a new case."
+        },
+        {
+          "id": "llm_apis.reuse-only-what-still-holds.student-delivery",
+          "pattern": "find-blind-spot",
+          "description": "A new page contradicts an answer that was built from an unchanged page."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Caches that ignore freshness serve stale answers, and freshness-aware removal cut stale hits by over 92 percent. Two 2026 studies."
+        },
+        {
+          "claimId": "llm_apis-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Keeping verified steps and regenerating failing ones cut latency and raised checked correctness. One small 2026 benchmark on math and JSON."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.choose-what-to-keep-stored",
+      "category": "Caching & Reuse",
+      "action": "Predict which saved work a full cache drops and whether that work was about to be needed",
+      "principle": "Cache space is limited, so its value depends on whether the rule for dropping entries matches the way each kind of content comes back",
+      "prerequisites": [
+        "A server with full memory must drop old work to store new work"
+      ],
+      "misconception": "One general rule for dropping old entries fits every workload",
+      "limits": [
+        "These settings apply when you run the model server yourself",
+        "The studies use open models and particular serving software"
+      ],
+      "takeaway": "Look at when each kind of saved work is used again, and revisit the rule when the workload changes",
+      "situations": [
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.airline-wait",
+          "pattern": "apply-eviction-rule",
+          "description": "An agent waits while newer chats fill a small cache."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.reasoning-left-out",
+          "pattern": "trace-what-returns",
+          "description": "A server stores reasoning text that the app never sends back."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.longest-first",
+          "pattern": "test-a-rule-against-workload",
+          "description": "A rule that keeps long texts meets long one-time results and short shared instructions."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.planner-writer-checker",
+          "pattern": "simulate-a-cycle",
+          "description": "Three agents take turns with room for two stored prompts."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.seventy-percent",
+          "pattern": "decompose-a-total",
+          "description": "A reuse figure for the whole prompt equals the share of the instructions."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.more-chains-more-memory",
+          "pattern": "share-knowledge-between-layers",
+          "description": "A workflow tool knows the running order but the server decides without it."
+        },
+        {
+          "id": "llm_apis.choose-what-to-keep-stored.agents-moved-in",
+          "pattern": "explain-silent-decline",
+          "description": "A server tuned for chats now mostly serves agents with the same settings."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Parts of a prompt differ by up to 756 times in reuse, and fixed policies can degrade by up to 2.7 times on a mismatched workload. One 2026 study."
+        },
+        {
+          "claimId": "llm_apis-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Least-recently-used eviction often drops an agent's prompt shortly before its next run. One 2025 study on SGLang."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.fit-model-size-to-job",
+      "category": "Cost & Model Selection",
+      "action": "Choose the size of model for a job from results on that job and the value of a right answer",
+      "principle": "A model is worth its price only when its extra right answers on your own job are worth more than the extra cost",
+      "prerequisites": [
+        "Hosted models of one provider come in several sizes at different prices",
+        "You can score a model on examples from your own product"
+      ],
+      "misconception": "A larger model is always the better choice",
+      "limits": [
+        "Small models did well on most everyday tasks in one 2025 study, but conceptual tasks challenged most models",
+        "Size helped in general in the 2025 family study, and the exceptions were local"
+      ],
+      "takeaway": "Test at least two sizes on examples from each job before you pay for the larger one",
+      "situations": [
+        {
+          "id": "llm_apis.fit-model-size-to-job.meeting-notes-emails",
+          "pattern": "choose-the-evidence",
+          "description": "A colleague doubts a small model that writes everyday emails, without having looked at the emails."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.library-letters-six-folders",
+          "pattern": "match-to-a-requirement",
+          "description": "Two models both beat the accuracy a library asked for, at very different prices."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.three-sizes-two-tested",
+          "pattern": "say-what-is-known",
+          "description": "Two of three sizes of a model family have been tested on names in CVs."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.part-numbers-get-worse",
+          "pattern": "act-on-a-mixed-result",
+          "description": "Four jobs improve on a larger model of the same family, and one gets worse every time."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.twenty-dollars-a-point",
+          "pattern": "find-the-false-assumption",
+          "description": "A manager plans the cost of later quality gains from the cost of the first ones."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.rewrites-and-explanations",
+          "pattern": "find-what-is-hidden",
+          "description": "Two close averages cover a very common and a rare kind of request."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.recipes-and-flights",
+          "pattern": "weigh-two-costs",
+          "description": "The same extra accuracy at the same price is used in two apps where mistakes cost very different amounts."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.budget-to-the-best-feature",
+          "pattern": "divide-a-budget",
+          "description": "A company adds budget to its best feature every year while ten others stay on the cheapest model."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.medium-model-retires",
+          "pattern": "plan-a-migration",
+          "description": "Twenty features lose their medium model and must move to a smaller or a larger one."
+        },
+        {
+          "id": "llm_apis.fit-model-size-to-job.one-model-for-two-years",
+          "pattern": "compare-two-offers",
+          "description": "A discount asks for one model size on every feature, though the medium one is enough for many."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small open models gave strong results on most of ten everyday occupational tasks in 2025. An LLM-based evaluation judged them."
+        },
+        {
+          "claimId": "llm_apis-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 2026, the last few points of performance cost orders of magnitude more energy. It measured energy, not a provider's price."
+        },
+        {
+          "claimId": "llm_apis-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 26 open models in 2025, the next size up sometimes gave no gain or did worse. Only knowledge-graph tasks were tested."
+        },
+        {
+          "claimId": "llm_apis-75",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that a larger model is always better, contradicted by a 2024 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.escalate-what-needs-it",
+      "category": "Cost & Model Selection",
+      "action": "Decide which requests a cheap model keeps and which go to an expensive one",
+      "principle": "Splitting work between two models saves money only when many requests are within reach of the cheap one and the signal that splits them follows the model's real mistakes",
+      "prerequisites": [
+        "A small model costs less per request than a large one",
+        "A request can be passed from one model to another"
+      ],
+      "misconception": "Any split between a cheap and an expensive model saves money without hurting quality",
+      "limits": [
+        "The savings come from particular models, prices and workloads",
+        "The estimator studies used open models"
+      ],
+      "takeaway": "Measure what the cheap model gets right in your own traffic before you build the split, and measure it again when a model, a price or the traffic changes",
+      "situations": [
+        {
+          "id": "llm_apis.escalate-what-needs-it.shop-chat-two-models",
+          "pattern": "choose-a-split",
+          "description": "A shop pays for a large model on every support question, and a small one handles most of them equally well."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.travel-questions-small-first",
+          "pattern": "work-out-the-cost",
+          "description": "A small model answers every question first, and a large one repeats the ones that fail a check."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.bank-chat-before-split",
+          "pattern": "choose-the-measurement",
+          "description": "A bank considers a second, smaller model and first looks at a month of questions."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.groups-of-past-questions",
+          "pattern": "find-the-needed-input",
+          "description": "A router learns which model suits each group of similar past questions."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.forty-wrong-high-scores",
+          "pattern": "find-the-faulty-part",
+          "description": "Wrong answers with high scores reach users, though the large model could have answered them."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.summaries-to-database-queries",
+          "pattern": "choose-the-test",
+          "description": "A small model replaced a large one for summaries and may take over database queries."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.staff-mark-easy-or-hard",
+          "pattern": "replace-a-signal",
+          "description": "A router learns from what support staff find hard and sends the wrong questions to a small model."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.you-get-what-you-pay-for",
+          "pattern": "answer-a-wrong-belief",
+          "description": "A colleague thinks a much lower bill proves that the quality fell."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.raise-the-cut-off",
+          "pattern": "test-a-proposed-fix",
+          "description": "Right and wrong answers have the same spread of scores, and a teammate wants a stricter cut-off."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.visa-question-and-spelling",
+          "pattern": "find-the-false-assumption",
+          "description": "A router splits requests by length and makes opposite mistakes on a short and a long one."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.billing-group-to-small-model",
+          "pattern": "find-the-gap",
+          "description": "A whole group of questions goes to a small model that did well on most of the group."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.stronger-large-model",
+          "pattern": "predict-a-side-effect",
+          "description": "Only the large model of a pair is replaced, and the list for the small model was made by comparison."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.scores-80-90-99",
+          "pattern": "read-a-score",
+          "description": "A model's three scores are compared with how often its answers are right."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.shared-list-eight-products",
+          "pattern": "design-a-record",
+          "description": "A platform team records when small models can stand in, for products that use different pairs."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.expert-marks-two-years-old",
+          "pattern": "predict-a-change",
+          "description": "A stronger small model arrives, while the routing still follows marks that experts made."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.help-page-takes-the-easy-ones",
+          "pattern": "predict-a-side-effect",
+          "description": "A help page removes many routine questions from a chat that uses two models."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.dashboard-only-large-model",
+          "pattern": "find-the-blind-spot",
+          "description": "Only the answers of the large model are checked, while the small model keeps more and more."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.large-model-price-falls",
+          "pattern": "recheck-an-old-decision",
+          "description": "The price gap that justified a two-model setup has almost gone."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.same-goal-for-five-products",
+          "pattern": "question-a-target",
+          "description": "A saving from support becomes a goal for five products with very different questions."
+        },
+        {
+          "id": "llm_apis.escalate-what-needs-it.new-model-every-few-months",
+          "pattern": "design-for-change",
+          "description": "A router that relies on past results has to take in new models regularly."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2023 and 2024 and a 2026 pilot found large savings at similar quality. The size of the saving varies a lot."
+        },
+        {
+          "claimId": "llm_apis-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2024 analysis names the quality estimate as the critical factor, and raw confidence is miscalibrated for it."
+        },
+        {
+          "claimId": "llm_apis-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 studies: difficulty for a model differs from difficulty for people, and surface features predict it less well."
+        },
+        {
+          "claimId": "llm_apis-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: safe routing depends on the model pair and the task together."
+        },
+        {
+          "claimId": "llm_apis-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 8-week 2026 pilot in customer service, where over 70 percent of queries were routine."
+        },
+        {
+          "claimId": "llm_apis-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study of a cascade that groups questions and needs only correctness labels."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.check-the-router-earns-it",
+      "category": "Cost & Model Selection",
+      "action": "Compare a router with a simple alternative at the same cost and watch where its spending goes",
+      "principle": "A router adds value only through its choices, so it has to beat a simple split at the same cost and leave easy requests on a cheap model",
+      "prerequisites": [
+        "A router is code that picks a model for each request",
+        "Two setups can be compared at the same cost"
+      ],
+      "misconception": "A dynamic router beats any simple choice of models",
+      "limits": [
+        "The comparison with random picks is one 2026 study of six commercial routers",
+        "The drift to the expensive model is one 2026 study on one benchmark"
+      ],
+      "takeaway": "Keep a random split of two well-chosen models as the baseline that any router has to beat",
+      "situations": [
+        {
+          "id": "llm_apis.check-the-router-earns-it.budget-raised-share-jumps",
+          "pattern": "interpret-a-change",
+          "description": "A router sends far more requests to the large model after its budget grows, though the small one handled them."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.coin-flip-matches-router",
+          "pattern": "interpret-a-comparison",
+          "description": "Random picks between two models match a paid router in right answers and cost."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.one-point-at-thirty-times",
+          "pattern": "explain-a-rule",
+          "description": "A router with a larger budget picks a much pricier model for one extra point of predicted quality."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.vendor-demo-sixty-percent",
+          "pattern": "find-the-missing-comparison",
+          "description": "A vendor compares its router only with the most expensive setup."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.two-models-then-eight",
+          "pattern": "find-the-bottleneck",
+          "description": "A router gets worse after it receives more models, though a right answer is available for most questions."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.budget-up-every-year",
+          "pattern": "change-the-rule",
+          "description": "A router's bill follows a yearly budget rise while traffic and quality stay flat."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.tuned-for-a-year",
+          "pattern": "direct-the-effort",
+          "description": "A year of router tuning adds nothing over random picks, while a new pair of models does."
+        },
+        {
+          "id": "llm_apis.check-the-router-earns-it.within-budget-for-two-years",
+          "pattern": "choose-the-measurement",
+          "description": "A router sends most requests to the large model and never breaks its budget."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Six commercial routers did no better than a random pick between two well-chosen models at matched cost in 2026."
+        },
+        {
+          "claimId": "llm_apis-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Learned routers drifted to the most expensive model as the budget grew, in one 2026 study."
+        },
+        {
+          "claimId": "llm_apis-80",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a dynamic router beats one well-chosen model, contradicted in 2026."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.pay-for-thinking-that-helps",
+      "category": "Cost & Model Selection",
+      "action": "Set how much a model reasons from the difficulty of the job and the results",
+      "principle": "Reasoning is paid for by the token, so it earns its cost only where it turns wrong answers into right ones",
+      "prerequisites": [
+        "A reasoning model writes out its thinking before it answers",
+        "Providers charge for the tokens a model writes"
+      ],
+      "misconception": "More reasoning always buys a better answer",
+      "limits": [
+        "Hard problems still benefit from reasoning",
+        "The link between long reasoning and lower accuracy is not proof that cutting it helps"
+      ],
+      "takeaway": "Start with little reasoning, and raise it only for the jobs whose test results improve",
+      "situations": [
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.receipt-totals-high-effort",
+          "pattern": "predict-a-setting-change",
+          "description": "A job that already works at low effort is switched to high effort."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.move-one-of-four-jobs",
+          "pattern": "choose-the-job",
+          "description": "Four jobs run on a reasoning model, and one will move to a model that answers directly."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.same-price-different-bill",
+          "pattern": "explain-a-bill",
+          "description": "Two models with the same price per token get the same simple sums right at very different cost."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.translations-without-steps",
+          "pattern": "find-the-missing-choice",
+          "description": "A router can only pick the model, while the paid steps are the wasted part."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.checked-carefully-badge",
+          "pattern": "interpret-counts",
+          "description": "An app treats long reasoning as a sign of quality, while its own counts point the other way."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.puzzle-app-direct-only",
+          "pattern": "predict-a-wrong-choice",
+          "description": "A team compares two models with one way of answering and misses a cheaper pair."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.logic-puzzles-higher-limit",
+          "pattern": "explain-a-mechanism",
+          "description": "A higher thinking limit fixes some puzzles and breaks about as many that were right."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.limit-outlives-its-model",
+          "pattern": "choose-the-test",
+          "description": "A thinking limit that was set for one model is still in place after the model was replaced."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.steps-on-both-models",
+          "pattern": "find-the-false-assumption",
+          "description": "A method that greatly helps a small model is copied to a large one, where it only adds cost."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.forced-brief-answers",
+          "pattern": "separate-link-from-cause",
+          "description": "Cutting long thinking doesn't help the problems that used to get it."
+        },
+        {
+          "id": "llm_apis.pay-for-thinking-that-helps.high-effort-by-default",
+          "pattern": "set-a-policy",
+          "description": "A shared default gives high reasoning effort to forty features, most of which do simple work."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three 2025 studies: far more tokens on easy problems with no gain in accuracy. Hard problems still benefit."
+        },
+        {
+          "claimId": "llm_apis-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy generally fell as reasoning grew, even at equal difficulty. It's a correlation, and newer models declined less."
+        },
+        {
+          "claimId": "llm_apis-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: choosing the reasoning strategy along with the model cut cost by up to 60 percent."
+        },
+        {
+          "claimId": "llm_apis-33",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more effort buys a better answer, contradicted by one 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.pick-from-cheap-tries",
+      "category": "Cost & Model Selection",
+      "action": "Predict when several tries from a small model can replace one answer from a large one",
+      "principle": "Several cheap tries help only when at least one is right, something reliable can pick it, and all the tries together cost less than one expensive answer",
+      "prerequisites": [
+        "A model can give different answers to the same request",
+        "A large model costs more per answer than a small one"
+      ],
+      "misconception": "More tries make a small model better by themselves",
+      "limits": [
+        "The code result used 2024 models and a budget of five tries",
+        "Without unit tests, ranking the small model's outputs fell short of the large model"
+      ],
+      "takeaway": "Before you buy more tries, find out how the good one gets picked and what all the tries cost",
+      "situations": [
+        {
+          "id": "llm_apis.pick-from-cheap-tries.five-tries-or-one",
+          "pattern": "compare-two-options",
+          "description": "The same money buys five small-model tries or one large-model try, and unit tests exist."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.five-legal-summaries",
+          "pattern": "find-the-missing-part",
+          "description": "A best-of-five method that works for code is copied to summaries without the step that selects."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.homework-four-tries",
+          "pattern": "explain-a-saving",
+          "description": "A homework app can ask a small model four times and keep the best answer before using a large one."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.five-tries-cost-more",
+          "pattern": "work-out-the-cost",
+          "description": "Five tries at a quarter of the large model's price are meant to replace one large answer."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.five-identical-mistakes",
+          "pattern": "predict-a-limit",
+          "description": "A small model repeats the same wrong answer on some questions, and a teammate wants to double the tries."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.team-a-and-team-b",
+          "pattern": "compare-two-teams",
+          "description": "The same change to cheap tries works for one team and adds bugs for another with weaker tests."
+        },
+        {
+          "id": "llm_apis.pick-from-cheap-tries.scorer-tuned-for-a-year",
+          "pattern": "question-a-metric",
+          "description": "A team tunes its prompts to the model that picks the best answer, and the customers' result doesn't move."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five tries from a 13B code model with unit tests beat one from a 70B model by up to 15 percent in 2024."
+        },
+        {
+          "claimId": "llm_apis-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: keeping the best of several small-model answers let a router cut cost by up to 60 percent."
+        },
+        {
+          "claimId": "llm_apis-75",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a larger model is always better, contradicted in the same 2024 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.send-less-and-send-later",
+      "category": "Cost & Model Selection",
+      "action": "Cut the cost of a workload by changing what each call carries and when it runs",
+      "principle": "You pay for the tokens you send and for getting the answer now, so repeated text, unneeded text and needless hurry all cost money",
+      "prerequisites": [
+        "Providers charge for the tokens in a request and in a reply",
+        "Some work has a user waiting and some doesn't"
+      ],
+      "misconception": "The price per token of the model is the only thing that sets the bill",
+      "limits": [
+        "The number of items in a call and the complexity of the task change the result",
+        "The savings on offline work come from one large 2026 production study"
+      ],
+      "takeaway": "Look at what each call repeats, what it doesn't need and who is waiting for it before you change the model",
+      "situations": [
+        {
+          "id": "llm_apis.send-less-and-send-later.ten-reviews-per-call",
+          "pattern": "explain-a-saving",
+          "description": "A tagging tool sends ten short reviews in one call instead of one."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.invoice-total-on-page-one",
+          "pattern": "choose-a-cut",
+          "description": "A tool sends 12 pages to a model to read one number that is always on page 1."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.which-job-can-wait",
+          "pattern": "choose-the-job",
+          "description": "A provider offers a lower price for work that can wait up to a day."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.pick-before-sending",
+          "pattern": "find-the-needed-input",
+          "description": "Code has to choose one model for a document before any model has read it."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.half-price-within-a-day",
+          "pattern": "explain-a-price",
+          "description": "A provider sells the same model at half price for answers that may take a day."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.five-long-articles",
+          "pattern": "work-out-the-cost",
+          "description": "Five long articles share very short instructions in a single call."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.reviews-to-contracts",
+          "pattern": "judge-what-transfers",
+          "description": "A number of items per call that suits short reviews is copied to a harder job."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.one-page-old-choices",
+          "pattern": "find-the-interaction",
+          "description": "Input was trimmed to one page, but the choice of model still relies on results from 20 pages."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.missing-refund-clause",
+          "pattern": "locate-the-fix",
+          "description": "A cost-saving filter removes the clause that users ask about."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.nightly-job-to-live-chat",
+          "pattern": "find-the-conflict",
+          "description": "A saving from a nightly job is copied to a chat where questions arrive slowly and users wait."
+        },
+        {
+          "id": "llm_apis.send-less-and-send-later.new-offline-jobs-monthly",
+          "pattern": "set-a-policy",
+          "description": "A company keeps adding work that could wait but pays the full price for it."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2024 study on document processing: choosing the model per request and trimming input cut cost by 40 to 90 percent."
+        },
+        {
+          "claimId": "llm_apis-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 2023, answering several samples in one call cut token and time cost by up to five times."
+        },
+        {
+          "claimId": "llm_apis-123",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Offline work used up to 30 percent of production GPUs in one 2026 study, and serving it for throughput was far cheaper."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.output-length-sets-call-time",
+      "category": "Latency & Streaming",
+      "action": "Predict how long a model call takes from what the model has to write, and compare models under the length limit of the product",
+      "principle": "A model writes one token after another, so the number of tokens it writes usually sets the time of a call more than the number it reads or the size of the model does.",
+      "prerequisites": [
+        "A token is a piece of text, about a word or part of one",
+        "A model produces its reply one token at a time"
+      ],
+      "misconception": "A shorter prompt or a smaller model is what makes a reply finish sooner.",
+      "limits": [
+        "On a busy server the wait in the queue can be larger than the writing time",
+        "The comparison of large and small models comes from one study of vision-language models"
+      ],
+      "takeaway": "Measure tokens written per answer as well as tokens per second, and compare models under the limit the product will use.",
+      "situations": [
+        {
+          "id": "llm_apis.output-length-sets-call-time.long-invoice-short-question",
+          "pattern": "compare-two-requests",
+          "description": "One request reads a lot and writes little, and the other does the reverse."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.egg-question",
+          "pattern": "choose-the-fix",
+          "description": "A recipe app sometimes answers a tiny question with thousands of words."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.fifty-test-questions",
+          "pattern": "small-test-large-launch",
+          "description": "A small test shows only short replies before a large launch."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.photo-question-race",
+          "pattern": "work-out-the-time",
+          "description": "A fast small model writes a long answer and a slow large model writes a short one."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.one-word-spam-check",
+          "pattern": "limit-of-the-result",
+          "description": "A large model that wins on long answers is considered for a task with one-word answers."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.math-app-limit",
+          "pattern": "apply-a-limit",
+          "description": "The better model writes far past the length the app allows."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.chart-break-even",
+          "pattern": "find-the-turning-point",
+          "description": "A small model writes three times as fast as a large one with equal quality."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.museum-kiosk",
+          "pattern": "work-out-the-limit",
+          "description": "A slow device has a fixed time for each reply."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.new-screen-old-choice",
+          "pattern": "conditions-changed",
+          "description": "A model chosen under a tight limit gets much more room."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.twelve-descriptions",
+          "pattern": "explain-the-result",
+          "description": "Twelve short parallel requests beat one long request despite repeated reading."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.four-times-the-reasoning",
+          "pattern": "work-out-the-time",
+          "description": "Hidden reasoning grows fourfold while the visible answer stays the same."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.busy-and-quiet-limits",
+          "pattern": "read-the-numbers",
+          "description": "An app has two length limits and two prompts that each win under one."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.three-model-changes",
+          "pattern": "fix-over-time",
+          "description": "A prompt line that worked on one model is carried through three model changes."
+        },
+        {
+          "id": "llm_apis.output-length-sets-call-time.rule-by-writing-speed",
+          "pattern": "measure-lost-its-meaning",
+          "description": "A rule picks models by writing speed while the answers of one model keep growing."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Time follows generated tokens rather than read tokens, and longer reasoning raises it linearly. A few studies of particular models."
+        },
+        {
+          "claimId": "llm_apis-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A large model with a short answer can finish before a small model with a long one. One 2026 study of vision-language models."
+        },
+        {
+          "claimId": "llm_apis-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ordinary prompts can set off very long replies, and a fixed conciseness reminder shortened the long tail for most of nine models, not for all."
+        },
+        {
+          "claimId": "llm_apis-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best model size and prompt style change under a strict output budget. About 30 models on reasoning datasets in 2025."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.queues-and-long-replies",
+      "category": "Latency & Streaming",
+      "action": "Trace a slow first word to the requests that share the servers, and choose a way to keep a few long replies from holding up the rest",
+      "principle": "Requests share limited servers, so the wait often comes from the line, and a few very long replies can make that line long for everyone.",
+      "prerequisites": [
+        "A server can work on a limited number of requests at a time",
+        "Requests that find the server full wait in a queue"
+      ],
+      "misconception": "The wait for the first word depends on your own prompt and model, so a smaller model always answers sooner.",
+      "limits": [
+        "The serving trace covers one open model family on one public deployment",
+        "The gain from a cap comes from a queueing model checked by simulation"
+      ],
+      "takeaway": "Measure at the busiest hour, look at the longest replies, and keep long work from blocking short work.",
+      "situations": [
+        {
+          "id": "llm_apis.queues-and-long-replies.two-sizes-one-line",
+          "pattern": "add-up-the-wait",
+          "description": "Two models of different size share the same busy server."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.ten-long-replies",
+          "pattern": "who-benefits",
+          "description": "A limit touches 10 replies in 1,000 on a shared server."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.labels-behind-reports",
+          "pattern": "choose-the-information",
+          "description": "One-word labels wait behind long reports in the app's own line."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.placing-the-cap",
+          "pattern": "choose-the-number",
+          "description": "A team picks a length limit for replies with a few extreme cases."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.typical-reply-planning",
+          "pattern": "add-up-the-work",
+          "description": "A capacity plan uses the typical reply although two replies are huge."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.morning-and-afternoon",
+          "pattern": "trace-the-cause",
+          "description": "The same prompts wait much longer for a first word in the afternoon."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.japan-plan-and-contract",
+          "pattern": "apply-the-rule",
+          "description": "A rule sorts by prompt length and meets a short prompt with a long answer."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.median-and-mean",
+          "pattern": "read-the-numbers",
+          "description": "The middle wait is 2 seconds and the average is 9."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.forty-reports-one-shopper",
+          "pattern": "where-to-act",
+          "description": "An app floods a provider with long jobs and then a short one waits."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.same-three-facts",
+          "pattern": "choose-the-information",
+          "description": "Requests that look the same at arrival get very different replies."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.average-length-load-test",
+          "pattern": "find-what-the-test-misses",
+          "description": "A load test with equal replies passes and real traffic causes a line."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.cut-contracts",
+          "pattern": "side-effect-of-the-fix",
+          "description": "Users retry replies that a length limit cut off."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.two-server-groups",
+          "pattern": "predict-the-design",
+          "description": "A design sorts requests by facts that don't separate short from long replies."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.marks-for-nothing",
+          "pattern": "hidden-safeguard",
+          "description": "A teammate wants to remove a rule because the problem it prevents isn't visible."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.two-hosting-offers",
+          "pattern": "choose-the-information",
+          "description": "Two hosts advertise speeds measured on empty servers."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.one-percent-more-requests",
+          "pattern": "measure-lost-its-meaning",
+          "description": "A plan counts requests while a new feature adds a few huge ones."
+        },
+        {
+          "id": "llm_apis.queues-and-long-replies.reports-that-can-wait",
+          "pattern": "choose-the-fix",
+          "description": "Reports that nobody needs today hold up a live chat on shared servers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Queuing often drove time to first token, and 8B and 70B models felt nearly the same. One public deployment."
+        },
+        {
+          "claimId": "llm_apis-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "What is visible at arrival predicts output length poorly. The same trace."
+        },
+        {
+          "claimId": "llm_apis-81",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that a smaller model always responds faster, contradicted by the trace."
+        },
+        {
+          "claimId": "llm_apis-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Capping a very small share of requests cut queueing delay for all. One 2024 queueing model with simulation."
+        },
+        {
+          "claimId": "llm_apis-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Output length is heavy-tailed, so a few long replies dominate the wait. Serving data and a queueing study."
+        },
+        {
+          "claimId": "llm_apis-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A coarse size estimate is enough for client-side scheduling. One controlled evaluation in 2026."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.how-a-wait-feels",
+      "category": "Latency & Streaming",
+      "action": "Separate how long a wait is from how it feels and from how people judge the answer",
+      "principle": "The measured wait, the feeling of the wait and the opinion of the answer are three different things, and a change can move one without the others.",
+      "prerequisites": [
+        "Users can rate an answer and a wait separately"
+      ],
+      "misconception": "Every second saved makes people equally happier with the wait and with the answer.",
+      "limits": [
+        "The result on answer ratings comes from one experiment on knowledge tasks",
+        "Long waits sometimes turned into frustration or doubt",
+        "The shape of the satisfaction curve comes from one emulated interface"
+      ],
+      "takeaway": "Decide which of the three you want to change, then measure that one.",
+      "situations": [
+        {
+          "id": "llm_apis.how-a-wait-feels.same-saved-answers",
+          "pattern": "compare-two-groups",
+          "description": "Two groups rate identical answers after different waits."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.study-helper-counts",
+          "pattern": "find-the-gap-in-the-proof",
+          "description": "A colleague reads user opinion from message counts after a change in the wait."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.blank-order-search",
+          "pattern": "choose-the-fix",
+          "description": "A support agent leaves the window empty while it searches for an order."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.translation-app-curve",
+          "pattern": "read-the-numbers",
+          "description": "Ratings of the wait are flat between 2 and 4 seconds and fall by 8."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.homework-model-comparison",
+          "pattern": "fix-the-comparison",
+          "description": "Two models are scored for quality while they start after different waits."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.policy-message-thanks",
+          "pattern": "separate-two-measures",
+          "description": "Ratings of the wait rise after a status message while the logged time stays the same."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.balance-and-mortgage",
+          "pattern": "read-the-numbers",
+          "description": "The same 12-second wait is rated well for a page and badly for a line."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.partner-software-calls",
+          "pattern": "side-effect-of-the-fix",
+          "description": "A message fixed the feeling of a wait, and then software became a user."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.usefulness-bonus",
+          "pattern": "incentive-over-time",
+          "description": "A bonus for ratings rewards a team for adding a delay."
+        },
+        {
+          "id": "llm_apis.how-a-wait-feels.six-teams-one-number",
+          "pattern": "result-carried-too-far",
+          "description": "Six products rank projects by a value per second measured in one chat."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Answers after 2 seconds were rated less thoughtful and useful than after 9 or 20, with no change in behavior. One 2026 experiment."
+        },
+        {
+          "claimId": "llm_apis-26",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that faster always means better rated, contradicted by the same experiment."
+        },
+        {
+          "claimId": "llm_apis-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Satisfaction with the wait depends on latency and response length in non-linear ways. 2,189 ratings in an emulated interface."
+        },
+        {
+          "claimId": "llm_apis-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Visible feedback reduces the felt wait and its harm to satisfaction. Three studies of chatbots and agents."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.what-the-reader-sees",
+      "category": "Latency & Streaming",
+      "action": "Judge a streamed reply by what appears on the reader's screen and when, and spot a speed figure that misses it",
+      "principle": "A speed figure describes the point where it's measured, and the reader only experiences useful words arriving on the screen at a pace they can follow.",
+      "prerequisites": [
+        "Streaming shows a reply piece by piece while the model still writes it",
+        "Network data travels in packets, and some can get lost"
+      ],
+      "misconception": "If the server sends the first token quickly and scores well on its targets, the reader has a good experience.",
+      "limits": [
+        "The packet result was measured on three chat products in 2024, with the fix tested in simulation",
+        "The pacing result comes from 24 participants on programming tasks"
+      ],
+      "takeaway": "Measure on the reader's device, count every request, and start the clock at the words people can use.",
+      "situations": [
+        {
+          "id": "llm_apis.what-the-reader-sees.rush-hour-report",
+          "pattern": "find-what-the-figure-hides",
+          "description": "A server drops requests in a rush and its speed figure goes up."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.train-paragraph",
+          "pattern": "trace-the-cause",
+          "description": "Text freezes and jumps on a phone although the server sent it evenly."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.coding-tutor-scrolling",
+          "pattern": "choose-the-fix",
+          "description": "A tutor streams text far faster than learners can read it."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.one-second-restart-rule",
+          "pattern": "side-effect-of-the-fix",
+          "description": "An app restarts a reply sooner than a normal network stall would end."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.one-second-reserve",
+          "pattern": "limit-of-the-fix",
+          "description": "A small text reserve meets a longer network gap."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.evenly-released-words",
+          "pattern": "find-what-the-figure-hides",
+          "description": "A server meets a target on gaps by holding words back."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.old-phone-story",
+          "pattern": "limit-of-the-fix",
+          "description": "A speed limit on text meets a model that writes more slowly than the limit."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.hidden-reasoning-streaming",
+          "pattern": "limit-of-the-fix",
+          "description": "Streaming is switched on for a model that reasons out of sight first."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.pause-with-words-left",
+          "pattern": "compare-figure-and-experience",
+          "description": "A monitor reports a pause that the reader can't notice."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.language-course-two-years",
+          "pattern": "design-over-time",
+          "description": "A fixed pace for beginners stops fitting learners who stay for years."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.dashboard-after-the-switch",
+          "pattern": "measure-lost-its-meaning",
+          "description": "A dashboard keeps its number while a new model hides its first tokens."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.parcel-question-policy",
+          "pattern": "policy-for-all-cases",
+          "description": "A company-wide setting makes easy questions wait for reasoning they don't need."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.three-year-hosting-contract",
+          "pattern": "choose-the-measure",
+          "description": "A supplier is paid by one speed measure and controls the scheduling."
+        },
+        {
+          "id": "llm_apis.what-the-reader-sees.three-years-of-phones",
+          "pattern": "measure-lost-its-meaning",
+          "description": "Users move to phone networks while the dashboard measures only the server."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One lost packet blocks later tokens that already arrived. A 2024 measurement of ChatGPT, Claude and Bard."
+        },
+        {
+          "claimId": "llm_apis-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Delaying tokens can raise target attainment and abandoning requests can raise throughput. One 2024 analysis."
+        },
+        {
+          "claimId": "llm_apis-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pacing text to the reader reduced frustration on programming tasks. One study with 24 participants."
+        },
+        {
+          "claimId": "llm_apis-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning before the answer is the main delay before usable content. One 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.overlapping-the-work",
+      "category": "Latency & Streaming",
+      "action": "Decide which steps of a task can overlap and which have to wait for a complete input",
+      "principle": "Overlapping steps removes idle waiting, and it only works for a step that already has the input it needs.",
+      "prerequisites": [
+        "A model can call a tool, which is a function that the app runs for it",
+        "A pipeline passes the output of one step to the next"
+      ],
+      "misconception": "Starting every step as early as possible always makes the task faster.",
+      "limits": [
+        "The savings come from single studies on particular benchmarks",
+        "A step that needs the whole input gains little from a partial one"
+      ],
+      "takeaway": "Draw which step needs which input, overlap the independent ones, and hold the actions that can't be taken back.",
+      "situations": [
+        {
+          "id": "llm_apis.overlapping-the-work.flights-and-packing-tips",
+          "pattern": "reorder-the-steps",
+          "description": "An assistant sits idle during a search although it has other work."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.friendly-news-summary",
+          "pattern": "reorder-the-steps",
+          "description": "A second model waits for a complete draft it could rewrite in pieces."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.traffic-and-weather",
+          "pattern": "work-out-the-time",
+          "description": "Two independent look-ups feed one written plan."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.voice-train-lookup",
+          "pattern": "choose-the-moment",
+          "description": "A voice app decides when to start a look-up during speech."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.hotel-assistant-saving",
+          "pattern": "find-what-changed",
+          "description": "A task gets faster although the text and the calls stay the same."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.guess-before-the-end",
+          "pattern": "which-one-qualifies",
+          "description": "An assistant runs tools on a guess and may have to throw the result away."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.seventy-right-guesses",
+          "pattern": "work-out-the-time",
+          "description": "The time saved by right guesses is weighed against the time lost by wrong ones."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.guest-review-chain",
+          "pattern": "which-one-is-the-exception",
+          "description": "One step of a chain needs all of the input before it can answer."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.name-number-orders",
+          "pattern": "limit-of-the-fix",
+          "description": "Each step of a task needs the result of the step before it."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.corrected-market-figures",
+          "pattern": "side-effect-of-the-fix",
+          "description": "A chain starts to show text based on a draft that may still change."
+        },
+        {
+          "id": "llm_apis.overlapping-the-work.chain-that-keeps-growing",
+          "pattern": "design-over-time",
+          "description": "A chain of models gains steps, and the connection between them sets the wait."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Streaming partial output between models cut time to first token by up to 93 percent with quality kept. One 2025 study."
+        },
+        {
+          "claimId": "llm_apis-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generating while function calls run cut completion time by 1.6 to 5.4 times. One 2024 study."
+        },
+        {
+          "claimId": "llm_apis-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Calling a tool before the instruction is complete risks missing arguments and the wrong tool. One 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.share-a-limited-quota",
+      "category": "Failures & Maintenance",
+      "action": "Predict when calls to a rate-limited model get refused and what a retry adds",
+      "principle": "A rate limit applies to everything the account sends in a period, so timing and retries matter as much as the average number of calls",
+      "prerequisites": [
+        "A provider can refuse calls above a set rate"
+      ],
+      "misconception": "Each program can handle refusals alone by waiting and trying again",
+      "limits": [
+        "Better retry timing doesn't raise the quota, so demand above it still has to wait"
+      ],
+      "takeaway": "Add up what every program on the account sends, and coordinate the calls and the retries in one place",
+      "situations": [
+        {
+          "id": "llm_apis.share-a-limited-quota.ten-bookings-at-once",
+          "pattern": "multiply-calls-per-task",
+          "description": "Ten customers start a task of 12 calls in one minute on an account that allows 60."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.eleven-agents-start-together",
+          "pattern": "average-against-burst",
+          "description": "Eleven agents send most of their calls in the first minute and stay far below the limit afterwards."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.eighty-workers-backoff",
+          "pattern": "local-rule-shared-resource",
+          "description": "Eighty workers that share one limit each double their own wait after a refusal."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.lunch-hour-refusals",
+          "pattern": "rule-out-by-timing",
+          "description": "A bot gets refusals only at its busiest hour while the provider serves everyone else."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.service-in-between",
+          "pattern": "trace-what-the-caller-sees",
+          "description": "A service between an agent and a provider waits and resends refused calls."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.three-more-tries",
+          "pattern": "count-the-retries",
+          "description": "Workers retry inside a minute whose calls are already used up."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.long-invoices",
+          "pattern": "two-limits-one-binds",
+          "description": "A few long calls stay below the call limit and go over the token limit."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.ten-second-rule",
+          "pattern": "old-rule-new-workload",
+          "description": "A retry rule made for a fast lookup is applied to a slow model call."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.ninety-jobs-a-minute",
+          "pattern": "errors-gone-queue-grows",
+          "description": "Well-timed retries remove the refusals while more jobs arrive than the limit allows."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.two-local-services",
+          "pattern": "local-control-shared-limit",
+          "description": "Two copies of a call-spacing service each allow the full limit of one shared account."
+        },
+        {
+          "id": "llm_apis.share-a-limited-quota.six-teams-push",
+          "pattern": "local-gain-global-loss",
+          "description": "One team gains from faster retries at a full shared limit, and five teams copy it."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-41",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Rate limiting was the most damaging injected fault for tool-using agents on Gemini 2.0 Flash and GPT-4o in 2026. One gateway study adds the retry problem. The arithmetic of the situations is our own."
+        },
+        {
+          "claimId": "llm_apis-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study with 5 to 50 coding agents on shared endpoints. A coordinating proxy cut failures, and transparent retry mattered most."
+        },
+        {
+          "claimId": "llm_apis-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 emulation with up to 100 clients, on HTTP APIs in general."
+        },
+        {
+          "claimId": "llm_apis-100",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that plain exponential backoff is enough for a shared limit."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.recover-without-loss-or-repeats",
+      "category": "Failures & Maintenance",
+      "action": "Choose what to send and what to check when a call times out or moves to another provider",
+      "principle": "A failed reply doesn't undo the work already done, and a new provider knows only what you send it",
+      "prerequisites": [
+        "A call can time out",
+        "A chat app can send earlier messages with each call"
+      ],
+      "misconception": "A timeout means nothing happened, and a switch to a second provider carries the conversation along",
+      "limits": [
+        "Checks and keys reduce duplicates, but the tool has to support them",
+        "A forwarded history must fit in the second model"
+      ],
+      "takeaway": "Check before you repeat an action, and send the history when you switch provider",
+      "situations": [
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.two-tables-reserved",
+          "pattern": "what-does-the-signal-prove",
+          "description": "A booking request times out after it was carried out, and the repeat books a second table."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.refund-without-reply",
+          "pattern": "which-source-knows",
+          "description": "A refund request gets no reply, and the assistant needs evidence before it repeats it."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.the-second-what",
+          "pattern": "diagnose-from-the-reply",
+          "description": "A backup provider receives a message that only makes sense with the chat before it."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.crowd-at-the-backup",
+          "pattern": "synchronized-retries",
+          "description": "Thousands of refused chats retry against a backup provider after the same fixed wait."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.backup-too-small",
+          "pattern": "fix-meets-second-limit",
+          "description": "The full history is forwarded to a backup model that takes less text than the main one."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.second-mug",
+          "pattern": "protection-blocks-valid-action",
+          "description": "A key made of customer and amount is the same for two separate returns."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.uptime-but-customers-leave",
+          "pattern": "metric-misses-user-harm",
+          "description": "A dashboard shows full uptime while customers leave after each switch of provider."
+        },
+        {
+          "id": "llm_apis.recover-without-loss-or-repeats.forty-tools-one-rule",
+          "pattern": "platform-rule-needs-declaration",
+          "description": "A platform wants to repeat every timed-out tool call, although some tools change things."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "750 failover events in 2026. Forwarded history kept 99.2 percent, and a stateless switch kept almost none."
+        },
+        {
+          "claimId": "llm_apis-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2026 simulated environment with injected failures. Checking first and idempotency keys reduced duplicates."
+        },
+        {
+          "claimId": "llm_apis-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a timed-out call failed and is safe to repeat."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.locate-the-failing-layer",
+      "category": "Failures & Maintenance",
+      "action": "Use evidence from outside a layer to find where and when an integration fails",
+      "principle": "A model call passes through settings, libraries, logins, gateways and servers, and each of them can fail while the model is fine",
+      "prerequisites": [
+        "A call to a model passes through several pieces of software"
+      ],
+      "misconception": "A bad result means a bad model, and a success status means a good result",
+      "limits": [
+        "The shares of each cause come from particular tools and ecosystems, so your own shares will differ"
+      ],
+      "takeaway": "Check the content of replies, trace requests through each layer, and compare like with like",
+      "situations": [
+        {
+          "id": "llm_apis.locate-the-failing-layer.recipe-job-day",
+          "pattern": "choose-time-from-log",
+          "description": "A log shows most outages on weekdays, and a flexible job needs a day."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.two-client-libraries",
+          "pattern": "same-call-different-client",
+          "description": "Two apps differ only in their client library and react differently to a dropped call."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.repeating-line",
+          "pattern": "same-model-two-hosts",
+          "description": "An open model fails on a private server and works on a hosting service with the same prompt and settings."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.laptop-and-server",
+          "pattern": "find-the-one-difference",
+          "description": "The same call works under a personal login and is refused under the app's account."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.stops-at-150-words",
+          "pattern": "what-stays-the-same",
+          "description": "Replies stop at the same length for every topic and for two models."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.twenty-chats-crash",
+          "pattern": "fix-aimed-at-wrong-layer",
+          "description": "A server runs out of memory, and a colleague proposes a smarter model of the same size."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.often-or-long",
+          "pattern": "frequency-against-duration",
+          "description": "One provider has many short outages and the other a few long ones, and a job retries for 30 minutes."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.half-summaries",
+          "pattern": "what-the-metric-sees",
+          "description": "A dashboard counts status codes while readers get summaries that stop halfway."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.own-two-servers",
+          "pattern": "risk-moves-elsewhere",
+          "description": "A team without experience wants to self-host a model to escape a provider's outages."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.cheap-large-model",
+          "pattern": "independent-evidence",
+          "description": "A reseller may answer with a smaller model than the one it sells."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.same-file-new-software",
+          "pattern": "wrong-trigger",
+          "description": "A test rule watches the model file and ignores an update of the software that runs it."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.half-price-gateway",
+          "pattern": "announced-against-measured",
+          "description": "A gateway advertises half the price, and a team wants to know its real costs."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.bugs-against-tests",
+          "pattern": "tests-against-failure-causes",
+          "description": "All tests check answers, while the largest group of bugs comes from the integration."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.switched-on-thursday",
+          "pattern": "confounded-before-after",
+          "description": "Two providers are compared on different days of one week."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.year-of-reports",
+          "pattern": "evidence-from-the-accused",
+          "description": "A team wants to prove that a gateway cheated and has only that gateway's reports."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.main-and-backup-afternoons",
+          "pattern": "independence-assumption",
+          "description": "A plan multiplies two outage rates although both providers fail at the same times of the week."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.four-normal-charts",
+          "pattern": "fault-between-owners",
+          "description": "Slow requests pass through parts of four teams, and every team's chart looks normal."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.api-error-label",
+          "pattern": "symptom-label-misroutes",
+          "description": "Tickets are labeled by the message that users see, and all of them are blamed on the provider."
+        },
+        {
+          "id": "llm_apis.locate-the-failing-layer.second-gateway-trial",
+          "pattern": "choose-the-informative-trial",
+          "description": "After a good first trial, a second app has to show gateway problems that the first couldn't."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-45",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ten commercial gateways measured in 2026, and a five-entry failure catalog."
+        },
+        {
+          "claimId": "llm_apis-46",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Weekly and monthly patterns in incidents of eight services up to 2024. Providers will have changed since."
+        },
+        {
+          "claimId": "llm_apis-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study of about 3,800 public bug reports for three coding tools."
+        },
+        {
+          "claimId": "llm_apis-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "705 user-reported failures in three open-model ecosystems in 2026."
+        },
+        {
+          "claimId": "llm_apis-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study of services behind an enterprise gateway."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.plan-for-model-retirement",
+      "category": "Failures & Maintenance",
+      "action": "Plan the move off a retiring model from its shutdown date and from what depends on it",
+      "principle": "A hosted model has an end date that your code doesn't show, and the size of the code change says little about the rest of the move",
+      "prerequisites": [
+        "A provider can shut down a model"
+      ],
+      "misconception": "A model name kept in one place is enough to be ready for a retirement",
+      "limits": [
+        "Lines of code are only one part of the effort",
+        "The study covers public GitHub projects"
+      ],
+      "takeaway": "Record each model with its shutdown date and an owner, and start with the slowest step",
+      "situations": [
+        {
+          "id": "llm_apis.plan-for-model-retirement.lost-notice-email",
+          "pattern": "predict-first-signal",
+          "description": "A shutdown notice reaches only a former colleague, and the app names the model in its code."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.recipe-and-invoice-apps",
+          "pattern": "compare-two-migrations",
+          "description": "One app only sends a prompt, and the other uses a model trained further on company data."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.same-or-other-provider",
+          "pattern": "what-does-the-choice-save",
+          "description": "A retiring model can be replaced within the same provider or at another one."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.eight-thousand-emails",
+          "pattern": "what-survives-the-switch",
+          "description": "A model trained further on labeled emails is retired and can't be downloaded."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.six-line-change",
+          "pattern": "small-diff-large-effect",
+          "description": "A model is replaced with a change of 6 lines, and a colleague wants to skip the check."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.one-shared-module",
+          "pattern": "what-the-design-leaves-open",
+          "description": "A module holds the model name in one place, and a colleague wants to ignore shutdown notices."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.fifteen-week-switch",
+          "pattern": "slowest-step-against-deadline",
+          "description": "Three steps in a row take longer than the provider's notice."
+        },
+        {
+          "id": "llm_apis.plan-for-model-retirement.thirty-apps-one-notice",
+          "pattern": "nobody-owns-the-date",
+          "description": "Every team got a shutdown notice, and nobody knew whose apps were affected."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "5,139 commits from 2024 to 2026. Most moves came after the shutdown, and longer notice went with fewer late ones."
+        },
+        {
+          "claimId": "llm_apis-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A median of 6 added lines in prompt-only apps and nearly 700 in fine-tuned ones. Few moves changed provider."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.compare-models-reply-by-reply",
+      "category": "Failures & Maintenance",
+      "action": "Compare two models on the same inputs, one reply at a time, before and after an upgrade",
+      "principle": "A better average can hide replies that got worse, so you have to look at the individual changes",
+      "prerequisites": [
+        "A test set gives each model a score"
+      ],
+      "misconception": "A higher score means nothing got worse",
+      "limits": [
+        "A comparison only finds the kinds of error it checks for",
+        "A model can differ from itself between two runs"
+      ],
+      "takeaway": "Keep the inputs and replies, look at the ones that changed, and know how much changes without a switch",
+      "situations": [
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.mia-reads-the-differences",
+          "pattern": "compare-two-methods",
+          "description": "One developer reads new replies freely, and another reads only the pairs that differ."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.two-totals",
+          "pattern": "what-totals-allow",
+          "description": "Two models have a total score on the same 1,000 questions, and nothing else is known."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.sixty-flagged-pairs",
+          "pattern": "flag-is-not-verdict",
+          "description": "A tool flags pairs of replies that differ, and a colleague counts them as errors."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.allergy-questions",
+          "pattern": "split-by-strength",
+          "description": "A new model has a better total and a worse result on one small group of questions."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.right-amount-rude-tone",
+          "pattern": "blind-spot-of-a-check",
+          "description": "A script compares amounts for two models, and the tone of the replies changes unnoticed."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.old-model-twice",
+          "pattern": "baseline-before-blame",
+          "description": "Two runs of the same model differ almost as often as the old and the new model."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.pension-users",
+          "pattern": "losses-pile-up-over-upgrades",
+          "description": "Three upgrades raise the average while one group of users loses each time."
+        },
+        {
+          "id": "llm_apis.compare-models-reply-by-reply.no-lost-answers-rule",
+          "pattern": "strict-gate-over-time",
+          "description": "A team lets a new model go live only if it loses none of the questions that the current model gets right."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three GPT-5.4 to GPT-5.6 upgrades in 2026: up to 7.3 points of gain, and up to 8.3 percent of items reliably worse."
+        },
+        {
+          "claimId": "llm_apis-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2024 study: developers with a regression tool found twice as many errors in the same time."
+        }
+      ]
+    },
+    {
+      "id": "llm_apis.record-what-the-integration-depends-on",
+      "category": "Failures & Maintenance",
+      "action": "Record prompt changes, known shortcuts and solved problems so that a later reader can use them",
+      "principle": "Prompts and API settings change what the product does, and nobody can recover the reasons from the text alone",
+      "prerequisites": [
+        "A commit has a message",
+        "Developers leave comments about work to do later"
+      ],
+      "misconception": "A prompt is only text, so its changes and shortcuts need no record",
+      "limits": [
+        "Counts of comments or open questions show what people wrote, not why",
+        "A record helps only when it holds the cause"
+      ],
+      "takeaway": "Write down what changed, why, and how a problem was solved, where the next person will look",
+      "situations": [
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.sams-update-commit",
+          "pattern": "what-the-record-lacks",
+          "description": "A prompt change that made replies worse has a commit message with no information."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.date-picker-commit",
+          "pattern": "what-a-reader-will-conclude",
+          "description": "A prompt change is hidden in a commit about something else, and a colleague reads the titles."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.twelve-open-threads",
+          "pattern": "what-does-silence-prove",
+          "description": "A search for an error finds many threads and no accepted answer."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.four-prompt-copies",
+          "pattern": "find-the-later-cost",
+          "description": "A prompt marked as temporary lives on in four working features."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.french-or-english",
+          "pattern": "two-rules-collide",
+          "description": "A new line in a long prompt contradicts an old one, and nobody notices."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.manager-blames-docs",
+          "pattern": "count-without-cause",
+          "description": "A manager picks one cause for a difference between two forum counts."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.provider-a-or-b",
+          "pattern": "total-against-rate",
+          "description": "One provider has more shortcut comments in total, and the other has more for each file."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.admin-page-prompt",
+          "pattern": "missing-version",
+          "description": "A prompt is edited outside the code history, on a page that keeps only the newest text."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.empty-reply-post",
+          "pattern": "what-others-need-to-repeat-it",
+          "description": "A forum post has the prompt and the time, and nobody can repeat the fault."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.solved-three-times",
+          "pattern": "lost-team-knowledge",
+          "description": "Three developers solve the same error months apart, and nobody writes down how."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.comments-block-release",
+          "pattern": "metric-becomes-target",
+          "description": "A rule punishes comments about shortcuts, and the comments vanish without any work on the code."
+        },
+        {
+          "id": "llm_apis.record-what-the-integration-depends-on.one-week-for-cleanup",
+          "pattern": "prioritize-by-frequency",
+          "description": "Four shortcuts cost the same to fix and slow down changes that happen at different rates."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_apis-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "1,262 prompt changes in 243 repositories, 2024. 21.9 percent were documented in the commit message."
+        },
+        {
+          "claimId": "llm_apis-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "79.03 percent of LLM questions on Stack Overflow had no accepted resolution in a 2024 study."
+        },
+        {
+          "claimId": "llm_apis-48",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study of 93,142 Python files. Prompt configuration was the leading source of admitted debt."
+        }
+      ]
+    }
+  ]
+}
