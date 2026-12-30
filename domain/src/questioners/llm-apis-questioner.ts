@@ -14,6 +14,6 @@ export class LLMApisQuestioner extends TieredQuestioner {
             medium:  'The category is Building on LLM APIs (Mid-level LLM Integrator)',
             hard:    'The category is Building on LLM APIs (Senior LLM Integrator)',
             extreme: 'The category is Building on LLM APIs (Staff LLM Integrator)'
-        });
+        }, 'llm_apis');
     }
 }

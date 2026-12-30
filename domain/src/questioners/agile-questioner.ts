@@ -14,6 +14,6 @@ export class AgileQuestioner extends TieredQuestioner {
             medium:  'The category is Agile & Team Practices (Scrum Master)',
             hard:    'The category is Agile & Team Practices (Agile Coach)',
             extreme: 'The category is Agile & Team Practices (Enterprise Coach)'
-        });
+        }, 'agile');
     }
 }

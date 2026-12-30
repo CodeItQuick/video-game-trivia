@@ -19,6 +19,6 @@ export class SoftwareTestingQuestioner extends TieredQuestioner {
             medium:  'The category is Software Testing (QA Engineer)',
             hard:    'The category is Software Testing (Senior Tester)',
             extreme: 'The category is Software Testing (Staff Tester)'
-        });
+        }, 'software_testing');
     }
 }

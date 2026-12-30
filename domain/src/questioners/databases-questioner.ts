@@ -14,6 +14,6 @@ export class DatabasesQuestioner extends TieredQuestioner {
             medium:  'The category is Databases & SQL (Backend Engineer)',
             hard:    'The category is Databases & SQL (Database Engineer)',
             extreme: 'The category is Databases & SQL (Principal Data Engineer)'
-        });
+        }, 'databases');
     }
 }

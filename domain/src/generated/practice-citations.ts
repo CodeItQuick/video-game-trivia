@@ -69,38 +69,48 @@ export type PracticeCitation = {
 // The generator fails if a ledger reference no longer resolves, which is what
 // keeps this honest when a stem is reworded.
 //
-// A stem that two areas share takes the citations of the later area. The keys
-// are sorted by stem, because gradedClaims() keeps the last citation it meets
-// for each claim id.
-const entriesByStem = Object.entries({
-    ...software_testing,
-    ...security,
-    ...system_design,
-    ...agile,
-    ...devops,
-    ...code_quality,
-    ...frontend,
-    ...observability,
-    ...databases,
-    ...llm_fundamentals,
-    ...ai_workflow,
-    ...prompting,
-    ...context_retrieval,
-    ...llm_evaluation,
-    ...llm_apis,
-    ...ai_code_review,
-    ...ai_governance,
-    ...agentic_coding,
-    ...ai_security,
-    ...vibe_coding,
-    ...agent_specs,
-    ...systems_integration,
-    ...customer_discovery,
-    ...solution_scoping,
-    ...pilot_delivery,
-    ...api_design,
-    ...concurrency,
-});
+// A stem that two areas share holds the citations of both, so a reader takes
+// the ones of its own area. QUIZ-247. The keys are sorted by stem, because
+// gradedClaims() keeps the last citation it meets for each claim id.
+const citationsPerArea = [
+    software_testing,
+    security,
+    system_design,
+    agile,
+    devops,
+    code_quality,
+    frontend,
+    observability,
+    databases,
+    llm_fundamentals,
+    ai_workflow,
+    prompting,
+    context_retrieval,
+    llm_evaluation,
+    llm_apis,
+    ai_code_review,
+    ai_governance,
+    agentic_coding,
+    ai_security,
+    vibe_coding,
+    agent_specs,
+    systems_integration,
+    customer_discovery,
+    solution_scoping,
+    pilot_delivery,
+    api_design,
+    concurrency,
+];
+const mergedByStem = new Map<string, PracticeCitation[]>();
+for (const areaCitations of citationsPerArea) {
+    const areaEntries = Object.entries(areaCitations);
+    for (const [stem, stemCitations] of areaEntries) {
+        const earlierCitations = mergedByStem.get(stem) ?? [];
+        const allCitations = [...earlierCitations, ...stemCitations];
+        mergedByStem.set(stem, allCitations);
+    }
+}
+const entriesByStem = [...mergedByStem];
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);
     return order;

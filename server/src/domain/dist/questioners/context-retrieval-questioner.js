@@ -18,7 +18,7 @@ class ContextRetrievalQuestioner extends tiered_questioner_js_1.TieredQuestioner
             medium: 'The category is Context & Retrieval (Mid-level Retrieval Engineer)',
             hard: 'The category is Context & Retrieval (Senior Retrieval Engineer)',
             extreme: 'The category is Context & Retrieval (Staff Retrieval Engineer)'
-        });
+        }, 'context_retrieval');
     }
 }
 exports.ContextRetrievalQuestioner = ContextRetrievalQuestioner;

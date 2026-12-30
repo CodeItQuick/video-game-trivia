@@ -14,6 +14,6 @@ export class PromptingQuestioner extends TieredQuestioner {
             medium:  'The category is Prompting (Mid-level Prompt Writer)',
             hard:    'The category is Prompting (Senior Prompt Writer)',
             extreme: 'The category is Prompting (Staff Prompt Writer)'
-        });
+        }, 'prompting');
     }
 }

@@ -14,6 +14,6 @@ export class AISecurityQuestioner extends TieredQuestioner {
             medium:  'The category is AI Security (Mid-level AI Security Engineer)',
             hard:    'The category is AI Security (Senior AI Security Engineer)',
             extreme: 'The category is AI Security (Staff AI Security Engineer)'
-        });
+        }, 'ai_security');
     }
 }

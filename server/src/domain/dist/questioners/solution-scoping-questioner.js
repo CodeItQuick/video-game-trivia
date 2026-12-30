@@ -18,7 +18,7 @@ class SolutionScopingQuestioner extends tiered_questioner_js_1.TieredQuestioner 
             medium: 'The category is Solution Scoping (Mid-level Scoping Engineer)',
             hard: 'The category is Solution Scoping (Senior Scoping Engineer)',
             extreme: 'The category is Solution Scoping (Staff Scoping Engineer)'
-        });
+        }, 'solution_scoping');
     }
 }
 exports.SolutionScopingQuestioner = SolutionScopingQuestioner;

@@ -24,7 +24,7 @@ class CodeQualityQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Code Quality (Clean Coder)',
             hard: 'The category is Code Quality (Software Craftsperson)',
             extreme: 'The category is Code Quality (Principal Engineer)'
-        });
+        }, 'code_quality');
     }
 }
 exports.CodeQualityQuestioner = CodeQualityQuestioner;

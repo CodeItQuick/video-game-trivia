@@ -14,6 +14,6 @@ export class AICodeReviewQuestioner extends TieredQuestioner {
             medium:  'The category is Reviewing AI-Generated Code (Mid-level AI Code Reviewer)',
             hard:    'The category is Reviewing AI-Generated Code (Senior AI Code Reviewer)',
             extreme: 'The category is Reviewing AI-Generated Code (Staff AI Code Reviewer)'
-        });
+        }, 'ai_code_review');
     }
 }

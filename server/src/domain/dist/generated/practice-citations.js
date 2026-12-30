@@ -38,38 +38,48 @@ const concurrency_js_1 = require("./citations/concurrency.js");
 // The generator fails if a ledger reference no longer resolves, which is what
 // keeps this honest when a stem is reworded.
 //
-// A stem that two areas share takes the citations of the later area. The keys
-// are sorted by stem, because gradedClaims() keeps the last citation it meets
-// for each claim id.
-const entriesByStem = Object.entries({
-    ...software_testing_js_1.citations,
-    ...security_js_1.citations,
-    ...system_design_js_1.citations,
-    ...agile_js_1.citations,
-    ...devops_js_1.citations,
-    ...code_quality_js_1.citations,
-    ...frontend_js_1.citations,
-    ...observability_js_1.citations,
-    ...databases_js_1.citations,
-    ...llm_fundamentals_js_1.citations,
-    ...ai_workflow_js_1.citations,
-    ...prompting_js_1.citations,
-    ...context_retrieval_js_1.citations,
-    ...llm_evaluation_js_1.citations,
-    ...llm_apis_js_1.citations,
-    ...ai_code_review_js_1.citations,
-    ...ai_governance_js_1.citations,
-    ...agentic_coding_js_1.citations,
-    ...ai_security_js_1.citations,
-    ...vibe_coding_js_1.citations,
-    ...agent_specs_js_1.citations,
-    ...systems_integration_js_1.citations,
-    ...customer_discovery_js_1.citations,
-    ...solution_scoping_js_1.citations,
-    ...pilot_delivery_js_1.citations,
-    ...api_design_js_1.citations,
-    ...concurrency_js_1.citations,
-});
+// A stem that two areas share holds the citations of both, so a reader takes
+// the ones of its own area. QUIZ-247. The keys are sorted by stem, because
+// gradedClaims() keeps the last citation it meets for each claim id.
+const citationsPerArea = [
+    software_testing_js_1.citations,
+    security_js_1.citations,
+    system_design_js_1.citations,
+    agile_js_1.citations,
+    devops_js_1.citations,
+    code_quality_js_1.citations,
+    frontend_js_1.citations,
+    observability_js_1.citations,
+    databases_js_1.citations,
+    llm_fundamentals_js_1.citations,
+    ai_workflow_js_1.citations,
+    prompting_js_1.citations,
+    context_retrieval_js_1.citations,
+    llm_evaluation_js_1.citations,
+    llm_apis_js_1.citations,
+    ai_code_review_js_1.citations,
+    ai_governance_js_1.citations,
+    agentic_coding_js_1.citations,
+    ai_security_js_1.citations,
+    vibe_coding_js_1.citations,
+    agent_specs_js_1.citations,
+    systems_integration_js_1.citations,
+    customer_discovery_js_1.citations,
+    solution_scoping_js_1.citations,
+    pilot_delivery_js_1.citations,
+    api_design_js_1.citations,
+    concurrency_js_1.citations,
+];
+const mergedByStem = new Map();
+for (const areaCitations of citationsPerArea) {
+    const areaEntries = Object.entries(areaCitations);
+    for (const [stem, stemCitations] of areaEntries) {
+        const earlierCitations = mergedByStem.get(stem) ?? [];
+        const allCitations = [...earlierCitations, ...stemCitations];
+        mergedByStem.set(stem, allCitations);
+    }
+}
+const entriesByStem = [...mergedByStem];
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);
     return order;

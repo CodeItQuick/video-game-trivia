@@ -7,7 +7,13 @@
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
-**Type:** Bug | **Priority:** P1 | **Status:** ⬜ Not started
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-30, with the durable fix from the criteria below in place of rewording the stems. The generated
+`citationsByStem` keeps the citations of every area that shares a stem, and each `TieredQuestioner` takes only those of
+its own area. 61 questions showed the evidence of another area before: 60 in researched banks, and "What's the risk?"
+in the developer bank, which made `server/tests/belief-audit.test.js` fail at random on PR 399.
+`domain/tests/citation-area.test.ts` checks every question of every bank. Two banks can now share a stem, so the
+generator does not refuse it and no stem was reworded.
 
 **Discovered by:** QUIZ-239 on 2026-09-10, when a rewritten DevOps question's
 citation silently failed to appear
@@ -2459,7 +2465,7 @@ player who cannot start the topic they want.
 | QUIZ-161 | Cut the topic pick limit from three to two                                                                                    | E15 Topic Selection                            | P3 | Yes       |
 | QUIZ-162 | Offer the topic picker on a track branch                                                                                      | E15 Topic Selection                            | P2 | Yes       |
 | QUIZ-163 | Decide what a drafted pick does once it runs dry                                                                              | E15 Topic Selection                            | P4 | Yes       |
-| QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence                                                        | E2 Tech Debt                                   | P1 | No        |
+| QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence                                                        | E2 Tech Debt                                   | P1 | Yes        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank                                                                       | E2 Tech Debt                                   | P3 | No        |
 | QUIZ-265 | Land the authoring-round scripts in a skill                                                                                   | E2 Tech Debt                                   | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt                                   | P2 | Yes       |

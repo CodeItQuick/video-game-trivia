@@ -23,7 +23,7 @@ class SystemDesignQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is System Design (Principal)',
             hard: 'The category is System Design (Staff)',
             extreme: 'The category is System Design (Distinguished)'
-        });
+        }, 'system_design');
     }
 }
 exports.SystemDesignQuestioner = SystemDesignQuestioner;

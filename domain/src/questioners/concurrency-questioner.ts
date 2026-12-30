@@ -14,6 +14,6 @@ export class ConcurrencyQuestioner extends TieredQuestioner {
             medium:  'The category is Concurrency (Concurrent Developer)',
             hard:    'The category is Concurrency (Systems Engineer)',
             extreme: 'The category is Concurrency (Principal Systems Engineer)'
-        });
+        }, 'concurrency');
     }
 }

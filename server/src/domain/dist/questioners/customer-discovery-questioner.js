@@ -18,7 +18,7 @@ class CustomerDiscoveryQuestioner extends tiered_questioner_js_1.TieredQuestione
             medium: 'The category is Customer Discovery (Mid-level Discovery Engineer)',
             hard: 'The category is Customer Discovery (Senior Discovery Engineer)',
             extreme: 'The category is Customer Discovery (Staff Discovery Engineer)'
-        });
+        }, 'customer_discovery');
     }
 }
 exports.CustomerDiscoveryQuestioner = CustomerDiscoveryQuestioner;

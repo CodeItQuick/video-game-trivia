@@ -18,7 +18,7 @@ class AgenticCodingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Agents & Tool Use (Mid-level Agent Builder)',
             hard: 'The category is Agents & Tool Use (Senior Agent Builder)',
             extreme: 'The category is Agents & Tool Use (Staff Agent Builder)'
-        });
+        }, 'agentic_coding');
     }
 }
 exports.AgenticCodingQuestioner = AgenticCodingQuestioner;

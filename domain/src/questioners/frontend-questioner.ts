@@ -14,6 +14,6 @@ export class FrontendQuestioner extends TieredQuestioner {
             medium:  'The category is Frontend Specialisation (Frontend Developer)',
             hard:    'The category is Frontend Specialisation (Senior Frontend Engineer)',
             extreme: 'The category is Frontend Specialisation (Principal Frontend Engineer)'
-        });
+        }, 'frontend');
     }
 }

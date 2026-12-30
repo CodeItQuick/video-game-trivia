@@ -315,10 +315,9 @@ describe('Game question details', () => {
         expect(fields).toEqual(['questionText', 'answers', 'correctAnswerIndex', 'explanation', 'citations', 'setup']);
     })
     it('getLastQuestionDetails() carries citations for a researched bank', () => {
-        // The game draws at random, and three stems of this bank show the evidence of another bank
-        // (QUIZ-247). A bank of one question makes the draw certain.
+        // The game draws at random. A bank of one question makes the draw certain.
         const bank = [seniorTesterQuestions[1]];
-        const questioner = new TieredQuestioner(bank, bank, bank, bank, {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'});
+        const questioner = new TieredQuestioner(bank, bank, bank, bank, {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'}, 'software_testing');
         const game = new Game(questioner, new ConsoleWrapper());
         game.add("Chet");
         game.askQuestion();

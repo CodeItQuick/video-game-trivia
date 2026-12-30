@@ -18,7 +18,7 @@ class AIGovernanceQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Responsible AI (Mid-level AI Steward)',
             hard: 'The category is Responsible AI (Senior AI Steward)',
             extreme: 'The category is Responsible AI (Staff AI Steward)'
-        });
+        }, 'ai_governance');
     }
 }
 exports.AIGovernanceQuestioner = AIGovernanceQuestioner;

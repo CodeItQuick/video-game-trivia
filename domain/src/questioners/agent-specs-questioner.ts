@@ -14,6 +14,6 @@ export class AgentSpecsQuestioner extends TieredQuestioner {
             medium:  'The category is Agent Specs & Planning (Mid-level Agent Planner)',
             hard:    'The category is Agent Specs & Planning (Senior Agent Planner)',
             extreme: 'The category is Agent Specs & Planning (Staff Agent Planner)'
-        });
+        }, 'agent_specs');
     }
 }

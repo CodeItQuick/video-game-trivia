@@ -14,6 +14,6 @@ export class AIWorkflowQuestioner extends TieredQuestioner {
             medium:  'The category is AI-Assisted Workflow (Mid-level AI Pair Programmer)',
             hard:    'The category is AI-Assisted Workflow (Senior AI Pair Programmer)',
             extreme: 'The category is AI-Assisted Workflow (Staff AI Pair Programmer)'
-        });
+        }, 'ai_workflow');
     }
 }

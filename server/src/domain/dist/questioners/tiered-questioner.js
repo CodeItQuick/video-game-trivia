@@ -72,6 +72,7 @@ class TieredQuestioner {
     // Empty until the first draw, and undefined in a snapshot from before this field.
     slotsLeft = [];
     categoryLabels;
+    researchArea;
     totalQuestionsNeeded = 10;
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
     randIdx = [
@@ -100,8 +101,11 @@ class TieredQuestioner {
         [4, 2, 0, 1],
         [4, 2, 1, 0]
     ];
-    constructor(easyRaw, mediumRaw, hardRaw, extremeRaw, categoryLabels) {
+    constructor(easyRaw, mediumRaw, hardRaw, extremeRaw, categoryLabels, 
+    // The ledger area that this bank cites. Empty for a bank with no research.
+    researchArea = '') {
         this.categoryLabels = categoryLabels;
+        this.researchArea = researchArea;
         // Every tier loads whole. Tiers are drawn from independently and a
         // sitting asks 10 questions, so an uneven bank costs nothing; the
         // previous Math.min across all four truncated every tier to the
@@ -119,8 +123,10 @@ class TieredQuestioner {
             // Keyed by stem, since a bank array carries no file identity here.
             // domain/scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
-            // never "stem was reworded".
-            const citations = practice_citations_js_1.citationsByStem[raw.question] ?? [];
+            // never "stem was reworded". Two areas can share a stem, so only
+            // the citations of this area count. QUIZ-247.
+            const stemCitations = practice_citations_js_1.citationsByStem[raw.question] ?? [];
+            const citations = stemCitations.filter(citation => citation.area === this.researchArea);
             const setup = raw.setup ?? '';
             const question = new question_js_1.Question(raw.question, 
             // Slots 3 and 5 stay empty. Question holds a six-tuple because the

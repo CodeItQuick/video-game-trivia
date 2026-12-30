@@ -177,11 +177,12 @@ describe('POST /api/practice for mistakes', () => {
     });
 
     it('stays in the quiz asked for, and repeats the question', async () => {
-        await seedAnswer('one-quiz', 'aU3SJeiePQvE', { claimId: 'system_design-02', questionerType: 'software-testing', topic: 'Test Design' });
+        // The only software testing question on its claim.
+        await seedAnswer('one-quiz', 'QWigLT5nhgCF', { claimId: 'software_testing-58', questionerType: 'software-testing', topic: 'Test Design & Structure' });
         const id = await startedId('one-quiz', { mode: 'practice', scope: { type: 'software-testing' } });
 
         const { question } = await practiceOf('one-quiz', id);
-        expect(question.key).toBe('aU3SJeiePQvE');
+        expect(question.key).toBe('QWigLT5nhgCF');
     });
 
     it('sends the question with no answer key', async () => {
@@ -395,7 +396,7 @@ describe('a review session', () => {
     });
 
     it('keeps a claim of two quizzes in the review of both', async () => {
-        const shared = { claimId: 'system_design-02', questionerType: 'software-testing', topic: 'Test Design', answeredAt: '2026-06-01T00:00:00.000Z' };
+        const shared = { claimId: 'software_testing-02', questionerType: 'software-testing', topic: 'Test Design', answeredAt: '2026-06-01T00:00:00.000Z' };
         await seedAnswer('two-quizzes', 'first-key', shared);
         await seedAnswer('two-quizzes', 'second-key', { ...shared, questionerType: 'system-design', answeredAt: '2026-06-02T00:00:00.000Z' });
 
