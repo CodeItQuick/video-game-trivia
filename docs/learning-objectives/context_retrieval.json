@@ -1,0 +1,3644 @@
+{
+  "area": "context_retrieval",
+  "objectives": [
+    {
+      "id": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "category": "Grounding in Sources",
+      "action": "Predict what a model gains, and what risk stays, when it reads found documents before it answers",
+      "principle": "Search puts facts in front of the model at the moment it answers. It lowers the number of inventions, but the model still writes the answer, so some remain.",
+      "prerequisites": [
+        "A language model writes its answer word by word",
+        "A search step can add documents to the prompt"
+      ],
+      "misconception": "A model that reads real documents can no longer make things up.",
+      "limits": [
+        "The gains are measured where the answer is in the documents",
+        "The window size results come from Llama2 and Llama3 models of 2023 and 2024"
+      ],
+      "takeaway": "Add search for facts the model lacks, and still plan for the wrong answers that stay.",
+      "situations": [
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.staff-rules-with-handbook",
+          "pattern": "predict-the-effect-of-a-change",
+          "description": "A help bot that invents staff rules gets a search over the staff handbook."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.parental-leave-days",
+          "pattern": "explain-the-mechanism",
+          "description": "A chatbot gives a common leave number alone and the right one after a search in the HR files."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.contract-tool-sales-page",
+          "pattern": "find-the-flaw-in-an-argument",
+          "description": "A vendor argues that a contract tool can't invent because it reads real contracts."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.dryer-manual-questions",
+          "pattern": "sort-the-cases",
+          "description": "A shop assistant gets access to the manual of a dryer that nobody else sells."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.huge-window-no-document",
+          "pattern": "explain-the-mechanism",
+          "description": "A model with a very large context window is asked about a company rule with nothing attached."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.small-model-with-encyclopedia",
+          "pattern": "explain-a-result",
+          "description": "A small model with search matches a model 50 times larger on history questions."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.room-for-250-pages",
+          "pattern": "find-the-second-purpose",
+          "description": "A new model has room for every wiki page, though a question needs only two."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.cases-that-exist",
+          "pattern": "find-the-gap-in-a-guarantee",
+          "description": "A legal tool guarantees that each linked case exists."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.questions-from-the-docs",
+          "pattern": "find-a-hidden-condition",
+          "description": "Test questions were written from the docs, and real customers ask other things."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.facts-that-change-monthly",
+          "pattern": "trace-a-new-duty",
+          "description": "A small model with search over fact sheets replaces a large model that used memory."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.size-no-longer-matters",
+          "pattern": "find-the-missing-comparison",
+          "description": "A three-year plan rests on a small model with search and a large one without."
+        },
+        {
+          "id": "context_retrieval.retrieval-adds-facts-not-certainty.weeks-of-argument",
+          "pattern": "replace-debate-with-a-test",
+          "description": "A team argues about removing search each time a model with a larger window comes out."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieval raised accuracy on knowledge-heavy benchmarks from 2020 to 2024. The answer was in the corpus."
+        },
+        {
+          "claimId": "context_retrieval-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A smaller model with retrieval matched or beat a much larger one, in 2022 and 2024 tests."
+        },
+        {
+          "claimId": "context_retrieval-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Commercial legal tools with retrieval still hallucinated on 17 to 33 percent of queries in 2024."
+        },
+        {
+          "claimId": "context_retrieval-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieval helped at each context window size tested, on Llama2 and Llama3 models only."
+        },
+        {
+          "claimId": "context_retrieval-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that retrieval ends hallucination is contradicted."
+        },
+        {
+          "claimId": "context_retrieval-47",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that long context makes retrieval unnecessary is contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.notice-silent-or-conflicting-sources",
+      "category": "Grounding in Sources",
+      "action": "Recognize when an answer goes beyond sources that are silent, in conflict or at odds with what the model learned",
+      "principle": "A model does not reliably say that its sources lack the answer or disagree, so a confident reply is no proof that the sources held it.",
+      "prerequisites": [
+        "A search step can return passages that do not hold the answer"
+      ],
+      "misconception": "The model will say so when the passages do not answer the question.",
+      "limits": [
+        "Models often fail at this, not always",
+        "The curated source result is one 2025 study with 62 cancer questions"
+      ],
+      "takeaway": "Test the bot with questions its sources cannot answer, and value a refusal there.",
+      "situations": [
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.dog-in-the-leeds-office",
+          "pattern": "predict-the-failure",
+          "description": "A bot gets five passages on the right office that say nothing about animals."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.two-holiday-numbers",
+          "pattern": "find-what-is-missing",
+          "description": "Two company pages give different holiday numbers and the bot reports one of them."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.cancer-leaflets-or-web",
+          "pattern": "find-the-hidden-cost",
+          "description": "A cancer chatbot can search vetted leaflets or the open web."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.twelve-refusals",
+          "pattern": "reinterpret-a-bad-sign",
+          "description": "A repair bot starts to refuse questions after a move from the web to manuals."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.three-of-two-hundred",
+          "pattern": "test-an-inference",
+          "description": "A report treats every answered question as a successful search."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.three-times-as-large",
+          "pattern": "test-an-assumption",
+          "description": "A bot still invents rules after a move to a model three times as large."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.thirty-two-hour-week",
+          "pattern": "design-a-discriminating-test",
+          "description": "One page and one question must reveal if an HR bot uses the page or its training."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.two-pharmacy-bots",
+          "pattern": "repair-a-score",
+          "description": "A score of right answers ranks a bot with 12 wrong answers above one with a single wrong answer."
+        },
+        {
+          "id": "context_retrieval.notice-silent-or-conflicting-sources.first-on-the-quiz",
+          "pattern": "match-a-measure-to-a-goal",
+          "description": "A team picks models by a knowledge quiz while its bot invents answers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three studies on GPT-3.5-era and 2024 models found that they often miss insufficient or conflicting passages."
+        },
+        {
+          "claimId": "context_retrieval-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "FaithEval tested 2024 models on unanswerable, inconsistent and counterfactual context. Larger ones were not more faithful."
+        },
+        {
+          "claimId": "context_retrieval-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: a curated source gave fewer hallucinations than web search, and the bot declined when the source was silent."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.check-what-a-citation-supports",
+      "category": "Grounding in Sources",
+      "action": "Compare each cited sentence with its source before trusting it",
+      "principle": "A citation records a link that the model made. Only the text of the source shows whether the sentence is supported.",
+      "prerequisites": [
+        "An AI answer can carry links to its sources"
+      ],
+      "misconception": "A sentence with a link to a real source is a supported sentence.",
+      "limits": [
+        "Rates differ a lot between products and years",
+        "A check against the source cannot show that the source is right"
+      ],
+      "takeaway": "Check citations after the answer is written, and look for added details and stronger wording.",
+      "situations": [
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.tomato-sun-hours",
+          "pattern": "interpret-a-marker",
+          "description": "An AI answer about tomato plants carries a numbered link to an unopened page."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.might-becomes-does",
+          "pattern": "separate-tone-from-truth",
+          "description": "A writing assistant drops cautious words after web search is turned on."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.headset-battery-hours",
+          "pattern": "locate-the-fault",
+          "description": "A headset bot links to a correct manual and still reports the wrong battery life."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.compare-sentence-with-passage",
+          "pattern": "match-check-to-fault",
+          "description": "A new step compares each sentence of an answer with the passage it links to."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.filter-before-the-links",
+          "pattern": "locate-the-gap",
+          "description": "A passage filter runs before writing, and the wrong links appear in writing."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.nine-links-or-three",
+          "pattern": "replace-a-weak-measure",
+          "description": "Two answers to a tax question differ in their number of links."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.twenty-three-of-forty",
+          "pattern": "split-the-failures",
+          "description": "Most wrong answers of a bot link to a page that holds the right one."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.call-summary-review",
+          "pattern": "find-the-blind-spot",
+          "description": "Reviewers of call summaries are told to flag only contradictions."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.checks-cut-in-half",
+          "pattern": "question-a-good-sign",
+          "description": "Staff check replies that contain doubtful words, and web search is turned on."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.release-test-on-the-page",
+          "pattern": "find-the-blind-spot",
+          "description": "A release test looks for the right fact on the linked page only."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.names-dates-and-numbers",
+          "pattern": "find-the-blind-spot",
+          "description": "A checking tool flags only names, dates and numbers that the source page lacks."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.eighty-against-ninety-two",
+          "pattern": "find-the-deciding-number",
+          "description": "A cheap model with a citation check competes with an expensive model."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.four-links-or-ten",
+          "pattern": "find-what-a-score-rewards",
+          "description": "A tool with few but good links beats one that links each sentence."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.fifty-of-a-thousand",
+          "pattern": "spend-a-limited-check",
+          "description": "A person can read 50 of 1,000 sentences and knows how far each is from its source."
+        },
+        {
+          "id": "context_retrieval.check-what-a-citation-supports.may-cut-load-times",
+          "pattern": "follow-a-feedback-loop",
+          "description": "AI answers go into a wiki that the AI searches for later answers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-137",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four audits from 2023 to 2026 found cited statements that their own sources do not support."
+        },
+        {
+          "claimId": "context_retrieval-138",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 audit of Google AI summaries: 56.16 percent of the errors had the right evidence in the cited sources."
+        },
+        {
+          "claimId": "context_retrieval-139",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 audit of Gemini 2.5 Pro: unsupported claims were more often invented specifics and overstatements than contradictions."
+        },
+        {
+          "claimId": "context_retrieval-140",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2025 production study gained 15.46 percent relative accuracy from checking citations after generation."
+        },
+        {
+          "claimId": "context_retrieval-142",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: web search cut hedging by up to 60 percent. It is about wording, not accuracy."
+        },
+        {
+          "claimId": "context_retrieval-143",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that citations show support is contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.test-where-search-helps",
+      "category": "Grounding in Sources",
+      "action": "Decide from a test on the task itself whether search, more documents or another model would help",
+      "principle": "Search helps where the model lacks a fact that the documents hold. The gain differs by task, model and question, so each case needs its own test.",
+      "prerequisites": [
+        "The same questions can be scored with and without search"
+      ],
+      "misconception": "Adding search improves any product, and never makes an answer worse.",
+      "limits": [
+        "The small gains were on biomedical questions with open models of 7B to 72B",
+        "The result against clinicians is one narrow task with a curated source"
+      ],
+      "takeaway": "Run the same questions with and without search, and find out what the failures lacked.",
+      "situations": [
+        {
+          "id": "context_retrieval.test-where-search-helps.textbook-search-two-points",
+          "pattern": "explain-a-result",
+          "description": "Search over medical textbooks lifts a score from 82 to 84."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.pick-a-job-for-the-rules-bot",
+          "pattern": "match-tool-to-task",
+          "description": "A bot over written company rules needs a first job."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.returns-test-to-all-support",
+          "pattern": "find-the-overreach",
+          "description": "A bot beats staff on one policy, and a manager wants to extend it to all support."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.four-tools-three-collections",
+          "pattern": "find-the-fixed-part",
+          "description": "Every pairing of four search tools and three textbook collections leaves a medical bot at 70 to 72."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.machines-from-the-1990s",
+          "pattern": "match-fix-to-cause",
+          "description": "Most failures of a help bot are about old machines that its documents don't cover."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.thanks-and-a-random-lamp",
+          "pattern": "match-fix-to-cause",
+          "description": "A shop assistant searches the catalogue even for messages that don't need it."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.six-right-then-wrong",
+          "pattern": "find-the-refuted-belief",
+          "description": "Six answers turn wrong after a model gets the correct page."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.hand-picked-pages",
+          "pattern": "estimate-a-ceiling",
+          "description": "A bot is scored with its own search and with hand-picked correct pages."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.exam-score-and-ward-rules",
+          "pattern": "limit-a-generalization",
+          "description": "A small gain on public medical exams is used against search in a hospital bot."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.three-million-documents",
+          "pattern": "explain-a-trend",
+          "description": "Three equal batches of documents add 9, 3 and then 1 point."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.guideline-at-the-desk",
+          "pattern": "repair-a-comparison",
+          "description": "A bot with the guideline is compared with specialists who answer from memory."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.twelve-products-one-policy",
+          "pattern": "question-a-policy",
+          "description": "A company-wide policy rests on the average gain from search over 12 products."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.filter-for-last-years-model",
+          "pattern": "find-the-hidden-dependency",
+          "description": "A filter decides when to search, based on the failures of a model that has been replaced."
+        },
+        {
+          "id": "context_retrieval.test-where-search-helps.when-to-stop-buying",
+          "pattern": "choose-a-steering-number",
+          "description": "A budget owner needs to know when buying more documents stops paying."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Up to 12.6 percent of samples failed with retrieval even with perfect documents, and robustness varied by task."
+        },
+        {
+          "claimId": "context_retrieval-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: retrieval added 1 to 2 points on biomedical questions, and the model mattered far more."
+        },
+        {
+          "claimId": "context_retrieval-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: a larger corpus can buy as much as a larger model, with diminishing returns, through coverage."
+        },
+        {
+          "claimId": "context_retrieval-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieving only when it is predicted to help beat retrieving always, on open QA and code completion."
+        },
+        {
+          "claimId": "context_retrieval-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: GPT-4 with guidelines scored 96.4 percent against 86.6 for clinicians on a narrow task."
+        },
+        {
+          "claimId": "context_retrieval-49",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a right passage is always used correctly is contradicted."
+        },
+        {
+          "claimId": "context_retrieval-108",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that retrieval reliably helps a capable model in a specialist domain is contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.read-a-score-for-what-it-counts",
+      "category": "Grounding in Sources",
+      "action": "Explain what a quality score for sourced answers counts, and what it leaves out",
+      "principle": "A score only shows what its method can see. Word matching sees wording, automatic checkers blur partial support, and human ratings depend on the rater.",
+      "prerequisites": [
+        "Answers can be scored by people, by word matching or by another model"
+      ],
+      "misconception": "A higher score means that the answers are more correct and better supported.",
+      "limits": [
+        "The metric comparisons are from 2024 and 2026",
+        "The interview studies cover 13 and 16 practitioners, mostly with prototypes"
+      ],
+      "takeaway": "Before you act on a score, check by hand what it does with a few right and wrong answers.",
+      "situations": [
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.wiki-prototype-without-tools",
+          "pattern": "choose-the-evidence",
+          "description": "A prototype over the company wiki has to be judged without scoring software."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.free-with-phone-support",
+          "pattern": "explain-a-poor-fit",
+          "description": "A two-label checker meets a sentence that its page backs only in part."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.thirty-or-ninety-days",
+          "pattern": "predict-a-score",
+          "description": "A word-match score ranks a wrong reply and a right reply on returns."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.forty-real-flags",
+          "pattern": "explain-a-surprise",
+          "description": "A checker that's right 80% of the time flags mostly good claims."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.ana-and-ben",
+          "pattern": "separate-two-causes",
+          "description": "The prompt and the rater changed between two rounds of ratings."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.forty-papers-one-promise",
+          "pattern": "find-the-flaw-in-an-argument",
+          "description": "A lead averages gains from 40 unlike papers into a forecast."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.eighty-to-ninety-three",
+          "pattern": "find-the-early-warning",
+          "description": "A checker's score rises for a year while complaints stay the same."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.reports-grow-to-ten-claims",
+          "pattern": "predict-a-trend",
+          "description": "A checker with false flags blocks whole reports, and the reports get longer."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.refund-limit-changes",
+          "pattern": "explain-a-drop",
+          "description": "A word-matching test marks down a bot for giving the new refund limit."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.ninety-clear-sentences",
+          "pattern": "check-a-measurement-transfers",
+          "description": "A tool tested mostly on clear cases moves to contracts with many partial ones."
+        },
+        {
+          "id": "context_retrieval.read-a-score-for-what-it-counts.fourth-checker",
+          "pattern": "interpret-an-agreement",
+          "description": "Each new checker is trained on the labels of the previous one."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2025 review of 128 studies: most score by word overlap, and the results are too varied to pool."
+        },
+        {
+          "claimId": "context_retrieval-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Faithfulness metrics struggle with partial support, and no single one was best."
+        },
+        {
+          "claimId": "context_retrieval-141",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2024 benchmark: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported."
+        },
+        {
+          "claimId": "context_retrieval-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2025 interview studies: teams evaluate mainly by human review."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.keep-checking-after-launch",
+      "category": "Grounding in Sources",
+      "action": "Plan the checks and the work that a search-based system needs once people use it",
+      "principle": "Real use brings out failures that nobody designed for, and each safeguard leaves some behind. The system gets reliable through checks that continue.",
+      "prerequisites": [
+        "A launched system meets questions that its builders did not write"
+      ],
+      "misconception": "Enough testing and design before launch make the system reliable for good.",
+      "limits": [
+        "The evidence on operation is an experience report from three 2023 case studies",
+        "The evidence on verification is one review of 44 healthcare studies"
+      ],
+      "takeaway": "Staff the period after launch, and turn real failures into tests.",
+      "situations": [
+        {
+          "id": "context_retrieval.keep-checking-after-launch.leaflet-search-and-check",
+          "pattern": "explain-how-parts-connect",
+          "description": "A health bot gets both a search in leaflets and a check on its sentences."
+        },
+        {
+          "id": "context_retrieval.keep-checking-after-launch.wait-for-every-question",
+          "pattern": "find-the-flaw-in-a-plan",
+          "description": "A colleague wants to delay a travel bot until the tests cover all questions."
+        },
+        {
+          "id": "context_retrieval.keep-checking-after-launch.the-withdrawn-dose",
+          "pattern": "find-the-shared-weakness",
+          "description": "A search and a check both rely on leaflets, and one leaflet is out of date."
+        },
+        {
+          "id": "context_retrieval.keep-checking-after-launch.team-leaves-on-launch-day",
+          "pattern": "find-the-gap-in-a-plan",
+          "description": "A claims bot loses its team on the day of launch."
+        },
+        {
+          "id": "context_retrieval.keep-checking-after-launch.signed-without-reading",
+          "pattern": "follow-the-leftover-risk",
+          "description": "Doctors stop reading drafts after a bot's error rate falls to 3 in 100."
+        },
+        {
+          "id": "context_retrieval.keep-checking-after-launch.same-200-questions",
+          "pattern": "explain-a-gap",
+          "description": "A fixed test stays at 98 while complaints rise."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three 2023 case studies: validation is only possible in operation, and robustness grows through use."
+        },
+        {
+          "claimId": "context_retrieval-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One review of healthcare studies: retrieval cut hallucinations by 30 to 50 percent, and retrieval with verification beat either alone."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.place-key-text-deliberately",
+      "category": "Long Context & Placement",
+      "action": "Predict how the position of a passage in a long prompt changes the chance that the model uses it",
+      "principle": "A model doesn't use every part of a long input equally well. Where a passage sits, and how far it sits from the other facts it must be joined with, can change the answer.",
+      "prerequisites": [
+        "A prompt can hold many documents in one input"
+      ],
+      "misconception": "Everything inside the context window gets used equally well",
+      "limits": [
+        "The start advantage fades once the prompt fills more than about half of the window",
+        "Many models from 2024 on find a single fact in the middle without trouble",
+        "Reordering rarely helps when misleading passages are found too"
+      ],
+      "takeaway": "Choose where the key text goes, and test the same text in different places before you blame its wording.",
+      "situations": [
+        {
+          "id": "context_retrieval.place-key-text-deliberately.supplier-notes",
+          "pattern": "choose-a-position",
+          "description": "A developer knows which of 30 notes holds the answer and must choose its place in the prompt."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.restyled-help-page",
+          "pattern": "predict-an-edit",
+          "description": "A writer restyles one of two equally good help pages, after the same makeover changed nothing for ten others."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.handbook-page-swap",
+          "pattern": "predict-a-swap",
+          "description": "Two handbook pages trade places in a prompt whose middle is weak."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.two-hotels",
+          "pattern": "remove-an-advantage",
+          "description": "A travel bot favors whichever hotel page holds one place in the list."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.two-clause-questions",
+          "pattern": "improve-a-test",
+          "description": "A model passes single-clause tests and fails real questions that join two clauses."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.refund-rule-page-40",
+          "pattern": "isolate-a-cause",
+          "description": "Two colleagues disagree on whether place, length or wording makes a bot miss a rule."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.ninety-percent-full",
+          "pattern": "test-an-advice",
+          "description": "A nearly full prompt gives strong results only at the end, against general advice."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.best-first-second-last",
+          "pattern": "find-the-side-effect",
+          "description": "A layout puts the top two passages at opposite ends of a long prompt."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.return-page-rewrite",
+          "pattern": "separate-the-causes",
+          "description": "A page is rewritten in several ways at once and starts to be cited first."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.shared-prompt-file",
+          "pattern": "design-a-process",
+          "description": "An unchanged rule drifts from the end to the middle as teams add sections below it."
+        },
+        {
+          "id": "context_retrieval.place-key-text-deliberately.clicks-rank-guides",
+          "pattern": "predict-a-feedback-loop",
+          "description": "List order shapes citations, citations shape clicks, and clicks now shape list order."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Text at the start or end was used better than text in the middle, first on 2023 models and again on GPT-4 and Claude 3 Opus in 2024."
+        },
+        {
+          "claimId": "context_retrieval-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Past half the window only a bias to the end remained, and the distance between several facts mattered. A few 2024 and 2025 models."
+        },
+        {
+          "claimId": "context_retrieval-144",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Relevance and list position decided which of two sources was cited first, and formatting did little. One 2026 study of six models."
+        },
+        {
+          "claimId": "context_retrieval-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the whole window is used equally well was contradicted by three benchmarks."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.match-length-to-need",
+      "category": "Long Context & Placement",
+      "action": "Decide how much text to send by measuring answers at that length instead of trusting the window size",
+      "principle": "Fitting in the window only means that the input is accepted. Extra length can lower answer quality, even when the right passage is there.",
+      "prerequisites": [
+        "Tokens measure the length of a prompt",
+        "A context window is the most text a model accepts in one call"
+      ],
+      "misconception": "If the text fits and the right passage is in it, the answer will be right",
+      "limits": [
+        "The length at which quality falls differs by model and by task",
+        "Extra text that is all relevant can help"
+      ],
+      "takeaway": "Measure final answers at the lengths you'll really send, and cut text that does no work.",
+      "situations": [
+        {
+          "id": "context_retrieval.match-length-to-need.manuals-near-the-limit",
+          "pattern": "interpret-a-specification",
+          "description": "A developer reads a window size on a product page and plans to fill most of it."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.four-text-sizes",
+          "pattern": "read-a-test-result",
+          "description": "A developer compares four amounts of text with a small model."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.sixty-extra-passages",
+          "pattern": "predict-added-text",
+          "description": "A developer adds 60 unrelated passages after the three that already work."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.lab-door-code",
+          "pattern": "improve-a-test",
+          "description": "A vendor's hidden-line test repeats the words of the line, and real users phrase things differently."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.flat-scores",
+          "pattern": "challenge-a-forecast",
+          "description": "A teammate extends three flat scores to a length that's three times longer."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.scanned-form-gaps",
+          "pattern": "challenge-an-argument",
+          "description": "A colleague says thousands of blank lines in a prompt can't do any harm."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.copied-charges",
+          "pattern": "find-the-remaining-difference",
+          "description": "A model copies all the right charges from long input and still adds them up less well."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.list-every-exclusion",
+          "pattern": "transfer-a-setting",
+          "description": "A text limit tuned for one-fact questions is reused for a complete list."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.five-longer-passages",
+          "pattern": "combine-two-settings",
+          "description": "One team changes the passage size while another setting fixes the number of passages."
+        },
+        {
+          "id": "context_retrieval.match-length-to-need.search-team-score",
+          "pattern": "explain-a-metric-conflict",
+          "description": "A team's search score rises for a year while the final answers get worse."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Only half of 17 models that claimed at least 32K tokens did well at 32K in 2024. Later tests agreed."
+        },
+        {
+          "claimId": "context_retrieval-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Scores fell sharply once a hidden sentence and the question no longer shared words. Two benchmarks."
+        },
+        {
+          "claimId": "context_retrieval-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Length alone lowered scores, even with perfect retrieval or whitespace. One 2025 study of five models."
+        },
+        {
+          "claimId": "context_retrieval-136",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Quality fell sharply past about 2,500 tokens with one small model in one 2026 study."
+        },
+        {
+          "claimId": "context_retrieval-118",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Extra relevant context helped one model write database queries."
+        },
+        {
+          "claimId": "context_retrieval-49",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the right passage is enough was contradicted."
+        },
+        {
+          "claimId": "context_retrieval-50",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a high needle score proves long-context skill was contradicted."
+        },
+        {
+          "claimId": "context_retrieval-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief in an equally useful window was contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.repair-long-input-by-changing-it",
+      "category": "Long Context & Placement",
+      "action": "Pick a repair for missed facts in long input that changes what each call reads",
+      "principle": "More thinking or more votes on the same long input tends to keep the same weakness. Changing the order or splitting the text changes what the model faces in each call.",
+      "prerequisites": [
+        "A model can be called several times for one question"
+      ],
+      "misconception": "More reasoning or more tries will make up for a prompt that is hard to read",
+      "limits": [
+        "Extra calls cost money and time",
+        "Voting needs answers that can be compared",
+        "No repair of order helps when the right text was never found"
+      ],
+      "takeaway": "Find the step that fails, then change the input to that step and measure the result.",
+      "situations": [
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.contract-vote",
+          "pattern": "explain-a-failed-fix",
+          "description": "A bot repeats the same long prompt five times and keeps the most common answer."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.case-file-think",
+          "pattern": "predict-a-prompt-edit",
+          "description": "A developer adds a step-by-step line to a prompt with a 300-page file."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.five-shuffles",
+          "pattern": "explain-a-method",
+          "description": "A developer shuffles 20 documents for each of five runs and takes a vote."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.four-groups-of-ten",
+          "pattern": "explain-a-method",
+          "description": "Forty medical passages are split over four calls, and a last call combines the answers."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.four-failed-questions",
+          "pattern": "match-fix-to-failure",
+          "description": "A developer checks which of four failures a shuffle-and-vote plan can fix."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.five-empty-groups",
+          "pattern": "repair-a-method",
+          "description": "Five of six groups lack the answer and guess, which misleads the combining call."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.confidence-badge",
+          "pattern": "repair-a-check",
+          "description": "A badge for matching answers lands on a stable wrong answer about a long report."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.undated-rules",
+          "pattern": "choose-the-right-layer",
+          "description": "A reasoning model follows outdated rules that the database could have filtered out."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.yes-no-to-summaries",
+          "pattern": "transfer-a-method",
+          "description": "A shuffle-and-vote method for yes-or-no questions is moved to one-page summaries."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.clause-82",
+          "pattern": "locate-the-failure",
+          "description": "A tidy chain of reasoning rests on a clause that a later clause cancels."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.five-times-default",
+          "pattern": "set-a-policy",
+          "description": "A voting setting helps a short task, hurts a long one and might become the default."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.four-groups-forever",
+          "pattern": "scale-a-method",
+          "description": "A fixed number of groups makes each group ten times larger as passages grow."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.delete-the-filter",
+          "pattern": "set-a-policy",
+          "description": "Teams want to drop a filter with each new reasoning model."
+        },
+        {
+          "id": "context_retrieval.repair-long-input-by-changing-it.five-runs-after-upgrade",
+          "pattern": "retire-a-workaround",
+          "description": "A costly repair for an older model is still running after an upgrade."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning models and step-by-step prompts didn't rescue long-context retrieval in two 2025 benchmarks."
+        },
+        {
+          "claimId": "context_retrieval-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Voting over repeated samples made long-context results worse in one 2024 study."
+        },
+        {
+          "claimId": "context_retrieval-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Shuffling the documents across runs and voting reduced position bias in 2024, at extra cost."
+        },
+        {
+          "claimId": "context_retrieval-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Splitting the context, answering each part and combining reduced errors on medical questions in one 2025 study."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.choose-by-cost-and-task",
+      "category": "Long Context & Placement",
+      "action": "Choose between sending whole documents, searching first or routing between them for a given workload",
+      "principle": "Neither whole documents nor search wins everywhere. The model, the documents, the task and how often the same text is read again decide quality and cost.",
+      "prerequisites": [
+        "A search step can pick a few passages to send",
+        "Providers charge for the tokens in each call"
+      ],
+      "misconception": "A large context window makes search unnecessary",
+      "limits": [
+        "Prices and models change, so an old comparison goes out of date",
+        "Routing only saves when enough questions stop at the cheap step"
+      ],
+      "takeaway": "Compare both designs on your own questions, include cost, and write down the conditions of the test.",
+      "situations": [
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.fiftieth-reply",
+          "pattern": "explain-a-bill",
+          "description": "A chat feature resends the whole conversation, and late replies cost much more."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.passages-then-manual",
+          "pattern": "explain-a-design",
+          "description": "A bot tries five passages first and sends the full manual only when they aren't enough."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.ninety-page-report",
+          "pattern": "name-the-benefit",
+          "description": "A tool already answers all test questions with the full report, and a teammate wants to add search."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.manuals-and-contract",
+          "pattern": "reconcile-two-results",
+          "description": "Two developers get opposite results from careful tests with different models and documents."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.do-these-answer",
+          "pattern": "find-the-gap",
+          "description": "A model decides whether five passages are enough, and some wrong answers get through."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.chat-log-product",
+          "pattern": "read-a-breakdown",
+          "description": "The overall winner loses on the one type of text that the product uses."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.window-upgrade",
+          "pattern": "reassess-a-design",
+          "description": "A new model takes 128,000 tokens, and the collection has about 40 million."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.weak-search-loses",
+          "pattern": "find-the-limiting-part",
+          "description": "A search design loses overall, yet does very well when the right passage arrives."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.growing-project-notes",
+          "pattern": "challenge-a-claim",
+          "description": "Caching cuts the price of repeated notes, and the notes keep growing."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.overview-questions",
+          "pattern": "calculate-the-break-even",
+          "description": "Nearly all questions of a new product need the expensive second step."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.pilot-to-forty-thousand",
+          "pattern": "weigh-a-trade-off",
+          "description": "A pilot's small quality gain costs ten times the tokens, and usage is about to grow."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.search-won-2024",
+          "pattern": "design-a-record",
+          "description": "A two-year-old decision has no conditions on record, and the conditions have changed."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.one-off-and-year-long",
+          "pattern": "match-design-to-workload",
+          "description": "One tool reads each file once or twice, and another reads the same notes for a year."
+        },
+        {
+          "id": "context_retrieval.choose-by-cost-and-task.twenty-to-sixty",
+          "pattern": "choose-a-signal",
+          "description": "The share of questions that need the full manual triples while quality stays the same."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Long context was better on average in 2024 comparisons, retrieval was far cheaper and did better on dialogue."
+        },
+        {
+          "claimId": "context_retrieval-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "No general winner across models, lengths and tasks from 2023 to 2025."
+        },
+        {
+          "claimId": "context_retrieval-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Routing kept long-context quality at a much lower cost in a 2024 study, with support from a 2026 cost model."
+        },
+        {
+          "claimId": "context_retrieval-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Long-context cost per call grew with the context even with caching, in 2026 cost studies."
+        },
+        {
+          "claimId": "context_retrieval-47",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that long context ends the need for retrieval was contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.test-order-in-your-pipeline",
+      "category": "Long Context & Placement",
+      "action": "Design a test that shows whether passage order matters in a real search pipeline",
+      "principle": "The effect of order depends on which other passages are present and which questions are tested, so a rule from a tidy lab test needs a fair trial on real search results.",
+      "prerequisites": [
+        "A search step returns a ranked list of passages"
+      ],
+      "misconception": "Putting the best passage in a favored place settles the question of order",
+      "limits": [
+        "The evidence covers a few datasets and mostly recent models",
+        "A large test on one product doesn't settle another product"
+      ],
+      "takeaway": "Save the order you sent, compare with random orders, and use many different questions.",
+      "situations": [
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.monday-and-tuesday",
+          "pattern": "challenge-an-argument",
+          "description": "The same five passages come in another order on the next day, with the right one still first."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.ana-and-ben",
+          "pattern": "reconcile-two-results",
+          "description": "Two small tests of the same model disagree about a weak middle."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.lookalike-on-top",
+          "pattern": "explain-a-failed-fix",
+          "description": "Reordering by rank gives strong positions to misleading passages as well as right ones."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.sorted-cache-key",
+          "pattern": "find-the-blind-spot",
+          "description": "A cache key treats all orders of the same five passages as equal."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.five-random-orders",
+          "pattern": "add-a-baseline",
+          "description": "A placement rule beats the old order by 4 points, and random orders do the same."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.two-instructions",
+          "pattern": "remove-a-rival-cause",
+          "description": "Two instructions are compared while the order of four passages also changed."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.fifteen-questions",
+          "pattern": "improve-a-test",
+          "description": "A test reaches 300 results by repeating 15 questions in 20 orders."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.four-moves-a-year",
+          "pattern": "explain-a-pattern",
+          "description": "A team keeps moving the key passage after small quarterly tests."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.seventh-product",
+          "pattern": "set-a-policy",
+          "description": "A company rule from a lab test brings no gain in five of six products."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.march-audit",
+          "pattern": "find-the-missing-record",
+          "description": "An old answer can't be reproduced from a log that sorts the passages."
+        },
+        {
+          "id": "context_retrieval.test-order-in-your-pipeline.six-small-tests",
+          "pattern": "combine-weak-evidence",
+          "description": "Six teams with ten questions each find no clear drop, and a lead takes it as proof."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reordering to suit position bias did no better than shuffling in real pipelines. A 2025 study and a 2026 reproduction."
+        },
+        {
+          "claimId": "context_retrieval-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Answers changed with the order of the other passages while the right one stayed first. One 2026 study of open models."
+        },
+        {
+          "claimId": "context_retrieval-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small question sets hid or exaggerated the order effect. One 2026 study."
+        },
+        {
+          "claimId": "context_retrieval-110",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the weak middle is the main production problem was contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.spend-context-with-purpose",
+      "category": "Long Context & Placement",
+      "action": "Decide which extra text or extra step deserves a larger budget",
+      "principle": "A larger budget helps when it adds something the task needs. The kind of text and the split between passages and steps matter, along with the total.",
+      "prerequisites": [
+        "A query needs the right table and column names",
+        "A bot can search more than once for one question"
+      ],
+      "misconception": "Only the total number of tokens decides whether extra context helps or hurts",
+      "limits": [
+        "The database evidence comes from one strong long-context model",
+        "The best split of a budget has to be found for each workload"
+      ],
+      "takeaway": "Name what each extra piece adds, then test different ways to spend the same budget.",
+      "situations": [
+        {
+          "id": "context_retrieval.spend-context-with-purpose.falcon-manager",
+          "pattern": "choose-the-next-step",
+          "description": "A first search finds the team that owns a service, and the manager is still unknown."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.missing-column-names",
+          "pattern": "predict-added-text",
+          "description": "A query writer gets only table names, and a developer plans to add columns and examples."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.five-of-sixty-tables",
+          "pattern": "match-fix-to-failure",
+          "description": "A tool filters the table list before the model writes a query."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.line-test-to-queries",
+          "pattern": "compare-test-and-task",
+          "description": "A lead uses a hidden-line score as proof that a model can write queries from a huge schema."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.eight-times-the-budget",
+          "pattern": "find-the-hidden-assumption",
+          "description": "A colleague scales the best small-budget setup by eight without testing another split."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.deleted-tables",
+          "pattern": "find-the-lost-condition",
+          "description": "A hint collection keeps growing after half of its tables were deleted."
+        },
+        {
+          "id": "context_retrieval.spend-context-with-purpose.halve-the-cost",
+          "pattern": "find-the-missing-evidence",
+          "description": "Two settings rose together for two years, and one now has to be cut."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More documents and more generation steps gave steady gains when the budget was split well. One 2024 study."
+        },
+        {
+          "claimId": "context_retrieval-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Extra schema, examples and hints raised accuracy for database queries with Gemini 1.5 Pro, with slower replies. One 2025 study."
+        },
+        {
+          "claimId": "context_retrieval-19",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Extra length alone lowered scores in other tasks."
+        },
+        {
+          "claimId": "context_retrieval-50",
+          "role": "background",
+          "basis": "observed",
+          "note": "A high needle score doesn't prove that a model can work with long context."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.keep-lookalikes-out",
+      "category": "Context Selection",
+      "action": "Decide which retrieved passages the model should read by asking which ones could be mistaken for the answer",
+      "principle": "A passage that nearly answers the question can mislead the model, and it ranks high for the same reason that a good passage does",
+      "prerequisites": [
+        "A search step finds passages and the model answers from them"
+      ],
+      "misconception": "More passages, or more similar passages, can only help the answer",
+      "limits": [
+        "The size of the loss differs a lot between models and tasks",
+        "Unrelated text raised accuracy in one study, so not every irrelevant passage is harmful"
+      ],
+      "takeaway": "Compare against fewer passages and against no search at all, and look for near misses in the top results",
+      "situations": [
+        {
+          "id": "context_retrieval.keep-lookalikes-out.handbook-five-to-fifty",
+          "pattern": "explain-a-drop-after-adding",
+          "description": "A handbook bot loses accuracy when it goes from 5 to 50 passages."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.top-ten-of-help-pages",
+          "pattern": "explain-why-a-guard-leaks",
+          "description": "A developer keeps only the top 10 matches to shut out misleading pages."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.capital-and-travel-blog",
+          "pattern": "predict-the-effect-of-added-search",
+          "description": "A chatbot that knows a fact starts to read travel posts that hint at a wrong one."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.manual-pages-ten-to-sixty",
+          "pattern": "read-what-a-number-shows",
+          "description": "The share of questions whose page is found rises, but answers aren't measured yet."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.descale-brew-200",
+          "pattern": "spot-the-risky-passage",
+          "description": "A coffee machine question comes with one extra page."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.parking-rules-and-menus",
+          "pattern": "set-a-priority",
+          "description": "A staff bot gets both unrelated menus and last year's parking rules."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.washing-machine-promise",
+          "pattern": "refute-a-promise",
+          "description": "Sales wants to promise that a bot with manuals can't invent anything."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.warranty-noise-test",
+          "pattern": "repair-a-test",
+          "description": "A bot passes a test with random pages and fails on real search results."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.nine-gained-fourteen-lost",
+          "pattern": "keep-the-gain-drop-the-loss",
+          "description": "A longer list of passages fixes 9 questions and breaks 14."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.cooking-helper-baseline",
+          "pattern": "find-the-missing-comparison",
+          "description": "Three search setups are compared with each other and not with the model alone."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.cut-off-at-085",
+          "pattern": "predict-a-threshold",
+          "description": "A colleague wants to remove misleading passages with a minimum match score."
+        },
+        {
+          "id": "context_retrieval.keep-lookalikes-out.fourteen-manuals",
+          "pattern": "stop-a-growing-problem",
+          "description": "Every release adds a nearly identical manual, and wrong-release answers grow."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieval fell below the no-retrieval baseline when most passages were irrelevant. Mostly 2023 models, with newer evaluations on GPT-4o"
+        },
+        {
+          "claimId": "context_retrieval-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Similar passages without the answer hurt more than unrelated ones. 2024 open models"
+        },
+        {
+          "claimId": "context_retrieval-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Answer quality rises and then falls as passages are added, while recall keeps rising. Four studies"
+        },
+        {
+          "claimId": "context_retrieval-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over 60 percent of queries had a highly distracting passage in the top 10. Three benchmarks"
+        },
+        {
+          "claimId": "context_retrieval-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that retrieval ends hallucination"
+        },
+        {
+          "claimId": "context_retrieval-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that more passages always help"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.fit-selection-to-model-and-task",
+      "category": "Context Selection",
+      "action": "Choose how many passages to send, and how hard to filter them, for the model and the task at hand",
+      "principle": "How much a cleaner or longer set of passages helps depends on what the task needs and on how well the model copes with noise",
+      "prerequisites": [
+        "A passage-picking step sits between the search and the model"
+      ],
+      "misconception": "A setting or filter that worked for one model or feature carries over to the next",
+      "limits": [
+        "The studies cover a limited set of models and tasks",
+        "A strong model loses less to noise, but it still loses"
+      ],
+      "takeaway": "Test the number of passages and the filter again when the model or the task changes",
+      "situations": [
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.phone-plan-to-code",
+          "pattern": "carry-over-a-setting",
+          "description": "A passage limit tuned for questions is about to be reused for writing code."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.small-and-large-reader",
+          "pattern": "explain-a-difference-between-models",
+          "description": "A picking step helps a small model far more than a large one."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.one-limit-two-features",
+          "pattern": "predict-a-compromise",
+          "description": "Two features with different best passage counts share one setting."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.bylaws-not-found",
+          "pattern": "locate-the-bottleneck",
+          "description": "Most wrong answers come from bylaws that never reached a strong model."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.top-model-with-clutter",
+          "pattern": "read-a-comparison",
+          "description": "A top model and a small model are tested with useful and useless passages."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.invoice-totals",
+          "pattern": "question-a-transfer",
+          "description": "A report on robustness for lookups is used for adding up invoices."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.filter-with-mistakes",
+          "pattern": "weigh-two-effects",
+          "description": "A filter removes clutter but sometimes throws out the only useful passage."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.ideas-skipped-last-year",
+          "pattern": "reopen-a-decision",
+          "description": "Four ideas were rejected with a strong model, and a smaller model now struggles."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.twelve-phone-plans",
+          "pattern": "find-the-mismatch",
+          "description": "A passage limit tuned on single-fact questions meets comparison questions."
+        },
+        {
+          "id": "context_retrieval.fit-selection-to-model-and-task.one-in-ten-to-the-small-model",
+          "pattern": "find-the-blind-spot",
+          "description": "Search results fill with useless passages while only the strong model is tracked."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best number differed between question answering and code. Three models, 2024"
+        },
+        {
+          "claimId": "context_retrieval-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Selection mattered most for weaker generators and ambiguous tasks. One controlled study, 2024"
+        },
+        {
+          "claimId": "context_retrieval-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Every model tested lost accuracy with noise, and 2025 frontier models lost little. Varied by task"
+        },
+        {
+          "claimId": "context_retrieval-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that more passages always help"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.judge-steps-by-final-answers",
+      "category": "Context Selection",
+      "action": "Judge a search score, an added field or an extra pipeline step by whether more final answers come out right",
+      "principle": "A part of the system can look better on its own measure while the final answers stay the same or get worse",
+      "prerequisites": [
+        "The search step and the final answers can be scored separately"
+      ],
+      "misconception": "A better part always makes a better whole",
+      "limits": [
+        "The link between relevance scores and answers was weak, not absent",
+        "The pipeline comparisons used long-context question answering"
+      ],
+      "takeaway": "Keep a test of the final answers with a simple version beside it, and make each addition prove itself there",
+      "situations": [
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.library-two-setups",
+          "pattern": "explain-a-mismatch-of-scores",
+          "description": "Two search setups for a library bot rank differently on relevance and on answers."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.incident-report-order",
+          "pattern": "choose-an-arrangement",
+          "description": "Four paragraphs from one incident report arrive sorted by match score."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.trust-lines-on-passages",
+          "pattern": "explain-a-drop-after-adding",
+          "description": "Trust and quality labels above each passage are followed by fewer right answers."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.trust-the-match-score",
+          "pattern": "explain-obedient-failure",
+          "description": "A model obeys a rule about match scores and gets worse."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.five-steps-and-plain-search",
+          "pattern": "make-a-comparison-fair",
+          "description": "An elaborate setup beats a plain one while sending three times as much text."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.six-setups-at-fifty",
+          "pattern": "explain-a-reversal",
+          "description": "The search with the best relevance does worst when it sends 50 passages."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.two-hotel-limits",
+          "pattern": "choose-the-label",
+          "description": "Two passages of one policy give different hotel limits."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.seven-steps-two-years",
+          "pattern": "find-the-missing-check",
+          "description": "An old pipeline turns out to do no better than a plain search."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.fourteen-labels",
+          "pattern": "set-an-entry-rule",
+          "description": "Correct and obeyed labels piled up and lowered the number of right answers."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.score-as-release-rule",
+          "pattern": "find-what-a-rule-blocks",
+          "description": "Search changes ship only if they raise a relevance score."
+        },
+        {
+          "id": "context_retrieval.judge-steps-by-final-answers.five-owners-one-pipeline",
+          "pattern": "explain-a-whole-from-parts",
+          "description": "Five good steps form a pipeline that loses to a plain search."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Relevance scores correlated weakly, and sometimes negatively, with answer quality. One 2026 study"
+        },
+        {
+          "claimId": "context_retrieval-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A simple pipeline in document order matched or beat elaborate ones at equal token budgets"
+        },
+        {
+          "claimId": "context_retrieval-135",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Quality metadata mostly reduced accuracy, even when models obeyed it. One 2026 study"
+        },
+        {
+          "claimId": "context_retrieval-109",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that a higher relevance score means a better answer"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.spend-context-on-new-information",
+      "category": "Context Selection",
+      "action": "Pick documents and passages by what they add to what the model already has",
+      "principle": "A copy, a rewording or a fact the model already knows takes up space without giving it anything new to answer from",
+      "prerequisites": [
+        "Only a limited number of passages goes to the model"
+      ],
+      "misconception": "A bigger library or a repeated passage makes the answers better",
+      "limits": [
+        "Varied passages help only with a repetitive pool and a question that needs several pieces",
+        "What a model knows differs by model and goes out of date"
+      ],
+      "takeaway": "Remove copies, check what the model knows without documents, and look for kinds of source you don't have",
+      "situations": [
+        {
+          "id": "context_retrieval.spend-context-on-new-information.board-game-second-source",
+          "pattern": "choose-the-source-that-adds",
+          "description": "A board game bot can get one more source on a rule it misapplies."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.four-travel-policies",
+          "pattern": "predict-the-effect-of-removal",
+          "description": "Three of four identical copies of a policy are removed from the model's input."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.travel-office-four-sets",
+          "pattern": "choose-what-to-remove",
+          "description": "A travel bot must lose one of four sets of pages."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.contractor-checklist",
+          "pattern": "choose-the-fix",
+          "description": "A question needs three pages, but near copies of one page fill every place."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.coding-helper-known-pages",
+          "pattern": "choose-a-check",
+          "description": "A developer wants to know which of 5,000 pages the model doesn't need."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.backpack-catalogue",
+          "pattern": "predict-a-side-effect",
+          "description": "A variety step is added to a product search that has no repeats."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.article-library-copies",
+          "pattern": "carry-over-a-result",
+          "description": "A step that saved text on an intranet is planned for a clean article library."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.office-for-thirty",
+          "pattern": "match-a-step-to-a-question",
+          "description": "Four wiki questions differ in how many pages their answers need."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.five-rewordings",
+          "pattern": "match-a-fix-to-the-failure",
+          "description": "A team adds reworded copies although the right article is nearly always found."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.copies-before-the-pick",
+          "pattern": "reorder-two-steps",
+          "description": "A step that removes copies moves from after the pick to before it."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.pruned-for-the-old-model",
+          "pattern": "find-the-blind-spot",
+          "description": "A library was cut to fit one model's knowledge, and the model is about to change."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.copies-come-back",
+          "pattern": "make-a-gain-last",
+          "description": "The saving from a one-time clean-up fades as people attach the same files again."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.one-standard-article",
+          "pattern": "trace-a-slow-loss",
+          "description": "Different kinds of source are merged into standard articles, and answers get worse."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.plus-eight-minus-eight",
+          "pattern": "look-behind-an-average",
+          "description": "A variety step helps one kind of question and harms another by the same amount."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.bot-reads-its-replies",
+          "pattern": "trace-a-feedback-loop",
+          "description": "A bot's own replies double its library without better answers."
+        },
+        {
+          "id": "context_retrieval.spend-context-on-new-information.tax-rates-in-january",
+          "pattern": "add-the-missing-condition",
+          "description": "Pages on tax rates were removed because the model knew them, and then the rates changed."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Paraphrased copies didn't improve answers and diverse genres did. One 2026 study on fictional facts"
+        },
+        {
+          "claimId": "context_retrieval-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Diversity helped on redundant pools with multi-part questions and harmed clean pools"
+        },
+        {
+          "claimId": "context_retrieval-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Removing exact copies cut 24 percent on enterprise patterns and 0.16 percent on clean corpora"
+        },
+        {
+          "claimId": "context_retrieval-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pruning known facts cost under 2 points. One 2025 study on Wikipedia"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.shorten-without-losing-facts",
+      "category": "Context Selection",
+      "action": "Shorten what the model reads while checking that the facts the answer needs survive and that the step pays for itself",
+      "principle": "A shorter text works when it keeps the facts the answer needs, and shortening has a cost of its own",
+      "prerequisites": [
+        "Prompts are measured in tokens, which cost time and money to read"
+      ],
+      "misconception": "Shortening is judged by the size of the cut or by how well the result reads",
+      "limits": [
+        "Gains on summarization tasks were small",
+        "Time savings held only for matched prompt length, compression and hardware",
+        "The results come from a small number of studies"
+      ],
+      "takeaway": "Prefer whole relevant sentences, test in each language, and time the whole request",
+      "situations": [
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.pick-or-summarize-help-page",
+          "pattern": "compare-two-methods",
+          "description": "Two tools shorten help pages, one by picking sentences and one by writing a summary."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.hotel-guide-two-pages",
+          "pattern": "choose-what-to-keep",
+          "description": "A hotel bot goes from reading 20 pages to reading 2 per question."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.gift-card-rule",
+          "pattern": "repair-a-method",
+          "description": "Word-by-word shortening turns a refund rule into something else."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.case-notes-first-lines",
+          "pattern": "question-a-conclusion",
+          "description": "A crude cut to case notes is taken as proof that long prompts are needed."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.sale-coat-return",
+          "pattern": "compare-versions",
+          "description": "Four versions of a returns page differ in form, and one lost the sale rule."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.halved-prompt-longer-wait",
+          "pattern": "find-the-hidden-cost",
+          "description": "Halving prompts makes the main model faster and the product slower."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.three-formats-one-score",
+          "pattern": "choose-the-next-step",
+          "description": "Three formats fail on the same questions, whose passages don't hold the answer."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.lease-question-to-summary",
+          "pattern": "find-where-a-method-stops",
+          "description": "A sentence picker that works for lease questions is used for a whole-report summary."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.late-fee-limit",
+          "pattern": "find-where-a-method-stops",
+          "description": "Ten matching pages work for lookups, but a lawyer asks whether something is absent."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.nightly-policy-summaries",
+          "pattern": "find-the-built-in-limit",
+          "description": "Summaries written overnight fail on questions about rare exceptions."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.finnish-help-pages",
+          "pattern": "isolate-the-faulty-part",
+          "description": "English answers survive a shortening tool and Finnish ones don't."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.faster-main-server",
+          "pattern": "change-one-condition",
+          "description": "The main model moves to a faster server while the shortening step stays put."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.thai-pages-uncut",
+          "pattern": "choose-a-targeted-fix",
+          "description": "A shortening tool harms a language with 4 percent of the traffic."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.yearly-insurance-audit",
+          "pattern": "meet-a-later-need",
+          "description": "Auditors have to trace each line the model read back to the policy."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.half-second-step",
+          "pattern": "set-a-condition",
+          "description": "A shortening step with a fixed cost meets very short and very long prompts."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.client-note-allergy",
+          "pattern": "trace-a-slow-loss",
+          "description": "A weekly rewritten note loses an allergy that was mentioned once."
+        },
+        {
+          "id": "context_retrieval.shorten-without-losing-facts.six-languages-later",
+          "pattern": "design-a-launch-test",
+          "description": "A shortening tool harms two of six added languages, and the overall score hides it."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fewer, better chosen tokens raised accuracy in 2023 and 2024 studies"
+        },
+        {
+          "claimId": "context_retrieval-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy followed whether the answer-bearing content survived. Fourteen representations, four generators"
+        },
+        {
+          "claimId": "context_retrieval-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Keeping whole sentences often beat summaries and token pruning. One 2024 comparison"
+        },
+        {
+          "claimId": "context_retrieval-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Time was saved only in a matched window. One 2026 study"
+        },
+        {
+          "claimId": "context_retrieval-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "English-trained compressors stripped useful content from other languages. One 2026 audit"
+        },
+        {
+          "claimId": "context_retrieval-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that more passages always help"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.trace-failures-to-a-step",
+      "category": "Search & Ranking",
+      "action": "Trace a wrong answer to the step that caused it before spending effort on a fix",
+      "principle": "The answering model works from what the search hands it, so work on the model can't make up for a passage that never arrived.",
+      "prerequisites": [
+        "A search step finds passages and a language model answers from them"
+      ],
+      "misconception": "A wrong answer means the language model is too weak.",
+      "limits": [
+        "The right passage doesn't guarantee a right answer",
+        "The share of search failures differs between systems",
+        "Both search and generation work show diminishing returns"
+      ],
+      "takeaway": "Log the passages behind each answer and sort the wrong answers by the step that failed.",
+      "situations": [
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.parental-leave-page",
+          "pattern": "why-a-swap-would-not-help",
+          "description": "A handbook bot gets five sick leave passages for a parental leave question."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.kettle-warranty-vote",
+          "pattern": "why-the-safeguard-failed",
+          "description": "Five answers agree on the wrong warranty after the search returned the wrong page."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.insurance-bot-log",
+          "pattern": "choose-the-missing-evidence",
+          "description": "An insurance bot's log can't show whether the search or the model failed."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.contract-clauses-review",
+          "pattern": "what-remains-after-the-fix",
+          "description": "A review splits 100 wrong answers into 74 search misses and 26 misreadings."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.prompt-gain-vanishes",
+          "pattern": "gain-lost-between-tests",
+          "description": "A prompt that works with hand-picked passages barely helps the whole bot."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.year-three-budget",
+          "pattern": "returns-that-shrink",
+          "description": "The same search budget brings 20 points in one year and 2 in the next."
+        },
+        {
+          "id": "context_retrieval.trace-failures-to-a-step.yearly-model-replacement",
+          "pattern": "investment-that-lasts",
+          "description": "A company replaces its answering model each year and wants lasting work."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Search misses caused most failures in a legal benchmark and in two other studies. The share is not the same in every system."
+        },
+        {
+          "claimId": "context_retrieval-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Stronger retrieval generally bought more answer quality than more generation effort in 2026 studies, with diminishing returns for both."
+        },
+        {
+          "claimId": "context_retrieval-07",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Up to 12.6 percent of samples failed even with perfect documents."
+        },
+        {
+          "claimId": "context_retrieval-49",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the right passage guarantees correct use. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.fit-the-search-to-your-text",
+      "category": "Search & Ranking",
+      "action": "Choose between keyword search, embedding search and both by testing them on your own documents and questions",
+      "principle": "A trained search model is strongest on text like its training text, while keyword search needs no training, so a result on one collection doesn't settle another.",
+      "prerequisites": [
+        "Keyword search matches words",
+        "Embedding search compares lists of numbers that stand for texts"
+      ],
+      "misconception": "Embedding search is newer and reads meaning, so it always beats keyword search.",
+      "limits": [
+        "Newer general embedding models can beat keyword search without training on the data",
+        "The language result comes from one Turkish study",
+        "The size of the gain from combining differs between collections"
+      ],
+      "takeaway": "Keep keyword search as a yardstick, and test each new kind of document before you trust an old win.",
+      "situations": [
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.tractor-manual-search",
+          "pattern": "explain-a-surprising-loser",
+          "description": "An embedding model trained on web questions loses to keyword search on tractor manuals."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.truck-driver-questions",
+          "pattern": "what-did-training-add",
+          "description": "An embedding model trained on driver questions beats keyword search on truck manuals."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.vet-clinic-first-day",
+          "pattern": "explain-how-it-works",
+          "description": "A keyword search gives decent results on vet notes on its first day."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.laptop-error-code",
+          "pattern": "what-does-combining-add",
+          "description": "Keyword and embedding search each find a different useful page for one question."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.small-dutch-model",
+          "pattern": "does-the-result-carry-over",
+          "description": "A developer picks the smallest model of a family after reading about the largest one."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.turkish-bank-help",
+          "pattern": "predict-a-comparison",
+          "description": "A bank chooses between a Turkish embedding model and a leading general one."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.finnish-help-overlap",
+          "pattern": "read-the-overlap",
+          "description": "Two searches solve overlapping groups of Finnish questions, and one of them may be dropped."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.six-turkish-questions",
+          "pattern": "is-the-difference-real",
+          "description": "Two models differ on six of 100 Turkish questions."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.nurses-equipment-manuals",
+          "pattern": "choose-the-training-data",
+          "description": "A hospital picks data to train a search model for its equipment manuals."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.built-for-polish",
+          "pattern": "what-would-justify-the-cost",
+          "description": "A colleague proposes a second, Polish-only embedding model."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.garden-shop-switch",
+          "pattern": "find-the-missing-comparison",
+          "description": "A garden shop celebrates a new search without knowing how the old one did."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.old-spare-parts-test",
+          "pattern": "what-has-aged",
+          "description": "A 2021 comparison of two searches is used for a choice years later."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.eight-language-models",
+          "pattern": "find-what-the-split-breaks",
+          "description": "A plan for eight language-specific models meets pages that exist in one language only."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.recipe-site-against-average",
+          "pattern": "reconcile-two-results",
+          "description": "An embedding model wins a benchmark average and loses on a recipe site."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.scores-on-two-scales",
+          "pattern": "find-the-hidden-weight",
+          "description": "Adding scores on two scales lets keyword search decide the merged list."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.french-manuals-swap",
+          "pattern": "reason-that-outlived-its-evidence",
+          "description": "A cheaper model replaces the one whose test result justified the design."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.twelve-country-sites",
+          "pattern": "local-test-global-decision",
+          "description": "An English test result is used to change the search in twelve countries."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.insurance-takeover",
+          "pattern": "which-result-separates-the-causes",
+          "description": "Embedding search drops on a new kind of document after a company takeover."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.click-log-training",
+          "pattern": "blind-spot-in-the-data",
+          "description": "A new search model learns from the clicks collected under the old search."
+        },
+        {
+          "id": "context_retrieval.fit-the-search-to-your-text.from-billing-to-repairs",
+          "pattern": "average-that-hides-a-shift",
+          "description": "A model trained on billing questions faces a growing share of repair questions."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "BM25 held up across 18 English datasets and in other languages, while dense retrievers often dropped outside their training domain. The models date from 2021 and 2022."
+        },
+        {
+          "claimId": "context_retrieval-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2020 dense retriever trained on in-domain questions beat BM25 by 9 to 19 points. The gain is in-domain."
+        },
+        {
+          "claimId": "context_retrieval-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Newer general models can beat BM25 without training on the data, but only the larger dense ones did in a 2024 Dutch benchmark."
+        },
+        {
+          "claimId": "context_retrieval-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Combining both searches beat either alone, most clearly out of domain and outside English."
+        },
+        {
+          "claimId": "context_retrieval-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Turkish-specialized embeddings showed no measurable advantage over leading general ones. One study."
+        },
+        {
+          "claimId": "context_retrieval-48",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that embedding search always wins. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.see-what-closeness-misses",
+      "category": "Search & Ranking",
+      "action": "Predict which searches a single embedding per text will get wrong",
+      "principle": "An embedding score mostly shows that two texts share a subject. It can miss a negation, a finer need, or a mix of conditions that one vector can't separate.",
+      "prerequisites": [
+        "An embedding is a list of numbers that stands for a text",
+        "Embedding search returns the texts with the closest numbers"
+      ],
+      "misconception": "A high similarity score means that the text says what the searcher wants.",
+      "limits": [
+        "The size of the effect depends on the model and data",
+        "The single-vector limit shows up on tasks built to reach it, and other causes contribute",
+        "Many ordinary searches work well with one vector"
+      ],
+      "takeaway": "Use filters, a reading step or several vectors where a search turns on a negation or a mix of conditions.",
+      "situations": [
+        {
+          "id": "context_retrieval.see-what-closeness-misses.canteen-opening-notes",
+          "pattern": "predict-two-scores",
+          "description": "Two canteen notes differ only in the word not, and a search scores both."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.nut-free-cakes",
+          "pattern": "pick-the-fix-that-reaches-the-cause",
+          "description": "A recipe search for cake without nuts returns nut cakes."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.vegan-boots",
+          "pattern": "compare-two-designs",
+          "description": "Two models store a different number of vectors for each product page."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.cancel-the-trial",
+          "pattern": "read-a-score",
+          "description": "Five pages about trials outrank the page about cancelling one."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.thai-one-pan",
+          "pattern": "why-the-fix-fell-short",
+          "description": "Extra training hardly improves a recipe search that mixes conditions."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.first-aid-and-forklift",
+          "pattern": "explain-a-surprising-failure",
+          "description": "A simple search for two skills misses people in a staff directory."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.foldable-and-rustproof",
+          "pattern": "does-the-fix-keep-up",
+          "description": "A catalogue grows a hundredfold after its vectors were doubled in length."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.quiet-hotel-with-pets",
+          "pattern": "look-for-the-side-effect",
+          "description": "Special training gives a hotel search a small gain on mixed searches."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.legal-search-blame",
+          "pattern": "test-an-explanation",
+          "description": "A colleague blames a known vector limit for failures that also appear on simple searches."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.contractor-travel-rules",
+          "pattern": "when-no-threshold-works",
+          "description": "A step that removes copies also removes one of two conflicting rules."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.museum-guide-scores",
+          "pattern": "two-measures-disagree",
+          "description": "Similarity scores rise after a model change while fewer answers are found."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.payroll-only",
+          "pattern": "strength-that-stops-helping",
+          "description": "A collection narrows from three subjects to one, and embedding search gets less precise."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.tool-shop-investment",
+          "pattern": "does-the-benchmark-match-the-traffic",
+          "description": "A tool shop considers an expensive model that wins a test of mixed searches."
+        },
+        {
+          "id": "context_retrieval.see-what-closeness-misses.penalty-and-renewal",
+          "pattern": "blind-spot-of-a-test",
+          "description": "A contract search passes its test for years and fails when lawyers ask for a group."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three studies found that a sentence and its negation often score almost the same."
+        },
+        {
+          "claimId": "context_retrieval-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Cosine similarity tracked broad topic rather than the finer research agenda in scientific literature."
+        },
+        {
+          "claimId": "context_retrieval-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One vector per text limits which sets of documents a query can return. A follow-up found other causes too."
+        },
+        {
+          "claimId": "context_retrieval-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several vectors per text beat one on tasks built to need them, and fine-tuning closed little of the gap."
+        },
+        {
+          "claimId": "context_retrieval-51",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that cosine similarity reflects meaning, including negation. Contradicted."
+        },
+        {
+          "claimId": "context_retrieval-95",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that better data and larger models remove single-vector failures. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.separate-lookup-from-relevance",
+      "category": "Search & Ranking",
+      "action": "Separate how well an index finds the nearest vectors from how well the results serve the user",
+      "principle": "The embedding model and the metric decide what counts as near. The index only decides how quickly and how faithfully the nearest vectors are found.",
+      "prerequisites": [
+        "An index is a structure that speeds up the lookup of close vectors",
+        "Exact search compares the query with every vector"
+      ],
+      "misconception": "A better index or a dedicated vector database gives more relevant results.",
+      "limits": [
+        "Index choice matters for speed and cost",
+        "An index with default settings can lose faithfulness on some data or loading orders",
+        "Large collections need more than a plain comparison with every vector"
+      ],
+      "takeaway": "Compare the index with exact search, and judge the search by what users need to find.",
+      "situations": [
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.handbook-bot-storage",
+          "pattern": "smallest-sufficient-design",
+          "description": "A handbook bot with 1,200 vectors needs a way to find the closest five."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.photo-app-index",
+          "pattern": "name-the-trade",
+          "description": "A photo app thinks about replacing a full comparison with HNSW."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.same-vectors-loaded-twice",
+          "pattern": "explain-a-difference",
+          "description": "The same vectors in two loading orders give an index with different results."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.viking-ships",
+          "pattern": "find-the-responsible-part",
+          "description": "Two related phrases get distant numbers in a museum search."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.job-board-switch",
+          "pattern": "clear-a-suspect",
+          "description": "A job board blames its new index for poor matches, and exact search agrees with the index."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.cosine-or-dot-product",
+          "pattern": "compare-two-measures",
+          "description": "Two passages swap places when the similarity metric changes."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.advertised-recall",
+          "pattern": "what-does-the-number-count",
+          "description": "A database advertises 99 percent recall, and the bot finds the right page 62 percent of the time."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.four-test-runs",
+          "pattern": "spend-a-small-test-budget",
+          "description": "A library can afford four test runs to improve which books its search returns."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.furniture-methods",
+          "pattern": "explain-a-conflict",
+          "description": "The method with lower recall leads to more purchases in a furniture shop."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.intranet-second-store",
+          "pattern": "find-the-hidden-cost",
+          "description": "A colleague wants a vector database beside a search engine that already stores vectors."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.model-ranking-flips",
+          "pattern": "find-the-hidden-factor",
+          "description": "Two embedding models swap places when the index is taken away."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.three-years-of-recall",
+          "pattern": "goal-that-misses-the-purpose",
+          "description": "A team improves recall for three years without helping customers."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.photos-on-text-settings",
+          "pattern": "old-check-new-data",
+          "description": "Default index settings were checked for text and then reused for photos and sound."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.doubling-every-year",
+          "pattern": "when-to-revisit-a-simple-design",
+          "description": "A tool with a full vector comparison doubles its data each year."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.one-second-budget",
+          "pattern": "saving-that-pays-for-something-else",
+          "description": "A faster index frees time in a search that must answer within one second."
+        },
+        {
+          "id": "context_retrieval.separate-lookup-from-relevance.monthly-rebuild",
+          "pattern": "measure-the-noise-first",
+          "description": "Scores move after each monthly rebuild, and the team blames the code."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retriever and metric changed quality significantly in a 2026 study, and the index structure hardly did."
+        },
+        {
+          "claimId": "context_retrieval-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "HNSW matched exact search quality and cut query time in 2026 question-answering studies."
+        },
+        {
+          "claimId": "context_retrieval-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An existing search library served OpenAI embeddings adequately, and flat indexes are viable for smaller collections."
+        },
+        {
+          "claimId": "context_retrieval-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Application metrics ranked 13 methods in a substantially different order than recall and latency. One benchmark."
+        },
+        {
+          "claimId": "context_retrieval-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "HNSW recall moved by up to 12 points with the data and the insertion order, at default settings. One study."
+        },
+        {
+          "claimId": "context_retrieval-93",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that vector search needs a dedicated database. Contradicted."
+        },
+        {
+          "claimId": "context_retrieval-97",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a recall and latency ranking picks the best method for an application. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.make-extra-steps-earn-their-place",
+      "category": "Search & Ranking",
+      "action": "Decide whether a reranking or rewriting step earns its place in a search",
+      "principle": "An extra step can repair a weak result and damage a good one, so its value depends on what the steps around it already do.",
+      "prerequisites": [
+        "A reranker is a model that reorders the results of a first search",
+        "A rewriting step changes the user's question before the search"
+      ],
+      "misconception": "Every extra step with a model in it makes the results better.",
+      "limits": [
+        "Reranking is often effective after a weaker first search",
+        "The rewriting result covers small models with one prompt",
+        "A gain on one kind of question may not hold for another"
+      ],
+      "takeaway": "Test the search with and without each step, and test again when a neighbouring step changes.",
+      "situations": [
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.strong-search-gets-reranker",
+          "pattern": "predict-a-side-effect",
+          "description": "A search that is right 95 times out of 100 gets a reranker."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.dog-on-fridays",
+          "pattern": "find-what-the-step-lost",
+          "description": "A rewritten question about dogs at work no longer matches the page."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.law-search-two-steps",
+          "pattern": "explain-a-design",
+          "description": "A law search uses a fast step to pick 100 pages and a slow step to order them."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.news-archive-budget",
+          "pattern": "fit-a-design-to-a-limit",
+          "description": "A news archive with keyword search wants a neural model on a small budget."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.ceiling-of-a-reranker",
+          "pattern": "find-the-ceiling",
+          "description": "A reranker works on 100 results that contain the right page for 80 of 100 questions."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.local-model-two-jobs",
+          "pattern": "cost-without-gain",
+          "description": "A small local model rewrites and answers, and the test result stays the same."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.and-for-part-timers",
+          "pattern": "find-the-limit-of-a-test",
+          "description": "A test of separate questions says rewriting is useless, and a follow-up question then fails."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.rerank-only-when-useful",
+          "pattern": "signal-before-the-step",
+          "description": "A shop wants to rerank only the searches that need it, without waiting."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.reranker-outlives-its-use",
+          "pattern": "same-part-new-surroundings",
+          "description": "A reranker that once helped now lowers the result of a better first search."
+        },
+        {
+          "id": "context_retrieval.make-extra-steps-earn-their-place.four-teams-four-steps",
+          "pattern": "steps-nobody-tested-together",
+          "description": "Four teams added steps before a search, and the search got worse."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reranking the top BM25 results is an effective design on a budget, often better than the neural model as first search."
+        },
+        {
+          "claimId": "context_retrieval-75",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reranking every query was suboptimal, and could make strong first results worse."
+        },
+        {
+          "claimId": "context_retrieval-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewriting by the same small model didn't beat plain search and added delay and failure points. One study."
+        },
+        {
+          "claimId": "context_retrieval-113",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a reranker always helps. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.show-code-outside-the-file",
+      "category": "Code & Repository Context",
+      "action": "Trace which code outside the open file or function a task depends on, and give it to the model",
+      "principle": "A model can only use the project facts it has read, so code that depends on another file needs that file's facts in the prompt",
+      "prerequisites": [
+        "Code in one file can call code defined in another",
+        "A model works from its training and from the text in its prompt"
+      ],
+      "misconception": "A capable or large enough model can work out private project code from the current file",
+      "limits": [
+        "The size of the gain varies by model, language and benchmark",
+        "Lines that depend on nothing outside the file have little to gain"
+      ],
+      "takeaway": "Before you blame the model, check whether it was shown the definitions that the code depends on",
+      "situations": [
+        {
+          "id": "context_retrieval.show-code-outside-the-file.invented-invoice-method",
+          "pattern": "missing-definition-diagnosis",
+          "description": "A completion tool that sends only the open file suggests a method that the class in another file doesn't have."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.tool-reads-more-files",
+          "pattern": "which-one-gains",
+          "description": "A completion tool starts to read the whole project, and the player picks the suggestion that depends on it."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.small-model-wins",
+          "pattern": "explain-the-surprise",
+          "description": "A small model with project files beats a much larger model that sees only the open file."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.imports-of-order-py",
+          "pattern": "find-the-signal",
+          "description": "A tool has to find the files that one Python file relies on without running code."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.rate-returns-nothing",
+          "pattern": "what-is-out-of-view",
+          "description": "A developer pastes only the crashing function, although the empty value comes from another file."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.blank-parcel-labels",
+          "pattern": "symptom-fixed-cause-left",
+          "description": "An assistant that sees only the crashing function hides the symptom while the cause stays in another function."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.import-line-only",
+          "pattern": "what-the-text-contains",
+          "description": "A colleague thinks that an import line lets the model see the imported function."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.seventh-payment-handler",
+          "pattern": "blind-spot-of-a-method",
+          "description": "A tool that follows imports misses the logging habit shared by six handlers that aren't imported."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.three-prompts-forty-bugs",
+          "pattern": "fit-all-results",
+          "description": "Three prompts for the same bugs differ in how much code they include and how exact it is."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.three-models-two-years",
+          "pattern": "invest-over-time",
+          "description": "A team that changes models often has to pick one project against wrong private names."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.plugins-loaded-by-name",
+          "pattern": "slow-drift",
+          "description": "An app moves to plugins that are loaded by name, and a tool that reads imports loses sight of the links."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.thirty-small-repositories",
+          "pattern": "side-effect-of-restructuring",
+          "description": "Splitting a repository moves shared helpers out of the area that a completion tool reads."
+        },
+        {
+          "id": "context_retrieval.show-code-outside-the-file.january-models-in-june",
+          "pattern": "skill-against-memory",
+          "description": "One small model memorizes a repository and another learns to use files in its prompt, and the code changes."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Cross-file context improved completion over the current file alone, on 2022 and 2023 code models"
+        },
+        {
+          "claimId": "context_retrieval-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "File-level dependencies in the prompt improved completion cost-effectively, in one 2024 study; they complement retrieval"
+        },
+        {
+          "claimId": "context_retrieval-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small models with repository context beat far larger ones without it, in two 2023 studies on completion and compilation"
+        },
+        {
+          "claimId": "context_retrieval-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Precise repository context raised repair of repository-level bugs, in one 2024 study of 124 bugs"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.pick-code-by-need",
+      "category": "Code & Repository Context",
+      "action": "Choose the code for a prompt by what the new code calls and uses, and not only by how alike it looks",
+      "principle": "Looking alike and being needed are different things: types, calls and internal APIs carry the facts that new code has to match",
+      "prerequisites": [
+        "A search step can rank code by how alike it looks",
+        "Code has links such as calls, types and imports"
+      ],
+      "misconception": "The most similar code in the repository is the best thing to show the model",
+      "limits": [
+        "Similar code can still add useful examples, and one production system gained from combining both",
+        "Each structure-following study tests its own method, so the gain varies"
+      ],
+      "takeaway": "Start with the definitions the new code will call, then test whether look-alike code adds anything",
+      "situations": [
+        {
+          "id": "context_retrieval.pick-code-by-need.booking-code-for-refunds",
+          "pattern": "predict-the-side-effect",
+          "description": "A search step adds five similar functions that use a different payment service from the one the new code needs."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.definition-plus-call",
+          "pattern": "what-each-part-adds",
+          "description": "A tool shows the model a function's definition and an existing call to it."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.prices-file-left-out",
+          "pattern": "predict-after-removal",
+          "description": "A tool stops sending the file being edited, which contains a helper the new code should use."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.cancel-order-needs-payment",
+          "pattern": "explain-the-miss",
+          "description": "A search by likeness finds other cancelling functions and misses the payment function that the new code must call."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.guest-code-for-members",
+          "pattern": "read-the-score",
+          "description": "A search step gives a very high likeness score to a function that lacks the one rule that matters."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.mailer-methods-or-lookalike",
+          "pattern": "compare-two-sources",
+          "description": "A tool can add either the methods of an internal class or a similar function that uses a public package."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.price-becomes-text",
+          "pattern": "direction-of-the-link",
+          "description": "An assistant changes what a function returns without seeing the code that uses the result."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.config-links-everything",
+          "pattern": "limit-of-the-method",
+          "description": "Following every call and type from one function reaches a shared type that links to 900 files."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.eight-up-eight-down",
+          "pattern": "effects-that-cancel",
+          "description": "Adding look-alike code leaves the total unchanged while sixteen tasks change sides."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.oldmail-keeps-growing",
+          "pattern": "feedback-loop",
+          "description": "An assistant that copies look-alike code spreads a class that was replaced two years ago."
+        },
+        {
+          "id": "context_retrieval.pick-code-by-need.sunday-map-friday-errors",
+          "pattern": "decay-between-updates",
+          "description": "A weekly map of the code's calls gets less accurate as the week goes on."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In-file context and API information helped while similar code often added noise, in one 2025 study"
+        },
+        {
+          "claimId": "context_retrieval-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Structure-following context beat similarity-only retrieval in four studies; each proposes its own method"
+        },
+        {
+          "claimId": "context_retrieval-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Internal API information beat similar code for project-specific completion in 2025 work"
+        },
+        {
+          "claimId": "context_retrieval-91",
+          "role": "limits",
+          "basis": "observed",
+          "note": "One production report combined dependency context with similar code, so similar code is not useless"
+        },
+        {
+          "claimId": "context_retrieval-112",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that the most similar code is the best context"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.fit-the-amount-and-shape",
+      "category": "Code & Repository Context",
+      "action": "Predict how the amount, the size of the pieces and the selection of repository code affect a model's work",
+      "principle": "Having code in the prompt is not the same as using it well, so what comes along with the needed code matters too",
+      "prerequisites": [
+        "A context window limits how much a model can read at once",
+        "Code is often cut into pieces before it is searched"
+      ],
+      "misconception": "More code, or neater pieces, always gives better results",
+      "limits": [
+        "More cross-file context did help in one controlled study, up to 8,192 tokens",
+        "Results come from particular benchmarks and models"
+      ],
+      "takeaway": "Treat the amount, the pieces and the selection as settings to test, and don't take a full prompt as proof of a good one",
+      "situations": [
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.six-file-feature",
+          "pattern": "what-is-proven",
+          "description": "A developer pastes the whole repository and asks for a feature that touches six files."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.search-for-a-plain-loop",
+          "pattern": "cost-without-benefit",
+          "description": "A completion tool searches the repository for a loop that the model gets right anyway."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.only-functions-stored",
+          "pattern": "what-gets-lost",
+          "description": "A developer stores only the functions of each file and discards the rest."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.forty-five-opened-files",
+          "pattern": "what-the-log-shows",
+          "description": "A colleague takes a long list of opened files as proof that a coding agent understands the project."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.one-complete-idea",
+          "pattern": "hidden-assumption",
+          "description": "A colleague argues that functions must be the best pieces, and a trial with the team's developers disagrees."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.ninety-helpers",
+          "pattern": "overlooked-cost",
+          "description": "A colleague adds a whole file of helpers because the needed one is certain to be in it."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.twice-the-reading-room",
+          "pattern": "remedy-misses-cause",
+          "description": "A manager wants to buy a longer context window for a prompt that already holds the whole repository."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.nine-of-ten-in-sixty",
+          "pattern": "remedy-for-the-wrong-half",
+          "description": "An agent finds nearly all needed files but opens six times as many, and a teammate wants it to search more."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.search-only-when-unsure",
+          "pattern": "blind-spot-of-a-rule",
+          "description": "A completion tool skips its repository search whenever the model is sure of a line."
+        },
+        {
+          "id": "context_retrieval.fit-the-amount-and-shape.most-code-at-once",
+          "pattern": "proxy-against-outcome",
+          "description": "A team picks each new model by how much code it can read, and the number of redone changes doesn't drop."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Function pieces scored lower, and the amount of cross-file context mattered more than piece size, in one 2026 study"
+        },
+        {
+          "claimId": "context_retrieval-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Much retrieved cross-file context was unhelpful or harmful, in two studies on 2024 and 2025 code models"
+        },
+        {
+          "claimId": "context_retrieval-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Static-analysis pieces beat whole files on Python completion, in one 2025 study"
+        },
+        {
+          "claimId": "context_retrieval-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models struggled on repository tasks even with the whole repository in context, on three benchmarks"
+        },
+        {
+          "claimId": "context_retrieval-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Coding agents used much less than they explored, on one 2026 benchmark"
+        },
+        {
+          "claimId": "context_retrieval-52",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that functions are the best unit to cut code into"
+        },
+        {
+          "claimId": "context_retrieval-100",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that more repository context always helps"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.teach-an-unfamiliar-library",
+      "category": "Code & Repository Context",
+      "action": "Decide which documentation and examples a model needs for a library, and predict which mistakes will remain",
+      "principle": "Documentation supplies facts that training lacks, but the model still has to work out how to use them and may fall back on older habits",
+      "prerequisites": [
+        "A model's training ends at some date",
+        "A library's documentation can hold descriptions, parameters and examples"
+      ],
+      "misconception": "Once the right documentation is in the prompt, the model will use the library correctly",
+      "limits": [
+        "The gain depends on the library and the model",
+        "The findings on examples and updates come from Python and private-library benchmarks"
+      ],
+      "takeaway": "Add documentation for what the model doesn't know, include a working example, and expect misuse and outdated calls",
+      "situations": [
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.tinysolar-docs-page",
+          "pattern": "before-after-cause",
+          "description": "A model invents functions for a brand new library until a docs page is pasted into the prompt."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.one-part-of-charting-docs",
+          "pattern": "choose-one-item",
+          "description": "A prompt has room for one part of the docs of an unknown charting library."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.list-treated-as-value",
+          "pattern": "classify-the-error",
+          "description": "An assistant with the right docs calls the right private function and mishandles its result."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.example-without-port",
+          "pattern": "spot-the-risk",
+          "description": "Docs for a rare library contain an outdated example that contradicts the text."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.resize-photo-example",
+          "pattern": "find-a-trusted-source",
+          "description": "A private library has no example code, and the prompt needs one that's known to work."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.room-for-one-library",
+          "pattern": "rank-by-gap",
+          "description": "A prompt has room for the docs of one of four libraries that an app uses."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.connect-after-replacement",
+          "pattern": "trace-the-source",
+          "description": "A model writes a replaced function although the docs in its prompt describe the change."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.upload-before-start",
+          "pattern": "find-the-gap",
+          "description": "A correct docs page omits that another function has to be called first."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.ninety-six-and-sixty-one",
+          "pattern": "split-the-failures",
+          "description": "Two counts from the same 100 tasks separate choosing a function from using it correctly."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.half-moved-project",
+          "pattern": "conflicting-evidence",
+          "description": "A prompt combines docs for a new version with project files that still use the old one."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.see-message",
+          "pattern": "one-link-away",
+          "description": "A docs search adds the page for a function but not the page for the type that the function takes."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.dollars-passed-as-cents",
+          "pattern": "fix-at-the-source",
+          "description": "Twenty teams' assistants keep passing dollars to a payments library that expects cents."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.two-months-against-a-year",
+          "pattern": "two-clocks",
+          "description": "A library changes every two months while the model that uses it is replaced once a year."
+        },
+        {
+          "id": "context_retrieval.teach-an-unfamiliar-library.example-breaks-weekly",
+          "pattern": "catch-before-spread",
+          "description": "A library changes weekly, and assistants in 30 teams copy the examples from its docs."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieved API documentation gave large gains on libraries missing from training, in three studies"
+        },
+        {
+          "claimId": "context_retrieval-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Example code helped most among the parts of the documentation, in 2026 work"
+        },
+        {
+          "claimId": "context_retrieval-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models misused private APIs even with accurate documentation, in two 2026 studies"
+        },
+        {
+          "claimId": "context_retrieval-123",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models often kept outdated usage despite updated documentation, in one 2026 study of Python libraries"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.check-code-against-the-project",
+      "category": "Code & Repository Context",
+      "action": "Pick a check outside the model that exposes code which doesn't fit the project, and say what the check can't see",
+      "principle": "A compiler or type checker knows the project's real names and types, so it can point at mismatches, but it doesn't know what you meant",
+      "prerequisites": [
+        "A type checker compares calls with definitions",
+        "Tests check behaviour"
+      ],
+      "misconception": "Code that passes the compiler does what was asked",
+      "limits": [
+        "The evidence covers Java and Python with 2023 and 2024 models",
+        "Untyped code gives a checker less to work with"
+      ],
+      "takeaway": "Send the checker's findings back to the assistant, and check the behaviour separately",
+      "situations": [
+        {
+          "id": "context_retrieval.check-code-against-the-project.missing-fetchall",
+          "pattern": "match-check-to-error",
+          "description": "An assistant calls a method that the project's Database class doesn't have."
+        },
+        {
+          "id": "context_retrieval.check-code-against-the-project.twenty-is-a-number",
+          "pattern": "why-the-check-passed",
+          "description": "A build accepts a discount of 20 where the function expects a fraction."
+        },
+        {
+          "id": "context_retrieval.check-code-against-the-project.invoice-code-deleted",
+          "pattern": "what-the-loop-rewards",
+          "description": "An assistant reaches zero compiler errors by deleting the feature that caused them."
+        },
+        {
+          "id": "context_retrieval.check-code-against-the-project.open-still-works",
+          "pattern": "match-check-to-error",
+          "description": "An assistant keeps writing a call that works today and will be removed next year."
+        },
+        {
+          "id": "context_retrieval.check-code-against-the-project.nine-hundred-old-errors",
+          "pattern": "signal-in-noise",
+          "description": "An assistant gets 900 old type errors along with the few that its change caused."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Static analysis or compiler feedback fixed many project-context errors, in 2023 and 2024 studies"
+        },
+        {
+          "claimId": "context_retrieval-122",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Misuse remains with accurate documentation, so a check outside the model is worth having; that step is our inference"
+        },
+        {
+          "claimId": "context_retrieval-123",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Outdated calls remain with updated documentation, so a check for them is worth having; that step is our inference"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.measure-context-on-real-work",
+      "category": "Code & Repository Context",
+      "action": "Design a comparison that shows whether a change to the repository context helps on your own work",
+      "principle": "A score only answers the question that its comparison isolates, so change one thing and test on tasks like the real ones",
+      "prerequisites": [
+        "A fair comparison changes one thing at a time",
+        "A tool can be tested on a fixed set of tasks"
+      ],
+      "misconception": "A better score proves that the part you had in mind caused it",
+      "limits": [
+        "A small test set can move by chance",
+        "A test on your own work doesn't predict other projects"
+      ],
+      "takeaway": "Before you trust a result, ask what else differed and whether the tasks need what you added",
+      "situations": [
+        {
+          "id": "context_retrieval.measure-context-on-real-work.order-of-four-files",
+          "pattern": "design-the-comparison",
+          "description": "A colleague says that file order can't matter, and the player picks the comparison that tests it."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.sixty-two-lines-right",
+          "pattern": "missing-baseline",
+          "description": "A teammate takes a single score as proof that the search step helps."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.always-two-thousand-tokens",
+          "pattern": "untested-variable",
+          "description": "A developer varies the size of code pieces while the total amount stays fixed."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.cut-again",
+          "pattern": "confounded-change",
+          "description": "A colleague credits a shorter prompt for a gain that came with a different choice of code."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.sixty-four-against-fifty-one",
+          "pattern": "missing-cell",
+          "description": "A colleague compares a small model that has project code with a large model that doesn't."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.hidden-line-visible-import",
+          "pattern": "answer-leaks-into-test",
+          "description": "A test hides one line of a finished file but leaves the import that belongs to it."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.best-match-last-or-first",
+          "pattern": "confounded-order",
+          "description": "Two methods for choosing files also differ in where they put the best match."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.expert-files-ceiling",
+          "pattern": "find-the-ceiling",
+          "description": "A test with ideal files shows how far a better search step can take an assistant."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.price-of-a-fixed-line",
+          "pattern": "cost-against-gain",
+          "description": "Two ways to add context fix a similar number of lines at very different token costs."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.new-tool-new-editor",
+          "pattern": "design-the-comparison",
+          "description": "A team wants to know whether developers gain from a new completion tool in the month the editor changes too."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.three-blocks-three-teams",
+          "pattern": "parts-against-whole",
+          "description": "Three teams test their own prompt blocks separately, and the combined prompt does worse."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.planner-map-second-agent",
+          "pattern": "remove-one-part",
+          "description": "Three added parts raised an assistant's file finding by two points and cost a developer's full time."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.pilot-of-easy-bugs",
+          "pattern": "unrepresentative-sample",
+          "description": "A pilot used only bugs inside one function, and daily bugs mostly involve several files."
+        },
+        {
+          "id": "context_retrieval.measure-context-on-real-work.two-hundred-milliseconds",
+          "pattern": "slow-drift",
+          "description": "A fixed time limit for collecting code stays the same while the repository grows fourfold."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-39",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Retrieved code can harm as well as help, so a comparison without it is needed"
+        },
+        {
+          "claimId": "context_retrieval-37",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Piece size and total amount are separate settings with different effects"
+        },
+        {
+          "claimId": "context_retrieval-40",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Dependencies were more cost-effective than retrieval in one 2024 study, so cost belongs in the comparison"
+        },
+        {
+          "claimId": "context_retrieval-88",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Similar code often added noise, so its effect has to be checked by task"
+        },
+        {
+          "claimId": "context_retrieval-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One production system was judged by acceptance in an A/B test under a time budget"
+        },
+        {
+          "claimId": "context_retrieval-92",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Order and granularity change quality, so they can confuse a comparison"
+        },
+        {
+          "claimId": "context_retrieval-101",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Models failed tasks even with the ideal files, so a better search has a ceiling"
+        },
+        {
+          "claimId": "context_retrieval-102",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Elaborate scaffolding gave marginal retrieval gains, so each part needs its own test"
+        },
+        {
+          "claimId": "context_retrieval-103",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Model size and access to context are separate factors"
+        },
+        {
+          "claimId": "context_retrieval-104",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Repository-level bugs are harder from the function alone, so the mix of bugs decides a pilot's result"
+        },
+        {
+          "claimId": "context_retrieval-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study built a benchmark free of leaked imports"
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.size-pieces-for-the-questions",
+      "category": "Chunking & Document Preparation",
+      "action": "Choose the size of the pieces from the questions people ask, and predict what that size does to the index",
+      "principle": "A small piece matches one fact closely but carries little around it, and a large piece carries more but matches less sharply, so each size trades one kind of question, and index size, for another",
+      "prerequisites": [
+        "A search step finds pieces of documents and a model answers from them"
+      ],
+      "misconception": "There is one best piece size, and smaller or larger is simply better",
+      "limits": [
+        "Search models differ in which size suits them",
+        "The speed findings cover search, not the time the model takes to write"
+      ],
+      "takeaway": "Write down the kinds of question first, then test sizes on each kind at full index size",
+      "situations": [
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.boiler-fuse-and-upkeep",
+          "pattern": "two-questions-one-setting",
+          "description": "One manual serves a one-fact question and a question that needs several pages."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.ten-times-smaller-pieces",
+          "pattern": "predict-count-and-speed",
+          "description": "The same manuals are cut into pieces a tenth of the size."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.berlin-office-notes",
+          "pattern": "explain-thin-answer",
+          "description": "Reasons spread over two pages of notes, and the model gets three tiny pieces."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.replacement-drill-weight",
+          "pattern": "find-the-two-step-question",
+          "description": "A catalog is stored one fact at a time, and only one fact comes back."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.six-second-reply",
+          "pattern": "match-fix-to-slow-part",
+          "description": "A slow reply is almost all writing time, and the proposed fix targets the search."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.maker-of-the-drill",
+          "pattern": "explain-second-step-miss",
+          "description": "The second fact of a two-step answer shares no name with the question."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.longer-pieces-slower-reply",
+          "pattern": "trace-shifted-cost",
+          "description": "Longer pieces speed up the search and slow the whole reply."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.five-regions-two-pieces",
+          "pattern": "apply-two-limits",
+          "description": "Longer pieces and a fixed amount of room leave space for only two documents."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.single-fact-test-set",
+          "pattern": "predict-blind-metric",
+          "description": "Users move to linked questions while the weekly test stays with single facts."
+        },
+        {
+          "id": "context_retrieval.size-pieces-for-the-questions.sample-of-a-thousand",
+          "pattern": "find-what-scale-hides",
+          "description": "Two piece sizes look equally fast on a tiny sample of a huge collection."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three 2025 and 2026 studies find that small pieces favor short facts and large ones favor broad context. No size wins everywhere."
+        },
+        {
+          "claimId": "context_retrieval-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 studies find that smaller pieces enlarge the index and slow the search. Generation time was not measured."
+        },
+        {
+          "claimId": "context_retrieval-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study finds that single-statement pieces help one-fact questions and that the gain fades when facts must be linked. Older search models and LLaMA-2-7B-Chat only."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "category": "Chunking & Document Preparation",
+      "action": "Predict what is lost where a document is cut, and pick a repair that fits the loss",
+      "principle": "The search step hands over pieces one at a time, so an idea that a cut divides reaches the model in part unless the cut follows the text or the neighbors come along",
+      "prerequisites": [
+        "Documents are cut into pieces before they are searched"
+      ],
+      "misconception": "The search tool puts divided text back together, or overlap repairs every cut",
+      "limits": [
+        "The comparison that structure wins is with fixed character windows, not with fixed token windows",
+        "Overlap showed little or no gain in the studies, which used particular search models"
+      ],
+      "takeaway": "Look at where your cuts fall, and pay for repairs only where they change answers",
+      "situations": [
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.sale-jacket-refund",
+          "pattern": "predict-from-half-a-rule",
+          "description": "A refund rule and its exception land in different pieces, and only the rule is found."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.cookbook-two-tools",
+          "pattern": "predict-piece-contents",
+          "description": "One tool cuts a cookbook by character count and another cuts it by recipe."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.vendor-demo-crude-rival",
+          "pattern": "judge-the-comparison",
+          "description": "A vendor compares AI-guided cutting with the crudest possible method."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.half-overlap-count",
+          "pattern": "calculate-hidden-cost",
+          "description": "A manual is recut so that each piece repeats half of the one before."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.four-paragraph-section",
+          "pattern": "trace-the-rule",
+          "description": "A tool tries sections, then paragraphs, then sentences to stay under a limit."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.faq-with-overlap",
+          "pattern": "apply-rule-out-of-place",
+          "description": "A general rule about repeating text is applied to entries that are already whole."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.neighbors-of-a-find",
+          "pattern": "match-repair-to-failure",
+          "description": "Each find now brings along the pieces before and after it."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.forgotten-overlap-default",
+          "pattern": "choose-the-deciding-measure",
+          "description": "An old template makes every bot in the company store repeated text."
+        },
+        {
+          "id": "context_retrieval.keep-ideas-whole-at-the-cuts.neighbors-on-every-request",
+          "pattern": "narrow-a-costly-fix",
+          "description": "A repair for a rare failure is charged to every question."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 studies find that cutting along document structure beats fixed character windows."
+        },
+        {
+          "claimId": "context_retrieval-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study traces 17.9 percent of failures to cuts, and another recovers divided evidence by adding neighbors at a token cost."
+        },
+        {
+          "claimId": "context_retrieval-132",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2026 study and a 2025 chemistry benchmark find little or no gain from overlap, and a higher indexing cost."
+        },
+        {
+          "claimId": "context_retrieval-53",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Contested. Whether AI-guided cutting wins depends on the method it is compared with."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.repair-text-before-it-spreads",
+      "category": "Chunking & Document Preparation",
+      "action": "Trace a wrong or missing answer back to the step that turned the document into text",
+      "principle": "Every later step works from the extracted text, so what extraction loses or changes stays lost or wrong however good the search and the model are",
+      "prerequisites": [
+        "Files such as PDFs are turned into plain text before they are searched"
+      ],
+      "misconception": "A good search step or a strong model makes up for badly extracted text",
+      "limits": [
+        "Part of the evidence comes from interviews with practitioners",
+        "The size of the effect depends on the documents, and tables and drawings suffer most"
+      ],
+      "takeaway": "Read the extracted text of your hardest pages before tuning anything after it",
+      "situations": [
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.late-fee-scan",
+          "pattern": "predict-from-bad-text",
+          "description": "A scanned contract reaches the bot with a wrong percentage."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.pension-rate-trace",
+          "pattern": "locate-first-wrong-stage",
+          "description": "A wrong rate is followed back through the stages of a bot."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.x200-row-without-header",
+          "pattern": "name-the-missing-part",
+          "description": "The second half of a table reaches the model without its column names."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.photo-of-a-letter",
+          "pattern": "explain-missing-result",
+          "description": "A page that is an image is invisible to a text search."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.cooling-drawing-words",
+          "pattern": "find-the-unanswerable-question",
+          "description": "A drawing is saved as a list of the words in it."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.price-list-tool-on-blog",
+          "pattern": "predict-transfer-of-gain",
+          "description": "A tool that rescues tables is about to be used on plain paragraphs."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.zero-errors-log",
+          "pattern": "interpret-success-message",
+          "description": "A file conversion reports no errors, and the text has not been looked at."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.best-sales-month",
+          "pattern": "find-limit-of-a-fix",
+          "description": "Repeated column names repair lookups in a cut table, but not rankings."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.dose-quote-check",
+          "pattern": "find-safeguard-blind-spot",
+          "description": "A program checks quotes against text that was scanned wrongly."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.four-ways-one-failure",
+          "pattern": "reason-from-shared-failure",
+          "description": "Four ways of cutting all fail on diagrams and all work on reports."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.tuned-on-garbled-text",
+          "pattern": "revisit-after-upstream-fix",
+          "description": "Settings were tuned while part of the stored text was unreadable."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.prices-move-to-tables",
+          "pattern": "explain-drift-without-change",
+          "description": "A bot gets worse while its code, model and questions stay the same."
+        },
+        {
+          "id": "context_retrieval.repair-text-before-it-spreads.rate-table-business-case",
+          "pattern": "explain-diluted-gain",
+          "description": "A large gain in a trial on tables turns into one point across the company."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-129",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four 2024 to 2026 studies find that parsing and OCR errors reach the answer."
+        },
+        {
+          "claimId": "context_retrieval-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2025 interview studies place quality problems in the early steps and describe how they spread."
+        },
+        {
+          "claimId": "context_retrieval-130",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 studies find the largest gaps between preparation methods on questions about tables."
+        },
+        {
+          "claimId": "context_retrieval-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 studies find that layout-aware cutting helps table-heavy documents most, and that text-only methods did poorly on engineering diagrams."
+        },
+        {
+          "claimId": "context_retrieval-107",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: that retrieval removes the need to prepare documents."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.carry-the-document-into-the-piece",
+      "category": "Chunking & Document Preparation",
+      "action": "Decide which facts about its document each piece must carry, and what they are worth",
+      "principle": "A piece is searched on its own, so whatever tells it apart from similar pieces must be stored with it and must be true",
+      "prerequisites": [
+        "The search step compares a question with the stored text of each piece"
+      ],
+      "misconception": "The search step already knows which document and section a piece came from",
+      "limits": [
+        "The gain from headings was small in the one controlled study",
+        "A label that every candidate shares tells nothing apart"
+      ],
+      "takeaway": "Start with the titles and headings you already have, and make any paid label beat them",
+      "situations": [
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.restart-or-erase",
+          "pattern": "pick-the-distinguishing-label",
+          "description": "Two identical instructions in a manual lead to very different results."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.quarterly-report-mixup",
+          "pattern": "pick-fix-for-lookalikes",
+          "description": "Reports from many companies use nearly the same sentences."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.wrong-section-headings",
+          "pattern": "design-a-placebo",
+          "description": "A colleague doubts that the content of the headings causes the gain."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.press-forty-file-name",
+          "pattern": "find-the-missing-clue",
+          "description": "The machine is named only in the file name, which isn't stored for search."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.warranty-context-lines",
+          "pattern": "find-the-cost-driver",
+          "description": "An AI writes a line of context for every stored piece."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.nightly-news-refresh",
+          "pattern": "weigh-gain-against-repetition",
+          "description": "Two ways to give pieces their context, on pages that are stored again every night."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.keywords-versus-headings",
+          "pattern": "choose-the-right-baseline",
+          "description": "Paid keywords beat bare text, but free headings were never tried."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.friendlier-wiki-headings",
+          "pattern": "predict-slow-erosion",
+          "description": "Writers change their style of headings, and the search depends on them."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.rule-for-all-collections",
+          "pattern": "find-edge-of-evidence",
+          "description": "A result from well-structured manuals is about to become a company rule."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.fourteen-similar-manuals",
+          "pattern": "revisit-old-negative-result",
+          "description": "An idea that failed with one product comes up again with fourteen."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.travel-policy-lines",
+          "pattern": "predict-stale-derived-data",
+          "description": "Lines about a whole document are refreshed only when a single piece changes."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.descriptions-after-headings",
+          "pattern": "design-an-ablation",
+          "description": "A paid step was justified before a free one that may do the same job arrived."
+        },
+        {
+          "id": "context_retrieval.carry-the-document-into-the-piece.two-cheap-plans",
+          "pattern": "find-multiplying-costs",
+          "description": "One plan multiplies the pieces and the other pays for each piece."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-131",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2025 and 2026 find that document details on each piece help on structured, repetitive collections."
+        },
+        {
+          "claimId": "context_retrieval-133",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study finds that real headings beat shuffled ones. The effects are small."
+        },
+        {
+          "claimId": "context_retrieval-134",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study finds no measurable gain from generated labels over a free section path."
+        },
+        {
+          "claimId": "context_retrieval-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 comparison finds that added document context keeps search more coherent than late chunking, at a higher compute cost."
+        }
+      ]
+    },
+    {
+      "id": "context_retrieval.test-cuts-on-your-own-search",
+      "category": "Chunking & Document Preparation",
+      "action": "Judge a way of cutting documents by results on the search and the questions it will serve",
+      "principle": "How documents are cut changes results a lot, but which way wins depends on the search setting, the search model and the documents, so only a fair test of the real combination decides",
+      "prerequisites": [
+        "A test set holds questions with known right passages or answers"
+      ],
+      "misconception": "A smarter, costlier or better-reading option can be trusted to win without a test",
+      "limits": [
+        "Most results are from particular benchmarks and models",
+        "Scores for finding passages do not measure the final answer"
+      ],
+      "takeaway": "Hold everything else still, compare against a sensible simple method, and score each kind of use on its own",
+      "situations": [
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.clinic-guidelines-recut",
+          "pattern": "one-change-explain-gain",
+          "description": "A clinic changes only how its guidelines are cut, and the answers improve."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.two-pump-pages",
+          "pattern": "choose-the-direct-test",
+          "description": "Two versions of a help page compete to be found by the site's search."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.short-help-articles",
+          "pattern": "predict-no-change",
+          "description": "An AI-based cutter is proposed for articles that already fit in one piece."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.one-lease-same-label",
+          "pattern": "explain-useless-label",
+          "description": "Every piece of one long lease gets the same line about the lease."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.polished-help-page",
+          "pattern": "explain-surprising-drop",
+          "description": "A clearer rewrite of a help page comes up less often in search."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.four-mixed-results",
+          "pattern": "read-mixed-results",
+          "description": "An expensive way of cutting wins once, loses once and ties twice."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.ninety-combinations",
+          "pattern": "find-the-unmeasured-part",
+          "description": "A combination is picked by its search score and shipped in a bot."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.manual-winner-to-articles",
+          "pattern": "spot-the-untested-job",
+          "description": "A method that won inside one manual is proposed for a huge collection."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.larger-model-same-halves",
+          "pattern": "explain-remaining-misses",
+          "description": "A larger search model helps a little, but answers cut in two stay unfound."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.law-lead-to-other-fields",
+          "pattern": "name-the-hidden-assumption",
+          "description": "A model is chosen by its score in one of four fields."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.lawyers-two-searches",
+          "pattern": "resolve-conflicting-results",
+          "description": "One addition helps the search across contracts and hurts the search inside one."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.inherited-piece-size",
+          "pattern": "find-hidden-advantage",
+          "description": "A new model is tested with a piece size that was tuned for the old one."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.model-x-versus-y",
+          "pattern": "find-the-confounder",
+          "description": "Two bots differ in their model, and nobody has mentioned how their documents were cut."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.hand-picked-passages",
+          "pattern": "isolate-by-substitution",
+          "description": "Hand-picked passages lift the same model from 60 to 92 right answers."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.ninety-agreed-pairs",
+          "pattern": "interpret-confident-consensus",
+          "description": "Five engineers agree on almost every pair and do no better than a coin toss."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.contract-users-hidden",
+          "pattern": "reweigh-an-average",
+          "description": "A test is mostly about one kind of search, and the paying users do the other."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.one-choice-at-a-time",
+          "pattern": "find-untested-combination",
+          "description": "A shortcut tests ways of cutting with only one model."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.year-of-editor-picks",
+          "pattern": "assess-process-without-feedback",
+          "description": "Editors make 1,200 choices about the search and never see a search result."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.monthly-topic-refresh",
+          "pattern": "uncover-second-order-cost",
+          "description": "An expensive way of cutting forces the search to be refreshed less often."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.hospitals-then-law-firms",
+          "pattern": "find-the-break-even",
+          "description": "One search model serves hospitals now and law firms and banks later."
+        },
+        {
+          "id": "context_retrieval.test-cuts-on-your-own-search.yearly-search-budget",
+          "pattern": "match-spending-to-failures",
+          "description": "A team sorts its missed questions to choose between a larger model and better preparation."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "context_retrieval-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2025 and 2026 find large changes in quality from the cutting alone. One of them had only 30 questions."
+        },
+        {
+          "claimId": "context_retrieval-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2024 to 2026 find no consistent gain from topic-based cutting over fixed token windows."
+        },
+        {
+          "claimId": "context_retrieval-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study finds that the winner differs between search across a collection and search inside one long document."
+        },
+        {
+          "claimId": "context_retrieval-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 benchmark of 90 pairs. It scored finding passages, not answers."
+        },
+        {
+          "claimId": "context_retrieval-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2025 and 2026 find that larger search models score higher but stay sensitive to bad cuts."
+        },
+        {
+          "claimId": "context_retrieval-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study finds that engineers and models did no better than chance at picking the better version by reading."
+        },
+        {
+          "claimId": "context_retrieval-111",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: that topic-based cutting is always worth its extra computation."
+        }
+      ]
+    }
+  ]
+}

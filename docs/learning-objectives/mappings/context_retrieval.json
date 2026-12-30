@@ -1,0 +1,2805 @@
+{
+  "area": "context_retrieval",
+  "questions": [
+    {
+      "questionKey": "kLBgfgtWlmDS",
+      "version": "kLBgfgtWlmDS",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.staff-rules-with-handbook"
+    },
+    {
+      "questionKey": "GctJ0VB8VDGe",
+      "version": "GctJ0VB8VDGe",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.supplier-notes"
+    },
+    {
+      "questionKey": "qPrXV9+sdl+p",
+      "version": "qPrXV9+sdl+p",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.handbook-five-to-fifty"
+    },
+    {
+      "questionKey": "kxL5eDf5b38x",
+      "version": "kxL5eDf5b38x",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.tractor-manual-search"
+    },
+    {
+      "questionKey": "pwONUiHmNleK",
+      "version": "pwONUiHmNleK",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.manuals-near-the-limit"
+    },
+    {
+      "questionKey": "3c0ryycsYn7k",
+      "version": "3c0ryycsYn7k",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.canteen-opening-notes"
+    },
+    {
+      "questionKey": "EZ+h7BJstenN",
+      "version": "EZ+h7BJstenN",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.parental-leave-days"
+    },
+    {
+      "questionKey": "GUgrkzU9pF0+",
+      "version": "GUgrkzU9pF0+",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.invented-invoice-method"
+    },
+    {
+      "questionKey": "zKcPChWErqDn",
+      "version": "zKcPChWErqDn",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.dog-in-the-leeds-office"
+    },
+    {
+      "questionKey": "6cIvei/zsy/m",
+      "version": "6cIvei/zsy/m",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.boiler-fuse-and-upkeep"
+    },
+    {
+      "questionKey": "iVYRIOASGN2F",
+      "version": "iVYRIOASGN2F",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.textbook-search-two-points"
+    },
+    {
+      "questionKey": "7Xdg2OIZ8Rpu",
+      "version": "7Xdg2OIZ8Rpu",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.tomato-sun-hours"
+    },
+    {
+      "questionKey": "heOR7R8SZbJF",
+      "version": "heOR7R8SZbJF",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.wiki-prototype-without-tools"
+    },
+    {
+      "questionKey": "Vxw0m4yfCgcm",
+      "version": "Vxw0m4yfCgcm",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.handbook-bot-storage"
+    },
+    {
+      "questionKey": "ExHFXgufdgSg",
+      "version": "ExHFXgufdgSg",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.truck-driver-questions"
+    },
+    {
+      "questionKey": "CFeS6HWpbVOA",
+      "version": "CFeS6HWpbVOA",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.strong-search-gets-reranker"
+    },
+    {
+      "questionKey": "8mIFdjp8SiSS",
+      "version": "8mIFdjp8SiSS",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.clinic-guidelines-recut"
+    },
+    {
+      "questionKey": "PonK/ntdIs+s",
+      "version": "PonK/ntdIs+s",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.late-fee-scan"
+    },
+    {
+      "questionKey": "UcgPWoaKYlu5",
+      "version": "UcgPWoaKYlu5",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.ten-times-smaller-pieces"
+    },
+    {
+      "questionKey": "5a5VTb9xJYNE",
+      "version": "5a5VTb9xJYNE",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.library-two-setups"
+    },
+    {
+      "questionKey": "0p9hHbTstihA",
+      "version": "0p9hHbTstihA",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.board-game-second-source"
+    },
+    {
+      "questionKey": "XpUS4ENjOYe6",
+      "version": "XpUS4ENjOYe6",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.top-ten-of-help-pages"
+    },
+    {
+      "questionKey": "VtKbnQW5c00D",
+      "version": "VtKbnQW5c00D",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.fiftieth-reply"
+    },
+    {
+      "questionKey": "lpilHuBvrETB",
+      "version": "lpilHuBvrETB",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.restyled-help-page"
+    },
+    {
+      "questionKey": "7ZEtri73e9SM",
+      "version": "7ZEtri73e9SM",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.passages-then-manual"
+    },
+    {
+      "questionKey": "QcJVbXByuSbH",
+      "version": "QcJVbXByuSbH",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.tinysolar-docs-page"
+    },
+    {
+      "questionKey": "T8u4U58xrQ1J",
+      "version": "T8u4U58xrQ1J",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.booking-code-for-refunds"
+    },
+    {
+      "questionKey": "x9RWV3cF/zuf",
+      "version": "x9RWV3cF/zuf",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.six-file-feature"
+    },
+    {
+      "questionKey": "qYZSpuaiNFUZ",
+      "version": "qYZSpuaiNFUZ",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.pick-a-job-for-the-rules-bot"
+    },
+    {
+      "questionKey": "L95SzGlbFpWS",
+      "version": "L95SzGlbFpWS",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.contract-tool-sales-page"
+    },
+    {
+      "questionKey": "j3By3kSjC+Ty",
+      "version": "j3By3kSjC+Ty",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.two-holiday-numbers"
+    },
+    {
+      "questionKey": "7UwvvkUoiFVw",
+      "version": "7UwvvkUoiFVw",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.vet-clinic-first-day"
+    },
+    {
+      "questionKey": "eQRvZ5snznee",
+      "version": "eQRvZ5snznee",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.nut-free-cakes"
+    },
+    {
+      "questionKey": "7Dsz1Ay7bP9a",
+      "version": "7Dsz1Ay7bP9a",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.parental-leave-page"
+    },
+    {
+      "questionKey": "X2AhdQRlVlG7",
+      "version": "X2AhdQRlVlG7",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.berlin-office-notes"
+    },
+    {
+      "questionKey": "oDlLeWCm7ehf",
+      "version": "oDlLeWCm7ehf",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.sale-jacket-refund"
+    },
+    {
+      "questionKey": "lK3Dm5tqkGzH",
+      "version": "lK3Dm5tqkGzH",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.pension-rate-trace"
+    },
+    {
+      "questionKey": "WDVRGNVTCdEN",
+      "version": "WDVRGNVTCdEN",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.capital-and-travel-blog"
+    },
+    {
+      "questionKey": "9JgTLC0RY1e4",
+      "version": "9JgTLC0RY1e4",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.phone-plan-to-code"
+    },
+    {
+      "questionKey": "ixZ/UlrcG15U",
+      "version": "ixZ/UlrcG15U",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.four-travel-policies"
+    },
+    {
+      "questionKey": "GgN9XzwnTKoW",
+      "version": "GgN9XzwnTKoW",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.ninety-page-report"
+    },
+    {
+      "questionKey": "P0x88vzRf2uR",
+      "version": "P0x88vzRf2uR",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.contract-vote"
+    },
+    {
+      "questionKey": "icRxP9tAhJgy",
+      "version": "icRxP9tAhJgy",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.handbook-page-swap"
+    },
+    {
+      "questionKey": "UhVqGjh8NOkz",
+      "version": "UhVqGjh8NOkz",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.tool-reads-more-files"
+    },
+    {
+      "questionKey": "2yG1UK/X9GON",
+      "version": "2yG1UK/X9GON",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.search-for-a-plain-loop"
+    },
+    {
+      "questionKey": "eaNupZ0sSNeW",
+      "version": "eaNupZ0sSNeW",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.order-of-four-files"
+    },
+    {
+      "questionKey": "9WcaTZXIdNj/",
+      "version": "9WcaTZXIdNj/",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.dryer-manual-questions"
+    },
+    {
+      "questionKey": "bdyyN/+T/0ic",
+      "version": "bdyyN/+T/0ic",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.might-becomes-does"
+    },
+    {
+      "questionKey": "7S7aQgrHW5LD",
+      "version": "7S7aQgrHW5LD",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.photo-app-index"
+    },
+    {
+      "questionKey": "G2TLKNgpVfOX",
+      "version": "G2TLKNgpVfOX",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.dog-on-fridays"
+    },
+    {
+      "questionKey": "vCJ9qHj2jXE3",
+      "version": "vCJ9qHj2jXE3",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.same-vectors-loaded-twice"
+    },
+    {
+      "questionKey": "9oPD9SiLdUCX",
+      "version": "9oPD9SiLdUCX",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.x200-row-without-header"
+    },
+    {
+      "questionKey": "u/PQCKw7mhJm",
+      "version": "u/PQCKw7mhJm",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.two-pump-pages"
+    },
+    {
+      "questionKey": "wRHWMd3TLf74",
+      "version": "wRHWMd3TLf74",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.restart-or-erase"
+    },
+    {
+      "questionKey": "BGPreCIOmAdl",
+      "version": "BGPreCIOmAdl",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.manual-pages-ten-to-sixty"
+    },
+    {
+      "questionKey": "l6COPS61aCjj",
+      "version": "l6COPS61aCjj",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.small-and-large-reader"
+    },
+    {
+      "questionKey": "1jw4GxJ0H03b",
+      "version": "1jw4GxJ0H03b",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.pick-or-summarize-help-page"
+    },
+    {
+      "questionKey": "GfzpRacLfSTk",
+      "version": "GfzpRacLfSTk",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.travel-office-four-sets"
+    },
+    {
+      "questionKey": "dUp4y6G5aX6g",
+      "version": "dUp4y6G5aX6g",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.case-file-think"
+    },
+    {
+      "questionKey": "1L4FEf+QwX3F",
+      "version": "1L4FEf+QwX3F",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.four-text-sizes"
+    },
+    {
+      "questionKey": "yXM3ze5S5K1z",
+      "version": "yXM3ze5S5K1z",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.check-code-against-the-project",
+      "scenarioId": "context_retrieval.check-code-against-the-project.missing-fetchall"
+    },
+    {
+      "questionKey": "A1Ocipo1vYnb",
+      "version": "A1Ocipo1vYnb",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.definition-plus-call"
+    },
+    {
+      "questionKey": "8noCDeO4wnGM",
+      "version": "8noCDeO4wnGM",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.small-model-wins"
+    },
+    {
+      "questionKey": "CTLthrV+Ga9E",
+      "version": "CTLthrV+Ga9E",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.one-part-of-charting-docs"
+    },
+    {
+      "questionKey": "XovS+25fN4vA",
+      "version": "XovS+25fN4vA",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.huge-window-no-document"
+    },
+    {
+      "questionKey": "kQtHMKfkas5C",
+      "version": "kQtHMKfkas5C",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.returns-test-to-all-support"
+    },
+    {
+      "questionKey": "4qpS1G44mPiG",
+      "version": "4qpS1G44mPiG",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.small-model-with-encyclopedia"
+    },
+    {
+      "questionKey": "cC7BawqGDvBS",
+      "version": "cC7BawqGDvBS",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.laptop-error-code"
+    },
+    {
+      "questionKey": "qBlyp7LCT/ZD",
+      "version": "qBlyp7LCT/ZD",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.law-search-two-steps"
+    },
+    {
+      "questionKey": "fqN5GxJUQuZy",
+      "version": "fqN5GxJUQuZy",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.viking-ships"
+    },
+    {
+      "questionKey": "WJMMzCrQqxuD",
+      "version": "WJMMzCrQqxuD",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.cookbook-two-tools"
+    },
+    {
+      "questionKey": "DddvV31mFRLn",
+      "version": "DddvV31mFRLn",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.short-help-articles"
+    },
+    {
+      "questionKey": "BxnG916m3wY6",
+      "version": "BxnG916m3wY6",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.photo-of-a-letter"
+    },
+    {
+      "questionKey": "wjlid5jGbHKG",
+      "version": "wjlid5jGbHKG",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.descale-brew-200"
+    },
+    {
+      "questionKey": "NosbQrjqLJb0",
+      "version": "NosbQrjqLJb0",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.hotel-guide-two-pages"
+    },
+    {
+      "questionKey": "d0/RQk8zMbdo",
+      "version": "d0/RQk8zMbdo",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.contractor-checklist"
+    },
+    {
+      "questionKey": "/Lcus1wfIzHq",
+      "version": "/Lcus1wfIzHq",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.manuals-and-contract"
+    },
+    {
+      "questionKey": "t3F6sDPAqf7/",
+      "version": "t3F6sDPAqf7/",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.five-shuffles"
+    },
+    {
+      "questionKey": "CLlO+C649/BP",
+      "version": "CLlO+C649/BP",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.falcon-manager"
+    },
+    {
+      "questionKey": "by6c6S34wmM2",
+      "version": "by6c6S34wmM2",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.only-functions-stored"
+    },
+    {
+      "questionKey": "c6OAkfFLqa65",
+      "version": "c6OAkfFLqa65",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.imports-of-order-py"
+    },
+    {
+      "questionKey": "wIOAaGqxmV6N",
+      "version": "wIOAaGqxmV6N",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.list-treated-as-value"
+    },
+    {
+      "questionKey": "hPt8P/6SHCGu",
+      "version": "hPt8P/6SHCGu",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.headset-battery-hours"
+    },
+    {
+      "questionKey": "PFTyd53kMLE6",
+      "version": "PFTyd53kMLE6",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.compare-sentence-with-passage"
+    },
+    {
+      "questionKey": "Xlzlr1khJ11t",
+      "version": "Xlzlr1khJ11t",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.four-tools-three-collections"
+    },
+    {
+      "questionKey": "1wjCv0BbcE8x",
+      "version": "1wjCv0BbcE8x",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.small-dutch-model"
+    },
+    {
+      "questionKey": "5BVhrgd3Gt9G",
+      "version": "5BVhrgd3Gt9G",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.turkish-bank-help"
+    },
+    {
+      "questionKey": "1l+7qWX8RLG0",
+      "version": "1l+7qWX8RLG0",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.vegan-boots"
+    },
+    {
+      "questionKey": "pCBmNmT9YWsF",
+      "version": "pCBmNmT9YWsF",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.one-lease-same-label"
+    },
+    {
+      "questionKey": "l88Oij+iVoZv",
+      "version": "l88Oij+iVoZv",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.cooling-drawing-words"
+    },
+    {
+      "questionKey": "Om42nrJ/12tg",
+      "version": "Om42nrJ/12tg",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.polished-help-page"
+    },
+    {
+      "questionKey": "Eyb7JEzqvYoB",
+      "version": "Eyb7JEzqvYoB",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.incident-report-order"
+    },
+    {
+      "questionKey": "/M8zI4VIR8OE",
+      "version": "/M8zI4VIR8OE",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.coding-helper-known-pages"
+    },
+    {
+      "questionKey": "krnfRFP41PKs",
+      "version": "krnfRFP41PKs",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.trust-lines-on-passages"
+    },
+    {
+      "questionKey": "LOB1aW0Z1am0",
+      "version": "LOB1aW0Z1am0",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.sixty-extra-passages"
+    },
+    {
+      "questionKey": "+GXwl9CYTxJb",
+      "version": "+GXwl9CYTxJb",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.missing-column-names"
+    },
+    {
+      "questionKey": "wix5NzEyo+6i",
+      "version": "wix5NzEyo+6i",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.two-hotels"
+    },
+    {
+      "questionKey": "/6mVshbAkFV1",
+      "version": "/6mVshbAkFV1",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.prices-file-left-out"
+    },
+    {
+      "questionKey": "nh1TN8fTqcna",
+      "version": "nh1TN8fTqcna",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.rate-returns-nothing"
+    },
+    {
+      "questionKey": "GLHG1VBPWXSS",
+      "version": "GLHG1VBPWXSS",
+      "file": "junior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.example-without-port"
+    },
+    {
+      "questionKey": "l6FmLhBVIa+g",
+      "version": "l6FmLhBVIa+g",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.parking-rules-and-menus"
+    },
+    {
+      "questionKey": "vEbR4/gxgNm1",
+      "version": "vEbR4/gxgNm1",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.finnish-help-overlap"
+    },
+    {
+      "questionKey": "Ul0K9t+PN4Q6",
+      "version": "Ul0K9t+PN4Q6",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.news-archive-budget"
+    },
+    {
+      "questionKey": "1AxBBxxpW8uu",
+      "version": "1AxBBxxpW8uu",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.lab-door-code"
+    },
+    {
+      "questionKey": "G5r9a6tepl/5",
+      "version": "G5r9a6tepl/5",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.washing-machine-promise"
+    },
+    {
+      "questionKey": "GMgIN6nkmnaO",
+      "version": "GMgIN6nkmnaO",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.sixty-two-lines-right"
+    },
+    {
+      "questionKey": "vOV+1flIOb3t",
+      "version": "vOV+1flIOb3t",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.always-two-thousand-tokens"
+    },
+    {
+      "questionKey": "ldrjAq7I0SP7",
+      "version": "ldrjAq7I0SP7",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.vendor-demo-crude-rival"
+    },
+    {
+      "questionKey": "bvX0EvfrYq+N",
+      "version": "bvX0EvfrYq+N",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.cancer-leaflets-or-web"
+    },
+    {
+      "questionKey": "LS1tSUR+yZfn",
+      "version": "LS1tSUR+yZfn",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.one-limit-two-features"
+    },
+    {
+      "questionKey": "BcoLFGTTfvmN",
+      "version": "BcoLFGTTfvmN",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.machines-from-the-1990s"
+    },
+    {
+      "questionKey": "Q+YvOMHE4KTg",
+      "version": "Q+YvOMHE4KTg",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.thanks-and-a-random-lamp"
+    },
+    {
+      "questionKey": "XaNOL8YdGFjq",
+      "version": "XaNOL8YdGFjq",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.filter-before-the-links"
+    },
+    {
+      "questionKey": "GsPDf8PDunlk",
+      "version": "GsPDf8PDunlk",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.kettle-warranty-vote"
+    },
+    {
+      "questionKey": "OgK9CZ6BUl/t",
+      "version": "OgK9CZ6BUl/t",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.job-board-switch"
+    },
+    {
+      "questionKey": "SaXe2Wuy1zvJ",
+      "version": "SaXe2Wuy1zvJ",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.six-turkish-questions"
+    },
+    {
+      "questionKey": "gl/gfVWfTPkh",
+      "version": "gl/gfVWfTPkh",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.four-mixed-results"
+    },
+    {
+      "questionKey": "4ha/q7PeZE9N",
+      "version": "4ha/q7PeZE9N",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.quarterly-report-mixup"
+    },
+    {
+      "questionKey": "BoFTLg0Sc854",
+      "version": "BoFTLg0Sc854",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.half-overlap-count"
+    },
+    {
+      "questionKey": "D2N8+4/HVXZv",
+      "version": "D2N8+4/HVXZv",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.backpack-catalogue"
+    },
+    {
+      "questionKey": "LVm/MotHAbzw",
+      "version": "LVm/MotHAbzw",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.gift-card-rule"
+    },
+    {
+      "questionKey": "WsLyiJnKZ9vK",
+      "version": "WsLyiJnKZ9vK",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.bylaws-not-found"
+    },
+    {
+      "questionKey": "MH68zRst958Y",
+      "version": "MH68zRst958Y",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.five-of-sixty-tables"
+    },
+    {
+      "questionKey": "Qi5EfJlUTjFP",
+      "version": "Qi5EfJlUTjFP",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.four-groups-of-ten"
+    },
+    {
+      "questionKey": "j5iPa5oOTcEb",
+      "version": "j5iPa5oOTcEb",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.flat-scores"
+    },
+    {
+      "questionKey": "goBI8mxnnFbb",
+      "version": "goBI8mxnnFbb",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.resize-photo-example"
+    },
+    {
+      "questionKey": "PNT3so5XWSWC",
+      "version": "PNT3so5XWSWC",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.cancel-order-needs-payment"
+    },
+    {
+      "questionKey": "Q5YKpAv6EvzE",
+      "version": "Q5YKpAv6EvzE",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.forty-five-opened-files"
+    },
+    {
+      "questionKey": "aTl/O0shtygI",
+      "version": "aTl/O0shtygI",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.room-for-250-pages"
+    },
+    {
+      "questionKey": "p8pynKjf5quC",
+      "version": "p8pynKjf5quC",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.nine-links-or-three"
+    },
+    {
+      "questionKey": "OgkFZLOO26TK",
+      "version": "OgkFZLOO26TK",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.leaflet-search-and-check"
+    },
+    {
+      "questionKey": "1GVoylNr1fJs",
+      "version": "1GVoylNr1fJs",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.twelve-refusals"
+    },
+    {
+      "questionKey": "GZR6JswDh+hX",
+      "version": "GZR6JswDh+hX",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.ceiling-of-a-reranker"
+    },
+    {
+      "questionKey": "uk0P2m9OM3Ep",
+      "version": "uk0P2m9OM3Ep",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.cancel-the-trial"
+    },
+    {
+      "questionKey": "gFKMAxRYZMhs",
+      "version": "gFKMAxRYZMhs",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.cosine-or-dot-product"
+    },
+    {
+      "questionKey": "43Tw5yc7Wleu",
+      "version": "43Tw5yc7Wleu",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.price-list-tool-on-blog"
+    },
+    {
+      "questionKey": "25vm37rtuELm",
+      "version": "25vm37rtuELm",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.ninety-combinations"
+    },
+    {
+      "questionKey": "Hp1eME9we6H7",
+      "version": "Hp1eME9we6H7",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.four-paragraph-section"
+    },
+    {
+      "questionKey": "NIV+Xj8mDAhT",
+      "version": "NIV+Xj8mDAhT",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.warranty-noise-test"
+    },
+    {
+      "questionKey": "ySQZfgwElAcg",
+      "version": "ySQZfgwElAcg",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.case-notes-first-lines"
+    },
+    {
+      "questionKey": "vPpWrqmOu4Bv",
+      "version": "vPpWrqmOu4Bv",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.two-clause-questions"
+    },
+    {
+      "questionKey": "7RhXviYIocey",
+      "version": "7RhXviYIocey",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.four-failed-questions"
+    },
+    {
+      "questionKey": "AT4vl2Gg5Eqh",
+      "version": "AT4vl2Gg5Eqh",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.do-these-answer"
+    },
+    {
+      "questionKey": "WXzhSk4EYlR7",
+      "version": "WXzhSk4EYlR7",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.one-complete-idea"
+    },
+    {
+      "questionKey": "T0riGS+wBbJA",
+      "version": "T0riGS+wBbJA",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.blank-parcel-labels"
+    },
+    {
+      "questionKey": "5OlFGCh7ICFZ",
+      "version": "5OlFGCh7ICFZ",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.room-for-one-library"
+    },
+    {
+      "questionKey": "jgu8p/mSSGnX",
+      "version": "jgu8p/mSSGnX",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.twenty-three-of-forty"
+    },
+    {
+      "questionKey": "eNqQn5rbjnwm",
+      "version": "eNqQn5rbjnwm",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.call-summary-review"
+    },
+    {
+      "questionKey": "9eIESg5EgPwN",
+      "version": "9eIESg5EgPwN",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.free-with-phone-support"
+    },
+    {
+      "questionKey": "aZhCqducRHZM",
+      "version": "aZhCqducRHZM",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.nurses-equipment-manuals"
+    },
+    {
+      "questionKey": "2yM5lGNQXD7K",
+      "version": "2yM5lGNQXD7K",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.built-for-polish"
+    },
+    {
+      "questionKey": "CGm9RDXGnu9Q",
+      "version": "CGm9RDXGnu9Q",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.manual-winner-to-articles"
+    },
+    {
+      "questionKey": "EaBEI56lsKHu",
+      "version": "EaBEI56lsKHu",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.larger-model-same-halves"
+    },
+    {
+      "questionKey": "Fb/Kr2CaYFFq",
+      "version": "Fb/Kr2CaYFFq",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.replacement-drill-weight"
+    },
+    {
+      "questionKey": "GvuCiI0PSsRZ",
+      "version": "GvuCiI0PSsRZ",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.zero-errors-log"
+    },
+    {
+      "questionKey": "MJYRR2F7AK/3",
+      "version": "MJYRR2F7AK/3",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.sale-coat-return"
+    },
+    {
+      "questionKey": "j9Ds1pMChHYr",
+      "version": "j9Ds1pMChHYr",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.halved-prompt-longer-wait"
+    },
+    {
+      "questionKey": "KOwwKVzWjFds",
+      "version": "KOwwKVzWjFds",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.trust-the-match-score"
+    },
+    {
+      "questionKey": "NnELb423jjiq",
+      "version": "NnELb423jjiq",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.monday-and-tuesday"
+    },
+    {
+      "questionKey": "B3x1jaMuYd7Y",
+      "version": "B3x1jaMuYd7Y",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.ana-and-ben"
+    },
+    {
+      "questionKey": "zcFZadyX6sdN",
+      "version": "zcFZadyX6sdN",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.five-empty-groups"
+    },
+    {
+      "questionKey": "3S9QcANbwSjK",
+      "version": "3S9QcANbwSjK",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.guest-code-for-members"
+    },
+    {
+      "questionKey": "069Ko8U+qrQC",
+      "version": "069Ko8U+qrQC",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.ninety-helpers"
+    },
+    {
+      "questionKey": "imD/bg3jtK8K",
+      "version": "imD/bg3jtK8K",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.mailer-methods-or-lookalike"
+    },
+    {
+      "questionKey": "PVNHpdJS6DZU",
+      "version": "PVNHpdJS6DZU",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.cases-that-exist"
+    },
+    {
+      "questionKey": "wwumVuYmUa1w",
+      "version": "wwumVuYmUa1w",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.three-of-two-hundred"
+    },
+    {
+      "questionKey": "rtgFslQVtPwv",
+      "version": "rtgFslQVtPwv",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.wait-for-every-question"
+    },
+    {
+      "questionKey": "a6BZmwX3CMId",
+      "version": "a6BZmwX3CMId",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.thai-one-pan"
+    },
+    {
+      "questionKey": "zkffHza2WLxy",
+      "version": "zkffHza2WLxy",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.advertised-recall"
+    },
+    {
+      "questionKey": "ja48s/1hPwPY",
+      "version": "ja48s/1hPwPY",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.first-aid-and-forklift"
+    },
+    {
+      "questionKey": "LehEiQTKZe5V",
+      "version": "LehEiQTKZe5V",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.wrong-section-headings"
+    },
+    {
+      "questionKey": "RIq2fAhjT9cd",
+      "version": "RIq2fAhjT9cd",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.press-forty-file-name"
+    },
+    {
+      "questionKey": "szy390LLEYTd",
+      "version": "szy390LLEYTd",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.faq-with-overlap"
+    },
+    {
+      "questionKey": "OmhoZv5V8U/Y",
+      "version": "OmhoZv5V8U/Y",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.article-library-copies"
+    },
+    {
+      "questionKey": "bk2/ffgdWBCp",
+      "version": "bk2/ffgdWBCp",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.top-model-with-clutter"
+    },
+    {
+      "questionKey": "au3w+A128zLl",
+      "version": "au3w+A128zLl",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.refund-rule-page-40"
+    },
+    {
+      "questionKey": "Cz5+nM8k3A9Z",
+      "version": "Cz5+nM8k3A9Z",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.ninety-percent-full"
+    },
+    {
+      "questionKey": "WKCyaqnPI4+x",
+      "version": "WKCyaqnPI4+x",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.confidence-badge"
+    },
+    {
+      "questionKey": "2fgHKj718kxn",
+      "version": "2fgHKj718kxn",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.chat-log-product"
+    },
+    {
+      "questionKey": "HLPOyHiqyqPc",
+      "version": "HLPOyHiqyqPc",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.import-line-only"
+    },
+    {
+      "questionKey": "9nZ3An0/GWLL",
+      "version": "9nZ3An0/GWLL",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.twice-the-reading-room"
+    },
+    {
+      "questionKey": "C+HZQYm9cAgL",
+      "version": "C+HZQYm9cAgL",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.connect-after-replacement"
+    },
+    {
+      "questionKey": "CylTkch/enA+",
+      "version": "CylTkch/enA+",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.six-right-then-wrong"
+    },
+    {
+      "questionKey": "laG3U8oZ2FRR",
+      "version": "laG3U8oZ2FRR",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.three-times-as-large"
+    },
+    {
+      "questionKey": "pNnwyFqBRmqT",
+      "version": "pNnwyFqBRmqT",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.checks-cut-in-half"
+    },
+    {
+      "questionKey": "5qaJrJEVedKi",
+      "version": "5qaJrJEVedKi",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.local-model-two-jobs"
+    },
+    {
+      "questionKey": "bA0VpmESx4ID",
+      "version": "bA0VpmESx4ID",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.insurance-bot-log"
+    },
+    {
+      "questionKey": "C7fBILnoJE9N",
+      "version": "C7fBILnoJE9N",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.garden-shop-switch"
+    },
+    {
+      "questionKey": "gR4myIVcDuIS",
+      "version": "gR4myIVcDuIS",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.warranty-context-lines"
+    },
+    {
+      "questionKey": "CHLgQImXCXsP",
+      "version": "CHLgQImXCXsP",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.six-second-reply"
+    },
+    {
+      "questionKey": "csxMNmtkJPMg",
+      "version": "csxMNmtkJPMg",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.law-lead-to-other-fields"
+    },
+    {
+      "questionKey": "hcJk9iquezts",
+      "version": "hcJk9iquezts",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.office-for-thirty"
+    },
+    {
+      "questionKey": "L4Yl+jxp0bWE",
+      "version": "L4Yl+jxp0bWE",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.three-formats-one-score"
+    },
+    {
+      "questionKey": "c0vir7sJeH1r",
+      "version": "c0vir7sJeH1r",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.lease-question-to-summary"
+    },
+    {
+      "questionKey": "M9tWYHf5S0/4",
+      "version": "M9tWYHf5S0/4",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.scanned-form-gaps"
+    },
+    {
+      "questionKey": "px8xU8iST1D7",
+      "version": "px8xU8iST1D7",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.line-test-to-queries"
+    },
+    {
+      "questionKey": "Pz0oakcG+P6q",
+      "version": "Pz0oakcG+P6q",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.window-upgrade"
+    },
+    {
+      "questionKey": "0ycQAf582V9t",
+      "version": "0ycQAf582V9t",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.price-becomes-text"
+    },
+    {
+      "questionKey": "33GtQ/sFcvL6",
+      "version": "33GtQ/sFcvL6",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.upload-before-start"
+    },
+    {
+      "questionKey": "Wg2hwEYoOQAA",
+      "version": "Wg2hwEYoOQAA",
+      "file": "mid.ts",
+      "objectiveId": "context_retrieval.check-code-against-the-project",
+      "scenarioId": "context_retrieval.check-code-against-the-project.twenty-is-a-number"
+    },
+    {
+      "questionKey": "KVGwlLH0WPdv",
+      "version": "KVGwlLH0WPdv",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.weak-search-loses"
+    },
+    {
+      "questionKey": "Uj5Aud1aHbPe",
+      "version": "Uj5Aud1aHbPe",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.copied-charges"
+    },
+    {
+      "questionKey": "QOefT88G5Xx/",
+      "version": "QOefT88G5Xx/",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.contract-clauses-review"
+    },
+    {
+      "questionKey": "aU+EspaNUsZd",
+      "version": "aU+EspaNUsZd",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.best-first-second-last"
+    },
+    {
+      "questionKey": "2AuN9Jjw62vs",
+      "version": "2AuN9Jjw62vs",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.undated-rules"
+    },
+    {
+      "questionKey": "8am/WvGk5/hh",
+      "version": "8am/WvGk5/hh",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.late-fee-limit"
+    },
+    {
+      "questionKey": "0w/CR6UljFnH",
+      "version": "0w/CR6UljFnH",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.four-test-runs"
+    },
+    {
+      "questionKey": "h2cVU4VPADm9",
+      "version": "h2cVU4VPADm9",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.foldable-and-rustproof"
+    },
+    {
+      "questionKey": "9yXkyFONl4bE",
+      "version": "9yXkyFONl4bE",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.invoice-totals"
+    },
+    {
+      "questionKey": "uXy8vQzejXxE",
+      "version": "uXy8vQzejXxE",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.yes-no-to-summaries"
+    },
+    {
+      "questionKey": "DAwY1Vlh8RSk",
+      "version": "DAwY1Vlh8RSk",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.release-test-on-the-page"
+    },
+    {
+      "questionKey": "5qtaBL9jM0PD",
+      "version": "5qtaBL9jM0PD",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.thirty-two-hour-week"
+    },
+    {
+      "questionKey": "7fpv4cjMRr9S",
+      "version": "7fpv4cjMRr9S",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.names-dates-and-numbers"
+    },
+    {
+      "questionKey": "fUjg3gjs4hMI",
+      "version": "fUjg3gjs4hMI",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.quiet-hotel-with-pets"
+    },
+    {
+      "questionKey": "Ye5oHDCa6fg0",
+      "version": "Ye5oHDCa6fg0",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.furniture-methods"
+    },
+    {
+      "questionKey": "tL5WmsYlDbsw",
+      "version": "tL5WmsYlDbsw",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.and-for-part-timers"
+    },
+    {
+      "questionKey": "2ZplW7iatWXg",
+      "version": "2ZplW7iatWXg",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.lawyers-two-searches"
+    },
+    {
+      "questionKey": "JCz3SRWYbyYF",
+      "version": "JCz3SRWYbyYF",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.best-sales-month"
+    },
+    {
+      "questionKey": "hB/T0SNs2+mp",
+      "version": "hB/T0SNs2+mp",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.inherited-piece-size"
+    },
+    {
+      "questionKey": "13N/y4FmFDbq",
+      "version": "13N/y4FmFDbq",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.nightly-policy-summaries"
+    },
+    {
+      "questionKey": "bxkKg0LlX5oj",
+      "version": "bxkKg0LlX5oj",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.finnish-help-pages"
+    },
+    {
+      "questionKey": "EQPcB5Rgzddg",
+      "version": "EQPcB5Rgzddg",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.faster-main-server"
+    },
+    {
+      "questionKey": "AuzfD20tLB/U",
+      "version": "AuzfD20tLB/U",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.lookalike-on-top"
+    },
+    {
+      "questionKey": "F6+nF+1oDazC",
+      "version": "F6+nF+1oDazC",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.eight-times-the-budget"
+    },
+    {
+      "questionKey": "+imE12pJLvbd",
+      "version": "+imE12pJLvbd",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.sorted-cache-key"
+    },
+    {
+      "questionKey": "T/+82XxNuk0t",
+      "version": "T/+82XxNuk0t",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.ninety-six-and-sixty-one"
+    },
+    {
+      "questionKey": "KzBZoS5Bfa+/",
+      "version": "KzBZoS5Bfa+/",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.half-moved-project"
+    },
+    {
+      "questionKey": "6eewQIVEMT03",
+      "version": "6eewQIVEMT03",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-code-against-the-project",
+      "scenarioId": "context_retrieval.check-code-against-the-project.invoice-code-deleted"
+    },
+    {
+      "questionKey": "L7VY9XvOF7vI",
+      "version": "L7VY9XvOF7vI",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.hand-picked-pages"
+    },
+    {
+      "questionKey": "uNw3QEjrva49",
+      "version": "uNw3QEjrva49",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.thirty-or-ninety-days"
+    },
+    {
+      "questionKey": "DfnuLmpKfRrf",
+      "version": "DfnuLmpKfRrf",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.exam-score-and-ward-rules"
+    },
+    {
+      "questionKey": "MuNoGe+xGUyb",
+      "version": "MuNoGe+xGUyb",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.legal-search-blame"
+    },
+    {
+      "questionKey": "zfsTnuP6SLAx",
+      "version": "zfsTnuP6SLAx",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.intranet-second-store"
+    },
+    {
+      "questionKey": "qE9+djN8KNAg",
+      "version": "qE9+djN8KNAg",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.rerank-only-when-useful"
+    },
+    {
+      "questionKey": "NzFJWPjMLc/c",
+      "version": "NzFJWPjMLc/c",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.nightly-news-refresh"
+    },
+    {
+      "questionKey": "hpLbjLwvw4Gj",
+      "version": "hpLbjLwvw4Gj",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.maker-of-the-drill"
+    },
+    {
+      "questionKey": "U0PYMqhie8nZ",
+      "version": "U0PYMqhie8nZ",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.dose-quote-check"
+    },
+    {
+      "questionKey": "D+wib2naDhbv",
+      "version": "D+wib2naDhbv",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.model-x-versus-y"
+    },
+    {
+      "questionKey": "nEXXmWyqAKOt",
+      "version": "nEXXmWyqAKOt",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.filter-with-mistakes"
+    },
+    {
+      "questionKey": "Gww3J5lthnK3",
+      "version": "Gww3J5lthnK3",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.five-steps-and-plain-search"
+    },
+    {
+      "questionKey": "YMeMRW6Bspbh",
+      "version": "YMeMRW6Bspbh",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.six-setups-at-fifty"
+    },
+    {
+      "questionKey": "tjkIuFTvYT0i",
+      "version": "tjkIuFTvYT0i",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.return-page-rewrite"
+    },
+    {
+      "questionKey": "7Agpzxv0xX2V",
+      "version": "7Agpzxv0xX2V",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.growing-project-notes"
+    },
+    {
+      "questionKey": "BL+c61+plvrK",
+      "version": "BL+c61+plvrK",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.seventh-payment-handler"
+    },
+    {
+      "questionKey": "6YYhSG1JPWjP",
+      "version": "6YYhSG1JPWjP",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.config-links-everything"
+    },
+    {
+      "questionKey": "WNAnep/j4tiI",
+      "version": "WNAnep/j4tiI",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.nine-of-ten-in-sixty"
+    },
+    {
+      "questionKey": "OFBegzlnZzyr",
+      "version": "OFBegzlnZzyr",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.eighty-against-ninety-two"
+    },
+    {
+      "questionKey": "+C8PHkcdnyOx",
+      "version": "+C8PHkcdnyOx",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.forty-real-flags"
+    },
+    {
+      "questionKey": "+Gy4aJvR5C5N",
+      "version": "+Gy4aJvR5C5N",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.three-million-documents"
+    },
+    {
+      "questionKey": "Fi+mYCkMms/J",
+      "version": "Fi+mYCkMms/J",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.ana-and-ben"
+    },
+    {
+      "questionKey": "ai9BKmdFbSHY",
+      "version": "ai9BKmdFbSHY",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.old-spare-parts-test"
+    },
+    {
+      "questionKey": "t8ICXHKSNc5Q",
+      "version": "t8ICXHKSNc5Q",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.contractor-travel-rules"
+    },
+    {
+      "questionKey": "LGrWS7Pe1qud",
+      "version": "LGrWS7Pe1qud",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.longer-pieces-slower-reply"
+    },
+    {
+      "questionKey": "LgFDlqfxI7XI",
+      "version": "LgFDlqfxI7XI",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.four-ways-one-failure"
+    },
+    {
+      "questionKey": "W0J9Qb+5UHhF",
+      "version": "W0J9Qb+5UHhF",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.keywords-versus-headings"
+    },
+    {
+      "questionKey": "UrsURYLGq3iW",
+      "version": "UrsURYLGq3iW",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.nine-gained-fourteen-lost"
+    },
+    {
+      "questionKey": "j2bBqcI0j9n6",
+      "version": "j2bBqcI0j9n6",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.thai-pages-uncut"
+    },
+    {
+      "questionKey": "JKXTP3KjYrs+",
+      "version": "JKXTP3KjYrs+",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.ideas-skipped-last-year"
+    },
+    {
+      "questionKey": "NIG1ne6gyhgz",
+      "version": "NIG1ne6gyhgz",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.clause-82"
+    },
+    {
+      "questionKey": "HaR3Avh6c7D0",
+      "version": "HaR3Avh6c7D0",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.list-every-exclusion"
+    },
+    {
+      "questionKey": "MQl1vTMhYNmu",
+      "version": "MQl1vTMhYNmu",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.cut-again"
+    },
+    {
+      "questionKey": "vsR6rVrUG00N",
+      "version": "vsR6rVrUG00N",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.three-prompts-forty-bugs"
+    },
+    {
+      "questionKey": "6RiL80GZKLOp",
+      "version": "6RiL80GZKLOp",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.sixty-four-against-fifty-one"
+    },
+    {
+      "questionKey": "lriDidtM9Px/",
+      "version": "lriDidtM9Px/",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.eight-up-eight-down"
+    },
+    {
+      "questionKey": "ncBvsWgoUwws",
+      "version": "ncBvsWgoUwws",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.the-withdrawn-dose"
+    },
+    {
+      "questionKey": "zt/1PE6iH4P1",
+      "version": "zt/1PE6iH4P1",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.two-pharmacy-bots"
+    },
+    {
+      "questionKey": "slP3a0olIVVp",
+      "version": "slP3a0olIVVp",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.four-links-or-ten"
+    },
+    {
+      "questionKey": "1uW5jj3nJtBs",
+      "version": "1uW5jj3nJtBs",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.prompt-gain-vanishes"
+    },
+    {
+      "questionKey": "Y+0Jix6VPqfh",
+      "version": "Y+0Jix6VPqfh",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.museum-guide-scores"
+    },
+    {
+      "questionKey": "tLjhT8f/s3Z9",
+      "version": "tLjhT8f/s3Z9",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.reranker-outlives-its-use"
+    },
+    {
+      "questionKey": "Yll+T1MYDWnu",
+      "version": "Yll+T1MYDWnu",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.five-regions-two-pieces"
+    },
+    {
+      "questionKey": "h8Dw+8ON1RPP",
+      "version": "h8Dw+8ON1RPP",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.hand-picked-passages"
+    },
+    {
+      "questionKey": "AZU14KptSROk",
+      "version": "AZU14KptSROk",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.tuned-on-garbled-text"
+    },
+    {
+      "questionKey": "awxGlqqhk+aM",
+      "version": "awxGlqqhk+aM",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.neighbors-of-a-find"
+    },
+    {
+      "questionKey": "UD+117sPy+X7",
+      "version": "UD+117sPy+X7",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.cooking-helper-baseline"
+    },
+    {
+      "questionKey": "lNLOixZoxqY9",
+      "version": "lNLOixZoxqY9",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.twelve-phone-plans"
+    },
+    {
+      "questionKey": "x79W5CO2pIVk",
+      "version": "x79W5CO2pIVk",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.cut-off-at-085"
+    },
+    {
+      "questionKey": "LoEVuAT9P927",
+      "version": "LoEVuAT9P927",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.five-random-orders"
+    },
+    {
+      "questionKey": "1sSH3er4IrZQ",
+      "version": "1sSH3er4IrZQ",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.overview-questions"
+    },
+    {
+      "questionKey": "A38mYwiubINU",
+      "version": "A38mYwiubINU",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.search-only-when-unsure"
+    },
+    {
+      "questionKey": "h2uT6KQAIL/+",
+      "version": "h2uT6KQAIL/+",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.see-message"
+    },
+    {
+      "questionKey": "HqoLoeXH/ZfH",
+      "version": "HqoLoeXH/ZfH",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.hidden-line-visible-import"
+    },
+    {
+      "questionKey": "ZAo6zNiYYsMe",
+      "version": "ZAo6zNiYYsMe",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.guideline-at-the-desk"
+    },
+    {
+      "questionKey": "NoT/+W9ipvvL",
+      "version": "NoT/+W9ipvvL",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.fifty-of-a-thousand"
+    },
+    {
+      "questionKey": "+s6P7qYVmJDw",
+      "version": "+s6P7qYVmJDw",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.questions-from-the-docs"
+    },
+    {
+      "questionKey": "Dnof6Zjab+QZ",
+      "version": "Dnof6Zjab+QZ",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.eight-language-models"
+    },
+    {
+      "questionKey": "7NAel0sQNOWj",
+      "version": "7NAel0sQNOWj",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.recipe-site-against-average"
+    },
+    {
+      "questionKey": "XZaqtf90JM5l",
+      "version": "XZaqtf90JM5l",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.scores-on-two-scales"
+    },
+    {
+      "questionKey": "+FAKeoQNRQab",
+      "version": "+FAKeoQNRQab",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.ninety-agreed-pairs"
+    },
+    {
+      "questionKey": "LbrREVMF/Vs5",
+      "version": "LbrREVMF/Vs5",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.contract-users-hidden"
+    },
+    {
+      "questionKey": "EVFTf7Hq7Lom",
+      "version": "EVFTf7Hq7Lom",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.one-choice-at-a-time"
+    },
+    {
+      "questionKey": "3CpKGt6cx1Ju",
+      "version": "3CpKGt6cx1Ju",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.five-rewordings"
+    },
+    {
+      "questionKey": "QDR6yW0YLi+p",
+      "version": "QDR6yW0YLi+p",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.copies-before-the-pick"
+    },
+    {
+      "questionKey": "bP+0SldZLpEv",
+      "version": "bP+0SldZLpEv",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.two-hotel-limits"
+    },
+    {
+      "questionKey": "R4QokgUmoDeY",
+      "version": "R4QokgUmoDeY",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.five-longer-passages"
+    },
+    {
+      "questionKey": "Rm0Jn5sQ1a3o",
+      "version": "Rm0Jn5sQ1a3o",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.two-instructions"
+    },
+    {
+      "questionKey": "tOLMzs5bszd8",
+      "version": "tOLMzs5bszd8",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.fifteen-questions"
+    },
+    {
+      "questionKey": "y/MUE0QwQR+9",
+      "version": "y/MUE0QwQR+9",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.best-match-last-or-first"
+    },
+    {
+      "questionKey": "LBxCcDJ/jZLh",
+      "version": "LBxCcDJ/jZLh",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.check-code-against-the-project",
+      "scenarioId": "context_retrieval.check-code-against-the-project.open-still-works"
+    },
+    {
+      "questionKey": "t9ZLh70C+VmT",
+      "version": "t9ZLh70C+VmT",
+      "file": "senior.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.expert-files-ceiling"
+    },
+    {
+      "questionKey": "tDp3qpazH1cX",
+      "version": "tDp3qpazH1cX",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.forty-papers-one-promise"
+    },
+    {
+      "questionKey": "ywQ3QR1NWbVw",
+      "version": "ywQ3QR1NWbVw",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.team-leaves-on-launch-day"
+    },
+    {
+      "questionKey": "MW9TzsptMjBy",
+      "version": "MW9TzsptMjBy",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.twelve-products-one-policy"
+    },
+    {
+      "questionKey": "b+W+xCkmzQLU",
+      "version": "b+W+xCkmzQLU",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.pilot-to-forty-thousand"
+    },
+    {
+      "questionKey": "HeIqSrPKv5sw",
+      "version": "HeIqSrPKv5sw",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.facts-that-change-monthly"
+    },
+    {
+      "questionKey": "+j8LaUj3iCcP",
+      "version": "+j8LaUj3iCcP",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.price-of-a-fixed-line"
+    },
+    {
+      "questionKey": "6ddrTH+g+Wds",
+      "version": "6ddrTH+g+Wds",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.signed-without-reading"
+    },
+    {
+      "questionKey": "1gCfnjeQiORy",
+      "version": "1gCfnjeQiORy",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.seven-steps-two-years"
+    },
+    {
+      "questionKey": "9jOQ3nj1MK+H",
+      "version": "9jOQ3nj1MK+H",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.payroll-only"
+    },
+    {
+      "questionKey": "QfvGeldrLSe5",
+      "version": "QfvGeldrLSe5",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.five-times-default"
+    },
+    {
+      "questionKey": "705OhbaokqFI",
+      "version": "705OhbaokqFI",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.eighty-to-ninety-three"
+    },
+    {
+      "questionKey": "gNlYcV08Ol9v",
+      "version": "gNlYcV08Ol9v",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.check-what-a-citation-supports",
+      "scenarioId": "context_retrieval.check-what-a-citation-supports.may-cut-load-times"
+    },
+    {
+      "questionKey": "Vp2lQm4K4LPU",
+      "version": "Vp2lQm4K4LPU",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.reports-grow-to-ten-claims"
+    },
+    {
+      "questionKey": "s58KTLA5iPBR",
+      "version": "s58KTLA5iPBR",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.model-ranking-flips"
+    },
+    {
+      "questionKey": "vpglCUisz8rQ",
+      "version": "vpglCUisz8rQ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.french-manuals-swap"
+    },
+    {
+      "questionKey": "o5BlcVu8h6lQ",
+      "version": "o5BlcVu8h6lQ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.twelve-country-sites"
+    },
+    {
+      "questionKey": "RylO8tp0+w0E",
+      "version": "RylO8tp0+w0E",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.friendlier-wiki-headings"
+    },
+    {
+      "questionKey": "mxSkQF1ac8Sy",
+      "version": "mxSkQF1ac8Sy",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.rule-for-all-collections"
+    },
+    {
+      "questionKey": "djBWSg+jVHlb",
+      "version": "djBWSg+jVHlb",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.year-of-editor-picks"
+    },
+    {
+      "questionKey": "Npv1suvGpE+C",
+      "version": "Npv1suvGpE+C",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.fourteen-labels"
+    },
+    {
+      "questionKey": "U/oeeKMlkNUM",
+      "version": "U/oeeKMlkNUM",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.pruned-for-the-old-model"
+    },
+    {
+      "questionKey": "ntaTcCngEBHX",
+      "version": "ntaTcCngEBHX",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.copies-come-back"
+    },
+    {
+      "questionKey": "dUMPUmHpN6+u",
+      "version": "dUMPUmHpN6+u",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.four-moves-a-year"
+    },
+    {
+      "questionKey": "tPcbCxXtx+e3",
+      "version": "tPcbCxXtx+e3",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.search-won-2024"
+    },
+    {
+      "questionKey": "vz/WR9+HpqPY",
+      "version": "vz/WR9+HpqPY",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.match-length-to-need",
+      "scenarioId": "context_retrieval.match-length-to-need.search-team-score"
+    },
+    {
+      "questionKey": "vUNnp6iiqbpl",
+      "version": "vUNnp6iiqbpl",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.new-tool-new-editor"
+    },
+    {
+      "questionKey": "VoSbqVlco9TQ",
+      "version": "VoSbqVlco9TQ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.three-models-two-years"
+    },
+    {
+      "questionKey": "vYVwdue8kOXP",
+      "version": "vYVwdue8kOXP",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.oldmail-keeps-growing"
+    },
+    {
+      "questionKey": "m/hVMz5hiziD",
+      "version": "m/hVMz5hiziD",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-checking-after-launch",
+      "scenarioId": "context_retrieval.keep-checking-after-launch.same-200-questions"
+    },
+    {
+      "questionKey": "nYtUde7+PJiB",
+      "version": "nYtUde7+PJiB",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.size-no-longer-matters"
+    },
+    {
+      "questionKey": "3mmypgk6szRc",
+      "version": "3mmypgk6szRc",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.tool-shop-investment"
+    },
+    {
+      "questionKey": "O2K0pdOnMJOI",
+      "version": "O2K0pdOnMJOI",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.three-years-of-recall"
+    },
+    {
+      "questionKey": "D5nXcBQBirsU",
+      "version": "D5nXcBQBirsU",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.year-three-budget"
+    },
+    {
+      "questionKey": "1hvuRRmtjhuX",
+      "version": "1hvuRRmtjhuX",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.insurance-takeover"
+    },
+    {
+      "questionKey": "fSjW11YLrd0a",
+      "version": "fSjW11YLrd0a",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.monthly-topic-refresh"
+    },
+    {
+      "questionKey": "GUnyvTUepuLL",
+      "version": "GUnyvTUepuLL",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.fourteen-similar-manuals"
+    },
+    {
+      "questionKey": "NGWTvobbw6S6",
+      "version": "NGWTvobbw6S6",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.forgotten-overlap-default"
+    },
+    {
+      "questionKey": "i5cSBe+JNPSn",
+      "version": "i5cSBe+JNPSn",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.one-standard-article"
+    },
+    {
+      "questionKey": "dH8i9V6vjfCQ",
+      "version": "dH8i9V6vjfCQ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-lookalikes-out",
+      "scenarioId": "context_retrieval.keep-lookalikes-out.fourteen-manuals"
+    },
+    {
+      "questionKey": "2zG+77/ZyGBb",
+      "version": "2zG+77/ZyGBb",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.plus-eight-minus-eight"
+    },
+    {
+      "questionKey": "2Wb13vxmYawC",
+      "version": "2Wb13vxmYawC",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.seventh-product"
+    },
+    {
+      "questionKey": "b48LQyW9AAGd",
+      "version": "b48LQyW9AAGd",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.deleted-tables"
+    },
+    {
+      "questionKey": "OfJp6D8zEd+X",
+      "version": "OfJp6D8zEd+X",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-with-purpose",
+      "scenarioId": "context_retrieval.spend-context-with-purpose.halve-the-cost"
+    },
+    {
+      "questionKey": "fUp28MA8c7kw",
+      "version": "fUp28MA8c7kw",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.dollars-passed-as-cents"
+    },
+    {
+      "questionKey": "bHvmAIaCfiuy",
+      "version": "bHvmAIaCfiuy",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.two-months-against-a-year"
+    },
+    {
+      "questionKey": "OBogyoM/Lka8",
+      "version": "OBogyoM/Lka8",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-amount-and-shape",
+      "scenarioId": "context_retrieval.fit-the-amount-and-shape.most-code-at-once"
+    },
+    {
+      "questionKey": "KW/cDTnr1TjL",
+      "version": "KW/cDTnr1TjL",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.filter-for-last-years-model"
+    },
+    {
+      "questionKey": "DFt7NWXruq4q",
+      "version": "DFt7NWXruq4q",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.notice-silent-or-conflicting-sources",
+      "scenarioId": "context_retrieval.notice-silent-or-conflicting-sources.first-on-the-quiz"
+    },
+    {
+      "questionKey": "p7/Dh8xnClSl",
+      "version": "p7/Dh8xnClSl",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.make-extra-steps-earn-their-place",
+      "scenarioId": "context_retrieval.make-extra-steps-earn-their-place.four-teams-four-steps"
+    },
+    {
+      "questionKey": "ZbL6ukIAFwzK",
+      "version": "ZbL6ukIAFwzK",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.photos-on-text-settings"
+    },
+    {
+      "questionKey": "8/qheMHiAhH7",
+      "version": "8/qheMHiAhH7",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.click-log-training"
+    },
+    {
+      "questionKey": "SFVInhCn5QLo",
+      "version": "SFVInhCn5QLo",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.keep-ideas-whole-at-the-cuts",
+      "scenarioId": "context_retrieval.keep-ideas-whole-at-the-cuts.neighbors-on-every-request"
+    },
+    {
+      "questionKey": "j684+KfrFEnr",
+      "version": "j684+KfrFEnr",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.hospitals-then-law-firms"
+    },
+    {
+      "questionKey": "P7aQzqjOvYyW",
+      "version": "P7aQzqjOvYyW",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.travel-policy-lines"
+    },
+    {
+      "questionKey": "2bw+3vd63xF0",
+      "version": "2bw+3vd63xF0",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.prices-move-to-tables"
+    },
+    {
+      "questionKey": "a1fHD626iRlw",
+      "version": "a1fHD626iRlw",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.yearly-insurance-audit"
+    },
+    {
+      "questionKey": "DbEEGVdYN3h3",
+      "version": "DbEEGVdYN3h3",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.half-second-step"
+    },
+    {
+      "questionKey": "jpw86Tz+OytI",
+      "version": "jpw86Tz+OytI",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.client-note-allergy"
+    },
+    {
+      "questionKey": "+R0QyPmL6ZX4",
+      "version": "+R0QyPmL6ZX4",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.march-audit"
+    },
+    {
+      "questionKey": "SNEUQ7XrDjY5",
+      "version": "SNEUQ7XrDjY5",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-order-in-your-pipeline",
+      "scenarioId": "context_retrieval.test-order-in-your-pipeline.six-small-tests"
+    },
+    {
+      "questionKey": "UyTrFM5TMLjW",
+      "version": "UyTrFM5TMLjW",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.four-groups-forever"
+    },
+    {
+      "questionKey": "JQDgey9rXm0k",
+      "version": "JQDgey9rXm0k",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.check-code-against-the-project",
+      "scenarioId": "context_retrieval.check-code-against-the-project.nine-hundred-old-errors"
+    },
+    {
+      "questionKey": "t+77pfIhHI3N",
+      "version": "t+77pfIhHI3N",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.three-blocks-three-teams"
+    },
+    {
+      "questionKey": "lGM2rH1CQa/B",
+      "version": "lGM2rH1CQa/B",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.teach-an-unfamiliar-library",
+      "scenarioId": "context_retrieval.teach-an-unfamiliar-library.example-breaks-weekly"
+    },
+    {
+      "questionKey": "Nd8NJju90Lxz",
+      "version": "Nd8NJju90Lxz",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.refund-limit-changes"
+    },
+    {
+      "questionKey": "Dy4iHcfWnAil",
+      "version": "Dy4iHcfWnAil",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.ninety-clear-sentences"
+    },
+    {
+      "questionKey": "L8PBmTKLa1CF",
+      "version": "L8PBmTKLa1CF",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.doubling-every-year"
+    },
+    {
+      "questionKey": "EWwxI/ahTRrZ",
+      "version": "EWwxI/ahTRrZ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.one-second-budget"
+    },
+    {
+      "questionKey": "pVQyF/8rJBde",
+      "version": "pVQyF/8rJBde",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.trace-failures-to-a-step",
+      "scenarioId": "context_retrieval.trace-failures-to-a-step.yearly-model-replacement"
+    },
+    {
+      "questionKey": "hnYXbamm/aVB",
+      "version": "hnYXbamm/aVB",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-cuts-on-your-own-search",
+      "scenarioId": "context_retrieval.test-cuts-on-your-own-search.yearly-search-budget"
+    },
+    {
+      "questionKey": "7rllF0KGUvCt",
+      "version": "7rllF0KGUvCt",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.single-fact-test-set"
+    },
+    {
+      "questionKey": "0ZTab9MIHPQA",
+      "version": "0ZTab9MIHPQA",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.descriptions-after-headings"
+    },
+    {
+      "questionKey": "fOqwwi2GFPU9",
+      "version": "fOqwwi2GFPU9",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.score-as-release-rule"
+    },
+    {
+      "questionKey": "RaJMPvFsR/k7",
+      "version": "RaJMPvFsR/k7",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.shorten-without-losing-facts",
+      "scenarioId": "context_retrieval.shorten-without-losing-facts.six-languages-later"
+    },
+    {
+      "questionKey": "awd121E1iQ0u",
+      "version": "awd121E1iQ0u",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.bot-reads-its-replies"
+    },
+    {
+      "questionKey": "KO8uz6LdM1yD",
+      "version": "KO8uz6LdM1yD",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.shared-prompt-file"
+    },
+    {
+      "questionKey": "mDM22Y4OzBIS",
+      "version": "mDM22Y4OzBIS",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.place-key-text-deliberately",
+      "scenarioId": "context_retrieval.place-key-text-deliberately.clicks-rank-guides"
+    },
+    {
+      "questionKey": "LwH5AlV9cEDe",
+      "version": "LwH5AlV9cEDe",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.one-off-and-year-long"
+    },
+    {
+      "questionKey": "LOOQu2CZ+csF",
+      "version": "LOOQu2CZ+csF",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.pick-code-by-need",
+      "scenarioId": "context_retrieval.pick-code-by-need.sunday-map-friday-errors"
+    },
+    {
+      "questionKey": "8uT0jrccE1eJ",
+      "version": "8uT0jrccE1eJ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.planner-map-second-agent"
+    },
+    {
+      "questionKey": "bnGpFtVx/DPD",
+      "version": "bnGpFtVx/DPD",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.pilot-of-easy-bugs"
+    },
+    {
+      "questionKey": "lSRmDtgt+aMU",
+      "version": "lSRmDtgt+aMU",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.plugins-loaded-by-name"
+    },
+    {
+      "questionKey": "WraQQrn+1SJ7",
+      "version": "WraQQrn+1SJ7",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.test-where-search-helps",
+      "scenarioId": "context_retrieval.test-where-search-helps.when-to-stop-buying"
+    },
+    {
+      "questionKey": "Pq9i5ZoM3yrH",
+      "version": "Pq9i5ZoM3yrH",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.read-a-score-for-what-it-counts",
+      "scenarioId": "context_retrieval.read-a-score-for-what-it-counts.fourth-checker"
+    },
+    {
+      "questionKey": "Q7uBBxsWBAjZ",
+      "version": "Q7uBBxsWBAjZ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.retrieval-adds-facts-not-certainty",
+      "scenarioId": "context_retrieval.retrieval-adds-facts-not-certainty.weeks-of-argument"
+    },
+    {
+      "questionKey": "CHLyvw3t+Dlz",
+      "version": "CHLyvw3t+Dlz",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-the-search-to-your-text",
+      "scenarioId": "context_retrieval.fit-the-search-to-your-text.from-billing-to-repairs"
+    },
+    {
+      "questionKey": "446Ea9IVwRTA",
+      "version": "446Ea9IVwRTA",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.separate-lookup-from-relevance",
+      "scenarioId": "context_retrieval.separate-lookup-from-relevance.monthly-rebuild"
+    },
+    {
+      "questionKey": "9MBUYtj7wzSC",
+      "version": "9MBUYtj7wzSC",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.see-what-closeness-misses",
+      "scenarioId": "context_retrieval.see-what-closeness-misses.penalty-and-renewal"
+    },
+    {
+      "questionKey": "bPWrG3MAgxbB",
+      "version": "bPWrG3MAgxbB",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.size-pieces-for-the-questions",
+      "scenarioId": "context_retrieval.size-pieces-for-the-questions.sample-of-a-thousand"
+    },
+    {
+      "questionKey": "QDyVJzAn8MUK",
+      "version": "QDyVJzAn8MUK",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-text-before-it-spreads",
+      "scenarioId": "context_retrieval.repair-text-before-it-spreads.rate-table-business-case"
+    },
+    {
+      "questionKey": "HAMhabXAy2AB",
+      "version": "HAMhabXAy2AB",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.carry-the-document-into-the-piece",
+      "scenarioId": "context_retrieval.carry-the-document-into-the-piece.two-cheap-plans"
+    },
+    {
+      "questionKey": "D1zNmrSXXLMv",
+      "version": "D1zNmrSXXLMv",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.judge-steps-by-final-answers",
+      "scenarioId": "context_retrieval.judge-steps-by-final-answers.five-owners-one-pipeline"
+    },
+    {
+      "questionKey": "vVz8TVm4ydSH",
+      "version": "vVz8TVm4ydSH",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.spend-context-on-new-information",
+      "scenarioId": "context_retrieval.spend-context-on-new-information.tax-rates-in-january"
+    },
+    {
+      "questionKey": "04ae4heZrOAZ",
+      "version": "04ae4heZrOAZ",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.fit-selection-to-model-and-task",
+      "scenarioId": "context_retrieval.fit-selection-to-model-and-task.one-in-ten-to-the-small-model"
+    },
+    {
+      "questionKey": "BKTiQkAVgoVo",
+      "version": "BKTiQkAVgoVo",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.delete-the-filter"
+    },
+    {
+      "questionKey": "NX4pmK1KZIhW",
+      "version": "NX4pmK1KZIhW",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.choose-by-cost-and-task",
+      "scenarioId": "context_retrieval.choose-by-cost-and-task.twenty-to-sixty"
+    },
+    {
+      "questionKey": "BverpDoRL/Au",
+      "version": "BverpDoRL/Au",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.repair-long-input-by-changing-it",
+      "scenarioId": "context_retrieval.repair-long-input-by-changing-it.five-runs-after-upgrade"
+    },
+    {
+      "questionKey": "hMVgmmoNxCRF",
+      "version": "hMVgmmoNxCRF",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.thirty-small-repositories"
+    },
+    {
+      "questionKey": "iEB+20d2AEgt",
+      "version": "iEB+20d2AEgt",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.show-code-outside-the-file",
+      "scenarioId": "context_retrieval.show-code-outside-the-file.january-models-in-june"
+    },
+    {
+      "questionKey": "w0jYnJw4c19N",
+      "version": "w0jYnJw4c19N",
+      "file": "staff.ts",
+      "objectiveId": "context_retrieval.measure-context-on-real-work",
+      "scenarioId": "context_retrieval.measure-context-on-real-work.two-hundred-milliseconds"
+    }
+  ]
+}
