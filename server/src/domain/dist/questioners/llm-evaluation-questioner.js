@@ -18,7 +18,7 @@ class LLMEvaluationQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Evaluating LLM Output (Mid-level Eval Engineer)',
             hard: 'The category is Evaluating LLM Output (Senior Eval Engineer)',
             extreme: 'The category is Evaluating LLM Output (Staff Eval Engineer)'
-        });
+        }, 'llm_evaluation');
     }
 }
 exports.LLMEvaluationQuestioner = LLMEvaluationQuestioner;

@@ -18,7 +18,7 @@ class ApiDesignQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is APIs & HTTP (API Developer)',
             hard: 'The category is APIs & HTTP (API Designer)',
             extreme: 'The category is APIs & HTTP (Principal API Architect)'
-        });
+        }, 'api_design');
     }
 }
 exports.ApiDesignQuestioner = ApiDesignQuestioner;

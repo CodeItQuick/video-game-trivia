@@ -18,7 +18,7 @@ class DevOpsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is DevOps (SRE)',
             hard: 'The category is DevOps (Platform Engineer)',
             extreme: 'The category is DevOps (Staff Platform Engineer)'
-        });
+        }, 'devops');
     }
 }
 exports.DevOpsQuestioner = DevOpsQuestioner;

@@ -18,7 +18,7 @@ class DatabasesQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Databases & SQL (Backend Engineer)',
             hard: 'The category is Databases & SQL (Database Engineer)',
             extreme: 'The category is Databases & SQL (Principal Data Engineer)'
-        });
+        }, 'databases');
     }
 }
 exports.DatabasesQuestioner = DatabasesQuestioner;

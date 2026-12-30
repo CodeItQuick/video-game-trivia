@@ -352,7 +352,7 @@ describe('TieredQuestioner', () => {
         const extremeStubs = makeStubs(1);
         const q = new TieredQuestioner(
             [{ question: stem, a: 'w1', b: 'w2', c: 'right', e: 'w3' }],
-            mediumStubs, hardStubs, extremeStubs, labels
+            mediumStubs, hardStubs, extremeStubs, labels, 'software_testing'
         );
         q.displayQuestionAndAnswers();
 

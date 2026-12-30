@@ -115,6 +115,7 @@ export class TieredQuestioner implements IQuestioner {
     // Empty until the first draw, and undefined in a snapshot from before this field.
     private slotsLeft?: Difficulty[] = [];
     private readonly categoryLabels: CategoryLabels;
+    private readonly researchArea: string;
 
     readonly totalQuestionsNeeded = 10;
 
@@ -151,9 +152,12 @@ export class TieredQuestioner implements IQuestioner {
         mediumRaw: RawQuestion[],
         hardRaw: RawQuestion[],
         extremeRaw: RawQuestion[],
-        categoryLabels: CategoryLabels
+        categoryLabels: CategoryLabels,
+        // The ledger area that this bank cites. Empty for a bank with no research.
+        researchArea = ''
     ) {
         this.categoryLabels = categoryLabels;
+        this.researchArea = researchArea;
         // Every tier loads whole. Tiers are drawn from independently and a
         // sitting asks 10 questions, so an uneven bank costs nothing; the
         // previous Math.min across all four truncated every tier to the
@@ -172,8 +176,10 @@ export class TieredQuestioner implements IQuestioner {
             // Keyed by stem, since a bank array carries no file identity here.
             // domain/scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
-            // never "stem was reworded".
-            const citations = citationsByStem[raw.question] ?? [];
+            // never "stem was reworded". Two areas can share a stem, so only
+            // the citations of this area count. QUIZ-247.
+            const stemCitations = citationsByStem[raw.question] ?? [];
+            const citations = stemCitations.filter(citation => citation.area === this.researchArea);
             const setup = raw.setup ?? '';
             const question = new Question(
                 raw.question,

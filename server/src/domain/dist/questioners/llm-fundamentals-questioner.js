@@ -18,7 +18,7 @@ class LLMFundamentalsQuestioner extends tiered_questioner_js_1.TieredQuestioner 
             medium: 'The category is How LLMs Work (Mid-level LLM Practitioner)',
             hard: 'The category is How LLMs Work (Senior LLM Practitioner)',
             extreme: 'The category is How LLMs Work (Staff LLM Practitioner)'
-        });
+        }, 'llm_fundamentals');
     }
 }
 exports.LLMFundamentalsQuestioner = LLMFundamentalsQuestioner;

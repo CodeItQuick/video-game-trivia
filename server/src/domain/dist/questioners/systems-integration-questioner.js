@@ -18,7 +18,7 @@ class SystemsIntegrationQuestioner extends tiered_questioner_js_1.TieredQuestion
             medium: 'The category is Systems Integration (Mid-level Integration Engineer)',
             hard: 'The category is Systems Integration (Senior Integration Engineer)',
             extreme: 'The category is Systems Integration (Staff Integration Engineer)'
-        });
+        }, 'systems_integration');
     }
 }
 exports.SystemsIntegrationQuestioner = SystemsIntegrationQuestioner;

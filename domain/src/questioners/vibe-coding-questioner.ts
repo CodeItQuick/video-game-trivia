@@ -14,6 +14,6 @@ export class VibeCodingQuestioner extends TieredQuestioner {
             medium:  'The category is Vibe Coding (Mid-level Vibe Coder)',
             hard:    'The category is Vibe Coding (Senior Vibe Coder)',
             extreme: 'The category is Vibe Coding (Staff Vibe Coder)'
-        });
+        }, 'vibe_coding');
     }
 }

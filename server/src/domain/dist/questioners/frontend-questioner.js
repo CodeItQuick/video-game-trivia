@@ -18,7 +18,7 @@ class FrontendQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Frontend Specialisation (Frontend Developer)',
             hard: 'The category is Frontend Specialisation (Senior Frontend Engineer)',
             extreme: 'The category is Frontend Specialisation (Principal Frontend Engineer)'
-        });
+        }, 'frontend');
     }
 }
 exports.FrontendQuestioner = FrontendQuestioner;

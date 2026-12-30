@@ -14,6 +14,6 @@ export class SecurityQuestioner extends TieredQuestioner {
             medium:  'The category is Security Awareness (Penetration Tester)',
             hard:    'The category is Security Awareness (Security Engineer)',
             extreme: 'The category is Security Awareness (CISO)'
-        });
+        }, 'security');
     }
 }

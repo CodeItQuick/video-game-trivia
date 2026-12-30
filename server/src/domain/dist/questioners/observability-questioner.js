@@ -24,7 +24,7 @@ class ObservabilityQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Observability (Service Owner)',
             hard: 'The category is Observability (Site Reliability Engineer)',
             extreme: 'The category is Observability (Principal SRE)'
-        });
+        }, 'observability');
     }
 }
 exports.ObservabilityQuestioner = ObservabilityQuestioner;

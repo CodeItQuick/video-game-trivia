@@ -433,8 +433,8 @@ function renderEntry(areas) {
         return `import { citations as ${area} } from './citations/${fileName}.js';`;
     });
     const imports = importLines.join('\n');
-    const spreadLines = areas.map(area => `    ...${area},`);
-    const spreads = spreadLines.join('\n');
+    const listLines = areas.map(area => `    ${area},`);
+    const areaLines = listLines.join('\n');
     const areaList = areas.join(', ');
 
     return `${HEADER}
@@ -479,12 +479,22 @@ export type PracticeCitation = {
 // The generator fails if a ledger reference no longer resolves, which is what
 // keeps this honest when a stem is reworded.
 //
-// A stem that two areas share takes the citations of the later area. The keys
-// are sorted by stem, because gradedClaims() keeps the last citation it meets
-// for each claim id.
-const entriesByStem = Object.entries({
-${spreads}
-});
+// A stem that two areas share holds the citations of both, so a reader takes
+// the ones of its own area. QUIZ-247. The keys are sorted by stem, because
+// gradedClaims() keeps the last citation it meets for each claim id.
+const citationsPerArea = [
+${areaLines}
+];
+const mergedByStem = new Map<string, PracticeCitation[]>();
+for (const areaCitations of citationsPerArea) {
+    const areaEntries = Object.entries(areaCitations);
+    for (const [stem, stemCitations] of areaEntries) {
+        const earlierCitations = mergedByStem.get(stem) ?? [];
+        const allCitations = [...earlierCitations, ...stemCitations];
+        mergedByStem.set(stem, allCitations);
+    }
+}
+const entriesByStem = [...mergedByStem];
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);
     return order;

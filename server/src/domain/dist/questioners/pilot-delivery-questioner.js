@@ -18,7 +18,7 @@ class PilotDeliveryQuestioner extends tiered_questioner_js_1.TieredQuestioner {
             medium: 'The category is Pilots & Handover (Mid-level Delivery Engineer)',
             hard: 'The category is Pilots & Handover (Senior Delivery Engineer)',
             extreme: 'The category is Pilots & Handover (Staff Delivery Engineer)'
-        });
+        }, 'pilot_delivery');
     }
 }
 exports.PilotDeliveryQuestioner = PilotDeliveryQuestioner;
