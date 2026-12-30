@@ -2693,7 +2693,13 @@ restored the committed output by hand.
 - The frontend tests and the frontend build pass
 
 ### QUIZ-940 · A frontend build with no .env.local drops the Auth0 tenant with no message
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-30. `frontend/vite.config.ts` stops a build with no Auth0 domain, client id or audience before it
+writes to `server/public`, and the message names `frontend/.env.local`. The dev server and the tests still start with
+none. `frontend/test/build-settings.test.ts` covers both, and `checks.yml` gives its frontend build placeholder values,
+because nothing deploys that output. The defect had reached `main`: the four builds committed on 2026-12-25 had no
+tenant and showed no log in control. `b40d141c` rebuilt the frontend with it.
+
 **Discovered by:** QUIZ-928 on 2026-12-17, in a fresh git worktree.
 `frontend/.env.local` is ignored by git, so a new worktree or a new clone has
 none. `npm run build` in `frontend/` then passes, and the output in
@@ -3192,7 +3198,7 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain                | P3 | Yes       |
 | QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | Yes |
 | QUIZ-936 | A frontend build on a CRLF checkout renames its output files | E2 Tech Debt | P4 | No |
-| QUIZ-940 | A frontend build with no .env.local drops the Auth0 tenant with no message | E2 Tech Debt | P3 | No |
+| QUIZ-940 | A frontend build with no .env.local drops the Auth0 tenant with no message | E2 Tech Debt | P3 | Yes |
 | QUIZ-941 | The frontend tests rewrite the line endings of a committed snapshot | E2 Tech Debt | P4 | No |
 | QUIZ-1251 | A test of the game draws a question that cites another area | E2 Tech Debt | P3 | No |
 | QUIZ-1252 | A repeated answer counts again, and an answer that is no number is wrong | E2 Tech Debt | P2 | No |
