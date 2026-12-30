@@ -1,0 +1,2805 @@
+{
+  "area": "llm_evaluation",
+  "questions": [
+    {
+      "questionKey": "ssmVtox9+gc8",
+      "version": "ssmVtox9+gc8",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.payment-reminder-record"
+    },
+    {
+      "questionKey": "xwrzsK9lTBGw",
+      "version": "xwrzsK9lTBGw",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.date-function-once"
+    },
+    {
+      "questionKey": "9SiboDgOq0d3",
+      "version": "9SiboDgOq0d3",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.help-bots-50-and-150-words"
+    },
+    {
+      "questionKey": "pgupyIdfrM3r",
+      "version": "pgupyIdfrM3r",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.writing-app-two-makers"
+    },
+    {
+      "questionKey": "SPC2hZSKb2jC",
+      "version": "SPC2hZSKb2jC",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.product-descriptions-swapped"
+    },
+    {
+      "questionKey": "Tz2rdGERTzHf",
+      "version": "Tz2rdGERTzHf",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.student-code-pass-fail"
+    },
+    {
+      "questionKey": "9Cq+Y6SFtwMp",
+      "version": "9Cq+Y6SFtwMp",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.teacher-writes-new-science-questions"
+    },
+    {
+      "questionKey": "B8HglA545Bfi",
+      "version": "B8HglA545Bfi",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.travel-rules-unseen"
+    },
+    {
+      "questionKey": "q7UDSsUmFxTU",
+      "version": "q7UDSsUmFxTU",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.customer-asks-again"
+    },
+    {
+      "questionKey": "kKgeANkptfZf",
+      "version": "kKgeANkptfZf",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.receipts-from-trivia"
+    },
+    {
+      "questionKey": "fl8MAWb6wbDI",
+      "version": "fl8MAWb6wbDI",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.meeting-summary-pairs"
+    },
+    {
+      "questionKey": "BxeRCeZ54f1g",
+      "version": "BxeRCeZ54f1g",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.names-removed-still-favours"
+    },
+    {
+      "questionKey": "GJWMDi3Fh7js",
+      "version": "GJWMDi3Fh7js",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.gardening-fake-paper"
+    },
+    {
+      "questionKey": "yw54GvvcHv8t",
+      "version": "yw54GvvcHv8t",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.welcome-message-score"
+    },
+    {
+      "questionKey": "9SfjfP+hYEjJ",
+      "version": "9SfjfP+hYEjJ",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.tablet-after-meal"
+    },
+    {
+      "questionKey": "6ufT1rKrGLNA",
+      "version": "6ufT1rKrGLNA",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.two-offices-two-graders"
+    },
+    {
+      "questionKey": "pjf56v2tw8pc",
+      "version": "pjf56v2tw8pc",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.two-local-models-swap"
+    },
+    {
+      "questionKey": "GjRH3A0E6GWc",
+      "version": "GjRH3A0E6GWc",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.score-on-sales-page"
+    },
+    {
+      "questionKey": "+xVa8oO+s4yy",
+      "version": "+xVa8oO+s4yy",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.invoice-dates-three-readings"
+    },
+    {
+      "questionKey": "kk1dSXs9rB9+",
+      "version": "kk1dSXs9rB9+",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.renamed-variables-in-coding-problems"
+    },
+    {
+      "questionKey": "EJxkKWf83FeT",
+      "version": "EJxkKWf83FeT",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.choose-problems-after-june"
+    },
+    {
+      "questionKey": "aw/doDJHZVgs",
+      "version": "aw/doDJHZVgs",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.tool-right-103-times"
+    },
+    {
+      "questionKey": "7c17kgYqq6CE",
+      "version": "7c17kgYqq6CE",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.perfect-model-bad-key"
+    },
+    {
+      "questionKey": "izl9UFf6rKMW",
+      "version": "izl9UFf6rKMW",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.one-careless-vote-in-ten"
+    },
+    {
+      "questionKey": "tgZ7tCd25M1h",
+      "version": "tgZ7tCd25M1h",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.test-where-models-still-differ",
+      "scenarioId": "llm_evaluation.test-where-models-still-differ.progress-near-the-top"
+    },
+    {
+      "questionKey": "Vyf5gW/o//Xw",
+      "version": "Vyf5gW/o//Xw",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.hotel-upgrade-checklist"
+    },
+    {
+      "questionKey": "firN3F2uQQNm",
+      "version": "firN3F2uQQNm",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.candidate-writes-test"
+    },
+    {
+      "questionKey": "P/briyQJFpKa",
+      "version": "P/briyQJFpKa",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.vendor-summary-score"
+    },
+    {
+      "questionKey": "t5wbYwCt0mBY",
+      "version": "t5wbYwCt0mBY",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.slight-habit-four-email-pairs"
+    },
+    {
+      "questionKey": "fL8zTnh8b0W7",
+      "version": "fL8zTnh8b0W7",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.recipe-bot-explains-more"
+    },
+    {
+      "questionKey": "YgLOMvrwnm3L",
+      "version": "YgLOMvrwnm3L",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.bold-lists-against-paragraphs"
+    },
+    {
+      "questionKey": "0RlQnjVy84GY",
+      "version": "0RlQnjVy84GY",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.always-right-script"
+    },
+    {
+      "questionKey": "jfDX9KoQIAsH",
+      "version": "jfDX9KoQIAsH",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.brain-myth-panel"
+    },
+    {
+      "questionKey": "R8TU12d7Y9Br",
+      "version": "R8TU12d7Y9Br",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.twenty-identical-grades"
+    },
+    {
+      "questionKey": "JnV935uZ0eug",
+      "version": "JnV935uZ0eug",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.monday-tuesday-tasks"
+    },
+    {
+      "questionKey": "C+i/rWUgOeJA",
+      "version": "C+i/rWUgOeJA",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.meeting-summary-pairs"
+    },
+    {
+      "questionKey": "XQL+NN7FfEcg",
+      "version": "XQL+NN7FfEcg",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.history-set-copied-since-2021"
+    },
+    {
+      "questionKey": "u8xhxJeGpRYG",
+      "version": "u8xhxJeGpRYG",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.anas-apples-and-mias-pears"
+    },
+    {
+      "questionKey": "qpnVpQdpQjdc",
+      "version": "qpnVpQdpQjdc",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.features-nobody-else-has"
+    },
+    {
+      "questionKey": "LUW79ELnKBpL",
+      "version": "LUW79ELnKBpL",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.four-projects-one-test"
+    },
+    {
+      "questionKey": "zATSPIXT6/tt",
+      "version": "zATSPIXT6/tt",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.same-choices-new-order"
+    },
+    {
+      "questionKey": "uqn/Lwbq3TJb",
+      "version": "uqn/Lwbq3TJb",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.visitors-against-an-expert"
+    },
+    {
+      "questionKey": "2BY77qUa+DrS",
+      "version": "2BY77qUa+DrS",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.recipe-units-regression"
+    },
+    {
+      "questionKey": "yWBGtILQBqwD",
+      "version": "yWBGtILQBqwD",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.tidy-parcel-questions"
+    },
+    {
+      "questionKey": "iViFam5FbxxA",
+      "version": "iViFam5FbxxA",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.hundred-for-fourteen-thousand"
+    },
+    {
+      "questionKey": "HT4vVlyG4LCt",
+      "version": "HT4vVlyG4LCt",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.perfect-twenty"
+    },
+    {
+      "questionKey": "Y6fOyn/H7ToO",
+      "version": "Y6fOyn/H7ToO",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.red-and-blue-ads"
+    },
+    {
+      "questionKey": "y4Pe0fR8lRmr",
+      "version": "y4Pe0fR8lRmr",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.meeting-notes-self-grade"
+    },
+    {
+      "questionKey": "5FstiXgzIllf",
+      "version": "5FstiXgzIllf",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.200-to-2000-pairs"
+    },
+    {
+      "questionKey": "LXiTNOdLO+NH",
+      "version": "LXiTNOdLO+NH",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.physics-to-history"
+    },
+    {
+      "questionKey": "sknd5kRD9Ng7",
+      "version": "sknd5kRD9Ng7",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.java-to-python"
+    },
+    {
+      "questionKey": "0FxpjiF/ZdOn",
+      "version": "0FxpjiF/ZdOn",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.forty-exam-answers"
+    },
+    {
+      "questionKey": "cr2SAoECAilG",
+      "version": "cr2SAoECAilG",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.nut-free-recipe-report"
+    },
+    {
+      "questionKey": "ycUbgy3Y/GSK",
+      "version": "ycUbgy3Y/GSK",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.thirty-tries-at-refusal"
+    },
+    {
+      "questionKey": "YkdEKV+T2+wa",
+      "version": "YkdEKV+T2+wa",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.setting-inside-the-swing"
+    },
+    {
+      "questionKey": "r9S4Vq9vlk3V",
+      "version": "r9S4Vq9vlk3V",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.news-story-with-missing-paragraphs"
+    },
+    {
+      "questionKey": "7MpRDzcOY3Rf",
+      "version": "7MpRDzcOY3Rf",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.textbook-exercise-against-discount-rule"
+    },
+    {
+      "questionKey": "yILDhoFbIgln",
+      "version": "yILDhoFbIgln",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.fifty-problems-next-week"
+    },
+    {
+      "questionKey": "+kpFFxMT/oP+",
+      "version": "+kpFFxMT/oP+",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.textbooks-back-the-model"
+    },
+    {
+      "questionKey": "O/BsBO7fc/LL",
+      "version": "O/BsBO7fc/LL",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.query-tool-two-averages"
+    },
+    {
+      "questionKey": "U/nN+xGV4+S8",
+      "version": "U/nN+xGV4+S8",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.test-where-models-still-differ",
+      "scenarioId": "llm_evaluation.test-where-models-still-differ.homework-helper-new-set"
+    },
+    {
+      "questionKey": "RKUOiNRJ56pU",
+      "version": "RKUOiNRJ56pU",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.ten-question-winner"
+    },
+    {
+      "questionKey": "o59tXIjLj+MT",
+      "version": "o59tXIjLj+MT",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.recheck-email-topics"
+    },
+    {
+      "questionKey": "Kf4fBgp3JEMe",
+      "version": "Kf4fBgp3JEMe",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.split-on-a-joke"
+    },
+    {
+      "questionKey": "B6jhFaN2SfIl",
+      "version": "B6jhFaN2SfIl",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.certified-expert-opening"
+    },
+    {
+      "questionKey": "BQ8J5k6yLJCs",
+      "version": "BQ8J5k6yLJCs",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.tidied-instructions-400-replies"
+    },
+    {
+      "questionKey": "yAAG+XhhdIfY",
+      "version": "yAAG+XhhdIfY",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.vaccine-temperature"
+    },
+    {
+      "questionKey": "SIfModtX1EkY",
+      "version": "SIfModtX1EkY",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.three-equal-ratings"
+    },
+    {
+      "questionKey": "iKJviHRg2q/E",
+      "version": "iKJviHRg2q/E",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.not-sure-homework"
+    },
+    {
+      "questionKey": "z7yZssj4x0vr",
+      "version": "z7yZssj4x0vr",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.one-more-evening"
+    },
+    {
+      "questionKey": "rNmbyH87xHQC",
+      "version": "rNmbyH87xHQC",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.suspected-smaller-copy"
+    },
+    {
+      "questionKey": "Hp31cMpAJH0o",
+      "version": "Hp31cMpAJH0o",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.refund-complaints-after-upgrade"
+    },
+    {
+      "questionKey": "TV7eM/yJI5/V",
+      "version": "TV7eM/yJI5/V",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.guess-the-hidden-wrong-answer"
+    },
+    {
+      "questionKey": "mh6ThFOJSZeZ",
+      "version": "mh6ThFOJSZeZ",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.baker-becomes-florist"
+    },
+    {
+      "questionKey": "v8liqrFv/MwI",
+      "version": "v8liqrFv/MwI",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.forgotten-login-code-chats"
+    },
+    {
+      "questionKey": "AxfjyaksD4Tm",
+      "version": "AxfjyaksD4Tm",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.twenty-tries-one-published"
+    },
+    {
+      "questionKey": "anMc/8p+yOW2",
+      "version": "anMc/8p+yOW2",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.old-replies-new-key"
+    },
+    {
+      "questionKey": "I7irAVzMUUzk",
+      "version": "I7irAVzMUUzk",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.split-comments-thrown-away"
+    },
+    {
+      "questionKey": "7nX5wA8ENM/T",
+      "version": "7nX5wA8ENM/T",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.sixty-votes-removed"
+    },
+    {
+      "questionKey": "9uRWgf3NBPAl",
+      "version": "9uRWgf3NBPAl",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.fake-shipping-reply"
+    },
+    {
+      "questionKey": "RDMPCH+evXmz",
+      "version": "RDMPCH+evXmz",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.friday-or-monday"
+    },
+    {
+      "questionKey": "CwAnODTbSeeL",
+      "version": "CwAnODTbSeeL",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.four-models-forty-questions"
+    },
+    {
+      "questionKey": "dY7UC0BtHGOE",
+      "version": "dY7UC0BtHGOE",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.ten-identical-requests"
+    },
+    {
+      "questionKey": "cJJ+aoFWx1Ac",
+      "version": "cJJ+aoFWx1Ac",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.two-models-judge-1000-pairs"
+    },
+    {
+      "questionKey": "5pkWFoFJoAXq",
+      "version": "5pkWFoFJoAXq",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.higher-average-by-friday"
+    },
+    {
+      "questionKey": "jSrRXu0RNuLT",
+      "version": "jSrRXu0RNuLT",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.readable-versus-true"
+    },
+    {
+      "questionKey": "0UnepQEUJEaD",
+      "version": "0UnepQEUJEaD",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.empty-text-bug"
+    },
+    {
+      "questionKey": "/WDYf0BReFeA",
+      "version": "/WDYf0BReFeA",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.tied-but-winner"
+    },
+    {
+      "questionKey": "eR4G1lc0LHic",
+      "version": "eR4G1lc0LHic",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.three-tries-in-the-script"
+    },
+    {
+      "questionKey": "59WU5glnhxpu",
+      "version": "59WU5glnhxpu",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.steady-bot-or-right-bot"
+    },
+    {
+      "questionKey": "6PWKIJyx8utU",
+      "version": "6PWKIJyx8utU",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.billions-of-pages-collected"
+    },
+    {
+      "questionKey": "h1+aXzLl5dFg",
+      "version": "h1+aXzLl5dFg",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.law-correction-on-geography"
+    },
+    {
+      "questionKey": "NAamePrHyjbg",
+      "version": "NAamePrHyjbg",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.two-sizes-one-mistake"
+    },
+    {
+      "questionKey": "wDnZjsW5Zo5R",
+      "version": "wDnZjsW5Zo5R",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.quiz-found-in-spanish"
+    },
+    {
+      "questionKey": "M47GkPqQEfbM",
+      "version": "M47GkPqQEfbM",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.two-questions-apart"
+    },
+    {
+      "questionKey": "Sd6TvAPxNZu6",
+      "version": "Sd6TvAPxNZu6",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.two-sites-one-model"
+    },
+    {
+      "questionKey": "OfpLfAxlecqM",
+      "version": "OfpLfAxlecqM",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.cards-from-code-votes"
+    },
+    {
+      "questionKey": "+wi+gPOBbTnb",
+      "version": "+wi+gPOBbTnb",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.shaky-grades-solid-average"
+    },
+    {
+      "questionKey": "26hYbh7Mpcc9",
+      "version": "26hYbh7Mpcc9",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.bank-generated-questions"
+    },
+    {
+      "questionKey": "lDIvL5aaUCeP",
+      "version": "lDIvL5aaUCeP",
+      "file": "junior.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.fifteen-rounds-same-fifty"
+    },
+    {
+      "questionKey": "S/VhmwgXDS5w",
+      "version": "S/VhmwgXDS5w",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.one-round-of-marking"
+    },
+    {
+      "questionKey": "8q0pH24kJZzn",
+      "version": "8q0pH24kJZzn",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.advert-with-best-run"
+    },
+    {
+      "questionKey": "weIQcC7XfNUF",
+      "version": "weIQcC7XfNUF",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.twelve-or-one-hundred-eighty"
+    },
+    {
+      "questionKey": "QPBFJgd4RH1B",
+      "version": "QPBFJgd4RH1B",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.two-runs-with-and-without"
+    },
+    {
+      "questionKey": "//o70FV9l7v5",
+      "version": "//o70FV9l7v5",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.three-groups-of-functions"
+    },
+    {
+      "questionKey": "ETiFd7fJ2Lq1",
+      "version": "ETiFd7fJ2Lq1",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.ten-models-reordered-choices"
+    },
+    {
+      "questionKey": "ETcGVzbi/4Em",
+      "version": "ETcGVzbi/4Em",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-graders-love-length"
+    },
+    {
+      "questionKey": "STJ4pnCbtJ5g",
+      "version": "STJ4pnCbtJ5g",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.blog-post-length-penalty"
+    },
+    {
+      "questionKey": "tH1VcJ7DmaO5",
+      "version": "tH1VcJ7DmaO5",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.order-6-layout-140"
+    },
+    {
+      "questionKey": "1vLmxuYgLC1h",
+      "version": "1vLmxuYgLC1h",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.pharmacy-not-empty"
+    },
+    {
+      "questionKey": "XomQoOsEseUN",
+      "version": "XomQoOsEseUN",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.essay-five-new-chats"
+    },
+    {
+      "questionKey": "tXocSR5WHw5W",
+      "version": "tXocSR5WHw5W",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.retrain-away-from-length"
+    },
+    {
+      "questionKey": "AkLrmb6XTKuo",
+      "version": "AkLrmb6XTKuo",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.ten-versions-one-reported"
+    },
+    {
+      "questionKey": "iOwlHbEoUOE2",
+      "version": "iOwlHbEoUOE2",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.ten-more-voters"
+    },
+    {
+      "questionKey": "4eeBg1yD/ec9",
+      "version": "4eeBg1yD/ec9",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.vote-of-ten-runs"
+    },
+    {
+      "questionKey": "UhsfeIBUTmM7",
+      "version": "UhsfeIBUTmM7",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.any-of-five-runs"
+    },
+    {
+      "questionKey": "vx7zD50ympzd",
+      "version": "vx7zD50ympzd",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.homework-bot-swinging-score"
+    },
+    {
+      "questionKey": "wN64LfOAJgTb",
+      "version": "wN64LfOAJgTb",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.email-versions-eleven-votes"
+    },
+    {
+      "questionKey": "d3HKCmR8Ezsk",
+      "version": "d3HKCmR8Ezsk",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.php-assistant-switch"
+    },
+    {
+      "questionKey": "SImwP9iY886b",
+      "version": "SImwP9iY886b",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.may-news-two-models"
+    },
+    {
+      "questionKey": "PDMoVOIOihZs",
+      "version": "PDMoVOIOihZs",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.close-the-indirect-routes",
+      "scenarioId": "llm_evaluation.close-the-indirect-routes.free-site-grades-tax-bot"
+    },
+    {
+      "questionKey": "5iihXDj/aIiC",
+      "version": "5iihXDj/aIiC",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.the-useless-second-sort"
+    },
+    {
+      "questionKey": "TX2OZWqsqKqn",
+      "version": "TX2OZWqsqKqn",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.stories-removed"
+    },
+    {
+      "questionKey": "qNbsds3RV6LY",
+      "version": "qNbsds3RV6LY",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.colleague-rejects-the-ranking"
+    },
+    {
+      "questionKey": "zZSz5/51XzJS",
+      "version": "zZSz5/51XzJS",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.teammate-expects-a-rise"
+    },
+    {
+      "questionKey": "uvWxD6+QPfz7",
+      "version": "uvWxD6+QPfz7",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.one-question-of-accounting"
+    },
+    {
+      "questionKey": "Zz7zcCCvwgxC",
+      "version": "Zz7zcCCvwgxC",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.ten-times-more-replies"
+    },
+    {
+      "questionKey": "banP92+5afFh",
+      "version": "banP92+5afFh",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.refund-line-in-shared-prompt"
+    },
+    {
+      "questionKey": "jJAZlkPyoaK0",
+      "version": "jJAZlkPyoaK0",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.two-graders-long-and-short-bot"
+    },
+    {
+      "questionKey": "AgbFjlVbQH7g",
+      "version": "AgbFjlVbQH7g",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.four-comparisons-one-grader"
+    },
+    {
+      "questionKey": "PqI/ujx6Zf8A",
+      "version": "PqI/ujx6Zf8A",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.grader-m-and-grader-n"
+    },
+    {
+      "questionKey": "zF9mflpBVO7/",
+      "version": "zF9mflpBVO7/",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.four-shop-jobs"
+    },
+    {
+      "questionKey": "Io/T5RXJUAkV",
+      "version": "Io/T5RXJUAkV",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.leaderboard-swap"
+    },
+    {
+      "questionKey": "3RNG58Jidtjg",
+      "version": "3RNG58Jidtjg",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.rewritten-instructions"
+    },
+    {
+      "questionKey": "AyaDS04hyPzl",
+      "version": "AyaDS04hyPzl",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.two-sales-reports"
+    },
+    {
+      "questionKey": "pXoErn+y+dBH",
+      "version": "pXoErn+y+dBH",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.colleague-saw-the-other-winner"
+    },
+    {
+      "questionKey": "qi/4legK2g7w",
+      "version": "qi/4legK2g7w",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.new-prompt-old-baseline"
+    },
+    {
+      "questionKey": "aG2jOmjRAgcZ",
+      "version": "aG2jOmjRAgcZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.capital-of-france-is-flagged"
+    },
+    {
+      "questionKey": "5UNIBzLL3q8w",
+      "version": "5UNIBzLL3q8w",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.texts-from-2019-and-2025"
+    },
+    {
+      "questionKey": "pHg1u4eBtUE5",
+      "version": "pHg1u4eBtUE5",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.three-models-new-math"
+    },
+    {
+      "questionKey": "z+U3swSXJ1V7",
+      "version": "z+U3swSXJ1V7",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.twenty-articles"
+    },
+    {
+      "questionKey": "nvXZ4lwJKDL6",
+      "version": "nvXZ4lwJKDL6",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.dana-then-omar"
+    },
+    {
+      "questionKey": "MsXuWw8FCCyB",
+      "version": "MsXuWw8FCCyB",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.contract-blog-post"
+    },
+    {
+      "questionKey": "2+vxGdd10koZ",
+      "version": "2+vxGdd10koZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.five-slash-six"
+    },
+    {
+      "questionKey": "CjLQ4FZ0hOgp",
+      "version": "CjLQ4FZ0hOgp",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.month-of-picking"
+    },
+    {
+      "questionKey": "ZR8jrV9d1ldC",
+      "version": "ZR8jrV9d1ldC",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.rule-added-halfway"
+    },
+    {
+      "questionKey": "g0VAokz1BFDi",
+      "version": "g0VAokz1BFDi",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.300-essays-one-chat"
+    },
+    {
+      "questionKey": "BBbDgsrRtHCm",
+      "version": "BBbDgsrRtHCm",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.supplier-with-bullet-lists"
+    },
+    {
+      "questionKey": "SK6LhDlc2GXF",
+      "version": "SK6LhDlc2GXF",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-setups-1000-pairs"
+    },
+    {
+      "questionKey": "OSpbFVq34U3e",
+      "version": "OSpbFVq34U3e",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.two-hundred-pairs"
+    },
+    {
+      "questionKey": "/A9XrWoTxLVr",
+      "version": "/A9XrWoTxLVr",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.two-vendor-claims"
+    },
+    {
+      "questionKey": "Ftq9PZNL2gU8",
+      "version": "Ftq9PZNL2gU8",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.tutor-tuned-on-passes"
+    },
+    {
+      "questionKey": "YkLuTpHxfZwP",
+      "version": "YkLuTpHxfZwP",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.four-choices-ten-tries"
+    },
+    {
+      "questionKey": "c4uSAPJ2t2Y/",
+      "version": "c4uSAPJ2t2Y/",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.thirty-problems-five-tries"
+    },
+    {
+      "questionKey": "Gs4qEMDb0Ke9",
+      "version": "Gs4qEMDb0Ke9",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.labels-change-on-saved-replies"
+    },
+    {
+      "questionKey": "+EkVHuBM6nvj",
+      "version": "+EkVHuBM6nvj",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.priya-and-the-seven-lamps"
+    },
+    {
+      "questionKey": "buPC4lr7uzPM",
+      "version": "buPC4lr7uzPM",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.three-hundred-physics-copies"
+    },
+    {
+      "questionKey": "8iqT59pbC+Uu",
+      "version": "8iqT59pbC+Uu",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.are-the-new-problems-harder"
+    },
+    {
+      "questionKey": "8As/x0r1xfNo",
+      "version": "8As/x0r1xfNo",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.word-problems-cleaned"
+    },
+    {
+      "questionKey": "hyYqPd5NMXRo",
+      "version": "hyYqPd5NMXRo",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.train-trip-paper"
+    },
+    {
+      "questionKey": "i54fSDZMyKJ4",
+      "version": "i54fSDZMyKJ4",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.another-company-model"
+    },
+    {
+      "questionKey": "Jn+s7iH/QcGK",
+      "version": "Jn+s7iH/QcGK",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.missing-form-link"
+    },
+    {
+      "questionKey": "pxDbQGFwj/eD",
+      "version": "pxDbQGFwj/eD",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.insurance-splits-models"
+    },
+    {
+      "questionKey": "Geee7ciS6JhA",
+      "version": "Geee7ciS6JhA",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.warranty-failure-tally"
+    },
+    {
+      "questionKey": "HcJuMreFIQUq",
+      "version": "HcJuMreFIQUq",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.20-runs-to-200-runs"
+    },
+    {
+      "questionKey": "9K9XWmOcHrV8",
+      "version": "9K9XWmOcHrV8",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.replies-to-the-wrong-customer"
+    },
+    {
+      "questionKey": "U66fQdRSK2eT",
+      "version": "U66fQdRSK2eT",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.2000-short-winners"
+    },
+    {
+      "questionKey": "HL3V80LCxIwY",
+      "version": "HL3V80LCxIwY",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.two-kinds-of-tax"
+    },
+    {
+      "questionKey": "5E5H4xRpgdGZ",
+      "version": "5E5H4xRpgdGZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.essays-split-in-half"
+    },
+    {
+      "questionKey": "sW0+qhXWQs48",
+      "version": "sW0+qhXWQs48",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.flat-grade-better-bot"
+    },
+    {
+      "questionKey": "e5UhNmjWjLMl",
+      "version": "e5UhNmjWjLMl",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.from-ordinary-to-close-pairs"
+    },
+    {
+      "questionKey": "P1GHMiECnoGz",
+      "version": "P1GHMiECnoGz",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.four-jobs-one-grader"
+    },
+    {
+      "questionKey": "zmbDV5j/NzdC",
+      "version": "zmbDV5j/NzdC",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.customers-leave-after-one-failure"
+    },
+    {
+      "questionKey": "fYDA0dJAHXaj",
+      "version": "fYDA0dJAHXaj",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.partner-for-camera-reviews"
+    },
+    {
+      "questionKey": "TP3roDKkrXbw",
+      "version": "TP3roDKkrXbw",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.three-lists-of-flags"
+    },
+    {
+      "questionKey": "7anxT9eB4Xwc",
+      "version": "7anxT9eB4Xwc",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.cheaper-model-two-options"
+    },
+    {
+      "questionKey": "jzm53b6/px0Q",
+      "version": "jzm53b6/px0Q",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.patients-leave-things-out"
+    },
+    {
+      "questionKey": "kfsuGPzMXRre",
+      "version": "kfsuGPzMXRre",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.hundred-and-one-visitors"
+    },
+    {
+      "questionKey": "2QlXLGiyMsBE",
+      "version": "2QlXLGiyMsBE",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.handbook-search-or-writing"
+    },
+    {
+      "questionKey": "opKI67gtLpzv",
+      "version": "opKI67gtLpzv",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.right-but-unclear-results"
+    },
+    {
+      "questionKey": "uCWJN4JcQG6z",
+      "version": "uCWJN4JcQG6z",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.six-points-too-easy"
+    },
+    {
+      "questionKey": "S1C3B0HP0bfI",
+      "version": "S1C3B0HP0bfI",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.ten-thousand-redraws"
+    },
+    {
+      "questionKey": "+rKw4W+YKsHT",
+      "version": "+rKw4W+YKsHT",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.supplier-length-test"
+    },
+    {
+      "questionKey": "9HLJ6FfiDGPa",
+      "version": "9HLJ6FfiDGPa",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.ignore-the-formatting-line"
+    },
+    {
+      "questionKey": "kfaxOcoSliM+",
+      "version": "kfaxOcoSliM+",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.squeezed-pass-rates"
+    },
+    {
+      "questionKey": "zFGl7njXzDha",
+      "version": "zFGl7njXzDha",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.emails-to-functions"
+    },
+    {
+      "questionKey": "1QyZbcZ5Xmlk",
+      "version": "1QyZbcZ5Xmlk",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.go-live-at-seventy"
+    },
+    {
+      "questionKey": "xvUXvogAyCcb",
+      "version": "xvUXvogAyCcb",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.second-grader-choice"
+    },
+    {
+      "questionKey": "hkivJsW0Z8tR",
+      "version": "hkivJsW0Z8tR",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.one-leader-three-close"
+    },
+    {
+      "questionKey": "zxKuN0DI3Mmf",
+      "version": "zxKuN0DI3Mmf",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.twenty-tries-at-five-percent"
+    },
+    {
+      "questionKey": "J3xyiJ1H5fng",
+      "version": "J3xyiJ1H5fng",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.three-of-five-right"
+    },
+    {
+      "questionKey": "PrSxjUNh5Q14",
+      "version": "PrSxjUNh5Q14",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.own-quiz-as-baseline"
+    },
+    {
+      "questionKey": "/QEOJpwz+s9Z",
+      "version": "/QEOJpwz+s9Z",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.new-requirements-thirty-nine-points"
+    },
+    {
+      "questionKey": "yw1ERRRmxLr+",
+      "version": "yw1ERRRmxLr+",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.limit-from-five-to-seven"
+    },
+    {
+      "questionKey": "dGse4sY/iNgW",
+      "version": "dGse4sY/iNgW",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.insurance-claims-shortcut"
+    },
+    {
+      "questionKey": "svLMSgUQzTTd",
+      "version": "svLMSgUQzTTd",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.test-where-models-still-differ",
+      "scenarioId": "llm_evaluation.test-where-models-still-differ.history-test-ten-choices"
+    },
+    {
+      "questionKey": "5TlmdeiF2cbB",
+      "version": "5TlmdeiF2cbB",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.five-hundred-staff-votes"
+    },
+    {
+      "questionKey": "khUaJZcC7oNf",
+      "version": "khUaJZcC7oNf",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.ranges-that-should-overlap"
+    },
+    {
+      "questionKey": "Tjv3wtHVOHVY",
+      "version": "Tjv3wtHVOHVY",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.three-weeks-of-arguing"
+    },
+    {
+      "questionKey": "NY1K+mjvGA37",
+      "version": "NY1K+mjvGA37",
+      "file": "mid.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.broken-json-on-purpose"
+    },
+    {
+      "questionKey": "IhuKgJQYBeNr",
+      "version": "IhuKgJQYBeNr",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.billing-versus-refunds"
+    },
+    {
+      "questionKey": "QGEBLjoc3LlM",
+      "version": "QGEBLjoc3LlM",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.dose-advice-raters"
+    },
+    {
+      "questionKey": "MwXyzF2mv1qX",
+      "version": "MwXyzF2mv1qX",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.easy-pairs-hide-hard-ones"
+    },
+    {
+      "questionKey": "g8fRXxYiFWjJ",
+      "version": "g8fRXxYiFWjJ",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.convincing-wrong-solutions"
+    },
+    {
+      "questionKey": "6U+A5mjMxuUl",
+      "version": "6U+A5mjMxuUl",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.unanimous-exam-grades"
+    },
+    {
+      "questionKey": "6A5kL4nwBxkT",
+      "version": "6A5kL4nwBxkT",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.larger-batches-lower-score"
+    },
+    {
+      "questionKey": "pH34sQGqAjDk",
+      "version": "pH34sQGqAjDk",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.maker-admits-rewritten-questions"
+    },
+    {
+      "questionKey": "RGhTNjsJBH8T",
+      "version": "RGhTNjsJBH8T",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.two-colleagues-two-theories"
+    },
+    {
+      "questionKey": "L++afuSOQEed",
+      "version": "L++afuSOQEed",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.fifty-countries-of-twenty"
+    },
+    {
+      "questionKey": "q4RJQHFSv4iw",
+      "version": "q4RJQHFSv4iw",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.steady-report-close-cases"
+    },
+    {
+      "questionKey": "Z5XFMwKHRFj+",
+      "version": "Z5XFMwKHRFj+",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.dosage-maths-praised"
+    },
+    {
+      "questionKey": "sXjZBM4FQArz",
+      "version": "sXjZBM4FQArz",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.refund-reply-background"
+    },
+    {
+      "questionKey": "+/00qHcBHLor",
+      "version": "+/00qHcBHLor",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.a-beats-b-beats-c"
+    },
+    {
+      "questionKey": "cQw1gS5eOrIc",
+      "version": "cQw1gS5eOrIc",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.four-thousand-math-answers"
+    },
+    {
+      "questionKey": "TLopxyTFUfLg",
+      "version": "TLopxyTFUfLg",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.same-order-different-verdicts"
+    },
+    {
+      "questionKey": "TbqCFbLFH0u7",
+      "version": "TbqCFbLFH0u7",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.facts-or-fluency"
+    },
+    {
+      "questionKey": "XVDtlRzHDWpm",
+      "version": "XVDtlRzHDWpm",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.majority-hides-harmful-replies"
+    },
+    {
+      "questionKey": "JsI6F88QOWgb",
+      "version": "JsI6F88QOWgb",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.twenty-tests-one-build"
+    },
+    {
+      "questionKey": "eel7aYNh3MP+",
+      "version": "eel7aYNh3MP+",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.best-of-six-against-one"
+    },
+    {
+      "questionKey": "dIM7SNeVCxSc",
+      "version": "dIM7SNeVCxSc",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.ninety-one-against-fifty-eight"
+    },
+    {
+      "questionKey": "uFhFVpgrDpsA",
+      "version": "uFhFVpgrDpsA",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.eighty-found-and-one-found"
+    },
+    {
+      "questionKey": "DzVpu8jHIUog",
+      "version": "DzVpu8jHIUog",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.seventy-four-on-both-parts"
+    },
+    {
+      "questionKey": "/s91L0f/xKPu",
+      "version": "/s91L0f/xKPu",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.thirty-tries-two-test-sizes"
+    },
+    {
+      "questionKey": "S+PwwtLgrsYo",
+      "version": "S+PwwtLgrsYo",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.manager-wants-950"
+    },
+    {
+      "questionKey": "tvCFZlMNubFB",
+      "version": "tvCFZlMNubFB",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.holiday-emails-to-tax"
+    },
+    {
+      "questionKey": "IxZsSDsi/aQD",
+      "version": "IxZsSDsi/aQD",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.passwords-billing-contracts"
+    },
+    {
+      "questionKey": "4MrdwzAfdhCg",
+      "version": "4MrdwzAfdhCg",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.opened-the-locked-file"
+    },
+    {
+      "questionKey": "fx2541aR2PpW",
+      "version": "fx2541aR2PpW",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.overwrite-urgent-labels"
+    },
+    {
+      "questionKey": "jiOY7Ko0q9J4",
+      "version": "jiOY7Ko0q9J4",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.health-bot-missing-sources"
+    },
+    {
+      "questionKey": "JIoxdUjta1Yu",
+      "version": "JIoxdUjta1Yu",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.five-grades-one-chat"
+    },
+    {
+      "questionKey": "pVmFCS7sTdaE",
+      "version": "pVmFCS7sTdaE",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.five-wordings-close-race"
+    },
+    {
+      "questionKey": "zyRjZVy2hRjF",
+      "version": "zyRjZVy2hRjF",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.restart-during-backup"
+    },
+    {
+      "questionKey": "RElwh9JaB0X6",
+      "version": "RElwh9JaB0X6",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.unusual-methods"
+    },
+    {
+      "questionKey": "os6GtcszQP3T",
+      "version": "os6GtcszQP3T",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.fixed-correction-list"
+    },
+    {
+      "questionKey": "VqcdPb32rK5U",
+      "version": "VqcdPb32rK5U",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.key-from-five-matches"
+    },
+    {
+      "questionKey": "Osj6xFGUmx/g",
+      "version": "Osj6xFGUmx/g",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.confirmed-shift-in-replies"
+    },
+    {
+      "questionKey": "B9+UqtXQ7Ee7",
+      "version": "B9+UqtXQ7Ee7",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.small-model-as-stand-in"
+    },
+    {
+      "questionKey": "OiJxV5dVIjZF",
+      "version": "OiJxV5dVIjZF",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.nine-points-then-one"
+    },
+    {
+      "questionKey": "NRepWfiPJXUG",
+      "version": "NRepWfiPJXUG",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.close-the-indirect-routes",
+      "scenarioId": "llm_evaluation.close-the-indirect-routes.sixty-prompts-one-test"
+    },
+    {
+      "questionKey": "PG+l9lAXJbyF",
+      "version": "PG+l9lAXJbyF",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.forty-five-pairs"
+    },
+    {
+      "questionKey": "wL1DRXHda2pd",
+      "version": "wL1DRXHda2pd",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.provider-buys-prompts"
+    },
+    {
+      "questionKey": "/S+c1pAtmiKp",
+      "version": "/S+c1pAtmiKp",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.tie-until-the-fix"
+    },
+    {
+      "questionKey": "WxrllRDQ67Hj",
+      "version": "WxrllRDQ67Hj",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.fifty-legal-studies"
+    },
+    {
+      "questionKey": "/xgbzyQ9NLt/",
+      "version": "/xgbzyQ9NLt/",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.gym-lookup-bots"
+    },
+    {
+      "questionKey": "nHwH6AIOf2na",
+      "version": "nHwH6AIOf2na",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.chef-and-editor-repair"
+    },
+    {
+      "questionKey": "p2bWz+SiQ3OY",
+      "version": "p2bWz+SiQ3OY",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.twelve-papers-use-it"
+    },
+    {
+      "questionKey": "wkb3yVZ73WiS",
+      "version": "wkb3yVZ73WiS",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.repair-guides-penalty"
+    },
+    {
+      "questionKey": "QuDvECO4OOsP",
+      "version": "QuDvECO4OOsP",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.22-expected-55-counted"
+    },
+    {
+      "questionKey": "lvFza+BRwOJ2",
+      "version": "lvFza+BRwOJ2",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.old-bot-or-rival-as-opponent"
+    },
+    {
+      "questionKey": "75b7SIddpXJK",
+      "version": "75b7SIddpXJK",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.work-back-from-73"
+    },
+    {
+      "questionKey": "XzMUS/B6dU3u",
+      "version": "XzMUS/B6dU3u",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.five-hundred-votes"
+    },
+    {
+      "questionKey": "SaQrZZooYEi8",
+      "version": "SaQrZZooYEi8",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.invented-discount-fix"
+    },
+    {
+      "questionKey": "qgxqDpqFb4DA",
+      "version": "qgxqDpqFb4DA",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.grades-slide-ten-weeks"
+    },
+    {
+      "questionKey": "FQruaiLtRp8Q",
+      "version": "FQruaiLtRp8Q",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.eight-of-ten-gate"
+    },
+    {
+      "questionKey": "ZZI1Yas+6hP/",
+      "version": "ZZI1Yas+6hP/",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.coding-tool-and-form-filler"
+    },
+    {
+      "questionKey": "aaSWg401k04a",
+      "version": "aaSWg401k04a",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.delete-three-hundred-flags"
+    },
+    {
+      "questionKey": "f6UJKVpYDprG",
+      "version": "f6UJKVpYDprG",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.top-ten-of-two-hundred"
+    },
+    {
+      "questionKey": "JyNoVnjceKa2",
+      "version": "JyNoVnjceKa2",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.june-against-september"
+    },
+    {
+      "questionKey": "+iXJmvUwHCtX",
+      "version": "+iXJmvUwHCtX",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.virus-questions-inside-a-test"
+    },
+    {
+      "questionKey": "5cPoxc8lj1Kl",
+      "version": "5cPoxc8lj1Kl",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.hundred-thin-slices"
+    },
+    {
+      "questionKey": "LX+1/poAXsmw",
+      "version": "LX+1/poAXsmw",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-where-models-still-differ",
+      "scenarioId": "llm_evaluation.test-where-models-still-differ.sixty-working-questions"
+    },
+    {
+      "questionKey": "vRKILXgqcPCv",
+      "version": "vRKILXgqcPCv",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.emails-then-contracts"
+    },
+    {
+      "questionKey": "BibrtdqMyNRW",
+      "version": "BibrtdqMyNRW",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.eight-manuals-redrawn"
+    },
+    {
+      "questionKey": "OHnavi6nA7u6",
+      "version": "OHnavi6nA7u6",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.limit-what-generated-tests-prove",
+      "scenarioId": "llm_evaluation.limit-what-generated-tests-prove.thirty-or-forty-five-days"
+    },
+    {
+      "questionKey": "OxU81+LeCaIq",
+      "version": "OxU81+LeCaIq",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.both-orders-long-bot-b"
+    },
+    {
+      "questionKey": "fy/yA84FFDwX",
+      "version": "fy/yA84FFDwX",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.old-200-then-new-200"
+    },
+    {
+      "questionKey": "26LqRkuywhki",
+      "version": "26LqRkuywhki",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.reviewed-by-dr-lee"
+    },
+    {
+      "questionKey": "WeQrMZ9AZAKK",
+      "version": "WeQrMZ9AZAKK",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.same-order-repeats"
+    },
+    {
+      "questionKey": "rLPGG0tam6sw",
+      "version": "rLPGG0tam6sw",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.one-word-and-advice"
+    },
+    {
+      "questionKey": "+DTPmG3pEA3i",
+      "version": "+DTPmG3pEA3i",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.twenty-salary-questions"
+    },
+    {
+      "questionKey": "KTWSiwpnv4oS",
+      "version": "KTWSiwpnv4oS",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.same-score-shifted-probabilities"
+    },
+    {
+      "questionKey": "sE1fl/EiAhGo",
+      "version": "sE1fl/EiAhGo",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.twelve-failures-ten-new"
+    },
+    {
+      "questionKey": "wlOFX2Pcy6+j",
+      "version": "wlOFX2Pcy6+j",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.vendor-keeps-its-data-secret"
+    },
+    {
+      "questionKey": "nq87IBKX2W7/",
+      "version": "nq87IBKX2W7/",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.license-paragraphs-in-the-test"
+    },
+    {
+      "questionKey": "NsKCGkdJbmDt",
+      "version": "NsKCGkdJbmDt",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.graded-with-the-old-answers"
+    },
+    {
+      "questionKey": "KXrkyyv9oQKN",
+      "version": "KXrkyyv9oQKN",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.three-points-after-training"
+    },
+    {
+      "questionKey": "qYaIPCNwxd+D",
+      "version": "qYaIPCNwxd+D",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.names-hidden-until-vote"
+    },
+    {
+      "questionKey": "1eyFWfddPY05",
+      "version": "1eyFWfddPY05",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.double-check-trick"
+    },
+    {
+      "questionKey": "VDVpLke60VCY",
+      "version": "VDVpLke60VCY",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.only-the-misses-checked"
+    },
+    {
+      "questionKey": "WCwnWgQYgBEc",
+      "version": "WCwnWgQYgBEc",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.twelve-small-edits"
+    },
+    {
+      "questionKey": "JI/rKRpwLyLz",
+      "version": "JI/rKRpwLyLz",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.eighty-one-or-eighty-two"
+    },
+    {
+      "questionKey": "S1X0BFOmVqaF",
+      "version": "S1X0BFOmVqaF",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.short-or-detailed-replies"
+    },
+    {
+      "questionKey": "BvcUnOM+5PcO",
+      "version": "BvcUnOM+5PcO",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.five-kind-graders"
+    },
+    {
+      "questionKey": "0YJJ2ogM9BAN",
+      "version": "0YJJ2ogM9BAN",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.490-repeats-352-matches"
+    },
+    {
+      "questionKey": "rfqXfpz2G6fo",
+      "version": "rfqXfpz2G6fo",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.3000-comparisons-six-bots"
+    },
+    {
+      "questionKey": "tw32mPoCeNmu",
+      "version": "tw32mPoCeNmu",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.hundred-contracts"
+    },
+    {
+      "questionKey": "ImZirnDrsp7Z",
+      "version": "ImZirnDrsp7Z",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.three-sixths"
+    },
+    {
+      "questionKey": "bvpXEFNb/Lg/",
+      "version": "bvpXEFNb/Lg/",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.patient-file-summaries"
+    },
+    {
+      "questionKey": "pTz0bD3155Yl",
+      "version": "pTz0bD3155Yl",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.legal-bot-majority"
+    },
+    {
+      "questionKey": "SnmqpyyBQ0Z/",
+      "version": "SnmqpyyBQ0Z/",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.bigger-test-two-recipes"
+    },
+    {
+      "questionKey": "CvL7Q3KHcYtI",
+      "version": "CvL7Q3KHcYtI",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.three-companies-one-retest"
+    },
+    {
+      "questionKey": "eIVE2FBM9H/O",
+      "version": "eIVE2FBM9H/O",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.encyclopedia-style-private-test"
+    },
+    {
+      "questionKey": "jdriLW1lsujQ",
+      "version": "jdriLW1lsujQ",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.nineteen-points-and-nine-points"
+    },
+    {
+      "questionKey": "1Hl313c5jkpt",
+      "version": "1Hl313c5jkpt",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.second-model-read-both-groups"
+    },
+    {
+      "questionKey": "pL28Dl0VvrJN",
+      "version": "pL28Dl0VvrJN",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.506-wins-of-1000"
+    },
+    {
+      "questionKey": "8yHEAy7nbnYb",
+      "version": "8yHEAy7nbnYb",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.steady-winner-three-specialists"
+    },
+    {
+      "questionKey": "HHcBloc+axWy",
+      "version": "HHcBloc+axWy",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.ninety-nine-with-eight-errors"
+    },
+    {
+      "questionKey": "PzX9PbEia3ox",
+      "version": "PzX9PbEia3ox",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.debt-messages-and-the-ban"
+    },
+    {
+      "questionKey": "+nLdN2+8gm3j",
+      "version": "+nLdN2+8gm3j",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.stronger-than-all-fifteen"
+    },
+    {
+      "questionKey": "zScr5MHVYRZ7",
+      "version": "zScr5MHVYRZ7",
+      "file": "senior.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.one-of-twenty-eight-pairs"
+    },
+    {
+      "questionKey": "WX5zOAJYNNgH",
+      "version": "WX5zOAJYNNgH",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.five-switches-a-year"
+    },
+    {
+      "questionKey": "l2mGT72wvi5a",
+      "version": "l2mGT72wvi5a",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.year-of-half-points"
+    },
+    {
+      "questionKey": "xBF3eTW7IqZV",
+      "version": "xBF3eTW7IqZV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.legal-summaries-switch"
+    },
+    {
+      "questionKey": "6o/sW8Bth4pL",
+      "version": "6o/sW8Bth4pL",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.budget-from-a-size-curve"
+    },
+    {
+      "questionKey": "gB4axhIilo9G",
+      "version": "gB4axhIilo9G",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.seven-more-code-tests"
+    },
+    {
+      "questionKey": "9abM1UDCYmTr",
+      "version": "9abM1UDCYmTr",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.bank-test-from-two-years-ago"
+    },
+    {
+      "questionKey": "/bwJ5/uAQVeZ",
+      "version": "/bwJ5/uAQVeZ",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.nobody-runs-the-full-test"
+    },
+    {
+      "questionKey": "gHD3ekD3SQkX",
+      "version": "gHD3ekD3SQkX",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.mei-leaves-the-museum"
+    },
+    {
+      "questionKey": "VoK9tCAWyg3g",
+      "version": "VoK9tCAWyg3g",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.maths-tutor-pleases-grader"
+    },
+    {
+      "questionKey": "3lKKzKXtCWH9",
+      "version": "3lKKzKXtCWH9",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.six-releases-one-limit"
+    },
+    {
+      "questionKey": "KW9n7bEhSiMm",
+      "version": "KW9n7bEhSiMm",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.seven-graders-wrong-refunds"
+    },
+    {
+      "questionKey": "/QxgLYYtMAfe",
+      "version": "/QxgLYYtMAfe",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.ten-judgments-per-pair"
+    },
+    {
+      "questionKey": "yrUYqoA1Cagm",
+      "version": "yrUYqoA1Cagm",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.queue-from-120-to-3"
+    },
+    {
+      "questionKey": "8TO+6/R53Lvo",
+      "version": "8TO+6/R53Lvo",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.cheaper-open-grader"
+    },
+    {
+      "questionKey": "4nPPPi92ZpOm",
+      "version": "4nPPPi92ZpOm",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.ninety-percent-rule"
+    },
+    {
+      "questionKey": "oHSYS/6A3FmK",
+      "version": "oHSYS/6A3FmK",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.stale-answer-list"
+    },
+    {
+      "questionKey": "yKU1lE+0SvT8",
+      "version": "yKU1lE+0SvT8",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.cents-check-and-full-test"
+    },
+    {
+      "questionKey": "FN1sXXb1p/af",
+      "version": "FN1sXXb1p/af",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.curve-to-thousand-tries"
+    },
+    {
+      "questionKey": "Q4XqAoXbMtpY",
+      "version": "Q4XqAoXbMtpY",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.five-teams-one-rule"
+    },
+    {
+      "questionKey": "aCUF+PySXBCx",
+      "version": "aCUF+PySXBCx",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.five-products-one-check"
+    },
+    {
+      "questionKey": "CJTfwmeXuFVF",
+      "version": "CJTfwmeXuFVF",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.release-check-by-finishing"
+    },
+    {
+      "questionKey": "LzB1WWsHbeZp",
+      "version": "LzB1WWsHbeZp",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.rewritten-test-leaks-again"
+    },
+    {
+      "questionKey": "6aNJudmDEvcz",
+      "version": "6aNJudmDEvcz",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.legal-team-slides"
+    },
+    {
+      "questionKey": "H5nk7pOhjfTV",
+      "version": "H5nk7pOhjfTV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.two-years-of-bad-questions"
+    },
+    {
+      "questionKey": "MaaQQJ6I1+jU",
+      "version": "MaaQQJ6I1+jU",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.undated-buying-guide"
+    },
+    {
+      "questionKey": "27phm1no12hp",
+      "version": "27phm1no12hp",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.seniors-get-six-posts"
+    },
+    {
+      "questionKey": "tFAsZeslExz/",
+      "version": "tFAsZeslExz/",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.somewhere-warm-not-too-far"
+    },
+    {
+      "questionKey": "wZ3KF8GC8vrX",
+      "version": "wZ3KF8GC8vrX",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.eighty-two-both-years"
+    },
+    {
+      "questionKey": "q7eSOVGlLa31",
+      "version": "q7eSOVGlLa31",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.five-bots-two-rulebooks"
+    },
+    {
+      "questionKey": "hY+GKdRM6tsV",
+      "version": "hY+GKdRM6tsV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.quarterly-champion"
+    },
+    {
+      "questionKey": "0f35Ql2AnMO1",
+      "version": "0f35Ql2AnMO1",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.invented-quotes-a-year-later"
+    },
+    {
+      "questionKey": "LrEfDP1HP/cY",
+      "version": "LrEfDP1HP/cY",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.grader-skill-and-severity",
+      "scenarioId": "llm_evaluation.grader-skill-and-severity.cheapest-grader-today"
+    },
+    {
+      "questionKey": "4Mbf8FXq1Aif",
+      "version": "4Mbf8FXq1Aif",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-where-used",
+      "scenarioId": "llm_evaluation.check-where-used.fluency-and-coverage"
+    },
+    {
+      "questionKey": "J4QRpCgw8gXG",
+      "version": "J4QRpCgw8gXG",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.eight-points-in-june"
+    },
+    {
+      "questionKey": "+qbQZxfd/ylV",
+      "version": "+qbQZxfd/ylV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.alert-limit-after-averaging"
+    },
+    {
+      "questionKey": "x4HsTX9JFYfd",
+      "version": "x4HsTX9JFYfd",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.thirty-thousand-picks"
+    },
+    {
+      "questionKey": "8gOaNHdNaPQw",
+      "version": "8gOaNHdNaPQw",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.recheck-a-moving-model",
+      "scenarioId": "llm_evaluation.recheck-a-moving-model.thirty-features-yearly-switch"
+    },
+    {
+      "questionKey": "wrMZm251S5gQ",
+      "version": "wrMZm251S5gQ",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.public-test-and-private-twin"
+    },
+    {
+      "questionKey": "clQoS2XsiQyw",
+      "version": "clQoS2XsiQyw",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.one-named-detector-in-contracts"
+    },
+    {
+      "questionKey": "Rgcu7DV7ss1W",
+      "version": "Rgcu7DV7ss1W",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.yearly-contract-by-ranking"
+    },
+    {
+      "questionKey": "+Td8RVjCEvXY",
+      "version": "+Td8RVjCEvXY",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.bonus-for-refusals"
+    },
+    {
+      "questionKey": "5QzgDTCcEVX/",
+      "version": "5QzgDTCcEVX/",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.contract-by-vote"
+    },
+    {
+      "questionKey": "sUU+0tMGz7Q/",
+      "version": "sUU+0tMGz7Q/",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.newsletter-names-a-winner"
+    },
+    {
+      "questionKey": "SvyYOKntPokX",
+      "version": "SvyYOKntPokX",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.a-new-winner-each-month"
+    },
+    {
+      "questionKey": "V2rSX+K37b4Q",
+      "version": "V2rSX+K37b4Q",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.from-ten-points-to-one"
+    },
+    {
+      "questionKey": "lJ/MIVPAwbOT",
+      "version": "lJ/MIVPAwbOT",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-the-measure-itself",
+      "scenarioId": "llm_evaluation.check-the-measure-itself.two-thousand-prompts-one-dashboard"
+    },
+    {
+      "questionKey": "NzN9G5dfegoK",
+      "version": "NzN9G5dfegoK",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-length-and-layout-constant",
+      "scenarioId": "llm_evaluation.hold-length-and-layout-constant.rule-for-the-next-grader"
+    },
+    {
+      "questionKey": "0UqLGH9R4UnV",
+      "version": "0UqLGH9R4UnV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.99-of-100-approval"
+    },
+    {
+      "questionKey": "S65xXSirhebh",
+      "version": "S65xXSirhebh",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.copy-detector-as-judge"
+    },
+    {
+      "questionKey": "5k+w4t08/Ic6",
+      "version": "5k+w4t08/Ic6",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.forty-a-day-limit"
+    },
+    {
+      "questionKey": "Td3onjw3d11m",
+      "version": "Td3onjw3d11m",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ground-the-grader",
+      "scenarioId": "llm_evaluation.ground-the-grader.neat-wrong-code"
+    },
+    {
+      "questionKey": "T9N84pRxdlOL",
+      "version": "T9N84pRxdlOL",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.compare-any-two-months"
+    },
+    {
+      "questionKey": "lwmaI4YkxaQ1",
+      "version": "lwmaI4YkxaQ1",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.five-hundred-tries-rule"
+    },
+    {
+      "questionKey": "j1uwnr4jYPYu",
+      "version": "j1uwnr4jYPYu",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.compare-beyond-chance",
+      "scenarioId": "llm_evaluation.compare-beyond-chance.twenty-kept-changes"
+    },
+    {
+      "questionKey": "xlHrnq8Inars",
+      "version": "xlHrnq8Inars",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.separate-repeatable-from-right",
+      "scenarioId": "llm_evaluation.separate-repeatable-from-right.self-written-fact-file"
+    },
+    {
+      "questionKey": "DAw5VQZ48fcC",
+      "version": "DAw5VQZ48fcC",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-meaning-not-words",
+      "scenarioId": "llm_evaluation.match-meaning-not-words.suppliers-learn-the-filter"
+    },
+    {
+      "questionKey": "Bs1FIZTQuARg",
+      "version": "Bs1FIZTQuARg",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.close-the-indirect-routes",
+      "scenarioId": "llm_evaluation.close-the-indirect-routes.fifty-thousand-law-examples"
+    },
+    {
+      "questionKey": "qWvF3prdAct0",
+      "version": "qWvF3prdAct0",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.alarm-on-a-gap"
+    },
+    {
+      "questionKey": "dqFUxugPDXpT",
+      "version": "dqFUxugPDXpT",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.thirty-step-report"
+    },
+    {
+      "questionKey": "DOVu4hszg1rY",
+      "version": "DOVu4hszg1rY",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.auditor-asks-for-proof"
+    },
+    {
+      "questionKey": "iXIWtY7Fxsr+",
+      "version": "iXIWtY7Fxsr+",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.shipping-takes-over"
+    },
+    {
+      "questionKey": "EhT2HGluYWod",
+      "version": "EhT2HGluYWod",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.bad-for-another-reason"
+    },
+    {
+      "questionKey": "Cn9rbtF5FPX/",
+      "version": "Cn9rbtF5FPX/",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.never-checked-when-agreed"
+    },
+    {
+      "questionKey": "QOjfXWwrIc/v",
+      "version": "QOjfXWwrIc/v",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.hired-by-the-model"
+    },
+    {
+      "questionKey": "lGNTcciVdkpB",
+      "version": "lGNTcciVdkpB",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.14-edits-in-a-year"
+    },
+    {
+      "questionKey": "rNwIoBkv5P6B",
+      "version": "rNwIoBkv5P6B",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-what-the-grade-rests-on",
+      "scenarioId": "llm_evaluation.check-what-the-grade-rests-on.approve-98-of-100"
+    },
+    {
+      "questionKey": "zXul/feMmmqj",
+      "version": "zXul/feMmmqj",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "scenarioId": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-yearly-upgrades"
+    },
+    {
+      "questionKey": "9IjEvq+ueIzN",
+      "version": "9IjEvq+ueIzN",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.agreement-is-not-truth",
+      "scenarioId": "llm_evaluation.agreement-is-not-truth.experts-moved-away"
+    },
+    {
+      "questionKey": "N0Llp+tCCL6X",
+      "version": "N0Llp+tCCL6X",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.both-scores-must-rise"
+    },
+    {
+      "questionKey": "pAKLdw24SI46",
+      "version": "pAKLdw24SI46",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.nightly-reply-library"
+    },
+    {
+      "questionKey": "QMuA7R2p4TWR",
+      "version": "QMuA7R2p4TWR",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.setting-removed-in-three-months"
+    },
+    {
+      "questionKey": "mEo9MF18VMxE",
+      "version": "mEo9MF18VMxE",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.rules-after-low-quarters"
+    },
+    {
+      "questionKey": "6G0ynetbtjd5",
+      "version": "6G0ynetbtjd5",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.measure-success-as-a-rate",
+      "scenarioId": "llm_evaluation.measure-success-as-a-rate.two-years-of-deleted-tests"
+    },
+    {
+      "questionKey": "YxjRiHQbUc+b",
+      "version": "YxjRiHQbUc+b",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.twenty-four-tests-banned"
+    },
+    {
+      "questionKey": "3RwlVDsmY0RZ",
+      "version": "3RwlVDsmY0RZ",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.size-of-the-lift-varies",
+      "scenarioId": "llm_evaluation.size-of-the-lift-varies.ten-copies-are-fine"
+    },
+    {
+      "questionKey": "P301zQ1AGcH+",
+      "version": "P301zQ1AGcH+",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.a-year-of-removing-copies"
+    },
+    {
+      "questionKey": "DxAj/jdh/KDJ",
+      "version": "DxAj/jdh/KDJ",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "scenarioId": "llm_evaluation.compare-with-changed-or-fresh-problems.alarm-after-the-tidy-rewrite"
+    },
+    {
+      "questionKey": "pElTfZLfNLWP",
+      "version": "pElTfZLfNLWP",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.look-at-the-size-of-the-gap",
+      "scenarioId": "llm_evaluation.look-at-the-size-of-the-gap.monthly-vote-clean-up"
+    },
+    {
+      "questionKey": "GPt/5VslVSDh",
+      "version": "GPt/5VslVSDh",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "scenarioId": "llm_evaluation.ask-how-the-votes-were-gathered.largest-team-deletes-24"
+    },
+    {
+      "questionKey": "qfwY4vux7FOl",
+      "version": "qfwY4vux7FOl",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-the-test-to-your-work",
+      "scenarioId": "llm_evaluation.match-the-test-to-your-work.puzzles-for-the-board"
+    },
+    {
+      "questionKey": "Aje4WJ7ILREl",
+      "version": "Aje4WJ7ILREl",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.general-knowledge-for-gardeners"
+    },
+    {
+      "questionKey": "2Bw5Sx5hCJfa",
+      "version": "2Bw5Sx5hCJfa",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.make-results-point-to-a-change",
+      "scenarioId": "llm_evaluation.make-results-point-to-a-change.four-teams-one-problem"
+    },
+    {
+      "questionKey": "pRt1zxjbqEcT",
+      "version": "pRt1zxjbqEcT",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.separate-order-from-quality",
+      "scenarioId": "llm_evaluation.separate-order-from-quality.formal-draft-always-first"
+    },
+    {
+      "questionKey": "280N10eDGuEw",
+      "version": "280N10eDGuEw",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.keep-the-judge-independent",
+      "scenarioId": "llm_evaluation.keep-the-judge-independent.5000-examples-from-the-grader"
+    },
+    {
+      "questionKey": "uqS7Ceu5yFUV",
+      "version": "uqS7Ceu5yFUV",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.hold-the-judging-setup-still",
+      "scenarioId": "llm_evaluation.hold-the-judging-setup-still.stored-grades-as-context"
+    },
+    {
+      "questionKey": "53J9EfGwrNrF",
+      "version": "53J9EfGwrNrF",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.left-knee-right-knee"
+    },
+    {
+      "questionKey": "wTZaFsNpWYX4",
+      "version": "wTZaFsNpWYX4",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.read-past-agreement",
+      "scenarioId": "llm_evaluation.read-past-agreement.spring-and-winter-report"
+    },
+    {
+      "questionKey": "J++zKeUN3V2h",
+      "version": "J++zKeUN3V2h",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.meaning-over-words",
+      "scenarioId": "llm_evaluation.meaning-over-words.forty-to-seventy"
+    },
+    {
+      "questionKey": "+VtxJKDR3yzF",
+      "version": "+VtxJKDR3yzF",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.expect-variation-at-fixed-settings",
+      "scenarioId": "llm_evaluation.expect-variation-at-fixed-settings.losing-suppliers-recheck"
+    },
+    {
+      "questionKey": "fB7B8j5S5/1s",
+      "version": "fB7B8j5S5/1s",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.year-of-fifty-tries"
+    },
+    {
+      "questionKey": "L6jxRclcSrCD",
+      "version": "L6jxRclcSrCD",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.choose-scores-for-many-tries",
+      "scenarioId": "llm_evaluation.choose-scores-for-many-tries.four-releases-at-95"
+    },
+    {
+      "questionKey": "i0HTLQhSVUW4",
+      "version": "i0HTLQhSVUW4",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.seen-test-items-raise-scores",
+      "scenarioId": "llm_evaluation.seen-test-items-raise-scores.repository-goes-public"
+    },
+    {
+      "questionKey": "8WGexXJz1LWv",
+      "version": "8WGexXJz1LWv",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.close-the-indirect-routes",
+      "scenarioId": "llm_evaluation.close-the-indirect-routes.eight-teams-two-years"
+    },
+    {
+      "questionKey": "2QKgbcLACn42",
+      "version": "2QKgbcLACn42",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.test-the-leak-detector",
+      "scenarioId": "llm_evaluation.test-the-leak-detector.five-detectors-five-answers"
+    },
+    {
+      "questionKey": "fHToF7xTNePL",
+      "version": "fHToF7xTNePL",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.limit-outlives-its-reason"
+    },
+    {
+      "questionKey": "Ej0iEm9/+JCj",
+      "version": "Ej0iEm9/+JCj",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.check-the-answer-key",
+      "scenarioId": "llm_evaluation.check-the-answer-key.reviewer-group-grows"
+    },
+    {
+      "questionKey": "uLThgHwIznYh",
+      "version": "uLThgHwIznYh",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.ask-how-the-score-was-produced",
+      "scenarioId": "llm_evaluation.ask-how-the-score-was-produced.one-line-template"
+    },
+    {
+      "questionKey": "ZsefaBlbopo6",
+      "version": "ZsefaBlbopo6",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.match-conclusions-to-test-size",
+      "scenarioId": "llm_evaluation.match-conclusions-to-test-size.short-test-left-behind"
+    },
+    {
+      "questionKey": "FLkTizXy5lba",
+      "version": "FLkTizXy5lba",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.draw-tests-from-real-use",
+      "scenarioId": "llm_evaluation.draw-tests-from-real-use.nine-hundred-bank-requests"
+    },
+    {
+      "questionKey": "OxEsNCmDS+9/",
+      "version": "OxEsNCmDS+9/",
+      "file": "staff.ts",
+      "objectiveId": "llm_evaluation.write-grading-rules-from-disagreement",
+      "scenarioId": "llm_evaluation.write-grading-rules-from-disagreement.suggesting-a-competitor"
+    }
+  ]
+}
