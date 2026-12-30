@@ -1,0 +1,3469 @@
+{
+  "area": "llm_evaluation",
+  "objectives": [
+    {
+      "id": "llm_evaluation.expect-variation-at-fixed-settings",
+      "category": "Repeatability",
+      "action": "Check how much a model or a grading model varies when its settings stay fixed, before you rely on one reply or one verdict",
+      "principle": "Temperature 0 and a pinned version reduce variation but don't remove it, so stability has to be measured or handled by repeats",
+      "prerequisites": [
+        "A model can answer the same prompt in different ways",
+        "Temperature sets how much chance goes into choosing words"
+      ],
+      "misconception": "Fixed settings make a model's output or verdict reproducible",
+      "limits": [
+        "The size of the variation depends on the model, the task and the servers",
+        "Repeats steady a verdict but don't show that it's the verdict people would give"
+      ],
+      "takeaway": "Rerun the same input before you trust a single result, and give close calls more votes",
+      "situations": [
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.payment-reminder-record",
+          "pattern": "what-to-save",
+          "description": "An app sends generated payment reminders and must be able to show the exact text later."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.meeting-summary-pairs",
+          "pattern": "where-verdicts-change",
+          "description": "A grading model repeats 100 comparisons of meeting summaries and changes five picks."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.one-round-of-marking",
+          "pattern": "settings-versus-measurement",
+          "description": "A team wants to pay for one round of marking and has fixed the grader's settings."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.advert-with-best-run",
+          "pattern": "best-run-reported",
+          "description": "A vendor advertises the best of ten scores from the same test."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.email-versions-eleven-votes",
+          "pattern": "what-more-votes-buy",
+          "description": "A grading model leans 60 to 40 toward one email, and the number of votes can grow."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.two-sales-reports",
+          "pattern": "same-input-different-method",
+          "description": "Two runs on one sales file end in opposite conclusions without any calculation errors."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.from-ordinary-to-close-pairs",
+          "pattern": "rate-moves-with-the-mix",
+          "description": "A rate of changed picks was measured on ordinary pairs, and the next test has only close ones."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.four-jobs-one-grader",
+          "pattern": "where-noise-matters",
+          "description": "One wavering grader serves three large counts and one final choice."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.larger-batches-lower-score",
+          "pattern": "small-cause-large-effect",
+          "description": "A reasoning model loses points after a move to servers with larger batches."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.invented-discount-fix",
+          "pattern": "test-too-weak-to-catch",
+          "description": "A rare mistake doesn't appear in five requests after a prompt change."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.thirty-thousand-picks",
+          "pattern": "budget-follows-doubt",
+          "description": "A nightly comparison has three times as many picks as pairs, and only some pairs are unsteady."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.setting-removed-in-three-months",
+          "pattern": "process-over-setting",
+          "description": "A grading service relies on a temperature setting that the next model version drops."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.rules-after-low-quarters",
+          "pattern": "managing-by-noise",
+          "description": "Managers add rules after low quarterly scores of a model that hasn't changed."
+        },
+        {
+          "id": "llm_evaluation.expect-variation-at-fixed-settings.losing-suppliers-recheck",
+          "pattern": "rule-turns-noise-into-bias",
+          "description": "Only losing suppliers can ask for a new verdict from a grader that sometimes changes its mind."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several models from 2023 to 2026 gave varying output at temperature 0. The amount differs by model and task."
+        },
+        {
+          "claimId": "llm_evaluation-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy varied by up to 15 percent over ten runs of five 2024 models. This is a maximum, not a typical value."
+        },
+        {
+          "claimId": "llm_evaluation-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One reasoning model moved by up to 9 percent when hardware or batch size changed. One model in one number format."
+        },
+        {
+          "claimId": "llm_evaluation-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four judges in 2026 flipped about 5 percent of items and about 40 percent of close calls at temperature 0."
+        },
+        {
+          "claimId": "llm_evaluation-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two small 2026 judges flipped on 13.6 percent of identical trials, and about 11 trials recovered the stable verdict."
+        },
+        {
+          "claimId": "llm_evaluation-42",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that temperature 0 makes output reproducible."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.measure-success-as-a-rate",
+      "category": "Repeatability",
+      "action": "Describe the success of a model feature as a rate over repeated runs",
+      "principle": "One run is one draw from a range of outcomes, so only repeats show how often a feature works or fails",
+      "prerequisites": [
+        "A test run gives a pass or a fail",
+        "The same request can succeed once and fail once"
+      ],
+      "misconception": "One pass or one refusal shows how the model handles the request from now on",
+      "limits": [
+        "More runs of the same questions say nothing about questions you left out",
+        "A rate from a few runs is still uncertain"
+      ],
+      "takeaway": "Record how many runs passed, and choose a pass rule that fits the harm of one failure",
+      "situations": [
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.date-function-once",
+          "pattern": "one-success-to-rate",
+          "description": "One generated function passes its tests, and many users will send the same request."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.monday-tuesday-tasks",
+          "pattern": "same-score-different-items",
+          "description": "Two runs of ten coding tasks give the same score with different misses."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.nut-free-recipe-report",
+          "pattern": "report-a-rate",
+          "description": "A recipe app passes the same test in 17 of 20 runs, and someone writes the report."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.thirty-tries-at-refusal",
+          "pattern": "one-refusal-then-many-tries",
+          "description": "A tester sees one refusal, and a user can send the same request many times."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.three-tries-in-the-script",
+          "pattern": "test-has-more-chances",
+          "description": "A test script retries translations, while users of the product get one try."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.homework-bot-swinging-score",
+          "pattern": "reduce-score-noise",
+          "description": "A homework bot's score swings between days, and the question list can't grow."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.labels-change-on-saved-replies",
+          "pattern": "isolate-the-moving-part",
+          "description": "Safety labels change on a repeat although the chatbot's replies were saved."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.customers-leave-after-one-failure",
+          "pattern": "ranking-by-the-real-need",
+          "description": "Two models change places when each customer's request has to work five days in a row."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.twenty-tries-at-five-percent",
+          "pattern": "small-risk-repeated",
+          "description": "An attacker resends a request that gets through in five of 100 tries."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.three-of-five-right",
+          "pattern": "turn-replies-into-points",
+          "description": "A question gets three right and two wrong replies and has to add something to the score."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.majority-hides-harmful-replies",
+          "pattern": "wrong-summary-for-the-risk",
+          "description": "A safety test reports the most common of 20 results and hides three harmful replies."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.twenty-tests-one-build",
+          "pattern": "all-must-pass",
+          "description": "A build requires 20 tests to pass at once, and each passes nine times in ten."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.eight-of-ten-gate",
+          "pattern": "rule-too-weak",
+          "description": "A rule of eight passes in ten runs meets a change that lowers the real rate to 80 percent."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.twenty-salary-questions",
+          "pattern": "precise-but-narrow",
+          "description": "A tax helper has a very steady score on 20 questions from one of three subjects."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.alert-limit-after-averaging",
+          "pattern": "use-the-gained-precision",
+          "description": "A nightly score has become steadier, and the alert limit still dates from the noisy version."
+        },
+        {
+          "id": "llm_evaluation.measure-success-as-a-rate.two-years-of-deleted-tests",
+          "pattern": "survivors-hide-failures",
+          "description": "A team deletes unsteady tests for two years until all remaining tests pass."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Single-run pass rates overstated retry-free success by up to 17.8 points for 16 models on coding problems in 2026."
+        },
+        {
+          "claimId": "llm_evaluation-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "18 to 28 percent of harmful prompts flipped for four open models in 2025. These are small open models."
+        },
+        {
+          "claimId": "llm_evaluation-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several generations per item gave better score estimates in 2025 work on open models and classification tasks."
+        },
+        {
+          "claimId": "llm_evaluation-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Six open-source test frameworks in 2025 treated runs as isolated passes or fails."
+        },
+        {
+          "claimId": "llm_evaluation-48",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that one passing run shows the model handles the task."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.separate-repeatable-from-right",
+      "category": "Repeatability",
+      "action": "Measure agreement between runs and correctness as two separate things",
+      "principle": "Agreement compares runs with each other, and accuracy compares them with the truth, so neither one stands in for the other",
+      "prerequisites": [
+        "An answer key holds the correct answers",
+        "A model can be run several times on one question"
+      ],
+      "misconception": "A model that gives the same answer each time is probably right",
+      "limits": [
+        "Disagreement between runs is still a useful warning on some items",
+        "The sources cover particular models and task types"
+      ],
+      "takeaway": "Keep one number for accuracy and one for agreement, and check stable answers against an outside source",
+      "situations": [
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.customer-asks-again",
+          "pattern": "choose-the-comparison",
+          "description": "A help bot runs twice on the same questions to see whether it repeats itself."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.invoice-dates-three-readings",
+          "pattern": "disagreement-filter",
+          "description": "An invoice tool asks for human review only when its three readings differ."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.steady-bot-or-right-bot",
+          "pattern": "missing-evidence",
+          "description": "Two bots differ in how often they repeat an answer, and nobody has checked the answers."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.fixed-correction-list",
+          "pattern": "steadiness-something-depends-on",
+          "description": "A script corrects ten known mistakes, and a temperature change makes the mistakes move."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.key-from-five-matches",
+          "pattern": "circular-answer-key",
+          "description": "A bot's own repeated answers become the key for scoring the same bot."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.legal-bot-majority",
+          "pattern": "what-voting-can-fix",
+          "description": "A legal bot's five answers per question show both occasional slips and repeated mistakes."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.six-releases-one-limit",
+          "pattern": "gate-misses-a-dimension",
+          "description": "Six releases pass an accuracy limit while customers get different answers during a day."
+        },
+        {
+          "id": "llm_evaluation.separate-repeatable-from-right.self-written-fact-file",
+          "pattern": "feedback-loop",
+          "description": "A bot's matching answers go unchecked into a file that the bot reads."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 model kept its accuracy while agreement collapsed, and in 2025 medical tasks the two didn't correlate."
+        },
+        {
+          "claimId": "llm_evaluation-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Repeated runs gave the same wrong answer on some items for 11 models in 2025. How often depends on the test."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.compare-beyond-chance",
+      "category": "Repeatability",
+      "action": "Compare a difference in scores with the difference that chance alone produces",
+      "principle": "A gap means something only when it's larger than the swing between repeats of the same setup",
+      "prerequisites": [
+        "A score can change when a test or a training run is repeated",
+        "A random seed sets the chance part of a training run"
+      ],
+      "misconception": "The higher score of two single runs belongs to the better model or method",
+      "limits": [
+        "Large gaps can survive a single run",
+        "Repeats of the test don't cover the chance in training"
+      ],
+      "takeaway": "Repeat both sides equally often before you rank close results",
+      "situations": [
+        {
+          "id": "llm_evaluation.compare-beyond-chance.two-local-models-swap",
+          "pattern": "ranking-swaps-on-repeat",
+          "description": "Two stored models change places when the same test runs a second time."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.setting-inside-the-swing",
+          "pattern": "effect-inside-noise",
+          "description": "Two identical trainings differ by three points, and a changed setting lands between them."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.one-more-evening",
+          "pattern": "spend-the-next-run",
+          "description": "Two of three writing models are one point apart, and there's time for one more test."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.colleague-saw-the-other-winner",
+          "pattern": "single-run-against-many",
+          "description": "One person has 30 comparisons of two prompts, and another has one with the opposite winner."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.one-leader-three-close",
+          "pattern": "which-claim-survives",
+          "description": "One model leads by far, and three others are within three points."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.best-of-six-against-one",
+          "pattern": "unequal-number-of-tries",
+          "description": "The best of six trainings with a new recipe is compared with one training of the old recipe."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.bigger-test-two-recipes",
+          "pattern": "wrong-source-of-noise",
+          "description": "A larger test is proposed when most of the chance comes from training."
+        },
+        {
+          "id": "llm_evaluation.compare-beyond-chance.twenty-kept-changes",
+          "pattern": "selection-collects-luck",
+          "description": "Twenty changes were each kept after one better run, and together they gained nothing."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "10 of 12 slices swapped at least one pair in single runs of eight 2025 models, and a second run removed most swaps."
+        },
+        {
+          "claimId": "llm_evaluation-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Seed variance hid small training differences in 2024 work on older open models."
+        },
+        {
+          "claimId": "llm_evaluation-96",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that single-run scores can rank close models."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.recheck-a-moving-model",
+      "category": "Repeatability",
+      "action": "Run your own tests again on a schedule and at each model change, and read the results by feature",
+      "principle": "A hosted model can change under the same name, and a change can help one behavior while it breaks another",
+      "prerequisites": [
+        "A hosted model runs on the provider's servers",
+        "A test set can be saved and run again"
+      ],
+      "misconception": "The same model name, or a better overall score, means your feature still works",
+      "limits": [
+        "Some hosted models stayed stable over the weeks measured",
+        "Detecting a change doesn't show whether it helps or hurts"
+      ],
+      "takeaway": "Save a test set for each feature and rerun it when time passes or the model changes",
+      "situations": [
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.score-on-sales-page",
+          "pattern": "reuse-of-an-old-score",
+          "description": "A six-month-old score of a hosted model is about to go on a sales page."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.suspected-smaller-copy",
+          "pattern": "compare-with-the-genuine-one",
+          "description": "A customer suspects that a hosting company runs a smaller copy of a public model."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.refund-complaints-after-upgrade",
+          "pattern": "total-up-part-down",
+          "description": "A shop bot's total score rises after a model change while refund complaints grow."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.php-assistant-switch",
+          "pattern": "choose-the-upgrade-test",
+          "description": "A team plans to move its coding assistant to a model that leads public rankings."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.new-prompt-old-baseline",
+          "pattern": "two-things-changed",
+          "description": "A new prompt in June is compared with an old prompt's score from March."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.confirmed-shift-in-replies",
+          "pattern": "limit-of-a-detector",
+          "description": "A cheap statistical check confirms that a hosted model's replies have shifted."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.grades-slide-ten-weeks",
+          "pattern": "test-the-ruler",
+          "description": "Weekly grades from a hosted model fall while the customers' questions change as well."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.same-score-shifted-probabilities",
+          "pattern": "coarse-and-fine-measure",
+          "description": "A test score is flat while the model's word probabilities shift on almost all questions."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.twelve-failures-ten-new",
+          "pattern": "net-change-hides-swap",
+          "description": "A new model fails two fewer tasks overall but breaks ten that used to work."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.three-companies-one-retest",
+          "pattern": "one-stands-for-all",
+          "description": "An app retests only one of its three hosted models and finds it steady."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.cents-check-and-full-test",
+          "pattern": "cheap-trigger-expensive-test",
+          "description": "A team has a costly full test and a very cheap check that only detects change."
+        },
+        {
+          "id": "llm_evaluation.recheck-a-moving-model.thirty-features-yearly-switch",
+          "pattern": "prepare-for-repeated-change",
+          "description": "A company with 30 features has to move to a new model version each year."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over ten weeks in 2026 one model family was stable, one improved and one got worse."
+        },
+        {
+          "claimId": "llm_evaluation-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Upgrades broke specific behaviors that overall scores missed, in several studies from 2023 to 2026."
+        },
+        {
+          "claimId": "llm_evaluation-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Cheap statistical tests found small changes in served models in 2025. They detect change, not quality."
+        },
+        {
+          "claimId": "llm_evaluation-100",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that the same name and version means the same behavior over time."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.choose-scores-for-many-tries",
+      "category": "Repeatability",
+      "action": "Choose a score for repeated tries that matches how the product uses them",
+      "principle": "Counting a question as solved after one right try rewards luck and hides how often the tries are right",
+      "prerequisites": [
+        "A model can be asked the same question many times",
+        "An average uses every try"
+      ],
+      "misconception": "Solving a question at least once in many tries shows that the model can answer it",
+      "limits": [
+        "The at-least-once score fits a product that can check every try and pick a good one",
+        "The evidence comes mainly from 2025 reasoning models on math"
+      ],
+      "takeaway": "Report average accuracy with a range, and use the at-least-once score only when something picks the good try",
+      "situations": [
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.four-choices-ten-tries",
+          "pattern": "score-of-pure-guessing",
+          "description": "A multiple-choice test counts a question as solved if any of ten tries is right."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.thirty-problems-five-tries",
+          "pattern": "why-one-score-is-steadier",
+          "description": "Two scores from the same 150 tries differ in how much they move on a repeat."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.coding-tool-and-form-filler",
+          "pattern": "when-the-score-fits",
+          "description": "Two products make 20 tries, and only one of them can recognize a right try."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.curve-to-thousand-tries",
+          "pattern": "extrapolation-past-the-data",
+          "description": "A vendor extends results from ten tries per problem to a claim about 1,000 tries."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.five-teams-one-rule",
+          "pattern": "company-reporting-rule",
+          "description": "Five teams publish conflicting rankings from a score based on four tries per problem."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.five-hundred-tries-rule",
+          "pattern": "stopping-rule",
+          "description": "A fixed number of tries is too many for some comparisons and too few for others."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.year-of-fifty-tries",
+          "pattern": "selection-rewards-the-wrong-thing",
+          "description": "A team selects versions by a score that one right try in 50 satisfies."
+        },
+        {
+          "id": "llm_evaluation.choose-scores-for-many-tries.four-releases-at-95",
+          "pattern": "score-hides-decline",
+          "description": "An at-least-once score stays flat over four releases while the number of right tries falls."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "With few possible answers, many tries rewarded lucky guesses for 2025 reasoning models. Results past the tries drawn aren't settled by the data."
+        },
+        {
+          "claimId": "llm_evaluation-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "With few samples per item, average accuracy with a range settled faster than the at-least-once score on three math tests."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.separate-order-from-quality",
+      "category": "Judge Bias & Mitigation",
+      "action": "Test whether the place of an answer decides a comparison, and judge each pair in both orders",
+      "principle": "A judge's lean toward one place is the same in every comparison, so only changing the order can expose it or cancel it",
+      "prerequisites": [
+        "A second model can compare two answers and pick one"
+      ],
+      "misconception": "A lean toward one place is random noise that more comparisons will even out",
+      "limits": [
+        "Swapping the order removes much of the position lean, not all of it",
+        "Swapping does nothing about length, style or a taste for the judge's own writing"
+      ],
+      "takeaway": "Run every pair in both orders and count a split verdict as a tie",
+      "situations": [
+        {
+          "id": "llm_evaluation.separate-order-from-quality.product-descriptions-swapped",
+          "pattern": "read-a-swap-test",
+          "description": "The verdict follows the first place after a swap in most pairs."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.meeting-summary-pairs",
+          "pattern": "choose-the-procedure",
+          "description": "A developer sets up fair pairwise comparisons of summaries."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.slight-habit-four-email-pairs",
+          "pattern": "find-where-the-bias-bites",
+          "description": "Four email pairs differ in how far apart the two emails are."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.red-and-blue-ads",
+          "pattern": "record-a-split-result",
+          "description": "One pair gives opposite winners in its two orders."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.200-to-2000-pairs",
+          "pattern": "predict-effect-of-more-data",
+          "description": "A team wants to add pairs without changing their order."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.ten-identical-requests",
+          "pattern": "limit-of-a-rerun",
+          "description": "A judge repeats its verdict ten times in one fixed order."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.both-orders-long-bot-b",
+          "pattern": "limit-of-a-fix",
+          "description": "An order swap is applied to a judge with two leans."
+        },
+        {
+          "id": "llm_evaluation.separate-order-from-quality.formal-draft-always-first",
+          "pattern": "trace-a-feedback-loop",
+          "description": "A judge's position lean turns into a bot's style through nightly training."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "15 judges in 2024 showed a systematic position lean that grew as the two answers got closer in quality"
+        },
+        {
+          "claimId": "llm_evaluation-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Balanced orders brought ChatGPT and GPT-4 verdicts closer to human labels in 2023; two older judges only"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.hold-length-and-layout-constant",
+      "category": "Judge Bias & Mitigation",
+      "action": "Measure a judge's taste for length and layout before you read its grades as quality",
+      "principle": "A judge can reward how long or how formatted a reply is, and the direction and size of that taste depend on the judge",
+      "prerequisites": [
+        "A second model can grade replies",
+        "Two replies can say the same thing in different forms"
+      ],
+      "misconception": "Every judge prefers long replies, and a higher grade means better content",
+      "limits": [
+        "The taste for long replies comes from GPT-4-era judges, and later judges differ",
+        "Some long replies deserve their length"
+      ],
+      "takeaway": "Give the judge the same content in two forms, and correct only the lean that shows up",
+      "situations": [
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.help-bots-50-and-150-words",
+          "pattern": "explain-gap-between-judge-and-people",
+          "description": "A judge model prefers the wordier of two bots that people rate the same."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.recipe-bot-explains-more",
+          "pattern": "design-a-fair-comparison",
+          "description": "A prompt change makes replies longer and lifts a grade."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.bold-lists-against-paragraphs",
+          "pattern": "prepare-the-input",
+          "description": "Two bots differ in layout, and the judge likes one of the layouts."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.higher-average-by-friday",
+          "pattern": "spot-the-empty-gain",
+          "description": "A teammate looks for a quick way to lift a grade."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.blog-post-length-penalty",
+          "pattern": "predict-a-misapplied-fix",
+          "description": "A length penalty is applied to a judge that already prefers short replies."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.order-6-layout-140",
+          "pattern": "rank-two-flaws",
+          "description": "Two flaws of a judge are measured on the same 500 pairs."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.two-graders-long-and-short-bot",
+          "pattern": "explain-opposite-verdicts",
+          "description": "Two unrelated graders disagree about a wordy and a brief bot."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.supplier-with-bullet-lists",
+          "pattern": "trace-a-bias-to-data",
+          "description": "A small part of the training data links one layout to winning."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.supplier-length-test",
+          "pattern": "limit-of-a-result",
+          "description": "A supplier's bias test used other instructions and another kind of verdict."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.ignore-the-formatting-line",
+          "pattern": "verify-a-fix",
+          "description": "A team adds an instruction against format bias and wants to know if it works."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.repair-guides-penalty",
+          "pattern": "find-the-victim-of-a-fix",
+          "description": "A flat length penalty meets guides that differ in how much they need to say."
+        },
+        {
+          "id": "llm_evaluation.hold-length-and-layout-constant.rule-for-the-next-grader",
+          "pattern": "write-a-lasting-rule",
+          "description": "A team plans what happens to a bias correction at each change of grader."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4-era judges preferred longer answers at comparable quality, and controlling for length improved agreement with a human ranking"
+        },
+        {
+          "claimId": "llm_evaluation-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 2025 and 2026 the lean differed by model family, and one audit found it small under a single pairwise rubric"
+        },
+        {
+          "claimId": "llm_evaluation-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Style bias was larger than position bias in five 2026 judges, and a little biased data taught a reward model a format preference"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.check-what-the-grade-rests-on",
+      "category": "Judge Bias & Mitigation",
+      "action": "Change one part of a reply on purpose and see whether the grade reacts as it should",
+      "principle": "A grade can follow surface cues and the wording of the rubric, so only a planted change shows what it depends on",
+      "prerequisites": [
+        "A rubric is the list of rules that a grader follows"
+      ],
+      "misconception": "A convincing critique, a cited source or agreement with people proves that the grade rests on the content",
+      "limits": [
+        "The size of the effect differs by judge and task",
+        "People fall for some of the same cues"
+      ],
+      "takeaway": "Plant errors and remove empty cues before you trust a grader",
+      "situations": [
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.gardening-fake-paper",
+          "pattern": "planted-cue",
+          "description": "A reference to a paper that doesn't exist lifts a judge's grades."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.certified-expert-opening",
+          "pattern": "carry-a-fix-to-people",
+          "description": "Human graders replace a model that was swayed by a claim of expertise."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.replies-to-the-wrong-customer",
+          "pattern": "break-the-content-and-watch",
+          "description": "Replies are shuffled between questions, and the grades hardly move."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.dosage-maths-praised",
+          "pattern": "design-a-falsifying-test",
+          "description": "A written critique praises maths that may not have been checked."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.health-bot-missing-sources",
+          "pattern": "add-the-missing-check",
+          "description": "A grader rewards sources that it has no way to verify."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.reviewed-by-dr-lee",
+          "pattern": "test-a-shared-bias",
+          "description": "A judge and human graders agree on replies that carry a false endorsement."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.five-bots-two-rulebooks",
+          "pattern": "find-what-moves-the-score",
+          "description": "Grades differ between two sets of rules and not between good and bad bots."
+        },
+        {
+          "id": "llm_evaluation.check-what-the-grade-rests-on.approve-98-of-100",
+          "pattern": "repair-a-human-check",
+          "description": "Reviewers approve grades on the strength of the grader's written critique."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2026 judge scores were partly predictable from the rubric text alone and often did not update when the answer was reversed"
+        },
+        {
+          "claimId": "llm_evaluation-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Human and LLM judges of 2024 were both swayed by fake references and other irrelevant cues"
+        },
+        {
+          "claimId": "llm_evaluation-83",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a written critique proves a substantive score was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.keep-the-judge-independent",
+      "category": "Judge Bias & Mitigation",
+      "action": "Pick a judge that has no tie to any of the models it compares",
+      "principle": "A judge tends to grade its own writing and that of its family higher, and more so when it can recognize that writing",
+      "prerequisites": [
+        "Models from one maker form a family"
+      ],
+      "misconception": "Hiding the names of the models makes any judge neutral",
+      "limits": [
+        "The link between recognition and preference was measured on GPT-4 and Llama 2",
+        "The size of the lean differs by judge"
+      ],
+      "takeaway": "Use a judge from another family, and check who wrote the training examples",
+      "situations": [
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.writing-app-two-makers",
+          "pattern": "choose-the-grader",
+          "description": "A developer picks a grader for a contest between two makers' models."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.names-removed-still-favours",
+          "pattern": "explain-a-failed-fix",
+          "description": "Hiding the names doesn't stop a judge from favouring its own replies."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.meeting-notes-self-grade",
+          "pattern": "choose-between-two-scores",
+          "description": "A model's grade for its own notes is higher than an outside model's grade."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.two-models-judge-1000-pairs",
+          "pattern": "compare-two-judges",
+          "description": "Two contestants judge the same contest and each one wins its own count."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.four-comparisons-one-grader",
+          "pattern": "find-where-the-bias-bites",
+          "description": "A grader with a family lean is used for four kinds of comparison."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.grader-m-and-grader-n",
+          "pattern": "assess-a-risk-from-a-test",
+          "description": "Two candidate graders differ in how well they recognize their own replies."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.copy-detector-as-judge",
+          "pattern": "assess-reuse",
+          "description": "A model trained to recognise a bot's replies is proposed as a judge."
+        },
+        {
+          "id": "llm_evaluation.keep-the-judge-independent.5000-examples-from-the-grader",
+          "pattern": "trace-a-feedback-loop",
+          "description": "The same model supplies a bot's training examples and its grades."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Judges among nine tested in 2025 scored their own and their family's outputs higher than an independent judge did"
+        },
+        {
+          "claimId": "llm_evaluation-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 2024 the strength of self-recognition tracked the strength of self-preference in GPT-4 and Llama 2"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes",
+      "category": "Judge Bias & Mitigation",
+      "action": "Choose a remedy that acts on the lean itself, and check the result against people or facts",
+      "principle": "More judges, or a bigger judge, repeat a mistake that they share, while a fix aimed at that mistake can remove much of it",
+      "prerequisites": [
+        "Several judges can vote on one reply"
+      ],
+      "misconception": "Several judges voting, or one expensive judge, cancels bias",
+      "limits": [
+        "The cheap judge result comes from one 2026 study",
+        "Fine-tuning helps with the biases that its data covers"
+      ],
+      "takeaway": "Find the shared lean, fix that, and keep a check that isn't a model's opinion",
+      "situations": [
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-graders-love-length",
+          "pattern": "predict-the-vote",
+          "description": "Three judges with the same lean vote on each reply."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.retrain-away-from-length",
+          "pattern": "choose-training-data",
+          "description": "A team picks pairs to retrain a grader that over-rewards length."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-setups-1000-pairs",
+          "pattern": "choose-from-measurements",
+          "description": "A large judge, a small judge and a corrected small judge are measured against people."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.2000-short-winners",
+          "pattern": "diagnose-an-overcorrected-model",
+          "description": "Retraining swaps one length habit for the opposite one."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.22-expected-55-counted",
+          "pattern": "compare-with-independence",
+          "description": "The overlap of three graders' mistakes is counted and compared with chance."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.five-kind-graders",
+          "pattern": "choose-an-outside-reference",
+          "description": "Five graders are all too generous by the same amount."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.legal-summaries-switch",
+          "pattern": "transfer-a-finding",
+          "description": "A published result suggests a cheaper grader for another kind of text."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.maths-tutor-pleases-grader",
+          "pattern": "repair-a-gamed-metric",
+          "description": "A tutor learns to satisfy its grader without getting more answers right."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.seven-graders-wrong-refunds",
+          "pattern": "break-a-habit-of-adding",
+          "description": "A team answers each missed error with one more grading model."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.ten-judgments-per-pair",
+          "pattern": "count-the-full-cost",
+          "description": "A cheap grader needs several runs per pair to be good enough."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.invented-quotes-a-year-later",
+          "pattern": "explain-an-aging-fix",
+          "description": "A retrained grader holds up on old leans and falls for a new one."
+        },
+        {
+          "id": "llm_evaluation.fix-the-lean-instead-of-adding-votes.three-yearly-upgrades",
+          "pattern": "redirect-a-budget",
+          "description": "Yearly upgrades of a grader leave a measured layout lean in place."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A strict three-judge ensemble still accepted 55 percent of hacked answers in 2026, and voting over 14 judges did not fix leniency in 2025"
+        },
+        {
+          "claimId": "llm_evaluation-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Training against a judge raised its pass rate without raising accuracy; a judge that solved the problem first almost stopped accepting wrong answers"
+        },
+        {
+          "claimId": "llm_evaluation-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: a debiased mid-tier judge matched a frontier judge at about one fifteenth of the cost"
+        },
+        {
+          "claimId": "llm_evaluation-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fine-tuning 2024 judges on data built to offset six biases made them more robust to those biases"
+        },
+        {
+          "claimId": "llm_evaluation-47",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that voting cancels each judge's bias was contradicted in three independent studies"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.hold-the-judging-setup-still",
+      "category": "Judge Bias & Mitigation",
+      "action": "Keep the prompt, the chat history, the settings and the opponent the same, or test how much they decide",
+      "principle": "A verdict belongs to the whole judging setup, so a change in the setup can look like a change in quality",
+      "prerequisites": [
+        "A judge gets a prompt, settings and sometimes earlier messages"
+      ],
+      "misconception": "A verdict is a property of the reply alone, and a repeatable verdict is a correct one",
+      "limits": [
+        "Averaging repeated runs reduces scatter but leaves a steady lean",
+        "Comparing all pairs repairs much of the ranking problem, not all of it"
+      ],
+      "takeaway": "Grade in fresh requests with one saved prompt, and test a result under small changes before you rely on it",
+      "situations": [
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.tidied-instructions-400-replies",
+          "pattern": "find-what-changed",
+          "description": "Saved replies get other verdicts after an edit to the grader's instructions."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.essay-five-new-chats",
+          "pattern": "combine-repeated-scores",
+          "description": "One essay gets five different grades from the same model."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.ten-versions-one-reported",
+          "pattern": "spot-the-selection",
+          "description": "Only the best of ten equivalent prompt results reaches the report."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.300-essays-one-chat",
+          "pattern": "isolate-each-case",
+          "description": "Copies of one essay get other grades later in a long chat."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.20-runs-to-200-runs",
+          "pattern": "predict-effect-of-more-runs",
+          "description": "A judge grades steadily below people, and someone adds runs."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.steady-report-close-cases",
+          "pattern": "satisfy-two-constraints",
+          "description": "A report must be stable while close cases stay visible."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.refund-reply-background",
+          "pattern": "separate-relevant-from-irrelevant-context",
+          "description": "A team chooses what background a refund grader gets."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.a-beats-b-beats-c",
+          "pattern": "limit-of-an-inference",
+          "description": "Two of three possible pairings have been judged."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.five-grades-one-chat",
+          "pattern": "check-independence",
+          "description": "Repeated grades move from separate requests into one chat."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.five-wordings-close-race",
+          "pattern": "stress-a-close-result",
+          "description": "A narrow win changes sides when the judge prompt is reworded."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.old-bot-or-rival-as-opponent",
+          "pattern": "compare-two-baselines",
+          "description": "Two candidates change places when the common opponent changes."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.old-200-then-new-200",
+          "pattern": "find-the-confounder",
+          "description": "Two versions are graded one after the other in the same chat."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.490-repeats-352-matches",
+          "pattern": "separate-two-measures",
+          "description": "One setting changes repeatability and leaves agreement with people alone."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.3000-comparisons-six-bots",
+          "pattern": "spend-a-fixed-budget",
+          "description": "One budget can buy a single baseline or all possible pairs."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.queue-from-120-to-3",
+          "pattern": "trace-a-side-effect",
+          "description": "A setting changed for tidy reports empties a review queue."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.quarterly-champion",
+          "pattern": "audit-a-release-process",
+          "description": "A winner-stays process ends with a bot that loses to the first one."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.99-of-100-approval",
+          "pattern": "find-the-hole-in-a-policy",
+          "description": "An approval rule for graders looks only at repeatability."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.14-edits-in-a-year",
+          "pattern": "rebuild-a-trend",
+          "description": "A score rises over a year in which the judge prompt was edited many times."
+        },
+        {
+          "id": "llm_evaluation.hold-the-judging-setup-still.stored-grades-as-context",
+          "pattern": "trace-a-feedback-loop",
+          "description": "A platform feeds each grade into the request for the next one."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Equivalent prompt templates changed the majority outcome in 25 percent of tested cases for two small GPT models in 2026"
+        },
+        {
+          "claimId": "llm_evaluation-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Earlier grades and student histories shifted grades in 2026 studies"
+        },
+        {
+          "claimId": "llm_evaluation-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Averaging repeated queries improved agreement with experts in 2025; it did not remove underscoring in 2026"
+        },
+        {
+          "claimId": "llm_evaluation-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Lower temperature bought consistency rather than accuracy in 2025 and 2026 studies"
+        },
+        {
+          "claimId": "llm_evaluation-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Judge preferences were not transitive on AlpacaEval, so the baseline changed the ranking"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.check-where-used",
+      "category": "Judge Validation",
+      "action": "Compare a grading model with qualified people on the same kind of task, property and content before you rely on its grades",
+      "principle": "Agreement with people belongs to one task, one property and one group of raters, so it doesn't carry over to another",
+      "prerequisites": [
+        "A second model can grade the output of a first model",
+        "People's grades can serve as the comparison"
+      ],
+      "misconception": "A grader that matched people once is a good grader everywhere",
+      "limits": [
+        "Some tasks are close enough that results are similar, but you only know after a check",
+        "People also disagree with each other, so the comparison needs raters who know the subject"
+      ],
+      "takeaway": "Keep a set of examples graded by people who know the subject, and run every new grader or new task through it",
+      "situations": [
+        {
+          "id": "llm_evaluation.check-where-used.physics-to-history",
+          "pattern": "new-task",
+          "description": "A school wants to move a physics grader to history essays"
+        },
+        {
+          "id": "llm_evaluation.check-where-used.readable-versus-true",
+          "pattern": "new-property",
+          "description": "A grader is checked for readability ratings but not for faithfulness ratings"
+        },
+        {
+          "id": "llm_evaluation.check-where-used.dose-advice-raters",
+          "pattern": "rater-expertise",
+          "description": "A model agrees with lay raters but much less with pharmacists"
+        },
+        {
+          "id": "llm_evaluation.check-where-used.patient-file-summaries",
+          "pattern": "choose-under-a-constraint",
+          "description": "The best checker isn't allowed, and a script beats the open model"
+        },
+        {
+          "id": "llm_evaluation.check-where-used.cheaper-open-grader",
+          "pattern": "reuse-human-scores",
+          "description": "A company wants to swap a proven grader for a smaller one without new human work"
+        },
+        {
+          "id": "llm_evaluation.check-where-used.fluency-and-coverage",
+          "pattern": "one-checker-per-criterion",
+          "description": "A model is better for one quality and a script for the other"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agreement varied sharply by task, property and rater expertise for 11 models over 20 datasets in 2024. It doesn't say how a given new task will turn out"
+        },
+        {
+          "claimId": "llm_evaluation-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Strong commercial judges tracked ratings of summaries better than word overlap, and open-weight judges could fall below measures built for one criterion. Limited to summaries"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.read-past-agreement",
+      "category": "Judge Validation",
+      "action": "Work out what an agreement or accuracy number hides before you act on it",
+      "principle": "One percentage depends on the mix of good and bad cases, on which cases were counted and on how verdicts were pooled, and it hides which kind of mistake the grader makes",
+      "prerequisites": [
+        "Percentages of a counted group",
+        "A grader can wrongly pass or wrongly fail an item"
+      ],
+      "misconception": "A high percentage of matching grades proves that the grader can make decisions",
+      "limits": [
+        "A plain percentage is still useful when the mix and the counting rule are known",
+        "A correction from human grades only fits output like the graded sample"
+      ],
+      "takeaway": "Ask what chance alone would score, which cases were left out, and how many bad items got through",
+      "situations": [
+        {
+          "id": "llm_evaluation.read-past-agreement.student-code-pass-fail",
+          "pattern": "compare-error-types",
+          "description": "A model checks student programs and passes most of the broken ones as well"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.always-right-script",
+          "pattern": "add-negative-cases",
+          "description": "A grader is tested only on answers that an expert approved"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.not-sure-homework",
+          "pattern": "missing-denominator",
+          "description": "A report leaves out the answers that the model wouldn't grade"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.empty-text-bug",
+          "pattern": "agreement-without-judging",
+          "description": "A model that sees nothing still matches a person on 90% of the replies"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.any-of-five-runs",
+          "pattern": "generous-counting-rule",
+          "description": "A vendor counts a match if any of five runs agrees with a person"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.two-vendor-claims",
+          "pattern": "unequal-counting-rules",
+          "description": "One vendor leaves out hard replies and the other one doesn't"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.squeezed-pass-rates",
+          "pattern": "leniency-shrinks-gaps",
+          "description": "A lenient grader scores a strong bot and a weak bot"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.billing-versus-refunds",
+          "pattern": "correct-for-chance",
+          "description": "Two sets of replies have similar agreement but very different mixes of good and bad"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.work-back-from-73",
+          "pattern": "correct-with-known-errors",
+          "description": "A raw pass rate must be corrected with the grader's two known error rates"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.year-of-half-points",
+          "pattern": "bias-larger-than-effect",
+          "description": "Large samples and a trusted grader produce a year of false improvements"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.ninety-percent-rule",
+          "pattern": "rule-rewards-easy-samples",
+          "description": "A company rule on agreement lets each team choose its own sample"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.eight-points-in-june",
+          "pattern": "correction-expires",
+          "description": "A correction from January is applied to a bot that now writes differently"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.nightly-reply-library",
+          "pattern": "leniency-in-a-loop",
+          "description": "A lenient grader fills the library that a bot copies from"
+        },
+        {
+          "id": "llm_evaluation.read-past-agreement.spring-and-winter-report",
+          "pattern": "fix-the-rule-in-advance",
+          "description": "Reported accuracy rises only because replies are set aside"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Chance-corrected agreement ran 33 to 41 points below exact match on MT-Bench for 21 judges, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Counting rules moved reported accuracy from 0.55 to 0.90 in three reanalysed 2026 evaluations with no verdict changed"
+        },
+        {
+          "claimId": "llm_evaluation-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "14 judges on 366 Python programs passed 96 percent of valid ones and rejected under 25 percent of invalid ones, 2025"
+        },
+        {
+          "claimId": "llm_evaluation-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Raw judge scores inflate false positives and a small human-labeled set corrects the bias. Mostly simulation plus one real judge, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-43",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: high percent agreement validates a judge for decisions"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.ground-the-grader",
+      "category": "Judge Validation",
+      "action": "Give a grader something firmer than its own impression when correctness decides",
+      "principle": "A grader that can't tell what the right answer is will reward answers that look right",
+      "prerequisites": [
+        "A grading model reads text and may not know the facts",
+        "An answer key or a test run gives a result that doesn't depend on opinion"
+      ],
+      "misconception": "A strong model can recognize a correct answer without knowing the answer",
+      "limits": [
+        "A key only helps while it's correct and current",
+        "For taste and tone there may be no single right answer"
+      ],
+      "takeaway": "Hand the grader an answer key, let it work out its own answer first, or run the code",
+      "situations": [
+        {
+          "id": "llm_evaluation.ground-the-grader.travel-rules-unseen",
+          "pattern": "missing-knowledge",
+          "description": "A grader approves a wrong company limit because it never saw the rules"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.two-hundred-pairs",
+          "pattern": "compare-with-chance",
+          "description": "A model picks the right solution in 104 of 200 pairs"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.tutor-tuned-on-passes",
+          "pattern": "optimize-the-wrong-target",
+          "description": "A bot is tuned on a grader's passes and doesn't get better at math"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.two-kinds-of-tax",
+          "pattern": "grader-knowledge-limit",
+          "description": "A model that knows sales tax but not inheritance tax will grade both"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.emails-to-functions",
+          "pattern": "preference-versus-correctness",
+          "description": "A model that matches an editor's taste is asked to choose correct code"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.easy-pairs-hide-hard-ones",
+          "pattern": "mix-shift",
+          "description": "A strong overall score comes from easy pairs, but the real use has hard pairs"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.convincing-wrong-solutions",
+          "pattern": "commit-before-reading",
+          "description": "A capable grader is talked into passing wrong solutions"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.stale-answer-list",
+          "pattern": "reference-drift",
+          "description": "An answer list for grading grows old while the rules change"
+        },
+        {
+          "id": "llm_evaluation.ground-the-grader.neat-wrong-code",
+          "pattern": "invest-in-a-lasting-check",
+          "description": "A model that reads code can't keep up with wrong code that looks right"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Without a reference, judges matched experts mainly on questions they could answer, in 1,200 finance responses with 2025 models. A reference largely closed the gap"
+        },
+        {
+          "claimId": "llm_evaluation-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tuning on GSM8K moved the pass rate from 0.72 to 0.94 with accuracy at 0.20, and answering first cut false passes from 0.719 to 0.012, 2026. One math dataset"
+        },
+        {
+          "claimId": "llm_evaluation-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Strong 2024 judges scored only slightly above random on hard pairs where correctness decides"
+        },
+        {
+          "claimId": "llm_evaluation-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: a judge can grade correctness reliably without a reference"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.agreement-is-not-truth",
+      "category": "Judge Validation",
+      "action": "Separate how steady or unanimous grades are from how correct they are",
+      "principle": "Repeats and votes only expose mistakes that differ between them. A mistake that every run or every grader shares stays hidden",
+      "prerequisites": [
+        "The same grader can be run several times",
+        "Several graders can vote"
+      ],
+      "misconception": "If the grader repeats itself, or several graders agree, the grade must be right",
+      "limits": [
+        "Disagreement is still a useful sign of doubt",
+        "Independent graders do add information when their mistakes fall on different items"
+      ],
+      "takeaway": "Use repeats to find doubtful grades, and use people's grades to find out whether the steady ones are right",
+      "situations": [
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.brain-myth-panel",
+          "pattern": "shared-cause",
+          "description": "Three separate models approve the same popular myth"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.twenty-identical-grades",
+          "pattern": "repeat-versus-correct",
+          "description": "A model gives an essay the same grade 20 times and two teachers disagree"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.forty-exam-answers",
+          "pattern": "route-by-disagreement",
+          "description": "A teacher has time to read 40 of 300 answers that a model graded ten times"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.three-equal-ratings",
+          "pattern": "criteria-move-together",
+          "description": "Ratings for tone, facts and length are the same even when the qualities differ"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.tied-but-winner",
+          "pattern": "reasons-do-not-explain",
+          "description": "A model names winners although its own criteria are tied"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.ten-more-voters",
+          "pattern": "correlated-votes",
+          "description": "A panel of ten models makes its mistakes together"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.vote-of-ten-runs",
+          "pattern": "repeat-same-error",
+          "description": "A colleague wants a majority vote over ten identical runs of one grader"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.leaderboard-swap",
+          "pattern": "hidden-uncertainty",
+          "description": "A ranking of three assistants flips when the questions change"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.rewritten-instructions",
+          "pattern": "agreement-up-accuracy-flat",
+          "description": "New instructions raise agreement among models but not with editors"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.second-grader-choice",
+          "pattern": "choose-by-error-overlap",
+          "description": "One candidate is more accurate but fails with A, and the other fails elsewhere"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.unanimous-exam-grades",
+          "pattern": "audit-the-unchecked-part",
+          "description": "A teacher checks only doubtful grades and must estimate the mistakes in the rest"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.same-order-different-verdicts",
+          "pattern": "level-of-agreement",
+          "description": "Two graders agree on the order of ten bots but not on single replies"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.facts-or-fluency",
+          "pattern": "controlled-change",
+          "description": "You suspect a grader of rewarding style although it was told to judge facts"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.five-hundred-votes",
+          "pattern": "pseudo-replication",
+          "description": "Votes of ten similar graders on 50 questions are counted as 500 results"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.same-order-repeats",
+          "pattern": "constant-bias",
+          "description": "A comparison is very repeatable but flips when the order changes"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.hundred-contracts",
+          "pattern": "fixable-versus-unfixable-error",
+          "description": "One grader is perfectly steady at chance level and the other is accurate but wobbles"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.forty-a-day-limit",
+          "pattern": "capacity-breaks-the-safeguard",
+          "description": "A daily limit on human checks meets four times the usual work"
+        },
+        {
+          "id": "llm_evaluation.agreement-is-not-truth.experts-moved-away",
+          "pattern": "unseen-drift",
+          "description": "Agreement among three models replaces a sample graded by experts"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The most repeatable of six frontier judges matched ground truth 51 percent of the time, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ten judges carried about as much information as 3.5 independent ones, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Clearer rubrics raised agreement among five judges on SummEval with no change in agreement with experts, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On Arena-Hard Auto over 90 percent of one judge's verdict variance wasn't explained by its own rubric, and Elo-style scores hid the uncertainty, 2025 judges"
+        },
+        {
+          "claimId": "llm_evaluation-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sending only low-agreement items to people cut manual grading by 40 to 90 percent with three small 2025 models, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-79",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: agreement among several judges shows that a verdict is correct"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.meaning-over-words",
+      "category": "Judge Validation",
+      "action": "Decide whether a word-matching score can stand in for a person's judgement of a text",
+      "principle": "Counting shared words measures how alike two texts look, not whether they say the same thing or are true",
+      "prerequisites": [
+        "A script can count the words that two texts share"
+      ],
+      "misconception": "More words in common with a good answer means a better answer",
+      "limits": [
+        "Word matching works well for short answers with one possible wording",
+        "Checks built for one criterion can beat a weak grading model"
+      ],
+      "takeaway": "Keep word matching for short fixed answers, and check any score against people's ratings of the same texts",
+      "situations": [
+        {
+          "id": "llm_evaluation.meaning-over-words.welcome-message-score",
+          "pattern": "what-the-number-counts",
+          "description": "A word-counting script scores welcome messages against one written example"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.tablet-after-meal",
+          "pattern": "same-meaning-new-words",
+          "description": "A correct paraphrase of medical advice gets a word-overlap score of zero"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.java-to-python",
+          "pattern": "compare-two-measures",
+          "description": "Translated functions can be scored by shared symbols or by a second model"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.vaccine-temperature",
+          "pattern": "small-change-big-harm",
+          "description": "One wrong number makes a reply dangerous but hardly lowers its score"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.three-groups-of-functions",
+          "pattern": "steady-versus-valid",
+          "description": "A steady script can't separate good code from poor code, and a slightly wobbly model can"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.four-shop-jobs",
+          "pattern": "where-the-method-works",
+          "description": "A shop bot has one job with a fixed short answer and three open-ended ones"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.restart-during-backup",
+          "pattern": "filter-errs-both-ways",
+          "description": "A word-overlap filter meets a dangerous near-copy and a safe rewording"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.one-word-and-advice",
+          "pattern": "mixed-task-average",
+          "description": "One average covers short fixed answers and open-ended advice"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.compare-any-two-months",
+          "pattern": "rescore-the-past",
+          "description": "Months scored by word matching must be compared with months scored by a model"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.both-scores-must-rise",
+          "pattern": "useless-extra-gate",
+          "description": "A release must improve a good score and a nearly unrelated one"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.left-knee-right-knee",
+          "pattern": "add-a-critical-fact-metric",
+          "description": "A word-match number hides a dangerous error in a medical note for two years"
+        },
+        {
+          "id": "llm_evaluation.meaning-over-words.forty-to-seventy",
+          "pattern": "validate-past-progress",
+          "description": "A word-overlap score rose for three years and nobody checked the advice itself"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On code translation, judges that give a score reached a Pearson correlation of 81.32 with people against 34.23 for ChrF++. Three 2024 datasets"
+        },
+        {
+          "claimId": "llm_evaluation-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "BLEU and ROUGE correlate poorly with people on open-ended text and ROUGE-L worked on short English answers"
+        },
+        {
+          "claimId": "llm_evaluation-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Word overlap punished paraphrases and missed critical errors in synthetic clinical cases, 2025"
+        },
+        {
+          "claimId": "llm_evaluation-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Strong commercial judges tracked ratings of summaries better than ROUGE and BERTScore. Weaker open-weight judges could do worse than criterion-specific measures"
+        },
+        {
+          "claimId": "llm_evaluation-110",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: a higher BLEU or ROUGE score means a better answer"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.grader-skill-and-severity",
+      "category": "Judge Validation",
+      "action": "Allow for how strict and how capable the grader is when you compare scores",
+      "principle": "A score mixes the quality of the work with the strictness and the skill of whoever graded it",
+      "prerequisites": [
+        "Two graders can score the same item differently"
+      ],
+      "misconception": "A score is a property of the graded product alone",
+      "limits": [
+        "Scores from one unchanged and capable grader can be compared with each other",
+        "A stricter grader isn't automatically a more accurate one"
+      ],
+      "takeaway": "Have graders score some of the same items, and check a grader with experts when the graded model may be the stronger one",
+      "situations": [
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.two-offices-two-graders",
+          "pattern": "different-graders",
+          "description": "Two offices compare bots that were scored by different models"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.essays-split-in-half",
+          "pattern": "overlap-check",
+          "description": "Two models replace two well-matched teachers and split the essays"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.flat-grade-better-bot",
+          "pattern": "grader-weaker-than-graded",
+          "description": "A small old grader gives a much better bot the same score as the old one"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.go-live-at-seventy",
+          "pattern": "threshold-tied-to-grader",
+          "description": "A release score was set with one grader and another grader takes over"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.four-thousand-math-answers",
+          "pattern": "spend-expert-time-on-disputes",
+          "description": "An expert can check 100 of 4,000 answers to choose between two graders"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.unusual-methods",
+          "pattern": "grader-reverses-ranking",
+          "description": "A grader fails correct answers that use unusual methods and reverses the ranking"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.three-sixths",
+          "pattern": "limit-of-the-answer-key",
+          "description": "A weak model rejects correct answers that are written differently from the key"
+        },
+        {
+          "id": "llm_evaluation.grader-skill-and-severity.cheapest-grader-today",
+          "pattern": "instrument-changes-daily",
+          "description": "A cost rule changes the grading model from day to day"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "12 judges from 4 providers spread 15 to 33 percent of the score range, trained people about 1 percent, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Omni-Judge was wrong in 96.4 percent of its disagreements with GPT-5 mini on 4,181 audited math problems, 2026. One weak judge and one field"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.seen-test-items-raise-scores",
+      "category": "Benchmark Contamination",
+      "action": "Decide whether a high public test score could come from questions or solutions the model met in training",
+      "principle": "A public test only measures ability on new problems while its questions and answers stay out of the training data. Public pages get collected, copied and trained on, so a score on them can mix ability with memory.",
+      "prerequisites": [
+        "A language model learns from a very large collection of text",
+        "A benchmark is a fixed set of questions with known answers"
+      ],
+      "misconception": "A high score on a well-known public test shows how the model will do on work nobody has published",
+      "limits": [
+        "Finding a solution in public code shows the model could have seen it, not that it did",
+        "The size of the effect differs between tests and models"
+      ],
+      "takeaway": "Ask how long a test and its answers have been public before you trust a score on it.",
+      "situations": [
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.teacher-writes-new-science-questions",
+          "pattern": "public-score-against-private-score",
+          "description": "A teacher's new questions give a much lower score than an old public set of the same difficulty."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.history-set-copied-since-2021",
+          "pattern": "same-test-later-model",
+          "description": "An unchanged public question set is copied across the web for five years."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.textbook-exercise-against-discount-rule",
+          "pattern": "equal-difficulty-different-exposure",
+          "description": "An assistant does textbook exercises well and fails on an equally simple private rule."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.billions-of-pages-collected",
+          "pattern": "trace-the-accident",
+          "description": "A public test gets into a training collection although nobody planned it."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.the-useless-second-sort",
+          "pattern": "shared-mistake-as-evidence",
+          "description": "A model's programs have new names but the same needless step as a public solution."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.top-ten-of-two-hundred",
+          "pattern": "selection-collects-the-flaw",
+          "description": "A shortlist is taken from the top of a leaderboard where some models read the test."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.vendor-keeps-its-data-secret",
+          "pattern": "split-by-exposure",
+          "description": "A buyer can't see the training data but knows which problems have public solutions."
+        },
+        {
+          "id": "llm_evaluation.seen-test-items-raise-scores.repository-goes-public",
+          "pattern": "later-decision-spoils-a-test",
+          "description": "A company publishes the repository from which its private coding test was built."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several 2023 and 2024 studies found leaked test items in popular models and open training data. The rates range widely."
+        },
+        {
+          "claimId": "llm_evaluation-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models of 2023 and 2024 scored higher on code problems with public solutions. It's a link, so other causes stay possible."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.size-of-the-lift-varies",
+      "category": "Benchmark Contamination",
+      "action": "Estimate what a leak did to one score from evidence about that test, that model and that training stage",
+      "principle": "A leak doesn't add a fixed number of points. The lift depends on the test, the size of the model and the training that came after the leak.",
+      "prerequisites": [
+        "Leaked questions are test questions that were in the training data",
+        "Larger models have more parameters and can store more"
+      ],
+      "misconception": "Every leaked test is inflated by the same amount, so one correction fits all",
+      "limits": [
+        "The model size result comes mainly from controlled translation experiments",
+        "The stage result comes from controlled leaks into two model families in 2026"
+      ],
+      "takeaway": "Measure the lift on the version you ship, with a clean comparison, before you correct or throw out a score.",
+      "situations": [
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.law-correction-on-geography",
+          "pattern": "borrowed-correction",
+          "description": "A colleague applies the lift measured on one leaked test to another test."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.two-sizes-one-mistake",
+          "pattern": "same-leak-two-sizes",
+          "description": "Test sentences leak into the training data of a small and a big translation model."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.two-runs-with-and-without",
+          "pattern": "clean-twin-comparison",
+          "description": "A model is trained with and without part of a test, and the scores are almost the same."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.three-models-new-math",
+          "pattern": "which-model-falls",
+          "description": "Three models with close public scores move by different amounts on new questions."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.small-model-as-stand-in",
+          "pattern": "correction-from-a-small-model",
+          "description": "The lift measured on a small model is used to correct a much bigger one."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.nine-points-then-one",
+          "pattern": "measured-before-the-last-step",
+          "description": "The lift from a leak fades during training, and then the model is tuned and shipped."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.budget-from-a-size-curve",
+          "pattern": "trend-with-a-growing-bias",
+          "description": "A team plans to pay for a larger model from a curve on a leaked test."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.five-products-one-check",
+          "pattern": "check-does-not-inherit",
+          "description": "Five product teams quote a leak check that was only run on the shared base model."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.alarm-on-a-gap",
+          "pattern": "difference-metric-hides-common-rise",
+          "description": "A leak alarm watches the gap between two scores that rise together."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.twenty-four-tests-banned",
+          "pattern": "policy-ignores-effect-size",
+          "description": "A strict rule bans nearly all public tests, including many whose scores barely changed."
+        },
+        {
+          "id": "llm_evaluation.size-of-the-lift-varies.ten-copies-are-fine",
+          "pattern": "limit-measured-on-an-old-size",
+          "description": "A limit for harmless copies was measured on a small model and is still used for large ones."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Leaked C-Eval rose by up to 14 percent while leaked MMLU barely moved, for 15 models in 2023."
+        },
+        {
+          "claimId": "llm_evaluation-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In controlled translation leaks the lift was 2.5 times larger at 8B than at 1B, 2025."
+        },
+        {
+          "claimId": "llm_evaluation-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Controlled leaks in Qwen2.5 and Gemma3 faded with more pretraining and came back after fine-tuning and RL, 2026."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.match-meaning-not-words",
+      "category": "Benchmark Contamination",
+      "action": "Judge a leak check by whether it can find the same question in other words",
+      "principle": "A model can learn an answer from a paraphrase, a translation or a close duplicate. A search for matching words sees none of them.",
+      "prerequisites": [
+        "Training data can be searched for matching runs of words",
+        "The same question can be asked in many ways"
+      ],
+      "misconception": "If no test sentence appears in the training data, the test is clean",
+      "limits": [
+        "Comparing meaning also makes mistakes, so somebody has to read a sample",
+        "Most hosted models don't let you search their training data"
+      ],
+      "takeaway": "Look for the same question in other words and other languages before you call a test clean.",
+      "situations": [
+        {
+          "id": "llm_evaluation.match-meaning-not-words.anas-apples-and-mias-pears",
+          "pattern": "spot-the-missed-copy",
+          "description": "An exact sentence search finds nothing, but a reworded sum could be there."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.forgotten-login-code-chats",
+          "pattern": "duplicate-left-in-training",
+          "description": "Exact copies of a test question are deleted, but chats with the same meaning remain."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.quiz-found-in-spanish",
+          "pattern": "leak-through-translation",
+          "description": "An English quiz isn't in the training data, but its Spanish translation is."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.twelve-or-one-hundred-eighty",
+          "pattern": "estimate-from-a-read-sample",
+          "description": "A word search and a meaning check give different counts of leaked questions, and a person reads a sample."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.three-hundred-physics-copies",
+          "pattern": "held-out-but-related",
+          "description": "Training on reworded items lifts held-out items of the same test and nothing else."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.seventy-four-on-both-parts",
+          "pattern": "contaminated-comparison-group",
+          "description": "The leaked and unleaked parts of a benchmark have the same score."
+        },
+        {
+          "id": "llm_evaluation.match-meaning-not-words.suppliers-learn-the-filter",
+          "pattern": "falling-hits-rising-score",
+          "description": "A word filter finds less and less while the score on the filtered test jumps."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Word matching missed rephrased and translated test items in studies from 2023 and 2024."
+        },
+        {
+          "claimId": "llm_evaluation-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Duplicates in meaning were common in real training data, and training on them raised scores on held-out items of the same benchmark, 2026."
+        },
+        {
+          "claimId": "llm_evaluation-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The usual belief that a word overlap check is enough. Studies contradict it."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.test-the-leak-detector",
+      "category": "Benchmark Contamination",
+      "action": "Find out what a leak detector can detect before you use its verdict",
+      "principle": "A detector's verdict is only worth what it showed on matched texts whose history is known. Many detectors do no better than chance, or react to something other than training.",
+      "prerequisites": [
+        "A detector can be tested on examples with known answers",
+        "Texts differ in age, topic and style"
+      ],
+      "misconception": "A tool that says a question was or wasn't in the training data has settled the matter",
+      "limits": [
+        "Reproducing exact text is good evidence of exposure, but failing to reproduce it proves little",
+        "New detectors may do better, so test the one you have"
+      ],
+      "takeaway": "Try a detector on matched seen and unseen texts, and on the kind of leak you fear, before you act on it.",
+      "situations": [
+        {
+          "id": "llm_evaluation.test-the-leak-detector.tool-right-103-times",
+          "pattern": "accuracy-against-chance",
+          "description": "A leak detector gets 103 of 200 known cases right."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.guess-the-hidden-wrong-answer",
+          "pattern": "what-cannot-be-reasoned-out",
+          "description": "A model restores the exact wrong answers that were hidden in a public test."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.capital-of-france-is-flagged",
+          "pattern": "other-cause-of-the-signal",
+          "description": "A tool treats easy prediction as proof of training and flags a very ordinary question."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.texts-from-2019-and-2025",
+          "pattern": "control-without-the-model",
+          "description": "A detector does well on groups that differ in year, and so does a program without the model."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.priya-and-the-seven-lamps",
+          "pattern": "which-detail-counts",
+          "description": "A model completes a test question word for word from its first two words."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.partner-for-camera-reviews",
+          "pattern": "build-the-matched-group",
+          "description": "A detector needs a fair set of unread texts beside 500 known training texts."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.three-lists-of-flags",
+          "pattern": "disagreement-logic",
+          "description": "Three detectors flag different questions of the same test for the same model."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.own-quiz-as-baseline",
+          "pattern": "purpose-of-a-control",
+          "description": "A hidden answer check runs on a public quiz and on new questions of the same style."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.limit-from-five-to-seven",
+          "pattern": "threshold-on-equal-groups",
+          "description": "A colleague wants to repair a detector with overlapping scores by raising its limit."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.maker-admits-rewritten-questions",
+          "pattern": "why-the-check-stayed-silent",
+          "description": "A word-for-word check finds nothing although the questions were in training in other words."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.ninety-one-against-fifty-eight",
+          "pattern": "weak-result-from-a-fair-test",
+          "description": "Two vendors report detector results from an unfair and a fair pair of groups."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.eighty-found-and-one-found",
+          "pattern": "clean-result-against-sensitivity",
+          "description": "A detector finds planted leaks from one training stage and almost none from another."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.delete-three-hundred-flags",
+          "pattern": "act-on-a-chance-tool",
+          "description": "A team wants to clean its test with a detector that flags read and unread texts equally often."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.license-paragraphs-in-the-test",
+          "pattern": "match-from-another-source",
+          "description": "A model finishes only the test questions that quote a famous license."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.encyclopedia-style-private-test",
+          "pattern": "predict-the-false-alarm",
+          "description": "A detector that learned style is used on a private test in the style of its 'read' group."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.release-check-by-finishing",
+          "pattern": "what-slips-through-for-years",
+          "description": "A release check finds often repeated questions and misses those read once."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.public-test-and-private-twin",
+          "pattern": "meaning-of-a-metric-drifts",
+          "description": "A public score rises with restored hidden answers while a private twin stays flat."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.one-named-detector-in-contracts",
+          "pattern": "incentive-of-a-known-check",
+          "description": "A purchasing rule names one leak detector and rewards high public scores."
+        },
+        {
+          "id": "llm_evaluation.test-the-leak-detector.five-detectors-five-answers",
+          "pattern": "sidestep-the-dispute",
+          "description": "A team keeps adding leak detectors although it only needs to choose between two models."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Detectors that only query the model came close to random guessing in studies from 2024 to 2026."
+        },
+        {
+          "claimId": "llm_evaluation-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reported successes mostly came from differences between the seen and unseen sets, 2024."
+        },
+        {
+          "claimId": "llm_evaluation-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five approaches disagreed, missed leaks from instruction tuning and could be evaded, 2024."
+        },
+        {
+          "claimId": "llm_evaluation-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Checking the model's own continuations worked best under simulated leaks, 2025. It depends on repeated exposure."
+        },
+        {
+          "claimId": "llm_evaluation-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4 restored a hidden wrong option of MMLU word for word 57 percent of the time, 2023."
+        },
+        {
+          "claimId": "llm_evaluation-88",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that these detectors reliably find leaks. Three independent evaluations contradict it."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.compare-with-changed-or-fresh-problems",
+      "category": "Benchmark Contamination",
+      "action": "Use fresh or rewritten problems to separate skill from memory, and check what else changed",
+      "principle": "Problems the model can't have seen show what it does without memory. The comparison only works when difficulty and style stay the same, or when a control shows how much they changed.",
+      "prerequisites": [
+        "A training cutoff is the date when a model's training data ends",
+        "A score can fall for more than one reason"
+      ],
+      "misconception": "Any fall on new or rewritten problems is the share of the old score that was memorised",
+      "limits": [
+        "A rewrite can change the difficulty or the style",
+        "Fresh problems stop being fresh for models trained later"
+      ],
+      "takeaway": "Score models on fresh or rewritten problems, and add a control before you name the cause of a fall.",
+      "situations": [
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.renamed-variables-in-coding-problems",
+          "pattern": "one-change-one-cause",
+          "description": "Rewording 200 coding problems lowers the score although the required programs are the same."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.choose-problems-after-june",
+          "pattern": "choose-by-date",
+          "description": "Someone needs coding problems that a model can't have met in training."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.features-nobody-else-has",
+          "pattern": "ranking-flips-on-new-problems",
+          "description": "Two models swap places when famous coding problems are turned into new ones."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.news-story-with-missing-paragraphs",
+          "pattern": "answers-without-the-source",
+          "description": "A model answers questions about a news story after the paragraphs with the answers are gone."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.fifty-problems-next-week",
+          "pattern": "predict-from-the-matching-set",
+          "description": "Scores before and after a training cutoff are used to predict a score on new problems."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.baker-becomes-florist",
+          "pattern": "choose-the-fair-variant",
+          "description": "A simple sum needs a variant that can't be answered from memory."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.may-news-two-models",
+          "pattern": "freshness-per-model",
+          "description": "A public test from May news is used for a model from April and one from December."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.are-the-new-problems-harder",
+          "pattern": "check-the-replacement-test",
+          "description": "A leaked math test is rewritten, and the lower score could mean memory or harder problems."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.new-requirements-thirty-nine-points",
+          "pattern": "two-changes-one-fall",
+          "description": "A colleague reads the whole fall on evolved problems as memory."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.two-colleagues-two-theories",
+          "pattern": "design-the-separating-test",
+          "description": "Two colleagues explain the same fall by memory and by habit of the style."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.june-against-september",
+          "pattern": "fresh-and-comparable",
+          "description": "A test that changes every month gives two versions scores on different questions."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.graded-with-the-old-answers",
+          "pattern": "informative-mistake",
+          "description": "Rewritten math problems are graded with the old answers, and some replies match."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.nineteen-points-and-nine-points",
+          "pattern": "subtract-the-control",
+          "description": "A private test shows what rewording costs without any memory."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.second-model-read-both-groups",
+          "pattern": "control-with-a-later-cutoff",
+          "description": "A model that could have read all problems shows the same fall as one that couldn't."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.rewritten-test-leaks-again",
+          "pattern": "break-the-cycle",
+          "description": "A rewritten public test starts to climb again after two years."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.yearly-contract-by-ranking",
+          "pattern": "unequal-falls-reorder",
+          "description": "A yearly contract follows a ranking that turns around when tasks are reworded."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.a-year-of-removing-copies",
+          "pattern": "expensive-fix-for-the-wrong-cause",
+          "description": "A team removes all copies of a test and the gap to changed problems stays."
+        },
+        {
+          "id": "llm_evaluation.compare-with-changed-or-fresh-problems.alarm-after-the-tidy-rewrite",
+          "pattern": "instrument-changed-not-the-world",
+          "description": "A leak alarm stops ringing after all its problems were rewritten by an AI."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewrites with the same meaning lowered every tested model and could reorder them, 2024 and 2025."
+        },
+        {
+          "claimId": "llm_evaluation-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "New problems evolved from HumanEval cut scores by 39.4 percent on average, 2024. The fall mixes memory with habit of the style."
+        },
+        {
+          "claimId": "llm_evaluation-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models pass more problems from before their cutoff, but the way questions are built can create or remove the drop."
+        },
+        {
+          "claimId": "llm_evaluation-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tests built from text after the cutoff showed little memorisation, 2023 and 2024."
+        },
+        {
+          "claimId": "llm_evaluation-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewriting leaked items at test time removed much of the inflation on GSM8K and MMLU, 2024."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.close-the-indirect-routes",
+      "category": "Benchmark Contamination",
+      "action": "Trace every way a test can reach a model or influence which model you choose",
+      "principle": "A test leaks through use as well as through publication. Requests to hosted models, training examples written by other models, and repeated selection on the test all carry it.",
+      "prerequisites": [
+        "Hosted models receive the text you send them",
+        "Teams often pick the best of many versions by test score"
+      ],
+      "misconception": "A test stays clean as long as nobody puts its file in the training data",
+      "limits": [
+        "Whether a provider trains on your requests depends on its terms",
+        "Selection leaks information about the test without the model reading it"
+      ],
+      "takeaway": "Control where test questions are sent, who generates your training data, and how often you choose by the same test.",
+      "situations": [
+        {
+          "id": "llm_evaluation.close-the-indirect-routes.free-site-grades-tax-bot",
+          "pattern": "find-the-leaking-step",
+          "description": "A private test for a tax bot is handled in several ways each week."
+        },
+        {
+          "id": "llm_evaluation.close-the-indirect-routes.sixty-prompts-one-test",
+          "pattern": "selection-as-a-leak",
+          "description": "The best of 60 prompts is chosen and reported on the same 100 questions."
+        },
+        {
+          "id": "llm_evaluation.close-the-indirect-routes.fifty-thousand-law-examples",
+          "pattern": "rule-with-an-open-route",
+          "description": "A team follows its ban on a test but tunes on examples from a model that may know it."
+        },
+        {
+          "id": "llm_evaluation.close-the-indirect-routes.eight-teams-two-years",
+          "pattern": "exposure-cannot-be-undone",
+          "description": "A company test has been pasted into many free chat websites for two years."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "255 papers exposed GPT-3.5 and GPT-4 to about 4.7 million benchmark samples in a year. Other 2024 work describes synthetic data and selection as routes."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.look-at-the-size-of-the-gap",
+      "category": "Benchmark Validity",
+      "action": "Compare the gap between two ranked models with how far their scores move by chance",
+      "principle": "A rank only gives the order. A place on a list means something when the gap behind it is larger than the movement that luck or a few votes can cause.",
+      "prerequisites": [
+        "A leaderboard sorts models by score",
+        "A score on a limited set of questions depends partly on which questions were picked"
+      ],
+      "misconception": "The model one place higher is the better model, and a huge number of votes or questions makes every place certain",
+      "limits": [
+        "Large gaps do separate models",
+        "Rankings from expert labels were more robust than crowd rankings in one study"
+      ],
+      "takeaway": "Treat models within the margin of error as tied, and choose between them on price, speed or your own test",
+      "situations": [
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.sixty-votes-removed",
+          "pattern": "small-removal-flips-winner",
+          "description": "The leader of a huge voting site changes after sixty votes are removed."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.two-questions-apart",
+          "pattern": "repeat-with-new-sample",
+          "description": "Two neighbours on a list differ by two questions out of 200, and the test is repeated with new questions."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.colleague-rejects-the-ranking",
+          "pattern": "fragile-top-firm-gap",
+          "description": "A colleague rejects a whole ranking because its first place changes when a few votes are removed."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.cheaper-model-two-options",
+          "pattern": "places-versus-points",
+          "description": "A developer compares two cheaper models that are one place apart but far apart in score."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.forty-five-pairs",
+          "pattern": "many-checks-false-alarms",
+          "description": "A developer checks every pair of ten models and finds three gaps that pass a 5% limit."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.five-switches-a-year",
+          "pattern": "policy-follows-noise",
+          "description": "A team changes models each time a leaderboard gets a new leader, although the leads are tiny."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.newsletter-names-a-winner",
+          "pattern": "report-that-survives-a-tie",
+          "description": "A monthly newsletter names one best model from a ranking whose top two models keep swapping."
+        },
+        {
+          "id": "llm_evaluation.look-at-the-size-of-the-gap.monthly-vote-clean-up",
+          "pattern": "lead-against-removal",
+          "description": "A huge public vote and a small expert vote both lose a small share of votes every month."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "3 of 8 adjacent MMLU gaps were not significant after correction, and many adjacent judge positions were indistinguishable. Nine models and four judges, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Dropping 0.003 percent of preferences changed the top model on Chatbot Arena in 2025. Expert-labeled MT-bench rankings were more robust"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.match-the-test-to-your-work",
+      "category": "Benchmark Validity",
+      "action": "Check whether the tasks, topics and scoring of a benchmark match the work you want done",
+      "principle": "A score describes the tasks that were asked, in the mix they were asked and by the rule that scored them. It says little about work that differs in any of these.",
+      "prerequisites": [
+        "A benchmark is a fixed set of questions with a scoring rule",
+        "An average can hide different results for different kinds of task"
+      ],
+      "misconception": "A high general score or a benchmark's name tells you how well a model does your task",
+      "limits": [
+        "General scores did predict a narrow set of tasks",
+        "A benchmark close to your task can still be useful evidence"
+      ],
+      "takeaway": "Read what the test asks before you read the score, and look at the results for your kind of prompt",
+      "situations": [
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.receipts-from-trivia",
+          "pattern": "score-from-another-task",
+          "description": "A developer looks at a general knowledge ranking to choose a model that reads receipts."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.four-projects-one-test",
+          "pattern": "nearest-task",
+          "description": "A developer has scores from one common sense test and four different projects."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.query-tool-two-averages",
+          "pattern": "average-versus-relevant-part",
+          "description": "Two models have similar averages but opposite strengths, and the product needs one of them."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.cards-from-code-votes",
+          "pattern": "skewed-prompt-mix",
+          "description": "A voting site used mostly by programmers is considered for an app that writes condolence cards."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.stories-removed",
+          "pattern": "remove-the-key-input",
+          "description": "A model still passes most of a reading test after the reading material is removed."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.twenty-articles",
+          "pattern": "related-items-few-tries",
+          "description": "A 500-question test covers only twenty articles, and two of them produce the whole lead."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.another-company-model",
+          "pattern": "link-outside-its-range",
+          "description": "A link between a public score and ticket sorting was seen in one company's models, and a rival releases a new one."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.patients-leave-things-out",
+          "pattern": "step-done-by-the-test",
+          "description": "A model that passes a medical exam is considered for a chat with patients who leave out facts."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.insurance-claims-shortcut",
+          "pattern": "validate-a-proxy",
+          "description": "A team considers a public score as a cheap replacement for tests on labeled insurance claims."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.hundred-thin-slices",
+          "pattern": "split-too-finely",
+          "description": "A developer splits a test into a hundred small parts and picks a winner in each one."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.steady-winner-three-specialists",
+          "pattern": "average-rewards-no-weakness",
+          "description": "The overall leader of a leaderboard is beaten by a different model on each kind of prompt."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.seven-more-code-tests",
+          "pattern": "mix-shifts-unnoticed",
+          "description": "An internal ranking gains more and more coding tests while its readers choose models for writing."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.legal-team-slides",
+          "pattern": "small-group-lost-in-average",
+          "description": "A company's average rises each quarter while the result for one small team falls."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.bonus-for-refusals",
+          "pattern": "score-rewards-the-wrong-thing",
+          "description": "Teams earn a bonus for a safety score that counts every refusal, even of harmless prompts."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.shipping-takes-over",
+          "pattern": "reweight-by-current-mix",
+          "description": "The mix of support tickets moves away from the mix of the public test during a year."
+        },
+        {
+          "id": "llm_evaluation.match-the-test-to-your-work.puzzles-for-the-board",
+          "pattern": "evidence-must-fit-claim",
+          "description": "A company proves faster delivery to its board with a score on short coding puzzles."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "General scores predicted only a narrow set of tasks. 23 models, four commonsense benchmarks and eight downstream tasks, 2026"
+        },
+        {
+          "claimId": "llm_evaluation-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Benchmark items are not a random sample of one use case, related items change rankings, and arena prompts skew toward some topics. 2024 and 2026"
+        },
+        {
+          "claimId": "llm_evaluation-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rankings change across kinds of prompt in Chatbot Arena data, 2025 and 2026"
+        },
+        {
+          "claimId": "llm_evaluation-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2025 review of 445 benchmarks found that what they measure, their tasks and their scoring often undermine the claims made from them"
+        },
+        {
+          "claimId": "llm_evaluation-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a higher rank means a better model for your task was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.check-the-answer-key",
+      "category": "Benchmark Validity",
+      "action": "Check the labels behind a score before you blame or praise the model",
+      "principle": "A score measures agreement with the answer key. Wrong or disputed answers in the key change the score, and they change it by different amounts for different models.",
+      "prerequisites": [
+        "A reply is marked right when it matches the stored answer",
+        "People wrote or checked the stored answers"
+      ],
+      "misconception": "The answer key is the truth, so every mismatch is the model's mistake",
+      "limits": [
+        "Not every miss is a bad question: models still failed simple tasks on cleaned tests",
+        "Error rates differ a lot between benchmarks and between subjects"
+      ],
+      "takeaway": "Read a sample of the misses and the hits, fix the key, and score every model again",
+      "situations": [
+        {
+          "id": "llm_evaluation.check-the-answer-key.perfect-model-bad-key",
+          "pattern": "score-against-flawed-key",
+          "description": "A model that is always right takes a test with six wrong stored answers."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.textbooks-back-the-model",
+          "pattern": "mismatch-key-at-fault",
+          "description": "A developer looks up the replies that a public test marks as wrong and finds that most are right."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.old-replies-new-key",
+          "pattern": "same-replies-rescored",
+          "description": "Saved replies get a higher score after the errors in the answer key are corrected."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.split-comments-thrown-away",
+          "pattern": "easy-cases-kept",
+          "description": "Comments that split the labelers are removed from the test but come back in live use."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.teammate-expects-a-rise",
+          "pattern": "error-in-both-directions",
+          "description": "A teammate believes that a corrected answer key can only raise a score."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.dana-then-omar",
+          "pattern": "swap-the-labeler",
+          "description": "The same model replies get a different score when a second person labels the messages."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.word-problems-cleaned",
+          "pattern": "remove-the-excuse",
+          "description": "Bad questions get the blame for the last misses, but some misses remain after they are removed."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.manager-wants-950",
+          "pattern": "target-above-agreement",
+          "description": "A manager sets a target for matching one rater that is far above the match between two equal raters."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.tie-until-the-fix",
+          "pattern": "errors-hide-a-gap",
+          "description": "Two models tie on a test until 45 errors in its answer key are corrected."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.virus-questions-inside-a-test",
+          "pattern": "average-hides-a-cluster",
+          "description": "A developer relies on one subject of a large test, and the owner quotes the error rate of the whole test."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.only-the-misses-checked",
+          "pattern": "check-only-one-side",
+          "description": "A developer corrects an answer key only for the questions that their own model missed."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.ninety-nine-with-eight-errors",
+          "pattern": "score-above-honest-maximum",
+          "description": "A model scored 99 on a test that later turns out to have eight wrong stored answers."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.two-years-of-bad-questions",
+          "pattern": "test-the-excuse",
+          "description": "Release notes blame the same failures on bad questions for two years without a check."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.thirty-step-report",
+          "pattern": "small-rate-compounds",
+          "description": "A model with a small error rate on simple steps is used in a chain of thirty steps."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.limit-outlives-its-reason",
+          "pattern": "old-rule-new-test",
+          "description": "A release check keeps its allowance for bad questions after all bad questions were replaced."
+        },
+        {
+          "id": "llm_evaluation.check-the-answer-key.reviewer-group-grows",
+          "pattern": "selection-rule-creates-trend",
+          "description": "A test keeps only posts with full agreement, and the number of reviewers grows each year."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An estimated 6.49 percent of MMLU questions are wrong, and 57 percent of its Virology subset, 2024. Rates differ by benchmark"
+        },
+        {
+          "claimId": "llm_evaluation-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Corrected labels raised some scores by 11 to 23 points and changed the gaps between models in studies from 2024 to 2026"
+        },
+        {
+          "claimId": "llm_evaluation-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Cleaned revisions of 15 popular benchmarks showed 2025 frontier models still failing simple tasks"
+        },
+        {
+          "claimId": "llm_evaluation-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Label noise moved one estimate by more than 4 percent in 2024, and consensus-only labels overstated two 2025 models on disputed moderation items"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.ask-how-the-votes-were-gathered",
+      "category": "Benchmark Validity",
+      "action": "Ask who voted, who could test in private and which results were published before you trust a voting leaderboard",
+      "principle": "Votes from ordinary people can be sound evidence, but a ranking also depends on who is allowed to vote, how often a provider tries and which results it shows.",
+      "prerequisites": [
+        "On a voting leaderboard, visitors compare two replies and pick one",
+        "The votes are turned into one ranked list"
+      ],
+      "misconception": "Either the votes are worthless because the voters aren't experts, or the ranking is safe because there are so many votes",
+      "limits": [
+        "Crowd votes matched expert raters well on the same comparisons",
+        "The private-testing finding comes from one large audit of one leaderboard"
+      ],
+      "takeaway": "Trust the crowd on what it can judge, and check the rules of the leaderboard for ways to tilt it",
+      "situations": [
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.one-careless-vote-in-ten",
+          "pattern": "small-share-moves-ranking",
+          "description": "A tenth of the votes on a tight public ranking come from people who don't read the replies."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.visitors-against-an-expert",
+          "pattern": "agreement-needs-a-yardstick",
+          "description": "Visitors and a second expert each repeat an expert's comparisons of email replies."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.twenty-tries-one-published",
+          "pattern": "selective-publishing",
+          "description": "One company publishes the best of twenty private scores and another publishes its only score."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.hundred-and-one-visitors",
+          "pattern": "majority-of-weak-voters",
+          "description": "Many visitors who are each only fairly reliable vote on the same pairs of email replies."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.five-hundred-staff-votes",
+          "pattern": "small-number-aimed-well",
+          "description": "A vendor's staff vote for their own model on a huge voting site with a near tie."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.thirty-tries-two-test-sizes",
+          "pattern": "selection-times-noise",
+          "description": "Two providers publish the best of thirty equal versions, one from a short test and one from a long test."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.holiday-emails-to-tax",
+          "pattern": "validity-does-not-travel",
+          "description": "Visitors who judged holiday emails well are asked to compare tax answers with hidden errors."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.provider-buys-prompts",
+          "pattern": "trained-on-the-judges",
+          "description": "A provider trains on prompts from a voting site and climbs there, but not on a developer's own questions."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.names-hidden-until-vote",
+          "pattern": "way-around-a-safeguard",
+          "description": "A voting site hides model names, but a vendor's staff know how their model writes."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.506-wins-of-1000",
+          "pattern": "sound-votes-no-winner",
+          "description": "Experts confirm that visitors vote sensibly, but the two models nearly tie."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.contract-by-vote",
+          "pattern": "fixed-bias-shrinking-total",
+          "description": "Interested contractors keep voting in an internal contest while other employees lose interest."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-votes-were-gathered.largest-team-deletes-24",
+          "pattern": "make-tries-visible",
+          "description": "The largest team in a company enters many versions and deletes all scores but the best one."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "10 percent poor-quality votes moved a model up to 5 places in 2024 data, and targeted votes moved rankings in 2025 studies"
+        },
+        {
+          "claimId": "llm_evaluation-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 audit of Chatbot Arena found private testing, selective disclosure and gains from extra arena data"
+        },
+        {
+          "claimId": "llm_evaluation-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Crowd votes agreed well with experts on the same comparisons, on 2023 and 2024 models"
+        },
+        {
+          "claimId": "llm_evaluation-94",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that bad votes can't move an open leaderboard was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.ask-how-the-score-was-produced",
+      "category": "Benchmark Validity",
+      "action": "Find the exact model, date, settings and method behind a score before you compare it with another",
+      "principle": "A score belongs to one model version tested in one way at one time. Two scores can be compared only when these match or when you know how they differ.",
+      "prerequisites": [
+        "The same model can be tested with different settings",
+        "A hosted model can change while its name stays the same"
+      ],
+      "misconception": "A score is a fixed property of a model, so any two published numbers can be compared",
+      "limits": [
+        "Order and method effects were measured on 2024 open models",
+        "Reporting rates come mostly from medical and radiology studies"
+      ],
+      "takeaway": "Save the version, date, settings and number of runs with each score, and run both models through the same test",
+      "situations": [
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.same-choices-new-order",
+          "pattern": "harmless-change-moves-score",
+          "description": "A model loses seven points when the choices of the same questions are listed in another order."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.two-sites-one-model",
+          "pattern": "same-model-two-methods",
+          "description": "Two websites report different scores for one model because they read its choice differently."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.ten-models-reordered-choices",
+          "pattern": "same-change-unequal-effect",
+          "description": "A test owner reorders the choices, all ten models drop, and a colleague expects the same ranking."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.contract-blog-post",
+          "pattern": "find-the-missing-setting",
+          "description": "A developer copies a published test closely but can't get the same score."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.train-trip-paper",
+          "pattern": "new-paper-old-models",
+          "description": "A new paper about older models is used as a reason to drop a product that runs on a newer one."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.fifty-legal-studies",
+          "pattern": "average-of-weak-choices",
+          "description": "A review averages many studies whose authors mostly tested cheap or older models."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.three-points-after-training",
+          "pattern": "separate-two-changes",
+          "description": "A developer compares a trained model on their own script with a published score from an unknown setup."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.double-check-trick",
+          "pattern": "gain-from-weaker-model",
+          "description": "A paper shows a large gain from a costly trick on an old model, and a developer uses a much stronger one."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.undated-buying-guide",
+          "pattern": "record-goes-stale",
+          "description": "A buying guide collects vendor scores for years without dates while the models change."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.auditor-asks-for-proof",
+          "pattern": "unrepeatable-record",
+          "description": "An auditor asks for proof of last year's score, but its settings were never saved."
+        },
+        {
+          "id": "llm_evaluation.ask-how-the-score-was-produced.one-line-template",
+          "pattern": "form-hides-variation",
+          "description": "A report template with one score per team decides on funding every quarter."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Changing answer order or the answer-selection method moved models up to 8 places on an MMLU leaderboard. 2024 open models"
+        },
+        {
+          "claimId": "llm_evaluation-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Published evaluations rarely report the exact version, the handling of randomness or the date. Reviews from 2025 and 2026"
+        },
+        {
+          "claimId": "llm_evaluation-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most published evaluations tested models already behind the frontier. 18,574 records from 2022 to 2026"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.test-where-models-still-differ",
+      "category": "Benchmark Validity",
+      "action": "Choose test questions that some of the models get right and others get wrong",
+      "principle": "A question separates two models only when they do differently on it. A test that everyone nearly passes has little left to show.",
+      "prerequisites": [
+        "A score has a highest possible value",
+        "Test questions differ in how hard they are"
+      ],
+      "misconception": "Equal scores near the top mean that the models are equally good or that progress has stopped",
+      "limits": [
+        "A saturated test can still catch a model that gets worse",
+        "Harder questions help only when they still match the work"
+      ],
+      "takeaway": "When all candidates score near the top, change the test before you compare them",
+      "situations": [
+        {
+          "id": "llm_evaluation.test-where-models-still-differ.progress-near-the-top",
+          "pattern": "flat-line-at-ceiling",
+          "description": "A model's score on a fixed school maths test flattens out close to 100%."
+        },
+        {
+          "id": "llm_evaluation.test-where-models-still-differ.homework-helper-new-set",
+          "pattern": "choose-difficulty",
+          "description": "Five models tie near the top of an easy science set, and a new set must separate them."
+        },
+        {
+          "id": "llm_evaluation.test-where-models-still-differ.history-test-ten-choices",
+          "pattern": "same-questions-harder-format",
+          "description": "Five models tie on a four-choice history test, and only its format can change."
+        },
+        {
+          "id": "llm_evaluation.test-where-models-still-differ.sixty-working-questions",
+          "pattern": "count-the-informative-items",
+          "description": "Two models differ on only sixty questions of a test with a thousand."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Established benchmarks saturate and stop separating leading models. Adding answer options or pairing questions reopened room on GPQA and MMLU variants in 2025"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.draw-tests-from-real-use",
+      "category": "Building Eval Sets",
+      "action": "Choose test questions that carry the variety and difficulty of the requests the product really gets",
+      "principle": "A test score speaks only for the kinds of request and the qualities that the test contains.",
+      "prerequisites": [
+        "A test set is a list of inputs with a way to grade the replies"
+      ],
+      "misconception": "Any set of sensible questions measures how the product does for its users.",
+      "limits": [
+        "Real requests from one product or customer don't stand for another one",
+        "The figures on real data come from health care"
+      ],
+      "takeaway": "Collect real requests, cover each kind of request, and refresh the set as the product changes.",
+      "situations": [
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.tidy-parcel-questions",
+          "pattern": "test-differs-from-use",
+          "description": "A bot passes tidy questions from the team and fails messy ones from customers."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.insurance-splits-models",
+          "pattern": "why-no-difference",
+          "description": "Three models tie on general questions and differ widely on customers' questions."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.right-but-unclear-results",
+          "pattern": "quality-not-measured",
+          "description": "Medically right explanations leave patients confused."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.passwords-billing-contracts",
+          "pattern": "equal-groups-unequal-traffic",
+          "description": "A test has equal numbers from topics with very unequal traffic."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.debt-messages-and-the-ban",
+          "pattern": "realism-under-a-constraint",
+          "description": "Real client messages are useful for a test and may not leave the company as they are."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.bank-test-from-two-years-ago",
+          "pattern": "steady-score-changed-world",
+          "description": "A test of old real messages stays at 94% while complaints about the bot grow."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.general-knowledge-for-gardeners",
+          "pattern": "test-contradicted-by-users",
+          "description": "A general test picks the version that customers like less, four times in a row."
+        },
+        {
+          "id": "llm_evaluation.draw-tests-from-real-use.nine-hundred-bank-requests",
+          "pattern": "optimizing-for-the-majority-source",
+          "description": "Most test requests come from one customer and the total decides every release."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "5 percent of 519 health care evaluations used real patient data and most measured accuracy alone. One domain, studies from 2022 to 2024."
+        },
+        {
+          "claimId": "llm_evaluation-75",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sets curated from real prompts and spread across domains separated models better and followed human rankings more closely, 2024. Chat models only."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.limit-what-generated-tests-prove",
+      "category": "Building Eval Sets",
+      "action": "Decide which conclusions a test written by a model can support",
+      "principle": "A model that writes a test leaves its own topics, style, mistakes and level of difficulty in it.",
+      "prerequisites": [
+        "A model can write both test questions and their expected answers"
+      ],
+      "misconception": "A test written by a model is a neutral replacement for one written by people.",
+      "limits": [
+        "Larger 2024 models didn't always favor their own data",
+        "Generated tests can still order options correctly on simple tasks"
+      ],
+      "takeaway": "Keep candidates from writing their own test, and compare generated questions with real ones before trusting a score.",
+      "situations": [
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.candidate-writes-test",
+          "pattern": "author-is-contestant",
+          "description": "One of two competing models wrote the test and its answers."
+        },
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.bank-generated-questions",
+          "pattern": "valid-but-easy",
+          "description": "A bot does far better on checked generated questions than on customers' ones."
+        },
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.gym-lookup-bots",
+          "pattern": "order-not-level",
+          "description": "A generated test has a record of right winners and inflated scores."
+        },
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.chef-and-editor-repair",
+          "pattern": "remaining-source-of-bias",
+          "description": "Two repairs remove two of the three ways an author model shapes a test."
+        },
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.emails-then-contracts",
+          "pattern": "trust-moved-to-harder-task",
+          "description": "A generated test proved good on email sorting and is about to be used on contracts."
+        },
+        {
+          "id": "llm_evaluation.limit-what-generated-tests-prove.thirty-or-forty-five-days",
+          "pattern": "trace-a-wrong-key",
+          "description": "The author model's mistake sits in the answer key and in its own reply."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models did better on benchmarks they had generated, through topic, style and wrong labels, 2025. Smaller 2024 models showed it and larger ones did not in one study."
+        },
+        {
+          "claimId": "llm_evaluation-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated items were mostly valid but easier, and followed rankings better on simple tasks, 2024 and 2025."
+        },
+        {
+          "claimId": "llm_evaluation-95",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a generated benchmark is neutral. Contradicted by the two rows above."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.match-conclusions-to-test-size",
+      "category": "Building Eval Sets",
+      "action": "Decide which conclusions the number and choice of test questions can support",
+      "principle": "Test questions are a sample, so a score supports only conclusions larger than the error that comes with that sample.",
+      "prerequisites": [
+        "A score on some questions is an estimate of the score on all possible questions"
+      ],
+      "misconception": "A score, a rank or a printed error range is exact once a computer has worked it out.",
+      "limits": [
+        "No single number of questions is enough for every decision",
+        "Short tests predict long ones only for models like those they were built on"
+      ],
+      "takeaway": "Compare the gap you care about with the error of the test before you act on it.",
+      "situations": [
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.hundred-for-fourteen-thousand",
+          "pattern": "short-test-as-estimate",
+          "description": "A short test has matched a long one for 20 models and is used on a similar one."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.perfect-twenty",
+          "pattern": "range-too-sure",
+          "description": "A perfect score on 20 questions gets an error range of zero."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.ten-question-winner",
+          "pattern": "small-win-large-loss",
+          "description": "A prompt wins on ten questions and loses on a thousand."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.four-models-forty-questions",
+          "pattern": "which-gap-survives",
+          "description": "Three models are one answer apart and a fourth is far behind."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.shaky-grades-solid-average",
+          "pattern": "single-versus-average",
+          "description": "A noisy grader scores 2,000 replies from each of two bots."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.one-question-of-accounting",
+          "pattern": "total-versus-part",
+          "description": "A short test predicts a total across 57 subjects with one or two questions each."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.ten-times-more-replies",
+          "pattern": "what-size-cannot-fix",
+          "description": "A team wants to make a grader's ranking steadier with ten times more replies."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.refund-line-in-shared-prompt",
+          "pattern": "local-fix-shared-effect",
+          "description": "A line added for one task sits in a prompt that serves four."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.month-of-picking",
+          "pattern": "compare-with-simple-method",
+          "description": "A program picks questions for a short test and nobody has tried random ones."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.six-points-too-easy",
+          "pattern": "correct-a-steady-error",
+          "description": "A random short test runs six points high for ten models."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.ten-thousand-redraws",
+          "pattern": "reuse-is-not-new-data",
+          "description": "A script redraws 30 graded replies 10,000 times to get an error range."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.ranges-that-should-overlap",
+          "pattern": "direction-of-the-error",
+          "description": "A team decides on prompts by overlap of ranges from 50 questions."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.fifty-countries-of-twenty",
+          "pattern": "range-used-for-parts",
+          "description": "An overall error range is used for decisions on 50 small groups."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.eight-manuals-redrawn",
+          "pattern": "unit-of-resampling",
+          "description": "Two hundred questions come from only eight manuals and fail in groups."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.twelve-small-edits",
+          "pattern": "errors-that-accumulate",
+          "description": "Twelve edits pass a small test one by one and lose together."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.eighty-one-or-eighty-two",
+          "pattern": "gap-smaller-than-error",
+          "description": "Two models are one point apart on a short test that can be 2.6 points off."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.stronger-than-all-fifteen",
+          "pattern": "fix-with-the-same-gap",
+          "description": "A prediction built on weaker models misses a strong one, and the fix uses the same models."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.one-of-twenty-eight-pairs",
+          "pattern": "chance-across-many-tests",
+          "description": "One of 28 comparisons passes a limit that chance passes 1 time in 20."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.nobody-runs-the-full-test",
+          "pattern": "monitor-a-stand-in",
+          "description": "A company relies on predicted scores for ever stronger models and has stopped measuring the real ones."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.a-new-winner-each-month",
+          "pattern": "acting-on-noise-repeatedly",
+          "description": "A team migrates each month to the top of a table that changes by chance."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.from-ten-points-to-one",
+          "pattern": "test-outgrown-by-progress",
+          "description": "Improvements shrink over two years while the size of the test stays the same."
+        },
+        {
+          "id": "llm_evaluation.match-conclusions-to-test-size.short-test-left-behind",
+          "pattern": "stand-in-for-a-moved-target",
+          "description": "The full test changed and its 100-question stand-in didn't."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Usual error ranges are too narrow below a few hundred items. Simulations, 2025 and 2026."
+        },
+        {
+          "claimId": "llm_evaluation-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In an eight-model table only the bottom held when prompts were redrawn in groups, 2026."
+        },
+        {
+          "claimId": "llm_evaluation-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A judge with modest agreement could rank systems given hundreds of items. Simulation checked on one summary dataset, 2024."
+        },
+        {
+          "claimId": "llm_evaluation-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A prompt change that won on a small sample lost at full scale, 2026. Single cases, not a rate."
+        },
+        {
+          "claimId": "llm_evaluation-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 100 chosen items estimated long benchmarks for models like those used to choose them, 2024."
+        },
+        {
+          "claimId": "llm_evaluation-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Random picks plus a regression beat most careful selection, and all methods failed on stronger new models, 2025."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.write-grading-rules-from-disagreement",
+      "category": "Building Eval Sets",
+      "action": "Use graders' changes of mind and disagreements to improve the rules and the labels",
+      "principle": "Disagreement carries information about unclear rules, real differences in taste, or wrong labels.",
+      "prerequisites": [
+        "People or models label replies as good or bad"
+      ],
+      "misconception": "Good graders with fixed rules agree, so disagreement is noise to remove.",
+      "limits": [
+        "Some disagreement is noise",
+        "A flag from several models shows where to look and doesn't prove an error"
+      ],
+      "takeaway": "Read the disputed cases before you replace graders, average their votes or change labels.",
+      "situations": [
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.hotel-upgrade-checklist",
+          "pattern": "when-to-fix-the-rules",
+          "description": "A grading checklist misses a problem that shows up only in the first replies."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.recheck-email-topics",
+          "pattern": "where-to-spend-checking",
+          "description": "Only a small part of human labels can be checked again."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.split-on-a-joke",
+          "pattern": "majority-without-spread",
+          "description": "People are split six to four and a model always gives the majority's answer."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.rule-added-halfway",
+          "pattern": "two-standards-one-score",
+          "description": "A grader adds a rule halfway and the pass rate drops."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.missing-form-link",
+          "pattern": "find-the-shared-cause",
+          "description": "Two graders disagree nearly always on replies without a link."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.overwrite-urgent-labels",
+          "pattern": "flag-treated-as-verdict",
+          "description": "A plan replaces every flagged label without review."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.short-or-detailed-replies",
+          "pattern": "what-more-votes-change",
+          "description": "Five graders split by a steady taste for short or detailed replies."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.seniors-get-six-posts",
+          "pattern": "process-fed-by-disagreement",
+          "description": "A review step that depended on split votes dries up after a model replaces people."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.somewhere-warm-not-too-far",
+          "pattern": "what-a-cleanup-removes",
+          "description": "A team drops every disputed reply from its test for a year."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.bad-for-another-reason",
+          "pattern": "overflow-box-as-signal",
+          "description": "Graders use the box for unnamed problems more each month."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.never-checked-when-agreed",
+          "pattern": "what-the-filter-never-sees",
+          "description": "For three years only labels that models dispute are checked."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.hired-by-the-model",
+          "pattern": "selection-toward-majority",
+          "description": "Agreement with a model decides who gets hired to label ads."
+        },
+        {
+          "id": "llm_evaluation.write-grading-rules-from-disagreement.suggesting-a-competitor",
+          "pattern": "dispute-as-open-decision",
+          "description": "Graders split for months over a question that the company never decided."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People revised criteria while grading outputs, 2024 studies."
+        },
+        {
+          "claimId": "llm_evaluation-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most disagreements came from an underspecified task or response style, 2024 and 2025."
+        },
+        {
+          "claimId": "llm_evaluation-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The 6.5 percent of annotations with least model agreement held about 80 percent of errors. Four 2026 models, one clinical dataset."
+        },
+        {
+          "claimId": "llm_evaluation-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models matched majority labels but not the spread of human answers, 2025 and 2026."
+        },
+        {
+          "claimId": "llm_evaluation-97",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that criteria can be complete before any output is read. Contradicted by row 74."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.make-results-point-to-a-change",
+      "category": "Building Eval Sets",
+      "action": "Design tests and records that show what broke and what to change",
+      "principle": "A result leads to a fix only when the test runs the part that can fail and records how it failed.",
+      "prerequisites": [
+        "A test passes or fails by comparing something with an expectation"
+      ],
+      "misconception": "A passing suite or a single score tells a team all it needs.",
+      "limits": [
+        "Fake models still suit tests of the code around the model",
+        "Sorting failures shows where to look and doesn't prove the cause"
+      ],
+      "takeaway": "Test the real path, keep what each step produced, and count failures by type.",
+      "situations": [
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.recipe-units-regression",
+          "pattern": "compare-before-and-after",
+          "description": "A developer checks a bot by chatting freely and misses a feature that broke."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.fake-shipping-reply",
+          "pattern": "tested-part-versus-real-part",
+          "description": "Tests with a fake model pass while the real new model gives wrong dates."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.pharmacy-not-empty",
+          "pattern": "what-does-the-check-see",
+          "description": "A test calls a real bot but checks only for text and speed."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.five-slash-six",
+          "pattern": "failure-between-parts",
+          "description": "An agent and a tool read the same date text in different ways."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.warranty-failure-tally",
+          "pattern": "upper-limit-of-a-fix",
+          "description": "Thirty failures are sorted by cause, and a fix is proposed for the smallest group."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.handbook-search-or-writing",
+          "pattern": "record-the-step-between",
+          "description": "A two-step bot fails and only its input and output were saved."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.three-weeks-of-arguing",
+          "pattern": "score-without-a-trigger",
+          "description": "A falling score leads to the same argument every week."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.broken-json-on-purpose",
+          "pattern": "right-use-of-a-fake",
+          "description": "A fake model sends broken data on purpose to test the app's reaction."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.mei-leaves-the-museum",
+          "pattern": "judgment-held-by-one-person",
+          "description": "The only person who judges releases leaves without written criteria."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.eighty-two-both-years",
+          "pattern": "level-score-shifted-harm",
+          "description": "A pass rate stays level while failures move from loud to silent."
+        },
+        {
+          "id": "llm_evaluation.make-results-point-to-a-change.four-teams-one-problem",
+          "pattern": "pattern-across-teams",
+          "description": "Several teams fix the same kind of failure without knowing about each other."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Practitioners read outputs informally and struggled to turn results into changes. 19 interviews, 2026."
+        },
+        {
+          "claimId": "llm_evaluation-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tests of open-source agents were mostly narrow, mocked and shallow. 2,572 test methods, 2026."
+        },
+        {
+          "claimId": "llm_evaluation-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sorting failures showed error types that scores hide, across 35 datasets and 83 models, 2026."
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation.check-the-measure-itself",
+      "category": "Building Eval Sets",
+      "action": "Check that a grader or a test set still measures what you need before you rely on its score",
+      "principle": "A score is evidence only if the grader has been compared with people and the test questions stayed out of the tuning.",
+      "prerequisites": [
+        "A second model can grade replies",
+        "A prompt can be tuned against test questions"
+      ],
+      "misconception": "A score is trustworthy because the method is popular or the questions are kept in a separate file.",
+      "limits": [
+        "Few published reports of a check doesn't prove that the graders were wrong",
+        "Figures on locked sets come from published studies, mainly not from product teams"
+      ],
+      "takeaway": "Ask for the comparison with people, and keep a set of questions that never guides a choice.",
+      "situations": [
+        {
+          "id": "llm_evaluation.check-the-measure-itself.vendor-summary-score",
+          "pattern": "missing-evidence-behind-score",
+          "description": "A vendor advertises an average grade that came from a model."
+        },
+        {
+          "id": "llm_evaluation.check-the-measure-itself.friday-or-monday",
+          "pattern": "predict-the-metric",
+          "description": "A word-overlap script scores a wrong summary against a right one in other words."
+        },
+        {
+          "id": "llm_evaluation.check-the-measure-itself.fifteen-rounds-same-fifty",
+          "pattern": "practice-versus-final-score",
+          "description": "A prompt is tuned on 50 questions and then tried on 50 new ones."
+        },
+        {
+          "id": "llm_evaluation.check-the-measure-itself.opened-the-locked-file",
+          "pattern": "reserve-becomes-practice",
+          "description": "A team reads failures in its locked test set and fixes the prompt with them."
+        },
+        {
+          "id": "llm_evaluation.check-the-measure-itself.twelve-papers-use-it",
+          "pattern": "use-versus-validation",
+          "description": "A colleague defends a grader by how many papers use it."
+        },
+        {
+          "id": "llm_evaluation.check-the-measure-itself.two-thousand-prompts-one-dashboard",
+          "pattern": "selection-as-a-leak",
+          "description": "Hidden questions leak into a prompt through repeated choice by score."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fewer than 8 percent of papers that used a model as judge checked it against people. 3,334 papers, 2020 to 2025."
+        },
+        {
+          "claimId": "llm_evaluation-123",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Locking the test set went unreported for 99.8 percent of 440 tasks, 2026. Not reported isn't the same as not done."
+        }
+      ]
+    }
+  ]
+}
