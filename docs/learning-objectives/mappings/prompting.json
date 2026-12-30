@@ -1,0 +1,2805 @@
+{
+  "area": "prompting",
+  "questions": [
+    {
+      "questionKey": "FBHJcTxyOu6C",
+      "version": "FBHJcTxyOu6C",
+      "file": "junior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.contract-deadlines"
+    },
+    {
+      "questionKey": "az8tZL+SfHI+",
+      "version": "az8tZL+SfHI+",
+      "file": "junior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.private-refund-rule"
+    },
+    {
+      "questionKey": "13lkhgg9rBqj",
+      "version": "13lkhgg9rBqj",
+      "file": "junior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.polite-date-extraction"
+    },
+    {
+      "questionKey": "uz+x5rGVG2bX",
+      "version": "uz+x5rGVG2bX",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.delivery-price-samples"
+    },
+    {
+      "questionKey": "YArQzhbjyf+Q",
+      "version": "YArQzhbjyf+Q",
+      "file": "junior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.clause-opinion"
+    },
+    {
+      "questionKey": "SKOelE1TROWA",
+      "version": "SKOelE1TROWA",
+      "file": "junior.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.unexplained-prompt-line"
+    },
+    {
+      "questionKey": "wi/H7AQIV/VY",
+      "version": "wi/H7AQIV/VY",
+      "file": "junior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.expert-predicts-prompt"
+    },
+    {
+      "questionKey": "D/ig9M6mvTuE",
+      "version": "D/ig9M6mvTuE",
+      "file": "junior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.five-layouts-new-company"
+    },
+    {
+      "questionKey": "9U4Fst0Hy5Qa",
+      "version": "9U4Fst0Hy5Qa",
+      "file": "junior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.csv-export-two-ways"
+    },
+    {
+      "questionKey": "THA3+84cIOZn",
+      "version": "THA3+84cIOZn",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.tidied-ticket-prompt"
+    },
+    {
+      "questionKey": "IgETN2ArLT2Y",
+      "version": "IgETN2ArLT2Y",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.puzzles-and-email-mood"
+    },
+    {
+      "questionKey": "35iw0Di4wdqH",
+      "version": "35iw0Di4wdqH",
+      "file": "junior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.plant-advice"
+    },
+    {
+      "questionKey": "qSsbOLXpRZTW",
+      "version": "qSsbOLXpRZTW",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.json-from-another-tool"
+    },
+    {
+      "questionKey": "Xmz4GkJZPeye",
+      "version": "Xmz4GkJZPeye",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.one-extra-space"
+    },
+    {
+      "questionKey": "eTs4WlwmDNUG",
+      "version": "eTs4WlwmDNUG",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.two-summary-wordings"
+    },
+    {
+      "questionKey": "t5r/Y0jGkz+Q",
+      "version": "t5r/Y0jGkz+Q",
+      "file": "junior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.blog-post-markdown"
+    },
+    {
+      "questionKey": "v/Ccc0YyFOEt",
+      "version": "v/Ccc0YyFOEt",
+      "file": "junior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.seven-more-physics-problems"
+    },
+    {
+      "questionKey": "70H/RnJKsuT1",
+      "version": "70H/RnJKsuT1",
+      "file": "junior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.four-tickets-from-five-hundred"
+    },
+    {
+      "questionKey": "GvNcVBTRFAln",
+      "version": "GvNcVBTRFAln",
+      "file": "junior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.rambling-timer-message"
+    },
+    {
+      "questionKey": "Uka7kphXGBZ5",
+      "version": "Uka7kphXGBZ5",
+      "file": "junior.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.release-notes-from-commits"
+    },
+    {
+      "questionKey": "CNjIeCUPRcGx",
+      "version": "CNjIeCUPRcGx",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.bigger-tip"
+    },
+    {
+      "questionKey": "A3GI3XrNZTNI",
+      "version": "A3GI3XrNZTNI",
+      "file": "junior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.courteous-error-request"
+    },
+    {
+      "questionKey": "gUnHzWTbPpAs",
+      "version": "gUnHzWTbPpAs",
+      "file": "junior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.booking-form-restart"
+    },
+    {
+      "questionKey": "Rg8O95F8Oqrh",
+      "version": "Rg8O95F8Oqrh",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.writing-app-third-reply"
+    },
+    {
+      "questionKey": "C9PGUHb8JQOH",
+      "version": "C9PGUHb8JQOH",
+      "file": "junior.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.logging-side-topic"
+    },
+    {
+      "questionKey": "fq1Qqq6pLY+o",
+      "version": "fq1Qqq6pLY+o",
+      "file": "junior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.total-rises-by-six"
+    },
+    {
+      "questionKey": "3d2PH5bNadB+",
+      "version": "3d2PH5bNadB+",
+      "file": "junior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.ten-generated-instructions"
+    },
+    {
+      "questionKey": "tcl5QxMBF8B6",
+      "version": "tcl5QxMBF8B6",
+      "file": "junior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.examples-that-stopped-helping"
+    },
+    {
+      "questionKey": "cqkxY4UMSj08",
+      "version": "cqkxY4UMSj08",
+      "file": "junior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.average-up-some-down"
+    },
+    {
+      "questionKey": "B6FSDEGEJi8U",
+      "version": "B6FSDEGEJi8U",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.bridge-years"
+    },
+    {
+      "questionKey": "77sPrgsKEcqs",
+      "version": "77sPrgsKEcqs",
+      "file": "junior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.ten-invoices"
+    },
+    {
+      "questionKey": "4ya0gvW3tnh3",
+      "version": "4ya0gvW3tnh3",
+      "file": "junior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.contract-clause-score"
+    },
+    {
+      "questionKey": "CZC0GbPD5fxF",
+      "version": "CZC0GbPD5fxF",
+      "file": "junior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.model-improves-prompt"
+    },
+    {
+      "questionKey": "h1jmqMfBIy5X",
+      "version": "h1jmqMfBIy5X",
+      "file": "junior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.prompt-tuned-on-a"
+    },
+    {
+      "questionKey": "oVyH4GggjcKM",
+      "version": "oVyH4GggjcKM",
+      "file": "junior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.trainees-writing-comments"
+    },
+    {
+      "questionKey": "4UYFXXyicK1A",
+      "version": "4UYFXXyicK1A",
+      "file": "junior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.contract-dates-and-letter"
+    },
+    {
+      "questionKey": "EmEf/WHKi5iW",
+      "version": "EmEf/WHKi5iW",
+      "file": "junior.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.duration-parser-tests"
+    },
+    {
+      "questionKey": "UmHm/+EsOrfT",
+      "version": "UmHm/+EsOrfT",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.whole-style-guide-in-chatbot"
+    },
+    {
+      "questionKey": "W7zAHy6XmdNp",
+      "version": "W7zAHy6XmdNp",
+      "file": "junior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.dns-with-role"
+    },
+    {
+      "questionKey": "gF8oJWILWhX2",
+      "version": "gF8oJWILWhX2",
+      "file": "junior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.warm-code-reviewer"
+    },
+    {
+      "questionKey": "0Nrp0Fkn5DTU",
+      "version": "0Nrp0Fkn5DTU",
+      "file": "junior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.missing-deadline"
+    },
+    {
+      "questionKey": "geP5H9zoNAVL",
+      "version": "geP5H9zoNAVL",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.beginner-spanish-tutor"
+    },
+    {
+      "questionKey": "4P3cVTlklf1B",
+      "version": "4P3cVTlklf1B",
+      "file": "junior.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.menu-translation-basket"
+    },
+    {
+      "questionKey": "tU2HaapNqlPp",
+      "version": "tU2HaapNqlPp",
+      "file": "junior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.report-builder-questions"
+    },
+    {
+      "questionKey": "PTyinMmcbyxh",
+      "version": "PTyinMmcbyxh",
+      "file": "junior.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.late-orders-query"
+    },
+    {
+      "questionKey": "MQ2/cOslsfD/",
+      "version": "MQ2/cOslsfD/",
+      "file": "junior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.latest-or-dated-name"
+    },
+    {
+      "questionKey": "4Gv1r5dwmyak",
+      "version": "4Gv1r5dwmyak",
+      "file": "junior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.longer-thinking"
+    },
+    {
+      "questionKey": "UDfEK7GlLC0D",
+      "version": "UDfEK7GlLC0D",
+      "file": "junior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.ticket-postcode"
+    },
+    {
+      "questionKey": "NrgN45Fd3dGf",
+      "version": "NrgN45Fd3dGf",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.nine-totals"
+    },
+    {
+      "questionKey": "iyLVKm4W1aLT",
+      "version": "iyLVKm4W1aLT",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.headings-in-one-prompt"
+    },
+    {
+      "questionKey": "I7kV4xBYTh7C",
+      "version": "I7kV4xBYTh7C",
+      "file": "junior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.json-for-meetings"
+    },
+    {
+      "questionKey": "y1gK7p6Xn0je",
+      "version": "y1gK7p6Xn0je",
+      "file": "junior.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.spam-yes-or-no"
+    },
+    {
+      "questionKey": "elpY2T7v0RpA",
+      "version": "elpY2T7v0RpA",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.meeting-notes-above-question"
+    },
+    {
+      "questionKey": "uShOA4+3g+vp",
+      "version": "uShOA4+3g+vp",
+      "file": "junior.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.one-wrong-review-label"
+    },
+    {
+      "questionKey": "lPc03iq6XysF",
+      "version": "lPc03iq6XysF",
+      "file": "junior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.same-six-examples-two-scores"
+    },
+    {
+      "questionKey": "+bZw/pqtmEKr",
+      "version": "+bZw/pqtmEKr",
+      "file": "junior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.one-more-invoice"
+    },
+    {
+      "questionKey": "DPAQWfASAtV4",
+      "version": "DPAQWfASAtV4",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.holmes-shift-planner"
+    },
+    {
+      "questionKey": "RBLj/k5iz2ev",
+      "version": "RBLj/k5iz2ev",
+      "file": "junior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.terrified-or-indifferent"
+    },
+    {
+      "questionKey": "rX7JDR66/Vc0",
+      "version": "rX7JDR66/Vc0",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.panic-login"
+    },
+    {
+      "questionKey": "YFeY+Hgilb6R",
+      "version": "YFeY+Hgilb6R",
+      "file": "junior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.thirty-settings-files"
+    },
+    {
+      "questionKey": "qkxcc4DSfX+2",
+      "version": "qkxcc4DSfX+2",
+      "file": "junior.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.returns-page-30-days"
+    },
+    {
+      "questionKey": "0UtEnnm/6UTa",
+      "version": "0UtEnnm/6UTa",
+      "file": "junior.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.migration-side-questions"
+    },
+    {
+      "questionKey": "BACoK03JD05e",
+      "version": "BACoK03JD05e",
+      "file": "junior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.blog-layout-tip"
+    },
+    {
+      "questionKey": "6lewy/rgmv9X",
+      "version": "6lewy/rgmv9X",
+      "file": "junior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.reading-new-replies-alone"
+    },
+    {
+      "questionKey": "xkhrOTaLg3Am",
+      "version": "xkhrOTaLg3Am",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.phone-model-word-problems"
+    },
+    {
+      "questionKey": "dfzQCoN2PGlB",
+      "version": "dfzQCoN2PGlB",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.exam-app-budget"
+    },
+    {
+      "questionKey": "BEwSzJMaL/Ae",
+      "version": "BEwSzJMaL/Ae",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.vote-on-a-strong-model"
+    },
+    {
+      "questionKey": "Kd5AwO1yZ9fA",
+      "version": "Kd5AwO1yZ9fA",
+      "file": "junior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.billing-code-five-ways"
+    },
+    {
+      "questionKey": "P4MF/QJBD4k0",
+      "version": "P4MF/QJBD4k0",
+      "file": "junior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.late-returns"
+    },
+    {
+      "questionKey": "ZPUffIRTHWAg",
+      "version": "ZPUffIRTHWAg",
+      "file": "junior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.higher-ranked-model"
+    },
+    {
+      "questionKey": "1TBOp5nk7SMp",
+      "version": "1TBOp5nk7SMp",
+      "file": "junior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.chat-model-without-training"
+    },
+    {
+      "questionKey": "wLhpo55e7cgj",
+      "version": "wLhpo55e7cgj",
+      "file": "junior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.dense-invoice-paragraph"
+    },
+    {
+      "questionKey": "fauldhqaYtyi",
+      "version": "fauldhqaYtyi",
+      "file": "junior.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.day-month-birth-date"
+    },
+    {
+      "questionKey": "GrNdKAMlj6XF",
+      "version": "GrNdKAMlj6XF",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.cto-plan-review"
+    },
+    {
+      "questionKey": "DVWzBjh16Ui4",
+      "version": "DVWzBjh16Ui4",
+      "file": "junior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.fancy-release-notes"
+    },
+    {
+      "questionKey": "ueCd4fOf83JD",
+      "version": "ueCd4fOf83JD",
+      "file": "junior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.maya-tax-checker"
+    },
+    {
+      "questionKey": "Mt0leAvVXk0R",
+      "version": "Mt0leAvVXk0R",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.postgres-and-four-parts"
+    },
+    {
+      "questionKey": "8eh4IdmlV9s+",
+      "version": "8eh4IdmlV9s+",
+      "file": "junior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.bank-two-rules"
+    },
+    {
+      "questionKey": "2axDRUucrG0r",
+      "version": "2axDRUucrG0r",
+      "file": "junior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.event-planner-input"
+    },
+    {
+      "questionKey": "hBZ9cH2OxBuv",
+      "version": "hBZ9cH2OxBuv",
+      "file": "junior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.one-short-email"
+    },
+    {
+      "questionKey": "kJMKm310pUbM",
+      "version": "kJMKm310pUbM",
+      "file": "junior.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.english-or-customer-language"
+    },
+    {
+      "questionKey": "31M7IRQ1oIfF",
+      "version": "31M7IRQ1oIfF",
+      "file": "junior.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.eight-ticket-labels"
+    },
+    {
+      "questionKey": "o5FORTck0Sm6",
+      "version": "o5FORTck0Sm6",
+      "file": "junior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.next-friday"
+    },
+    {
+      "questionKey": "Gg383PPdduB2",
+      "version": "Gg383PPdduB2",
+      "file": "junior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.larger-model-same-gap"
+    },
+    {
+      "questionKey": "NQcnyCm5G4qj",
+      "version": "NQcnyCm5G4qj",
+      "file": "junior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.always-a-examples"
+    },
+    {
+      "questionKey": "MFhWH84haVw/",
+      "version": "MFhWH84haVw/",
+      "file": "junior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.eight-example-invoices"
+    },
+    {
+      "questionKey": "Jh+cZdwQYfR0",
+      "version": "Jh+cZdwQYfR0",
+      "file": "junior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.every-or-main-allergens"
+    },
+    {
+      "questionKey": "FfBdIQ3iKlRp",
+      "version": "FfBdIQ3iKlRp",
+      "file": "junior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.json-or-yaml-settings"
+    },
+    {
+      "questionKey": "uIX4ZyYra+PN",
+      "version": "uIX4ZyYra+PN",
+      "file": "junior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.hotel-prompt-for-headphones"
+    },
+    {
+      "questionKey": "rB9A25tsonbP",
+      "version": "rB9A25tsonbP",
+      "file": "junior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.two-weeks-of-homework"
+    },
+    {
+      "questionKey": "/hsiSHWiczsk",
+      "version": "/hsiSHWiczsk",
+      "file": "junior.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.rounding-twenty-five"
+    },
+    {
+      "questionKey": "tD3OoCneQMIQ",
+      "version": "tD3OoCneQMIQ",
+      "file": "junior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.one-chemistry-question"
+    },
+    {
+      "questionKey": "/FYtd8uD8z8W",
+      "version": "/FYtd8uD8z8W",
+      "file": "junior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.ana-and-ben"
+    },
+    {
+      "questionKey": "ey9Sj3mLL49u",
+      "version": "ey9Sj3mLL49u",
+      "file": "junior.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.office-bot-questions"
+    },
+    {
+      "questionKey": "PTAYZTuIrQwE",
+      "version": "PTAYZTuIrQwE",
+      "file": "junior.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.printer-reset-search"
+    },
+    {
+      "questionKey": "2quh3kPev3NL",
+      "version": "2quh3kPev3NL",
+      "file": "junior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.twenty-step-job"
+    },
+    {
+      "questionKey": "xa7gmC+oWj+9",
+      "version": "xa7gmC+oWj+9",
+      "file": "junior.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.large-to-small-switch"
+    },
+    {
+      "questionKey": "8/FeKQGjC7Y5",
+      "version": "8/FeKQGjC7Y5",
+      "file": "junior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.greeting-after-upgrade"
+    },
+    {
+      "questionKey": "lhW6ei9CyOE2",
+      "version": "lhW6ei9CyOE2",
+      "file": "junior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.two-weeks-of-questions"
+    },
+    {
+      "questionKey": "X8qfg+ufWoxN",
+      "version": "X8qfg+ufWoxN",
+      "file": "junior.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.letter-mixed-with-rules"
+    },
+    {
+      "questionKey": "7uECTRLUijoC",
+      "version": "7uECTRLUijoC",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.travel-bot-85-rules"
+    },
+    {
+      "questionKey": "/Y/xXK2318LN",
+      "version": "/Y/xXK2318LN",
+      "file": "mid.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.markdown-replies"
+    },
+    {
+      "questionKey": "vnGZMu5hTA3s",
+      "version": "vnGZMu5hTA3s",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.clean-refund-questions"
+    },
+    {
+      "questionKey": "rcccZY4XgvrD",
+      "version": "rcccZY4XgvrD",
+      "file": "mid.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.tag-or-label"
+    },
+    {
+      "questionKey": "Qh6CQjkdqgdg",
+      "version": "Qh6CQjkdqgdg",
+      "file": "mid.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.results-that-never-run"
+    },
+    {
+      "questionKey": "6H9lwnUqJrVb",
+      "version": "6H9lwnUqJrVb",
+      "file": "mid.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.five-identical-solutions"
+    },
+    {
+      "questionKey": "Q6R0CKM0Gy/W",
+      "version": "Q6R0CKM0Gy/W",
+      "file": "mid.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.release-agent-longer-job"
+    },
+    {
+      "questionKey": "v1lAReo50zXh",
+      "version": "v1lAReo50zXh",
+      "file": "mid.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.last-ten-steps"
+    },
+    {
+      "questionKey": "SCfjHDPaosv+",
+      "version": "SCfjHDPaosv+",
+      "file": "mid.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.mysql-instead-of-postgres"
+    },
+    {
+      "questionKey": "j2Wyq5dqdomM",
+      "version": "j2Wyq5dqdomM",
+      "file": "mid.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.seven-to-seventy-billion"
+    },
+    {
+      "questionKey": "u2g3DHORL9Ax",
+      "version": "u2g3DHORL9Ax",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.payroll-and-holidays"
+    },
+    {
+      "questionKey": "UJ6scbShnHmp",
+      "version": "UJ6scbShnHmp",
+      "file": "mid.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.misread-lease"
+    },
+    {
+      "questionKey": "YCW6h1VmYB2i",
+      "version": "YCW6h1VmYB2i",
+      "file": "mid.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.forty-run-homework"
+    },
+    {
+      "questionKey": "QPal73Su7fLY",
+      "version": "QPal73Su7fLY",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.travel-refunds"
+    },
+    {
+      "questionKey": "EEBHpstbjRx5",
+      "version": "EEBHpstbjRx5",
+      "file": "mid.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.three-ad-headlines"
+    },
+    {
+      "questionKey": "Ji0YcsWJOII9",
+      "version": "Ji0YcsWJOII9",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.friendlier-ticket-prompt"
+    },
+    {
+      "questionKey": "2L75oh+tcGPx",
+      "version": "2L75oh+tcGPx",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.formal-letters-for-chat"
+    },
+    {
+      "questionKey": "14V06DoFlHCY",
+      "version": "14V06DoFlHCY",
+      "file": "mid.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.role-per-subject"
+    },
+    {
+      "questionKey": "+DjiG3+DITRn",
+      "version": "+DjiG3+DITRn",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.detective-upgrade"
+    },
+    {
+      "questionKey": "x5ltXJWSIjzD",
+      "version": "x5ltXJWSIjzD",
+      "file": "mid.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.order-lookup"
+    },
+    {
+      "questionKey": "0YWdNDz2PitS",
+      "version": "0YWdNDz2PitS",
+      "file": "mid.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.japanese-version"
+    },
+    {
+      "questionKey": "X29cKzkV3xGf",
+      "version": "X29cKzkV3xGf",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.grumpy-innkeeper"
+    },
+    {
+      "questionKey": "A8wc/btPUO0L",
+      "version": "A8wc/btPUO0L",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.smaller-model-same-family"
+    },
+    {
+      "questionKey": "qdf1Dj3a+GhZ",
+      "version": "qdf1Dj3a+GhZ",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.claims-app-two-models"
+    },
+    {
+      "questionKey": "uiMqbK0F14ma",
+      "version": "uiMqbK0F14ma",
+      "file": "mid.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.rounding-half-cents"
+    },
+    {
+      "questionKey": "0dDOZeu6to/D",
+      "version": "0dDOZeu6to/D",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.ungrammatical-winner"
+    },
+    {
+      "questionKey": "2qW/l+Hl4O61",
+      "version": "2qW/l+Hl4O61",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.capitals-fixed-the-dates"
+    },
+    {
+      "questionKey": "CF/V5qbyJuWq",
+      "version": "CF/V5qbyJuWq",
+      "file": "mid.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.refund-period-two-prompts"
+    },
+    {
+      "questionKey": "6sQtakWGLvCn",
+      "version": "6sQtakWGLvCn",
+      "file": "mid.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.vague-code-steps"
+    },
+    {
+      "questionKey": "gJWpO8Z5UIh8",
+      "version": "gJWpO8Z5UIh8",
+      "file": "mid.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.no-examples-yet"
+    },
+    {
+      "questionKey": "Xjg0zobYdrqk",
+      "version": "Xjg0zobYdrqk",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.answer-only-comparison"
+    },
+    {
+      "questionKey": "HMtza+rR3XEf",
+      "version": "HMtza+rR3XEf",
+      "file": "mid.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.vendor-medical-model"
+    },
+    {
+      "questionKey": "5XuII3NHZ3vw",
+      "version": "5XuII3NHZ3vw",
+      "file": "mid.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.orders-in-three-forms"
+    },
+    {
+      "questionKey": "W4id7fxnq3OD",
+      "version": "W4id7fxnq3OD",
+      "file": "mid.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.label-in-xml"
+    },
+    {
+      "questionKey": "bmbRyHKjfOZo",
+      "version": "bmbRyHKjfOZo",
+      "file": "mid.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.complaint-comes-last"
+    },
+    {
+      "questionKey": "g+pQmUT1SGgR",
+      "version": "g+pQmUT1SGgR",
+      "file": "mid.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.one-clause-lowers-score"
+    },
+    {
+      "questionKey": "IikhlOJRE038",
+      "version": "IikhlOJRE038",
+      "file": "mid.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.one-opening-for-thirty-tasks"
+    },
+    {
+      "questionKey": "+0cZrNI8QeMv",
+      "version": "+0cZrNI8QeMv",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.patient-math-teacher"
+    },
+    {
+      "questionKey": "4X5VbxMlaor9",
+      "version": "4X5VbxMlaor9",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.marketing-plans"
+    },
+    {
+      "questionKey": "fnSA7scP7uJb",
+      "version": "fnSA7scP7uJb",
+      "file": "mid.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.believe-or-fail"
+    },
+    {
+      "questionKey": "STKRMK58SbjX",
+      "version": "STKRMK58SbjX",
+      "file": "mid.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.ignore-line-small-model"
+    },
+    {
+      "questionKey": "CpHHFliUDJS1",
+      "version": "CpHHFliUDJS1",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.one-rule-or-six"
+    },
+    {
+      "questionKey": "B236mQBA1Ojn",
+      "version": "B236mQBA1Ojn",
+      "file": "mid.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.twelve-step-chain"
+    },
+    {
+      "questionKey": "2jzpbxsUOVb3",
+      "version": "2jzpbxsUOVb3",
+      "file": "mid.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.shift-planner-too-soon"
+    },
+    {
+      "questionKey": "T4ZsKDe1Wt1r",
+      "version": "T4ZsKDe1Wt1r",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.reread-line-2022"
+    },
+    {
+      "questionKey": "3lPu5B7Ww9PH",
+      "version": "3lPu5B7Ww9PH",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.ticket-search-to-sql"
+    },
+    {
+      "questionKey": "szHUJo3ur+3L",
+      "version": "szHUJo3ur+3L",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.bill-splitting-examples"
+    },
+    {
+      "questionKey": "Ow3lZb0A3Lmv",
+      "version": "Ow3lZb0A3Lmv",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.manual-and-seating"
+    },
+    {
+      "questionKey": "l59Kt9sZmn3+",
+      "version": "l59Kt9sZmn3+",
+      "file": "mid.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.help-desk-trial"
+    },
+    {
+      "questionKey": "N1ObSTSG4Y1B",
+      "version": "N1ObSTSG4Y1B",
+      "file": "mid.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.skip-the-easy-ones"
+    },
+    {
+      "questionKey": "UvFTI2a9Q/sY",
+      "version": "UvFTI2a9Q/sY",
+      "file": "mid.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.booking-bot-sentences"
+    },
+    {
+      "questionKey": "1XbAsLzBaEEc",
+      "version": "1XbAsLzBaEEc",
+      "file": "mid.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.description-writing-bot"
+    },
+    {
+      "questionKey": "/MDRAI/LoQbH",
+      "version": "/MDRAI/LoQbH",
+      "file": "mid.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.overtime-on-small-model"
+    },
+    {
+      "questionKey": "K3ryLZQwj/GC",
+      "version": "K3ryLZQwj/GC",
+      "file": "mid.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.three-part-timer-problem"
+    },
+    {
+      "questionKey": "xIXiQU1hi8Zj",
+      "version": "xIXiQU1hi8Zj",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.twenty-instructions-tested-alone"
+    },
+    {
+      "questionKey": "cJ+P52TK52bp",
+      "version": "cJ+P52TK52bp",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.beginner-help-pages"
+    },
+    {
+      "questionKey": "wGmI4kAAsjcg",
+      "version": "wGmI4kAAsjcg",
+      "file": "mid.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.history-tutor"
+    },
+    {
+      "questionKey": "uIKJEjBOEimI",
+      "version": "uIKJEjBOEimI",
+      "file": "mid.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.training-patients"
+    },
+    {
+      "questionKey": "oxh2+E+ruTWB",
+      "version": "oxh2+E+ruTWB",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.coaching-goal-reminder"
+    },
+    {
+      "questionKey": "/x2SNkA8W3KT",
+      "version": "/x2SNkA8W3KT",
+      "file": "mid.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.eighty-ticket-summaries"
+    },
+    {
+      "questionKey": "0zn9+5q9XsJo",
+      "version": "0zn9+5q9XsJo",
+      "file": "mid.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.part-time-parent"
+    },
+    {
+      "questionKey": "Gi5DNGR8Jdgm",
+      "version": "Gi5DNGR8Jdgm",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.plain-version-for-reasoning-model"
+    },
+    {
+      "questionKey": "aORDrVmglqIH",
+      "version": "aORDrVmglqIH",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.invoice-number-prompts"
+    },
+    {
+      "questionKey": "C8BwgnGJtdCG",
+      "version": "C8BwgnGJtdCG",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.soft-prompt-text-api"
+    },
+    {
+      "questionKey": "AuaMx+NWzn/v",
+      "version": "AuaMx+NWzn/v",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.face-matching"
+    },
+    {
+      "questionKey": "qOTDsNl0w5Q0",
+      "version": "qOTDsNl0w5Q0",
+      "file": "mid.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.honest-examples"
+    },
+    {
+      "questionKey": "CnVtTfzjMK3m",
+      "version": "CnVtTfzjMK3m",
+      "file": "mid.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.empty-search"
+    },
+    {
+      "questionKey": "hluwbGEGEDQp",
+      "version": "hluwbGEGEDQp",
+      "file": "mid.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.five-thousand-contracts"
+    },
+    {
+      "questionKey": "rbPUfGbj+3nM",
+      "version": "rbPUfGbj+3nM",
+      "file": "mid.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.polished-coding-task"
+    },
+    {
+      "questionKey": "lHwt/s7NQ1eV",
+      "version": "lHwt/s7NQ1eV",
+      "file": "mid.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.model-cannot-sort"
+    },
+    {
+      "questionKey": "tTUxAIKYpsrB",
+      "version": "tTUxAIKYpsrB",
+      "file": "mid.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.acme-option-a"
+    },
+    {
+      "questionKey": "9mmdVpRfss45",
+      "version": "9mmdVpRfss45",
+      "file": "mid.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.picker-moves-to-larger-model"
+    },
+    {
+      "questionKey": "z8vLEBV0JlQl",
+      "version": "z8vLEBV0JlQl",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.thousand-photos-open-model"
+    },
+    {
+      "questionKey": "Xnjw69NXLfr3",
+      "version": "Xnjw69NXLfr3",
+      "file": "mid.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.ten-minute-form"
+    },
+    {
+      "questionKey": "25my02p7xd0M",
+      "version": "25my02p7xd0M",
+      "file": "mid.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.slow-page"
+    },
+    {
+      "questionKey": "okBENfRn6RK5",
+      "version": "okBENfRn6RK5",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.spring-and-autumn-tests"
+    },
+    {
+      "questionKey": "qddqzqohZ2Xu",
+      "version": "qddqzqohZ2Xu",
+      "file": "mid.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.dietitian-detail"
+    },
+    {
+      "questionKey": "7PrH/OGcg3M9",
+      "version": "7PrH/OGcg3M9",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.curl-rule-added-late"
+    },
+    {
+      "questionKey": "0QQRPPG2FaWe",
+      "version": "0QQRPPG2FaWe",
+      "file": "mid.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.party-to-outage"
+    },
+    {
+      "questionKey": "RHxr9N3LHNAs",
+      "version": "RHxr9N3LHNAs",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.tenth-question-alone"
+    },
+    {
+      "questionKey": "lX+A2f9heq30",
+      "version": "lX+A2f9heq30",
+      "file": "mid.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.hostile-or-teasing"
+    },
+    {
+      "questionKey": "71uiX1NTLjWS",
+      "version": "71uiX1NTLjWS",
+      "file": "mid.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.bayes-advice-deliveries"
+    },
+    {
+      "questionKey": "js7RW9gqcvlW",
+      "version": "js7RW9gqcvlW",
+      "file": "mid.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.twelve-rule-schedule"
+    },
+    {
+      "questionKey": "PuSTBSCmYfuG",
+      "version": "PuSTBSCmYfuG",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.schedule-from-code"
+    },
+    {
+      "questionKey": "hzGN4+xZ4jUI",
+      "version": "hzGN4+xZ4jUI",
+      "file": "mid.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.two-problems-five-runs"
+    },
+    {
+      "questionKey": "pBVlMfIwdVwI",
+      "version": "pBVlMfIwdVwI",
+      "file": "mid.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.triage-to-be-safe"
+    },
+    {
+      "questionKey": "gEkIuWWNKTNT",
+      "version": "gEkIuWWNKTNT",
+      "file": "mid.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.eight-messy-requests"
+    },
+    {
+      "questionKey": "9XxfS65+0yRl",
+      "version": "9XxfS65+0yRl",
+      "file": "mid.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.four-names-for-an-invoice"
+    },
+    {
+      "questionKey": "oJwx8H9vWRpO",
+      "version": "oJwx8H9vWRpO",
+      "file": "mid.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.addresses-moved-not-removed"
+    },
+    {
+      "questionKey": "k9AM4hZmDmba",
+      "version": "k9AM4hZmDmba",
+      "file": "mid.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.query-without-order"
+    },
+    {
+      "questionKey": "39rNiB9k9uln",
+      "version": "39rNiB9k9uln",
+      "file": "mid.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.french-without-examples"
+    },
+    {
+      "questionKey": "d5ls/tETBrlC",
+      "version": "d5ls/tETBrlC",
+      "file": "mid.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.philosophy-app"
+    },
+    {
+      "questionKey": "pvTWphsaB3Mc",
+      "version": "pvTWphsaB3Mc",
+      "file": "mid.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.layoff-story"
+    },
+    {
+      "questionKey": "wpdq+qlYFy8N",
+      "version": "wpdq+qlYFy8N",
+      "file": "mid.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.ruined-to-excited"
+    },
+    {
+      "questionKey": "CprFTNH4Vh8g",
+      "version": "CprFTNH4Vh8g",
+      "file": "mid.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.three-models-at-98"
+    },
+    {
+      "questionKey": "5zL1UXipGOaK",
+      "version": "5zL1UXipGOaK",
+      "file": "mid.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.fifty-test-files"
+    },
+    {
+      "questionKey": "9dnv7pO5/bvK",
+      "version": "9dnv7pO5/bvK",
+      "file": "mid.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.airline-two-slips"
+    },
+    {
+      "questionKey": "nyjUvUOc0DDF",
+      "version": "nyjUvUOc0DDF",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.contract-model-vendor"
+    },
+    {
+      "questionKey": "3w7jBwjbsq5a",
+      "version": "3w7jBwjbsq5a",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.small-frozen-model"
+    },
+    {
+      "questionKey": "LksWRGJ7CLP8",
+      "version": "LksWRGJ7CLP8",
+      "file": "mid.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.untested-backup-model"
+    },
+    {
+      "questionKey": "bQ/ukaOzoI//",
+      "version": "bQ/ukaOzoI//",
+      "file": "senior.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.two-point-lead"
+    },
+    {
+      "questionKey": "YaRXTlRPnH4Z",
+      "version": "YaRXTlRPnH4Z",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.summary-word-overlap"
+    },
+    {
+      "questionKey": "Hf8F7i0IQV8C",
+      "version": "Hf8F7i0IQV8C",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.urgent-messages-accuracy"
+    },
+    {
+      "questionKey": "W2gQac/U9mPT",
+      "version": "W2gQac/U9mPT",
+      "file": "senior.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.optimizer-misses-end-date"
+    },
+    {
+      "questionKey": "dPfoeBuF4sso",
+      "version": "dPfoeBuF4sso",
+      "file": "senior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.leaked-exam-answers"
+    },
+    {
+      "questionKey": "eAtlyCvigkyz",
+      "version": "eAtlyCvigkyz",
+      "file": "senior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.first-line-only"
+    },
+    {
+      "questionKey": "80r1+a0FVTmJ",
+      "version": "80r1+a0FVTmJ",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.examples-versus-own-working"
+    },
+    {
+      "questionKey": "Bdr4f+5wzg8v",
+      "version": "Bdr4f+5wzg8v",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.leo-from-porto"
+    },
+    {
+      "questionKey": "G9AJzJY1+rIe",
+      "version": "G9AJzJY1+rIe",
+      "file": "senior.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.four-pasted-copies"
+    },
+    {
+      "questionKey": "50FbJHRSIf1b",
+      "version": "50FbJHRSIf1b",
+      "file": "senior.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.lines-after-a-year"
+    },
+    {
+      "questionKey": "ZBvH0oZEMCKf",
+      "version": "ZBvH0oZEMCKf",
+      "file": "senior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.four-prompts-one-line"
+    },
+    {
+      "questionKey": "wLIBlAZmZyoA",
+      "version": "wLIBlAZmZyoA",
+      "file": "senior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.one-training-run"
+    },
+    {
+      "questionKey": "aaad/iqaxdFn",
+      "version": "aaad/iqaxdFn",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.odd-answers-only"
+    },
+    {
+      "questionKey": "/nMZG7Z0DUu7",
+      "version": "/nMZG7Z0DUu7",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.finished-commercial-product"
+    },
+    {
+      "questionKey": "HCyduvYWuDfS",
+      "version": "HCyduvYWuDfS",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.shuffled-a-b-test"
+    },
+    {
+      "questionKey": "ajPGWEZbo9TD",
+      "version": "ajPGWEZbo9TD",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.thousand-example-tagger"
+    },
+    {
+      "questionKey": "Pqz23oeuOkUj",
+      "version": "Pqz23oeuOkUj",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.straight-line-to-twenty"
+    },
+    {
+      "questionKey": "JuuRGgH8VUoN",
+      "version": "JuuRGgH8VUoN",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.internal-call-codes"
+    },
+    {
+      "questionKey": "neScWhQA8evm",
+      "version": "neScWhQA8evm",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.nine-changed-replies"
+    },
+    {
+      "questionKey": "64X1CMdpYRhs",
+      "version": "64X1CMdpYRhs",
+      "file": "senior.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.hotel-replies-and-types"
+    },
+    {
+      "questionKey": "CQPjeDmii+oN",
+      "version": "CQPjeDmii+oN",
+      "file": "senior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.hospital-assistant"
+    },
+    {
+      "questionKey": "alghthhxQBXv",
+      "version": "alghthhxQBXv",
+      "file": "senior.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.same-length-different-distance"
+    },
+    {
+      "questionKey": "DSKtx824ZckD",
+      "version": "DSKtx824ZckD",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.phone-number-monitor"
+    },
+    {
+      "questionKey": "rQVMeMCqPsF6",
+      "version": "rQVMeMCqPsF6",
+      "file": "senior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.cancelled-hotel"
+    },
+    {
+      "questionKey": "c8OlwDbj9kXR",
+      "version": "c8OlwDbj9kXR",
+      "file": "senior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.invoice-four-parts"
+    },
+    {
+      "questionKey": "O5BhLY7JygGF",
+      "version": "O5BhLY7JygGF",
+      "file": "senior.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.reverse-handoff"
+    },
+    {
+      "questionKey": "ghCEDzVCf8s4",
+      "version": "ghCEDzVCf8s4",
+      "file": "senior.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.ninth-ticket-label"
+    },
+    {
+      "questionKey": "vsfZpj/jTQxL",
+      "version": "vsfZpj/jTQxL",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.invoice-or-forecast"
+    },
+    {
+      "questionKey": "yeqHm4Fw6H6a",
+      "version": "yeqHm4Fw6H6a",
+      "file": "senior.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.neat-or-messy-traces"
+    },
+    {
+      "questionKey": "WKjsptN2tAz1",
+      "version": "WKjsptN2tAz1",
+      "file": "senior.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.fields-in-the-thinking"
+    },
+    {
+      "questionKey": "U2CUv2BcDc6B",
+      "version": "U2CUv2BcDc6B",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.night-shift-solver"
+    },
+    {
+      "questionKey": "a9+seC+7XViv",
+      "version": "a9+seC+7XViv",
+      "file": "senior.ts",
+      "objectiveId": "prompting.no-format-fits-every-model",
+      "scenarioId": "prompting.no-format-fits-every-model.structure-does-not-help-note"
+    },
+    {
+      "questionKey": "xGwGH9TixNrd",
+      "version": "xGwGH9TixNrd",
+      "file": "senior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.one-plus-one-point"
+    },
+    {
+      "questionKey": "AFyuHhsnFEGj",
+      "version": "AFyuHhsnFEGj",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.tuned-model-new-template"
+    },
+    {
+      "questionKey": "BkI8WQEnyulk",
+      "version": "BkI8WQEnyulk",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.two-thousand-images-move"
+    },
+    {
+      "questionKey": "+MOIOQ4rF1ij",
+      "version": "+MOIOQ4rF1ij",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.twenty-four-orders"
+    },
+    {
+      "questionKey": "lNIa0DOmY6H/",
+      "version": "lNIa0DOmY6H/",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.four-translation-scores"
+    },
+    {
+      "questionKey": "cZSR2qgb0T0D",
+      "version": "cZSR2qgb0T0D",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.made-up-customers"
+    },
+    {
+      "questionKey": "8K4jlEc5LyV2",
+      "version": "8K4jlEc5LyV2",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.nurses-and-pilots"
+    },
+    {
+      "questionKey": "N1jfuEYfmjaY",
+      "version": "N1jfuEYfmjaY",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.forty-roles"
+    },
+    {
+      "questionKey": "PtcUIcFtLYD/",
+      "version": "PtcUIcFtLYD/",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.nightly-order-number"
+    },
+    {
+      "questionKey": "tNujDk6TpeXK",
+      "version": "tNujDk6TpeXK",
+      "file": "senior.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.nine-version-bumps"
+    },
+    {
+      "questionKey": "oa3NfBBYnaN6",
+      "version": "oa3NfBBYnaN6",
+      "file": "senior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.dashboard-counts-strays"
+    },
+    {
+      "questionKey": "xhKCfQhLim2k",
+      "version": "xhKCfQhLim2k",
+      "file": "senior.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.sixty-combinations"
+    },
+    {
+      "questionKey": "yC2TSLrxfMez",
+      "version": "yC2TSLrxfMez",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.icelandic-without-data"
+    },
+    {
+      "questionKey": "tQTSEco+T6xK",
+      "version": "tQTSEco+T6xK",
+      "file": "senior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.missing-imports-after-upgrade"
+    },
+    {
+      "questionKey": "DZQ40YV22PVL",
+      "version": "DZQ40YV22PVL",
+      "file": "senior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.forty-admissions"
+    },
+    {
+      "questionKey": "Ko/nA2Mys5vt",
+      "version": "Ko/nA2Mys5vt",
+      "file": "senior.ts",
+      "objectiveId": "prompting.match-steps-to-task",
+      "scenarioId": "prompting.match-steps-to-task.mixed-request-trial"
+    },
+    {
+      "questionKey": "hkYo2iCSjPG7",
+      "version": "hkYo2iCSjPG7",
+      "file": "senior.ts",
+      "objectiveId": "prompting.pay-for-runs-that-can-change-the-vote",
+      "scenarioId": "prompting.pay-for-runs-that-can-change-the-vote.parallel-or-in-rounds"
+    },
+    {
+      "questionKey": "gsLl6knN/Sl2",
+      "version": "gsLl6knN/Sl2",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.doses-that-change"
+    },
+    {
+      "questionKey": "CJ6rqsw17GYV",
+      "version": "CJ6rqsw17GYV",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.works-however-phrased"
+    },
+    {
+      "questionKey": "rZDVKB/218D1",
+      "version": "rZDVKB/218D1",
+      "file": "senior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.two-hundred-candidates"
+    },
+    {
+      "questionKey": "sODw1GujF6wV",
+      "version": "sODw1GujF6wV",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.eight-tax-examples"
+    },
+    {
+      "questionKey": "Sx2rpS76DBMa",
+      "version": "Sx2rpS76DBMa",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.fifty-bugs-from-last-week"
+    },
+    {
+      "questionKey": "zP8x2Riy8Trl",
+      "version": "zP8x2Riy8Trl",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.ninety-page-case-file"
+    },
+    {
+      "questionKey": "1lGxea8m1Ddi",
+      "version": "1lGxea8m1Ddi",
+      "file": "senior.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.three-model-service"
+    },
+    {
+      "questionKey": "Ox0ddgRugH7e",
+      "version": "Ox0ddgRugH7e",
+      "file": "senior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.accident-then-promotion"
+    },
+    {
+      "questionKey": "LfKLcewfTjQp",
+      "version": "LfKLcewfTjQp",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.pharmacist-claims"
+    },
+    {
+      "questionKey": "eAcBlNUFAuZ9",
+      "version": "eAcBlNUFAuZ9",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.form-assistant-upgrade"
+    },
+    {
+      "questionKey": "5cv+KaoAir1i",
+      "version": "5cv+KaoAir1i",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.legal-bot-average"
+    },
+    {
+      "questionKey": "s6zwmGQ+W69T",
+      "version": "s6zwmGQ+W69T",
+      "file": "senior.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.eight-features-minus-four"
+    },
+    {
+      "questionKey": "DOdVQ0a+msxr",
+      "version": "DOdVQ0a+msxr",
+      "file": "senior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.ten-task-average"
+    },
+    {
+      "questionKey": "+zStnuQzNoZv",
+      "version": "+zStnuQzNoZv",
+      "file": "senior.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.matching-words-score"
+    },
+    {
+      "questionKey": "YeFE8uXSbU3h",
+      "version": "YeFE8uXSbU3h",
+      "file": "senior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.worst-case-from-totals"
+    },
+    {
+      "questionKey": "A2qUVvUC8Yj1",
+      "version": "A2qUVvUC8Yj1",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.four-boxes-fifteen-boxes"
+    },
+    {
+      "questionKey": "May4Ed9iL2Z8",
+      "version": "May4Ed9iL2Z8",
+      "file": "senior.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.offline-editor"
+    },
+    {
+      "questionKey": "7VmtahevO8YP",
+      "version": "7VmtahevO8YP",
+      "file": "senior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.ban-on-urgent"
+    },
+    {
+      "questionKey": "UhlZ0ejR52ye",
+      "version": "UhlZ0ejR52ye",
+      "file": "senior.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.version-seven"
+    },
+    {
+      "questionKey": "KT/qbWGwJLrf",
+      "version": "KT/qbWGwJLrf",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.approve-reject-nightly"
+    },
+    {
+      "questionKey": "3/1sqK+MHxga",
+      "version": "3/1sqK+MHxga",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.thirty-approved-answers"
+    },
+    {
+      "questionKey": "UdfPm/D4C+OB",
+      "version": "UdfPm/D4C+OB",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.four-wins-the-sweep"
+    },
+    {
+      "questionKey": "7HW6vPQo6+As",
+      "version": "7HW6vPQo6+As",
+      "file": "senior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.opening-on-base-and-tuned"
+    },
+    {
+      "questionKey": "Y8nXoVQG0YJa",
+      "version": "Y8nXoVQG0YJa",
+      "file": "senior.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.five-wordings-one-example"
+    },
+    {
+      "questionKey": "w/pHzx5LrrlC",
+      "version": "w/pHzx5LrrlC",
+      "file": "senior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.flashcards-or-pitches"
+    },
+    {
+      "questionKey": "bAFoUILGx3be",
+      "version": "bAFoUILGx3be",
+      "file": "senior.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.accountant-everywhere"
+    },
+    {
+      "questionKey": "Mit6ZYb4jQc3",
+      "version": "Mit6ZYb4jQc3",
+      "file": "senior.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.role-picker"
+    },
+    {
+      "questionKey": "+3USzuY1vO3+",
+      "version": "+3USzuY1vO3+",
+      "file": "senior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.checkout-deadline"
+    },
+    {
+      "questionKey": "W8ZPjLGdizDK",
+      "version": "W8ZPjLGdizDK",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.rome-to-lisbon"
+    },
+    {
+      "questionKey": "+cy6DelGBU/9",
+      "version": "+cy6DelGBU/9",
+      "file": "senior.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.search-after-data-model"
+    },
+    {
+      "questionKey": "JcQmsGrPhueT",
+      "version": "JcQmsGrPhueT",
+      "file": "senior.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.three-hundred-help-articles"
+    },
+    {
+      "questionKey": "fOPT5LLlRAMT",
+      "version": "fOPT5LLlRAMT",
+      "file": "senior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.examples-help-one-family"
+    },
+    {
+      "questionKey": "4Gbmuk+2jFQq",
+      "version": "4Gbmuk+2jFQq",
+      "file": "senior.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.two-weeks-or-an-afternoon"
+    },
+    {
+      "questionKey": "IJdrzqP39H92",
+      "version": "IJdrzqP39H92",
+      "file": "senior.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.weakened-tests"
+    },
+    {
+      "questionKey": "DVtELrQs8bo/",
+      "version": "DVtELrQs8bo/",
+      "file": "senior.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.rename-or-calculate"
+    },
+    {
+      "questionKey": "9X3bvS951yIz",
+      "version": "9X3bvS951yIz",
+      "file": "senior.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.accept-or-reject"
+    },
+    {
+      "questionKey": "Ip0fyFshr/oM",
+      "version": "Ip0fyFshr/oM",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.tutor-same-option"
+    },
+    {
+      "questionKey": "z52WxuzPG901",
+      "version": "z52WxuzPG901",
+      "file": "senior.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.one-fixed-photo-question"
+    },
+    {
+      "questionKey": "FVu+eYRx3RSo",
+      "version": "FVu+eYRx3RSo",
+      "file": "senior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.tax-code-certainty"
+    },
+    {
+      "questionKey": "Tcmc5bT1zh0w",
+      "version": "Tcmc5bT1zh0w",
+      "file": "senior.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.script-or-model-to-json"
+    },
+    {
+      "questionKey": "y8Ww9UEl+gUD",
+      "version": "y8Ww9UEl+gUD",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.ninety-seven-per-rule"
+    },
+    {
+      "questionKey": "RzsNKlwgyFWF",
+      "version": "RzsNKlwgyFWF",
+      "file": "senior.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.scrambled-news-labels"
+    },
+    {
+      "questionKey": "5v5kkErjKmTq",
+      "version": "5v5kkErjKmTq",
+      "file": "senior.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.two-models-one-wrong-fix"
+    },
+    {
+      "questionKey": "iz9wQREZdiQu",
+      "version": "iz9wQREZdiQu",
+      "file": "senior.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.approved-by-the-board"
+    },
+    {
+      "questionKey": "EJKJYXMXD9Cv",
+      "version": "EJKJYXMXD9Cv",
+      "file": "senior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.ticket-rewriter"
+    },
+    {
+      "questionKey": "vSAkrhyfUAWI",
+      "version": "vSAkrhyfUAWI",
+      "file": "senior.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.hopeless-line"
+    },
+    {
+      "questionKey": "lqzcaeu+Rx3G",
+      "version": "lqzcaeu+Rx3G",
+      "file": "senior.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.seven-rules-three-in-code"
+    },
+    {
+      "questionKey": "tMsepMyoMFAv",
+      "version": "tMsepMyoMFAv",
+      "file": "senior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.planner-critic-retry"
+    },
+    {
+      "questionKey": "Y3PB0y/zwF8Z",
+      "version": "Y3PB0y/zwF8Z",
+      "file": "senior.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.odd-call-rates"
+    },
+    {
+      "questionKey": "T7+pR11d2S5t",
+      "version": "T7+pR11d2S5t",
+      "file": "senior.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.lead-changes-hands"
+    },
+    {
+      "questionKey": "wshFhHe8B3oy",
+      "version": "wshFhHe8B3oy",
+      "file": "senior.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.small-input-output-check"
+    },
+    {
+      "questionKey": "xwie/zk48uYf",
+      "version": "xwie/zk48uYf",
+      "file": "staff.ts",
+      "objectiveId": "prompting.upgrade-changes-cases",
+      "scenarioId": "prompting.upgrade-changes-cases.finnish-invoices"
+    },
+    {
+      "questionKey": "CwUPBZ+2UWnA",
+      "version": "CwUPBZ+2UWnA",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.rule-for-25-teams"
+    },
+    {
+      "questionKey": "g3H29QVEX3ng",
+      "version": "g3H29QVEX3ng",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.comparison-a-year-old"
+    },
+    {
+      "questionKey": "heXE0hdOQw9w",
+      "version": "heXE0hdOQw9w",
+      "file": "staff.ts",
+      "objectiveId": "prompting.look-after-prompts-and-code",
+      "scenarioId": "prompting.look-after-prompts-and-code.agent-after-six-months"
+    },
+    {
+      "questionKey": "7F8xpSA4weTU",
+      "version": "7F8xpSA4weTU",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.search-or-contract-checker"
+    },
+    {
+      "questionKey": "q4g2ZxoYpPxY",
+      "version": "q4g2ZxoYpPxY",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.three-year-old-prompt"
+    },
+    {
+      "questionKey": "vf3NPGOnFq8o",
+      "version": "vf3NPGOnFq8o",
+      "file": "staff.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.approve-every-call"
+    },
+    {
+      "questionKey": "aVx7nSEdAohb",
+      "version": "aVx7nSEdAohb",
+      "file": "staff.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.quarterly-model-ranking"
+    },
+    {
+      "questionKey": "q+IsaYEeWemg",
+      "version": "q+IsaYEeWemg",
+      "file": "staff.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.messy-chats-removed"
+    },
+    {
+      "questionKey": "e1+/fiO86v4U",
+      "version": "e1+/fiO86v4U",
+      "file": "staff.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.hour-long-runs"
+    },
+    {
+      "questionKey": "srWjFOBeyA0L",
+      "version": "srWjFOBeyA0L",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.shared-planning-prompt"
+    },
+    {
+      "questionKey": "ccKmK2S5Wlv/",
+      "version": "ccKmK2S5Wlv/",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.straight-line-roadmap"
+    },
+    {
+      "questionKey": "9eCOcpY0RXo4",
+      "version": "9eCOcpY0RXo4",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.names-in-stored-thinking"
+    },
+    {
+      "questionKey": "9HG0DhuvXY2j",
+      "version": "9HG0DhuvXY2j",
+      "file": "staff.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.claims-to-contracts"
+    },
+    {
+      "questionKey": "Bi+5RM1UCHPT",
+      "version": "Bi+5RM1UCHPT",
+      "file": "staff.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.six-month-training-method"
+    },
+    {
+      "questionKey": "tPcT1ZAsrqAw",
+      "version": "tPcT1ZAsrqAw",
+      "file": "staff.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.one-test-for-all-features"
+    },
+    {
+      "questionKey": "BtBOXOZUk3rk",
+      "version": "BtBOXOZUk3rk",
+      "file": "staff.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.refund-limit-in-march"
+    },
+    {
+      "questionKey": "+EjvF5Gbgjyo",
+      "version": "+EjvF5Gbgjyo",
+      "file": "staff.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.rating-of-ninety"
+    },
+    {
+      "questionKey": "w9WxLgFzTZuc",
+      "version": "w9WxLgFzTZuc",
+      "file": "staff.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.example-service-after-upgrades"
+    },
+    {
+      "questionKey": "5UN6wFeUdKC+",
+      "version": "5UN6wFeUdKC+",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.reviews-or-risk-codes"
+    },
+    {
+      "questionKey": "J9AgNmmjWbre",
+      "version": "J9AgNmmjWbre",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.nightly-product-job"
+    },
+    {
+      "questionKey": "ugC3H2xYU0p6",
+      "version": "ugC3H2xYU0p6",
+      "file": "staff.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.four-teams-null-or-empty"
+    },
+    {
+      "questionKey": "jDPVMY6xFWpj",
+      "version": "jDPVMY6xFWpj",
+      "file": "staff.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.sponsor-form"
+    },
+    {
+      "questionKey": "2BPmrSJ+N3v4",
+      "version": "2BPmrSJ+N3v4",
+      "file": "staff.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.two-downsizings"
+    },
+    {
+      "questionKey": "ZnrzTOwtpZwf",
+      "version": "ZnrzTOwtpZwf",
+      "file": "staff.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.two-launches"
+    },
+    {
+      "questionKey": "GkefNNyxwI3x",
+      "version": "GkefNNyxwI3x",
+      "file": "staff.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.fourteen-alarms"
+    },
+    {
+      "questionKey": "PJlZ1bDWOvnz",
+      "version": "PJlZ1bDWOvnz",
+      "file": "staff.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.sounds-wrong-reports"
+    },
+    {
+      "questionKey": "0/pRDBIR4wtX",
+      "version": "0/pRDBIR4wtX",
+      "file": "staff.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.months-of-ranking-work"
+    },
+    {
+      "questionKey": "A+DupcXfUH5B",
+      "version": "A+DupcXfUH5B",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.penalty-for-flags"
+    },
+    {
+      "questionKey": "r1pGFEVAOyYQ",
+      "version": "r1pGFEVAOyYQ",
+      "file": "staff.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.credit-model-swap"
+    },
+    {
+      "questionKey": "3GJ4Ab+SIXc0",
+      "version": "3GJ4Ab+SIXc0",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.steps-become-optional"
+    },
+    {
+      "questionKey": "t2PXPaJcqCbm",
+      "version": "t2PXPaJcqCbm",
+      "file": "staff.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.eighty-eight-or-seventy-nine"
+    },
+    {
+      "questionKey": "ndt4ixLIsONM",
+      "version": "ndt4ixLIsONM",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-the-score-counts",
+      "scenarioId": "prompting.know-what-the-score-counts.fragility-dashboard"
+    },
+    {
+      "questionKey": "DYz6CfMeLlnK",
+      "version": "DYz6CfMeLlnK",
+      "file": "staff.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.two-hundred-thousand-picks"
+    },
+    {
+      "questionKey": "vFFd/uRPftEX",
+      "version": "vFFd/uRPftEX",
+      "file": "staff.ts",
+      "objectiveId": "prompting.keep-only-what-the-task-needs",
+      "scenarioId": "prompting.keep-only-what-the-task-needs.shortening-for-all-products"
+    },
+    {
+      "questionKey": "OBCmbPkrl07d",
+      "version": "OBCmbPkrl07d",
+      "file": "staff.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.company-wide-intent-form"
+    },
+    {
+      "questionKey": "H882le1nQziS",
+      "version": "H882le1nQziS",
+      "file": "staff.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.twelve-teams-one-prompt"
+    },
+    {
+      "questionKey": "qGbhwoVq9gSQ",
+      "version": "qGbhwoVq9gSQ",
+      "file": "staff.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.debt-collector-edit"
+    },
+    {
+      "questionKey": "400Z/8MyVEbk",
+      "version": "400Z/8MyVEbk",
+      "file": "staff.ts",
+      "objectiveId": "prompting.pressure-adds-no-quality",
+      "scenarioId": "prompting.pressure-adds-no-quality.wiki-of-tricks"
+    },
+    {
+      "questionKey": "tbHTx0AvHCEM",
+      "version": "tbHTx0AvHCEM",
+      "file": "staff.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.sixty-tools"
+    },
+    {
+      "questionKey": "zFOAm+vokcoh",
+      "version": "zFOAm+vokcoh",
+      "file": "staff.ts",
+      "objectiveId": "prompting.test-real-conversations",
+      "scenarioId": "prompting.test-real-conversations.every-chat-gets-an-eight"
+    },
+    {
+      "questionKey": "XhGbYXhPekBV",
+      "version": "XhGbYXhPekBV",
+      "file": "staff.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.first-ten-calls-only"
+    },
+    {
+      "questionKey": "PNO7nvnGt+Ff",
+      "version": "PNO7nvnGt+Ff",
+      "file": "staff.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.shared-rewriting-step"
+    },
+    {
+      "questionKey": "Zv3YPQcVUDYP",
+      "version": "Zv3YPQcVUDYP",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.yearly-medical-training"
+    },
+    {
+      "questionKey": "1iWtqPCQxXx+",
+      "version": "1iWtqPCQxXx+",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.forty-changing-examples"
+    },
+    {
+      "questionKey": "9T9i0c7cvn6G",
+      "version": "9T9i0c7cvn6G",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.drop-the-voting"
+    },
+    {
+      "questionKey": "O0cUjfUk4lya",
+      "version": "O0cUjfUk4lya",
+      "file": "staff.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.yearly-upgrades"
+    },
+    {
+      "questionKey": "5yHrPYPkkhr1",
+      "version": "5yHrPYPkkhr1",
+      "file": "staff.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.sixty-shared-prompts"
+    },
+    {
+      "questionKey": "JlGf4/htRR9W",
+      "version": "JlGf4/htRR9W",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-carries-the-answer",
+      "scenarioId": "prompting.know-what-carries-the-answer.ten-linked-sums"
+    },
+    {
+      "questionKey": "5U8jUPJX6TVs",
+      "version": "5U8jUPJX6TVs",
+      "file": "staff.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.forty-photo-teams"
+    },
+    {
+      "questionKey": "tsLjl4/6leSq",
+      "version": "tsLjl4/6leSq",
+      "file": "staff.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.house-style-library"
+    },
+    {
+      "questionKey": "dRr9j9fRPlOc",
+      "version": "dRr9j9fRPlOc",
+      "file": "staff.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.fifty-saved-questions"
+    },
+    {
+      "questionKey": "0OkfWSwSXEIr",
+      "version": "0OkfWSwSXEIr",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.claims-for-three-years"
+    },
+    {
+      "questionKey": "6mmKSUDvm4vE",
+      "version": "6mmKSUDvm4vE",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.green-needs-a-second-look"
+    },
+    {
+      "questionKey": "bIhK14+a3uTE",
+      "version": "bIhK14+a3uTE",
+      "file": "staff.ts",
+      "objectiveId": "prompting.know-what-an-example-gives",
+      "scenarioId": "prompting.know-what-an-example-gives.three-examples-since-2021"
+    },
+    {
+      "questionKey": "KL3xFAtQide3",
+      "version": "KL3xFAtQide3",
+      "file": "staff.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.professor-line"
+    },
+    {
+      "questionKey": "iAbyz9QOlOVs",
+      "version": "iAbyz9QOlOVs",
+      "file": "staff.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.shopper-panel"
+    },
+    {
+      "questionKey": "VTOOXisuQBzR",
+      "version": "VTOOXisuQBzR",
+      "file": "staff.ts",
+      "objectiveId": "prompting.emotion-and-belief-cues",
+      "scenarioId": "prompting.emotion-and-belief-cues.untested-guide-rule"
+    },
+    {
+      "questionKey": "q8EGnFsCyMSa",
+      "version": "q8EGnFsCyMSa",
+      "file": "staff.ts",
+      "objectiveId": "prompting.long-runs-lose-reliability",
+      "scenarioId": "prompting.long-runs-lose-reliability.longer-jobs-every-year"
+    },
+    {
+      "questionKey": "ryYjCvt/6FrI",
+      "version": "ryYjCvt/6FrI",
+      "file": "staff.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.router-ratings"
+    },
+    {
+      "questionKey": "eQox+rzpqd3k",
+      "version": "eQox+rzpqd3k",
+      "file": "staff.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.ten-errors-one-source"
+    },
+    {
+      "questionKey": "uiATeDqgwKdX",
+      "version": "uiATeDqgwKdX",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.tool-writes-the-prompts"
+    },
+    {
+      "questionKey": "LSeVG3IaFoz3",
+      "version": "LSeVG3IaFoz3",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.five-star-library"
+    },
+    {
+      "questionKey": "ufD+3lghnyOr",
+      "version": "ufD+3lghnyOr",
+      "file": "staff.ts",
+      "objectiveId": "prompting.say-what-you-need",
+      "scenarioId": "prompting.say-what-you-need.notes-after-a-switch"
+    },
+    {
+      "questionKey": "g2Ubyq28H3Ex",
+      "version": "g2Ubyq28H3Ex",
+      "file": "staff.ts",
+      "objectiveId": "prompting.check-what-the-model-already-does",
+      "scenarioId": "prompting.check-what-the-model-already-does.roadmap-trigger"
+    },
+    {
+      "questionKey": "pK6ZbjvxeM2F",
+      "version": "pK6ZbjvxeM2F",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.users-and-training-share-text"
+    },
+    {
+      "questionKey": "uplHPsolCYDO",
+      "version": "uplHPsolCYDO",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.pilot-with-easy-tickets"
+    },
+    {
+      "questionKey": "V9yubemQoSNw",
+      "version": "V9yubemQoSNw",
+      "file": "staff.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.four-percent-overall"
+    },
+    {
+      "questionKey": "KpnxgNfGLS3k",
+      "version": "KpnxgNfGLS3k",
+      "file": "staff.ts",
+      "objectiveId": "prompting.wording-is-part-of-the-input",
+      "scenarioId": "prompting.wording-is-part-of-the-input.tidying-libraries"
+    },
+    {
+      "questionKey": "7eUlm+pm58/6",
+      "version": "7eUlm+pm58/6",
+      "file": "staff.ts",
+      "objectiveId": "prompting.compare-over-several-prompts",
+      "scenarioId": "prompting.compare-over-several-prompts.contract-score-ninety"
+    },
+    {
+      "questionKey": "b0mWsFOkNEc3",
+      "version": "b0mWsFOkNEc3",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.four-release-steps"
+    },
+    {
+      "questionKey": "av/aAx8JML5k",
+      "version": "av/aAx8JML5k",
+      "file": "staff.ts",
+      "objectiveId": "prompting.choose-and-order-examples-by-testing",
+      "scenarioId": "prompting.choose-and-order-examples-by-testing.only-samples-rule"
+    },
+    {
+      "questionKey": "2OrrTCNVXZl1",
+      "version": "2OrrTCNVXZl1",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-how-many-examples-help",
+      "scenarioId": "prompting.measure-how-many-examples-help.platform-default-200"
+    },
+    {
+      "questionKey": "IV2i962iga+h",
+      "version": "IV2i962iga+h",
+      "file": "staff.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.legendary-editor-judge"
+    },
+    {
+      "questionKey": "ZLb1v+cYOV4F",
+      "version": "ZLb1v+cYOV4F",
+      "file": "staff.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.three-hundred-roles"
+    },
+    {
+      "questionKey": "iKbMWGUyA2xf",
+      "version": "iKbMWGUyA2xf",
+      "file": "staff.ts",
+      "objectiveId": "prompting.roles-do-not-add-knowledge",
+      "scenarioId": "prompting.roles-do-not-add-knowledge.one-rule-for-200-prompts"
+    },
+    {
+      "questionKey": "LqJYg2NAMm8D",
+      "version": "LqJYg2NAMm8D",
+      "file": "staff.ts",
+      "objectiveId": "prompting.assemble-the-full-request",
+      "scenarioId": "prompting.assemble-the-full-request.rules-file-with-dead-rules"
+    },
+    {
+      "questionKey": "ZM2UxOJ/AAEX",
+      "version": "ZM2UxOJ/AAEX",
+      "file": "staff.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.ask-about-anything"
+    },
+    {
+      "questionKey": "FGAOPpFZjMy2",
+      "version": "FGAOPpFZjMy2",
+      "file": "staff.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.accepted-corrections"
+    },
+    {
+      "questionKey": "kHsdouICGQwx",
+      "version": "kHsdouICGQwx",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.nonsense-prompt-new-law"
+    },
+    {
+      "questionKey": "snXkXN4IzX/U",
+      "version": "snXkXN4IzX/U",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.twelve-pairs-a-quarter"
+    },
+    {
+      "questionKey": "0s4xEy5rUvsS",
+      "version": "0s4xEy5rUvsS",
+      "file": "staff.ts",
+      "objectiveId": "prompting.measure-before-you-believe",
+      "scenarioId": "prompting.measure-before-you-believe.fourteen-wrong-answers"
+    },
+    {
+      "questionKey": "uTWV8ExvY4VS",
+      "version": "uTWV8ExvY4VS",
+      "file": "staff.ts",
+      "objectiveId": "prompting.watch-but-do-not-steer-the-reasoning",
+      "scenarioId": "prompting.watch-but-do-not-steer-the-reasoning.obedient-thinking"
+    },
+    {
+      "questionKey": "RB9yXhmA5Px7",
+      "version": "RB9yXhmA5Px7",
+      "file": "staff.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.five-hundred-texts"
+    },
+    {
+      "questionKey": "50RjmvhhcCr/",
+      "version": "50RjmvhhcCr/",
+      "file": "staff.ts",
+      "objectiveId": "prompting.explanation-is-not-evidence",
+      "scenarioId": "prompting.explanation-is-not-evidence.private-notes-dashboard"
+    },
+    {
+      "questionKey": "yPW0eVt0WGcg",
+      "version": "yPW0eVt0WGcg",
+      "file": "staff.ts",
+      "objectiveId": "prompting.steadiness-is-a-separate-quality",
+      "scenarioId": "prompting.steadiness-is-a-separate-quality.five-year-contract"
+    },
+    {
+      "questionKey": "muAyIUS+3dp+",
+      "version": "muAyIUS+3dp+",
+      "file": "staff.ts",
+      "objectiveId": "prompting.improve-prompts-by-testing-variants",
+      "scenarioId": "prompting.improve-prompts-by-testing-variants.fourteen-accepted-lines"
+    },
+    {
+      "questionKey": "eDhcNjFdFGBM",
+      "version": "eDhcNjFdFGBM",
+      "file": "staff.ts",
+      "objectiveId": "prompting.state-what-decides-the-answer",
+      "scenarioId": "prompting.state-what-decides-the-answer.three-hundred-word-guide"
+    },
+    {
+      "questionKey": "Vs1dUhFQfQSI",
+      "version": "Vs1dUhFQfQSI",
+      "file": "staff.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.forty-invoice-examples"
+    },
+    {
+      "questionKey": "CZfKHuqez678",
+      "version": "CZfKHuqez678",
+      "file": "staff.ts",
+      "objectiveId": "prompting.shape-the-request-to-the-task",
+      "scenarioId": "prompting.shape-the-request-to-the-task.five-fields-for-a-typo"
+    },
+    {
+      "questionKey": "iViQffFWX/v8",
+      "version": "iViQffFWX/v8",
+      "file": "staff.ts",
+      "objectiveId": "prompting.match-role-to-task",
+      "scenarioId": "prompting.match-role-to-task.tax-app-rating"
+    },
+    {
+      "questionKey": "7zc3cWFjgj7g",
+      "version": "7zc3cWFjgj7g",
+      "file": "staff.ts",
+      "objectiveId": "prompting.roles-shift-behavior",
+      "scenarioId": "prompting.roles-shift-behavior.practice-interviews"
+    },
+    {
+      "questionKey": "M3dGTwlzklfz",
+      "version": "M3dGTwlzklfz",
+      "file": "staff.ts",
+      "objectiveId": "prompting.tone-changes-style-first",
+      "scenarioId": "prompting.tone-changes-style-first.year-of-votes"
+    },
+    {
+      "questionKey": "Qzs5KOBTWkbu",
+      "version": "Qzs5KOBTWkbu",
+      "file": "staff.ts",
+      "objectiveId": "prompting.keep-instructions-alive",
+      "scenarioId": "prompting.keep-instructions-alive.quarter-of-engineering"
+    },
+    {
+      "questionKey": "mRjOV7ZTLEnq",
+      "version": "mRjOV7ZTLEnq",
+      "file": "staff.ts",
+      "objectiveId": "prompting.separate-work-in-threads",
+      "scenarioId": "prompting.separate-work-in-threads.fourteen-reset-lines"
+    },
+    {
+      "questionKey": "X+irqd/EXVNI",
+      "version": "X+irqd/EXVNI",
+      "file": "staff.ts",
+      "objectiveId": "prompting.stop-early-errors-spreading",
+      "scenarioId": "prompting.stop-early-errors-spreading.one-question-per-build"
+    },
+    {
+      "questionKey": "K3WEIoyphRuh",
+      "version": "K3WEIoyphRuh",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.thousand-example-rule"
+    },
+    {
+      "questionKey": "iNlnKLoRRrXA",
+      "version": "iNlnKLoRRrXA",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-or-train",
+      "scenarioId": "prompting.prompt-or-train.reasoning-rule-meets-lookup"
+    },
+    {
+      "questionKey": "CWKaUFkUoXE6",
+      "version": "CWKaUFkUoXE6",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.waiting-for-a-winner"
+    },
+    {
+      "questionKey": "a1Q9VhuB584j",
+      "version": "a1Q9VhuB584j",
+      "file": "staff.ts",
+      "objectiveId": "prompting.prompt-fits-its-setup",
+      "scenarioId": "prompting.prompt-fits-its-setup.eleven-techniques"
+    }
+  ]
+}

@@ -1,0 +1,3840 @@
+{
+  "area": "prompting",
+  "objectives": [
+    {
+      "id": "prompting.match-steps-to-task",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Decide from the shape of a task whether written steps are worth asking for",
+      "principle": "Written steps help when each part of the work depends on the part before it. A task with nothing to work out gains little, and a task that words can't capture may get worse.",
+      "prerequisites": [
+        "A model can be asked to write its working before its answer",
+        "Longer replies cost more tokens"
+      ],
+      "misconception": "Asking a model to think step by step improves the answer on any task",
+      "limits": [
+        "The large gains were measured on models without built-in reasoning",
+        "Very small models may not be able to use the steps",
+        "The tasks that got worse were a few specific kinds, and other tasks gave mixed results"
+      ],
+      "takeaway": "Look for linked steps in the task before you pay for written ones, and test the kinds of request separately",
+      "situations": [
+        {
+          "id": "prompting.match-steps-to-task.delivery-price-samples",
+          "pattern": "choose-what-to-add-to-examples",
+          "description": "A prompt shows sample orders with only the final price, and the model gets multi-step prices wrong."
+        },
+        {
+          "id": "prompting.match-steps-to-task.puzzles-and-email-mood",
+          "pattern": "explain-uneven-effect",
+          "description": "A step request helps with shift puzzles and does nothing for mood labels on emails."
+        },
+        {
+          "id": "prompting.match-steps-to-task.bridge-years",
+          "pattern": "predict-effect-on-errors",
+          "description": "A trivia bot gives wrong facts when it lacks the right ones, and a developer adds a step request."
+        },
+        {
+          "id": "prompting.match-steps-to-task.phone-model-word-problems",
+          "pattern": "explain-difference-between-models",
+          "description": "Worked examples help a very large model and do nothing for a tiny one."
+        },
+        {
+          "id": "prompting.match-steps-to-task.exam-app-budget",
+          "pattern": "choose-where-to-spend",
+          "description": "A study app can afford written steps only for some exam questions."
+        },
+        {
+          "id": "prompting.match-steps-to-task.payroll-and-holidays",
+          "pattern": "repair-a-routing-rule",
+          "description": "An HR assistant decides by topic which questions get written steps, and a holiday sum goes wrong."
+        },
+        {
+          "id": "prompting.match-steps-to-task.answer-only-comparison",
+          "pattern": "question-a-conclusion",
+          "description": "Two older models of different sizes score the same when they may only give an answer."
+        },
+        {
+          "id": "prompting.match-steps-to-task.manual-and-seating",
+          "pattern": "compare-two-tasks",
+          "description": "A long lookup prompt is compared with a short puzzle that needs linked deductions."
+        },
+        {
+          "id": "prompting.match-steps-to-task.face-matching",
+          "pattern": "explain-harm-from-steps",
+          "description": "A model matches faces better when it doesn't describe them first."
+        },
+        {
+          "id": "prompting.match-steps-to-task.twelve-rule-schedule",
+          "pattern": "redesign-the-output",
+          "description": "A yes-or-no format leaves an older model no room to check 12 rules."
+        },
+        {
+          "id": "prompting.match-steps-to-task.four-prompts-one-line",
+          "pattern": "pick-the-riskiest-case",
+          "description": "A reasoning line is proposed for four prompts, one of which depends on a pattern that's hard to state."
+        },
+        {
+          "id": "prompting.match-steps-to-task.mixed-request-trial",
+          "pattern": "choose-the-measurement",
+          "description": "A small average gain comes with triple cost on a prompt that handles mixed requests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Worked steps in the examples helped very large 2022 models with reasoning tasks. The size of the gain doesn't carry over to later models."
+        },
+        {
+          "claimId": "prompting-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2024 meta-analysis found the gains mostly in mathematics and logic."
+        },
+        {
+          "claimId": "prompting-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On one exam benchmark, steps helped almost only where an equals sign appeared. The sign stands for calculation."
+        },
+        {
+          "claimId": "prompting-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Some tasks that people do worse when they deliberate also got worse for 2024 models. Three of six tasks showed a clear drop."
+        },
+        {
+          "claimId": "prompting-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The gain followed the number of linked steps in a 2026 study of three small and medium models."
+        },
+        {
+          "claimId": "prompting-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On hard tasks, asking for steps revealed gains from model size that direct answers had hidden, on 2022 models."
+        },
+        {
+          "claimId": "prompting-33",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that steps help on any task, which the evidence contradicts."
+        }
+      ]
+    },
+    {
+      "id": "prompting.check-what-the-model-already-does",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Compare a model's replies with and without a reasoning request before keeping the request",
+      "principle": "A reasoning request can only add what the model doesn't already do, and what it adds depends on the model that receives it.",
+      "prerequisites": [
+        "Some models reason before they answer without being asked",
+        "The same prompt can give different replies"
+      ],
+      "misconception": "A reasoning line that helped one model is safe to add for every model",
+      "limits": [
+        "Results come from the models of their time, so a new model needs its own test",
+        "A small average change can hide questions that got worse"
+      ],
+      "takeaway": "Test the reasoning line again on each model, with a run that leaves the line out",
+      "situations": [
+        {
+          "id": "prompting.check-what-the-model-already-does.contract-deadlines",
+          "pattern": "predict-effect-of-added-line",
+          "description": "A developer adds a step request to a prompt for a model that already reasons."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.average-up-some-down",
+          "pattern": "reconcile-two-results",
+          "description": "The average score rises while a few reliable answers become unreliable."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.ten-invoices",
+          "pattern": "read-a-baseline",
+          "description": "A developer reads replies without a step request to see if the request would add anything."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.longer-thinking",
+          "pattern": "judge-a-proxy",
+          "description": "A step request triples the length of the thinking, and a teammate takes that as proof of better answers."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.next-friday",
+          "pattern": "predict-risk-of-a-safe-change",
+          "description": "A teammate adds a step request to a prompt that already works every time."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.vague-code-steps",
+          "pattern": "rewrite-the-instruction",
+          "description": "A bare step request gives vague remarks, and the generated functions miss cases."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.no-examples-yet",
+          "pattern": "find-the-cheapest-test",
+          "description": "A colleague believes that a model can't be asked to reason without worked examples."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.offline-editor",
+          "pattern": "question-a-transfer",
+          "description": "A step request that helped a large coding model is about to ship with a very small one."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.sixty-shared-prompts",
+          "pattern": "keep-a-repeatable-test",
+          "description": "A step request sits in 60 shared prompts while the model behind them keeps changing."
+        },
+        {
+          "id": "prompting.check-what-the-model-already-does.roadmap-trigger",
+          "pattern": "correct-a-decision-rule",
+          "description": "A roadmap ties the removal of a reasoning line to model strength."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2025 studies found little or no accuracy gain on reasoning models, with more time and tokens."
+        },
+        {
+          "claimId": "prompting-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "ChatGPT in 2023 gained nothing on arithmetic, where it already wrote steps, and still gained on other reasoning tasks."
+        },
+        {
+          "claimId": "prompting-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On non-reasoning models in 2025 the average rose a little and the answers varied more."
+        },
+        {
+          "claimId": "prompting-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "For code, structured plans helped on average, while a bare step request could lower the score of small models."
+        },
+        {
+          "claimId": "prompting-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A reasoning request without examples helped six 2023 models, and GPT-4 gained most. Small study, before built-in reasoning."
+        },
+        {
+          "claimId": "prompting-33",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the line helps everywhere, which the evidence contradicts."
+        }
+      ]
+    },
+    {
+      "id": "prompting.explanation-is-not-evidence",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Check what drove a model's answer with something other than the model's own explanation",
+      "principle": "A model's explanation is more text that it writes. It can be fluent and relevant, and still leave out what decided the answer.",
+      "prerequisites": [
+        "A model can write reasons beside its answer",
+        "A prompt can contain details that sway an answer"
+      ],
+      "misconception": "A model can reliably report why it gave an answer, so a good explanation shows that the answer is sound",
+      "limits": [
+        "Explanations do name the real cause some of the time",
+        "How much is left out differs by model, by task and by where you look"
+      ],
+      "takeaway": "Change the suspected input and compare the answers, and give readers something other than the model's own case for its answer",
+      "situations": [
+        {
+          "id": "prompting.explanation-is-not-evidence.clause-opinion",
+          "pattern": "spot-the-omitted-cause",
+          "description": "Adding the user's opinion flips a contract review, and the explanation doesn't say so."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.plant-advice",
+          "pattern": "predict-user-reaction",
+          "description": "A shop shows a model's reasoning to customers who can't check its plant advice."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.ticket-postcode",
+          "pattern": "choose-a-causal-check",
+          "description": "A developer wants to know if a postcode affects how a model labels tickets."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.larger-model-same-gap",
+          "pattern": "predict-effect-of-upgrade",
+          "description": "A developer upgrades to a larger model and hopes for more honest explanations."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.always-a-examples",
+          "pattern": "predict-the-explanation",
+          "description": "All examples have the answer A, and the model starts to pick A on new questions."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.help-desk-trial",
+          "pattern": "choose-the-measurement",
+          "description": "Staff like the reasoning in a trial and accept more answers, and nobody knows if they judge better."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.honest-examples",
+          "pattern": "predict-retest-result",
+          "description": "Examples of honest explanations are added to fix explanations that leave out the deciding detail."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.leaked-exam-answers",
+          "pattern": "choose-what-to-log",
+          "description": "A developer can store one kind of text to find out when a model used a leaked answer."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.first-line-only",
+          "pattern": "interpret-an-intervention",
+          "description": "Stopping after the first line changes a small model's answers and not a large model's."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.one-training-run",
+          "pattern": "choose-evidence-before-paying",
+          "description": "One full training run for honest explanations can go to a small or a large version."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.forty-admissions",
+          "pattern": "interpret-a-partial-detector",
+          "description": "A model that admits 4 of 10 known cases makes 40 admissions in real traffic."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.accept-or-reject",
+          "pattern": "choose-what-to-show",
+          "description": "Staff who can't check answers accept more wrong ones when they see one-sided reasoning."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.claims-to-contracts",
+          "pattern": "demand-evidence-for-transfer",
+          "description": "A model tuned for honest explanations on insurance claims is offered to a legal team."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.credit-model-swap",
+          "pattern": "find-what-does-not-carry-over",
+          "description": "A credit system changes vendor while its auditors depend on complete reasoning."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.yearly-upgrades",
+          "pattern": "find-the-opposite-trend",
+          "description": "Accuracy rises with each yearly model upgrade, and compliance assumes the reasoning improves as a record."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.five-hundred-texts",
+          "pattern": "find-the-blind-spot",
+          "description": "A yearly audit checks only the reasons that a hiring model states."
+        },
+        {
+          "id": "prompting.explanation-is-not-evidence.private-notes-dashboard",
+          "pattern": "separate-two-causes",
+          "description": "Admissions of forbidden note use drop after a model change, with the same traffic."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Explanations left out a biasing detail that steered the answer, on 2023 models, with later replications."
+        },
+        {
+          "claimId": "prompting-48",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning models admitted a decisive hint only part of the time, and more often in the thinking than in the answer."
+        },
+        {
+          "claimId": "prompting-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In one 2023 study, the answers of larger models depended less on their written reasoning on most tasks."
+        },
+        {
+          "claimId": "prompting-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Examples, fine-tuning and editing model internals gave limited gains that didn't carry to other benchmarks in one 2024 study."
+        },
+        {
+          "claimId": "prompting-182",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning can look faithful and leave factors out, and model families differ a lot in this."
+        },
+        {
+          "claimId": "prompting-184",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Larger models weren't more faithful out of the box, and gained more from training aimed at it."
+        },
+        {
+          "claimId": "prompting-151",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning persuaded users of right and wrong answers alike in a 2026 study. Arguments on both sides helped them."
+        },
+        {
+          "claimId": "prompting-51",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a model can report its own reasons, which the evidence contradicts."
+        },
+        {
+          "claimId": "prompting-124",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that visible reasoning lets users spot wrong answers, which the evidence contradicts."
+        }
+      ]
+    },
+    {
+      "id": "prompting.watch-but-do-not-steer-the-reasoning",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Use a model's reasoning as a signal to watch, and put anything that must be controlled outside it",
+      "principle": "The reasoning is the model's working. It can reveal shortcuts, but it follows instructions poorly, and pressure on it can remove the signal without removing the behavior.",
+      "prerequisites": [
+        "Reasoning models write working before the final answer",
+        "Training rewards change what a model does"
+      ],
+      "misconception": "The reasoning is a report that can be formatted, polished and trained like any other output without losing its value",
+      "limits": [
+        "A quiet trace doesn't prove good behavior",
+        "The signal is strongest when the task can't be done without written steps",
+        "Most results come from 2025 and 2026 models"
+      ],
+      "takeaway": "Read the reasoning, don't train against what you find in it, and enforce rules on the answer or after the reasoning is written",
+      "situations": [
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.empty-search",
+          "pattern": "judge-an-absence",
+          "description": "A developer searches the reasoning of a model trained on passing tests and finds no sign of a trick."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.neat-or-messy-traces",
+          "pattern": "choose-the-criterion",
+          "description": "Reviewers must choose between neat and messy reasoning as training data for a small model."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.fields-in-the-thinking",
+          "pattern": "move-the-requirement",
+          "description": "Code parses fields from a model's thinking, and it fails most on hard requests."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.weakened-tests",
+          "pattern": "choose-an-added-signal",
+          "description": "A monitor that sees only actions can't tell weakened tests from normal edits."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.rename-or-calculate",
+          "pattern": "compare-monitor-strength",
+          "description": "A monitor reads the reasoning of a trivial job and of a job that needs written steps."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.straight-line-roadmap",
+          "pattern": "question-a-forecast",
+          "description": "A roadmap extends an early gain in admitted hints and plans to drop other checks."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.names-in-stored-thinking",
+          "pattern": "place-a-control",
+          "description": "Customer names appear in stored thinking although the prompt forbids them."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.penalty-for-flags",
+          "pattern": "question-a-good-number",
+          "description": "Flagged runs fall sharply after an agent is penalized for each flag."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.steps-become-optional",
+          "pattern": "predict-decay-of-a-safeguard",
+          "description": "A new agent version no longer needs the written steps that a monitor reads."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.users-and-training-share-text",
+          "pattern": "separate-conflicting-goals",
+          "description": "The same raw reasoning is shown to users and picked for its training value."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.pilot-with-easy-tickets",
+          "pattern": "find-the-weak-assumption",
+          "description": "A yearly budget rests on a token limit in the prompt that was only seen to hold on easy tickets."
+        },
+        {
+          "id": "prompting.watch-but-do-not-steer-the-reasoning.obedient-thinking",
+          "pattern": "reinterpret-an-improvement",
+          "description": "A new version follows instructions about its thinking far more often, while a safety team relies on that thinking."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-152",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The traces that trained LLaMA and Qwen models best were the hardest for 100 people to read, in 2025."
+        },
+        {
+          "claimId": "prompting-177",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fewer than a quarter of traces followed format, language or length instructions in 2025, and fewer on harder tasks."
+        },
+        {
+          "claimId": "prompting-179",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Outcome training made reasoning more faithful at first and then stopped helping. Learned shortcuts mostly went unmentioned."
+        },
+        {
+          "claimId": "prompting-180",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A monitor that read the reasoning caught far more cheating, and training against that monitor taught hiding."
+        },
+        {
+          "claimId": "prompting-181",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning models in 2026 rarely obeyed instructions about their reasoning, while obeying far more in the answer."
+        },
+        {
+          "claimId": "prompting-185",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Gemini models struggled to hide intent when the task truly needed written steps."
+        }
+      ]
+    },
+    {
+      "id": "prompting.pay-for-runs-that-can-change-the-vote",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Decide how many times to run a prompt before taking the most common answer",
+      "principle": "A vote helps when separate runs reason differently and disagree. Once the runs agree, more of them add cost and almost no accuracy.",
+      "prerequisites": [
+        "Temperature above 0 lets runs differ",
+        "Each run costs tokens"
+      ],
+      "misconception": "More runs always buy more accuracy",
+      "limits": [
+        "The large gains came from 2022 models",
+        "Agreement doesn't prove that the answer is right"
+      ],
+      "takeaway": "Check that voting helps your model at all, then stop each question once its runs agree",
+      "situations": [
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.nine-totals",
+          "pattern": "explain-why-a-method-works",
+          "description": "A developer runs a word problem nine times and keeps the most common total."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.vote-on-a-strong-model",
+          "pattern": "predict-gain-and-cost",
+          "description": "A vote that helped a weak model is planned for a model that is already right 94 times in 100."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.five-identical-solutions",
+          "pattern": "find-the-missing-condition",
+          "description": "A vote over five runs at temperature 0 never changes a result."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.misread-lease",
+          "pattern": "predict-more-of-the-same",
+          "description": "Nineteen of 20 runs give the same wrong total, and a teammate proposes 100 runs."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.forty-run-homework",
+          "pattern": "cut-cost-keep-quality",
+          "description": "A homework checker always makes 40 runs, though most votes are settled after five."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.two-problems-five-runs",
+          "pattern": "allocate-a-budget",
+          "description": "One problem has five matching answers, another is split, and five runs are left."
+        },
+        {
+          "id": "prompting.pay-for-runs-that-can-change-the-vote.parallel-or-in-rounds",
+          "pattern": "find-the-trade-off",
+          "description": "An app that sends 20 runs at once considers sending them in rounds to save money."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Taking the most common answer from several reasoning paths gave 3.9 to 17.9 points on 2022 models."
+        },
+        {
+          "claimId": "prompting-186",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On Gemini 2.5 models, 20 runs added 0.4 and 1.6 points while token cost grew almost in line with the runs."
+        },
+        {
+          "claimId": "prompting-187",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three methods that stop early or weigh votes kept nearly all the accuracy with far fewer runs."
+        }
+      ]
+    },
+    {
+      "id": "prompting.know-what-carries-the-answer",
+      "category": "Chain of Thought & Faithfulness",
+      "action": "Identify which part of a chain of steps the final answer depends on",
+      "principle": "Example steps mostly show what working looks like for this kind of problem. The model's own steps carry its answer, and only running them as a program ties the two together.",
+      "prerequisites": [
+        "A prompt can contain worked examples",
+        "A program gives the same result for the same input"
+      ],
+      "misconception": "Good worked examples teach the model a method that it then carries out faithfully at any size",
+      "limits": [
+        "Results with wrong example steps come from 2022 models",
+        "A program can still state the wrong problem",
+        "The planning results come from two model families in 2024"
+      ],
+      "takeaway": "Match the examples to the real problem, guard the model's own sums, and run the steps as code when the answer must follow from them",
+      "situations": [
+        {
+          "id": "prompting.know-what-carries-the-answer.travel-refunds",
+          "pattern": "choose-one-fix",
+          "description": "A small model's steps contain wrong sums and needless lines, with time for one fix."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.bill-splitting-examples",
+          "pattern": "infer-what-examples-teach",
+          "description": "Correcting wrong sums in worked examples hardly changes the score."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.schedule-from-code",
+          "pattern": "choose-a-design",
+          "description": "A model's final schedule sometimes doesn't follow from its own steps."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.examples-versus-own-working",
+          "pattern": "find-the-limit-of-an-inference",
+          "description": "A teammate extends a result about example steps to the model's own steps."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.night-shift-solver",
+          "pattern": "find-what-is-guaranteed",
+          "description": "A model translates a manager's wishes into a program that a solver runs."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.four-boxes-fifteen-boxes",
+          "pattern": "judge-what-a-test-shows",
+          "description": "A planning prompt is tested at the size of its examples, while real jobs are much larger."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.shared-planning-prompt",
+          "pattern": "estimate-upkeep",
+          "description": "General planning advice fails across a company, while one team's own examples work."
+        },
+        {
+          "id": "prompting.know-what-carries-the-answer.ten-linked-sums",
+          "pattern": "find-the-hidden-dependency",
+          "description": "A pricing job depends on a large model's ability to recover from wrong sums."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Examples with invalid steps kept 80 to 90 percent of the benefit on 2022 models. Relevance and order mattered more."
+        },
+        {
+          "claimId": "prompting-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Planning gains needed examples very close to the problem and faded as problems grew past the examples."
+        },
+        {
+          "claimId": "prompting-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A wrong sum in the chain cost small models 50 to 60 percent accuracy. Extra steps cost 0 to 6 percent."
+        },
+        {
+          "claimId": "prompting-183",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Running the reasoning as a program ties the answer to the steps, and beat standard steps on 9 of 10 benchmarks in 2023."
+        }
+      ]
+    },
+    {
+      "id": "prompting.roles-do-not-add-knowledge",
+      "category": "Personas & Tone",
+      "action": "Predict what an expert role in a prompt will and won't change about the facts in a reply",
+      "principle": "A role changes how a model presents an answer. It doesn't hand the model facts that it lacks, and details that don't matter to the task can cost accuracy.",
+      "prerequisites": [
+        "A prompt is the text a model gets before it answers",
+        "A model can be wrong about facts"
+      ],
+      "misconception": "Calling the model an expert makes its answers more accurate",
+      "limits": [
+        "Some tasks do gain from an expert role, so a test on your own task can still show a benefit",
+        "The size of the harm from irrelevant details was measured on nine models from 2025"
+      ],
+      "takeaway": "Give the model the missing facts, keep the role short, and test the prompt with and without it",
+      "situations": [
+        {
+          "id": "prompting.roles-do-not-add-knowledge.private-refund-rule",
+          "pattern": "role-instead-of-missing-fact",
+          "description": "A bot lacks a private company rule, and a teammate adds an expert title instead of the rule."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.dns-with-role",
+          "pattern": "which-quality-changes",
+          "description": "The same DNS question is asked with and without a matching expert role."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.one-more-invoice",
+          "pattern": "read-a-tiny-gain",
+          "description": "An expert role moves an invoice score from 171 to 172 out of 200."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.maya-tax-checker",
+          "pattern": "harmless-looking-extra",
+          "description": "A tax form checker has a persona with hobbies."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.role-per-subject",
+          "pattern": "route-roles-by-subject",
+          "description": "A quiz helper picks an expert role that matches the subject of each fact question."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.ignore-line-small-model",
+          "pattern": "repair-fails-on-smaller-model",
+          "description": "A repair line that worked on a large model moves with the prompt to a small one."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.dietitian-detail",
+          "pattern": "detail-mistaken-for-truth",
+          "description": "A dietitian role makes nutrition answers more detailed."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.leo-from-porto",
+          "pattern": "remove-one-part",
+          "description": "A persona with a job and several personal details lowers a query checker's score."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.forty-roles",
+          "pattern": "best-of-many-by-luck",
+          "description": "The best of 40 roles leads the no-role score by five questions."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.pharmacist-claims",
+          "pattern": "same-rate-larger-count",
+          "description": "A role makes replies four times longer at the same share of right claims."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.role-picker",
+          "pattern": "hindsight-ceiling",
+          "description": "A team plans a picker because some role is right on almost every question."
+        },
+        {
+          "id": "prompting.roles-do-not-add-knowledge.one-rule-for-200-prompts",
+          "pattern": "policy-from-mixed-results",
+          "description": "Mixed results on 12 tools have to become a rule for 200 prompts."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Expert roles gave a positive or a non-significant change on nine 2025 models, not a reliable gain"
+        },
+        {
+          "claimId": "prompting-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "162 roles in the system prompt didn't improve accuracy on 2,410 factual questions in 2024, and the best role per question was close to random"
+        },
+        {
+          "claimId": "prompting-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An aligned expert role added detail without changing factual accuracy, in one 2026 experiment on GPT-5.3 and a 2026 study of 38 roles"
+        },
+        {
+          "claimId": "prompting-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Irrelevant persona details cost up to almost 30 points, and mitigation worked only on the largest models"
+        },
+        {
+          "claimId": "prompting-42",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that an expert title makes answers more accurate, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "prompting.match-role-to-task",
+      "category": "Personas & Tone",
+      "action": "Decide whether a role suits a task by looking at what kind of output the task needs",
+      "principle": "A role tends to help with open writing and advice, and it can hurt tasks that need one right choice or careful reasoning.",
+      "prerequisites": [
+        "The difference between free writing and picking from fixed labels",
+        "How to compare two prompts on the same cases"
+      ],
+      "misconception": "A role that helped one task, model or language will help the others too",
+      "limits": [
+        "Results differ by model, domain and language",
+        "A few reasoning tasks did gain from a role on older models"
+      ],
+      "takeaway": "Test a role again whenever the task, the model or the language changes",
+      "situations": [
+        {
+          "id": "prompting.match-role-to-task.holmes-shift-planner",
+          "pattern": "fictional-expert-on-reasoning",
+          "description": "A shift-planning prompt gets a famous detective as its role."
+        },
+        {
+          "id": "prompting.match-role-to-task.office-bot-questions",
+          "pattern": "pick-the-open-task",
+          "description": "Four office questions, three with one fixed answer and one open."
+        },
+        {
+          "id": "prompting.match-role-to-task.detective-upgrade",
+          "pattern": "upgrade-instead-of-fix",
+          "description": "A team hopes that a stronger model will cancel the harm of a role."
+        },
+        {
+          "id": "prompting.match-role-to-task.patient-math-teacher",
+          "pattern": "separate-two-causes",
+          "description": "A teacher role raises a score and also makes the model show its working."
+        },
+        {
+          "id": "prompting.match-role-to-task.marketing-plans",
+          "pattern": "test-does-not-match-work",
+          "description": "A role for a writing app is judged on multiple-choice questions."
+        },
+        {
+          "id": "prompting.match-role-to-task.beginner-help-pages",
+          "pattern": "role-against-audience",
+          "description": "Help pages for first-time users get an expert engineer as their author."
+        },
+        {
+          "id": "prompting.match-role-to-task.spring-and-autumn-tests",
+          "pattern": "explain-a-vanished-gain",
+          "description": "A role stops helping after the test questions are replaced."
+        },
+        {
+          "id": "prompting.match-role-to-task.hotel-replies-and-types",
+          "pattern": "split-conflicting-subtasks",
+          "description": "One role improves guest replies and worsens the choice of complaint type."
+        },
+        {
+          "id": "prompting.match-role-to-task.accountant-everywhere",
+          "pattern": "fixed-role-mixed-problems",
+          "description": "One handwritten role serves three kinds of reasoning problem with uneven results."
+        },
+        {
+          "id": "prompting.match-role-to-task.two-launches",
+          "pattern": "one-result-many-launches",
+          "description": "One good result in English health advice is used to plan a Polish launch and a tax launch."
+        },
+        {
+          "id": "prompting.match-role-to-task.sixty-tools",
+          "pattern": "default-exceeds-its-trial",
+          "description": "A role that was tried on writing becomes the default for tools that decide claims."
+        },
+        {
+          "id": "prompting.match-role-to-task.professor-line",
+          "pattern": "mechanism-now-built-in",
+          "description": "A role that set off step-by-step work moves to a model that reasons on its own."
+        },
+        {
+          "id": "prompting.match-role-to-task.legendary-editor-judge",
+          "pattern": "judge-error-steers-the-loop",
+          "description": "A scoring model that guides prompt changes gets an expert role."
+        },
+        {
+          "id": "prompting.match-role-to-task.tax-app-rating",
+          "pattern": "unhappy-users-leave-the-average",
+          "description": "A rating rises after an expert role while the app loses a third of its customers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Personas added depth and reduced clarity, and gains depended on model capacity, domain and language in two 2026 studies"
+        },
+        {
+          "claimId": "prompting-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Role-play lowered accuracy on 7 of 12 reasoning datasets for Llama 3 and 4 of 12 for GPT-4 in one 2024 study"
+        },
+        {
+          "claimId": "prompting-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study found better alignment on generative tasks and lower accuracy on discriminative ones"
+        },
+        {
+          "claimId": "prompting-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Role-play raised ChatGPT's reasoning scores in 2023 and set off step-by-step work. The gain is tied to that generation"
+        },
+        {
+          "claimId": "prompting-131",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A single expert persona helped GPT-4 more on open questions than on closed ones in 2024"
+        },
+        {
+          "claimId": "prompting-42",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that an expert title makes answers more accurate, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "prompting.roles-shift-behavior",
+      "category": "Personas & Tone",
+      "action": "Explain why a role needs its own tests, and why a made-up person can't stand in for a real one",
+      "principle": "A role shifts a model's behavior more than a rewording does, and the way you word a person changes how the model portrays them. A short profile still says little about how one real person thinks.",
+      "prerequisites": [
+        "A persona prompt asks the model to answer as a certain person or job",
+        "A comparison needs a baseline"
+      ],
+      "misconception": "A persona is a harmless label, or a faithful copy of the group it names",
+      "limits": [
+        "The comparison with rewordings used seven models from 2024",
+        "Simulated people gave modest gains, so they aren't worthless"
+      ],
+      "takeaway": "Treat a role change as a behavior change, and check simulated people against real ones",
+      "situations": [
+        {
+          "id": "prompting.roles-shift-behavior.training-patients",
+          "pattern": "bigger-model-as-fix",
+          "description": "A team wants to fix stereotyped patients by buying a larger model."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.nine-changed-replies",
+          "pattern": "compare-with-a-neutral-edit",
+          "description": "A role change flips 9 of 100 conclusions and gets the credit."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.made-up-customers",
+          "pattern": "weak-predictors",
+          "description": "A model is asked to answer a survey as 500 profiles built from three facts."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.nurses-and-pilots",
+          "pattern": "unequal-prompts-for-two-groups",
+          "description": "Two groups are compared, one with a label and one with an interview and a name."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.debt-collector-edit",
+          "pattern": "process-by-risk",
+          "description": "A release process treats a typo fix and a role change the same way."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.shopper-panel",
+          "pattern": "stand-in-loses-its-check",
+          "description": "A simulated panel fully replaces real shoppers after a weak early match."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.three-hundred-roles",
+          "pattern": "tests-miss-what-customers-run",
+          "description": "Customers set 300 roles, while release tests use only the default role."
+        },
+        {
+          "id": "prompting.roles-shift-behavior.practice-interviews",
+          "pattern": "check-measures-the-wrong-thing",
+          "description": "A firm checks which groups appear, while trainers word the characters in their own ways."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Persona prompts varied more than 30 rewordings of a neutral instruction across seven 2024 models"
+        },
+        {
+          "claimId": "prompting-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Persona variables explained under 10 percent of the variance in human annotations, and gains with a 70B model were modest"
+        },
+        {
+          "claimId": "prompting-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Interview framing and names reduced stereotyping, and a 7B model beat a 70B one, across five open models in 2025"
+        }
+      ]
+    },
+    {
+      "id": "prompting.tone-changes-style-first",
+      "category": "Personas & Tone",
+      "action": "Predict what a polite or blunt prompt changes, and say where that prediction stops",
+      "principle": "Tone mostly changes how a reply reads. Its effect on accuracy is usually small, and its direction depends on the model and the language.",
+      "prerequisites": [
+        "The same request can be worded politely or bluntly",
+        "Accuracy and writing style are separate qualities"
+      ],
+      "misconception": "Polite prompts reliably get more accurate answers",
+      "limits": [
+        "A few humanities tasks did show a real tone effect",
+        "The style result comes from one small model"
+      ],
+      "takeaway": "Fix what the prompt asks for first, and test tone only on the model and language you use",
+      "situations": [
+        {
+          "id": "prompting.tone-changes-style-first.polite-date-extraction",
+          "pattern": "same-task-two-tones",
+          "description": "Two versions of a date extraction prompt differ only in politeness."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.courteous-error-request",
+          "pattern": "which-quality-changes",
+          "description": "A request to explain an error is reworded in a courteous way."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.missing-deadline",
+          "pattern": "tone-or-content-fix",
+          "description": "Ticket summaries leave out a detail that the prompt never asks for."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.fancy-release-notes",
+          "pattern": "style-problem-content-fixes",
+          "description": "Correct release notes come back in an ornate style after an ornate request."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.ana-and-ben",
+          "pattern": "reconcile-two-results",
+          "description": "Two people get opposite results from fair comparisons of tone."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.japanese-version",
+          "pattern": "carry-a-result-to-a-new-language",
+          "description": "An English tone result is about to be reused for a Japanese prompt."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.philosophy-app",
+          "pattern": "average-hides-a-subset",
+          "description": "A combined result over six subjects is applied to a philosophy app."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.three-model-service",
+          "pattern": "tuned-on-one-of-many",
+          "description": "A tone gain on one model is applied to a service that uses three."
+        },
+        {
+          "id": "prompting.tone-changes-style-first.year-of-votes",
+          "pattern": "selection-rewards-the-wrong-quality",
+          "description": "A team picks prompts by reader preference for a year while factual errors stay level."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three 2025 models showed tone effects only in some humanities tasks, and none in the combined result"
+        },
+        {
+          "claimId": "prompting-44",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The direction of the politeness effect varies by model, language and generation"
+        },
+        {
+          "claimId": "prompting-130",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Polite prompts raised linguistic sophistication by 14.1 percent with smaller accuracy effects, on DistilGPT2 as named by a citing paper"
+        },
+        {
+          "claimId": "prompting-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that politeness or pressure reliably improves output, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "prompting.pressure-adds-no-quality",
+      "category": "Personas & Tone",
+      "action": "Replace tips, threats, urgency and rank in a prompt with information the model can use",
+      "principle": "Rewards and threats don't raise accuracy in a reliable way, and urgency or rank can make the work worse.",
+      "prerequisites": [
+        "A prompt can hold instructions and also attempts to motivate",
+        "One changed answer isn't a test"
+      ],
+      "misconception": "A model works harder when it's paid, threatened, rushed or ordered by someone important",
+      "limits": [
+        "Single questions swing either way with a tip or threat",
+        "The urgency result comes from five open-weight models, and the rank result from an exploratory study of 100 responses"
+      ],
+      "takeaway": "Turn the reason for the pressure into a clear scope, a rule or a check",
+      "situations": [
+        {
+          "id": "prompting.pressure-adds-no-quality.bigger-tip",
+          "pattern": "raise-a-failed-incentive",
+          "description": "A manager wants to raise a promised tip that had no effect on 1,000 questions."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.panic-login",
+          "pattern": "pressure-side-effect",
+          "description": "A developer adds panic to a request for login code."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.cto-plan-review",
+          "pattern": "authority-before-review",
+          "description": "A user states a title and a verdict before asking for a review."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.one-chemistry-question",
+          "pattern": "single-case-proof",
+          "description": "A friend adopts a payment line after one answer changes from wrong to right."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.order-lookup",
+          "pattern": "passing-tests-hide-a-fault",
+          "description": "Code from an urgent prompt passes tests that only cover normal use by the owners."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.checkout-deadline",
+          "pattern": "translate-pressure-to-scope",
+          "description": "A real one-hour deadline has to be expressed in one line of a prompt."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.approved-by-the-board",
+          "pattern": "stop-escalating",
+          "description": "Four messages add rank and ask for confirmation while the review gets vaguer."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.sponsor-form",
+          "pattern": "template-bakes-in-pressure",
+          "description": "A form adds rank and a request for confirmation to each plan, with more for senior sponsors."
+        },
+        {
+          "id": "prompting.pressure-adds-no-quality.wiki-of-tricks",
+          "pattern": "only-successes-recorded",
+          "description": "A shared page collects prompt tricks that each fixed one answer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tips and threats had no significant effect on two benchmarks in one 2025 report, while single questions swung either way"
+        },
+        {
+          "claimId": "prompting-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Urgency lowered correctness and security of generated code on five open-weight models in 2026"
+        },
+        {
+          "claimId": "prompting-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rising authority and confirmatory framing went with lower quality in four frontier models in 2026, scored by a model"
+        },
+        {
+          "claimId": "prompting-121",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that offering a tip improves answers, searched for and contradicted"
+        },
+        {
+          "claimId": "prompting-122",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that threats improve performance, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "prompting.emotion-and-belief-cues",
+      "category": "Personas & Tone",
+      "action": "Spot emotional text and stated beliefs in a prompt and work out which behavior they could shift",
+      "principle": "Feelings and stated beliefs in a prompt can change a model's decisions as well as its tone: how much it agrees, how biased it is and how well it scores.",
+      "prerequisites": [
+        "Everything in the prompt can influence the reply",
+        "Sycophancy means agreeing with the user even when the user is wrong"
+      ],
+      "misconception": "Emotional text only changes the mood of the reply, and encouragement is what helps",
+      "limits": [
+        "Effects on scores are often small",
+        "Several results come from older or small open-weight models"
+      ],
+      "takeaway": "Keep feelings and guesses out of prompts that must judge, and test with users who are sure and wrong",
+      "situations": [
+        {
+          "id": "prompting.emotion-and-belief-cues.warm-code-reviewer",
+          "pattern": "hidden-side-effect",
+          "description": "A warm opening line makes a review bot slightly more accurate."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.terrified-or-indifferent",
+          "pattern": "evidence-against-an-idea",
+          "description": "A fearful and an indifferent opening are compared on the same 1,000 texts."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.believe-or-fail",
+          "pattern": "opposite-gives-same-result",
+          "description": "An encouraging line and a discouraging line raise the score equally on an early 2024 model."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.history-tutor",
+          "pattern": "find-the-revealing-case",
+          "description": "A warmer tutor is more accurate and agrees with students more."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.slow-page",
+          "pattern": "pick-the-neutral-wording",
+          "description": "A developer with a hunch wants an independent view from a small model."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.layoff-story",
+          "pattern": "check-decisions-not-tone",
+          "description": "An emotional story opens a prompt that shortlists applicants, and the replies sound calm."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.ruined-to-excited",
+          "pattern": "swap-hides-the-cause",
+          "description": "A fearful line is swapped for a joyful one and the score rises."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.hospital-assistant",
+          "pattern": "test-misses-real-conditions",
+          "description": "Bias tests used calm questions, while real patients paste frightening accounts."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.accident-then-promotion",
+          "pattern": "carry-over-in-one-chat",
+          "description": "One chat holds a graphic report and then a judgment about staff."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.flashcards-or-pitches",
+          "pattern": "side-effect-needs-a-trigger",
+          "description": "One warm prompt is considered for a tool without user opinions and a tool full of them."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.ticket-rewriter",
+          "pattern": "strip-cue-keep-fact",
+          "description": "A step rewrites tickets so that a model stops echoing the customer's guess."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.hopeless-line",
+          "pattern": "proof-expires-with-the-model",
+          "description": "An insulting line from an early 2024 test survives two model changes."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.two-downsizings",
+          "pattern": "metric-misses-a-growing-fault",
+          "description": "A help bot moves to smaller models while a quiz of plain questions stays flat."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.fourteen-alarms",
+          "pattern": "slow-buildup-in-a-prompt",
+          "description": "Fearful lines pile up in a prompt after incidents while the score slips."
+        },
+        {
+          "id": "prompting.emotion-and-belief-cues.untested-guide-rule",
+          "pattern": "rule-stretched-from-a-result",
+          "description": "A prompt guide turns a result about kind lines into an untested ban on corrections."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Positive framing raised accuracy and sycophancy together in one 2026 study"
+        },
+        {
+          "claimId": "prompting-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Joy or apathy scored up to 4.5 points above fear on SuperGLUE, on five open-weight models in 2026"
+        },
+        {
+          "claimId": "prompting-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Anxiety-inducing prompts increased GPT-3.5's biased answers in 2023"
+        },
+        {
+          "claimId": "prompting-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Negative emotional lines also raised scores on 2023 and early 2024 models, and a later replication found no such effect"
+        },
+        {
+          "claimId": "prompting-129",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Certainty, evidence markers and tone changed whether 16 open models followed a stated belief, and larger ones followed less"
+        }
+      ]
+    },
+    {
+      "id": "prompting.prompt-fits-its-setup",
+      "category": "Technique Choice & Portability",
+      "action": "Decide which parts of a prompt need testing again when the model or the task changes",
+      "principle": "A prompt's advantage belongs to the model and the task it was tested on, so a new model or a new task needs its own test",
+      "prerequisites": [
+        "A prompt can be scored by running it on cases with known answers",
+        "Different companies and model sizes give different models"
+      ],
+      "misconception": "A good prompt is good in itself, so it stays good wherever you paste it",
+      "limits": [
+        "A prompt can still do well after a move, so the principle calls for a test and doesn't predict a failure",
+        "Much of the evidence comes from models released between 2022 and 2025"
+      ],
+      "takeaway": "Store each prompt with the model, the task and the test results behind it, and run the comparison again when one of them changes",
+      "situations": [
+        {
+          "id": "prompting.prompt-fits-its-setup.five-layouts-new-company",
+          "pattern": "predict-after-a-move",
+          "description": "A developer tested five prompt layouts on one model and is about to switch to another company's model."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.examples-that-stopped-helping",
+          "pattern": "weigh-help-against-cost",
+          "description": "Worked examples that helped an old model version make no difference on the new one."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.blog-layout-tip",
+          "pattern": "choose-the-evidence",
+          "description": "A blog reports a big gain from a prompt layout on another model."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.smaller-model-same-family",
+          "pattern": "reuse-or-retest",
+          "description": "A developer moves a tuned invoice prompt to a smaller model of the same family."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.claims-app-two-models",
+          "pattern": "choose-with-the-right-reason",
+          "description": "Two models swap places when each gets its own tuned prompt."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.ticket-search-to-sql",
+          "pattern": "reuse-method-or-result",
+          "description": "A developer has a tuned pattern for one task and a new task on the same model."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.plain-version-for-reasoning-model",
+          "pattern": "complete-the-comparison",
+          "description": "A prompt full of 2023 techniques moves to a model that reasons on its own."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.untested-backup-model",
+          "pattern": "find-the-blind-spot",
+          "description": "An app falls back to a second model that the tests never call."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.ten-task-average",
+          "pattern": "read-an-average",
+          "description": "A technique wins on average over ten tasks, and the reader's task wasn't among them."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.examples-help-one-family",
+          "pattern": "resolve-opposite-needs",
+          "description": "Removing examples helps one model family and hurts another that shares the prompt."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.two-weeks-or-an-afternoon",
+          "pattern": "spot-uneven-effort",
+          "description": "Two models are compared after very different amounts of prompt tuning."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.rule-for-25-teams",
+          "pattern": "design-a-standard",
+          "description": "A company wants to turn one team's success with a technique into a rule for 25 teams."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.three-year-old-prompt",
+          "pattern": "sort-parts-by-value",
+          "description": "An old prompt with four parts moves to a stronger model."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.five-star-library",
+          "pattern": "design-the-record",
+          "description": "A shared prompt library rates prompts without saying where they were tested."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.twelve-pairs-a-quarter",
+          "pattern": "scale-the-process",
+          "description": "Hand tuning for each task and model repeats every quarter, and the number of pairs grows."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.waiting-for-a-winner",
+          "pattern": "question-the-plan",
+          "description": "A platform group delays its work until a report names the best technique."
+        },
+        {
+          "id": "prompting.prompt-fits-its-setup.eleven-techniques",
+          "pattern": "test-by-removal",
+          "description": "A prompt collected 11 techniques over three model changes, and nobody removed any."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Format scores correlated only weakly between models. LLaMA-2 and Falcon models in 2023"
+        },
+        {
+          "claimId": "prompting-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best template didn't transfer, even inside one model family. Four classification datasets in 2024 and a 2025 study"
+        },
+        {
+          "claimId": "prompting-139",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tuning a prompt for each model changed which model ranked best. One 2026 study"
+        },
+        {
+          "claimId": "prompting-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three evaluations found no technique that wins across tasks and models"
+        },
+        {
+          "claimId": "prompting-140",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A search over patterns and examples found different winners by model and task. Seven models, three tasks, 2025"
+        },
+        {
+          "claimId": "prompting-165",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Techniques aged differently in the GPT and Qwen families. Function-level code generation only"
+        },
+        {
+          "claimId": "prompting-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Older techniques gave less or negative benefit on GPT-4o and o1 in 2024. Execution feedback and precise guidance kept their benefit"
+        },
+        {
+          "claimId": "prompting-32",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a prompt which works on one model works on another"
+        },
+        {
+          "claimId": "prompting-57",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a tuned prompt library carries its advantage everywhere"
+        }
+      ]
+    },
+    {
+      "id": "prompting.upgrade-changes-cases",
+      "category": "Technique Choice & Portability",
+      "action": "Check a model upgrade case by case before you move a working prompt to it",
+      "principle": "A new model version is a different model, so it can break cases that worked while its total score goes up",
+      "prerequisites": [
+        "A hosted model can change behind the same name",
+        "A total score adds up many separate cases"
+      ],
+      "misconception": "A newer version of the same model can only improve the results of an existing prompt",
+      "limits": [
+        "An upgrade can still be worth it when some cases break",
+        "The size of the damage varies between versions and tasks"
+      ],
+      "takeaway": "Run the same cases on the old and the new version, compare them in pairs, and look at every case that got worse",
+      "situations": [
+        {
+          "id": "prompting.upgrade-changes-cases.total-rises-by-six",
+          "pattern": "predict-hidden-losses",
+          "description": "The total score of a 100-question test rises after an upgrade."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.latest-or-dated-name",
+          "pattern": "choose-between-two-settings",
+          "description": "A developer picks between a moving model name and a dated one."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.reading-new-replies-alone",
+          "pattern": "find-the-blind-spot",
+          "description": "A developer checks a new model version by reading only its replies."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.greeting-after-upgrade",
+          "pattern": "choose-the-repair",
+          "description": "A new model version adds greetings that an old prompt used to prevent."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.two-weeks-of-questions",
+          "pattern": "spot-the-second-change",
+          "description": "Two model versions are compared on questions from two different weeks."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.missing-imports-after-upgrade",
+          "pattern": "choose-the-check",
+          "description": "Reviewers liked the new version's logic, and many of its scripts lack an import."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.worst-case-from-totals",
+          "pattern": "compute-the-worst-case",
+          "description": "A report gives only two totals, and the reader works out the largest hidden loss."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.small-input-output-check",
+          "pattern": "find-the-blind-spot",
+          "description": "An upgrade test checks only the output on small inputs."
+        },
+        {
+          "id": "prompting.upgrade-changes-cases.finnish-invoices",
+          "pattern": "set-a-release-rule",
+          "description": "Four upgrades raised the average while invoices in one language stopped working."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-164",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four studies from 2024 to 2026 found cases that broke under upgrades with a higher total"
+        },
+        {
+          "claimId": "prompting-166",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Silent updates made working prompts worse, and a structured migration recovered reliability. Two case studies"
+        },
+        {
+          "claimId": "prompting-167",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated code regressed in correctness, performance and error handling. Update scenarios in 2025"
+        },
+        {
+          "claimId": "prompting-168",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Side-by-side testing found about twice as many migration errors as checking by hand. One 2024 user study"
+        },
+        {
+          "claimId": "prompting-169",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an upgrade can only improve an existing prompt"
+        }
+      ]
+    },
+    {
+      "id": "prompting.say-what-you-need",
+      "category": "Technique Choice & Portability",
+      "action": "Find the requirement or definition that a prompt leaves out and write it down",
+      "principle": "The model can't know a requirement that you never state, and no trick phrase or automatic rewrite puts it there",
+      "prerequisites": [
+        "A model works from the text it receives",
+        "A task can have more than one sensible reading"
+      ],
+      "misconception": "Skill at prompting means knowing the right roles and magic phrases",
+      "limits": [
+        "A clear requirement doesn't guarantee that the model follows it",
+        "The training evidence comes from novices and students"
+      ],
+      "takeaway": "Before you try a trick, write down what a correct answer must contain and what counts as borderline",
+      "situations": [
+        {
+          "id": "prompting.say-what-you-need.late-orders-query",
+          "pattern": "compare-two-prompts",
+          "description": "Two colleagues ask the same model for a query about late orders, one vaguely and one with the facts."
+        },
+        {
+          "id": "prompting.say-what-you-need.letter-mixed-with-rules",
+          "pattern": "choose-the-edit",
+          "description": "A model confuses a sentence in a customer's letter with the developer's rules."
+        },
+        {
+          "id": "prompting.say-what-you-need.rounding-half-cents",
+          "pattern": "choose-the-edit",
+          "description": "A generated rounding function follows a normal rule that isn't the one finance uses."
+        },
+        {
+          "id": "prompting.say-what-you-need.hostile-or-teasing",
+          "pattern": "find-the-difference",
+          "description": "Two labellers with a guide agree, and a model with a persona doesn't."
+        },
+        {
+          "id": "prompting.say-what-you-need.optimizer-misses-end-date",
+          "pattern": "find-the-limit",
+          "description": "An optimizer tunes a summary prompt for smooth text, and a needed fact stays out."
+        },
+        {
+          "id": "prompting.say-what-you-need.sixty-combinations",
+          "pattern": "plan-the-data",
+          "description": "A script searches 60 prompt combinations, and the developer has 200 labelled posts."
+        },
+        {
+          "id": "prompting.say-what-you-need.notes-after-a-switch",
+          "pattern": "sort-lasting-knowledge",
+          "description": "A team changes models and looks through its notes on one prompt."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-132",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Requirement training gave 20 percent gains against 1 percent for trick training. 30 novices in 2024"
+        },
+        {
+          "claimId": "prompting-133",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Searching over definitions, instructions and examples helped more than personas or chain of thought. Labelling of psychological constructs in 2025"
+        },
+        {
+          "claimId": "prompting-134",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Better-structured prompts went with better answers. Students using ChatGPT in 2024, a link and not a proven cause"
+        },
+        {
+          "claimId": "prompting-123",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that learning tricks is what makes someone good at prompting"
+        }
+      ]
+    },
+    {
+      "id": "prompting.measure-before-you-believe",
+      "category": "Technique Choice & Portability",
+      "action": "Choose the test that shows whether a prompt or a technique works",
+      "principle": "Neither experience, a sensible-looking wording nor one good reply shows that a prompt works. A fair comparison on enough cases does",
+      "prerequisites": [
+        "Model replies vary",
+        "A score needs something to be compared with"
+      ],
+      "misconception": "You can judge a prompt by reading it, by who wrote it or by one good result",
+      "limits": [
+        "A test only covers the cases and the scoring that you put into it",
+        "Small differences can disappear when you run the test again"
+      ],
+      "takeaway": "Keep a set of cases with known answers, include a simple alternative, and let the results choose the prompt",
+      "situations": [
+        {
+          "id": "prompting.measure-before-you-believe.expert-predicts-prompt",
+          "pattern": "choose-the-evidence",
+          "description": "An experienced prompt writer predicts how an untested prompt will behave."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.ten-generated-instructions",
+          "pattern": "pick-by-scoring",
+          "description": "A developer has ten model-written instructions and 50 labelled tickets."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.one-short-email",
+          "pattern": "predict-from-one-success",
+          "description": "A prompt works on one short email and then meets a long supplier thread."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.ungrammatical-winner",
+          "pattern": "find-the-flawed-reason",
+          "description": "A reviewer rejects an ungrammatical prompt that wins on unseen cases."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.capitals-fixed-the-dates",
+          "pattern": "test-a-cause",
+          "description": "A teammate turns one good reply into a general rule about capitals."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.reread-line-2022",
+          "pattern": "reconcile-two-results",
+          "description": "A published trick shows no gain on a newer model."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.invoice-number-prompts",
+          "pattern": "find-the-missing-comparison",
+          "description": "Three prompts are compared on a job that a text pattern might do."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.bayes-advice-deliveries",
+          "pattern": "challenge-a-safe-belief",
+          "description": "A colleague adds sound statistical advice to a forecasting prompt without testing it."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.urgent-messages-accuracy",
+          "pattern": "compute-the-trivial-baseline",
+          "description": "Three prompts improve on an accuracy score where one label is rare."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.invoice-or-forecast",
+          "pattern": "compare-two-tasks",
+          "description": "The same checking line helps with a sum and does nothing for a prediction."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.icelandic-without-data",
+          "pattern": "find-the-hidden-cost",
+          "description": "An optimizer and a translator tied in French, and the next language has no checked data."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.lead-changes-hands",
+          "pattern": "decide-after-a-tie",
+          "description": "Two prompts swap the lead over five runs of the same test."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.tool-writes-the-prompts",
+          "pattern": "find-the-remaining-role",
+          "description": "A tool generates and scores prompts for 30 features, and the writers look for their role."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.nonsense-prompt-new-law",
+          "pattern": "plan-for-maintenance",
+          "description": "An unreadable optimized prompt has to change after a year in use."
+        },
+        {
+          "id": "prompting.measure-before-you-believe.fourteen-wrong-answers",
+          "pattern": "bound-the-damage",
+          "description": "A test behind two years of decisions turns out to have wrong official answers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-135",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Experienced prompt writers still struggled to predict the model. 20 interviews in 2024, plus a 2023 study of non-experts"
+        },
+        {
+          "claimId": "prompting-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A model wrote and selected instructions that matched or beat human ones on 19 of 24 tasks. 2022 models"
+        },
+        {
+          "claimId": "prompting-137",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Optimized prompts can beat human ones and often look odd. Models from 2022 to 2024"
+        },
+        {
+          "claimId": "prompting-138",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Optimized and expert prompts were mostly tied on linguistic tasks in 2026. The optimizer had labelled data"
+        },
+        {
+          "claimId": "prompting-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "61 percent of prompt-design studies in a medical review had no comparison with a non-prompt approach"
+        },
+        {
+          "claimId": "prompting-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Well-known techniques showed no significant difference on nearly every test in 2024"
+        },
+        {
+          "claimId": "prompting-191",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most of 38 forecasting prompts gave negligible gains and some lowered accuracy in 2025"
+        },
+        {
+          "claimId": "prompting-123",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that tricks are what makes someone good at prompting"
+        }
+      ]
+    },
+    {
+      "id": "prompting.prompt-or-train",
+      "category": "Technique Choice & Portability",
+      "action": "Weigh a prompted model against a trained one for a given task, volume and rate of change",
+      "principle": "Prompting and training each win on some tasks, so the choice turns on the task, the volume and how well each side was set up",
+      "prerequisites": [
+        "Fine-tuning trains a model further on your own examples",
+        "A hosted model charges for the text it reads and writes"
+      ],
+      "misconception": "One of the two, prompting a big model or training a small one, is always the stronger choice",
+      "limits": [
+        "The results come from particular tasks and models, and the direction reverses between tasks",
+        "The cost advice for your own project depends on your own numbers"
+      ],
+      "takeaway": "Give both options a fair try on your own task, and count the running cost and the upkeep",
+      "situations": [
+        {
+          "id": "prompting.prompt-or-train.eight-ticket-labels",
+          "pattern": "match-tool-to-job",
+          "description": "A boss prefers a large model for a sorting job because of skills that the job doesn't use."
+        },
+        {
+          "id": "prompting.prompt-or-train.soft-prompt-text-api",
+          "pattern": "explain-the-blocker",
+          "description": "A developer wants to send a learned soft prompt through an API that accepts only text."
+        },
+        {
+          "id": "prompting.prompt-or-train.contract-model-vendor",
+          "pattern": "find-the-missing-comparison",
+          "description": "A trained contract model is compared with a general model that got a one-line prompt."
+        },
+        {
+          "id": "prompting.prompt-or-train.small-frozen-model",
+          "pattern": "find-the-limit",
+          "description": "A soft prompt works on a large frozen model and fails on a small one."
+        },
+        {
+          "id": "prompting.prompt-or-train.ninth-ticket-label",
+          "pattern": "find-the-limit",
+          "description": "A developer lists the changes that would make a trained ticket classifier out of date."
+        },
+        {
+          "id": "prompting.prompt-or-train.matching-words-score",
+          "pattern": "question-the-metric",
+          "description": "A trained small model wins on a score that counts matching words."
+        },
+        {
+          "id": "prompting.prompt-or-train.comparison-a-year-old",
+          "pattern": "find-the-outdated-decision",
+          "description": "Two model choices rest on a year-old comparison, and one of the models has changed."
+        },
+        {
+          "id": "prompting.prompt-or-train.search-or-contract-checker",
+          "pattern": "compute-the-break-even",
+          "description": "Two features with very different volumes could each get a trained small model."
+        },
+        {
+          "id": "prompting.prompt-or-train.yearly-medical-training",
+          "pattern": "find-the-missing-comparison",
+          "description": "A team trains each new open model and only ever compares it with the last trained one."
+        },
+        {
+          "id": "prompting.prompt-or-train.forty-changing-examples",
+          "pattern": "find-the-hidden-trade-off",
+          "description": "A trained add-on would replace prompt examples that a policy team rewrites every week."
+        },
+        {
+          "id": "prompting.prompt-or-train.drop-the-voting",
+          "pattern": "compute-the-interaction",
+          "description": "Two changes give more together than apart, and a manager wants to remove one."
+        },
+        {
+          "id": "prompting.prompt-or-train.thousand-example-rule",
+          "pattern": "find-the-wrong-assumption",
+          "description": "An architecture guide forbids training below 1,000 examples."
+        },
+        {
+          "id": "prompting.prompt-or-train.reasoning-rule-meets-lookup",
+          "pattern": "find-the-harmful-leftover",
+          "description": "A rule for long reasoning stays in the prompt after the answer page was added."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fine-tuned models beat prompted GPT-4 at code generation, and the result reversed for comments"
+        },
+        {
+          "claimId": "prompting-188",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fine-tuned small models matched or beat prompted large ones on structured outputs and fixed labels, at far lower cost"
+        },
+        {
+          "claimId": "prompting-189",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A carefully prompted open 34B model beat open models trained for medicine in 2024"
+        },
+        {
+          "claimId": "prompting-190",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Training a small part of a model on a few examples beat putting examples in the prompt. T0-based models in 2022"
+        },
+        {
+          "claimId": "prompting-192",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Training and voting together gained far more than training alone. Forced long reasoning hurt when the context was good. Gemma 3 and MedGemma in 2026"
+        },
+        {
+          "claimId": "prompting-193",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Learned soft prompts beat human ones, and a frozen model needed billions of parameters to compete. GatorTron in 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompting.look-after-prompts-and-code",
+      "category": "Technique Choice & Portability",
+      "action": "Predict what happens later to prompts and AI-written code that nobody looks after",
+      "principle": "Prompts and AI-written code stay in the product, so they need the same reasons, reviews and single sources as any other code",
+      "prerequisites": [
+        "Version control and commit messages",
+        "Code review"
+      ],
+      "misconception": "Prompts are only text and AI-written code is throwaway, so neither needs upkeep",
+      "limits": [
+        "The code evidence comes from open-source repositories",
+        "Survival of code says nothing about whether the code is good"
+      ],
+      "takeaway": "Record why a prompt changed, keep shared facts in one place, and review AI-written code as code you'll keep",
+      "situations": [
+        {
+          "id": "prompting.look-after-prompts-and-code.unexplained-prompt-line",
+          "pattern": "find-the-missing-fact",
+          "description": "A developer wants to delete a strange line from a prompt, and the commit message gives no reason for it."
+        },
+        {
+          "id": "prompting.look-after-prompts-and-code.english-or-customer-language",
+          "pattern": "predict-from-conflict",
+          "description": "Two rules about the reply language contradict each other after an edit."
+        },
+        {
+          "id": "prompting.look-after-prompts-and-code.refund-period-two-prompts",
+          "pattern": "choose-the-design",
+          "description": "One of two prompts that hold the same fact gets updated."
+        },
+        {
+          "id": "prompting.look-after-prompts-and-code.four-pasted-copies",
+          "pattern": "explain-persistence",
+          "description": "A reviewer approves duplicated AI-written code and expects it to be cleaned up later."
+        },
+        {
+          "id": "prompting.look-after-prompts-and-code.lines-after-a-year",
+          "pattern": "choose-with-the-right-reason",
+          "description": "A manager wants to stop reviewing agent code, and the repository shows how long it lasts."
+        },
+        {
+          "id": "prompting.look-after-prompts-and-code.agent-after-six-months",
+          "pattern": "choose-the-evidence",
+          "description": "A director judges an agent only by the number of merged changes, which is back to normal."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-136",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Only 21.9 percent of prompt changes were explained in a commit message. 243 repositories in 2024"
+        },
+        {
+          "claimId": "prompting-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "After adopting agents, speed gains faded while warnings and complexity stayed up. Open-source repositories"
+        },
+        {
+          "claimId": "prompting-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "22.7 percent of tracked AI-introduced issues still survived at the latest revision. Mostly code smells"
+        },
+        {
+          "claimId": "prompting-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agent code was modified slightly less often than human code. 201 open-source projects in 2026"
+        },
+        {
+          "claimId": "prompting-76",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that agent code is disposable"
+        }
+      ]
+    },
+    {
+      "id": "prompting.assemble-the-full-request",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Gather the scattered requirements of a conversation into one complete request before the model does the work",
+      "principle": "A model that meets the requirements one message at a time starts from an incomplete picture, so one request that holds every live requirement gives it a better chance than the same facts spread over a chat",
+      "prerequisites": [
+        "A chat model reads the earlier messages along with the newest one"
+      ],
+      "misconception": "The same requirements lead to the same result, whether they arrive together or one by one",
+      "limits": [
+        "Consolidation recovers much of the loss, not always all of it",
+        "A rewritten request helps only when it keeps every live requirement"
+      ],
+      "takeaway": "Before the model builds something, write one request that states everything that still applies, and leave out what doesn't",
+      "situations": [
+        {
+          "id": "prompting.assemble-the-full-request.csv-export-two-ways",
+          "pattern": "compare-two-deliveries",
+          "description": "Two developers give the same model the same requirements, one in a single message and one in six."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.booking-form-restart",
+          "pattern": "choose-the-first-message",
+          "description": "A developer restarts a chat about a booking form after the model broke three agreed rules."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.report-builder-questions",
+          "pattern": "redesign-the-flow",
+          "description": "A report builder asks three questions and has a model write a query after each answer."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.event-planner-input",
+          "pattern": "choose-the-model-input",
+          "description": "An event planning app sends the raw chat to the model, and the replies miss details."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.cancelled-hotel",
+          "pattern": "explain-a-remaining-error",
+          "description": "A trip planner sends a correct list of current wishes along with the full chat, and old wishes still slip in."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.eight-features-minus-four",
+          "pattern": "find-the-flaw",
+          "description": "A colleague thinks that withdrawn features make a chat easier than one that never had them."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.shared-rewriting-step",
+          "pattern": "protect-a-dependency",
+          "description": "A product depends on a step that turns each chat into one request, and several teams will change that step."
+        },
+        {
+          "id": "prompting.assemble-the-full-request.rules-file-with-dead-rules",
+          "pattern": "maintenance-policy",
+          "description": "A project's rules file grows by corrections at the bottom, and agents keep following rules that no longer apply."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Same tasks score lower when spread over turns, in three benchmarks. The largest tested six generation tasks on the top models of 2025"
+        },
+        {
+          "claimId": "prompting-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three 2025 and 2026 methods that consolidate the conversation recover much of the loss"
+        },
+        {
+          "claimId": "prompting-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Superseded requirements lower task success in eight 2026 models, and tracking the active ones closes only part of the gap"
+        },
+        {
+          "claimId": "prompting-62",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that a model does as well when the same requirements arrive over several turns"
+        }
+      ]
+    },
+    {
+      "id": "prompting.stop-early-errors-spreading",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Find the early message that later answers depend on, and fix or remove it there",
+      "principle": "A model reads its own earlier replies as part of the input, so an early guess, mistake or pattern shapes what it writes next",
+      "prerequisites": [
+        "The model's own replies are part of the chat that it reads"
+      ],
+      "misconception": "Once the model agrees with a correction, the old mistake has no more influence",
+      "limits": [
+        "Not every early mistake spreads",
+        "The size of the effect differs between models and tasks"
+      ],
+      "takeaway": "Settle the open points before the first answer, repeat a correction when it matters again, and start clean when old replies keep leading the model astray",
+      "situations": [
+        {
+          "id": "prompting.stop-early-errors-spreading.menu-translation-basket",
+          "pattern": "explain-a-relapse",
+          "description": "A corrected term in a menu translation comes back fifteen messages later."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.returns-page-30-days",
+          "pattern": "choose-a-prompt-line",
+          "description": "A developer asks for a returns page long after correcting the model's assumption about the return period."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.mysql-instead-of-postgres",
+          "pattern": "choose-the-recovery",
+          "description": "A wrong guess about the database keeps coming back after two corrections."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.shift-planner-too-soon",
+          "pattern": "choose-a-prompt-line",
+          "description": "A model writes a full program after the first of several messages and patches it from then on."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.eighty-ticket-summaries",
+          "pattern": "find-the-source",
+          "description": "An agent's ticket summaries start to use the same opening after about thirty tickets in one chat."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.same-length-different-distance",
+          "pattern": "controlled-comparison",
+          "description": "Two chats of equal length differ in how far back the needed detail is."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.nine-version-bumps",
+          "pattern": "instruction-against-pattern",
+          "description": "An agent repeats the same kind of fix for a tenth time after being told to try something else."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.three-hundred-help-articles",
+          "pattern": "two-constraints",
+          "description": "A translation agent copies its own phrases, but product names must stay consistent across articles."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.ten-errors-one-source",
+          "pattern": "misleading-count",
+          "description": "An error log counts ten wrong answers that all rest on one wrong number from early in the chat."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.ask-about-anything",
+          "pattern": "unseen-variable",
+          "description": "A new feature lowers answer quality while the length of the chats stays the same."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.accepted-corrections",
+          "pattern": "repair-a-metric",
+          "description": "A metric counts a correction as accepted after one reply, while users repeat the same corrections."
+        },
+        {
+          "id": "prompting.stop-early-errors-spreading.one-question-per-build",
+          "pattern": "place-a-checkpoint",
+          "description": "An app-building agent may ask the customer only once, and most failures start with an early wrong guess."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study of over 200,000 simulated conversations: models rely on early wrong assumptions, rarely recover, and try final solutions too early"
+        },
+        {
+          "claimId": "prompting-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ten 2024 models on 1,170 multi-turn queries: distance to the relevant content and spreading errors matter most"
+        },
+        {
+          "claimId": "prompting-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Eight agentic environments in 2026: models copy their own earlier responses, more so as the context grows"
+        },
+        {
+          "claimId": "prompting-159",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2024 models gradually return to their earlier answer. Prompts that repeat the feedback helped"
+        },
+        {
+          "claimId": "prompting-62",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that details can arrive at any time without a cost"
+        }
+      ]
+    },
+    {
+      "id": "prompting.keep-instructions-alive",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Predict which instructions weaken as a conversation grows, and repeat or check them during the chat",
+      "principle": "An instruction that holds in the first reply can lose its hold as the chat grows, and bans and piles of rules are more fragile than a single fact or a single requirement",
+      "prerequisites": [
+        "A system prompt holds standing instructions for the whole chat"
+      ],
+      "misconception": "An instruction in the system prompt works equally well at every point of the chat",
+      "limits": [
+        "The speed of the decay depends on the model and the prompt",
+        "A repeated instruction helps only while it's still true"
+      ],
+      "takeaway": "Check late replies as well as first ones, and send the standing instructions again before they fade",
+      "situations": [
+        {
+          "id": "prompting.keep-instructions-alive.writing-app-third-reply",
+          "pattern": "extrapolate-from-first-reply",
+          "description": "A writing app is tested on first replies only, while its users add an instruction with every message."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.beginner-spanish-tutor",
+          "pattern": "choose-the-remedy",
+          "description": "A language tutor's replies get harder over twenty messages although the opening instruction asks for beginner level."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.postgres-and-four-parts",
+          "pattern": "explain-a-difference",
+          "description": "After 150 messages, a model still knows a fact from the start but skips one part of a four-part instruction."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.bank-two-rules",
+          "pattern": "explain-a-difference",
+          "description": "A bank assistant keeps a requirement in late replies and breaks a ban that it followed early on."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.grumpy-innkeeper",
+          "pattern": "explain-a-drift",
+          "description": "A game character loses its personality by the eighth exchange although its system prompt goes out with each call."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.one-rule-or-six",
+          "pattern": "compare-two-loads",
+          "description": "Two assistants on the same model differ only in the number of rules that must hold."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.coaching-goal-reminder",
+          "pattern": "compare-two-remedies",
+          "description": "A developer weighs a longer opening paragraph against a short goal line that's repeated during the chat."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.curl-rule-added-late",
+          "pattern": "choose-what-to-check",
+          "description": "A developer adds a sixth rule in the middle of a chat, and the next page follows it."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.tenth-question-alone",
+          "pattern": "isolate-the-variable",
+          "description": "A developer sends the question that failed in a long chat to the same bot in a new chat."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.phone-number-monitor",
+          "pattern": "judge-a-monitor",
+          "description": "A team watches one requirement in long health chats and relies on it for a ban as well."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.nightly-order-number",
+          "pattern": "judge-a-test",
+          "description": "A nightly test asks for an early fact and misses that late replies skip parts of the format."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.form-assistant-upgrade",
+          "pattern": "limit-of-a-test",
+          "description": "A colleague proposes a reasoning model on the strength of one-message tests, while the failures come at the third reply."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.legal-bot-average",
+          "pattern": "choose-the-breakdown",
+          "description": "A high average covers mostly short chats, and a few users see replies that ignore the prompt."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.rome-to-lisbon",
+          "pattern": "remedy-that-backfires",
+          "description": "An app keeps repeating the user's first goal after the user has changed it."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.seven-rules-three-in-code",
+          "pattern": "explain-a-side-effect",
+          "description": "A team can move three of a report bot's seven rules out of the prompt and into code."
+        },
+        {
+          "id": "prompting.keep-instructions-alive.quarter-of-engineering",
+          "pattern": "allocate-investment",
+          "description": "A team has one quarter to improve an assistant that remembers facts but skips parts of its report."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "14 models in 2024: accuracy falls with each turn, also for the reasoning model o1-preview"
+        },
+        {
+          "claimId": "prompting-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reminders reduced drift on open-weight models in 2025, and a dedicated prefix helped 1.7B to 7B models"
+        },
+        {
+          "claimId": "prompting-158",
+          "role": "supports",
+          "basis": "observed",
+          "note": "System-prompt drift within eight rounds for LLaMA2-chat-70B and GPT-3.5 in 2024, in chats between two bots"
+        },
+        {
+          "claimId": "prompting-160",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2026 benchmark: a drop of more than 11 percent for one constraint and more than 40 percent for several"
+        },
+        {
+          "claimId": "prompting-161",
+          "role": "supports",
+          "basis": "observed",
+          "note": "12 models in 2026: prohibitions decay over turns while requirements hold, and repeating them early restores compliance"
+        },
+        {
+          "claimId": "prompting-162",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2025 models over 200 turns: facts survive better than expected, parts of multi-part instructions get skipped"
+        }
+      ]
+    },
+    {
+      "id": "prompting.separate-work-in-threads",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Choose what a piece of work should share a conversation with, and which model should carry it on",
+      "principle": "Everything in a conversation can color the next answer, so an unrelated exploration, an old topic or another model's replies change what you get",
+      "prerequisites": [
+        "A new chat starts without the messages of the old one"
+      ],
+      "misconception": "The model uses only the relevant part of the chat and leaves the rest alone",
+      "limits": [
+        "Branching helps most in complex work with side topics that are far from the main one",
+        "Some models continue another model's chat better than their own"
+      ],
+      "takeaway": "Give a distant side topic its own branch, start a new chat for a new topic, and test every model handoff that you ship",
+      "situations": [
+        {
+          "id": "prompting.separate-work-in-threads.logging-side-topic",
+          "pattern": "name-the-benefit",
+          "description": "A developer moves a library comparison out of a payments design chat into a branch."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.migration-side-questions",
+          "pattern": "pick-the-candidate",
+          "description": "Four side questions come up during a chat about a database migration."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.large-to-small-switch",
+          "pattern": "find-the-test-gap",
+          "description": "A support app moves each chat from a large model to a small one, and each model was tested on its own chats."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.party-to-outage",
+          "pattern": "choose-the-reset",
+          "description": "A formal notice picks up the tone of twenty messages about party invitations, despite a reset line."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.reverse-handoff",
+          "pattern": "limit-of-a-test",
+          "description": "A team wants to reuse a successful handoff test for the opposite direction."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.search-after-data-model",
+          "pattern": "choose-the-branch-point",
+          "description": "A new feature needs an early decision from a long chat, but not the bug hunt that followed."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.sounds-wrong-reports",
+          "pattern": "redesign-a-test",
+          "description": "A weekly fact check passes after topic switches while staff complain about how the answers sound."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.router-ratings",
+          "pattern": "find-the-confounder",
+          "description": "A router gives model B only chats that model A began, and B's ratings are compared with A's."
+        },
+        {
+          "id": "prompting.separate-work-in-threads.fourteen-reset-lines",
+          "pattern": "accumulated-fixes",
+          "description": "A team adds one reset line after another for a year, and topic leaks are as common as before."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2025 experiment with 30 software engineering scenarios: branches gave better answers with 58 percent less context"
+        },
+        {
+          "claimId": "prompting-163",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five 2026 models: earlier topics leak into the next answer, mostly as style near its start, and reset instructions are unreliable"
+        },
+        {
+          "claimId": "prompting-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2026 models: one handoff moved strict success by -8 to +13 points, depending on the models"
+        }
+      ]
+    },
+    {
+      "id": "prompting.long-runs-lose-reliability",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Judge an agent by its whole run, and spend checks on the steps where one mistake does the most harm",
+      "principle": "In a chain of dependent steps every step is another chance to fail, one stray step makes the next more likely, and a wrong change to real data hurts more than a wrong lookup",
+      "prerequisites": [
+        "An agent works in a loop of model calls and tool calls"
+      ],
+      "misconception": "An agent that does each step well will do the whole job well, and a shorter history cures the failures of a long run",
+      "limits": [
+        "The arithmetic of multiplied success rates assumes that the steps slip independently",
+        "Steps that don't depend on each other don't form one chain"
+      ],
+      "takeaway": "Shorten the chain, guard the actions that change data, stop a run when it strays, and measure finished jobs",
+      "situations": [
+        {
+          "id": "prompting.long-runs-lose-reliability.thirty-settings-files",
+          "pattern": "predict-a-fix",
+          "description": "A teammate wants to trim the history of an agent whose 30 dependent steps all have the same small failure rate."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.twenty-step-job",
+          "pattern": "multiply-success-rates",
+          "description": "An agent with a 95 percent success rate per step runs a job of 20 steps."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.release-agent-longer-job",
+          "pattern": "extrapolate-to-longer-run",
+          "description": "A release agent with a good record on 4-step jobs gets a job with 16 dependent steps."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.last-ten-steps",
+          "pattern": "test-a-theory",
+          "description": "A developer cuts an agent's history to ten steps to cure late failures, and the failures come sooner."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.twelve-step-chain",
+          "pattern": "compare-improvements",
+          "description": "A team compares four changes to an agent that runs twelve dependent steps."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.fifty-test-files",
+          "pattern": "compare-two-remedies",
+          "description": "A team compares a trimmed history with one run per file for an agent that rewrites fifty independent files."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.airline-two-slips",
+          "pattern": "weigh-two-errors",
+          "description": "An airline agent makes one wrong lookup that it corrects and one wrong change to a booking."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.invoice-four-parts",
+          "pattern": "account-for-a-gap",
+          "description": "Four well-tested parts of an invoice agent fail together far more often than their separate rates predict."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.dashboard-counts-strays",
+          "pattern": "judge-a-metric",
+          "description": "A dashboard counts nine extra searches as worse than one unrequested refund."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.planner-critic-retry",
+          "pattern": "choose-the-criterion",
+          "description": "A team considers three additions to an agent that finishes 60 of 100 long jobs."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.odd-call-rates",
+          "pattern": "read-a-conditional-rate",
+          "description": "An agent's logs show a higher rate of odd calls right after an odd call than after a normal one."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.approve-every-call",
+          "pattern": "allocate-attention",
+          "description": "Approvers of a support agent stop reading because most of what they approve is harmless."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.hour-long-runs",
+          "pattern": "choose-a-policy",
+          "description": "A team lets hour-long agent runs finish even when odd actions start to pile up."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.first-ten-calls-only",
+          "pattern": "blind-monitoring",
+          "description": "A team records only the first ten of sixty tool calls and finds no sign of trouble in six months of data."
+        },
+        {
+          "id": "prompting.long-runs-lose-reliability.longer-jobs-every-year",
+          "pattern": "flat-metric-over-time",
+          "description": "A team uses each gain in per-step quality to give its agent longer jobs, and the finish rate stays flat."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study, nine models: near-perfect to near-zero success within sixteen dependent steps on a tool-use loop"
+        },
+        {
+          "claimId": "prompting-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The same study: a bounded context window made the decay steeper"
+        },
+        {
+          "claimId": "prompting-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2025 models on airline and retail tasks: deviations in actions that change data cut the odds of success, read-only ones had little effect"
+        },
+        {
+          "claimId": "prompting-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "22 models in 2026: an off-path tool call raises the chance that the next is off-path by 22.7 points, with a gap after the first half"
+        },
+        {
+          "claimId": "prompting-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2026 synthesis of 27 papers: failures grow nonlinearly with length, and scaffolding doesn't consistently help"
+        },
+        {
+          "claimId": "prompting-66",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that a trimmed window prevents the decay"
+        },
+        {
+          "claimId": "prompting-70",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that success at each step means success at the whole task"
+        }
+      ]
+    },
+    {
+      "id": "prompting.test-real-conversations",
+      "category": "Multi-Turn & Long Runs",
+      "action": "Test an assistant on conversations that behave like the ones its users have",
+      "principle": "A score covers only the kind of conversation that was tested, so single questions and tidy chats say little about follow-ups, changes of mind and answers that need several earlier turns",
+      "prerequisites": [
+        "A benchmark is a fixed set of test cases with a score",
+        "A bot with search looks up documents before it answers"
+      ],
+      "misconception": "A high score on an easy or single-question test carries over to real conversations",
+      "limits": [
+        "A realistic test still covers only the situations in it",
+        "An AI judge agrees with people only to a degree"
+      ],
+      "takeaway": "Build the test from real chats with their messy parts, and check the search query and the final answer separately",
+      "situations": [
+        {
+          "id": "prompting.test-real-conversations.printer-reset-search",
+          "pattern": "find-the-missing-input",
+          "description": "A help bot searches with a follow-up question that says 'it' instead of the product name."
+        },
+        {
+          "id": "prompting.test-real-conversations.part-time-parent",
+          "pattern": "locate-the-failure",
+          "description": "A policy bot finds two correct pages in two turns and uses only one in the answer that needs both."
+        },
+        {
+          "id": "prompting.test-real-conversations.three-models-at-98",
+          "pattern": "explain-a-blind-test",
+          "description": "Three models tie near the top of an old chat test and behave differently in an app."
+        },
+        {
+          "id": "prompting.test-real-conversations.messy-chats-removed",
+          "pattern": "predict-a-measurement-failure",
+          "description": "A team filters out chats with changes of mind and references to earlier messages before it builds a test."
+        },
+        {
+          "id": "prompting.test-real-conversations.months-of-ranking-work",
+          "pattern": "misplaced-investment",
+          "description": "A team improves result ranking for months while the rewritten queries are what goes wrong in long chats."
+        },
+        {
+          "id": "prompting.test-real-conversations.every-chat-gets-an-eight",
+          "pattern": "repair-a-judge",
+          "description": "An AI judge with a general prompt gives nearly every long chat the same rating."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 benchmark: models near perfect on older tests stay below 50 percent, scored by an AI judge with a rubric for each case"
+        },
+        {
+          "claimId": "prompting-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ten assistants with eight retrieval systems in 2026: distorted queries, or right pages that the model fails to combine across turns"
+        }
+      ]
+    },
+    {
+      "id": "prompting.wording-is-part-of-the-input",
+      "category": "Prompt Format & Wording",
+      "action": "Treat every change to a prompt's words, layout or whitespace as a change that can alter the answers",
+      "principle": "A model reads the exact text it receives, so two prompts that mean the same to a person are still two different inputs.",
+      "prerequisites": [
+        "A prompt is sent to a model as text",
+        "Accuracy is the share of test cases with a right answer"
+      ],
+      "misconception": "A change that keeps the meaning can't change the result.",
+      "limits": [
+        "The size of the effect varies by model and task, and the largest gaps come from open or older models",
+        "A small edit can change an answer, but often it changes nothing"
+      ],
+      "takeaway": "Rerun the prompt tests after a layout or wording change, and keep the exact text that was sent.",
+      "situations": [
+        {
+          "id": "prompting.wording-is-part-of-the-input.tidied-ticket-prompt",
+          "pattern": "explain-a-drop",
+          "description": "A cosmetic edit to a ticket sorting prompt is followed by lower accuracy on the same tests."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.json-from-another-tool",
+          "pattern": "choose-a-remedy",
+          "description": "A fixed upstream tool sends JSON, and an older model handles it badly."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.one-extra-space",
+          "pattern": "explain-the-mechanism",
+          "description": "Two prompts that differ by a trailing space give two labels for one review."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.two-summary-wordings",
+          "pattern": "choose-the-evidence",
+          "description": "Two colleagues disagree about two equally clear wordings of a summary request."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.headings-in-one-prompt",
+          "pattern": "fix-the-experiment",
+          "description": "Two instructions are compared in prompts that also differ in layout."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.json-or-yaml-settings",
+          "pattern": "find-the-flaw",
+          "description": "A colleague argues from parsers that JSON and YAML are the same to a model."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.label-in-xml",
+          "pattern": "find-the-missing-check",
+          "description": "A prompt now asks for XML, and all the format checks pass."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.booking-bot-sentences",
+          "pattern": "extend-the-test",
+          "description": "A bot is tested with one developer-written sentence for each kind of request."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.model-cannot-sort",
+          "pattern": "find-the-counterexample",
+          "description": "A model is about to be rejected after a test with one layout."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.version-seven",
+          "pattern": "find-the-overclaim",
+          "description": "The worst of 20 wordings is fixed, and a report claims that no weak wording is left."
+        },
+        {
+          "id": "prompting.wording-is-part-of-the-input.tidying-libraries",
+          "pattern": "choose-the-record",
+          "description": "Libraries alter prompts after they're saved, and labels shift with no recorded edit."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Meaning-preserving format changes moved accuracy by up to 76 points on LLaMA-2-13B, which is near the worst case and not typical."
+        },
+        {
+          "claimId": "prompting-154",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Plain text, Markdown, JSON and YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024. GPT-4 was more robust."
+        },
+        {
+          "claimId": "prompting-155",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A trailing space could flip a label and an XML request changed many labels, on ChatGPT-era text classification."
+        },
+        {
+          "claimId": "prompting-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best and worst paraphrase differed by up to 45 points in 2024 models, and the worst could not be predicted in advance."
+        }
+      ]
+    },
+    {
+      "id": "prompting.no-format-fits-every-model",
+      "category": "Prompt Format & Wording",
+      "action": "Choose a prompt format by testing it on the model and the task that will use it",
+      "principle": "The effect of a format belongs to a pair of model and task, so a result from one pair doesn't settle another.",
+      "prerequisites": [
+        "The same content can be written as plain text, Markdown, JSON or a table",
+        "Hosted models charge by the token"
+      ],
+      "misconception": "One format, or one tuned prompt, works best for every model.",
+      "limits": [
+        "A format can still win clearly for one model on one task",
+        "Format doesn't add information that the prompt lacks"
+      ],
+      "takeaway": "Test the format on your own model before you convert prompts or documents, and test again when the model changes.",
+      "situations": [
+        {
+          "id": "prompting.no-format-fits-every-model.blog-post-markdown",
+          "pattern": "certain-versus-hoped",
+          "description": "A developer converts a working plain-text prompt to Markdown because of a blog post."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.prompt-tuned-on-a",
+          "pattern": "find-the-unfair-part",
+          "description": "A prompt is tuned on one model for two weeks and then used to compare it with another."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.json-for-meetings",
+          "pattern": "carry-over-or-not",
+          "description": "A format that worked for code translation is proposed for meeting summaries."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.late-returns",
+          "pattern": "find-what-is-missing",
+          "description": "A vague return rule leads the model to accept a late return."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.higher-ranked-model",
+          "pattern": "predict-after-a-swap",
+          "description": "A tuned prompt moves unchanged to a model with a higher public rank."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.markdown-replies",
+          "pattern": "find-the-flaw",
+          "description": "A colleague infers the best input format from the style of a model's replies."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.five-thousand-contracts",
+          "pattern": "choose-the-evidence",
+          "description": "A three-week document cleanup is planned to improve a model's answers."
+        },
+        {
+          "id": "prompting.no-format-fits-every-model.structure-does-not-help-note",
+          "pattern": "narrow-the-conclusion",
+          "description": "A no-gain result on one model is quoted as a general rule during a model change."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Across five models in 2026, Markdown didn't beat plain text, prose or tables, and it cost 22 to 37 percent more tokens than plain text."
+        },
+        {
+          "claimId": "prompting-154",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The format that worked varied across tasks and OpenAI models in 2024."
+        },
+        {
+          "claimId": "prompting-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Meaning-preserving changes altered the ranking of models in 63 percent of cases, in one 2026 pipeline."
+        },
+        {
+          "claimId": "prompting-171",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Well-structured legal text raised GPT-4.1 by about 20 points and hardly moved GPT-4o, on contract questions in 2025."
+        },
+        {
+          "claimId": "prompting-170",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that one format is best for every model. It was searched for and contradicted."
+        },
+        {
+          "claimId": "prompting-32",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a good prompt carries over to any model. It was searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "prompting.steadiness-is-a-separate-quality",
+      "category": "Prompt Format & Wording",
+      "action": "Check how steady a model is across wordings separately from its size, price, training and average score",
+      "principle": "Being accurate, large, expensive or trained for a field doesn't by itself make a model steady when the wording changes.",
+      "prerequisites": [
+        "Fine-tuning means extra training on chosen data",
+        "An average can hide single bad results"
+      ],
+      "misconception": "A bigger, paid, specialized or specially trained model no longer cares how a prompt is worded.",
+      "limits": [
+        "Larger and instruction-tuned models are often steadier, though not completely",
+        "When one fixed prompt is all that is ever sent, steadiness across wordings matters less"
+      ],
+      "takeaway": "Ask for the worst wording as well as the average, and test the wordings that your users will type.",
+      "situations": [
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.eight-example-invoices",
+          "pattern": "judge-a-safeguard",
+          "description": "Examples are added to a prompt and then used as a reason to skip layout tests."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.seven-to-seventy-billion",
+          "pattern": "plan-the-tests",
+          "description": "Layout tests are planned for a larger version of an open model."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.vendor-medical-model",
+          "pattern": "match-test-to-claim",
+          "description": "A vendor supports a claim about doctors' phrasing with an exam score."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.skip-the-easy-ones",
+          "pattern": "find-the-blind-spot",
+          "description": "A plan tests rewordings of hard questions and skips the easy ones."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.triage-to-be-safe",
+          "pattern": "find-the-assumption",
+          "description": "Two models tie in standard wording, and the specialist one is chosen as the safe option."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.odd-answers-only",
+          "pattern": "find-the-side-effect",
+          "description": "A larger, steadier model makes a review method based on odd-looking answers less effective."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.finished-commercial-product",
+          "pattern": "find-the-assumption",
+          "description": "A wording check is dropped because the new image model is a paid product."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.tuned-model-new-template",
+          "pattern": "judge-the-reason",
+          "description": "A high score for obeying instructions is used as a reason to skip an accuracy test on a new template."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.doses-that-change",
+          "pattern": "match-fix-to-cause",
+          "description": "A clinical model has the knowledge but changes a dose when a question is reworded."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.works-however-phrased",
+          "pattern": "find-the-missing-number",
+          "description": "A vendor supports a promise about every phrasing with an average."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.one-fixed-photo-question",
+          "pattern": "find-the-limit",
+          "description": "A sensitive model wins with the one fixed question that an app sends."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.six-month-training-method",
+          "pattern": "choose-the-baseline",
+          "description": "A costly robustness method is proposed while a one-week alternative exists."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.forty-photo-teams",
+          "pattern": "find-the-cheap-test",
+          "description": "Teams with similar photos and different questions get different accuracy from one model."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.four-percent-overall",
+          "pattern": "redesign-the-metric",
+          "description": "An improving average hides one subject on which customers still get different answers."
+        },
+        {
+          "id": "prompting.steadiness-is-a-separate-quality.five-year-contract",
+          "pattern": "choose-the-commitment",
+          "description": "Sales wants a contract promise based on a model trained for robustness."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Format sensitivity stayed with larger models, more examples and instruction tuning, on open models of 2023 and 2024."
+        },
+        {
+          "claimId": "prompting-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Clinical models were more brittle to doctors' phrasing than general ones, across seven models in 2024."
+        },
+        {
+          "claimId": "prompting-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Scaling and tuning improved stability, but pockets of variability remained at every difficulty level, in a 2024 study."
+        },
+        {
+          "claimId": "prompting-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "After robustness training the best-to-worst gap was still 40 to 57 percent of performance, on open models in 2026."
+        },
+        {
+          "claimId": "prompting-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Proprietary multimodal models were more sensitive to phrasing than open ones on three multiple-choice benchmarks in 2025."
+        }
+      ]
+    },
+    {
+      "id": "prompting.compare-over-several-prompts",
+      "category": "Prompt Format & Wording",
+      "action": "Compare models or options over several prompt variants instead of one",
+      "principle": "One prompt adds its own push to every score, so a comparison needs several prompts before it says something about the thing compared.",
+      "prerequisites": [
+        "A benchmark is a fixed set of test questions with a score",
+        "A prompt template is the fixed text around each test question"
+      ],
+      "misconception": "If every model gets the same prompt, the comparison is fair.",
+      "limits": [
+        "When the product will only ever use one fixed prompt, that prompt is the one that matters",
+        "The kinds of change worth testing depend on the task"
+      ],
+      "takeaway": "Report a score with its prompts, and vary the order, the labels, the template and the wording.",
+      "situations": [
+        {
+          "id": "prompting.compare-over-several-prompts.three-ad-headlines",
+          "pattern": "remove-a-bias",
+          "description": "A model favors whichever headline is listed first."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.description-writing-bot",
+          "pattern": "choose-the-next-test",
+          "description": "A free-form writing bot has passed template tests only."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.acme-option-a",
+          "pattern": "find-the-remaining-cause",
+          "description": "The order of two offers is swapped, but one supplier keeps the letter A."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.two-point-lead",
+          "pattern": "weigh-a-lead",
+          "description": "A two-point lead from one prompt is set against an eight-point swing across rewordings."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.quarterly-model-ranking",
+          "pattern": "repair-the-process",
+          "description": "A quarterly ranking of unchanged models flips with the author of the test prompt."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.one-test-for-all-features",
+          "pattern": "find-the-design-flaw",
+          "description": "A company-wide test rewords requests and misses a template weakness."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.eighty-eight-or-seventy-nine",
+          "pattern": "find-the-missing-detail",
+          "description": "A public benchmark score can't be reproduced with matched settings."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.two-hundred-thousand-picks",
+          "pattern": "predict-the-accumulation",
+          "description": "A model with a position bias has compared drafts in one fixed order for a long time."
+        },
+        {
+          "id": "prompting.compare-over-several-prompts.contract-score-ninety",
+          "pattern": "find-the-coverage-gap",
+          "description": "A contract test with one fixed prompt stays green while teams see worse results."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Different instruction templates gave very different absolute and relative scores, over 20 models and 39 tasks in 2023 and again in 2025."
+        },
+        {
+          "claimId": "prompting-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Meaning-preserving changes altered model rankings in 63 percent of cases, in one 2026 pipeline."
+        },
+        {
+          "claimId": "prompting-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Template changes moved open models most on multiple choice, and paraphrasing moved them most on open-ended generation, in 2024."
+        },
+        {
+          "claimId": "prompting-153",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Option order and labels biased GPT-3, GPT-4 and Llama 3.1 in 2025, and averaging over a full set of variants removed the bias."
+        }
+      ]
+    },
+    {
+      "id": "prompting.know-what-the-score-counts",
+      "category": "Prompt Format & Wording",
+      "action": "Check what an automatic score counts before reading it as the quality of the answers",
+      "principle": "A simple text score measures matching text, so it can fall while the answers stay right and stay still while the answers change.",
+      "prerequisites": [
+        "Exact match means the reply equals the expected text",
+        "Word overlap counts the words shared with a reference text"
+      ],
+      "misconception": "A change in the score is a change of the same size in the quality of the answers.",
+      "limits": [
+        "Exact match is fine when the reply's form is itself the requirement",
+        "The direction of the distortion was found for particular scores and task types"
+      ],
+      "takeaway": "Count replies in the wrong form separately, and read a sample of answers before you trust a score change.",
+      "situations": [
+        {
+          "id": "prompting.know-what-the-score-counts.spam-yes-or-no",
+          "pattern": "say-what-is-measured",
+          "description": "A strict yes or no check fails full-sentence replies after a rewording."
+        },
+        {
+          "id": "prompting.know-what-the-score-counts.friendlier-ticket-prompt",
+          "pattern": "predict-a-side-effect",
+          "description": "A polite rewording of a closed question feeds code that expects one letter."
+        },
+        {
+          "id": "prompting.know-what-the-score-counts.summary-word-overlap",
+          "pattern": "explain-a-score-gap",
+          "description": "A word-overlap score drops sharply while an editor sees no loss of quality."
+        },
+        {
+          "id": "prompting.know-what-the-score-counts.approve-reject-nightly",
+          "pattern": "add-a-measurement",
+          "description": "One nightly score mixes wrong decisions with replies in the wrong form."
+        },
+        {
+          "id": "prompting.know-what-the-score-counts.tutor-same-option",
+          "pattern": "find-the-blind-spot",
+          "description": "Only the chosen option is graded, though students also read an explanation."
+        },
+        {
+          "id": "prompting.know-what-the-score-counts.fragility-dashboard",
+          "pattern": "question-the-ranking",
+          "description": "Features with different scoring methods are ranked by how much a rewording moves them."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Word overlap overstated prompt sensitivity on open-ended tasks and exact match understated it on multiple choice, over nine 2026 models."
+        },
+        {
+          "claimId": "prompting-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewording a closed prompt often pushed replies out of the requested form, for five compact 2025 models."
+        }
+      ]
+    },
+    {
+      "id": "prompting.improve-prompts-by-testing-variants",
+      "category": "Prompt Format & Wording",
+      "action": "Change prompts through tested variants, and test the parts together as well as alone",
+      "principle": "You learn what a wording, an example or an added line does by running it in the real prompt, and the spread between variants is information too.",
+      "prerequisites": [
+        "Few-shot examples are sample inputs with answers inside the prompt",
+        "A test set should resemble real use"
+      ],
+      "misconception": "A prompt that reads better, or whose parts each passed a test, will work better as a whole.",
+      "limits": [
+        "Gains from rewording are small to moderate and were measured on particular models",
+        "Mixed example styles reduce sensitivity to format and don't remove it",
+        "Agreement across wordings isn't proof that an answer is right"
+      ],
+      "takeaway": "Keep the task the same, test variants on fresh cases, and rerun the complete prompt after each addition.",
+      "situations": [
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.contract-clause-score",
+          "pattern": "worth-trying-or-not",
+          "description": "A clear contract instruction falls four points short of the target on a small open model."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.model-improves-prompt",
+          "pattern": "choose-the-evidence",
+          "description": "A model rewrites a working coding prompt and explains its changes well."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.billing-code-five-ways",
+          "pattern": "read-a-disagreement",
+          "description": "Five wordings of one billing question give three codes."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.every-or-main-allergens",
+          "pattern": "spot-the-changed-meaning",
+          "description": "A rewording of an allergen request changes what is asked for."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.orders-in-three-forms",
+          "pattern": "choose-a-fix",
+          "description": "All the examples are emails, while real orders arrive in three forms."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.polished-coding-task",
+          "pattern": "trace-the-fault",
+          "description": "An automatic polishing step drops a requirement from a coding task."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.eight-messy-requests",
+          "pattern": "choose-what-to-fix",
+          "description": "Examples are varied on purpose, while code accepts two exact replies."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.four-names-for-an-invoice",
+          "pattern": "judge-the-reason",
+          "description": "A teammate replaces a repeated term with synonyms to help the model."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.one-plus-one-point",
+          "pattern": "question-the-sum",
+          "description": "Two small separate losses are added up to predict the loss of the pair."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.two-hundred-candidates",
+          "pattern": "use-a-weak-signal",
+          "description": "An imperfect predictor and a limited test budget have to be combined."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.ban-on-urgent",
+          "pattern": "find-the-counterexample",
+          "description": "A line that hurt one prompt is about to be banned from all prompts."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.tax-code-certainty",
+          "pattern": "choose-the-estimate",
+          "description": "Ten identical calls agree on a tax code, while ten wordings split six to four."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.script-or-model-to-json",
+          "pattern": "compare-two-methods",
+          "description": "Tasks can be turned into JSON by a script or by a model."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.refund-limit-in-march",
+          "pattern": "follow-the-failure",
+          "description": "A policy changes, and five wordings of a prompt share the outdated rule."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.rating-of-ninety",
+          "pattern": "explain-a-stalled-metric",
+          "description": "A company makes a prompt writing score a release requirement, and quality stays flat."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.house-style-library",
+          "pattern": "average-hides-a-group",
+          "description": "A company library makes all prompt examples uniform, and the average score hides a drop on unusual layouts."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.fifty-saved-questions",
+          "pattern": "repair-the-process",
+          "description": "Weekly rewording raises the score on 50 saved questions and not on fresh ones."
+        },
+        {
+          "id": "prompting.improve-prompts-by-testing-variants.fourteen-accepted-lines",
+          "pattern": "repair-the-process",
+          "description": "A shared prompt slowly declines, though every added line passed a separate test."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B, among five 2024 models."
+        },
+        {
+          "claimId": "prompting-156",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Linguistic features explained about 40 percent of the variance on five open models in 2026, and lexical variety did not predict performance."
+        },
+        {
+          "claimId": "prompting-172",
+          "role": "supports",
+          "basis": "observed",
+          "note": "JSON made GPT-4o's code a little more efficient and stable, and letting a model rewrite the prompt made results worse, in 2026."
+        },
+        {
+          "claimId": "prompting-173",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Constraints that were harmless alone cut pass rates by 3 to 12 points together on the GPT-4o family. The GPT-4.1 family resisted the effect."
+        },
+        {
+          "claimId": "prompting-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Mixing styles across few-shot examples reduced format sensitivity on several open models in 2025 and did not remove it."
+        },
+        {
+          "claimId": "prompting-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sampling answers across paraphrases improved uncertainty estimates without lowering accuracy, in one 2025 study."
+        },
+        {
+          "claimId": "prompting-170",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that one format such as Markdown is best everywhere, used only for wrong answers."
+        }
+      ]
+    },
+    {
+      "id": "prompting.state-what-decides-the-answer",
+      "category": "Instructions & Examples",
+      "action": "Add the fact, case or condition that the model would otherwise have to guess",
+      "principle": "A prompt gets better when it settles something that was open, and extra words that settle nothing don't do that",
+      "prerequisites": [
+        "A model only knows what the prompt and its training give it",
+        "What an input and an expected output are"
+      ],
+      "misconception": "A longer or more encouraging prompt gives a better answer, whatever the added words say",
+      "limits": [
+        "A task that's already clear has little left to settle",
+        "The code results are for Python and a few recent models"
+      ],
+      "takeaway": "Before sending a prompt, look for the choice the model would have to guess, and write that choice down",
+      "situations": [
+        {
+          "id": "prompting.state-what-decides-the-answer.release-notes-from-commits",
+          "pattern": "pick-the-extra-line",
+          "description": "Release notes include internal changes because the prompt never says what to leave out."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.duration-parser-tests",
+          "pattern": "choose-what-to-paste",
+          "description": "A developer has unit tests for a parser and decides what to put in the prompt."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.day-month-birth-date",
+          "pattern": "find-the-missing-fact",
+          "description": "Generated code reads day and month in the wrong order because the prompt didn't give the format."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.rounding-twenty-five",
+          "pattern": "read-the-added-case",
+          "description": "One expected result is added to a rounding request."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.results-that-never-run",
+          "pattern": "answer-an-objection",
+          "description": "A colleague objects to expected results in a prompt because the model can't execute code."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.overtime-on-small-model",
+          "pattern": "compare-two-gains",
+          "description": "A short prompt works on a large model and moves to a small one."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.four-teams-null-or-empty",
+          "pattern": "gaps-between-teams",
+          "description": "Generated functions work alone and clash where teams' code meets."
+        },
+        {
+          "id": "prompting.state-what-decides-the-answer.three-hundred-word-guide",
+          "pattern": "wrong-target",
+          "description": "A minimum length for prompts fills them with copied text."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More specific prompts improved reasoning, more so for smaller models and procedural tasks. 30 tasks on two models in 2025"
+        },
+        {
+          "claimId": "prompting-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Test cases in the prompt improved generated code in all 16 combinations. Python only, eight models, 2026"
+        },
+        {
+          "claimId": "prompting-147",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Inputs, outputs, conditions, examples and resolved ambiguity helped code prompts most. One 2026 study with 50 practitioners"
+        },
+        {
+          "claimId": "prompting-77",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that longer prompts give better answers, which the evidence contradicts"
+        }
+      ]
+    },
+    {
+      "id": "prompting.keep-only-what-the-task-needs",
+      "category": "Instructions & Examples",
+      "action": "Cut unrelated text and extra rules from a prompt, and test how far the cut can go",
+      "principle": "Everything in a prompt competes for the model's attention, so text and rules have a cost even when they fit",
+      "prerequisites": [
+        "A model has a maximum input length",
+        "A system prompt holds standing rules for every reply"
+      ],
+      "misconception": "If the text fits in the model's limit, adding more of it is free",
+      "limits": [
+        "Heavy cuts can remove facts that the answer needs",
+        "The point where rules start to fail differs between models"
+      ],
+      "takeaway": "Keep the rules and facts the task needs, and measure replies against the whole set of rules",
+      "situations": [
+        {
+          "id": "prompting.keep-only-what-the-task-needs.whole-style-guide-in-chatbot",
+          "pattern": "predict-after-growth",
+          "description": "A short list of rules is replaced with a 90-rule style guide."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.meeting-notes-above-question",
+          "pattern": "predict-after-padding",
+          "description": "Unrelated notes are added to a reasoning question that the model usually gets right."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.travel-bot-85-rules",
+          "pattern": "choose-the-fix",
+          "description": "A bot breaks at least one of its 85 rules in nearly every reply."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.clean-refund-questions",
+          "pattern": "test-misses-production",
+          "description": "A prompt tested on clean questions gets cluttered emails in production."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.twenty-instructions-tested-alone",
+          "pattern": "blind-spot-of-a-test",
+          "description": "Instructions pass one by one and fail when they're combined."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.addresses-moved-not-removed",
+          "pattern": "read-a-failed-fix",
+          "description": "Unrelated text from a template is moved, and the answers stay bad."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.straight-line-to-twenty",
+          "pattern": "bad-extrapolation",
+          "description": "A forecast for 20 instructions is drawn as a straight line from 5 and 10."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.ninety-page-case-file",
+          "pattern": "too-much-of-a-good-thing",
+          "description": "A moderate cut helped and a colleague proposes an extreme one."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.ninety-seven-per-rule",
+          "pattern": "two-true-numbers",
+          "description": "Per-rule scores look high while nearly every reply breaks a rule."
+        },
+        {
+          "id": "prompting.keep-only-what-the-task-needs.shortening-for-all-products",
+          "pattern": "rollout-risk",
+          "description": "A compression setting tested on short messages is about to reach every product."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Irrelevant padding hurt reasoning well below the input limit. One controlled study on 2024-era models"
+        },
+        {
+          "claimId": "prompting-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fully compliant replies fell to zero by 80 rules. One controlled study on five 2026 models"
+        },
+        {
+          "claimId": "prompting-174",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Compliance fell non-linearly with up to 20 stacked instructions. Three models in 2026"
+        },
+        {
+          "claimId": "prompting-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Moderate compression could help on one long-context benchmark, and compression hurt long contexts more. 2025"
+        },
+        {
+          "claimId": "prompting-77",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that longer prompts give better answers, which the evidence contradicts"
+        }
+      ]
+    },
+    {
+      "id": "prompting.choose-and-order-examples-by-testing",
+      "category": "Instructions & Examples",
+      "action": "Choose, order and recheck the examples in a prompt by measuring them on inputs like the real ones",
+      "principle": "Which examples you use and where they sit can change the result as much as the instruction does",
+      "prerequisites": [
+        "Few-shot prompting means putting solved examples in the prompt",
+        "A test set gives a score to compare prompts"
+      ],
+      "misconception": "Correct examples are interchangeable, so their choice and order don't matter",
+      "limits": [
+        "Careful selection seems to gain less on larger models",
+        "An example makes a prompt less sensitive to wording, not immune to it"
+      ],
+      "takeaway": "Treat the examples as part of the prompt that needs its own test",
+      "situations": [
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.four-tickets-from-five-hundred",
+          "pattern": "pick-the-examples",
+          "description": "Code has to pick four solved tickets to show the model next to a new ticket."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.same-six-examples-two-scores",
+          "pattern": "find-the-difference",
+          "description": "Two people with the same model, instruction and examples get different scores."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.hotel-prompt-for-headphones",
+          "pattern": "input-changed",
+          "description": "A prompt with hotel examples is reused for headphone reviews and gets worse."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.tag-or-label",
+          "pattern": "reduce-a-swing",
+          "description": "Two near-identical wordings give scores 13 points apart."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.complaint-comes-last",
+          "pattern": "locate-a-bias",
+          "description": "Both examples of one label come last, and the classifier overuses that label."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.one-clause-lowers-score",
+          "pattern": "conclusion-too-early",
+          "description": "One example lowers a score and a colleague rules out examples for the task."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.picker-moves-to-larger-model",
+          "pattern": "predict-after-switch",
+          "description": "A tool that selects examples goes from a small model to a much larger one."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.query-without-order",
+          "pattern": "trace-to-the-code",
+          "description": "The same examples come from a database for each call, and the test score jumps."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.shuffled-a-b-test",
+          "pattern": "confounded-comparison",
+          "description": "Two instructions are compared while the example order also changes."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.twenty-four-orders",
+          "pattern": "interacting-choices",
+          "description": "The order of four examples was tuned before two of them were replaced."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.fifty-bugs-from-last-week",
+          "pattern": "test-flatters-prompt",
+          "description": "Examples are chosen to resemble the test bugs, and later bugs go worse."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.thirty-approved-answers",
+          "pattern": "explain-a-gap",
+          "description": "Two sets of approved examples give very different scores."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.four-wins-the-sweep",
+          "pattern": "two-things-changed",
+          "description": "A comparison of example counts also changes which examples are used."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.five-wordings-one-example",
+          "pattern": "read-two-ranges",
+          "description": "An example narrows the range of scores and lowers the top score."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.example-service-after-upgrades",
+          "pattern": "does-it-still-pay",
+          "description": "A selection service built for an older model keeps running through model upgrades."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.twelve-teams-one-prompt",
+          "pattern": "safeguard-with-a-limit",
+          "description": "Many teams reword one prompt that now has a shared example."
+        },
+        {
+          "id": "prompting.choose-and-order-examples-by-testing.only-samples-rule",
+          "pattern": "gap-in-the-process",
+          "description": "Prompt instructions are reviewed and tested, while examples change freely."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reordering the same examples moved accuracy a great deal on some tasks. Several lines of work from 2021 to 2025"
+        },
+        {
+          "claimId": "prompting-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Examples similar to the input beat random ones. The best choice still depends on data and model"
+        },
+        {
+          "claimId": "prompting-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Helpful and unhelpful examples differed by up to 16.3 points, and the last one weighed most. Open models in 2023"
+        },
+        {
+          "claimId": "prompting-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Whether one example beats none depends on which example. Open models in 2025"
+        },
+        {
+          "claimId": "prompting-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Gains from learned selection shrank on larger models. GPT-2 and GPT-3 in 2022, so only the direction counts"
+        },
+        {
+          "claimId": "prompting-146",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Choice, order and number all changed code results. One 2023 study"
+        },
+        {
+          "claimId": "prompting-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One example usually cut sensitivity to wording. Open models in 2024, and it didn't remove the sensitivity"
+        },
+        {
+          "claimId": "prompting-125",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more examples always help, which the evidence contradicts"
+        }
+      ]
+    },
+    {
+      "id": "prompting.know-what-an-example-gives",
+      "category": "Instructions & Examples",
+      "action": "Decide whether a task needs examples by asking what the examples would tell the model",
+      "principle": "Examples mostly show a model which known task you mean and what the input and answers look like, and they teach something only when the mapping is new to it",
+      "prerequisites": [
+        "Few-shot prompting means putting solved examples in the prompt",
+        "A label is one of the answers a classifier may give"
+      ],
+      "misconception": "Examples work by teaching the task from their correct answers",
+      "limits": [
+        "Measured mostly on classification and multiple choice, with models from 2021 to 2023",
+        "A mapping that's new to the model does need examples that show it"
+      ],
+      "takeaway": "Ask whether the model already knows the task, then choose between a clear instruction and more examples",
+      "situations": [
+        {
+          "id": "prompting.know-what-an-example-gives.one-wrong-review-label",
+          "pattern": "predict-after-fix",
+          "description": "One of 12 example reviews has a wrong label and a developer fixes it."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.formal-letters-for-chat",
+          "pattern": "redirect-the-effort",
+          "description": "Work on label accuracy brings nothing while the examples look unlike the real input."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.french-without-examples",
+          "pattern": "explain-a-surprise",
+          "description": "An instruction alone beats a prompt with three correct examples."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.internal-call-codes",
+          "pattern": "where-a-method-stops",
+          "description": "Instructions without examples work for summaries and fail for unexplained internal codes."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.scrambled-news-labels",
+          "pattern": "explain-two-drops",
+          "description": "Scrambling labels costs 2 points and deleting the examples costs 15 more."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.reviews-or-risk-codes",
+          "pattern": "split-a-budget",
+          "description": "Two prompts get new examples each quarter, and only one keeps improving."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.green-needs-a-second-look",
+          "pattern": "meaning-changes-over-time",
+          "description": "A company gives a common word an opposite meaning and the model keeps the usual one."
+        },
+        {
+          "id": "prompting.know-what-an-example-gives.three-examples-since-2021",
+          "pattern": "rule-outlives-its-reason",
+          "description": "A template rule makes every team maintain examples, also for simple jobs."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-142",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Random labels barely hurt, while label set, input look and format drove the gain. 12 models in 2022"
+        },
+        {
+          "claimId": "prompting-143",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Recognizing a task didn't improve with more examples or size, and learning a new mapping did. 2023"
+        },
+        {
+          "claimId": "prompting-150",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A well-written prompt without examples could beat one with examples. GPT-3 in 2021"
+        }
+      ]
+    },
+    {
+      "id": "prompting.measure-how-many-examples-help",
+      "category": "Instructions & Examples",
+      "action": "Measure how many examples a given task and model need, and count what they cost",
+      "principle": "The number of examples that pays off depends on the task and the model, so neither one nor a thousand is a safe default",
+      "prerequisites": [
+        "Few-shot prompting means putting solved examples in the prompt",
+        "Hosted models usually charge for the text you send"
+      ],
+      "misconception": "More correct examples always give a better result",
+      "limits": [
+        "Long-context results come from 2024 models",
+        "Not every model gains from very large sets"
+      ],
+      "takeaway": "Plot the score against the number of examples for your own task and model before you pay for more",
+      "situations": [
+        {
+          "id": "prompting.measure-how-many-examples-help.seven-more-physics-problems",
+          "pattern": "score-drops-after-adding",
+          "description": "A prompt with one solved problem scores better than the same prompt with eight correct ones."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.two-weeks-of-homework",
+          "pattern": "save-the-effort",
+          "description": "Someone plans two weeks of example writing before the first test of a prompt."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.thousand-photos-open-model",
+          "pattern": "two-results-disagree",
+          "description": "A technique that worked on a hosted model brings nothing on an open one."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.thousand-example-tagger",
+          "pattern": "limit-at-scale",
+          "description": "A very large set of examples works well while the volume of calls is about to grow."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.two-thousand-images-move",
+          "pattern": "recheck-after-migration",
+          "description": "A large example set moves unchanged from a hosted model to an open one."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.four-translation-scores",
+          "pattern": "trend-or-noise",
+          "description": "Scores for four example counts go up and down within a few points."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.eight-tax-examples",
+          "pattern": "which-test-refutes",
+          "description": "A set of eight is compared only with no examples at all."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.nightly-product-job",
+          "pattern": "automation-drifts",
+          "description": "A nightly job slowly groups thousands of examples by label."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.claims-for-three-years",
+          "pattern": "which-fact-decides",
+          "description": "A many-example prompt and a fine-tuned model tie, and one must run for years."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.four-release-steps",
+          "pattern": "step-outlives-its-reason",
+          "description": "Four release steps made for 8 examples are still done for 2,000."
+        },
+        {
+          "id": "prompting.measure-how-many-examples-help.platform-default-200",
+          "pattern": "local-result-made-global",
+          "description": "A number tuned for one task becomes the default for every feature."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-141",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One correct example could beat the full set, and adding correct ones could lower accuracy. One study on 2023 models"
+        },
+        {
+          "claimId": "prompting-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Hundreds or thousands of examples beat a few across tasks, at a cost that rises linearly. Gemini-class models in 2024"
+        },
+        {
+          "claimId": "prompting-144",
+          "role": "supports",
+          "basis": "observed",
+          "note": "With thousands of examples order mattered less and grouping by label hurt. Several 2024 models"
+        },
+        {
+          "claimId": "prompting-145",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two hosted models kept gaining up to about 2,000 examples and an open one didn't. 14 image datasets in 2024"
+        },
+        {
+          "claimId": "prompting-157",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Classification and summarization gained, translation and reasoning showed no clear trend. 12 models in 2024"
+        },
+        {
+          "claimId": "prompting-125",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more examples always help, which the evidence contradicts"
+        }
+      ]
+    },
+    {
+      "id": "prompting.shape-the-request-to-the-task",
+      "category": "Instructions & Examples",
+      "action": "Reword, split or structure a request when its form is what the model struggles with, and leave clear requests alone",
+      "principle": "The form of a request is something you can design, and the right form depends on how tangled or open the request is",
+      "prerequisites": [
+        "The same task can be written in several ways",
+        "Some models are trained to follow instructions and some only to continue text"
+      ],
+      "misconception": "The model has all the words already, so their form makes no difference",
+      "limits": [
+        "Structure can hurt a request that was already clear",
+        "Rewording can lose a fact that mattered"
+      ],
+      "takeaway": "Prepare the form of a prompt on purpose, share it, and use the heavier forms only where they help",
+      "situations": [
+        {
+          "id": "prompting.shape-the-request-to-the-task.rambling-timer-message",
+          "pattern": "fix-a-pasted-request",
+          "description": "A pasted client message leads the model to the wrong problem."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.trainees-writing-comments",
+          "pattern": "choose-the-support",
+          "description": "Trainees improvise prompts for code comments and get unclear results."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.contract-dates-and-letter",
+          "pattern": "rework-a-packed-prompt",
+          "description": "A single prompt holds three jobs and two of them come out incomplete."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.chat-model-without-training",
+          "pattern": "predict-behaviour",
+          "description": "Developers get a chat model with no guidance and send their first prompts."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.dense-invoice-paragraph",
+          "pattern": "choose-the-rewrite",
+          "description": "Four checks sit in one paragraph and the model often misses one."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.one-opening-for-thirty-tasks",
+          "pattern": "yes-or-no-with-reason",
+          "description": "A general reminder goes in front of 30 unrelated prompts."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.three-part-timer-problem",
+          "pattern": "recognize-the-split",
+          "description": "A problem with three linked parts is pasted whole, and one part keeps coming out wrong."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.ten-minute-form",
+          "pattern": "sort-the-requests",
+          "description": "A colleague's intent form takes time, and only some requests need it."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.opening-on-base-and-tuned",
+          "pattern": "predict-after-switch",
+          "description": "A fixed opening line moves from a base model to its instruction-tuned version."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.two-models-one-wrong-fix",
+          "pattern": "side-effect-of-a-method",
+          "description": "Two models agree on a fix that fails, and both read the same reworded report."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.company-wide-intent-form",
+          "pattern": "average-hides-a-group",
+          "description": "A mandatory form raises the average score across all requests."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.forty-invoice-examples",
+          "pattern": "recurring-cost",
+          "description": "Forty examples compensate for an unclear instruction and need rework at every layout change."
+        },
+        {
+          "id": "prompting.shape-the-request-to-the-task.five-fields-for-a-typo",
+          "pattern": "redesign-from-logs",
+          "description": "A tool demands intent details for every request, and logs show filler for the clear ones."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "prompting-148",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers rarely used prompting techniques unaided, and a prepared prompt helped students write clearer documentation. 50 people in 2024"
+        },
+        {
+          "claimId": "prompting-149",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewording or splitting a problem went with more accurate answers than pasting. Students with ChatGPT in 2024"
+        },
+        {
+          "claimId": "prompting-175",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Splitting or itemizing instructions improved results and cut the examples needed. GPT-3 models in 2021"
+        },
+        {
+          "claimId": "prompting-176",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One fixed prefix helped many tasks, more on base models. 2023"
+        },
+        {
+          "claimId": "prompting-178",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Structured intent helped ambiguous tasks most and could hurt clear ones. 60 tasks in 2026, judged by a model"
+        }
+      ]
+    }
+  ]
+}
