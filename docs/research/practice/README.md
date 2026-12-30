@@ -26,7 +26,7 @@ Question identity is the stem text, because a bank array carries no file identit
 
 Only `software_testing` is enabled today. To add another, no application code changes:
 
-1. **Author the links.** Use the `evidence-based-practice-questions` skill to fill the `Questions` column for that area's banks. This is the real work and the only judgement-heavy step.
+1. **Author the links.** Use the `keying-a-bank-to-its-ledger` skill to fill the `Questions` column for that area's banks. This is the real work and the only judgement-heavy step.
 
    Current state: `agile` has 9 `key` references and is ready for steps 2-4. `code_quality` and `devops` have claims but no question references, so they need step 1 first.
 

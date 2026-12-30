@@ -16,9 +16,9 @@ export const NOW = Date.parse('2026-06-10T12:00:00.000Z');
 Three questions of the llm-fundamentals bank. Each tests a claim of
 its own, `llm_fundamentals-08`, `-16` and `-22`, and each claim has more questions.
 */
-export const SAMPLING_QUESTION = 'j8cGFYE5/mF1';
-export const FABRICATION_QUESTION = '3/+a/cP2duYs';
-export const CONFIDENCE_QUESTION = 'pKF/YhLJc6+m';
+export const SAMPLING_QUESTION = 'G5Wa2yjFOd5W';
+export const FABRICATION_QUESTION = 'mFMSblN8LB1P';
+export const CONFIDENCE_QUESTION = 'TSBxoEeEwcih';
 
 /**
 The history and the learner store that the app under test reads.

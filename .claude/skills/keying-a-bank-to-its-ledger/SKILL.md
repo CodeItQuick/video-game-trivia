@@ -80,7 +80,7 @@ higher one. Report a conflict that you cannot resolve. Do not pick silently.
 ## Scope
 
 Which areas this may run on is decided by
-`evidence-based-practice-questions`' own **Scope** section, not here. What
+`references/area-scope.md` in `evidence-based-practice-questions`, not here. What
 belongs here is what is left, as of 2026-08-30:
 
 **Done, all four tiers converted:** `software_testing`, `security`,

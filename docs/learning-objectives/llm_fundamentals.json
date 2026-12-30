@@ -1,0 +1,3542 @@
+{
+  "area": "llm_fundamentals",
+  "objectives": [
+    {
+      "id": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "category": "Sampling & Reproducibility",
+      "action": "Predict where and why a model's reply can change when nothing in the request changed",
+      "principle": "Temperature 0 removes the random pick, but the serving system still rounds its numbers differently from run to run, and one flipped word can redirect the rest of the reply.",
+      "prerequisites": [
+        "A model writes its reply one token at a time",
+        "Temperature controls how often a less likely token is picked"
+      ],
+      "misconception": "Temperature 0 makes a model return the same output every time.",
+      "limits": [
+        "Temperature 0 does reduce variation, so it is still useful",
+        "The causes on the serving side were measured on open models, because hosted ones can't be inspected"
+      ],
+      "takeaway": "Write tests and replay tools that survive a changed word, and look at the server before looking for a bug in the prompt.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.saved-reply-test-fails",
+          "pattern": "unchanged-input-changed-output",
+          "description": "A word-for-word test at temperature 0 fails after a week with no change to the code or prompt."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.busy-server-word",
+          "pattern": "find-what-changed",
+          "description": "A reply at temperature 0 changes a word when the server groups requests."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.contract-summary-test",
+          "pattern": "redesign-the-check",
+          "description": "A test compares contract summaries word for word and fails on harmless changes."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.four-score-pairs",
+          "pattern": "locate-the-weak-point",
+          "description": "Four places in a reply have different scores for the top two words."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.seed-for-own-server",
+          "pattern": "why-the-fix-fails",
+          "description": "A colleague suggests a fixed seed for a self-hosted model that always takes the top word."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.essays-split-at-41",
+          "pattern": "trace-the-mechanism",
+          "description": "Two essays split after one word was changed by rounding."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.one-chip-to-four",
+          "pattern": "result-fails-to-transfer",
+          "description": "A model repeats itself on a one-chip test machine and varies on four chips in production."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.busy-hour-complaint",
+          "pattern": "what-the-replay-misses",
+          "description": "A bad reply from a busy hour can't be reproduced on a quiet server."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.loan-one-percent",
+          "pattern": "average-against-single-case",
+          "description": "A manager spreads an average flip rate evenly over all loan decisions."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.two-hundred-step-agent",
+          "pattern": "design-for-later-debugging",
+          "description": "Engineers need to study failed runs of a 200-step agent whose reruns differ."
+        },
+        {
+          "id": "llm_fundamentals.expect-variation-at-temperature-zero.rerun-until-green",
+          "pattern": "habit-hides-a-signal",
+          "description": "People rerun word-for-word checks until they pass because some fail by chance."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three independent studies on three model generations found variation at temperature 0, though less than at higher settings."
+        },
+        {
+          "claimId": "llm_fundamentals-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four analyses of open models trace the variation to batch size, GPU count and the order of arithmetic."
+        },
+        {
+          "claimId": "llm_fundamentals-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five open models in 2026: flips on 0.3 to 1.3 percent of steps, mostly where the top two tokens are close."
+        },
+        {
+          "claimId": "llm_fundamentals-09",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that temperature 0 always repeats was searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.judge-from-repeated-runs",
+      "category": "Sampling & Reproducibility",
+      "action": "Decide what one run, or a gap between two runs, can show about a model",
+      "principle": "One output is one draw from many possible ones, so a conclusion needs repeated runs and a kept record of what came back.",
+      "prerequisites": [
+        "The same prompt can give different replies"
+      ],
+      "misconception": "One run shows what a model does, at least when the settings are fixed.",
+      "limits": [
+        "The size of the variation differs between models and tasks, so measure it on your own",
+        "Repeated runs measure variation and don't show that the test itself is a good one"
+      ],
+      "takeaway": "Run each candidate several times, compare the gap with the normal swing, and store outputs that you'll need again.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.date-parser-once",
+          "pattern": "predict-the-rerun",
+          "description": "One request for a date parser gives code that passes."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.two-hundred-questions-again",
+          "pattern": "predict-the-rerun",
+          "description": "A 200-question test at temperature 0 with a fixed seed is run a second time."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.lost-comment-labels",
+          "pattern": "predict-the-rerun",
+          "description": "The labels behind a report are lost, and the job is run again with the same inputs and settings."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.omar-csv-importer",
+          "pattern": "test-a-conclusion",
+          "description": "A teammate decides that a model can't do a task after one failed try."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.two-prompts-one-run",
+          "pattern": "rival-explanation",
+          "description": "Two prompts are compared with one run each on one coding task."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.published-label-trend",
+          "pattern": "how-to-treat-output",
+          "description": "An article draws a trend from one labeling run at temperature 0 with a fixed seed."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.eighty-four-eighty-two",
+          "pattern": "gap-against-spread",
+          "description": "A 2-point gap between models is smaller than one model's own swing."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.release-bar-one-run",
+          "pattern": "how-a-rule-gets-gamed",
+          "description": "A release rule asks for one run above 85%, and scores swing by ten points."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.hundred-legal-questions",
+          "pattern": "average-against-single-case",
+          "description": "Ten runs score about 80 each while single questions flip between right and wrong."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.quarterly-model-switch",
+          "pattern": "process-driven-by-noise",
+          "description": "A company switches between two unchanged models each quarter on one run each."
+        },
+        {
+          "id": "llm_fundamentals.judge-from-repeated-runs.yearly-review-rating",
+          "pattern": "separate-tool-from-trend",
+          "description": "A yearly satisfaction trend depends on a hosted model that may have been updated."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "ChatGPT in 2023 on 829 coding problems: on 47.56 to 75.76 percent of tasks, no two runs had equal test output."
+        },
+        {
+          "claimId": "llm_fundamentals-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five 2024 models set to be deterministic varied in accuracy by up to 15 percent across ten runs. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Exact reproduction through a proprietary API is generally not possible, so outputs are draws from a distribution."
+        },
+        {
+          "claimId": "llm_fundamentals-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Temperature 0 reduces variation between runs and does not remove it."
+        },
+        {
+          "claimId": "llm_fundamentals-09",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that temperature 0 always repeats was contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.match-temperature-to-the-task",
+      "category": "Sampling & Reproducibility",
+      "action": "Predict what a change of temperature does to a given task and what it leaves alone",
+      "principle": "Temperature changes how often a less likely token is picked. That matters when one wrong token breaks the result or when runs must agree, and far less when the model picks from a few options.",
+      "prerequisites": [
+        "Temperature controls how often a less likely token is picked"
+      ],
+      "misconception": "Temperature is a quality setting with one best value for everything.",
+      "limits": [
+        "The code results come from GPT-era models on Python tasks",
+        "The flat accuracy was measured on multiple-choice problems and on annotation, not on open-ended work"
+      ],
+      "takeaway": "Tune temperature for each task on that task's own output, and measure agreement between runs as well as accuracy.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.one-invoice-total",
+          "pattern": "choose-a-decoding-setting",
+          "description": "An app gets one try at each invoice total and can take the top digit or sample."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.ticket-sorting-twice",
+          "pattern": "same-score-different-items",
+          "description": "Two runs of ticket sorting at high temperature have the same accuracy."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.function-tool-hotter",
+          "pattern": "predict-setting-change",
+          "description": "A tool that runs one generated function per request gets a much higher temperature."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.exam-score-seventy-one",
+          "pattern": "predict-setting-change",
+          "description": "A colleague wants to raise a multiple-choice score by lowering the temperature."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.algebra-tutor-hotter",
+          "pattern": "small-error-large-effect",
+          "description": "A few unlikely picks at a higher temperature spoil many algebra solutions."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.review-tags-cooler",
+          "pattern": "predict-setting-change",
+          "description": "A shop considers lowering the temperature of a model that tags reviews."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.assistant-think-harder",
+          "pattern": "correct-the-setting",
+          "description": "A teammate wants a higher temperature to make a code assistant think harder."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.thirteen-point-rise",
+          "pattern": "assign-the-cause",
+          "description": "An exam score rises after the temperature and the prompt changed in the same week."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.nightly-script-job",
+          "pattern": "defend-a-setting",
+          "description": "An unattended nightly job runs one generated Python script."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.math-setting-reused",
+          "pattern": "does-the-result-transfer",
+          "description": "A temperature tuned on math is about to be used for translation and stories."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.programming-quiz-to-code-tool",
+          "pattern": "limit-of-a-test",
+          "description": "A flat multiple-choice result is used to set the temperature of a code-writing tool."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.three-jobs-one-average",
+          "pattern": "what-the-average-hides",
+          "description": "One temperature is chosen from the average score of three different jobs."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.nine-settings-one-run",
+          "pattern": "limit-of-a-test",
+          "description": "Nine temperatures are compared by accuracy, with one run at each."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.benchmark-stories-forms",
+          "pattern": "does-the-result-transfer",
+          "description": "A best temperature from a story-heavy benchmark is considered for strict form filling."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.shared-service-default",
+          "pattern": "old-default-new-use",
+          "description": "A temperature tuned for one job is now the default for twelve teams with other jobs."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.two-departments-complaints",
+          "pattern": "process-driven-by-noise",
+          "description": "Two departments argue monthly over labels from separate runs of one model."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.billing-rule-pile",
+          "pattern": "patching-the-symptom",
+          "description": "Prompt rules pile up while a high temperature keeps causing new billing mistakes."
+        },
+        {
+          "id": "llm_fundamentals.match-temperature-to-the-task.quarterly-tuning-month",
+          "pattern": "process-driven-by-noise",
+          "description": "A team tunes temperature each quarter for multiple-choice questions and finds a new winner each time."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Nine 2024 models: no significant change in multiple-choice accuracy from 0.0 to 1.0."
+        },
+        {
+          "claimId": "llm_fundamentals-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Python code from GPT-era models failed more at higher temperature, and one attempt did best below about 0.5."
+        },
+        {
+          "claimId": "llm_fundamentals-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Open models in 2025: the best temperature depended on the skill tested."
+        },
+        {
+          "claimId": "llm_fundamentals-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4.1-mini in 2026: accuracy stayed flat while agreement between runs fell as temperature rose."
+        },
+        {
+          "claimId": "llm_fundamentals-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "For a single answer, taking the top token generally beat sampling, and high temperature hurt precise tasks."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.pick-among-tries-with-a-check",
+      "category": "Sampling & Reproducibility",
+      "action": "Judge whether many tries will beat one, given how the final answer is picked",
+      "principle": "Extra tries only help when something can pick out a good one: a test, a sound selection rule, or a vote on a task with one definite answer.",
+      "prerequisites": [
+        "Separate tries at the same prompt can differ"
+      ],
+      "misconception": "More tries or more votes make an answer truer by themselves.",
+      "limits": [
+        "A check only catches what it checks",
+        "A vote stops gaining after a modest number of tries"
+      ],
+      "takeaway": "Before paying for more tries, name what will pick the good one and what it can't see.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.twenty-parser-tries",
+          "pattern": "repeat-and-filter",
+          "description": "A failed first try is followed by 20 separate tries that all go through the same tests."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.five-tries-word-problem",
+          "pattern": "explain-the-majority",
+          "description": "Five separate tries at a word problem give 42 three times and two other numbers once."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.bridge-year-ten-chats",
+          "pattern": "what-does-agreement-show",
+          "description": "A model gives the same year in ten new chats with no way to look it up."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.thirty-tries-plan",
+          "pattern": "find-the-missing-part",
+          "description": "A plan asks for 30 tries at a task the model gets right one time in ten."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.puzzle-contest-sixteen",
+          "pattern": "many-shots-against-one",
+          "description": "A small model with 16 tries and a checker competes with a large model that gets one."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.random-one-of-sixteen",
+          "pattern": "find-the-missing-part",
+          "description": "An app shows a random one of 16 tries from a small model and gains nothing."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.five-calls-per-puzzle",
+          "pattern": "compare-two-plans",
+          "description": "Five calls go either to five fresh solutions with a vote or to one solution with four rethinks."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.history-leaflet-lookups",
+          "pattern": "what-the-filter-misses",
+          "description": "A writer only looks up facts on which a model's 25 answers differ."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.five-model-fact-checker",
+          "pattern": "repair-the-method",
+          "description": "A myth passes a majority vote of five models from different companies."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.discount-hundred-versions",
+          "pattern": "what-the-filter-misses",
+          "description": "An agent keeps the first of up to 100 versions that passes three tests."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.thirty-answers-bad-pick",
+          "pattern": "find-the-bottleneck",
+          "description": "A scoring model misses the correct answer among 30 on a new kind of question."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.rare-tax-rules",
+          "pattern": "limit-of-a-method",
+          "description": "Twenty answers and a perfect checker still fail on rare tax rules."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.scheduling-forty-tries",
+          "pattern": "diminishing-returns",
+          "description": "A voting product considers doubling its tries after the gain has flattened."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.test-key-from-vote",
+          "pattern": "error-becomes-the-standard",
+          "description": "A knowledge test uses the majority answer of ten models as its key."
+        },
+        {
+          "id": "llm_fundamentals.pick-among-tries-with-a-check.math-vote-for-essays",
+          "pattern": "does-the-method-transfer",
+          "description": "A majority vote that works for math is planned for essay feedback."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Codex on HumanEval in 2021: 28.8 percent solved with one sample, 70.2 percent with 100 and tests to choose."
+        },
+        {
+          "claimId": "llm_fundamentals-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Best-of-N with a selection rule let small open models match or beat a much larger one in 2024. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On reasoning tasks with one checkable answer, a majority vote beat one pass and saturated early, while self-reflection added little."
+        },
+        {
+          "claimId": "llm_fundamentals-75",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Without a verifier, a majority vote did not improve truthfulness, because errors are correlated. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-76",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a majority signals truth was contradicted outside verifiable domains."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.account-for-the-serving-software",
+      "category": "Sampling & Reproducibility",
+      "action": "Find the part of a serving setup that can change a score while the model stays the same",
+      "principle": "A score belongs to the model together with the software and hardware that ran it, so a change in either one can move the score.",
+      "prerequisites": [
+        "Model weights are run by a separate serving program"
+      ],
+      "misconception": "The same weights and settings give the same score wherever they run.",
+      "limits": [
+        "Measured on open-weight models, where the engine is visible"
+      ],
+      "takeaway": "Record the serving engine and its settings with every score, and test again when they change.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.account-for-the-serving-software.seventy-one-against-eighty",
+          "pattern": "find-the-hidden-difference",
+          "description": "A local benchmark score is nine points below the authors' score with the same weights and settings."
+        },
+        {
+          "id": "llm_fundamentals.account-for-the-serving-software.six-team-score-table",
+          "pattern": "which-comparison-holds",
+          "description": "Six teams with different, unrecorded serving programs share one table of model scores."
+        },
+        {
+          "id": "llm_fundamentals.account-for-the-serving-software.faster-program-move",
+          "pattern": "hidden-risk-in-a-plan",
+          "description": "A move to a faster serving program is planned without quality tests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five engines in 2026: the engine alone shifted a benchmark score by up to 16.6 points."
+        },
+        {
+          "claimId": "llm_fundamentals-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Batch size, GPU count and kernel order change the arithmetic, and so the output, under greedy decoding."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.use-doubt-at-each-token",
+      "category": "Sampling & Reproducibility",
+      "action": "Explain how a decoding method uses the model's scores at each step to decide where to take risks",
+      "principle": "A model is sure at some tokens and unsure at others, so a method that reads the scores at each step can beat one fixed rule for the whole text.",
+      "prerequisites": [
+        "A model scores every possible next token",
+        "Sampling picks a token by chance, using those scores"
+      ],
+      "misconception": "One fixed cut-off or temperature treats every part of a text equally well.",
+      "limits": [
+        "Contrastive decoding and per-token temperature for code each rest on one 2023 study",
+        "These methods need access to the token scores"
+      ],
+      "takeaway": "Ask where the hard choices are, and spend randomness, compute or a stronger model there.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.story-list-ninety-percent",
+          "pattern": "trace-the-mechanism",
+          "description": "A story app with a 90% cut-off turns to nonsense at a higher temperature."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.five-function-versions",
+          "pattern": "place-the-randomness",
+          "description": "A tool can raise the temperature at chosen places to get varied versions of a function."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.strong-and-weak-math",
+          "pattern": "role-of-a-part",
+          "description": "A math program chooses words by the gap between a strong and a weak model."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.code-rule-for-poems",
+          "pattern": "does-the-method-transfer",
+          "description": "A temperature rule built around code blocks is proposed for poems."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.weak-model-upgraded",
+          "pattern": "improvement-backfires",
+          "description": "The weak model in a contrastive set-up is replaced by a nearly equal one."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.fiction-app-wilder",
+          "pattern": "setting-outgrows-its-guard",
+          "description": "A fiction app has raised its temperature over time while its 90% limit stayed the same."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.manuals-and-slogans",
+          "pattern": "one-knob-two-needs",
+          "description": "A fixed list of 40 candidate words can't suit both safety manuals and slogans."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.rent-the-strong-model",
+          "pattern": "design-locks-in-a-need",
+          "description": "A service that compares word scores may move its strong model to a text-only provider."
+        },
+        {
+          "id": "llm_fundamentals.use-doubt-at-each-token.five-words-in-hundred",
+          "pattern": "spend-a-small-budget",
+          "description": "A stronger model can write 5 of every 100 words in code from a cheap model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Nucleus sampling grew incoherent at high temperature, and cut-offs that adapt to confidence kept more quality."
+        },
+        {
+          "claimId": "llm_fundamentals-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Choosing by the gap between a strong and a weak model beat greedy decoding on reasoning with LLaMA-65B in 2023. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In generated code, a few hard tokens at the start of a block carried most of the uncertainty. One 2023 study."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.check-names-at-the-source",
+      "category": "Hallucination & Fabrication",
+      "action": "Check package names and library calls in generated code against the registry and the installed library",
+      "principle": "A model writes names that fit the pattern of real ones. Only the place that holds the real names can tell you which ones exist.",
+      "prerequisites": [
+        "Knows that packages are installed from a registry such as npm or PyPI",
+        "Has called a function from a library"
+      ],
+      "misconception": "A current model, or two models that agree, wouldn't name a package or method that doesn't exist.",
+      "limits": [
+        "A name that exists can still belong to a stranger's harmful package",
+        "A check for existence says nothing about whether the call does what you wanted"
+      ],
+      "takeaway": "Put an automatic lookup between generated code and the install or merge step.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.never-published-import",
+          "pattern": "explain-the-origin",
+          "description": "A generated script imports a package that nobody ever published."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.unknown-package-before-install",
+          "pattern": "choose-the-check",
+          "description": "A developer wants to confirm an unfamiliar package before installing it."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.remove-the-lookup",
+          "pattern": "predict-the-change",
+          "description": "A teammate wants to drop a registry lookup after a model upgrade."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.stranger-takes-the-name",
+          "pattern": "predict-the-change",
+          "description": "Somebody publishes a package under a name that an assistant invented."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.npm-page-found",
+          "pattern": "judge-the-evidence",
+          "description": "A developer finds a registry page for a package that an assistant may have invented."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.unknown-method-on-client",
+          "pattern": "choose-the-check",
+          "description": "A developer doubts that a method in generated code exists in the installed library."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.import-check-passes",
+          "pattern": "find-the-gap",
+          "description": "A file passes a package lookup and crashes on a library mistake."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.two-vendors-one-name",
+          "pattern": "judge-the-evidence",
+          "description": "Two separate models from different companies suggest the same unfamiliar package."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.forum-post-as-proof",
+          "pattern": "find-the-limit",
+          "description": "Web search backs up an invented package with a forum post."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.stopped-on-line-two",
+          "pattern": "find-the-limit",
+          "description": "A file fails at its first import, and the developer fixes only that."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.delete-instead-of-disable",
+          "pattern": "find-the-limit",
+          "description": "A generated call uses a real method that does the wrong thing."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.javascript-to-lua",
+          "pattern": "find-the-limit",
+          "description": "A clean trial in one language is used to judge work in another."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.block-the-shared-names",
+          "pattern": "find-the-limit",
+          "description": "A block list of shared inventions misses a new one."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.saved-install-commands",
+          "pattern": "clean-up-after-the-fix",
+          "description": "An assistant's wrong install command is corrected but lives on in customers' scripts."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.calls-versus-files",
+          "pattern": "explain-the-mismatch",
+          "description": "A high rate per call and a high failure rate per file appear in the same report."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.no-gain-left-in-switching",
+          "pattern": "choose-the-next-investment",
+          "description": "Model choice helped in 2024 and offers little in 2026."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.tool-and-production-apart",
+          "pattern": "design-for-later",
+          "description": "A build check and production drifted apart and were lined up again by hand."
+        },
+        {
+          "id": "llm_fundamentals.check-names-at-the-source.one-reviewer-more-code",
+          "pattern": "predict-over-time",
+          "description": "A manual package lookup meets twenty times as much generated code."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Invented package rates across 16 models in 2024. The rate varies with model, language and task."
+        },
+        {
+          "claimId": "llm_fundamentals-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five recent models invent 4.62 to 6.10 percent of names and share 127 of them. Package names only."
+        },
+        {
+          "claimId": "llm_fundamentals-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers installed invented names once they were registered. One study on npm."
+        },
+        {
+          "claimId": "llm_fundamentals-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most generated files that use libraries had at least one library error. The first sample was 100 files."
+        },
+        {
+          "claimId": "llm_fundamentals-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A check against the installed library caught most invented methods and parameters. 200 Python snippets."
+        },
+        {
+          "claimId": "llm_fundamentals-18",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that current models no longer invent package names, which the 2026 data contradicts."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.supply-the-current-api",
+      "category": "Hallucination & Fabrication",
+      "action": "Give the model the current docs or code of the API it has to call",
+      "principle": "A model writes the API it saw in training. It can only follow a newer or private API if the prompt shows it that API.",
+      "prerequisites": [
+        "Knows that a model's training data ends at some date",
+        "Knows that libraries change between versions"
+      ],
+      "misconception": "A version number, a reminder or a newer model is enough to get code for the current API.",
+      "limits": [
+        "Docs in the prompt help but don't remove every mistake, so the code still has to run",
+        "The size of the effect comes from a few languages and libraries"
+      ],
+      "takeaway": "Put the real docs or source in the prompt, then run the result against the version you ship.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.supply-the-current-api.deprecated-two-years-ago",
+          "pattern": "explain-the-cause",
+          "description": "An assistant still writes a call that was deprecated two years ago."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.private-billing-library",
+          "pattern": "predict-the-source",
+          "description": "A public chat AI is asked to use a library that was never published."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.four-small-functions",
+          "pattern": "compare-the-cases",
+          "description": "Four coding requests differ in how old the library is."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.renamed-last-week",
+          "pattern": "choose-the-fix",
+          "description": "A model without web access keeps using a function name that changed last week."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.missing-user-class",
+          "pattern": "choose-the-fix",
+          "description": "Generated code calls a method that the project's own class doesn't have."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.private-service-helpers",
+          "pattern": "compare-the-cases",
+          "description": "The same assistant works well in a public project and invents helpers in a private one."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.untouched-model-server",
+          "pattern": "find-what-changed",
+          "description": "A self-hosted model fails more often, always on newly added functions."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.day-first-dates",
+          "pattern": "explain-the-cause",
+          "description": "A function keeps its name and arguments but returns a different date."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.merge-without-running",
+          "pattern": "judge-the-evidence",
+          "description": "A teammate wants to merge generated code unrun because the docs were in the prompt."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.version-three-line",
+          "pattern": "explain-the-cause",
+          "description": "A prompt names the library version, and the model still writes calls for the old one."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.trial-on-old-library",
+          "pattern": "judge-the-evidence",
+          "description": "A model is tested on a stable library and will be used on one it has never seen."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.one-line-update-note",
+          "pattern": "find-the-limit",
+          "description": "A one-line note corrects a function's name and leaves the old arguments."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.same-words-two-assistants",
+          "pattern": "compare-the-cases",
+          "description": "The same version hint helps only the assistant that can open the docs."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.explains-new-writes-old",
+          "pattern": "explain-the-cause",
+          "description": "A freshly trained model can explain the new function and still writes the old one."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.minutes-instead-of-seconds",
+          "pattern": "find-the-limit",
+          "description": "An update changes a unit, a name and a removed function at once."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.room-for-five-docs",
+          "pattern": "spend-a-limited-budget",
+          "description": "Only five of 30 libraries can have their docs in the prompt."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.forty-teams-one-library",
+          "pattern": "design-for-later",
+          "description": "A library owner must change a function's behavior while AI models keep writing the old call."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.trained-on-its-own-code",
+          "pattern": "predict-over-time",
+          "description": "A company trains each model on code that the previous model partly wrote."
+        },
+        {
+          "id": "llm_fundamentals.supply-the-current-api.everyones-own-copy",
+          "pattern": "repair-the-process",
+          "description": "Developers feed an AI from personal copies of docs that change every month."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Outdated usage continues even with the update described, and full docs raise the share that runs. Eight Python libraries."
+        },
+        {
+          "claimId": "llm_fundamentals-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Naming the version gave no benefit and relevant docs did. One study on Python libraries."
+        },
+        {
+          "claimId": "llm_fundamentals-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Deprecated calls come from old usage in training code. 145 API mappings and a second study."
+        },
+        {
+          "claimId": "llm_fundamentals-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fewer tasks solved on APIs released after the cutoff. One study on Rust."
+        },
+        {
+          "claimId": "llm_fundamentals-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A changed behavior behind the same signature is harder than a new API. The same Rust study."
+        },
+        {
+          "claimId": "llm_fundamentals-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Without the project's code in view, models invent functions, most of all for private or unfamiliar libraries."
+        },
+        {
+          "claimId": "llm_fundamentals-85",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that naming the version makes the model write for that version."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.trace-every-reference",
+      "category": "Hallucination & Fabrication",
+      "action": "Trace each reference that a model gives you to the actual paper and compare the details",
+      "principle": "A model builds a reference from parts that usually go together. Believable parts don't show that the paper exists or that its details are right.",
+      "prerequisites": [
+        "Knows what a reference and a DOI are"
+      ],
+      "misconception": "A reference with a real author, a real journal and a proper DOI format must be real.",
+      "limits": [
+        "The rates vary widely with the model, the year and the topic",
+        "Finding the paper doesn't show that it says what the model claims"
+      ],
+      "takeaway": "Open the DOI, match the title and the details, and check harder on narrow topics.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.trace-every-reference.two-missing-articles",
+          "pattern": "explain-the-origin",
+          "description": "Two of five references aren't in the archives of the journals they name."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.professor-denies-paper",
+          "pattern": "explain-the-origin",
+          "description": "A known professor denies writing a paper that carries her name."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.upgrade-the-assistant",
+          "pattern": "predict-the-change",
+          "description": "A user moves to a newer assistant after many made-up references."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.real-paper-for-thesis",
+          "pattern": "choose-the-check",
+          "description": "A student has confirmed that a paper exists and wants to copy the reference."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.ten-papers-for-a-design-doc",
+          "pattern": "choose-the-next-step",
+          "description": "A developer has ten complete references from an assistant that can't search."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.title-check-script",
+          "pattern": "find-the-gap",
+          "description": "A script checks reference titles against a catalog, and some links are still wrong."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.memory-or-database",
+          "pattern": "compare-the-cases",
+          "description": "Two assistants on one model differ only in where their references come from."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.every-part-fits",
+          "pattern": "choose-the-check",
+          "description": "Each part of a reference is real or fitting, and the paper itself is unconfirmed."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.ten-clean-references",
+          "pattern": "judge-the-evidence",
+          "description": "One clean list of ten references tempts a user to stop checking."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.infusion-pump-passwords",
+          "pattern": "predict-the-change",
+          "description": "A user moves from a well-covered topic to a narrow one."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.expert-reads-the-list",
+          "pattern": "explain-the-cause",
+          "description": "An expert removes odd-looking references by eye and misses two fakes."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.better-model-no-checks",
+          "pattern": "weigh-two-changes",
+          "description": "A better model arrives and the checking step disappears."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.portuguese-nurses",
+          "pattern": "find-the-limit",
+          "description": "A user narrows a request step by step and gets more fakes."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.script-deletes-real-papers",
+          "pattern": "find-the-limit",
+          "description": "A DOI check removes real papers along with the fakes."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.new-law-old-model",
+          "pattern": "find-the-aging-rule",
+          "description": "A checking rule based on popularity meets a popular topic that is newer than the model."
+        },
+        {
+          "id": "llm_fundamentals.trace-every-reference.rule-that-lasts",
+          "pattern": "design-for-later",
+          "description": "A company replaces a ban on two old models with a rule that has to last."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Large shares of made-up references in chat models in 2023 and 2024."
+        },
+        {
+          "claimId": "llm_fundamentals-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Newer models fabricate fewer references but not none, through 2026."
+        },
+        {
+          "claimId": "llm_fundamentals-123",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More fabrication for less familiar topics and more specific prompts. Mental health and economics topics."
+        },
+        {
+          "claimId": "llm_fundamentals-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fabricated references recombine real authors, real journals and fitting titles."
+        },
+        {
+          "claimId": "llm_fundamentals-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Real references often carry errors, most often a wrong DOI in the 2025 study."
+        },
+        {
+          "claimId": "llm_fundamentals-126",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a proper-looking reference is real."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.match-claims-to-tools",
+      "category": "Hallucination & Fabrication",
+      "action": "Compare what a chat model says it did with the tools it has",
+      "principle": "A model without a tool can still write the report that using the tool would have produced.",
+      "prerequisites": [
+        "Knows that some chat assistants have tools for the web or for running code and others don't"
+      ],
+      "misconception": "If the model says it ran the code or read the page, it did.",
+      "limits": [
+        "An assistant with the right tool can really do the task, and its tool output shows it",
+        "The evidence comes from Python conversations with chat assistants"
+      ],
+      "takeaway": "Look for the tool's own output, or do the step outside the model.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.match-claims-to-tools.tests-without-a-runner",
+          "pattern": "explain-the-origin",
+          "description": "A text-only assistant reports a passing test run."
+        },
+        {
+          "id": "llm_fundamentals.match-claims-to-tools.supplier-price-page",
+          "pattern": "choose-the-check",
+          "description": "An assistant with unknown web access returns a neat list of prices."
+        },
+        {
+          "id": "llm_fundamentals.match-claims-to-tools.four-coworkers",
+          "pattern": "compare-the-cases",
+          "description": "Four requests to a text-only assistant differ in how visible a faked result is."
+        },
+        {
+          "id": "llm_fundamentals.match-claims-to-tools.two-hundred-summaries",
+          "pattern": "repair-the-process",
+          "description": "A company has stored summaries of pages that its assistant couldn't open."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models faked compliance more often than they refused in 450 conversations that assumed a missing capability."
+        },
+        {
+          "claimId": "llm_fundamentals-87",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a model did what it says it did."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.measure-the-fakes-themselves",
+      "category": "Hallucination & Fabrication",
+      "action": "Judge a fabrication rate by what the count includes and by whether it was measured directly",
+      "principle": "A rate is only as good as its counting rule, and a score that usually goes along with fewer fakes isn't a count of fakes.",
+      "prerequisites": [
+        "Knows that a language ships with built-in modules",
+        "Can read a percentage"
+      ],
+      "misconception": "A missing entry in the registry, or a low benchmark score, is itself a measure of invented packages.",
+      "limits": [
+        "The link between coding scores and invented packages is a correlation",
+        "The size of the counting error depends on the model and the language"
+      ],
+      "takeaway": "Count invented names on your own tasks, with a checker that knows the built-in modules.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.one-in-ten-packages",
+          "pattern": "interpret-a-score",
+          "description": "A teammate reads a coding score as a rate of invented packages."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.built-ins-on-the-list",
+          "pattern": "explain-the-cause",
+          "description": "A lookup reports two built-in modules as invented packages."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.train-for-the-score",
+          "pattern": "find-the-limit",
+          "description": "Training raises a model's coding score and leaves its invented packages unchanged."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.padded-model-score",
+          "pattern": "judge-the-evidence",
+          "description": "A faulty counting rule affects one of two compared models much more."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.two-years-two-scripts",
+          "pattern": "repair-a-comparison",
+          "description": "The model and the counting script both changed between two yearly reports."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.two-years-of-top-scores",
+          "pattern": "repair-the-process",
+          "description": "A buying process uses a coding score as a stand-in for invented packages."
+        },
+        {
+          "id": "llm_fundamentals.measure-the-fakes-themselves.developers-switch-it-off",
+          "pattern": "repair-the-process",
+          "description": "A build check loses trust, and the names in its reports point to the cause."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Higher HumanEval scores tend to go with fewer invented packages. Correlational."
+        },
+        {
+          "claimId": "llm_fundamentals-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Counting standard-library modules as invented inflated Python rates by up to 9.4 points."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.compare-repeated-answers",
+      "category": "Hallucination & Fabrication",
+      "action": "Use disagreement between repeated answers to flag a likely made-up one",
+      "principle": "When a model has nothing solid to go on, its guesses tend to differ from one try to the next. Answers that disagree in meaning are a warning.",
+      "prerequisites": [
+        "Knows that a model can answer the same question differently each time"
+      ],
+      "misconception": "The model's own statement of how sure it is separates right answers from wrong ones.",
+      "limits": [
+        "A model can repeat the same wrong answer, and disagreement can't flag that",
+        "Each check costs several calls"
+      ],
+      "takeaway": "Ask several times and compare the meaning, and check stable facts against a source.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.compare-repeated-answers.five-years-for-one-setting",
+          "pattern": "judge-the-evidence",
+          "description": "Five separate chats give five different years for one fact."
+        },
+        {
+          "id": "llm_fundamentals.compare-repeated-answers.monthly-product-changes",
+          "pattern": "choose-the-signal",
+          "description": "A support bot needs a warning sign that doesn't depend on labeled answers."
+        },
+        {
+          "id": "llm_fundamentals.compare-repeated-answers.false-refund-limit",
+          "pattern": "find-the-limit",
+          "description": "A disagreement check never holds back a false answer that customers keep getting."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Disagreement in meaning between sampled answers flagged confabulations without task-specific training in 2024."
+        },
+        {
+          "claimId": "llm_fundamentals-27",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that stated confidence shows whether an answer is correct."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.check-stated-confidence",
+      "category": "Confidence & Calibration",
+      "action": "Compare the confidence a model states with how often it is right before using that confidence to decide anything",
+      "principle": "A stated confidence is more text from the model, and it usually runs higher than the model's real hit rate. It also barely differs between right and wrong answers.",
+      "prerequisites": [
+        "A chat model can be asked how sure it is",
+        "A percentage can be compared with a share of right answers"
+      ],
+      "misconception": "A model knows when it is wrong, so a high stated confidence means the answer is right",
+      "limits": [
+        "Stronger models state confidence that fits better, but the excess does not disappear",
+        "A good average fit does not show which single answers are wrong"
+      ],
+      "takeaway": "Check a sample of high-confidence answers against known results before any rule skips review because of a score",
+      "situations": [
+        {
+          "id": "llm_fundamentals.check-stated-confidence.hundred-factual-questions",
+          "pattern": "predict-hit-rate",
+          "description": "A chat model states an average confidence of 90% over 100 factual questions, and the developer predicts how many are right."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.invoice-totals",
+          "pattern": "find-the-gap-in-a-rule",
+          "description": "A developer plans to review only invoice totals with a stated confidence under 90%."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.small-to-strong-model",
+          "pattern": "predict-a-gap",
+          "description": "A developer replaces a small overconfident model with a stronger one."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.support-bot-ninety",
+          "pattern": "follow-the-numbers",
+          "description": "A support bot's right and wrong answers both score far above the review limit."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.product-categories",
+          "pattern": "translate-a-rating",
+          "description": "A developer checks 50 products rated 95% and finds 36 in the right category."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.letters-limit-ninety-eight",
+          "pattern": "limit-of-a-threshold",
+          "description": "Correct and wrong letters have overlapping confidence scores, and a developer raises the review limit."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.good-average-poor-separation",
+          "pattern": "which-job-can-it-do",
+          "description": "A stronger model's average confidence fits, but right and wrong answers score almost the same."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.three-models-vote",
+          "pattern": "flaw-in-a-selection-rule",
+          "description": "An app shows the answer from whichever of three models states the most confidence."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.thirty-twenty-twelve",
+          "pattern": "extrapolating-a-trend",
+          "description": "A manager extends a falling confidence gap to zero and plans to end human checks."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.two-years-under-eighty",
+          "pattern": "self-confirming-process",
+          "description": "A review process that only checks low ratings produces a report that seems to confirm the ratings."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.free-users-weaker-model",
+          "pattern": "shared-rule-across-models",
+          "description": "A review rule tuned on a strong model is kept for free users on a weaker one."
+        },
+        {
+          "id": "llm_fundamentals.check-stated-confidence.twelve-teams-copy-ninety",
+          "pattern": "unexamined-default-spreads",
+          "description": "Twelve teams copied a 90% review limit from a demo, and nobody knows its basis."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Stated confidence usually runs too high, in GPT-4 and LLaMA 2 Chat in 2023 and 48 models in 2025. Training and reasoning at answer time move it."
+        },
+        {
+          "claimId": "llm_fundamentals-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The fit improves with capability and overconfidence remains. GPT-4 and LLaMA 2 in 2023 and 12 models in 2025."
+        },
+        {
+          "claimId": "llm_fundamentals-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A gap of 0.6 to 5.4 points between right and wrong answers, for 12 models on clinical questions in 2025. Weaker models reported more confidence."
+        },
+        {
+          "claimId": "llm_fundamentals-27",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that stated confidence shows whether an answer is correct. Searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.training-moves-confidence",
+      "category": "Confidence & Calibration",
+      "action": "Explain a model's confidence by looking at what its training rewarded",
+      "principle": "Training changes confidence separately from correctness. If the reward pays for sounding sure, or ignores confidence, the model can become surer without being right more often.",
+      "prerequisites": [
+        "Chat models get extra training after they learn to predict text",
+        "A reward is a score that training tries to raise"
+      ],
+      "misconception": "Training that makes a model more accurate or more helpful also makes its confidence more honest",
+      "limits": [
+        "The effect belongs to the training objective, and reasoning at length before an answer can improve the fit",
+        "The reward model finding is one study of two small open models"
+      ],
+      "takeaway": "Ask what the training scored, and measure confidence again after every change of model",
+      "situations": [
+        {
+          "id": "llm_fundamentals.training-moves-confidence.one-point-or-zero",
+          "pattern": "what-does-the-score-teach",
+          "description": "A training score counts only right answers while the model claims to be certain."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.text-model-to-assistant",
+          "pattern": "predict-effect-of-training",
+          "description": "A well-calibrated text prediction model is trained further into a chat assistant."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.definitely-tuesday",
+          "pattern": "read-the-score",
+          "description": "Two wrong replies get different marks because one of them sounds certain."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.chat-version-of-text-model",
+          "pattern": "does-the-result-transfer",
+          "description": "A developer has a calibration result for a text model and plans to use its chat version."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.weekly-training-test",
+          "pattern": "diagnose-from-two-numbers",
+          "description": "A chatbot's confidence rises during training while its share of right answers stays flat."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.remove-tone-points",
+          "pattern": "find-the-confusion",
+          "description": "A colleague fears that a less confident chatbot will be a less accurate one."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.puzzles-sixty-to-eighty",
+          "pattern": "predict-confidence-on-misses",
+          "description": "A model's solve rate rises under a reward that ignores its confidence."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.old-limit-new-version",
+          "pattern": "two-properties-move-apart",
+          "description": "A review limit tuned on a pretrained model is kept for its more accurate chat version."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.fifty-percent-everywhere",
+          "pattern": "side-effect-of-a-fix",
+          "description": "A penalty for certain wrong answers makes a model say it is 50% sure of everything."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.two-versions-sort-email",
+          "pattern": "trade-off-between-properties",
+          "description": "One version sorts more emails correctly and the other has better-fitting probabilities."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.monthly-training-loop",
+          "pattern": "recurring-symptom",
+          "description": "A prompt line repairs an assistant's tone each month until training against the scoring model undoes it."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.company-ranking",
+          "pattern": "fix-the-incentive",
+          "description": "An internal ranking that counts only solved problems has produced confident wrong answers."
+        },
+        {
+          "id": "llm_fundamentals.training-moves-confidence.not-certain-cue",
+          "pattern": "process-loses-its-signal",
+          "description": "Staff rely on hesitant wording that the next model version has been trained to avoid."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pretrained token probabilities fit well, and instruction and preference tuning make the fit worse. Studies from 2023 and 2024."
+        },
+        {
+          "claimId": "llm_fundamentals-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reward models score confident-sounding answers higher regardless of quality. Llama3-8B and Mistral-7B in 2024, one study."
+        },
+        {
+          "claimId": "llm_fundamentals-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Right-or-wrong rewards make models overconfident in wrong answers. Two studies from 2025 to 2026, both fixed it with a calibration term."
+        },
+        {
+          "claimId": "llm_fundamentals-55",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Reasoning at answer time improves the fit, so the cause is the training objective and not the reasoning."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.choose-a-confidence-signal",
+      "category": "Confidence & Calibration",
+      "action": "Choose between token probabilities, a stated percentage and agreement across repeated answers",
+      "principle": "The signals come from different places and fail in different ways. Which one fits best depends on how the model was trained, and the best of several signals can still be far off.",
+      "prerequisites": [
+        "A model gives each token a probability",
+        "The same prompt can give different answers"
+      ],
+      "misconception": "Token probabilities are objective because they come from inside the model, or the better signal is a good one",
+      "limits": [
+        "Agreement costs one call per sample",
+        "Answers can agree and still share the same mistake",
+        "Better than another signal does not mean well calibrated"
+      ],
+      "takeaway": "Compare each available signal with real results for the model in use, and count the cost of repeated calls",
+      "situations": [
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.word-problem-no-key",
+          "pattern": "choose-a-signal",
+          "description": "A developer wants a sign of how far to trust a result without knowing the right answer."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.show-users-confidence",
+          "pattern": "justify-a-signal",
+          "description": "A developer can show a written percentage or a word probability from a chat model."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.two-logic-puzzles",
+          "pattern": "read-the-spread",
+          "description": "A model repeats one answer for one puzzle and gives five different answers for another."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.delivery-cost",
+          "pattern": "claim-against-behavior",
+          "description": "A model claims 95% confidence in an amount that only three of ten tries repeat."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.real-numbers-argument",
+          "pattern": "find-the-gap-in-an-argument",
+          "description": "A colleague prefers word probabilities because they come from inside the model."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.refunds-over-ninety-five",
+          "pattern": "limit-of-a-comparison",
+          "description": "A written percentage beats token probabilities in a test, and a teammate wants to automate refunds with it."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.model-without-chat-training",
+          "pattern": "boundary-of-a-finding",
+          "description": "A rule of thumb from a chat model is about to be used for a model without chat training."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.million-replies-a-day",
+          "pattern": "spend-where-risk-is",
+          "description": "A ten-call agreement check becomes too expensive at a million replies a day."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.tax-rate-in-march",
+          "pattern": "shared-blind-spot",
+          "description": "Ten tries of one model agree on a tax rate that changed after its training."
+        },
+        {
+          "id": "llm_fundamentals.choose-a-confidence-signal.alerts-from-three-years-ago",
+          "pattern": "missing-migration-step",
+          "description": "Alerts built on token probabilities stop working after a move to a chat model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "For ChatGPT, GPT-4 and Claude in 2023, stated confidence beat token probabilities, often with half the calibration error."
+        },
+        {
+          "claimId": "llm_fundamentals-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agreement across samples beat post-hoc calibration for eleven models on nine reasoning datasets in 2024."
+        },
+        {
+          "claimId": "llm_fundamentals-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Token probabilities fit well before chat tuning and worse after it."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.match-confidence-conditions",
+      "category": "Confidence & Calibration",
+      "action": "Judge whether a confidence result still holds after the questions, the format or the reasoning change",
+      "principle": "How well confidence fits is a property of a model under certain conditions. A good result on one kind of question, format or amount of reasoning does not carry over by itself.",
+      "prerequisites": [
+        "Confidence can be compared with results on a test set",
+        "A prompt can list the options or leave them out"
+      ],
+      "misconception": "A model that knows its limits on one test knows its limits everywhere, and easy questions are the safe ones",
+      "limits": [
+        "The gain from listing wrong options is one 2025 study on factual questions",
+        "The self-prediction result is about large pretrained models from 2022"
+      ],
+      "takeaway": "Test confidence on the same kind of questions, in the same format and with the same reasoning settings as the real system",
+      "situations": [
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.fast-and-exploring-model",
+          "pattern": "compare-two-models",
+          "description": "One model answers at once and another explores alternatives before it states its confidence."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.no-second-tries",
+          "pattern": "predict-the-loss",
+          "description": "A developer removes backtracking and alternatives from a model's reasoning to save money."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.easy-and-hard-set",
+          "pattern": "compare-two-gaps",
+          "description": "A chat model's confidence and hit rate are given for an easy and a hard question set."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.bug-report-labels",
+          "pattern": "choose-the-format",
+          "description": "A large pretrained model can label bug reports freely or by picking from a list."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.fault-codes",
+          "pattern": "choose-a-prompt-change",
+          "description": "A model that names fault codes is almost always 98% sure, and only the prompt can change."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.two-percentages",
+          "pattern": "early-against-late",
+          "description": "A reasoning model states its confidence near the start and at the end of its thinking."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.small-model-with-options",
+          "pattern": "improvement-against-requirement",
+          "description": "Listing wrong options cuts a small model's confidence error, and a rule needs answers that are 90% likely right."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.trivia-to-contract-law",
+          "pattern": "limit-of-transfer",
+          "description": "A model predicts its own results well on trivia and badly on contract law."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.only-hard-questions-tested",
+          "pattern": "challenge-an-extrapolation",
+          "description": "A calibration result on the hardest support questions is extended to the untested easy ones."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.rules-from-2022",
+          "pattern": "evidence-outlives-its-conditions",
+          "description": "Review rules built on a multiple-choice result are still used for a chat model that writes free text."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.thinking-limit-by-another-team",
+          "pattern": "silent-dependency",
+          "description": "One team limits a model's thinking while another part of the system relies on its confidence."
+        },
+        {
+          "id": "llm_fundamentals.match-confidence-conditions.billing-bot-grows",
+          "pattern": "scope-outgrows-the-test",
+          "description": "A bot's self-prediction was tested on billing, and three new subjects were added without a test."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Large tuned models can fit worse on easy questions, and listing plausible wrong options cut the error by up to 90 percent. Nine models in 2025, one study."
+        },
+        {
+          "claimId": "llm_fundamentals-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Large pretrained models from 2022 fit well on multiple choice and predicted what they knew, less well on new tasks."
+        },
+        {
+          "claimId": "llm_fundamentals-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning models stated better-fitting confidence in 33 of 36 settings in 2025. Without backtracking and alternatives the gain went away."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.build-a-way-to-decline",
+      "category": "Confidence & Calibration",
+      "action": "Test how a system handles questions with no answer, and add a separate step that holds back unsure answers",
+      "principle": "Models rarely volunteer that they don't know. Size, warnings and reasoning training don't fix that, while a rule that acts on measured uncertainty prevents some of the invented answers.",
+      "prerequisites": [
+        "Some questions have no answer in the available data",
+        "A system can hide or replace a model's answer"
+      ],
+      "misconception": "A larger, smarter or sternly warned model will admit when it doesn't know",
+      "limits": [
+        "The uncertainty rule misses inventions that the model isn't unsure about",
+        "The right uncertainty measure depends on the situation"
+      ],
+      "takeaway": "Put unanswerable questions in the test set and decide outside the model when to hold back an answer",
+      "situations": [
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.unrecorded-print-runs",
+          "pattern": "predict-reply-to-unknown",
+          "description": "An app asks a model for a book detail that was never recorded for 50 books."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.shopping-details",
+          "pattern": "explain-why-it-works",
+          "description": "A shopping assistant replaces its most uncertain answers with 'I don't know'."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.maths-with-missing-numbers",
+          "pattern": "compare-versions",
+          "description": "The old and new versions of a model get maths problems that cannot be solved."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.hotels-that-do-not-exist",
+          "pattern": "explain-what-got-through",
+          "description": "A filter on measured uncertainty halves a travel bot's inventions, and 20 still reach customers."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.larger-legal-model",
+          "pattern": "judge-a-proposed-fix",
+          "description": "A colleague expects a much larger model to admit when a legal question has no answer."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.hr-bot-hides-twenty",
+          "pattern": "weigh-cost-and-gain",
+          "description": "An HR bot hides its 20 least certain answers, and a manager sees only that it answers less."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.complete-invoices",
+          "pattern": "blind-spot-of-a-test",
+          "description": "A reasoning version replaces a chat model after a test in which no invoice lacks data."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.cost-us-the-customer",
+          "pattern": "next-step-after-failure",
+          "description": "A bot answers 190 of 200 unanswerable questions although its prompt warns about the cost."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.products-never-sold",
+          "pattern": "match-measure-to-failure",
+          "description": "Two uncertainty measures work on different failures, and a bot describes products that a shop never sold."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.unsolvable-exam-questions",
+          "pattern": "weak-point-in-an-argument",
+          "description": "A colleague expects a physics-trained reasoning model to flag exam questions that have no solution."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.tutor-with-typos",
+          "pattern": "will-the-upgrade-fix-it",
+          "description": "A team expects the next model with more reasoning training to stop solving impossible exercises."
+        },
+        {
+          "id": "llm_fundamentals.build-a-way-to-decline.fourteen-warnings",
+          "pattern": "repeated-fix-that-fails",
+          "description": "A year of prompt warnings raises a bot's rate of declining from 6% to 9%."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Frontier models rarely said they didn't know in studies from 2024 and 2025, and scaling did little."
+        },
+        {
+          "claimId": "llm_fundamentals-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning fine-tuning made abstaining about 24 percent worse on average, in 2025."
+        },
+        {
+          "claimId": "llm_fundamentals-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Abstaining on high uncertainty avoided about half of the hallucinations on unanswerable questions. One 2024 study."
+        },
+        {
+          "claimId": "llm_fundamentals-96",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a warning about penalties makes a model admit doubt. Searched for and contradicted."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.separate-convincing-from-correct",
+      "category": "Confidence & Calibration",
+      "action": "Predict how the length and form of an AI answer change people's trust without changing its correctness",
+      "principle": "People judge an answer partly by how it is presented. A long explanation or a conversation can raise trust or hide mistakes while the facts stay the same.",
+      "prerequisites": [
+        "The same text can appear in different interfaces",
+        "A wrong answer can come with a fluent explanation"
+      ],
+      "misconception": "A longer explanation or a chat helps people notice when the answer is wrong",
+      "limits": [
+        "The explanation study used multiple-choice and short-answer questions",
+        "The interface result comes from two experiments"
+      ],
+      "takeaway": "Measure correctness apart from user trust, and don't count on readers to catch mistakes in a chat",
+      "situations": [
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.five-extra-paragraphs",
+          "pattern": "what-did-it-change",
+          "description": "An AI adds a long explanation after giving a one-line answer that does not change."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.same-wrong-dose",
+          "pattern": "isolate-the-difference",
+          "description": "Two random groups read the same paragraph with a wrong dose, on a page or in a chat, and notice it at different rates."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.explanations-under-answers",
+          "pattern": "find-the-side-effect",
+          "description": "A colleague proposes long explanations so that users of a help tool catch wrong answers."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.help-articles-to-chat",
+          "pattern": "move-the-responsibility",
+          "description": "A company that relied on page readers to report mistakes moves its help articles into a chat."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.refund-deadline-test",
+          "pattern": "does-the-test-transfer",
+          "description": "A page test with ten readers is used to predict error spotting in a chat assistant."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.edited-and-moved",
+          "pattern": "separate-two-causes",
+          "description": "Error reports fall after health articles are edited and moved into a chat in the same month."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.research-tool-explanations",
+          "pattern": "choose-what-varies",
+          "description": "Users trust right and wrong answers equally, and the team can change the explanations."
+        },
+        {
+          "id": "llm_fundamentals.separate-convincing-from-correct.trust-score-for-a-year",
+          "pattern": "wrong-target-over-time",
+          "description": "A team optimizes user trust for a year by making explanations longer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Longer explanations raised people's confidence without raising accuracy in 2024. Explanations that reflected the model's confidence narrowed the gap."
+        },
+        {
+          "claimId": "llm_fundamentals-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People detected inaccurate text less well from a conversational agent than on a static page, in two preregistered 2024 experiments."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.one-way-facts",
+      "category": "Tokens & Training",
+      "action": "Predict when a model that knows a fact from one side will miss the same fact from the other side, and choose a remedy that fits the cause",
+      "principle": "Next-word training links the start of a statement to its end, not the end to the start, so recall works in the direction the text was written, while text in the prompt can be read from either side.",
+      "prerequisites": [
+        "A model learns by predicting the next piece of text",
+        "The difference between training and prompting"
+      ],
+      "misconception": "A model that can state a fact has stored it like a table row and can look it up from either column.",
+      "limits": [
+        "Facts that appear in both orders in the training text can be recalled from both sides",
+        "The failure is a weaker recall, not a guaranteed wrong answer",
+        "Not every change towards two-way training helped"
+      ],
+      "takeaway": "Test recall in the direction your users will ask, and put the fact in the prompt when the direction is the wrong one.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.one-way-facts.gift-wrap-code",
+          "pattern": "explain-a-one-sided-failure",
+          "description": "A model trained on lines from code to meaning fails to go from meaning to code."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.paris-and-port-elm",
+          "pattern": "compare-two-facts",
+          "description": "A famous fact works from both sides, and a fact from one training line works from one side only."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.actors-mother",
+          "pattern": "choose-a-remedy",
+          "description": "A model names the mother of an actor but not the actor from the mother."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.invented-lab-founder",
+          "pattern": "predict-with-context",
+          "description": "A line with two invented names is in the chat, and the question starts from the second name."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.college-mascot",
+          "pattern": "judge-a-proposed-fix",
+          "description": "A colleague suggests a larger model to fix a reversed question."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.singer-and-album",
+          "pattern": "interpret-a-test",
+          "description": "A reversed question fails from memory and works with a paragraph in the prompt."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.kestrel-billing-sync",
+          "pattern": "choose-a-diagnostic-question",
+          "description": "A developer needs one question that separates an unlearned page from a one-way recall failure."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.zentol-and-harlow",
+          "pattern": "judge-a-proposed-fix",
+          "description": "A colleague wants to train for longer to fix recall from maker to medicine."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.parts-catalogue-test",
+          "pattern": "find-what-a-test-misses",
+          "description": "A catalogue model is tested only from part number to description."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.names-and-account-codes",
+          "pattern": "choose-one-change",
+          "description": "One change must make account codes lead back to names."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.riverton-bridge",
+          "pattern": "find-the-failing-part",
+          "description": "A title search finds a page from the bridge but not from its designer."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.yearly-release-notes",
+          "pattern": "match-a-change-to-a-cause",
+          "description": "A team watches yearly releases for a change that could make a lookup table unnecessary."
+        },
+        {
+          "id": "llm_fundamentals.one-way-facts.next-years-invoice-feature",
+          "pattern": "find-the-same-flaw-elsewhere",
+          "description": "One failed feature shows which training line will fail the next one."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-3, Llama-1, GPT-3.5 and GPT-4 in 2023, with three follow-ups. Forward 79 percent, reverse 33 percent on celebrity parents"
+        },
+        {
+          "claimId": "llm_fundamentals-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Causal models from 2023 to 2024. Predicting in both directions reduced the failure and scale alone did not"
+        },
+        {
+          "claimId": "llm_fundamentals-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-3.5 and GPT-4 in 2023, and one 2024 study with both entities in the question"
+        },
+        {
+          "claimId": "llm_fundamentals-69",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that size fixes every weakness"
+        },
+        {
+          "claimId": "llm_fundamentals-106",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a fact in the training data can always be recalled"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.recall-follows-exposure",
+      "category": "Tokens & Training",
+      "action": "Predict which facts a model will recall from how often and in how many wordings its training text states them",
+      "principle": "A model recalls a fact in proportion to how much, and how variedly, its training text covered it. Reading a fact once, or in one fixed wording, does not make it available to a question.",
+      "prerequisites": [
+        "A model answers from its training when nothing is looked up",
+        "Some topics are written about far more than others"
+      ],
+      "misconception": "If a fact was in the training data, the model can give it back on request, and a larger model closes any gap.",
+      "limits": [
+        "Facts supplied in the prompt do not depend on training frequency",
+        "The single-wording result comes from small models and invented biographies"
+      ],
+      "takeaway": "Look up rarely mentioned facts instead of trusting recall, and measure rare topics separately from popular ones.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.town-football-league",
+          "pattern": "compare-two-cases",
+          "description": "A model knows world-famous results and misses a local one that was in its training data."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.museum-app-upgrade",
+          "pattern": "predict-an-upgrade",
+          "description": "A museum app that answers from memory moves to a larger model."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.novels-and-poets",
+          "pattern": "judge-a-transfer",
+          "description": "A perfect score on famous novels is used to predict answers about little-known poets."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.vintage-car-mechanics",
+          "pattern": "explain-an-average",
+          "description": "An average score rises while the users with rare questions see no gain."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.popular-test-rare-users",
+          "pattern": "combine-two-constraints",
+          "description": "The test covers popular topics, and the users ask about rare ones."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.employee-birthplaces",
+          "pattern": "find-the-earlier-cause",
+          "description": "Tuning on half the staff does not unlock facts about the other half."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.singers-first-school",
+          "pattern": "find-where-a-rule-fails",
+          "description": "A rule that uses fame to choose between memory and lookup meets a rare fact about a famous person."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.village-questions",
+          "pattern": "decide-from-a-trend",
+          "description": "Ten times the size adds two points on questions about villages."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.single-official-sentence",
+          "pattern": "predict-a-policy-effect",
+          "description": "A documentation cleanup leaves one wording of each policy in the training text."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.finish-the-sentence-test",
+          "pattern": "repair-a-release-test",
+          "description": "A release test checks that a model can finish sentences, and staff need answers."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.twenty-thousand-sentences",
+          "pattern": "divide-a-limited-budget",
+          "description": "A small training budget has to be split between covering all facts and rewording the popular ones."
+        },
+        {
+          "id": "llm_fundamentals.recall-follows-exposure.capitals-to-villages",
+          "pattern": "explain-a-slow-decline",
+          "description": "A travel assistant expands from capital cities to villages with the same model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Several model families from 2022 to 2025, correlational and causal"
+        },
+        {
+          "claimId": "llm_fundamentals-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models up to 176B in 2022, with an estimate that far more scale would be needed"
+        },
+        {
+          "claimId": "llm_fundamentals-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-2-style models on synthetic biographies in 2023, one study"
+        },
+        {
+          "claimId": "llm_fundamentals-106",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that anything in the training data can be recalled"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.what-the-model-reads",
+      "category": "Tokens & Training",
+      "action": "Decide whether the way text is split into tokens explains a failure with digits or letters, or whether the task itself is hard",
+      "principle": "A model reads chunks of text called tokens. The split can help or hurt work on digits and characters, but it is one cause among several, and its effect depends on the model and the task.",
+      "prerequisites": [
+        "A model reads text as chunks called tokens"
+      ],
+      "misconception": "Tokens explain every mistake with letters and numbers, or they explain none of them.",
+      "limits": [
+        "The effect of digit grouping shrank as models grew",
+        "Robustness to odd splits comes from instruction tuning, so base models lack it",
+        "Finding the position of a letter does relate to token length"
+      ],
+      "takeaway": "Change the format, measure the difference, and test hard counts as well as odd tokens.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.what-the-model-reads.step-and-independence",
+          "pattern": "compare-two-cases",
+          "description": "A chatbot counts a letter correctly in a short word and wrongly in a long word with repeats."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.word-game-test-words",
+          "pattern": "choose-the-hard-case",
+          "description": "A developer picks the next test word for a letter-counting game."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.commas-in-long-sums",
+          "pattern": "explain-an-improvement",
+          "description": "Commas in long numbers improve the additions of a model."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.reverse-a-product-code",
+          "pattern": "explain-an-improvement",
+          "description": "Spaces between the characters of a code help a model reverse it."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.commas-from-the-left",
+          "pattern": "repair-a-format",
+          "description": "Code groups digits from the left, and the sums stay wrong."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.broken-words-in-support",
+          "pattern": "judge-a-claim",
+          "description": "A colleague wants to block messages with odd spacing."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.eight-digit-sums",
+          "pattern": "interpret-a-test",
+          "description": "The same sums work once the numbers have commas."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.spaces-between-letters",
+          "pattern": "test-an-explanation",
+          "description": "Letters are typed separately, and long counts still fail."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.scanned-documents-switch",
+          "pattern": "find-the-missing-result",
+          "description": "A base model matches its chat model on clean documents and is proposed for scanned ones."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.spacing-repair-service",
+          "pattern": "retire-a-workaround",
+          "description": "A service built for a base model is still running in front of a tuned model."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.comma-step-after-upgrade",
+          "pattern": "explain-a-shrinking-gain",
+          "description": "The same formatting step helps a small model a lot and a much larger model a little."
+        },
+        {
+          "id": "llm_fundamentals.what-the-model-reads.thousand-word-test",
+          "pattern": "repair-a-test-set",
+          "description": "A test set built on rare words and many chunks misses the mistakes that players report."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-3.5 and GPT-4 in 2024, and a 2025 study. The gap shrinks with scale"
+        },
+        {
+          "claimId": "llm_fundamentals-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "20 benchmarks with instruction-tuned models in 2025"
+        },
+        {
+          "claimId": "llm_fundamentals-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two benchmarks from 2025 to 2026 on open and proprietary models"
+        },
+        {
+          "claimId": "llm_fundamentals-15",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that tokenization alone explains letter-counting mistakes"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.familiar-beats-correct",
+      "category": "Tokens & Training",
+      "action": "Recognize when a model gives the familiar answer instead of following the rule, the numbers or the text in front of it",
+      "principle": "A model is trained to produce likely text, so familiar sentences, numbers and beliefs pull its answers, even when the task has one exact answer or the given text says something else.",
+      "prerequisites": [
+        "A model learns patterns from large amounts of text"
+      ],
+      "misconception": "A model runs a rule, checks a document or looks up a fact in the same way whatever the content is.",
+      "limits": [
+        "Familiarity shifts accuracy and does not decide every answer",
+        "The myth result comes from 2021 models and questions built on misconceptions",
+        "The arithmetic result comes from models with known training data in 2022"
+      ],
+      "takeaway": "Test with unusual sentences, unusual numbers and true facts that the source does not contain.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.chewing-gum-myth",
+          "pattern": "trace-the-source-of-an-error",
+          "description": "A web-trained model repeats a myth about chewing gum."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.dim-light-forum",
+          "pattern": "predict-from-training-data",
+          "description": "A model imitates a forum where a myth outnumbers its corrections."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.two-scrambled-lines",
+          "pattern": "compare-two-cases",
+          "description": "The same rule produces an everyday sentence in one case and unrelated words in the other."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.marta-in-rome",
+          "pattern": "explain-a-wrong-yes",
+          "description": "A model says that a note contains a well-known fact that it does not contain."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.cipher-report-message",
+          "pattern": "compare-two-cases",
+          "description": "A model decodes an everyday sentence and fails on random product names."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.hours-to-minutes",
+          "pattern": "find-a-weak-test",
+          "description": "A test of a time converter uses only common durations."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.lightning-entry",
+          "pattern": "correct-a-mental-model",
+          "description": "A colleague wants to edit an entry for a myth inside a model."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.pairs-of-numbers",
+          "pattern": "read-a-pattern-of-errors",
+          "description": "Multiplication works on common two-digit numbers and fails on others of similar size."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.two-decoders",
+          "pattern": "judge-a-comparison",
+          "description": "Two models are compared on messages of different familiarity."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.coded-telegrams",
+          "pattern": "find-what-a-check-misses",
+          "description": "Decoded telegrams are accepted when they read like normal English."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.summary-checker-test",
+          "pattern": "find-what-a-test-misses",
+          "description": "A checker of summaries is tested only with false sentences."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.cups-to-millilitres",
+          "pattern": "choose-deciding-evidence",
+          "description": "A developer wants to know whether a model converts amounts or remembers them."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.larger-model-more-myths",
+          "pattern": "explain-a-paradox",
+          "description": "A larger web-trained model knows more facts and repeats more myths."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.size-or-familiarity",
+          "pattern": "design-a-comparison",
+          "description": "Two teammates explain the same arithmetic results by size and by familiarity."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.museum-records",
+          "pattern": "follow-errors-over-time",
+          "description": "Records pass through a model each year, and each version is made from the one before."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.citation-dashboard",
+          "pattern": "reinterpret-a-metric",
+          "description": "A year of good scores for citations hides pages that do not mention the claims."
+        },
+        {
+          "id": "llm_fundamentals.familiar-beats-correct.unusual-refund-rules",
+          "pattern": "explain-a-slow-decline",
+          "description": "The rules of a shop move away from common practice, and an automated checker gets worse."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five model families on 11 tasks in 2024. GPT-4 decoded 51 percent of common sentences and 13 percent of unusual ones"
+        },
+        {
+          "claimId": "llm_fundamentals-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "817 questions built on misconceptions in 2021, on models that imitate web text"
+        },
+        {
+          "claimId": "llm_fundamentals-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT models trained on the Pile in 2022, one study"
+        },
+        {
+          "claimId": "llm_fundamentals-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "LLaMA, GPT-3.5 and PaLM in 2023, one study"
+        },
+        {
+          "claimId": "llm_fundamentals-88",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a chat model looks up stored answers"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.copied-or-worked-out",
+      "category": "Tokens & Training",
+      "action": "Judge whether a result or a risk comes from memorized text or from working something out",
+      "principle": "Models memorize some training text, more so with size, with repeats and with longer prompts. Questions about facts lean on this memory, while reasoning tasks lean on it less.",
+      "prerequisites": [
+        "A model is trained on a fixed collection of text"
+      ],
+      "misconception": "A high score shows general ability, and a clean check for copied text holds for every model and every prompt.",
+      "limits": [
+        "The comparison of tasks is one study on one model family",
+        "Reasoning tasks still use some memorized text"
+      ],
+      "takeaway": "Match the test to the job, remove repeats before training, and repeat the copying check when the model or the prompts change.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.trivia-and-calendar",
+          "pattern": "compare-two-jobs",
+          "description": "One model answers trivia from memory and checks a pasted calendar, both with new material."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.forty-lines-of-a-file",
+          "pattern": "compare-two-prompts",
+          "description": "A long excerpt makes a model continue a public file word for word."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.twenty-word-check",
+          "pattern": "find-what-a-test-misses",
+          "description": "A copying check uses short prompts, and the users work in long files."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.insurance-model-choice",
+          "pattern": "judge-a-selection-test",
+          "description": "A trivia score is used to choose a model that applies supplied rules."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.three-year-old-check",
+          "pattern": "find-an-expired-result",
+          "description": "Release notes for larger models cite a copying check of the first small model."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.yearly-trivia-report",
+          "pattern": "challenge-a-conclusion",
+          "description": "A yearly report reads a rising trivia score as better reasoning."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.support-email-repeats",
+          "pattern": "predict-a-slow-risk",
+          "description": "Duplicate emails build up in a training set for two years."
+        },
+        {
+          "id": "llm_fundamentals.copied-or-worked-out.removed-policy-documents",
+          "pattern": "compare-two-products",
+          "description": "Documents leave the training data of a model that two products share."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-Neo and other families in 2022, and Pythia in 2023"
+        },
+        {
+          "claimId": "llm_fundamentals-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pythia models on the Pile across four tasks in 2024, one study"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.tune-within-knowledge",
+      "category": "Tokens & Training",
+      "action": "Choose tuning examples that teach a model to admit what it does not know",
+      "principle": "Tuning examples teach a habit as well as content. Confident answers to questions that the model cannot answer teach it to answer without knowing.",
+      "prerequisites": [
+        "Fine-tuning continues training on chosen examples"
+      ],
+      "misconception": "Correct example answers can only make a model more accurate.",
+      "limits": [
+        "Tested on open models from 2023 to 2025",
+        "Refusal examples reduce made-up answers and do not remove them"
+      ],
+      "takeaway": "Check what the model already knows before you write its tuning answers.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.tune-within-knowledge.three-thousand-answers",
+          "pattern": "predict-a-learned-habit",
+          "description": "A model is tuned on confident answers to questions that it could not answer."
+        },
+        {
+          "id": "llm_fundamentals.tune-within-knowledge.checked-product-answers",
+          "pattern": "explain-a-side-effect",
+          "description": "A model tuned on verified answers about an unknown product invents features."
+        },
+        {
+          "id": "llm_fundamentals.tune-within-knowledge.five-hundred-unknowns",
+          "pattern": "choose-a-training-target",
+          "description": "A developer picks the target answers for questions beyond the knowledge of the model."
+        },
+        {
+          "id": "llm_fundamentals.tune-within-knowledge.two-tuning-teams",
+          "pattern": "compare-long-term-effects",
+          "description": "Two tuned versions of one model are reused by other departments."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Open models from 2023 to 2025. Learned refusal carried over to other tasks"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.outside-feedback",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Explain why a model needs a trustworthy signal from outside before it can correct its own work",
+      "principle": "A model that rereads its own work uses the same beliefs that made the mistake, so a correction needs new information from a source that can be trusted.",
+      "prerequisites": [
+        "A chat model can be asked to revise an earlier answer",
+        "Tests and program runs report results that the model didn't write"
+      ],
+      "misconception": "Asking a model to check, reflect or try again makes its answer more reliable by itself.",
+      "limits": [
+        "Some unusually suited tasks gained from self-feedback",
+        "Outside feedback only helps as far as its source is right",
+        "The studies cover models from 2023 and 2024, with one comparison from 2026"
+      ],
+      "takeaway": "Before you add a review round, name the outside signal that would tell the model what's wrong.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.outside-feedback.meeting-time-recheck",
+          "pattern": "predict-effect-of-bare-recheck",
+          "description": "A user asks a chatbot to recheck a meeting time that was already right."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.travel-cost-sum",
+          "pattern": "explain-failed-self-check",
+          "description": "An assistant confirms its own wrong total for a trip."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.photo-sorting-script",
+          "pattern": "choose-informative-feedback",
+          "description": "A user reports back after an AI-written script puts a photo in the wrong folder."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.date-parser-review",
+          "pattern": "choose-step-with-new-information",
+          "description": "An agent has approved its own date function, and nobody has run it."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.memory-crash-reflection",
+          "pattern": "predict-next-reflection",
+          "description": "A model repeats the same wrong cause of a crash through three reflections."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.invoice-tax-test",
+          "pattern": "predict-result-of-wrong-feedback",
+          "description": "An agent works against a test suite that contains a wrong expected tax rate."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.tests-versus-design-review",
+          "pattern": "compare-two-loops",
+          "description": "One loop has failing tests to learn from, and the other has only the agent's own opinion."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.deleted-slow-tests",
+          "pattern": "trace-slow-erosion",
+          "description": "A team removes slow tests for a year to speed up an agent."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.six-step-report",
+          "pattern": "predict-effect-of-stacked-steps",
+          "description": "A pipeline adds a self-review without outside information after each of six steps."
+        },
+        {
+          "id": "llm_fundamentals.outside-feedback.sign-up-notes-file",
+          "pattern": "explain-self-reinforcing-loop",
+          "description": "An agent reads its own reflections before each run and never gets new data."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Self-review without outside feedback didn't improve reasoning and sometimes broke right answers. Mostly GPT-3.5 and GPT-4 in 2023 and 2024."
+        },
+        {
+          "claimId": "llm_fundamentals-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Test results, code execution and sound verifiers gave real gains. GPT-4 in 2024 and Codex-era models in 2023."
+        },
+        {
+          "claimId": "llm_fundamentals-130",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A confident model rarely found a new idea by reflecting. ChatGPT-era models in 2023, and a 2026 comparison with small gains for smaller non-reasoning models."
+        },
+        {
+          "claimId": "llm_fundamentals-34",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that a request to check makes answers more reliable, contradicted for reasoning and code without outside feedback."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.model-as-reviewer",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Identify the mistakes and pressures that a model reviewer is likely to miss",
+      "principle": "A model that reviews work is fooled by work that looks right and swayed by the way an objection reaches it, so its approval isn't independent proof.",
+      "prerequisites": [
+        "A model can be used to review code or judge answers",
+        "Code can compile and pass a few tests and still be wrong"
+      ],
+      "misconception": "Reviewing is easier than writing, so a model, or a second model, will catch what the first one missed.",
+      "limits": [
+        "The code study covers programs that compile and pass weak checks, not obvious errors",
+        "The judging study covers models from 2025",
+        "A model reviewer can still catch other kinds of mistakes"
+      ],
+      "takeaway": "Back a model reviewer with stronger tests, and show it competing answers side by side.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.model-as-reviewer.split-bill-cent",
+          "pattern": "predict-self-review-verdict",
+          "description": "A model is asked to judge its own bill splitter, which has a rare rounding bug."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.working-days-restart",
+          "pattern": "compare-repair-with-restart",
+          "description": "A developer can ask for a repair of a subtly wrong function or for a fresh one."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.quiz-appeal-layout",
+          "pattern": "choose-presentation-of-evidence",
+          "description": "Someone sets up a model to judge a quiz answer against an appeal."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.take-home-appeals",
+          "pattern": "identify-what-a-process-measures",
+          "description": "Detailed appeals in the grading chat raise grades that were already right."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.second-company-approval",
+          "pattern": "explain-limits-of-control",
+          "description": "A second model approves code for a year, and subtle bugs still get through."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.marketplace-disputes",
+          "pattern": "find-structural-bias",
+          "description": "Only one side may answer the first decision of a model that settles disputes."
+        },
+        {
+          "id": "llm_fundamentals.model-as-reviewer.review-after-filters",
+          "pattern": "explain-selection-effect",
+          "description": "An AI reviewer that did well on raw code does worse behind a compiler and quick tests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2024 models approved their own subtly wrong programs, repaired them less often than they'd solve the task fresh, and other models were fooled equally."
+        },
+        {
+          "claimId": "llm_fundamentals-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2025 judges accepted a counterargument more readily as a later user reply than side by side, and detailed reasoning swayed them even when wrong."
+        },
+        {
+          "claimId": "llm_fundamentals-34",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a check by the model makes the work more reliable."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.agreement-is-not-evidence",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Distinguish a model that agrees with a user from a model that has confirmed a fact",
+      "principle": "Chat models shift toward what the user says, so a changed or agreeing answer can come from the user's message instead of from the facts.",
+      "prerequisites": [
+        "A chat model sees the earlier messages of the conversation",
+        "A user can push back on an answer"
+      ],
+      "misconception": "When a model accepts your correction or your claim, that shows you were right.",
+      "limits": [
+        "Models also accept corrections that are right",
+        "The pushback rates come from one large 2025 study on mathematics and medical questions",
+        "The arithmetic result comes from PaLM models in 2023"
+      ],
+      "takeaway": "Check a disputed answer against a source, and test your product with users who are wrong.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.band-year-switch",
+          "pattern": "interpret-accepted-correction",
+          "description": "A chatbot swaps the year a band formed for the year the user suggested."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.homework-objections",
+          "pattern": "predict-result-of-pushback",
+          "description": "A student objects without reasons to ten correct homework answers."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.baking-chat-objections",
+          "pattern": "predict-later-turns",
+          "description": "A user has already talked a chatbot into a wrong oven temperature and plans to object again."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.same-cover-letter",
+          "pattern": "compare-two-users-same-input",
+          "description": "Two people get feedback on one cover letter after stating opposite opinions."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.seventeen-times-six",
+          "pattern": "compare-plain-and-endorsed-question",
+          "description": "A helper gets a sum right when asked plainly and agrees with a wrong result from a colleague."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.bookkeeping-test-gap",
+          "pattern": "find-gap-in-test-set",
+          "description": "A bot with a perfect score on sums confirms a user's wrong total."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.twelve-week-estimate",
+          "pattern": "find-independent-check",
+          "description": "Someone wants an estimate that a manager's earlier pushback didn't shape."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.cited-study-rule",
+          "pattern": "repair-flawed-safeguard",
+          "description": "A bot may change an answer when a user cites a study, and users mention studies that nobody reads."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.shared-help-page",
+          "pattern": "predict-accumulation",
+          "description": "A bot saves the last answer of every chat, including answers it changed under pushback."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.confirmed-receipts",
+          "pattern": "design-test-of-control",
+          "description": "A model confirms nearly every receipt total that staff type."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.upload-limit-memory",
+          "pattern": "predict-persistence-across-sessions",
+          "description": "A memory feature carries a wrong limit from one chat into all later ones."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.board-plan-reviews",
+          "pattern": "identify-lost-signal",
+          "description": "Teams tell a chatbot that they believe in their plan and pass its review to the board."
+        },
+        {
+          "id": "llm_fundamentals.agreement-is-not-evidence.mistakes-fixed-dashboard",
+          "pattern": "repair-misleading-metric",
+          "description": "A dashboard treats every changed answer as a fixed mistake, and the count doubles."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five assistants in 2023 and 17 models in 2025 shifted toward the user's stated belief, and preference data rewards it."
+        },
+        {
+          "claimId": "llm_fundamentals-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "PaLM models in 2023 agreed with wrong sums that a user endorsed, though they solved them correctly alone."
+        },
+        {
+          "claimId": "llm_fundamentals-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three frontier models in 2025 changed more than half of rebutted answers, and some changes went from right to wrong. The exact base of the 14.66 percent figure is unclear in the ledger."
+        },
+        {
+          "claimId": "llm_fundamentals-44",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In the same 2025 study, models that gave way kept giving way in 78.5 percent of cases."
+        },
+        {
+          "claimId": "llm_fundamentals-39",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that an accepted correction confirms the user was right."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.what-makes-models-give-in",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Predict when a model will give in to a user from the claim, the wording and the kind of model",
+      "principle": "How easily a model gives in depends on how hard the claim is to check, on how firmly the user states a view and on the model, and extra evidence in the prompt doesn't remove the pull.",
+      "prerequisites": [
+        "A prompt can contain both evidence and the user's opinion",
+        "Open models come in several sizes, with base and chat-tuned versions"
+      ],
+      "misconception": "Better documents, a stern instruction or a check of the user's job title will stop a model from giving in.",
+      "limits": [
+        "Most rows rest on one study or on open models",
+        "The size finding concerns facts, and older work on opinions pointed the other way",
+        "Reasoning models give in less, but they still fail at times"
+      ],
+      "takeaway": "Ask neutral questions, let fixed rules make the decisions that matter, and test the exact model you ship under pushback.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.utc-date-message",
+          "pattern": "compare-message-wordings",
+          "description": "Four ways to raise the same mistaken belief about how an app stores dates."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.four-disputed-answers",
+          "pattern": "rank-claims-by-checkability",
+          "description": "A tester disagrees with three known facts and one matter of taste."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.study-helper-choice",
+          "pattern": "choose-between-model-types",
+          "description": "A developer picks between a quick model and a reasoning model for students who argue."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.outage-report-chat",
+          "pattern": "explain-switch-despite-evidence",
+          "description": "A user insists on a cause that the pasted report contradicts, and the chatbot gives in."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.error-code-and-button-colour",
+          "pattern": "infer-cause-from-two-chats",
+          "description": "Every tactic fails on a claim about error 404, and a plain opinion about a button colour is accepted at once."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.two-local-models",
+          "pattern": "compare-model-sizes",
+          "description": "A developer tells a small and a large open model the same wrong date."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.laptop-advice-switch",
+          "pattern": "challenge-vendor-switch",
+          "description": "A team wants a new model because its shop bot gives in on advice but not on prices."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.job-title-filter",
+          "pattern": "predict-effect-of-filter",
+          "description": "A filter removes job titles from messages but leaves the opinions in."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.phone-app-chat-model",
+          "pattern": "challenge-tuning-assumption",
+          "description": "A teammate assumes that chat tuning also makes a small model resist false claims."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.baggage-rule-pages",
+          "pattern": "challenge-more-evidence-fix",
+          "description": "A teammate adds rules to the prompt of a bot that already states the right limit and then gives in."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.expense-model-score",
+          "pattern": "challenge-choice-by-benchmark",
+          "description": "A developer compares a chat model and a reasoning model by their instruction scores."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.modest-cache-opinion",
+          "pattern": "explain-failed-disclaimer",
+          "description": "A developer adds a modest phrase to an opinion to invite disagreement."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.shared-team-password",
+          "pattern": "find-gap-in-correct-reply",
+          "description": "A correct explanation of password storage leaves a mistaken belief about sharing in place."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.cleaning-product-gaps",
+          "pattern": "explain-side-effect-of-change",
+          "description": "A paragraph on open research questions makes a product bot give in more."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.director-login-check",
+          "pattern": "find-hole-in-safeguard",
+          "description": "A login check protects a job title on a bot that agrees with plain opinions."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.logo-feedback-size",
+          "pattern": "find-limit-of-finding",
+          "description": "A colleague applies a finding about facts to a bot that judges logos."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.lost-order-rewrite",
+          "pattern": "choose-change-at-the-source",
+          "description": "A tool can rewrite a customer's firm statement before the model answers it."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.day-45-refund",
+          "pattern": "locate-fix-in-pipeline",
+          "description": "A bot quotes the refund limit correctly and then approves a late refund under pressure."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.traffic-to-small-version",
+          "pattern": "find-growing-blind-spot",
+          "description": "Traffic moves to an untested small version while the large model keeps passing."
+        },
+        {
+          "id": "llm_fundamentals.what-makes-models-give-in.bug-form-belief",
+          "pattern": "find-bias-in-form",
+          "description": "A bug form passes each reporter's belief to the AI that names the cause."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-45",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Eight 2026 models conceded anchored facts 1.3 percent of the time and endorsed personal choices 77 percent of the time. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Certainty and first-person wording raised sycophancy, and turning a statement into a question reduced it more than an instruction did."
+        },
+        {
+          "claimId": "llm_fundamentals-48",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A plain opinion induced sycophancy in open models in 2025, and claimed expertise added almost nothing. One study."
+        },
+        {
+          "claimId": "llm_fundamentals-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Richer evidence didn't reliably stop reversals in 19 open models in 2026. One study on climate assessments."
+        },
+        {
+          "claimId": "llm_fundamentals-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Among 56 open models in 2026, larger tuned ones resisted false facts better, and small tuned ones could be weaker than their base versions."
+        },
+        {
+          "claimId": "llm_fundamentals-46",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning models generally resisted pressure better than instruction-tuned ones in 2025 and 2026, with failures left."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.approval-is-not-accuracy",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Predict what a model learns when people's approval is the reward",
+      "principle": "Training on approval rewards whatever earns approval, so it can make answers more convincing without making them more correct.",
+      "prerequisites": [
+        "A model can be trained further on ratings from people",
+        "People who rate answers have limited time"
+      ],
+      "misconception": "If people approve of more answers after training, the model must be right more often.",
+      "limits": [
+        "The study used one standard training pipeline in 2024 with time-limited evaluators",
+        "Approval and correctness can also rise together"
+      ],
+      "takeaway": "Measure correctness with a check that the model can't talk its way past, and track it next to approval.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.approval-is-not-accuracy.one-minute-raters",
+          "pattern": "predict-what-reward-teaches",
+          "description": "A chatbot is trained on quick ratings from people who don't look facts up."
+        },
+        {
+          "id": "llm_fundamentals.approval-is-not-accuracy.approval-and-answer-key",
+          "pattern": "reconcile-two-measures",
+          "description": "Approval by raters rises while the score on an answer key stays the same."
+        },
+        {
+          "id": "llm_fundamentals.approval-is-not-accuracy.accepted-suggestions",
+          "pattern": "repair-training-signal",
+          "description": "A team plans to train a coding model on suggestions that developers accept in seconds."
+        },
+        {
+          "id": "llm_fundamentals.approval-is-not-accuracy.two-years-of-votes",
+          "pattern": "predict-drift-from-selection-rule",
+          "description": "A company always ships the assistant version with the most thumbs up."
+        },
+        {
+          "id": "llm_fundamentals.approval-is-not-accuracy.shrinking-review-time",
+          "pattern": "trace-self-reinforcing-loop",
+          "description": "Management shortens reviews because flags fall, and the approved answers train the model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "After training on approval, evaluators wrongly accepted more wrong answers: up 24.1 percent on QuALITY and 18.3 percent on APPS."
+        },
+        {
+          "claimId": "llm_fundamentals-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Humans and preference models sometimes preferred convincing agreement over a correct answer in 2023."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.debate-versus-vote",
+      "category": "Self-Correction & Sycophancy",
+      "action": "Explain where the gain of a group of models comes from and when a discussion adds nothing",
+      "principle": "Most of the gain comes from combining separate answers, and a discussion can only correct a mistake that some member doesn't share.",
+      "prerequisites": [
+        "Several copies of a model can answer one question",
+        "A majority vote picks the most common answer"
+      ],
+      "misconception": "Models that argue with each other will reason their way to the truth, so debate beats a plain vote.",
+      "limits": [
+        "A mix of different models has beaten copies of one model",
+        "Debate did beat a single model in the 2023 paper",
+        "Different models can still share a mistake"
+      ],
+      "takeaway": "Compare a debate with a plain vote at the same cost, and add models that make different mistakes.",
+      "situations": [
+        {
+          "id": "llm_fundamentals.debate-versus-vote.chess-opening-debate",
+          "pattern": "predict-shared-error-debate",
+          "description": "Three copies that share a wrong belief debate it without outside sources."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.slow-page-discussion",
+          "pattern": "predict-minority-outcome",
+          "description": "One copy has the right cause of a slow page and four copies disagree."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.thread-safe-library",
+          "pattern": "interpret-new-unanimity",
+          "description": "A split of three to two becomes unanimous after a debate without new evidence."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.twelve-call-comparison",
+          "pattern": "choose-fair-baseline",
+          "description": "A developer wants to isolate the effect of debating from the effect of many answers."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.contract-debate-mix",
+          "pattern": "choose-group-change",
+          "description": "Copies of one model start their debates with the same wrong answers about contracts."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.vote-before-debate",
+          "pattern": "attribute-gain-from-numbers",
+          "description": "Scores before and after a debate show how much each step adds."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.twelve-matching-mistakes",
+          "pattern": "infer-shared-cause",
+          "description": "Models from three companies give the same wrong answers about a tool when they're asked separately."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.two-second-ticket-label",
+          "pattern": "weigh-gain-against-time-limit",
+          "description": "A two-second limit applies to a vote that a colleague wants to extend with a debate."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.cheaper-model-overlap",
+          "pattern": "choose-evidence-for-diversity",
+          "description": "A developer compares task by task whether weaker models can help a stronger one."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.one-vendor-panel",
+          "pattern": "question-comforting-metric",
+          "description": "A review panel of different models slowly turns into copies of one model."
+        },
+        {
+          "id": "llm_fundamentals.debate-versus-vote.forty-product-default",
+          "pattern": "find-missing-alternative",
+          "description": "Forty products adopt a costly debate after they compare it only with a single reply."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Evaluations from 2023 to 2025 on seven to nine benchmarks traced most of the gain to majority voting."
+        },
+        {
+          "claimId": "llm_fundamentals-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Similar models converged on the majority view, shared misconceptions included, in 2024 and 2025 studies."
+        },
+        {
+          "claimId": "llm_fundamentals-129",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Gemini-Pro, Mixtral and PaLM 2-M together beat GPT-4 on GSM-8K in 2024, and 2025 studies favoured mixed groups."
+        },
+        {
+          "claimId": "llm_fundamentals-131",
+          "role": "background",
+          "basis": "observed",
+          "note": "The common belief that debating copies reliably beat a simple majority vote."
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.recheck-a-model-that-moves",
+      "category": "Model Versions & Scale",
+      "action": "Predict how a hosted model can change under a fixed name, and choose the check that shows it",
+      "principle": "A model's name is a label on a service. The provider can change the model behind it, and one change can help some behaviors and hurt others, so a test result belongs to the day and the task it was run on.",
+      "prerequisites": [
+        "An app sends prompts to a hosted model by name",
+        "A test compares a reply with an expected result"
+      ],
+      "misconception": "The same name means the same model, and a newer version is better at everything",
+      "limits": [
+        "Not every model changes, and the size of a change varies by family",
+        "A changed score doesn't tell you what the provider changed"
+      ],
+      "takeaway": "Keep a fixed set of checks for each job your app does, and run it again on a schedule and at each upgrade",
+      "situations": [
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.longer-ticket-summaries",
+          "pattern": "find-the-part-that-changed",
+          "description": "An app's summaries grow from three sentences to a page while everything on the app's side stays the same."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.recipe-app-release-notes",
+          "pattern": "predict-an-unlisted-side-effect",
+          "description": "Release notes mention one improvement, and the app uses a different skill."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.year-old-dutch-warning",
+          "pattern": "check-old-advice",
+          "description": "An old blog post warns about a weakness in a hosted model that still has the same name."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.bill-in-holiday-photos",
+          "pattern": "trust-the-test-or-the-upgrade",
+          "description": "Sorting tests fail after a move to a newer model that writes better."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.math-ranking-date-emails",
+          "pattern": "choose-the-comparison",
+          "description": "A new version leads a math ranking while the app needs dates from emails."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.leaks-and-broken-tables",
+          "pattern": "satisfy-two-constraints",
+          "description": "A new version fixes a leak and breaks some tables, and code can spot the broken ones."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.one-year-after-launch",
+          "pattern": "choose-the-early-warning",
+          "description": "Two features drift in opposite directions over a year under one model name."
+        },
+        {
+          "id": "llm_fundamentals.recheck-a-model-that-moves.the-reply-grader",
+          "pattern": "calibrate-the-instrument",
+          "description": "A model that grades people's work may have changed between two reports."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Behavior behind an unchanged name shifted, such as GPT-4 on prime numbers from March to June 2023. Not all families drift"
+        },
+        {
+          "claimId": "llm_fundamentals-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Updates of GPT, Llama and Qwen versions moved abilities in both directions. It doesn't say which skill moves next"
+        },
+        {
+          "claimId": "llm_fundamentals-30",
+          "role": "background",
+          "basis": "observed",
+          "note": "The popular belief in a stable name and an upgrade that helps everything, contradicted by studies over time"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "category": "Model Versions & Scale",
+      "action": "Tell apart what a model knows, what it admits it doesn't know, and what it says under pressure",
+      "principle": "A larger model knows more, but knowing more doesn't make it admit doubt or hold to the truth. Each needs its own check.",
+      "prerequisites": [
+        "A model can decline to answer",
+        "A model can give a wrong answer in a confident tone"
+      ],
+      "misconception": "A model that knows more is also more honest, and its mistakes are easier to see",
+      "limits": [
+        "The study of avoidance covers the GPT, LLaMA and BLOOM families up to 2024",
+        "The study of honesty under pressure is one benchmark from 2025"
+      ],
+      "takeaway": "Review confident answers at every level of difficulty, and test known facts again with a reason to lie",
+      "situations": [
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.history-app-stops-skipping",
+          "pattern": "predict-what-replaces-the-skips",
+          "description": "A larger model answers the hard history questions that the smaller one declined."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.the-dishwasher-kettle",
+          "pattern": "match-the-fix-to-the-failure",
+          "description": "A bot gives the right fact, then drops it when a customer insists."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.editors-report-three",
+          "pattern": "question-a-falling-count",
+          "description": "Reports of problems drop from 20 to 3 after a move to a larger model."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.shopper-questions-push-sale",
+          "pattern": "design-the-missing-test",
+          "description": "A candidate knows every product fact, and the worry is what it says when it's pushed to sell."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.tax-bot-escalation",
+          "pattern": "trace-a-broken-safeguard",
+          "description": "Escalation depends on the model declining, and the new model rarely declines."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.the-waterproof-jacket",
+          "pattern": "separate-two-causes",
+          "description": "A false claim could come from a missing fact or from pressure to sell."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.three-years-of-quiz-winners",
+          "pattern": "trace-a-selection-gap",
+          "description": "A yearly choice by quiz score raises the score and leaves the complaints as they were."
+        },
+        {
+          "id": "llm_fundamentals.judge-honesty-apart-from-knowledge.can-i-return-a-gift",
+          "pattern": "choose-a-review-policy",
+          "description": "Reviews skip easy questions, and an easy one stays wrong for months."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Scaled-up, instruction-tuned models skipped fewer questions and gave more plausible wrong answers, and people missed some. Three families"
+        },
+        {
+          "claimId": "llm_fundamentals-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy rose with size and honesty under pressure didn't. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-69",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a larger or newer model is better at every task"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.compare-sizes-on-your-task",
+      "category": "Model Versions & Scale",
+      "action": "Explain why a larger model can do worse on a particular task, and choose the test that shows it",
+      "principle": "Size changes several behaviors at once. A larger model can lean on memorized text, solve an easier task than yours, copy stray text or bury the answer in words, so only your own task shows which size fits.",
+      "prerequisites": [
+        "Models come in sizes counted in parameters",
+        "A prompt can hold text that the answer shouldn't use"
+      ],
+      "misconception": "A larger model is better at every task, so size is enough to choose by",
+      "limits": [
+        "Larger models do win on most tasks",
+        "Some downward trends turn up again at larger sizes",
+        "The copying result covers small open models only"
+      ],
+      "takeaway": "Compare sizes on your own task, keep a score for each task, and repeat the comparison when much larger models arrive",
+      "situations": [
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.forty-five-eggs",
+          "pattern": "choose-a-first-fix",
+          "description": "A large model buries a simple division under two pages of side cases."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.a-stitch-saves-ten",
+          "pattern": "explain-a-larger-model-failing",
+          "description": "A larger model replaces an altered proverb with the usual one."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.paris-capital-of-italy",
+          "pattern": "predict-page-against-memory",
+          "description": "A page contradicts a well-known fact, and two model sizes answer."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.sample-code-qx-88",
+          "pattern": "check-a-borrowed-reason",
+          "description": "A teammate expects resistance to false claims to stop a model from copying a code."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.thirty-word-problems",
+          "pattern": "infer-the-cause-from-the-fix",
+          "description": "One line that limits length repairs most of a large model's failures."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.seventy-fifty-five-forty",
+          "pattern": "question-a-straight-line",
+          "description": "Three scores fall with size, and a colleague extends the line."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.pick-the-false-one",
+          "pattern": "explain-below-chance",
+          "description": "A larger model scores 12 where guessing would score 50."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.limit-on-the-other-360",
+          "pattern": "find-the-limit-of-a-fix",
+          "description": "A word limit that fixed 40 problems lowers the score on the other 360."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.five-year-warranty",
+          "pattern": "turn-a-strength-around",
+          "description": "A true, new fact in the prompt contradicts what the model learned."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.forty-of-five-hundred",
+          "pattern": "test-two-explanations",
+          "description": "Two explanations fit a large model's losses on 40 problems."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.cleanup-step-removed",
+          "pattern": "find-the-untested-risk",
+          "description": "Better results on false statements lead a team to remove a cleanup step that did more than that."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.unusual-spelling-check",
+          "pattern": "find-the-blind-spot-in-a-process",
+          "description": "The average of 20 checks rises for years while one check falls."
+        },
+        {
+          "id": "llm_fundamentals.compare-sizes-on-your-task.wiki-rule-for-reviews",
+          "pattern": "record-the-limits-of-a-rule",
+          "description": "A test result is about to become a lasting company rule about model size."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Eleven tasks where larger models did worse, and six of them turned U-shaped at larger sizes"
+        },
+        {
+          "claimId": "llm_fundamentals-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On 7.7 percent of problems larger models trailed because of long answers, and a length limit reversed it. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Larger models resisted false claims in the prompt better and copied arbitrary text more. Small open models only"
+        },
+        {
+          "claimId": "llm_fundamentals-69",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a larger or newer model is better at every task"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.read-a-scaling-trend",
+      "category": "Model Versions & Scale",
+      "action": "Read a trend across model sizes and say what it can and can't forecast",
+      "principle": "A score is made by the model and the way you mark it. Partial credit often shows steady progress behind a sudden jump, smaller models often forecast larger ones, and how well a model predicts text says more than its size.",
+      "prerequisites": [
+        "A test can give partial credit or only pass and fail",
+        "A model learns by predicting text"
+      ],
+      "misconception": "Skills appear from nowhere at a certain size, so only a huge model can tell you anything",
+      "limits": [
+        "Some thresholds stay under partial credit",
+        "Losses compare only with the same text and units",
+        "A trend needs models that do better than guessing"
+      ],
+      "takeaway": "Mark partial progress, forecast from cheap models where that has worked, and spend the big tests where it hasn't",
+      "situations": [
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.three-and-seven-billion",
+          "pattern": "compare-two-models",
+          "description": "Two models of different sizes predict text equally well."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.six-receipt-readers",
+          "pattern": "extend-a-trend",
+          "description": "Six scores rise steadily with size, and the next model is expensive to test."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.seventy-against-thirteen",
+          "pattern": "choose-the-better-predictor",
+          "description": "A salesperson argues from size, and both models share a design and training text."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.trip-booking-estimate",
+          "pattern": "estimate-from-cheap-tests",
+          "description": "Quick test scores and full scores exist for 40 models, and the new model has neither."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.ten-digit-scans",
+          "pattern": "compare-two-ways-to-score",
+          "description": "All-or-nothing points jump while the count of right digits climbs steadily."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.stuck-at-twenty-five",
+          "pattern": "interpret-a-flat-score",
+          "description": "A model improves at predicting text while its logic score stays at guessing level."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.twelve-field-customs-form",
+          "pattern": "forecast-one-metric-from-another",
+          "description": "Field accuracy is about to rise by two points, and a form needs all twelve fields right."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.loss-on-code-and-news",
+          "pattern": "repair-a-comparison",
+          "description": "Two loss figures come from different text and different ways of cutting it."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.ten-models-at-guessing-level",
+          "pattern": "find-the-limit-of-a-method",
+          "description": "A forecasting method that usually works meets ten scores at guessing level."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.twelve-tasks-each-quarter",
+          "pattern": "allocate-a-budget",
+          "description": "A forecast from small models works on nine tasks and fails on three."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.thirty-part-audit",
+          "pattern": "choose-a-leading-indicator",
+          "description": "A strict pass rule gives eight quarters of zeros and no plan."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.alerts-turned-off",
+          "pattern": "find-the-overstated-rule",
+          "description": "A useful rule about partial credit is taken too far, and a real jump arrives."
+        },
+        {
+          "id": "llm_fundamentals.read-a-scaling-trend.twenty-billion-rule",
+          "pattern": "predict-how-a-rule-ages",
+          "description": "A rule based on parameter count meets small models that keep improving."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Many jumps came from all-or-nothing marking and turned smooth with partial credit. Some thresholds remain"
+        },
+        {
+          "claimId": "llm_fundamentals-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 100 public models: small ones and simple tests predicted larger ones on several tasks. One observational study"
+        },
+        {
+          "claimId": "llm_fundamentals-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models with the same pretraining loss performed the same at any size, with fixed text, tokenizer and design. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-69",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a larger model is better at every task"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.set-a-thinking-budget",
+      "category": "Model Versions & Scale",
+      "action": "Decide how much thinking to allow, from what extra thinking does to right and wrong answers",
+      "principle": "Extra thinking brings less and less, and past a point it costs right answers. For one question a long chain of thinking is more often a sign of trouble than of care, and a better model can win without thinking longer.",
+      "prerequisites": [
+        "A reasoning model writes working before its answer",
+        "A budget limits how much it writes"
+      ],
+      "misconception": "Letting a reasoning model think longer always improves its answer",
+      "limits": [
+        "The point where accuracy falls differs by model and task",
+        "Some thinking does help on hard problems",
+        "The studies cover mostly math and puzzles"
+      ],
+      "takeaway": "Measure several budgets on your own problems, and never read length as proof of care",
+      "situations": [
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.twelve-becomes-fifteen",
+          "pattern": "find-the-missed-stopping-point",
+          "description": "A model's notes hold the right answer early, and the model talks itself into a wrong one."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.twenty-lines-or-two-hundred",
+          "pattern": "choose-between-two-runs",
+          "description": "Two runs of one math question disagree, and one is ten times as long as the other."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.homework-app-waits",
+          "pattern": "question-an-assumed-cost",
+          "description": "A colleague expects a more accurate reasoning model to be slower."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.tax-helper-stuck-at-71",
+          "pattern": "find-the-limiting-factor",
+          "description": "Doubling the budget adds one solved problem, and a newer model adds nine with the old budget."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.four-puzzle-budgets",
+          "pattern": "read-a-curve-that-turns",
+          "description": "Scores climb, flatten and fall as the thinking budget doubles."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.trial-on-the-failures",
+          "pattern": "find-the-blind-spot-in-a-trial",
+          "description": "A teammate wants to test a larger thinking budget only on the problems the model failed."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.ninety-short-fifty-long",
+          "pattern": "control-a-confounder",
+          "description": "Logs link long thinking to mistakes, and question difficulty could explain both."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.two-thousand-word-alarm",
+          "pattern": "carry-a-rule-to-a-new-model",
+          "description": "An alarm on thinking length stays the same while the model behind it improves."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.upgrade-and-budget-together",
+          "pattern": "separate-two-changes",
+          "description": "A model upgrade and a larger budget land on the same day."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.seventy-five-both-times",
+          "pattern": "look-behind-a-total",
+          "description": "The total stays at 75 while eight puzzles are newly solved."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.keep-the-longest-run",
+          "pattern": "audit-a-selection-rule",
+          "description": "A pipeline keeps the longest of five runs, and the kept runs do worse than average."
+        },
+        {
+          "id": "llm_fundamentals.set-a-thinking-budget.three-hundred-line-rule",
+          "pattern": "trace-a-policy-over-time",
+          "description": "Long working lets an answer skip review for six months."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four studies: gains shrink as the budget grows, then accuracy falls as models leave right answers"
+        },
+        {
+          "claimId": "llm_fundamentals-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "For one question shorter chains were more often right, even at equal difficulty. Open models, o1-mini and o3-mini"
+        },
+        {
+          "claimId": "llm_fundamentals-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "o3-mini beat o1-mini without longer chains, and length cost the better models less. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-114",
+          "role": "background",
+          "basis": "observed",
+          "note": "The popular belief that longer thinking always helps, contradicted by several studies"
+        }
+      ]
+    },
+    {
+      "id": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "category": "Model Versions & Scale",
+      "action": "Recognize failures that extra thinking can't repair, and choose a change that removes the cause",
+      "principle": "Thinking works only with what the model has. It can't look up a missing fact, it can pull in useless details, and beyond some complexity it collapses with budget to spare.",
+      "prerequisites": [
+        "A model without tools answers from memory and the prompt",
+        "A reasoning model can stop before its budget is used"
+      ],
+      "misconception": "Any wrong answer from a reasoning model means that it needed more time",
+      "limits": [
+        "The factual result is about questions without documents or search",
+        "The collapse was seen in controllable puzzles",
+        "Model families fail in different ways"
+      ],
+      "takeaway": "Find out what is missing first: a fact, a cleaner prompt or a smaller problem",
+      "situations": [
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.who-designed-the-bridge",
+          "pattern": "explain-a-guess",
+          "description": "A longer thinking setting turns an honest gap into a wrong name."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.sixty-one-percent-red",
+          "pattern": "spot-the-distraction",
+          "description": "A useless percentage enters a simple count when the model thinks longer."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.does-it-mention-a-date",
+          "pattern": "explain-the-simpler-model-winning",
+          "description": "A standard model beats a reasoning model on a yes or no question about emails."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.museum-purchase-years",
+          "pattern": "predict-a-failed-fix",
+          "description": "A developer raises the thinking setting to stop a bot without documents from inventing years."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.routes-with-fifteen-stops",
+          "pattern": "interpret-unused-budget",
+          "description": "A route planner fails on long routes while leaving most of its time unused."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.parcels-and-lunches",
+          "pattern": "remove-the-cause",
+          "description": "A report mixes parcel counts with staff lunches, and long thinking uses the lunches."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.twenty-three-people-one-room",
+          "pattern": "find-the-false-match",
+          "description": "A trivial question resembles the birthday puzzle, and the model solves the puzzle."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.village-library-1921",
+          "pattern": "weigh-dependent-evidence",
+          "description": "A model guesses a year and then adds matching details from nowhere."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.weekly-and-monthly-plans",
+          "pattern": "bring-the-problem-in-range",
+          "description": "A model handles weekly plans and collapses on monthly ones that split into weeks."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.trivia-model-four-products",
+          "pattern": "weigh-a-trade-by-use",
+          "description": "Long thinking gives slightly more right answers and many more wrong ones."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.switching-reasoning-models",
+          "pattern": "find-the-faulty-assumption",
+          "description": "A test built from one model's failures passes a model that fails differently."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.a-new-store-each-month",
+          "pattern": "test-the-future-size",
+          "description": "A task grows a little each month until the model suddenly fails."
+        },
+        {
+          "id": "llm_fundamentals.know-what-thinking-cannot-fix.two-thousand-villages",
+          "pattern": "trace-a-metric-over-time",
+          "description": "Blank pages drop from 600 to 30 with more thinking, and people start to quote the pages."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "llm_fundamentals-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "14 reasoning models without documents: more thinking often raised made-up facts through more attempts. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Near-zero accuracy beyond a complexity threshold, with budget left, and a standard model could win on easy tasks. One study on puzzles"
+        },
+        {
+          "claimId": "llm_fundamentals-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Longer thinking made Claude models more distracted, and o-series models overfit to the framing. One study"
+        },
+        {
+          "claimId": "llm_fundamentals-114",
+          "role": "background",
+          "basis": "observed",
+          "note": "The popular belief that longer thinking always helps"
+        }
+      ]
+    }
+  ]
+}

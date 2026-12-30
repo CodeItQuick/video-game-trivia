@@ -345,7 +345,7 @@ describe('POST /api/question-reports', () => {
         const { body } = await report('careful-reader', REPORT);
 
         const [kept] = await reportsOf('careful-reader');
-        expect([body, kept.questionText, kept.topic, kept.reason, kept.comment]).toEqual([{ received: true }, 'What will the two responses be?', 'Sampling & Reproducibility', 'question-wording', 'The setup is long.']);
+        expect([body, kept.questionText, kept.topic, kept.reason, kept.comment]).toEqual([{ received: true }, 'Why can that happen?', 'Sampling & Reproducibility', 'question-wording', 'The setup is long.']);
     });
 
     it.each([

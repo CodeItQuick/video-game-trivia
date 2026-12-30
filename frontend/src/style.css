@@ -143,11 +143,6 @@ body {
   line-height: 1.625;
 }
 
-.question-setup p,
-.question-setup__list {
-  max-width: 35rem; /* About 75 characters of DM Sans. */
-}
-
 /* Tailwind removes the numbers, and Safari then reads no list. */
 .question-setup__list {
   list-style: decimal;

@@ -1,0 +1,2805 @@
+{
+  "area": "llm_fundamentals",
+  "questions": [
+    {
+      "questionKey": "G5Wa2yjFOd5W",
+      "version": "G5Wa2yjFOd5W",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.saved-reply-test-fails"
+    },
+    {
+      "questionKey": "mFMSblN8LB1P",
+      "version": "mFMSblN8LB1P",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.never-published-import"
+    },
+    {
+      "questionKey": "TSBxoEeEwcih",
+      "version": "TSBxoEeEwcih",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.hundred-factual-questions"
+    },
+    {
+      "questionKey": "QtTKL49r6qOD",
+      "version": "QtTKL49r6qOD",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.gift-wrap-code"
+    },
+    {
+      "questionKey": "TR5+RgAwqW9Y",
+      "version": "TR5+RgAwqW9Y",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.meeting-time-recheck"
+    },
+    {
+      "questionKey": "gq3dsv9xxosd",
+      "version": "gq3dsv9xxosd",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.band-year-switch"
+    },
+    {
+      "questionKey": "I4YgnwcHLPhX",
+      "version": "I4YgnwcHLPhX",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.longer-ticket-summaries"
+    },
+    {
+      "questionKey": "Y1L0AqZdP/m9",
+      "version": "Y1L0AqZdP/m9",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.twenty-parser-tries"
+    },
+    {
+      "questionKey": "qkbPO/SOqowg",
+      "version": "qkbPO/SOqowg",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.step-and-independence"
+    },
+    {
+      "questionKey": "YilVBYBhUE6L",
+      "version": "YilVBYBhUE6L",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.five-extra-paragraphs"
+    },
+    {
+      "questionKey": "7pupNz7DIoSd",
+      "version": "7pupNz7DIoSd",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.one-invoice-total"
+    },
+    {
+      "questionKey": "deFBYySIWePB",
+      "version": "deFBYySIWePB",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.ticket-sorting-twice"
+    },
+    {
+      "questionKey": "wnDJe0XkXx1/",
+      "version": "wnDJe0XkXx1/",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.five-tries-word-problem"
+    },
+    {
+      "questionKey": "lKlu5+U6R+qj",
+      "version": "lKlu5+U6R+qj",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.paris-and-port-elm"
+    },
+    {
+      "questionKey": "EeBLyF0qq33o",
+      "version": "EeBLyF0qq33o",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.town-football-league"
+    },
+    {
+      "questionKey": "LR2dfbpZNN5L",
+      "version": "LR2dfbpZNN5L",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.chewing-gum-myth"
+    },
+    {
+      "questionKey": "OoRAa1nmyrAK",
+      "version": "OoRAa1nmyrAK",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.two-missing-articles"
+    },
+    {
+      "questionKey": "5It0eQ3G8uRt",
+      "version": "5It0eQ3G8uRt",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-claims-to-tools",
+      "scenarioId": "llm_fundamentals.match-claims-to-tools.tests-without-a-runner"
+    },
+    {
+      "questionKey": "aTEDQP7o6x/P",
+      "version": "aTEDQP7o6x/P",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.deprecated-two-years-ago"
+    },
+    {
+      "questionKey": "qqmyW7OzKjQH",
+      "version": "qqmyW7OzKjQH",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.unrecorded-print-runs"
+    },
+    {
+      "questionKey": "WrCARCHcYiJF",
+      "version": "WrCARCHcYiJF",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.same-wrong-dose"
+    },
+    {
+      "questionKey": "23LD6KWku8MO",
+      "version": "23LD6KWku8MO",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.explanations-under-answers"
+    },
+    {
+      "questionKey": "LcFb9NhCi8JE",
+      "version": "LcFb9NhCi8JE",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.homework-objections"
+    },
+    {
+      "questionKey": "4AVJI/s/UC24",
+      "version": "4AVJI/s/UC24",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.utc-date-message"
+    },
+    {
+      "questionKey": "X60cQOpAbnRT",
+      "version": "X60cQOpAbnRT",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.baking-chat-objections"
+    },
+    {
+      "questionKey": "+ufw7ULFV78p",
+      "version": "+ufw7ULFV78p",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.twelve-becomes-fifteen"
+    },
+    {
+      "questionKey": "ePzihEOzjDql",
+      "version": "ePzihEOzjDql",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.history-app-stops-skipping"
+    },
+    {
+      "questionKey": "Phm854/iPbeF",
+      "version": "Phm854/iPbeF",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.twenty-lines-or-two-hundred"
+    },
+    {
+      "questionKey": "4g7D57dthuNn",
+      "version": "4g7D57dthuNn",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.function-tool-hotter"
+    },
+    {
+      "questionKey": "B7C06AqH6JrG",
+      "version": "B7C06AqH6JrG",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.exam-score-seventy-one"
+    },
+    {
+      "questionKey": "UwZfOfFclgVV",
+      "version": "UwZfOfFclgVV",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.busy-server-word"
+    },
+    {
+      "questionKey": "OhcDOFnb9KP3",
+      "version": "OhcDOFnb9KP3",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.word-game-test-words"
+    },
+    {
+      "questionKey": "MXF3LhdZEGnt",
+      "version": "MXF3LhdZEGnt",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.actors-mother"
+    },
+    {
+      "questionKey": "zN/SKXIehxbL",
+      "version": "zN/SKXIehxbL",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.museum-app-upgrade"
+    },
+    {
+      "questionKey": "qhOYzriJtA+A",
+      "version": "qhOYzriJtA+A",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.unknown-package-before-install"
+    },
+    {
+      "questionKey": "RQ/H6PpdlJzW",
+      "version": "RQ/H6PpdlJzW",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.professor-denies-paper"
+    },
+    {
+      "questionKey": "m8EUCfhymiJ3",
+      "version": "m8EUCfhymiJ3",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.private-billing-library"
+    },
+    {
+      "questionKey": "tcNSyjzO6AaK",
+      "version": "tcNSyjzO6AaK",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.invoice-totals"
+    },
+    {
+      "questionKey": "q9I5hx1pdOfW",
+      "version": "q9I5hx1pdOfW",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.shopping-details"
+    },
+    {
+      "questionKey": "ZCZGFbl0yztO",
+      "version": "ZCZGFbl0yztO",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.word-problem-no-key"
+    },
+    {
+      "questionKey": "pcKOQTLCWJWq",
+      "version": "pcKOQTLCWJWq",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.travel-cost-sum"
+    },
+    {
+      "questionKey": "9FrKoL5K0zqa",
+      "version": "9FrKoL5K0zqa",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.four-disputed-answers"
+    },
+    {
+      "questionKey": "lYKzv5qhZb+Y",
+      "version": "lYKzv5qhZb+Y",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.chess-opening-debate"
+    },
+    {
+      "questionKey": "QhunnPxQr6Yx",
+      "version": "QhunnPxQr6Yx",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.recipe-app-release-notes"
+    },
+    {
+      "questionKey": "oGKN7gjDpt5m",
+      "version": "oGKN7gjDpt5m",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.year-old-dutch-warning"
+    },
+    {
+      "questionKey": "1XEq7ulFPRPw",
+      "version": "1XEq7ulFPRPw",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.who-designed-the-bridge"
+    },
+    {
+      "questionKey": "kO33vpsdtGKW",
+      "version": "kO33vpsdtGKW",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.algebra-tutor-hotter"
+    },
+    {
+      "questionKey": "O2zYyb15D6y+",
+      "version": "O2zYyb15D6y+",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.bridge-year-ten-chats"
+    },
+    {
+      "questionKey": "G+OVt6lJNIzx",
+      "version": "G+OVt6lJNIzx",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.date-parser-once"
+    },
+    {
+      "questionKey": "WWBGaTlwcs+N",
+      "version": "WWBGaTlwcs+N",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.dim-light-forum"
+    },
+    {
+      "questionKey": "uBKFKTUc68rm",
+      "version": "uBKFKTUc68rm",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.commas-in-long-sums"
+    },
+    {
+      "questionKey": "ps1RkQz5qQZ4",
+      "version": "ps1RkQz5qQZ4",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.two-scrambled-lines"
+    },
+    {
+      "questionKey": "NTfvxBrS24b4",
+      "version": "NTfvxBrS24b4",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.upgrade-the-assistant"
+    },
+    {
+      "questionKey": "m1yv5z65hR/I",
+      "version": "m1yv5z65hR/I",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.real-paper-for-thesis"
+    },
+    {
+      "questionKey": "xUm2+SfK/mLj",
+      "version": "xUm2+SfK/mLj",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.four-small-functions"
+    },
+    {
+      "questionKey": "eH33jNZRn8aQ",
+      "version": "eH33jNZRn8aQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.small-to-strong-model"
+    },
+    {
+      "questionKey": "QGrp8DpnmyOz",
+      "version": "QGrp8DpnmyOz",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.show-users-confidence"
+    },
+    {
+      "questionKey": "8vXBN9lKksNE",
+      "version": "8vXBN9lKksNE",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.one-point-or-zero"
+    },
+    {
+      "questionKey": "i/MIevQF+rVG",
+      "version": "i/MIevQF+rVG",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.same-cover-letter"
+    },
+    {
+      "questionKey": "rRh/EJnXUAa1",
+      "version": "rRh/EJnXUAa1",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.study-helper-choice"
+    },
+    {
+      "questionKey": "v9P5ToR4xEuh",
+      "version": "v9P5ToR4xEuh",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.photo-sorting-script"
+    },
+    {
+      "questionKey": "b3htHRJ1dQwg",
+      "version": "b3htHRJ1dQwg",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.the-dishwasher-kettle"
+    },
+    {
+      "questionKey": "GtH0FD8CrVyT",
+      "version": "GtH0FD8CrVyT",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.forty-five-eggs"
+    },
+    {
+      "questionKey": "Iw7B1YZYWOfV",
+      "version": "Iw7B1YZYWOfV",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.bill-in-holiday-photos"
+    },
+    {
+      "questionKey": "+BG0lpkiohdL",
+      "version": "+BG0lpkiohdL",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.thirty-tries-plan"
+    },
+    {
+      "questionKey": "0iWjfUCEp/kq",
+      "version": "0iWjfUCEp/kq",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.puzzle-contest-sixteen"
+    },
+    {
+      "questionKey": "RKYQGfFuRrLt",
+      "version": "RKYQGfFuRrLt",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.two-hundred-questions-again"
+    },
+    {
+      "questionKey": "nL/U3PdgWjq4",
+      "version": "nL/U3PdgWjq4",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.invented-lab-founder"
+    },
+    {
+      "questionKey": "NMHzz35f7tcT",
+      "version": "NMHzz35f7tcT",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.marta-in-rome"
+    },
+    {
+      "questionKey": "TtGM7nn5eUdo",
+      "version": "TtGM7nn5eUdo",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.tune-within-knowledge",
+      "scenarioId": "llm_fundamentals.tune-within-knowledge.three-thousand-answers"
+    },
+    {
+      "questionKey": "aQQelfoeuNOu",
+      "version": "aQQelfoeuNOu",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.remove-the-lookup"
+    },
+    {
+      "questionKey": "d59rsdQED60H",
+      "version": "d59rsdQED60H",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.one-in-ten-packages"
+    },
+    {
+      "questionKey": "Vwf3q8sIUCTO",
+      "version": "Vwf3q8sIUCTO",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.built-ins-on-the-list"
+    },
+    {
+      "questionKey": "RK9mzbZujuxi",
+      "version": "RK9mzbZujuxi",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.renamed-last-week"
+    },
+    {
+      "questionKey": "mQjlCoRkeTwP",
+      "version": "mQjlCoRkeTwP",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.text-model-to-assistant"
+    },
+    {
+      "questionKey": "GSfWLlPcceNi",
+      "version": "GSfWLlPcceNi",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.fast-and-exploring-model"
+    },
+    {
+      "questionKey": "/OjVa1j2iK8D",
+      "version": "/OjVa1j2iK8D",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.maths-with-missing-numbers"
+    },
+    {
+      "questionKey": "wbjXsSuIkPfQ",
+      "version": "wbjXsSuIkPfQ",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.approval-is-not-accuracy",
+      "scenarioId": "llm_fundamentals.approval-is-not-accuracy.one-minute-raters"
+    },
+    {
+      "questionKey": "RlFXCNZc2lUX",
+      "version": "RlFXCNZc2lUX",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.outage-report-chat"
+    },
+    {
+      "questionKey": "uTy6D+eiFAP/",
+      "version": "uTy6D+eiFAP/",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.three-and-seven-billion"
+    },
+    {
+      "questionKey": "iuZ7eZ87yL3v",
+      "version": "iuZ7eZ87yL3v",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.a-stitch-saves-ten"
+    },
+    {
+      "questionKey": "WLjfW+IWb/kZ",
+      "version": "WLjfW+IWb/kZ",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.sixty-one-percent-red"
+    },
+    {
+      "questionKey": "kt43XS/ZKMvW",
+      "version": "kt43XS/ZKMvW",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.lost-comment-labels"
+    },
+    {
+      "questionKey": "75XxVfRR7wp1",
+      "version": "75XxVfRR7wp1",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.omar-csv-importer"
+    },
+    {
+      "questionKey": "iKzQPk4wF4qL",
+      "version": "iKzQPk4wF4qL",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.review-tags-cooler"
+    },
+    {
+      "questionKey": "XZbYv0rJX8Vg",
+      "version": "XZbYv0rJX8Vg",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.reverse-a-product-code"
+    },
+    {
+      "questionKey": "fRo7jmic0e//",
+      "version": "fRo7jmic0e//",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.college-mascot"
+    },
+    {
+      "questionKey": "70a+hsWzEkEp",
+      "version": "70a+hsWzEkEp",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.missing-user-class"
+    },
+    {
+      "questionKey": "m/nmMkM9JLcj",
+      "version": "m/nmMkM9JLcj",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.ten-papers-for-a-design-doc"
+    },
+    {
+      "questionKey": "nHnRboZb4qhn",
+      "version": "nHnRboZb4qhn",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.stranger-takes-the-name"
+    },
+    {
+      "questionKey": "2qdp4k3KCTkt",
+      "version": "2qdp4k3KCTkt",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.help-articles-to-chat"
+    },
+    {
+      "questionKey": "Mncwnla6V9gq",
+      "version": "Mncwnla6V9gq",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.definitely-tuesday"
+    },
+    {
+      "questionKey": "gBtd/VTxSgdI",
+      "version": "gBtd/VTxSgdI",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.two-logic-puzzles"
+    },
+    {
+      "questionKey": "ljKXW8GF4xVc",
+      "version": "ljKXW8GF4xVc",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.error-code-and-button-colour"
+    },
+    {
+      "questionKey": "GRM2GChGDoBj",
+      "version": "GRM2GChGDoBj",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.slow-page-discussion"
+    },
+    {
+      "questionKey": "yu6T7+oymaYg",
+      "version": "yu6T7+oymaYg",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.two-local-models"
+    },
+    {
+      "questionKey": "GBUBJS7hVi+e",
+      "version": "GBUBJS7hVi+e",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.does-it-mention-a-date"
+    },
+    {
+      "questionKey": "KlsHDMqASf5N",
+      "version": "KlsHDMqASf5N",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.homework-app-waits"
+    },
+    {
+      "questionKey": "bShuxF0dSmPS",
+      "version": "bShuxF0dSmPS",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.six-receipt-readers"
+    },
+    {
+      "questionKey": "SatBCfcx92pA",
+      "version": "SatBCfcx92pA",
+      "file": "junior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.paris-capital-of-italy"
+    },
+    {
+      "questionKey": "7NSLs70o2Owv",
+      "version": "7NSLs70o2Owv",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.assistant-think-harder"
+    },
+    {
+      "questionKey": "v1pe/3M0QYky",
+      "version": "v1pe/3M0QYky",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.two-prompts-one-run"
+    },
+    {
+      "questionKey": "1Y3y93206F1w",
+      "version": "1Y3y93206F1w",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.commas-from-the-left"
+    },
+    {
+      "questionKey": "xvNFt/JStulP",
+      "version": "xvNFt/JStulP",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.cipher-report-message"
+    },
+    {
+      "questionKey": "Ixb3U+sDWknG",
+      "version": "Ixb3U+sDWknG",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.date-parser-review"
+    },
+    {
+      "questionKey": "oZTZljHiE8uB",
+      "version": "oZTZljHiE8uB",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.seventeen-times-six"
+    },
+    {
+      "questionKey": "+FyNt5WvWbFj",
+      "version": "+FyNt5WvWbFj",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.npm-page-found"
+    },
+    {
+      "questionKey": "JRWclWK86P7d",
+      "version": "JRWclWK86P7d",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.broken-words-in-support"
+    },
+    {
+      "questionKey": "djkwhCYscSxK",
+      "version": "djkwhCYscSxK",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.math-ranking-date-emails"
+    },
+    {
+      "questionKey": "Z+LP0COSZpGV",
+      "version": "Z+LP0COSZpGV",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.split-bill-cent"
+    },
+    {
+      "questionKey": "YGO2y172yIDv",
+      "version": "YGO2y172yIDv",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.random-one-of-sixteen"
+    },
+    {
+      "questionKey": "xUvkpixqRIBr",
+      "version": "xUvkpixqRIBr",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.story-list-ninety-percent"
+    },
+    {
+      "questionKey": "Gbf1ye+GMWhn",
+      "version": "Gbf1ye+GMWhn",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.five-function-versions"
+    },
+    {
+      "questionKey": "JOPdU97XyIeu",
+      "version": "JOPdU97XyIeu",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.singer-and-album"
+    },
+    {
+      "questionKey": "GwhcdR4Z6yEy",
+      "version": "GwhcdR4Z6yEy",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.hours-to-minutes"
+    },
+    {
+      "questionKey": "LrtSrUqwdHCS",
+      "version": "LrtSrUqwdHCS",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.tune-within-knowledge",
+      "scenarioId": "llm_fundamentals.tune-within-knowledge.checked-product-answers"
+    },
+    {
+      "questionKey": "Gxf/rsp1SFuF",
+      "version": "Gxf/rsp1SFuF",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.private-service-helpers"
+    },
+    {
+      "questionKey": "tvHBwp6VU/nb",
+      "version": "tvHBwp6VU/nb",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.untouched-model-server"
+    },
+    {
+      "questionKey": "shICjIH4zT+6",
+      "version": "shICjIH4zT+6",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.unknown-method-on-client"
+    },
+    {
+      "questionKey": "7+fdkrgaSHn2",
+      "version": "7+fdkrgaSHn2",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.delivery-cost"
+    },
+    {
+      "questionKey": "UcXGw5FSH5TC",
+      "version": "UcXGw5FSH5TC",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.hotels-that-do-not-exist"
+    },
+    {
+      "questionKey": "rm19OThIdh1P",
+      "version": "rm19OThIdh1P",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.no-second-tries"
+    },
+    {
+      "questionKey": "rdjYPqFsBWhy",
+      "version": "rdjYPqFsBWhy",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.laptop-advice-switch"
+    },
+    {
+      "questionKey": "Fu6j1CHhCBvI",
+      "version": "Fu6j1CHhCBvI",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.memory-crash-reflection"
+    },
+    {
+      "questionKey": "hv4sAU2qG12+",
+      "version": "hv4sAU2qG12+",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.thread-safe-library"
+    },
+    {
+      "questionKey": "1/0+lQUmQpm1",
+      "version": "1/0+lQUmQpm1",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.museum-purchase-years"
+    },
+    {
+      "questionKey": "vqoCQ4ih+3qW",
+      "version": "vqoCQ4ih+3qW",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.routes-with-fifteen-stops"
+    },
+    {
+      "questionKey": "AceEEavuylk5",
+      "version": "AceEEavuylk5",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.parcels-and-lunches"
+    },
+    {
+      "questionKey": "GKWk435ng1lp",
+      "version": "GKWk435ng1lp",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.contract-summary-test"
+    },
+    {
+      "questionKey": "TJfulIdyhF0f",
+      "version": "TJfulIdyhF0f",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.strong-and-weak-math"
+    },
+    {
+      "questionKey": "xvlKX0T8tRir",
+      "version": "xvlKX0T8tRir",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.published-label-trend"
+    },
+    {
+      "questionKey": "TZQgTccKAF1W",
+      "version": "TZQgTccKAF1W",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.eight-digit-sums"
+    },
+    {
+      "questionKey": "JwLp66Fy0pEe",
+      "version": "JwLp66Fy0pEe",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.kestrel-billing-sync"
+    },
+    {
+      "questionKey": "oIKb5Y4wjdoC",
+      "version": "oIKb5Y4wjdoC",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.novels-and-poets"
+    },
+    {
+      "questionKey": "WGHLhAQHrrYg",
+      "version": "WGHLhAQHrrYg",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.title-check-script"
+    },
+    {
+      "questionKey": "DMn783bS3xqN",
+      "version": "DMn783bS3xqN",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.day-first-dates"
+    },
+    {
+      "questionKey": "D3yaidW/QV/b",
+      "version": "D3yaidW/QV/b",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.memory-or-database"
+    },
+    {
+      "questionKey": "GiZNT9UeKdkp",
+      "version": "GiZNT9UeKdkp",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.support-bot-ninety"
+    },
+    {
+      "questionKey": "91zx85fWNxg1",
+      "version": "91zx85fWNxg1",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.larger-legal-model"
+    },
+    {
+      "questionKey": "bidw6X04EPqT",
+      "version": "bidw6X04EPqT",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.chat-version-of-text-model"
+    },
+    {
+      "questionKey": "fE2b0jCcUO5Z",
+      "version": "fE2b0jCcUO5Z",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.refund-deadline-test"
+    },
+    {
+      "questionKey": "k+Z5RDb23zE0",
+      "version": "k+Z5RDb23zE0",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.job-title-filter"
+    },
+    {
+      "questionKey": "0K4EcfNe5x3Q",
+      "version": "0K4EcfNe5x3Q",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.twelve-call-comparison"
+    },
+    {
+      "questionKey": "co6VbQFFewiV",
+      "version": "co6VbQFFewiV",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.seventy-against-thirteen"
+    },
+    {
+      "questionKey": "CzmH5wlXFG4l",
+      "version": "CzmH5wlXFG4l",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.tax-helper-stuck-at-71"
+    },
+    {
+      "questionKey": "Lyteis28fdVM",
+      "version": "Lyteis28fdVM",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.editors-report-three"
+    },
+    {
+      "questionKey": "qRHWMD03XgNO",
+      "version": "qRHWMD03XgNO",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.eighty-four-eighty-two"
+    },
+    {
+      "questionKey": "ZON+z7jl4eY7",
+      "version": "ZON+z7jl4eY7",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.four-score-pairs"
+    },
+    {
+      "questionKey": "xFjLgF0Q3tt4",
+      "version": "xFjLgF0Q3tt4",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.thirteen-point-rise"
+    },
+    {
+      "questionKey": "DZecuTIfd8rF",
+      "version": "DZecuTIfd8rF",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.trivia-and-calendar"
+    },
+    {
+      "questionKey": "/1vChKVk9Ogf",
+      "version": "/1vChKVk9Ogf",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.spaces-between-letters"
+    },
+    {
+      "questionKey": "4DjnFvz652K4",
+      "version": "4DjnFvz652K4",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.forty-lines-of-a-file"
+    },
+    {
+      "questionKey": "a2HzuHsZydYp",
+      "version": "a2HzuHsZydYp",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.merge-without-running"
+    },
+    {
+      "questionKey": "A3/WkZDSq3XE",
+      "version": "A3/WkZDSq3XE",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.every-part-fits"
+    },
+    {
+      "questionKey": "TdiLJBkOfLJf",
+      "version": "TdiLJBkOfLJf",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.compare-repeated-answers",
+      "scenarioId": "llm_fundamentals.compare-repeated-answers.five-years-for-one-setting"
+    },
+    {
+      "questionKey": "3AtA/lObW6+f",
+      "version": "3AtA/lObW6+f",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.weekly-training-test"
+    },
+    {
+      "questionKey": "tB/Immjumfur",
+      "version": "tB/Immjumfur",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.easy-and-hard-set"
+    },
+    {
+      "questionKey": "RKrOkW31kyoF",
+      "version": "RKrOkW31kyoF",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.bug-report-labels"
+    },
+    {
+      "questionKey": "e1KF7DBNgor6",
+      "version": "e1KF7DBNgor6",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.phone-app-chat-model"
+    },
+    {
+      "questionKey": "5qyaTGsRaMOi",
+      "version": "5qyaTGsRaMOi",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.baggage-rule-pages"
+    },
+    {
+      "questionKey": "BVDVKblq1667",
+      "version": "BVDVKblq1667",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.working-days-restart"
+    },
+    {
+      "questionKey": "WTCskhQwLz9P",
+      "version": "WTCskhQwLz9P",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.trip-booking-estimate"
+    },
+    {
+      "questionKey": "801YSkj0/GTi",
+      "version": "801YSkj0/GTi",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.sample-code-qx-88"
+    },
+    {
+      "questionKey": "JM7xy5HIuzbG",
+      "version": "JM7xy5HIuzbG",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.ten-digit-scans"
+    },
+    {
+      "questionKey": "e/Y1J7F+vO9/",
+      "version": "e/Y1J7F+vO9/",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.nightly-script-job"
+    },
+    {
+      "questionKey": "Fl1+ug/EdM/O",
+      "version": "Fl1+ug/EdM/O",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.five-calls-per-puzzle"
+    },
+    {
+      "questionKey": "NhQNzmioxf5z",
+      "version": "NhQNzmioxf5z",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.history-leaflet-lookups"
+    },
+    {
+      "questionKey": "7PP+sj/LIAF2",
+      "version": "7PP+sj/LIAF2",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.zentol-and-harlow"
+    },
+    {
+      "questionKey": "pK+IoE28SPHu",
+      "version": "pK+IoE28SPHu",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.vintage-car-mechanics"
+    },
+    {
+      "questionKey": "r72689qRS/ml",
+      "version": "r72689qRS/ml",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.version-three-line"
+    },
+    {
+      "questionKey": "tdGGC/H6rLxz",
+      "version": "tdGGC/H6rLxz",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.import-check-passes"
+    },
+    {
+      "questionKey": "KtLUvyob6hty",
+      "version": "KtLUvyob6hty",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.ten-clean-references"
+    },
+    {
+      "questionKey": "4Ug8AJGyCTNV",
+      "version": "4Ug8AJGyCTNV",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.infusion-pump-passwords"
+    },
+    {
+      "questionKey": "QNFw+ESvlOWL",
+      "version": "QNFw+ESvlOWL",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.remove-tone-points"
+    },
+    {
+      "questionKey": "odjupLMtbFde",
+      "version": "odjupLMtbFde",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.fault-codes"
+    },
+    {
+      "questionKey": "qbHnsa9Jo2Wz",
+      "version": "qbHnsa9Jo2Wz",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.product-categories"
+    },
+    {
+      "questionKey": "+iPhyyl3JK6y",
+      "version": "+iPhyyl3JK6y",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.hr-bot-hides-twenty"
+    },
+    {
+      "questionKey": "mzHBTmUYQdJr",
+      "version": "mzHBTmUYQdJr",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.contract-debate-mix"
+    },
+    {
+      "questionKey": "6IUnKMW4adRX",
+      "version": "6IUnKMW4adRX",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.quiz-appeal-layout"
+    },
+    {
+      "questionKey": "Nj354a9T9sz1",
+      "version": "Nj354a9T9sz1",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.shopper-questions-push-sale"
+    },
+    {
+      "questionKey": "iEKLE357HYzT",
+      "version": "iEKLE357HYzT",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.four-puzzle-budgets"
+    },
+    {
+      "questionKey": "+k+aENP9uqsz",
+      "version": "+k+aENP9uqsz",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.thirty-word-problems"
+    },
+    {
+      "questionKey": "bZ4eJIOR8o8k",
+      "version": "bZ4eJIOR8o8k",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.seed-for-own-server"
+    },
+    {
+      "questionKey": "j4gmlfSTp8nk",
+      "version": "j4gmlfSTp8nk",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.essays-split-at-41"
+    },
+    {
+      "questionKey": "+83i/esMxrge",
+      "version": "+83i/esMxrge",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.math-setting-reused"
+    },
+    {
+      "questionKey": "p3dqq654KFXZ",
+      "version": "p3dqq654KFXZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.lightning-entry"
+    },
+    {
+      "questionKey": "RbtQ+6Wks+ug",
+      "version": "RbtQ+6Wks+ug",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.pairs-of-numbers"
+    },
+    {
+      "questionKey": "05fjDOzBveax",
+      "version": "05fjDOzBveax",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.expert-reads-the-list"
+    },
+    {
+      "questionKey": "b3YlbQWjgL/N",
+      "version": "b3YlbQWjgL/N",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.trial-on-old-library"
+    },
+    {
+      "questionKey": "IGgS64+XkOTd",
+      "version": "IGgS64+XkOTd",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-claims-to-tools",
+      "scenarioId": "llm_fundamentals.match-claims-to-tools.supplier-price-page"
+    },
+    {
+      "questionKey": "cxf2RcrJ8tou",
+      "version": "cxf2RcrJ8tou",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.real-numbers-argument"
+    },
+    {
+      "questionKey": "EUKJ81j4668j",
+      "version": "EUKJ81j4668j",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.two-percentages"
+    },
+    {
+      "questionKey": "Hq/wp37imRGH",
+      "version": "Hq/wp37imRGH",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.puzzles-sixty-to-eighty"
+    },
+    {
+      "questionKey": "kLgRS34ZE4dg",
+      "version": "kLgRS34ZE4dg",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.expense-model-score"
+    },
+    {
+      "questionKey": "9sZvn4Rhm69A",
+      "version": "9sZvn4Rhm69A",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.modest-cache-opinion"
+    },
+    {
+      "questionKey": "5pNmM78Gs0iZ",
+      "version": "5pNmM78Gs0iZ",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.invoice-tax-test"
+    },
+    {
+      "questionKey": "W+hNGt0mQ6RH",
+      "version": "W+hNGt0mQ6RH",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.twenty-three-people-one-room"
+    },
+    {
+      "questionKey": "Is78sRTVo8p1",
+      "version": "Is78sRTVo8p1",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.seventy-fifty-five-forty"
+    },
+    {
+      "questionKey": "uE2tFMyQXfiA",
+      "version": "uE2tFMyQXfiA",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.stuck-at-twenty-five"
+    },
+    {
+      "questionKey": "JNg4mtCpcVN3",
+      "version": "JNg4mtCpcVN3",
+      "file": "mid.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.village-library-1921"
+    },
+    {
+      "questionKey": "8NC3brSs1KXp",
+      "version": "8NC3brSs1KXp",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.programming-quiz-to-code-tool"
+    },
+    {
+      "questionKey": "WZohiV2tbe/x",
+      "version": "WZohiV2tbe/x",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.parts-catalogue-test"
+    },
+    {
+      "questionKey": "iXFoAWCWWzDb",
+      "version": "iXFoAWCWWzDb",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.two-decoders"
+    },
+    {
+      "questionKey": "njsfDepjUVyv",
+      "version": "njsfDepjUVyv",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.two-vendors-one-name"
+    },
+    {
+      "questionKey": "3gBFJp0aRcHd",
+      "version": "3gBFJp0aRcHd",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.train-for-the-score"
+    },
+    {
+      "questionKey": "gJ4cf/1z207j",
+      "version": "gJ4cf/1z207j",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.refunds-over-ninety-five"
+    },
+    {
+      "questionKey": "nb27o+gYqTR8",
+      "version": "nb27o+gYqTR8",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.letters-limit-ninety-eight"
+    },
+    {
+      "questionKey": "716mB1Pd86lu",
+      "version": "716mB1Pd86lu",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.take-home-appeals"
+    },
+    {
+      "questionKey": "i02icnARSAUi",
+      "version": "i02icnARSAUi",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.three-jobs-one-average"
+    },
+    {
+      "questionKey": "A1aronye6X4Q",
+      "version": "A1aronye6X4Q",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.coded-telegrams"
+    },
+    {
+      "questionKey": "1I+RUmMshzqZ",
+      "version": "1I+RUmMshzqZ",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.one-chip-to-four"
+    },
+    {
+      "questionKey": "nmSDX8Pzw83F",
+      "version": "nmSDX8Pzw83F",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.release-bar-one-run"
+    },
+    {
+      "questionKey": "5BicThjAgbrY",
+      "version": "5BicThjAgbrY",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.five-model-fact-checker"
+    },
+    {
+      "questionKey": "OGgOtCXMcv3b",
+      "version": "OGgOtCXMcv3b",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.names-and-account-codes"
+    },
+    {
+      "questionKey": "UhfwV7SH8NY4",
+      "version": "UhfwV7SH8NY4",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.popular-test-rare-users"
+    },
+    {
+      "questionKey": "woUuLMjF8ooF",
+      "version": "woUuLMjF8ooF",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.summary-checker-test"
+    },
+    {
+      "questionKey": "UqRGJ3rbgOvO",
+      "version": "UqRGJ3rbgOvO",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.one-line-update-note"
+    },
+    {
+      "questionKey": "ZSNAdu406N2m",
+      "version": "ZSNAdu406N2m",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.same-words-two-assistants"
+    },
+    {
+      "questionKey": "x5IbkZN5DDUd",
+      "version": "x5IbkZN5DDUd",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.better-model-no-checks"
+    },
+    {
+      "questionKey": "tlygS665tpzx",
+      "version": "tlygS665tpzx",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.old-limit-new-version"
+    },
+    {
+      "questionKey": "Zn8E87ERFBRB",
+      "version": "Zn8E87ERFBRB",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.small-model-with-options"
+    },
+    {
+      "questionKey": "O8I1wD+eWWni",
+      "version": "O8I1wD+eWWni",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.complete-invoices"
+    },
+    {
+      "questionKey": "iOj1kpZvaDS9",
+      "version": "iOj1kpZvaDS9",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.shared-team-password"
+    },
+    {
+      "questionKey": "gIyelY+fYk9u",
+      "version": "gIyelY+fYk9u",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.cleaning-product-gaps"
+    },
+    {
+      "questionKey": "UBKffHJQ8TOR",
+      "version": "UBKffHJQ8TOR",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.vote-before-debate"
+    },
+    {
+      "questionKey": "W6V+82pEgE6u",
+      "version": "W6V+82pEgE6u",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.twelve-field-customs-form"
+    },
+    {
+      "questionKey": "FYJsz7gwW7fF",
+      "version": "FYJsz7gwW7fF",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.pick-the-false-one"
+    },
+    {
+      "questionKey": "0jT5we/vysSt",
+      "version": "0jT5we/vysSt",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.limit-on-the-other-360"
+    },
+    {
+      "questionKey": "ilLMey4DWVHH",
+      "version": "ilLMey4DWVHH",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.discount-hundred-versions"
+    },
+    {
+      "questionKey": "R5NtcqxcXWDx",
+      "version": "R5NtcqxcXWDx",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.thirty-answers-bad-pick"
+    },
+    {
+      "questionKey": "4kOsEiHXrYzo",
+      "version": "4kOsEiHXrYzo",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.nine-settings-one-run"
+    },
+    {
+      "questionKey": "9m3h1vqV7iQa",
+      "version": "9m3h1vqV7iQa",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.scanned-documents-switch"
+    },
+    {
+      "questionKey": "toL3tMoMcTqL",
+      "version": "toL3tMoMcTqL",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.twenty-word-check"
+    },
+    {
+      "questionKey": "iMpVm78fpePY",
+      "version": "iMpVm78fpePY",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.employee-birthplaces"
+    },
+    {
+      "questionKey": "noDbF4aadBnR",
+      "version": "noDbF4aadBnR",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.forum-post-as-proof"
+    },
+    {
+      "questionKey": "QSTWhd4n5zCV",
+      "version": "QSTWhd4n5zCV",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-claims-to-tools",
+      "scenarioId": "llm_fundamentals.match-claims-to-tools.four-coworkers"
+    },
+    {
+      "questionKey": "TzX/qLrTZGTs",
+      "version": "TzX/qLrTZGTs",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.explains-new-writes-old"
+    },
+    {
+      "questionKey": "33g+L8phT5qO",
+      "version": "33g+L8phT5qO",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.model-without-chat-training"
+    },
+    {
+      "questionKey": "ebqiLzQYwm+K",
+      "version": "ebqiLzQYwm+K",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.fifty-percent-everywhere"
+    },
+    {
+      "questionKey": "YonRl9GegKK5",
+      "version": "YonRl9GegKK5",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.trivia-to-contract-law"
+    },
+    {
+      "questionKey": "q6aj1cv4x09c",
+      "version": "q6aj1cv4x09c",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.bookkeeping-test-gap"
+    },
+    {
+      "questionKey": "6nbG48LGxbET",
+      "version": "6nbG48LGxbET",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.twelve-week-estimate"
+    },
+    {
+      "questionKey": "iD2I+TMpNCGz",
+      "version": "iD2I+TMpNCGz",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.tests-versus-design-review"
+    },
+    {
+      "questionKey": "2o4owKugmEZM",
+      "version": "2o4owKugmEZM",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.trial-on-the-failures"
+    },
+    {
+      "questionKey": "PN5mp9SoVIrG",
+      "version": "PN5mp9SoVIrG",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.ninety-short-fifty-long"
+    },
+    {
+      "questionKey": "qT3hB+RGYNWf",
+      "version": "qT3hB+RGYNWf",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.weekly-and-monthly-plans"
+    },
+    {
+      "questionKey": "e/OV33vfFyF9",
+      "version": "e/OV33vfFyF9",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.code-rule-for-poems"
+    },
+    {
+      "questionKey": "3KqODR1Pxy/M",
+      "version": "3KqODR1Pxy/M",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.weak-model-upgraded"
+    },
+    {
+      "questionKey": "oMZM6ECp+3sE",
+      "version": "oMZM6ECp+3sE",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.busy-hour-complaint"
+    },
+    {
+      "questionKey": "6bvaVj83jQLk",
+      "version": "6bvaVj83jQLk",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.tune-within-knowledge",
+      "scenarioId": "llm_fundamentals.tune-within-knowledge.five-hundred-unknowns"
+    },
+    {
+      "questionKey": "IHCRgVMd4bN/",
+      "version": "IHCRgVMd4bN/",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.cups-to-millilitres"
+    },
+    {
+      "questionKey": "7ZcZ1+nHOo1l",
+      "version": "7ZcZ1+nHOo1l",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.singers-first-school"
+    },
+    {
+      "questionKey": "j0hrZn1twizS",
+      "version": "j0hrZn1twizS",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.stopped-on-line-two"
+    },
+    {
+      "questionKey": "GKa/sdrC8Giw",
+      "version": "GKa/sdrC8Giw",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.delete-instead-of-disable"
+    },
+    {
+      "questionKey": "YNDlsRbolPNl",
+      "version": "YNDlsRbolPNl",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.portuguese-nurses"
+    },
+    {
+      "questionKey": "uaAFS0UwXrBK",
+      "version": "uaAFS0UwXrBK",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.edited-and-moved"
+    },
+    {
+      "questionKey": "LX4iNKOdG5lZ",
+      "version": "LX4iNKOdG5lZ",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.cost-us-the-customer"
+    },
+    {
+      "questionKey": "S+69NiAS7/Z4",
+      "version": "S+69NiAS7/Z4",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.products-never-sold"
+    },
+    {
+      "questionKey": "SbyO5TZnA1eK",
+      "version": "SbyO5TZnA1eK",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.director-login-check"
+    },
+    {
+      "questionKey": "SkM9+O+1artz",
+      "version": "SkM9+O+1artz",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.approval-is-not-accuracy",
+      "scenarioId": "llm_fundamentals.approval-is-not-accuracy.approval-and-answer-key"
+    },
+    {
+      "questionKey": "Q+9pLZ0QrMXK",
+      "version": "Q+9pLZ0QrMXK",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.twelve-matching-mistakes"
+    },
+    {
+      "questionKey": "h6dazkkdHmtR",
+      "version": "h6dazkkdHmtR",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.loss-on-code-and-news"
+    },
+    {
+      "questionKey": "W6NxOmKjm06c",
+      "version": "W6NxOmKjm06c",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.two-thousand-word-alarm"
+    },
+    {
+      "questionKey": "rj0ii7d2olVM",
+      "version": "rj0ii7d2olVM",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.trivia-model-four-products"
+    },
+    {
+      "questionKey": "+eYEhganNAjl",
+      "version": "+eYEhganNAjl",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.account-for-the-serving-software",
+      "scenarioId": "llm_fundamentals.account-for-the-serving-software.seventy-one-against-eighty"
+    },
+    {
+      "questionKey": "LlHDAFmDNlsz",
+      "version": "LlHDAFmDNlsz",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.loan-one-percent"
+    },
+    {
+      "questionKey": "AbiCMFfQg6bs",
+      "version": "AbiCMFfQg6bs",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.benchmark-stories-forms"
+    },
+    {
+      "questionKey": "WZRUHe16lO/D",
+      "version": "WZRUHe16lO/D",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.insurance-model-choice"
+    },
+    {
+      "questionKey": "xzCh0mn4yvyi",
+      "version": "xzCh0mn4yvyi",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.larger-model-more-myths"
+    },
+    {
+      "questionKey": "Y8zhhysctrPq",
+      "version": "Y8zhhysctrPq",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.size-or-familiarity"
+    },
+    {
+      "questionKey": "ntpjHn7C+9B6",
+      "version": "ntpjHn7C+9B6",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.javascript-to-lua"
+    },
+    {
+      "questionKey": "SMKaWPBOPWSO",
+      "version": "SMKaWPBOPWSO",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.script-deletes-real-papers"
+    },
+    {
+      "questionKey": "rX1KuvuWYJ8w",
+      "version": "rX1KuvuWYJ8w",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.good-average-poor-separation"
+    },
+    {
+      "questionKey": "sXGlVNi50CWv",
+      "version": "sXGlVNi50CWv",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.three-models-vote"
+    },
+    {
+      "questionKey": "z9+cLr1d08uk",
+      "version": "z9+cLr1d08uk",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.research-tool-explanations"
+    },
+    {
+      "questionKey": "h9q7FA+966M0",
+      "version": "h9q7FA+966M0",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.logo-feedback-size"
+    },
+    {
+      "questionKey": "NOLSDQkY5i74",
+      "version": "NOLSDQkY5i74",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.cited-study-rule"
+    },
+    {
+      "questionKey": "v4wk8OZsRERa",
+      "version": "v4wk8OZsRERa",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.lost-order-rewrite"
+    },
+    {
+      "questionKey": "+fQx1l4cNuss",
+      "version": "+fQx1l4cNuss",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.ten-models-at-guessing-level"
+    },
+    {
+      "questionKey": "iKWNO6sauxy5",
+      "version": "iKWNO6sauxy5",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.five-year-warranty"
+    },
+    {
+      "questionKey": "T3WUK4WNvBs6",
+      "version": "T3WUK4WNvBs6",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.upgrade-and-budget-together"
+    },
+    {
+      "questionKey": "ccKdYiWETCkd",
+      "version": "ccKdYiWETCkd",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.leaks-and-broken-tables"
+    },
+    {
+      "questionKey": "k3r7Ho/7CnYX",
+      "version": "k3r7Ho/7CnYX",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.rare-tax-rules"
+    },
+    {
+      "questionKey": "DMXmVt8XdxHX",
+      "version": "DMXmVt8XdxHX",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.hundred-legal-questions"
+    },
+    {
+      "questionKey": "mnYvLupOTTdj",
+      "version": "mnYvLupOTTdj",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.village-questions"
+    },
+    {
+      "questionKey": "hsVSD8oyM56a",
+      "version": "hsVSD8oyM56a",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.riverton-bridge"
+    },
+    {
+      "questionKey": "hEWafwDpXnLO",
+      "version": "hEWafwDpXnLO",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.minutes-instead-of-seconds"
+    },
+    {
+      "questionKey": "e1MtBoBSMKVM",
+      "version": "e1MtBoBSMKVM",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.padded-model-score"
+    },
+    {
+      "questionKey": "b92U+dNIl+lV",
+      "version": "b92U+dNIl+lV",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.block-the-shared-names"
+    },
+    {
+      "questionKey": "RdSHr6lR5eLG",
+      "version": "RdSHr6lR5eLG",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.unsolvable-exam-questions"
+    },
+    {
+      "questionKey": "Clqn+1x64Rp2",
+      "version": "Clqn+1x64Rp2",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.two-versions-sort-email"
+    },
+    {
+      "questionKey": "A/ubufb5HP2y",
+      "version": "A/ubufb5HP2y",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.only-hard-questions-tested"
+    },
+    {
+      "questionKey": "Dko4unXS4fFI",
+      "version": "Dko4unXS4fFI",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.two-second-ticket-label"
+    },
+    {
+      "questionKey": "CRRMLV46LBSz",
+      "version": "CRRMLV46LBSz",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.cheaper-model-overlap"
+    },
+    {
+      "questionKey": "zoJvA31VmDF4",
+      "version": "zoJvA31VmDF4",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.day-45-refund"
+    },
+    {
+      "questionKey": "Hmt6qJMVlFbs",
+      "version": "Hmt6qJMVlFbs",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.approval-is-not-accuracy",
+      "scenarioId": "llm_fundamentals.approval-is-not-accuracy.accepted-suggestions"
+    },
+    {
+      "questionKey": "lkCdGGkXPDgU",
+      "version": "lkCdGGkXPDgU",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.tax-bot-escalation"
+    },
+    {
+      "questionKey": "JNMcEMR52icI",
+      "version": "JNMcEMR52icI",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.the-waterproof-jacket"
+    },
+    {
+      "questionKey": "klrLZnXQZdxs",
+      "version": "klrLZnXQZdxs",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.forty-of-five-hundred"
+    },
+    {
+      "questionKey": "WcHFo9kmXlx8",
+      "version": "WcHFo9kmXlx8",
+      "file": "senior.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.seventy-five-both-times"
+    },
+    {
+      "questionKey": "eLGf1XB9aE9F",
+      "version": "eLGf1XB9aE9F",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.thirty-twenty-twelve"
+    },
+    {
+      "questionKey": "fbsXYWiQ74Ui",
+      "version": "fbsXYWiQ74Ui",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.one-year-after-launch"
+    },
+    {
+      "questionKey": "j8Hogbf4ZiEn",
+      "version": "j8Hogbf4ZiEn",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.two-years-two-scripts"
+    },
+    {
+      "questionKey": "MEbh52YQoiHB",
+      "version": "MEbh52YQoiHB",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.approval-is-not-accuracy",
+      "scenarioId": "llm_fundamentals.approval-is-not-accuracy.two-years-of-votes"
+    },
+    {
+      "questionKey": "DI/5qwk3DYpS",
+      "version": "DI/5qwk3DYpS",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.deleted-slow-tests"
+    },
+    {
+      "questionKey": "i/JOJ1hv5+z5",
+      "version": "i/JOJ1hv5+z5",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.saved-install-commands"
+    },
+    {
+      "questionKey": "YUKTGm+ko6GS",
+      "version": "YUKTGm+ko6GS",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.single-official-sentence"
+    },
+    {
+      "questionKey": "WZ4CRRo871AZ",
+      "version": "WZ4CRRo871AZ",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.two-years-under-eighty"
+    },
+    {
+      "questionKey": "w3J2exHdKVmx",
+      "version": "w3J2exHdKVmx",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.quarterly-model-switch"
+    },
+    {
+      "questionKey": "T7o9vMxh+FZg",
+      "version": "T7o9vMxh+FZg",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.second-company-approval"
+    },
+    {
+      "questionKey": "VV17vjG8m8WI",
+      "version": "VV17vjG8m8WI",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.account-for-the-serving-software",
+      "scenarioId": "llm_fundamentals.account-for-the-serving-software.six-team-score-table"
+    },
+    {
+      "questionKey": "KilTyNHSc+Dn",
+      "version": "KilTyNHSc+Dn",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.judge-from-repeated-runs",
+      "scenarioId": "llm_fundamentals.judge-from-repeated-runs.yearly-review-rating"
+    },
+    {
+      "questionKey": "1Zanpl9dgksB",
+      "version": "1Zanpl9dgksB",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.two-hundred-step-agent"
+    },
+    {
+      "questionKey": "OP8HJiNEMwXo",
+      "version": "OP8HJiNEMwXo",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.three-year-old-check"
+    },
+    {
+      "questionKey": "wqmonSc+KQiW",
+      "version": "wqmonSc+KQiW",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.yearly-trivia-report"
+    },
+    {
+      "questionKey": "ugbXiSWDqphP",
+      "version": "ugbXiSWDqphP",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.finish-the-sentence-test"
+    },
+    {
+      "questionKey": "DxSIl9FSZcxo",
+      "version": "DxSIl9FSZcxo",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.compare-repeated-answers",
+      "scenarioId": "llm_fundamentals.compare-repeated-answers.monthly-product-changes"
+    },
+    {
+      "questionKey": "dy4c7Z0vHL+k",
+      "version": "dy4c7Z0vHL+k",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.new-law-old-model"
+    },
+    {
+      "questionKey": "RSPeW7aI3x1t",
+      "version": "RSPeW7aI3x1t",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.calls-versus-files"
+    },
+    {
+      "questionKey": "f9p+E2lA+abL",
+      "version": "f9p+E2lA+abL",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.monthly-training-loop"
+    },
+    {
+      "questionKey": "eLs3ET5VPBWn",
+      "version": "eLs3ET5VPBWn",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.company-ranking"
+    },
+    {
+      "questionKey": "LaEDNxqu3e1l",
+      "version": "LaEDNxqu3e1l",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.rules-from-2022"
+    },
+    {
+      "questionKey": "vvdtf0ZfX0K9",
+      "version": "vvdtf0ZfX0K9",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.traffic-to-small-version"
+    },
+    {
+      "questionKey": "gqRPOFqGAFbq",
+      "version": "gqRPOFqGAFbq",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.approval-is-not-accuracy",
+      "scenarioId": "llm_fundamentals.approval-is-not-accuracy.shrinking-review-time"
+    },
+    {
+      "questionKey": "cUF/HSe89Sph",
+      "version": "cUF/HSe89Sph",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.one-vendor-panel"
+    },
+    {
+      "questionKey": "SQnDt2Ao19xW",
+      "version": "SQnDt2Ao19xW",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.twelve-tasks-each-quarter"
+    },
+    {
+      "questionKey": "4QCd1gzzZSRB",
+      "version": "4QCd1gzzZSRB",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.three-years-of-quiz-winners"
+    },
+    {
+      "questionKey": "rjNRO3sO2D0F",
+      "version": "rjNRO3sO2D0F",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.cleanup-step-removed"
+    },
+    {
+      "questionKey": "LrsXuiDSJBhJ",
+      "version": "LrsXuiDSJBhJ",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.shared-service-default"
+    },
+    {
+      "questionKey": "lgb7z7xhzfSF",
+      "version": "lgb7z7xhzfSF",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.scheduling-forty-tries"
+    },
+    {
+      "questionKey": "GIdyIdIhgdLs",
+      "version": "GIdyIdIhgdLs",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.fiction-app-wilder"
+    },
+    {
+      "questionKey": "QpMxv3Je2/BA",
+      "version": "QpMxv3Je2/BA",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.museum-records"
+    },
+    {
+      "questionKey": "bihAEXNi3cj1",
+      "version": "bihAEXNi3cj1",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.yearly-release-notes"
+    },
+    {
+      "questionKey": "0e3VnT/qQ0Bu",
+      "version": "0e3VnT/qQ0Bu",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.citation-dashboard"
+    },
+    {
+      "questionKey": "dzevAkT7/Rey",
+      "version": "dzevAkT7/Rey",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.no-gain-left-in-switching"
+    },
+    {
+      "questionKey": "rUcrGIOBgUAi",
+      "version": "rUcrGIOBgUAi",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.two-years-of-top-scores"
+    },
+    {
+      "questionKey": "z60aoft/R4ox",
+      "version": "z60aoft/R4ox",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.measure-the-fakes-themselves",
+      "scenarioId": "llm_fundamentals.measure-the-fakes-themselves.developers-switch-it-off"
+    },
+    {
+      "questionKey": "l7oU8sjtxYDU",
+      "version": "l7oU8sjtxYDU",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.free-users-weaker-model"
+    },
+    {
+      "questionKey": "lBoh0x9tajU9",
+      "version": "lBoh0x9tajU9",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.thinking-limit-by-another-team"
+    },
+    {
+      "questionKey": "EYmHU3svYr//",
+      "version": "EYmHU3svYr//",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.tutor-with-typos"
+    },
+    {
+      "questionKey": "/MtHBP8KokQD",
+      "version": "/MtHBP8KokQD",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.marketplace-disputes"
+    },
+    {
+      "questionKey": "QLIYI2zb8S0L",
+      "version": "QLIYI2zb8S0L",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.what-makes-models-give-in",
+      "scenarioId": "llm_fundamentals.what-makes-models-give-in.bug-form-belief"
+    },
+    {
+      "questionKey": "6+tZd3okbB4q",
+      "version": "6+tZd3okbB4q",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.shared-help-page"
+    },
+    {
+      "questionKey": "Oaoflfae0vk0",
+      "version": "Oaoflfae0vk0",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.unusual-spelling-check"
+    },
+    {
+      "questionKey": "vltutTaUZHud",
+      "version": "vltutTaUZHud",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.thirty-part-audit"
+    },
+    {
+      "questionKey": "AsFEOWXiLxb5",
+      "version": "AsFEOWXiLxb5",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.switching-reasoning-models"
+    },
+    {
+      "questionKey": "YyZwcPOJ4b8p",
+      "version": "YyZwcPOJ4b8p",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.account-for-the-serving-software",
+      "scenarioId": "llm_fundamentals.account-for-the-serving-software.faster-program-move"
+    },
+    {
+      "questionKey": "LY7i34hJ0bW0",
+      "version": "LY7i34hJ0bW0",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.two-departments-complaints"
+    },
+    {
+      "questionKey": "a24HrgmzBW37",
+      "version": "a24HrgmzBW37",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.expect-variation-at-temperature-zero",
+      "scenarioId": "llm_fundamentals.expect-variation-at-temperature-zero.rerun-until-green"
+    },
+    {
+      "questionKey": "QcpyLXVI2huG",
+      "version": "QcpyLXVI2huG",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.one-way-facts",
+      "scenarioId": "llm_fundamentals.one-way-facts.next-years-invoice-feature"
+    },
+    {
+      "questionKey": "gOJ17IFVdWN1",
+      "version": "gOJ17IFVdWN1",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.twenty-thousand-sentences"
+    },
+    {
+      "questionKey": "hrTRHXalfTpW",
+      "version": "hrTRHXalfTpW",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.spacing-repair-service"
+    },
+    {
+      "questionKey": "McXmF5jMPUOx",
+      "version": "McXmF5jMPUOx",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.room-for-five-docs"
+    },
+    {
+      "questionKey": "El4Im/Oz8X3e",
+      "version": "El4Im/Oz8X3e",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.forty-teams-one-library"
+    },
+    {
+      "questionKey": "G5cJToy6hIun",
+      "version": "G5cJToy6hIun",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-claims-to-tools",
+      "scenarioId": "llm_fundamentals.match-claims-to-tools.two-hundred-summaries"
+    },
+    {
+      "questionKey": "IBQTGKDhXSCE",
+      "version": "IBQTGKDhXSCE",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.separate-convincing-from-correct",
+      "scenarioId": "llm_fundamentals.separate-convincing-from-correct.trust-score-for-a-year"
+    },
+    {
+      "questionKey": "eX3zUFCAgKs+",
+      "version": "eX3zUFCAgKs+",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-stated-confidence",
+      "scenarioId": "llm_fundamentals.check-stated-confidence.twelve-teams-copy-ninety"
+    },
+    {
+      "questionKey": "tHK5gYgUmcLK",
+      "version": "tHK5gYgUmcLK",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.million-replies-a-day"
+    },
+    {
+      "questionKey": "YjM96YNn8t3A",
+      "version": "YjM96YNn8t3A",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.confirmed-receipts"
+    },
+    {
+      "questionKey": "0m0dKWjWXKT3",
+      "version": "0m0dKWjWXKT3",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.six-step-report"
+    },
+    {
+      "questionKey": "msv3dy60mrk5",
+      "version": "msv3dy60mrk5",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.upload-limit-memory"
+    },
+    {
+      "questionKey": "mnwkCNcsSHoP",
+      "version": "mnwkCNcsSHoP",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.keep-the-longest-run"
+    },
+    {
+      "questionKey": "ToQgN6lwf+/h",
+      "version": "ToQgN6lwf+/h",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.a-new-store-each-month"
+    },
+    {
+      "questionKey": "HkW5lVZvV2Q+",
+      "version": "HkW5lVZvV2Q+",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.judge-honesty-apart-from-knowledge",
+      "scenarioId": "llm_fundamentals.judge-honesty-apart-from-knowledge.can-i-return-a-gift"
+    },
+    {
+      "questionKey": "Kye6OVBy+xr8",
+      "version": "Kye6OVBy+xr8",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.billing-rule-pile"
+    },
+    {
+      "questionKey": "6ufMhsK6eIZj",
+      "version": "6ufMhsK6eIZj",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.manuals-and-slogans"
+    },
+    {
+      "questionKey": "X+IkzfFyNev7",
+      "version": "X+IkzfFyNev7",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.rent-the-strong-model"
+    },
+    {
+      "questionKey": "hs59wXNyfKl2",
+      "version": "hs59wXNyfKl2",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.use-doubt-at-each-token",
+      "scenarioId": "llm_fundamentals.use-doubt-at-each-token.five-words-in-hundred"
+    },
+    {
+      "questionKey": "UlLQK1ma967y",
+      "version": "UlLQK1ma967y",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.comma-step-after-upgrade"
+    },
+    {
+      "questionKey": "lwVIyBl9aPfo",
+      "version": "lwVIyBl9aPfo",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.what-the-model-reads",
+      "scenarioId": "llm_fundamentals.what-the-model-reads.thousand-word-test"
+    },
+    {
+      "questionKey": "3PmP1pKvSM6f",
+      "version": "3PmP1pKvSM6f",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.support-email-repeats"
+    },
+    {
+      "questionKey": "fbGShhVZS02w",
+      "version": "fbGShhVZS02w",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recall-follows-exposure",
+      "scenarioId": "llm_fundamentals.recall-follows-exposure.capitals-to-villages"
+    },
+    {
+      "questionKey": "2S2Pk8q3fVFr",
+      "version": "2S2Pk8q3fVFr",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.trained-on-its-own-code"
+    },
+    {
+      "questionKey": "WAi00A3D+imE",
+      "version": "WAi00A3D+imE",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.tool-and-production-apart"
+    },
+    {
+      "questionKey": "9QsS4msIgxZP",
+      "version": "9QsS4msIgxZP",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.compare-repeated-answers",
+      "scenarioId": "llm_fundamentals.compare-repeated-answers.false-refund-limit"
+    },
+    {
+      "questionKey": "Gyvl+4XynN4p",
+      "version": "Gyvl+4XynN4p",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-confidence-conditions",
+      "scenarioId": "llm_fundamentals.match-confidence-conditions.billing-bot-grows"
+    },
+    {
+      "questionKey": "r2kAeHGC73V4",
+      "version": "r2kAeHGC73V4",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.build-a-way-to-decline",
+      "scenarioId": "llm_fundamentals.build-a-way-to-decline.fourteen-warnings"
+    },
+    {
+      "questionKey": "zrxUuOTlc0P4",
+      "version": "zrxUuOTlc0P4",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.outside-feedback",
+      "scenarioId": "llm_fundamentals.outside-feedback.sign-up-notes-file"
+    },
+    {
+      "questionKey": "pj1KFV+/jdBh",
+      "version": "pj1KFV+/jdBh",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.debate-versus-vote",
+      "scenarioId": "llm_fundamentals.debate-versus-vote.forty-product-default"
+    },
+    {
+      "questionKey": "lyPc0T7oTG7X",
+      "version": "lyPc0T7oTG7X",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.recheck-a-model-that-moves",
+      "scenarioId": "llm_fundamentals.recheck-a-model-that-moves.the-reply-grader"
+    },
+    {
+      "questionKey": "zSbozcBvalIl",
+      "version": "zSbozcBvalIl",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.alerts-turned-off"
+    },
+    {
+      "questionKey": "QagOajDmtwNp",
+      "version": "QagOajDmtwNp",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.set-a-thinking-budget",
+      "scenarioId": "llm_fundamentals.set-a-thinking-budget.three-hundred-line-rule"
+    },
+    {
+      "questionKey": "FzDTPoVqaq0B",
+      "version": "FzDTPoVqaq0B",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.match-temperature-to-the-task",
+      "scenarioId": "llm_fundamentals.match-temperature-to-the-task.quarterly-tuning-month"
+    },
+    {
+      "questionKey": "AEkxrAAKwkz2",
+      "version": "AEkxrAAKwkz2",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.test-key-from-vote"
+    },
+    {
+      "questionKey": "aeTeIQkTDnYf",
+      "version": "aeTeIQkTDnYf",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.pick-among-tries-with-a-check",
+      "scenarioId": "llm_fundamentals.pick-among-tries-with-a-check.math-vote-for-essays"
+    },
+    {
+      "questionKey": "iRBm0m8+Om66",
+      "version": "iRBm0m8+Om66",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.tune-within-knowledge",
+      "scenarioId": "llm_fundamentals.tune-within-knowledge.two-tuning-teams"
+    },
+    {
+      "questionKey": "9Zp8JvK/kN4u",
+      "version": "9Zp8JvK/kN4u",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.copied-or-worked-out",
+      "scenarioId": "llm_fundamentals.copied-or-worked-out.removed-policy-documents"
+    },
+    {
+      "questionKey": "kr1PLkDnMLRh",
+      "version": "kr1PLkDnMLRh",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.familiar-beats-correct",
+      "scenarioId": "llm_fundamentals.familiar-beats-correct.unusual-refund-rules"
+    },
+    {
+      "questionKey": "mRX+rUwkdJBy",
+      "version": "mRX+rUwkdJBy",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.trace-every-reference",
+      "scenarioId": "llm_fundamentals.trace-every-reference.rule-that-lasts"
+    },
+    {
+      "questionKey": "4DRyVh3pHnx/",
+      "version": "4DRyVh3pHnx/",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.supply-the-current-api",
+      "scenarioId": "llm_fundamentals.supply-the-current-api.everyones-own-copy"
+    },
+    {
+      "questionKey": "tMWQ2ATUo1LA",
+      "version": "tMWQ2ATUo1LA",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.check-names-at-the-source",
+      "scenarioId": "llm_fundamentals.check-names-at-the-source.one-reviewer-more-code"
+    },
+    {
+      "questionKey": "Zuws1qPUKkts",
+      "version": "Zuws1qPUKkts",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.training-moves-confidence",
+      "scenarioId": "llm_fundamentals.training-moves-confidence.not-certain-cue"
+    },
+    {
+      "questionKey": "1u6vDQM4DwUt",
+      "version": "1u6vDQM4DwUt",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.tax-rate-in-march"
+    },
+    {
+      "questionKey": "1isL85dp41po",
+      "version": "1isL85dp41po",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.choose-a-confidence-signal",
+      "scenarioId": "llm_fundamentals.choose-a-confidence-signal.alerts-from-three-years-ago"
+    },
+    {
+      "questionKey": "Z3e9SHWULo6p",
+      "version": "Z3e9SHWULo6p",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.model-as-reviewer",
+      "scenarioId": "llm_fundamentals.model-as-reviewer.review-after-filters"
+    },
+    {
+      "questionKey": "fzZ/iZ4GKJfS",
+      "version": "fzZ/iZ4GKJfS",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.board-plan-reviews"
+    },
+    {
+      "questionKey": "O41AamW2Xy8y",
+      "version": "O41AamW2Xy8y",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.agreement-is-not-evidence",
+      "scenarioId": "llm_fundamentals.agreement-is-not-evidence.mistakes-fixed-dashboard"
+    },
+    {
+      "questionKey": "E+stlh0LpZpd",
+      "version": "E+stlh0LpZpd",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.know-what-thinking-cannot-fix",
+      "scenarioId": "llm_fundamentals.know-what-thinking-cannot-fix.two-thousand-villages"
+    },
+    {
+      "questionKey": "3uSPFlRvr2YO",
+      "version": "3uSPFlRvr2YO",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.read-a-scaling-trend",
+      "scenarioId": "llm_fundamentals.read-a-scaling-trend.twenty-billion-rule"
+    },
+    {
+      "questionKey": "wXNCgKgfRgzP",
+      "version": "wXNCgKgfRgzP",
+      "file": "staff.ts",
+      "objectiveId": "llm_fundamentals.compare-sizes-on-your-task",
+      "scenarioId": "llm_fundamentals.compare-sizes-on-your-task.wiki-rule-for-reviews"
+    }
+  ]
+}
