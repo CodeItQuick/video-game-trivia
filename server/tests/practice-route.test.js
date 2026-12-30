@@ -80,8 +80,8 @@ describe('GET /api/mistakes', () => {
     });
 
     it.each([
-        ['the correct answer', { correctAnswer: 'Old right words' }, ['Identical, because temperature 0 removes all randomness', 'Old right words'], 0, 1],
-        ['the chosen answer', { chosenAnswer: 'Old wrong words' }, ['Often similar, but not guaranteed to be identical', 'Old wrong words'], 1, 0],
+        ['the correct answer', { correctAnswer: 'Old right words' }, ['Old right words', 'The model learned from your earlier calls'], 1, 0],
+        ['the chosen answer', { chosenAnswer: 'Old wrong words' }, ['Old wrong words', 'The same prompt can still give different words'], 0, 1],
         ['both answers', { chosenAnswer: 'Old wrong words', correctAnswer: 'Old right words' }, ['Old right words', 'Old wrong words'], 1, 0],
     ])('marks the stored words after a rewording of %s', async (name, texts, answers, userAnswerIndex, correctAnswerIndex) => {
         const player = `reworded-${name.replaceAll(' ', '-')}`;
@@ -95,15 +95,15 @@ describe('GET /api/mistakes', () => {
         await seedAnswer('early-player', SAMPLING_QUESTION, { source: 'earlier', chosenAnswer: absent, questionText: '', correctAnswer: '', claimId: absent, topic: absent });
 
         const { mistakes } = await mistakesOf('early-player');
-        expect([mistakes[0].review.questionText, mistakes[0].isAnswerKnown, mistakes[0].review.userAnswerIndex]).toEqual(['What will the two responses be?', false, -1]);
+        expect([mistakes[0].review.questionText, mistakes[0].isAnswerKnown, mistakes[0].review.userAnswerIndex]).toEqual(['Why can that happen?', false, -1]);
     });
 
     it.each([
         ['the topic', '&type=llm-fundamentals&topic=Hallucination%20%26%20Fabrication', [FABRICATION_QUESTION]],
-        ['a search', '&q=HOW%20FAR%20can', [CONFIDENCE_QUESTION]],
+        ['a search', '&q=HOW%20MANY%20of', [CONFIDENCE_QUESTION]],
         ['a role with no such branch', '&track=backend-developer', []],
         ['the status', '&status=corrected', []],
-        ['open mistakes', '&status=open&q=risk', [FABRICATION_QUESTION]],
+        ['open mistakes', '&status=open&q=fastcsvmerge', [FABRICATION_QUESTION]],
     ])('filters by %s', async (_name, query, expected) => {
         await seedThree(`filterer-${query.length}`);
 
