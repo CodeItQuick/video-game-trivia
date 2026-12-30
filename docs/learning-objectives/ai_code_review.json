@@ -1,0 +1,3511 @@
+{
+  "area": "ai_code_review",
+  "objectives": [
+    {
+      "id": "ai_code_review.recognize-generated-bugs",
+      "category": "Generated Code Defects",
+      "action": "Name the kind of bug in generated code and choose the check or repair that fits it",
+      "principle": "Generated code fails in recurring ways of its own, such as a misread request, a missed corner case or a familiar wrong line, and one failure often has faults in several places",
+      "prerequisites": [
+        "Can read a bug report",
+        "Knows what a test input is"
+      ],
+      "misconception": "AI bugs are the small slips that people make, so the old checklist and a one-line fix will do",
+      "limits": [
+        "How often each kind appears changes from model to model",
+        "Much of the evidence is from short benchmark tasks and 2022 to 2024 models"
+      ],
+      "takeaway": "Collect the bugs of your own AI, test the corners, and keep looking after the first fault you find",
+      "situations": [
+        {
+          "id": "ai_code_review.recognize-generated-bugs.opposite-customer-list",
+          "pattern": "symptom-to-bug-kind",
+          "description": "Working code returns the opposite of the list that was requested."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.known-text-comparison",
+          "pattern": "explain-the-cause",
+          "description": "An AI writes a one-line mistake that people have made for a long time."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.line-seen-before",
+          "pattern": "what-does-it-show",
+          "description": "A reviewer accepts a line because it looks familiar."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.seven-pay-tests",
+          "pattern": "read-what-remains",
+          "description": "One correct fix repairs only part of a set of valid failing tests."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.nine-shipping-rules",
+          "pattern": "what-does-it-show",
+          "description": "A 12-line and a 30-line version do exactly the same work."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.one-month-later",
+          "pattern": "pick-the-input",
+          "description": "A date function passes only mid-month dates."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.ninety-old-mistakes",
+          "pattern": "find-the-overreach",
+          "description": "An AI is tried only on lines where people once made a mistake."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.line-8-and-line-22",
+          "pattern": "explain-failed-repairs",
+          "description": "Two fixes are tried one at a time, and each is thrown away."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.new-model-new-mix",
+          "pattern": "adjust-after-a-change",
+          "description": "A new model makes the same kinds of bug in very different shares."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.one-marked-line",
+          "pattern": "predict-the-buildup",
+          "description": "A tool marks one real fault for each function, and the ticket is closed after that fix."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.monthly-text-mistake",
+          "pattern": "pick-a-lasting-control",
+          "description": "One known wrong line keeps coming back while people and models change."
+        },
+        {
+          "id": "ai_code_review.recognize-generated-bugs.ten-year-checklist",
+          "pattern": "update-from-evidence",
+          "description": "A checklist from human bugs misses bugs in AI code."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Bug patterns recur across several model generations. How often each one appears does not carry over"
+        },
+        {
+          "claimId": "ai_code_review-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Six 2023-24 models on short benchmark tasks: wrong code usually had errors in several lines and places"
+        },
+        {
+          "claimId": "ai_code_review-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Codex and similar 2022 models on known Java one-line bugs. It gives no rate for current tools"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.check-names-and-usage",
+      "category": "Generated Code Defects",
+      "action": "Confirm in a source outside the AI that each function, field and fact exists and is used the way it needs",
+      "principle": "An AI can invent a name or misuse a real one, and a plausible look shows neither",
+      "prerequisites": [
+        "Knows what a library and its docs are",
+        "Knows that a function takes inputs and returns a result"
+      ],
+      "misconception": "If the name looks right or the editor accepts it, the call is right",
+      "limits": [
+        "A build catches many invented names, but not names inside text or a wrong use of a real function",
+        "Rates of misuse come from particular models and libraries"
+      ],
+      "takeaway": "Open the docs of the version you use, and read what the function needs and what it returns",
+      "situations": [
+        {
+          "id": "ai_code_review.check-names-and-usage.unknown-email-function",
+          "pattern": "choose-the-evidence",
+          "description": "An AI calls a library function that the developer has never seen."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.loyalty-field",
+          "pattern": "explain-the-cause",
+          "description": "An AI uses a customer field that the project doesn't have."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.files-left-open",
+          "pattern": "symptom-to-bug-kind",
+          "description": "Report code opens files and never closes them until the server hits its limit."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.dollars-as-cents",
+          "pattern": "trace-the-value",
+          "description": "AI code passes dollars to a function that expects cents."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.full-disk-notes",
+          "pattern": "trace-the-failure",
+          "description": "A notes app ignores the value that says a save failed."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.pretend-courier",
+          "pattern": "explain-false-comfort",
+          "description": "AI-written code and an AI-written stand-in share an invented field."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.shared-date-formatter",
+          "pattern": "explain-false-comfort",
+          "description": "A shared formatter works for one visitor and fails under real use."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.refund-reason-query",
+          "pattern": "find-the-limit-of-a-check",
+          "description": "An invented column hides inside a text query that the build doesn't read."
+        },
+        {
+          "id": "ai_code_review.check-names-and-usage.fourteen-price-functions",
+          "pattern": "stop-the-buildup",
+          "description": "Developers create each function an AI invents, and copies pile up."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies of 2022 to 2025 models describe invented objects, APIs and project facts as an error class of their own"
+        },
+        {
+          "claimId": "ai_code_review-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "62 percent of GPT-4 answers to real questions on 18 Java APIs misused the API. The models are from 2023 to 2025"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.look-past-a-clean-run",
+      "category": "Generated Code Defects",
+      "action": "Predict which wrong results and missing checks a clean run leaves hidden",
+      "principle": "Running to the end shows only that nothing stopped the program, and code can't warn you about a check it doesn't have",
+      "prerequisites": [
+        "Knows the difference between a crash and a wrong result",
+        "Knows what an error handler does"
+      ],
+      "misconception": "Code that builds, runs and shows no error is right",
+      "limits": [
+        "The split between wrong results and crashes comes from one 2023 study of ChatGPT",
+        "Missing checks were measured as weaker robustness, not as security holes"
+      ],
+      "takeaway": "Compare results with answers you already know, and try empty, missing and failed inputs",
+      "situations": [
+        {
+          "id": "ai_code_review.look-past-a-clean-run.march-sales-total",
+          "pattern": "what-does-it-show",
+          "description": "A script prints a total and no error, and nobody has compared the total with anything."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.unrated-product",
+          "pattern": "find-the-omission",
+          "description": "A page crashes for the first product without ratings."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.one-payment-message",
+          "pattern": "what-gets-lost",
+          "description": "A catch-all block replaces each payment error with the same message."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.cafe-takings",
+          "pattern": "compare-two-failures",
+          "description": "One script crashes and another prints a believable wrong total."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.hundred-wrong-programs",
+          "pattern": "match-check-to-failure",
+          "description": "A developer picks a check from counts of three kinds of failure."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.agent-stops-early",
+          "pattern": "find-the-limit-of-a-signal",
+          "description": "An agent uses the absence of errors as its sign that a script is done."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.missing-exchange-rate",
+          "pattern": "judge-the-repair",
+          "description": "A repair replaces a crash with a zero that flows into invoices."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.twelve-booking-screens",
+          "pattern": "place-the-control",
+          "description": "Screens from an AI check their dates unevenly before they call one function."
+        },
+        {
+          "id": "ai_code_review.look-past-a-clean-run.every-line-rule",
+          "pattern": "find-the-limit-of-a-measure",
+          "description": "A rule that tests run every line lets missing input checks through."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Of 4,066 ChatGPT programs in 2023, 1,082 gave wrong output and 177 failed to compile or crashed"
+        },
+        {
+          "claimId": "ai_code_review-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies from 2023 to 2026: generated code often lacked input checks, and its error handling was often incomplete, wrong or a catch-all"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.match-expectations-to-task",
+      "category": "Generated Code Defects",
+      "action": "Predict how far to rely on an AI from the difficulty of the task and the project code it depends on",
+      "principle": "Success on small, separate or easy tasks doesn't carry over to hard tasks or to tasks that depend on the rest of a project",
+      "prerequisites": [
+        "Knows that a project's files use each other",
+        "Can compare two simple counts"
+      ],
+      "misconception": "An AI has one success rate that holds for every kind of task",
+      "limits": [
+        "The rates are from particular models and test sets and change with new models",
+        "A hard task can still succeed, so difficulty is a guide and not a verdict"
+      ],
+      "takeaway": "Try the AI on tasks like your own, and give the hard and connected ones the most checking",
+      "situations": [
+        {
+          "id": "ai_code_review.match-expectations-to-task.wedding-seating-planner",
+          "pattern": "does-the-score-transfer",
+          "description": "A developer has a good record on small jobs and moves on to a hard one."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.four-school-programs",
+          "pattern": "spot-the-hard-task",
+          "description": "Four short requests hide one hard task among three simple ones."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.two-teams-one-ai",
+          "pattern": "explain-the-difference",
+          "description": "Two teams get different acceptance counts from one AI because their tasks differ."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.eighty-out-of-hundred",
+          "pattern": "use-the-right-rate",
+          "description": "A trial score mixes easy and hard tasks, and the project has only hard ones."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.loan-and-cancellation",
+          "pattern": "explain-the-difference",
+          "description": "Two functions of equal length differ in how much project code they need."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.release-plan",
+          "pattern": "find-the-flaw",
+          "description": "A release plan ignores a trial in which most tasks came back wrong."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.fee-and-method",
+          "pattern": "match-check-to-failure",
+          "description": "Two generated classes have a logic fault and a missing method."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.whole-project-view",
+          "pattern": "weigh-one-cause",
+          "description": "The same tasks are tried with one file and with the whole project."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.classes-that-now-build",
+          "pattern": "what-is-still-unknown",
+          "description": "Classes that couldn't build now do, and nobody has tested them."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.reviewer-training-set",
+          "pattern": "does-the-sample-transfer",
+          "description": "Training on puzzle bugs prepares reviewers for the wrong mix of bugs."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.library-against-private-app",
+          "pattern": "find-the-hidden-advantage",
+          "description": "An AI does much better on public code than on equally hard private code."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.six-order-functions",
+          "pattern": "what-is-still-unknown",
+          "description": "Six separately tested functions fail when they're joined."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.three-late-books",
+          "pattern": "match-help-to-failure",
+          "description": "A rule that nobody wrote down is missing from a generated class."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.after-the-name-list",
+          "pattern": "find-the-next-limit",
+          "description": "One kind of failure is almost gone and another hasn't moved."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.six-linked-parts",
+          "pattern": "find-the-cause-over-time",
+          "description": "AI success falls as tasks touch more parts of a growing app."
+        },
+        {
+          "id": "ai_code_review.match-expectations-to-task.yearly-hundred-tasks",
+          "pattern": "pick-the-deciding-number",
+          "description": "A rising score is used to argue for merging without checks."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Copilot was accepted on 89.3 percent of easy and 43.4 percent of hard contest problems. These aren't project tasks"
+        },
+        {
+          "claimId": "ai_code_review-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four tools on 100 real Java methods in 2024 failed far more often when the task needed outside code"
+        },
+        {
+          "claimId": "ai_code_review-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Even leading models solved a minority of tasks from real repositories in studies from 2024 and 2026"
+        },
+        {
+          "claimId": "ai_code_review-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Of 500 failed classes in 2026, 56.2 percent had logic errors and 38.0 percent had dependency errors"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.measure-running-cost",
+      "category": "Generated Code Defects",
+      "action": "Choose the measurement that shows whether correct code is also fast and light enough",
+      "principle": "A right result says nothing about the time or memory spent on it, so speed and memory need a measurement of their own",
+      "prerequisites": [
+        "Knows that a program uses time and memory",
+        "Knows that a test compares a result"
+      ],
+      "misconception": "Code that passes its tests, or that an AI calls faster, will run well",
+      "limits": [
+        "Whether AI code is slower than human code depends on which humans you compare it with",
+        "Most of the evidence is from contest problems and a small number of Java projects"
+      ],
+      "takeaway": "Find where the time or memory goes, measure before and after, and keep only changes that help",
+      "situations": [
+        {
+          "id": "ai_code_review.measure-running-cost.two-sales-scripts",
+          "pattern": "explain-the-difference",
+          "description": "Two correct scripts from one AI need very different amounts of memory."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.slow-product-search",
+          "pattern": "what-did-the-test-miss",
+          "description": "A search passes tests on 10 products and is slow on 200,000."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.sixty-second-report",
+          "pattern": "work-out-the-effect",
+          "description": "An AI speeds up the small part of a slow report."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.photo-function-temperature",
+          "pattern": "compare-two-runs",
+          "description": "A higher temperature gives more right answers with a wider range of memory use."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.nightly-map-function",
+          "pattern": "fix-the-selection",
+          "description": "A script keeps the first passing version and gets uneven memory use."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.image-job-limit",
+          "pattern": "choose-under-a-limit",
+          "description": "Two AIs differ in best case and in spread, and the server has a hard limit."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.three-times-slower-slide",
+          "pattern": "choose-the-baseline",
+          "description": "A slide compares AI code with expert answers, not with the code it would replace."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.twelve-faster-loops",
+          "pattern": "find-the-missing-input",
+          "description": "An agent speeds up loops that weren't the slow part of a page."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.forty-merged-speedups",
+          "pattern": "fix-the-measure",
+          "description": "A project counts merged speed changes while the page stays slow."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.sixty-small-slowdowns",
+          "pattern": "stop-the-buildup",
+          "description": "A limit on each change lets the total time of a page grow."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.forty-store-timings",
+          "pattern": "write-the-rule",
+          "description": "Timings show that slow AI code is concentrated in one kind of function."
+        },
+        {
+          "id": "ai_code_review.measure-running-cost.thirty-monthly-rewrites",
+          "pattern": "write-the-rule",
+          "description": "An agent's rewrites are faster, unchanged or slower in a steady mix."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Correct code by many 2024-25 models often ran far slower than expert solutions to contest problems"
+        },
+        {
+          "claimId": "ai_code_review-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One study of 2025-26 models: correct solutions to one task differed widely in memory use, more so at a higher temperature"
+        },
+        {
+          "claimId": "ai_code_review-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On 65 performance tasks from Java projects in 2025, AI results were volatile and behind those of developers. A 2026 study found that merged agent fixes often didn't deliver"
+        },
+        {
+          "claimId": "ai_code_review-89",
+          "role": "limits",
+          "basis": "observed",
+          "note": "The studies disagree: slower than expert solutions, yet faster on average than typical human submissions"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.clear-out-leftovers",
+      "category": "Generated Code Defects",
+      "action": "Judge what leftovers, copies and tool warnings in generated code mean for the people who maintain it",
+      "principle": "Generated code has its own upkeep problems, such as unused code, debug lines and copies, and what nobody removes stays",
+      "prerequisites": [
+        "Knows that code changes after it's merged",
+        "Knows what a commit is"
+      ],
+      "misconception": "Code that works and scores well on the usual measures leaves nothing to clean up",
+      "limits": [
+        "A tool's warning isn't a confirmed failure",
+        "The two studies of defect profiles share authors"
+      ],
+      "takeaway": "Remove leftovers before merge, and check commits from every assistant",
+      "situations": [
+        {
+          "id": "ai_code_review.clear-out-leftovers.here-in-the-log",
+          "pattern": "identify-the-leftover",
+          "description": "A working cart writes meaningless debug lines to the server log."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.unused-weather-functions",
+          "pattern": "predict-the-cost",
+          "description": "A working script gains functions that nothing calls."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.three-tax-copies",
+          "pattern": "predict-the-cost",
+          "description": "A correct tax rule is copied into three pages."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.forty-issues",
+          "pattern": "what-does-it-count",
+          "description": "A tool lists 40 issues in AI code without running it."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.vanished-issues",
+          "pattern": "find-the-missing-fact",
+          "description": "A drop in open issues is credited to reviewers while features were also removed."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.high-quality-scores",
+          "pattern": "find-the-limit-of-a-measure",
+          "description": "A tool built around length and tangled logic misses leftovers in AI files."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.twenty-three-a-month",
+          "pattern": "project-over-time",
+          "description": "A steady monthly remainder of issues grows for two years."
+        },
+        {
+          "id": "ai_code_review.clear-out-leftovers.three-assistants",
+          "pattern": "fix-the-shared-cause",
+          "description": "Three assistants add issues at nearly the same rate."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two large studies from one group: AI code was simpler and more repetitive, with more unused parts and hardcoded debugging"
+        },
+        {
+          "claimId": "ai_code_review-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over 15 percent of commits from each of five assistants added a flagged issue, and 22.7 percent of the issues were still there in the latest version"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.judge-a-score-by-its-tests",
+      "category": "Verification & Tests",
+      "action": "Decide what a pass rate says by looking at the inputs and the code behind it",
+      "principle": "A passing test speaks for the cases it tries. A score on few tests, or on code the model has seen before, says little about other cases.",
+      "prerequisites": [
+        "Tests compare a result with an expected result",
+        "Models are trained on public code"
+      ],
+      "misconception": "Code that passes its tests is correct, and a high score on public exercises carries over to your own code",
+      "limits": [
+        "More tests lower the risk of a hidden fault and don't remove it",
+        "The size of the gap depends on the model and the tasks"
+      ],
+      "takeaway": "Try inputs unlike the ones that already passed, and try a tool on your own code before you trust its score",
+      "situations": [
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.split-the-bill",
+          "pattern": "pick-the-untried-case",
+          "description": "Three tests of a bill splitter all divide evenly, and the player picks an input of a new kind."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.shrink-and-restore",
+          "pattern": "find-the-general-rule",
+          "description": "Random texts go through a shrinking and a restoring function."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.roman-numerals-and-ferries",
+          "pattern": "explain-the-gap",
+          "description": "An AI tests a famous exercise well and private timetable code badly."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.payroll-trial",
+          "pattern": "choose-the-trial",
+          "description": "A public score of 92 must be checked for private payroll code."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.famous-project",
+          "pattern": "design-the-comparison",
+          "description": "A high score on a famous project may come from memory."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.forty-two-left",
+          "pattern": "find-the-second-gap",
+          "description": "The tests left after a clean-up are right but miss 12 of 20 planted faults."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.quarterly-ranking",
+          "pattern": "repair-the-measure",
+          "description": "A model ranking rests on three tests per task, and wrong answers pass."
+        },
+        {
+          "id": "ai_code_review.judge-a-score-by-its-tests.may-report",
+          "pattern": "explain-a-score-change",
+          "description": "A pass rate falls because the tests got stronger, with the same answers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "80 times more tests cut pass rates by up to 28.9 percent and reordered the ranking for 26 models in 2023. Benchmark tasks, not company projects"
+        },
+        {
+          "claimId": "ai_code_review-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On 3,909 real Python functions, tests from 12 models in 2025 were about 41 percent accurate, against 91.79 percent on a common benchmark. One study"
+        },
+        {
+          "claimId": "ai_code_review-39",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that passing code is correct was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.take-expected-results-from-outside",
+      "category": "Verification & Tests",
+      "action": "Take the expected results of a test from the requirement instead of from the code",
+      "principle": "A test can only disagree with the code when its expected result comes from somewhere else. A test written from faulty or outdated behavior protects that behavior.",
+      "prerequisites": [
+        "A test has an expected result",
+        "A requirement can change"
+      ],
+      "misconception": "Tests from an AI check the code independently, even when the code is all the AI had",
+      "limits": [
+        "Tests written from the code can still show later changes in behavior",
+        "The requirement itself can be wrong"
+      ],
+      "takeaway": "Ask where the expected result of each generated test came from",
+      "situations": [
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.free-delivery-limit",
+          "pattern": "predict-the-expected-result",
+          "description": "An AI writes a test from code that breaks the shop's delivery rule."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.dentist-booking-limit",
+          "pattern": "choose-the-source",
+          "description": "Tests should catch a wrong 24-hour limit in a dentist's booking app."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.library-late-fee",
+          "pattern": "infer-the-expected-value",
+          "description": "A new test fails after a library doubles its daily late fee."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.hotel-cancellation",
+          "pattern": "compare-two-versions",
+          "description": "Failing new tests pass on the version before a rule change."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.courier-second-model",
+          "pattern": "check-the-independence",
+          "description": "A second model tests code without seeing the price list."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.year-of-snapshots",
+          "pattern": "find-the-remaining-value",
+          "description": "A large test suite was copied from the code and never checked against needs."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.nightly-price-rollback",
+          "pattern": "repair-the-routine",
+          "description": "A nightly agent brings back old prices while all tests are green."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.four-pieces-one-check",
+          "pattern": "allocate-review-time",
+          "description": "Only one of four pieces of work can have its expected results checked."
+        },
+        {
+          "id": "ai_code_review.take-expected-results-from-outside.gym-fee-circle",
+          "pattern": "find-the-outside-source",
+          "description": "Code, handbook and tests all come from the same faulty code."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fault detection fell from 25 to 14 percent when tests followed faulty code in agentic workflows, and by 47 percent across 11 models in a second study, 2025-26"
+        },
+        {
+          "claimId": "ai_code_review-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over 99 percent of failing new tests for changed code passed on the original program, with eight models in 2026. One study"
+        },
+        {
+          "claimId": "ai_code_review-39",
+          "role": "background",
+          "basis": "observed",
+          "note": "Code and tests that share a fault pass together"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.repair-with-outside-feedback",
+      "category": "Verification & Tests",
+      "action": "Give a model feedback from outside itself when you want it to repair code",
+      "principle": "A model repairs code better when a test, a tool or an expert shows it the fault. The repair is then only as good as that feedback, and covers only what the feedback covers.",
+      "prerequisites": [
+        "An agent can run tests and read the output",
+        "A static analysis tool reads code without running it"
+      ],
+      "misconception": "A model that rereads its own code finds the mistakes it made",
+      "limits": [
+        "Wrong or unreliable feedback leads to wrong repairs",
+        "Logic errors stay harder to repair than names and syntax",
+        "Fewer analyzer warnings don't show that the results are right"
+      ],
+      "takeaway": "Spend effort on the signal in the loop before you add more rounds",
+      "situations": [
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.leap-year-check",
+          "pattern": "choose-the-next-message",
+          "description": "An AI keeps approving its wrong leap year code."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.forty-warnings",
+          "pattern": "choose-the-next-round",
+          "description": "One round of fixes removes most warnings and adds four new ones."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.invoice-last-step",
+          "pattern": "spot-the-outside-signal",
+          "description": "An AI can take one more step before it hands over an invoice script."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.four-checkout-faults",
+          "pattern": "rank-by-message",
+          "description": "Four faults give four messages, and one message says nothing about the cause."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.fifty-own-programs",
+          "pattern": "count-what-got-through",
+          "description": "An AI reviews 50 of its own programs, 20 of them faulty, and flags 4."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.address-reader",
+          "pattern": "name-the-missing-input",
+          "description": "An AI misses a fault in its own code and fixes it once a test shows it."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.car-park-fee",
+          "pattern": "follow-the-loop",
+          "description": "An agent must edit correct code until its own wrong test passes."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.split-the-work",
+          "pattern": "assign-the-jobs",
+          "description": "A trial shows that an AI repairs well and finds badly."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.grading-message",
+          "pattern": "find-what-is-missing",
+          "description": "A message gives the expected and the actual grade and nothing else."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.tidy-lending-program",
+          "pattern": "explain-two-measures",
+          "description": "Warnings fall from 80 to 9 while a late fee stays at zero."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.empty-test-folder",
+          "pattern": "value-the-signal",
+          "description": "An agent's loop is driven by a command that runs no tests."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.one-strong-call",
+          "pattern": "find-the-weak-step",
+          "description": "One paid call per failure can strengthen one step of a repair loop."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.trial-mix",
+          "pattern": "reweight-the-average",
+          "description": "A trial's failures are mostly easy ones that the project never sends to the agent."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.crash-then-totals",
+          "pattern": "read-two-rounds",
+          "description": "A quick spelling fix reveals eight wrong totals."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.thirty-five-comments",
+          "pattern": "separate-number-from-goal",
+          "description": "An agent reaches zero warnings by adding only comment lines."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.slow-report",
+          "pattern": "find-where-feedback-ends",
+          "description": "All tests pass while a report still takes 40 minutes."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.one-in-four",
+          "pattern": "design-the-comparison",
+          "description": "An agent takes a lucky pass of an unreliable test as proof of its fix."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.six-months-of-rereading",
+          "pattern": "count-both-directions",
+          "description": "Logs show how many changes a self-review step repaired and broke."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.falling-rejections",
+          "pattern": "read-two-trends",
+          "description": "Self-rejections fall while faults after release rise."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.four-hundred-stored-tests",
+          "pattern": "project-the-buildup",
+          "description": "Unchecked wrong tests pile up and steer every later repair."
+        },
+        {
+          "id": "ai_code_review.repair-with-outside-feedback.warnings-without-judgment",
+          "pattern": "find-the-lost-step",
+          "description": "An agent fixes all warnings, including the half that people used to skip."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A critical survey, GPT-3.5 and GPT-4 in 2023, and seven 2025 models that gained 4.9 to 30 points from execution errors"
+        },
+        {
+          "claimId": "ai_code_review-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Feedback from a stronger model or an expert gave gains with GPT-3.5 and GPT-4 in 2023, and self-generated tests biased repairs in a 2025 study of small Python tasks"
+        },
+        {
+          "claimId": "ai_code_review-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 45 percent of assertion failures were repaired, far below names and syntax. Seven 2025 models, one preprint"
+        },
+        {
+          "claimId": "ai_code_review-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Open models in 2024 did very poorly at finding errors in their own C code, yet fixed much of it from failing tests or analyzer reports"
+        },
+        {
+          "claimId": "ai_code_review-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4o readability violations fell from over 80 to 11 percent in ten rounds in 2025. Analyzer findings, not confirmed failures"
+        },
+        {
+          "claimId": "ai_code_review-40",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that self-review catches the mistakes was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.measure-what-tests-notice",
+      "category": "Verification & Tests",
+      "action": "Judge a test suite by the wrong behavior it notices",
+      "principle": "Coverage shows which lines ran. Planting faults shows whether a test notices a change, and it still takes today's code as the right answer.",
+      "prerequisites": [
+        "Tests run lines of code",
+        "Coverage is the share of lines that tests run"
+      ],
+      "misconception": "High coverage shows that the code is well tested",
+      "limits": [
+        "Some planted changes don't alter behavior, so no test can catch them",
+        "When the code is already faulty, planted-fault scores stop predicting whether the real bug is found"
+      ],
+      "takeaway": "Plant faults like the ones you fear, and hand the model the ones that no test caught",
+      "situations": [
+        {
+          "id": "ai_code_review.measure-what-tests-notice.silent-converter-test",
+          "pattern": "predict-the-test-result",
+          "description": "A test runs all lines of a wrong converter and compares nothing."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.cafe-stamp-card",
+          "pattern": "choose-the-hint",
+          "description": "A planted fault in a café's stamp card goes unnoticed by all tests."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.loyalty-points",
+          "pattern": "read-planted-faults",
+          "description": "Tests run every line and catch 6 of 50 planted faults."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.overcharged-invoices",
+          "pattern": "judge-the-claim",
+          "description": "Tests with high scores are used to dismiss customer complaints."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.museum-under-five",
+          "pattern": "find-the-difference",
+          "description": "A planted change moves a free entry limit by one year."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.box-plus-weight",
+          "pattern": "spot-the-impossible-target",
+          "description": "A planted change doesn't alter the result, so no test can fail."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.four-invoice-jobs",
+          "pattern": "match-score-to-job",
+          "description": "One planted-fault score is considered for four different jobs."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.warehouse-misses",
+          "pattern": "split-the-misses",
+          "description": "46 missed faults divide into lines that run and lines that don't."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.two-testers",
+          "pattern": "choose-the-trial",
+          "description": "Two test writers are compared on their ability to find existing bugs."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.time-zone-outages",
+          "pattern": "align-target-and-risk",
+          "description": "Planted faults are all in sums, while real outages come from time zones."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.eighty-percent-rule",
+          "pattern": "find-the-yardstick",
+          "description": "A rule on planted faults is met, and customer bugs stay level."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.ninety-percent-rule",
+          "pattern": "replace-the-rule",
+          "description": "A coverage rule is met all year while most bugs sit in covered lines."
+        },
+        {
+          "id": "ai_code_review.measure-what-tests-notice.trim-nine-hundred",
+          "pattern": "choose-the-removal-test",
+          "description": "A slow suite of 900 generated tests must shrink without losing protection."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 80 percent coverage against about 35 percent mutation score for several 2024-26 models"
+        },
+        {
+          "claimId": "ai_code_review-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Up to 28 percent more faulty snippets detected, and 73 percent of mutation-guided tests accepted by engineers at Meta in 2025"
+        },
+        {
+          "claimId": "ai_code_review-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A replication with many 2025-26 models found that the scores stop predicting real bug detection when the code may be buggy"
+        },
+        {
+          "claimId": "ai_code_review-68",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that high coverage shows good testing was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.filter-generated-tests",
+      "category": "Verification & Tests",
+      "action": "Filter generated tests with automatic checks, then judge what the survivors check",
+      "principle": "Many generated tests don't build, invent names or expect the wrong result. Cheap checks remove a lot of them, and a person still has to judge whether the rest check the right thing.",
+      "prerequisites": [
+        "Test code has to build before it runs",
+        "A test can pass on one run and fail on the next"
+      ],
+      "misconception": "A generated test that builds and passes is worth keeping",
+      "limits": [
+        "A filter that keeps only passing tests also drops tests that found a real bug",
+        "How many tests survive depends on the tool and the project"
+      ],
+      "takeaway": "Let the build do the first cut, and read the expected results yourself",
+      "situations": [
+        {
+          "id": "ai_code_review.filter-generated-tests.add-workdays",
+          "pattern": "trace-the-unknown-name",
+          "description": "Generated tests call a function that never existed in the library."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.jacket-discount",
+          "pattern": "find-the-wrong-side",
+          "description": "A generated test expects the wrong price for a discounted jacket."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.recipe-app-filter",
+          "pattern": "split-machine-and-person",
+          "description": "A script checks build, repeat runs and coverage of generated tests."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.order-helpers",
+          "pattern": "supply-the-missing-part",
+          "description": "An AI guesses helper functions that it was never shown."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.overnight-tests",
+          "pattern": "find-the-real-cost",
+          "description": "100 cheap generated tests shrink to 18 after a script and an hour of review."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.added-price-service",
+          "pattern": "trace-what-runs",
+          "description": "An agent makes invented tests compile by adding the invented class."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.museum-tram",
+          "pattern": "follow-one-item",
+          "description": "A correct test fails on faulty code and meets a filter for passing tests."
+        },
+        {
+          "id": "ai_code_review.filter-generated-tests.january-to-december",
+          "pattern": "explain-the-trend",
+          "description": "The share of generated tests that survive a filter falls as coverage grows."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Up to 86 percent of class-level suites failed to compile, and passing suites had wrong assertions, with GPT-3.5, GPT-4, Mistral 7B, Mixtral 8x7B and ChatGPT"
+        },
+        {
+          "claimId": "ai_code_review-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "75 percent built, 57 percent passed reliably, 25 percent raised coverage, and engineers accepted 73 percent of the survivors at Meta in 2024. One deployment"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.verify-against-a-sound-specification",
+      "category": "Verification & Tests",
+      "action": "Use proof tools where tests can't try every case, and check the specification they prove against",
+      "principle": "A proof can cover every case, including those that tests miss. It only shows that the code meets the written rule, so a wrong or partial rule gives an empty result.",
+      "prerequisites": [
+        "A specification is a precise statement of what code must do",
+        "Tests try a limited number of cases"
+      ],
+      "misconception": "Code that passes its tests, or that has been proved, does what people need",
+      "limits": [
+        "The evidence comes from few models and task sets",
+        "A proof says nothing about behavior the specification leaves out"
+      ],
+      "takeaway": "Have someone who knows the requirement check the specification before you trust the proof",
+      "situations": [
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.theatre-seats",
+          "pattern": "match-evidence-to-claim",
+          "description": "A seat must never be given away twice, in any order of bookings."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.double-refund",
+          "pattern": "weigh-conflicting-evidence",
+          "description": "45 tests pass, and a tool shows a case that breaks the refund rule."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.empty-sorted-list",
+          "pattern": "find-the-gap-in-the-rule",
+          "description": "A useless sorting function satisfies a partial rule."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.shared-total",
+          "pattern": "explain-the-miss",
+          "description": "A lost addition appears only in one rare timing of many workers."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.thirty-working-days",
+          "pattern": "trace-what-was-proved",
+          "description": "An agent misreads a returns rule and proves its code against the misreading."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.four-hundred-hours",
+          "pattern": "allocate-a-costly-check",
+          "description": "A slow proof tool can cover 400 of 500 patches."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.loose-wallet",
+          "pattern": "test-the-rule",
+          "description": "A specification may accept faulty wallet code."
+        },
+        {
+          "id": "ai_code_review.verify-against-a-sound-specification.verified-label",
+          "pattern": "strengthen-the-weak-step",
+          "description": "A label rests on proofs against specifications that agents write."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Formal verification refuted about a quarter of test-passing agent patches with Claude Opus 4.8 in 2026, and caught errors in generated GPU kernels in 2025"
+        },
+        {
+          "claimId": "ai_code_review-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A correct specification lifted resolution from 85 to 95 percent, while an agent's own gave no gain and 56 percent passed audit. One 2026 study"
+        },
+        {
+          "claimId": "ai_code_review-39",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that passing code is correct was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.accepting-is-not-reading",
+      "category": "Human Review",
+      "action": "Check whether a person has read AI-written code instead of inferring it from the fact that it was accepted",
+      "principle": "Accepting code and reading it are two separate acts, and only the second one can find a mistake",
+      "prerequisites": [
+        "What an inline code suggestion is"
+      ],
+      "misconception": "A developer who accepted a suggestion must have read it first",
+      "limits": [
+        "Eye tracking shows where people looked, not whether they understood",
+        "The studies had 21 and 33 participants"
+      ],
+      "takeaway": "Plan the reading of AI-written code as its own step, and don't count accepted suggestions as reviewed ones",
+      "situations": [
+        {
+          "id": "ai_code_review.accepting-is-not-reading.accepted-count-in-report",
+          "pattern": "name-what-a-count-measures",
+          "description": "A manager treats the number of accepted AI suggestions as the number of reviews."
+        },
+        {
+          "id": "ai_code_review.accepting-is-not-reading.half-written-invoice-script",
+          "pattern": "choose-where-to-look",
+          "description": "One half of a script was reread while writing, and the other was accepted with one key."
+        },
+        {
+          "id": "ai_code_review.accepting-is-not-reading.warning-inside-suggestion",
+          "pattern": "choose-the-fix",
+          "description": "Warnings are written inside suggestions that developers accept without seeing them."
+        },
+        {
+          "id": "ai_code_review.accepting-is-not-reading.two-reader-rule",
+          "pattern": "check-an-old-assumption",
+          "description": "A review rule assumes that authors know every line because they typed it."
+        },
+        {
+          "id": "ai_code_review.accepting-is-not-reading.agency-forty-to-eighty",
+          "pattern": "predict-over-time",
+          "description": "An upgrade doubles the suggestions and the acceptances, but not the looking."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Less visual attention for model code and about half of inline suggestions never looked at, in two small eye tracking studies"
+        },
+        {
+          "claimId": "ai_code_review-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that developers read AI code carefully first, which the eye tracking contradicts"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.judge-against-something-outside",
+      "category": "Human Review",
+      "action": "Judge AI-written code against a rule, an example or a prediction instead of a feeling of confidence",
+      "principle": "Feeling sure, or finding nothing wrong, says little when the code is hard to follow or the reader lacks the knowledge to judge it",
+      "prerequisites": [
+        "What a test checks"
+      ],
+      "misconception": "A reviewer who feels sure, or who found no mistake, has shown that the code is right",
+      "limits": [
+        "The confidence result is about test assertions and Python programmers",
+        "The beginner results are about students, not professional reviewers",
+        "The complexity result comes from one experiment"
+      ],
+      "takeaway": "Compare the code with the written rule or a case worked out by hand, and simplify what you can't follow",
+      "situations": [
+        {
+          "id": "ai_code_review.judge-against-something-outside.two-ticket-price-checks",
+          "pattern": "choose-the-evidence",
+          "description": "A developer feels equally sure about a right and a wrong test check for ticket prices."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.beginner-quiz-score",
+          "pattern": "choose-the-evidence",
+          "description": "A beginner says that he understands an AI-written scoring function."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.price-line-or-delivery-rule",
+          "pattern": "predict-the-miss",
+          "description": "Two wrong fixes get the same review time, but one sits in much more complex code."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.hotel-discount-by-hand",
+          "pattern": "choose-the-next-step",
+          "description": "A reviewer can't follow a complex discount rule that no test covers."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.tax-rewrite-no-mistake",
+          "pattern": "weigh-a-missing-finding",
+          "description": "A reviewer finds nothing wrong in code that they can't explain."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.intern-checks-booking-code",
+          "pattern": "find-the-hidden-assumption",
+          "description": "A manager gives a beginner the job of checking AI code because writing is too hard."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.one-extra-store-reviewer",
+          "pattern": "choose-where-to-look",
+          "description": "One extra reviewer is available for four changes of different size and difficulty."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.dan-168-of-200",
+          "pattern": "read-the-numbers",
+          "description": "A good overall score hides a low score on the wrong test checks."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.zero-dollar-parcel",
+          "pattern": "find-the-real-gap",
+          "description": "A beginner notices a wrong result but trusts the AI over the price list."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.ada-and-ben",
+          "pattern": "match-skill-to-job",
+          "description": "Two beginners have equal results but very different understanding of their code."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.tangled-insurance-prices",
+          "pattern": "find-the-system-cause",
+          "description": "Reviewers miss more wrong suggestions as the code becomes more complex."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.loan-checks-sure-unsure",
+          "pattern": "replace-a-useless-signal",
+          "description": "A review process sends work to a second person based on a feeling that doesn't sort."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.late-fee-five-days",
+          "pattern": "find-the-flaw-in-an-argument",
+          "description": "An old approval is used as proof that a test is right and a later change is wrong."
+        },
+        {
+          "id": "ai_code_review.judge-against-something-outside.billing-beginners-two-years",
+          "pattern": "find-the-hidden-assumption",
+          "description": "Beginners who approve code they can't explain are meant to become the senior reviewers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "49 against 74 percent accuracy on wrong and right assertions with the same confidence, 86 Python programmers"
+        },
+        {
+          "claimId": "ai_code_review-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More complex code raised acceptance of incorrect revisions, 385 participants, no result by experience"
+        },
+        {
+          "claimId": "ai_code_review-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "32 CS1 students understood the generated code on 32.5 percent of tasks, students only"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.a-label-is-not-a-check",
+      "category": "Human Review",
+      "action": "Separate what an AI label tells a reviewer from what a check of the code tells them",
+      "principle": "A label says where code came from, so it can help you trace code, but it can't show whether the code is right",
+      "prerequisites": [
+        "What a code review is"
+      ],
+      "misconception": "Reviewers catch more mistakes once they know that an AI wrote the code",
+      "limits": [
+        "Results differ by what was measured: one 2024 study found that awareness raised search and performance",
+        "The acceptance result comes from one experiment"
+      ],
+      "takeaway": "Pair the label with concrete checks, and apply those checks to code from people too",
+      "situations": [
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.unknown-author-of-calendar-code",
+          "pattern": "choose-the-evidence",
+          "description": "A maintainer wants to know if a tidy contribution was written by an AI."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.two-groups-planted-bugs",
+          "pattern": "read-the-numbers",
+          "description": "Two groups review the same file, and only one is told that an AI wrote it."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.gym-fee-tag",
+          "pattern": "name-what-a-sign-means",
+          "description": "An app tags every AI fix before anybody has looked at the code."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.news-app-rejections",
+          "pattern": "find-the-other-explanation",
+          "description": "Labeled fixes get rejected twice as often, and twice as many of them are broken."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.mina-removes-label",
+          "pattern": "weigh-gain-and-cost",
+          "description": "A developer hides that an AI wrote her fixes because she fears rejection."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.bank-optional-label",
+          "pattern": "find-the-hidden-assumption",
+          "description": "A manager counts optional labels and trusts reviewers to notice the rest."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.payroll-label-tiring",
+          "pattern": "choose-the-fix",
+          "description": "A label makes reviewers spend more time on the same steps."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.hospital-label-rule",
+          "pattern": "find-what-a-rule-buys",
+          "description": "After an outage, a hospital's only new measure is a label on AI fixes."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.label-on-ninety-two",
+          "pattern": "repair-a-worn-out-signal",
+          "description": "A label that once marked a few changes now marks almost all of them."
+        },
+        {
+          "id": "ai_code_review.a-label-is-not-a-check.second-reviewer-for-ai-only",
+          "pattern": "find-what-a-rule-misses",
+          "description": "A plan adds a check only for AI fixes, although reviewers miss as much in both groups."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The label did not change how often suggested revisions were accepted, one experiment with 385 participants"
+        },
+        {
+          "claimId": "ai_code_review-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Unlabeled AI code often goes unrecognized, and a label raised attention and workload but not thoroughness"
+        },
+        {
+          "claimId": "ai_code_review-42",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Contested: the outcome that is measured decides whether a label makes reviewers look harder"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.check-the-description",
+      "category": "Human Review",
+      "action": "Compare what a pull request description says with the code and with the original request",
+      "principle": "A description is a claim about the code, and it can be convincing, complete or tidy without being true",
+      "prerequisites": [
+        "What a pull request description is"
+      ],
+      "misconception": "The agent knows what it did, so its description can stand in for the code",
+      "limits": [
+        "Strong mismatches were rare, at 1.7 percent of agent pull requests",
+        "The link between description style and merging is an association"
+      ],
+      "takeaway": "Match each claim with code, look for code that no claim mentions, and compare both with the request",
+      "situations": [
+        {
+          "id": "ai_code_review.check-the-description.empty-cart-test-claim",
+          "pattern": "choose-the-evidence",
+          "description": "A description says that a test was added, and all checks are green."
+        },
+        {
+          "id": "ai_code_review.check-the-description.missing-login-limit",
+          "pattern": "explain-a-green-result",
+          "description": "A promised login limit is missing, but every test passes."
+        },
+        {
+          "id": "ai_code_review.check-the-description.search-page-first-line",
+          "pattern": "choose-the-wording",
+          "description": "A pull request waits because its description gives reviewers no place to start."
+        },
+        {
+          "id": "ai_code_review.check-the-description.structured-map-descriptions",
+          "pattern": "design-a-fair-comparison",
+          "description": "Structured descriptions merge more often, but they mostly come with small fixes."
+        },
+        {
+          "id": "ai_code_review.check-the-description.payroll-five-claims",
+          "pattern": "find-the-blind-spot",
+          "description": "A reviewer confirms every claim in a description and then stops."
+        },
+        {
+          "id": "ai_code_review.check-the-description.sales-page-export-button",
+          "pattern": "choose-the-comparison",
+          "description": "A tool rewrites a description so that it matches code with a missing feature."
+        },
+        {
+          "id": "ai_code_review.check-the-description.tuned-descriptions",
+          "pattern": "find-what-improved",
+          "description": "Tuning only the descriptions raises merges, and also the merges that get undone."
+        },
+        {
+          "id": "ai_code_review.check-the-description.how-i-tested-this",
+          "pattern": "repair-a-worn-out-signal",
+          "description": "A testing section is always filled in, and some of the tests never ran."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Some descriptions claim changes that aren't in the code, and those pull requests were accepted far less often, one study of five 2025 agents"
+        },
+        {
+          "claimId": "ai_code_review-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Description style is associated with engagement, response time and merging, an association only"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.easy-approval-is-not-quality",
+      "category": "Human Review",
+      "action": "Test whether approvals follow the quality of agent code instead of its tidy look, its speed or the reviewer's habit",
+      "principle": "Approval can become easier while the code stays the same, so a fast or friendly approval isn't a sign of quality",
+      "prerequisites": [
+        "How pull requests get approved and merged"
+      ],
+      "misconception": "Tidy code that experienced reviewers approve quickly needs less checking",
+      "limits": [
+        "The habit result comes from one preprint that followed 400 reviewers",
+        "The studies cover 2025 agents on public projects and show links, not causes"
+      ],
+      "takeaway": "Look for repeated code outside the change, involve the people who know the code, and measure missed faults",
+      "situations": [
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.nora-january-june",
+          "pattern": "read-the-numbers",
+          "description": "One reviewer approves more agent changes, and more faulty ones, although the agent's work is the same."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.tom-payment-merge",
+          "pattern": "find-who-checked",
+          "description": "A developer who is new to the payment code merges his own AI-written change in minutes."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.second-date-formatter",
+          "pattern": "find-the-blind-spot",
+          "description": "A reviewer reads only the added lines of a new helper function."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.recipe-site-fresh-eyes",
+          "pattern": "compare-two-reviewers",
+          "description": "A new colleague finds faults in work that experienced reviewers approved."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.chat-app-merge-times",
+          "pattern": "find-the-other-explanation",
+          "description": "AI changes merge faster, and most of them have no review on record."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.tidy-hotel-change",
+          "pattern": "accept-or-reject-a-shortcut",
+          "description": "A colleague wants to skip the search for repeated code because the change looks tidy."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.museum-warm-comments",
+          "pattern": "compare-two-rates",
+          "description": "Warm and critical reviews turn out to have the same share of repeated code."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.video-library-owners",
+          "pattern": "choose-the-rule",
+          "description": "Newcomers change folders they don't know, and the owner is asked only on request."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.approvals-agent-and-people",
+          "pattern": "rule-out-an-explanation",
+          "description": "Approval rises for an agent and falls for people, with the same reviewers."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.holiday-dates-two-copies",
+          "pattern": "predict-over-time",
+          "description": "A fix goes into one of two copies of the same function."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.twelve-comments-each-month",
+          "pattern": "fix-the-source",
+          "description": "Reviewers repeat the same comment every month to an agent without memory."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.eighteen-months-five-reviewers",
+          "pattern": "design-a-measurement",
+          "description": "A lead wants to tell sharper judgment from habit in a stable review team."
+        },
+        {
+          "id": "ai_code_review.easy-approval-is-not-quality.bookstore-search-module",
+          "pattern": "predict-over-time",
+          "description": "Hundreds of changes from outsiders go into a module, and its owners see few of them."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More redundancy and missed reuse in agent pull requests, with more neutral or positive reactions, one mining study"
+        },
+        {
+          "claimId": "ai_code_review-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Repeat reviewers approved more and commented less while pull requests did not get smaller, one preprint"
+        },
+        {
+          "claimId": "ai_code_review-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Faster merges with less feedback, and about 80 percent of non-owner pull requests merged without explicit review"
+        },
+        {
+          "claimId": "ai_code_review-78",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that tidy AI code needs less review"
+        },
+        {
+          "claimId": "ai_code_review-79",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that trust becomes calibrated with experience"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.what-people-add-to-review",
+      "category": "Human Review",
+      "action": "Identify what is lost when no person takes part in a review or answers for a change",
+      "principle": "Review also passes on knowledge, gives reasons and makes someone responsible, and a count of comments or bugs doesn't show that",
+      "prerequisites": [
+        "What an AI reviewer is"
+      ],
+      "misconception": "Review only finds mistakes, so a tool that finds mistakes can replace it",
+      "limits": [
+        "The accountability result is what practitioners said, not what they were seen to do",
+        "The review results come from public projects and 2025 agents"
+      ],
+      "takeaway": "Name a person who answers for each change, and keep people in the reviews where knowledge and reasons are exchanged",
+      "situations": [
+        {
+          "id": "ai_code_review.what-people-add-to-review.music-player-closed",
+          "pattern": "decide-what-is-known",
+          "description": "A pull request from an agent is closed with no comment at all."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.cancelled-bakery-orders",
+          "pattern": "compare-two-reviewers",
+          "description": "An AI comments on code, and a teammate asks about the reason for a rule."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.timetable-without-owner",
+          "pattern": "find-the-missing-part",
+          "description": "Agents write, approve and merge a change with no person involved."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.fifteen-or-six-comments",
+          "pattern": "read-the-numbers",
+          "description": "One pull request has many comments from tools, and another has a few from people."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.ninety-silent-rejections",
+          "pattern": "find-the-missing-data",
+          "description": "Ten of 100 rejected pull requests have a comment, and most of those mention tests."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.empty-file-twice",
+          "pattern": "compare-two-comments",
+          "description": "The same fault is reported with thanks to a colleague and without thanks to an agent."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.sam-ticket-prices",
+          "pattern": "choose-the-next-step",
+          "description": "An author can't give a reason for a choice that his agent made."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.weather-app-second-try",
+          "pattern": "explain-a-repeat",
+          "description": "An agent repeats a rejected change after a silent closing."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.bank-only-author-knows",
+          "pattern": "find-the-missing-part",
+          "description": "After reviews move to an AI, only the author of a feature can repair it."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.queue-with-224-rounds",
+          "pattern": "predict-over-time",
+          "description": "The number of pull requests stays the same, but each needs more rounds of comments."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.festival-question-buried",
+          "pattern": "choose-the-fix",
+          "description": "A person's basic question about a feature gets lost among comments from tools."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.ines-login-repair",
+          "pattern": "choose-the-fix",
+          "description": "An agent does far more than it was asked, and the author understands only the requested part."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.games-project-script",
+          "pattern": "name-what-a-count-measures",
+          "description": "A script closes most of the pull requests that a report counts as turned down."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.old-phone-promise",
+          "pattern": "find-who-can-know",
+          "description": "A promise from a meeting is broken by a change, and it appears nowhere in the code."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.bugs-per-hour",
+          "pattern": "find-what-a-metric-misses",
+          "description": "A director compares people with an AI reviewer by bugs per hour."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.map-library-newcomers",
+          "pattern": "choose-the-measure",
+          "description": "An open source project fears losing future maintainers as agents take small tasks."
+        },
+        {
+          "id": "ai_code_review.what-people-add-to-review.shipping-untried-changes",
+          "pattern": "explain-a-side-effect",
+          "description": "After an AI replaces colleagues as reviewers, authors take less care."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People gave feedback on understanding, testing and knowledge transfer that AI reviewers didn't, and needed 11.8 percent more rounds on AI code"
+        },
+        {
+          "claimId": "ai_code_review-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Practitioners judge AI changes by whether a person stays accountable, self-report"
+        },
+        {
+          "claimId": "ai_code_review-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reviews of agent pull requests are more analytic, less social and have proportionally more bot comments, one study"
+        },
+        {
+          "claimId": "ai_code_review-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "84.2 percent of rejected agent pull requests had no inline reviewer feedback in one study"
+        },
+        {
+          "claimId": "ai_code_review-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The industry claim that review agents can handle most pull requests alone"
+        },
+        {
+          "claimId": "ai_code_review-80",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that maintainers reject pull requests because an AI wrote them"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.explanation-is-not-a-check",
+      "category": "Trust & Acceptance",
+      "action": "Separate what an AI says about its code from evidence of what the code does",
+      "principle": "A summary, comment or explanation tells you what the code seems meant to do. It can win trust and steer attention without making anyone's judgment more accurate.",
+      "prerequisites": [
+        "What a code summary and a code comment are",
+        "That code can run and still do the wrong thing"
+      ],
+      "misconception": "A clear explanation of generated code shows that the code is right",
+      "limits": [
+        "The studies are small and most cover one kind of task",
+        "Newer models miss fewer behavior changes in summaries",
+        "A correct summary can still help someone find their way in the code"
+      ],
+      "takeaway": "Treat every sentence the AI writes about its code as a claim, and check it against the code or a run.",
+      "situations": [
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.phone-check-two-versions",
+          "pattern": "same-code-two-wrappers",
+          "description": "Two developers get identical code, once with comments and once without."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.email-one-day-after",
+          "pattern": "primed-reading",
+          "description": "A reviewer reads a wrong summary before reading code whose bug contradicts it."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.bill-split-explained",
+          "pattern": "name-the-evidence",
+          "description": "An AI explains why its untested function works, and the developer has to say what that proves."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.discount-over-fifty",
+          "pattern": "trace-the-source",
+          "description": "A summary repeats the number in a function's name instead of the one in its condition."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.empty-cart-comment",
+          "pattern": "decide-how-to-use",
+          "description": "An untested suggestion carries a comment that promises safe handling of an edge case."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.lea-and-jon",
+          "pattern": "predict-two-outcomes",
+          "description": "One reviewer gets a confident wrong explanation and the other gets only the code."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.refund-after-a-day",
+          "pattern": "name-what-was-compared",
+          "description": "A reviewer compares an AI's summary with the ticket and approves code that skips some refunds."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.summary-above-large-changes",
+          "pattern": "weigh-gain-and-harm",
+          "description": "A trial compares bug finding with no summary, a right one and a wrong one."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.trust-score-rises",
+          "pattern": "find-what-moved",
+          "description": "Full explanations raise a trust rating while agreement and error spotting stay the same."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.seniors-only-comments",
+          "pattern": "compare-two-differences",
+          "description": "A trial measures how comments change the lines kept by seniors and juniors."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.refactored-stock-count",
+          "pattern": "limit-of-a-comparison",
+          "description": "A developer compares AI summaries of code before and after a refactoring."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.billing-summaries",
+          "pattern": "errors-in-the-wrong-place",
+          "description": "Summaries that are right 95 percent of the time fail exactly on the functions with bugs."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.hospital-rota-reviewers",
+          "pattern": "make-checks-independent",
+          "description": "Two reviewers read the same AI summary first and miss the same bugs."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.explanation-pilot",
+          "pattern": "design-the-measurement",
+          "description": "A company decides on an explanation feature after a pilot in which reviewers say it helps."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.comments-for-maintainers",
+          "pattern": "satisfy-two-needs",
+          "description": "Comments sway reviewers today and help maintainers for years."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.payment-retry-docs",
+          "pattern": "error-spreads-downstream",
+          "description": "New work is planned from AI-written docs that describe retries the code doesn't do."
+        },
+        {
+          "id": "ai_code_review.explanation-is-not-a-check.explained-skips-review",
+          "pattern": "rule-replaces-a-check",
+          "description": "A policy lets explained AI changes skip review, and soon nearly all changes are explained."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Explanations gave no overall accuracy benefit and poor ones raised confidence while lowering accuracy. Small studies on assertions and AI reviews."
+        },
+        {
+          "claimId": "ai_code_review-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Summaries follow apparent intent and miss behavior changes. The gap depends on the model and narrows with newer ones."
+        },
+        {
+          "claimId": "ai_code_review-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A wrong summary worsened bug detection for 47 participants. One study."
+        },
+        {
+          "claimId": "ai_code_review-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Comments raised how much code 173 programmers adopted, whatever their expertise. Small JavaScript tasks, one study."
+        },
+        {
+          "claimId": "ai_code_review-43",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an explanation helps a reviewer judge correctness, contradicted by the studies found."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.acceptance-is-not-quality",
+      "category": "Trust & Acceptance",
+      "action": "Read an acceptance rate as a record of what people inserted, and measure quality some other way",
+      "principle": "People accept code because of who they are, what they are doing and how well it seems to fit. Correctness is a separate question, and a system tuned for acceptance drifts toward whatever gets a yes.",
+      "prerequisites": [
+        "What it means to accept a code suggestion",
+        "What a bug fix after a merge is"
+      ],
+      "misconception": "A high acceptance rate shows that the suggestions are good",
+      "limits": [
+        "Acceptance still tells you how a tool is used",
+        "The evidence comes mostly from code completion tools, not agents"
+      ],
+      "takeaway": "Pair any acceptance number with one that looks at the code afterwards.",
+      "situations": [
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.seventy-tabs",
+          "pattern": "what-a-count-holds",
+          "description": "A tool counts presses of Tab on an untested checkout page."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.guess-before-code",
+          "pattern": "what-a-signal-holds",
+          "description": "A tool predicts an accept from behavior alone before any code is written."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.rosa-revises",
+          "pattern": "find-the-hidden-assumption",
+          "description": "A developer accepts 20 suggestions and changes or deletes 11 after running them."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.filter-by-history",
+          "pattern": "trace-a-rise",
+          "description": "A filter that only sees behavior halves the suggestions shown while the number accepted barely moves."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.leap-year-vote",
+          "pattern": "can-this-signal-work",
+          "description": "Most developers pick a familiar-looking function with a bug over a correct one with odd names."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.ana-and-ben-swap",
+          "pattern": "swap-to-separate-causes",
+          "description": "Two developers swap projects and their acceptance rates move with them."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.monthly-retraining",
+          "pattern": "follow-the-reward",
+          "description": "An AI is retrained on acceptance alone while later bug fixes rise."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.mia-sees-nothing",
+          "pattern": "system-outlives-its-data",
+          "description": "A filter trained on old habits keeps hiding suggestions after the AI has improved."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.vanishing-functions",
+          "pattern": "selection-by-score",
+          "description": "A tool that ranks by chance of acceptance ends up showing only trivial completions."
+        },
+        {
+          "id": "ai_code_review.acceptance-is-not-quality.number-for-the-board",
+          "pattern": "choose-the-metric",
+          "description": "A board wants an early sign that AI code is getting worse and sees only a steady acceptance rate."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Using acceptance as the reward lowered suggestion quality, and integration followed fit with the context. Copilot data from 2023 and ChatGPT snippets."
+        },
+        {
+          "claimId": "ai_code_review-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers revise accepted code and keep about half. Small survey and observation."
+        },
+        {
+          "claimId": "ai_code_review-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A filter that never saw the code nearly doubled acceptance. Completion models from 2025 and 2026."
+        },
+        {
+          "claimId": "ai_code_review-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that high acceptance means good suggestions, contradicted by the studies found."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.suggestions-cost-attention",
+      "category": "Trust & Acceptance",
+      "action": "Count the attention that suggestions take, including the ones nobody keeps",
+      "principle": "Every suggestion a developer looks at has to be judged, most get thrown away, and the moment one arrives decides whether it gets a fair look at all.",
+      "prerequisites": [
+        "What inline code suggestions are",
+        "What a commit is"
+      ],
+      "misconception": "A rejected or badly timed suggestion costs nothing",
+      "limits": [
+        "The share that is discarded differs by tool and developer",
+        "Good timing changes engagement, not whether the code is right"
+      ],
+      "takeaway": "Judge a suggestion tool by its rejected suggestions and its timing too, not only by the code that stayed.",
+      "situations": [
+        {
+          "id": "ai_code_review.suggestions-cost-attention.first-morning-with-suggestions",
+          "pattern": "read-a-low-count",
+          "description": "A developer keeps a small share of suggestions on the first morning with a correctly installed tool."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.slide-with-shown-lines",
+          "pattern": "wrong-thing-counted",
+          "description": "A manager reports the lines a tool displayed as lines added to the app."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.offer-of-tests",
+          "pattern": "choose-the-moment",
+          "description": "The same offer can appear in the middle of a line or after a finished piece of work."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.travel-site-fixes",
+          "pattern": "isolate-the-difference",
+          "description": "The same offers are opened far more often after a commit than during typing."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.keep-five-of-ten",
+          "pattern": "follow-a-target",
+          "description": "A lead sets a minimum share of kept suggestions for a developer who rejects unsuitable ones."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.nadia-net-time",
+          "pattern": "complete-the-sum",
+          "description": "A dashboard counts typing saved and leaves out the time spent on reading suggestions."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.wait-for-commit",
+          "pattern": "separate-two-measures",
+          "description": "Better timing raises the number of opened fixes while the share that fails stays the same."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.ten-second-pause",
+          "pattern": "question-the-signal",
+          "description": "An assistant treats a pause in typing as a break and gets dismissed."
+        },
+        {
+          "id": "ai_code_review.suggestions-cost-attention.game-studio-comparison",
+          "pattern": "what-survives-selection",
+          "description": "A comparison of two tools looks only at the AI code that reached the main branch."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over 75 percent of the suggestions developers looked at were discarded. Eye tracking on 33 developers with one tool."
+        },
+        {
+          "claimId": "ai_code_review-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Offers at workflow boundaries drew more engagement than offers in the middle of a task. 15 developers, plus 2023 Copilot data on hiding suggestions."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.cheap-checks-set-reliance",
+      "category": "Trust & Acceptance",
+      "action": "Make the AI's answer cheaper to check, and point the reviewer at the places that need work",
+      "principle": "People rely on an AI too much, or too little, when checking it is expensive. Help that lowers the cost of a check improves judgment, and help that does not is decoration.",
+      "prerequisites": [
+        "What running code on sample data shows",
+        "That an AI picks words by how likely they are"
+      ],
+      "misconception": "People check less because they are careless, so reminders, scores or more text will fix it",
+      "limits": [
+        "A cheap run only helps when you know what the result should be",
+        "The strongest cost studies used mazes and a simulated AI, not code"
+      ],
+      "takeaway": "When people stop checking, look at what a check costs before you write another rule.",
+      "situations": [
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.uncolored-price-calculation",
+          "pattern": "interpret-an-indicator",
+          "description": "An editor colors low-confidence words and leaves a price calculation uncolored."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.line-or-old-files",
+          "pattern": "choose-between-two",
+          "description": "One AI answer takes a moment to check and the other takes an hour."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.dates-on-screen",
+          "pattern": "compare-two-aids",
+          "description": "One editor shows values from a real run and the other shows an explanation."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.tom-rejects-all",
+          "pattern": "match-aid-to-mistake",
+          "description": "A distrustful developer throws away AI functions that mostly worked."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.mail-server-address",
+          "pattern": "choose-what-to-point-at",
+          "description": "The AI was unsure about a harmless name and certain about an address that has to change."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.what-is-a-duplicate",
+          "pattern": "interpret-a-disagreement",
+          "description": "An AI asks its user to confirm a test before it shows code, and the user rejects it."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.time-zone-claim",
+          "pattern": "pick-the-cheapest-check",
+          "description": "An AI names the cause of a bug and the developer wants a cheap way to verify it."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.label-fix-and-pricing",
+          "pattern": "same-aid-different-size",
+          "description": "The same kind of note is cheap to verify on a tiny change and as slow as a full review on a large one."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.import-tax-amount",
+          "pattern": "missing-ingredient",
+          "description": "A developer sees a real result from AI code in a subject whose rules they don't know."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.ten-percent-colored",
+          "pattern": "compare-with-chance",
+          "description": "Colored low-confidence words catch the same share of mistakes as random coloring would."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.accepters-and-rejecters",
+          "pattern": "one-change-both-directions",
+          "description": "A team with two overtrusting and two undertrusting members can make one change."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.fifty-minute-tests",
+          "pattern": "find-the-changed-cost",
+          "description": "Reviewers stop running tests as changes grow and the test run gets fifty times longer."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.new-version-less-color",
+          "pattern": "indicator-shifts-with-upgrade",
+          "description": "A new AI version doubts fewer words while the share of changes with bugs stays the same."
+        },
+        {
+          "id": "ai_code_review.cheap-checks-set-reliance.pages-and-stock-job",
+          "pattern": "uneven-escape-rate",
+          "description": "The AI makes as many mistakes in two areas, but more get through where a trial run takes a day."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Live values and clarifying tests reduced over-reliance and under-reliance. 17 and 15 participants with 2023 models."
+        },
+        {
+          "claimId": "ai_code_review-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Overreliance fell when checking got cheaper and rose with difficulty. Maze tasks, 731 participants, one paper."
+        },
+        {
+          "claimId": "ai_code_review-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Highlighting likely edits sped up work, highlighting low-probability tokens did not. 30 programmers, one study."
+        },
+        {
+          "claimId": "ai_code_review-75",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the model's own token probabilities show where the code is wrong, contradicted by the study found."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.set-up-independent-judgment",
+      "category": "Trust & Acceptance",
+      "action": "Set up a review so that people form their own view and can disagree cheaply",
+      "principle": "Whether people catch an AI's mistakes depends on what they expect, when they see its answer and what disagreeing costs them. General doubt is not the same as good judgment.",
+      "prerequisites": [
+        "What a review verdict is",
+        "The difference between rejecting wrong code and rejecting right code"
+      ],
+      "misconception": "Warnings, stricter forms or keen volunteers make people better at judging AI output",
+      "limits": [
+        "Most of the studies used tasks other than code",
+        "The link between slow acceptance and engagement is only an association"
+      ],
+      "takeaway": "Have reviewers commit to a view first, make flagging a mistake easy, and count good code that gets rejected as well.",
+      "situations": [
+        {
+          "id": "ai_code_review.set-up-independent-judgment.two-python-beginners",
+          "pattern": "compare-two-people",
+          "description": "Two beginners accept suggestions at different speeds and then answer questions about their code."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.ivan-and-dana",
+          "pattern": "compare-two-people",
+          "description": "Two equally skilled reviewers start with opposite expectations of the AI."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.maya-writes-first",
+          "pattern": "purpose-of-a-step",
+          "description": "A reviewer records her own verdict before opening the AI's."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.friday-failure-labels",
+          "pattern": "follow-the-incentive",
+          "description": "A form makes agreeing with an AI label one click and disagreeing real work."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.report-means-fix",
+          "pattern": "question-a-falling-count",
+          "description": "Reports of AI mistakes fall after a rule makes the reporter write the fix."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.nina-two-changes",
+          "pattern": "spend-limited-time",
+          "description": "A reviewer has time for one of two AI changes and knows only how quickly each was accepted."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.first-day-bug-hunt",
+          "pattern": "compare-both-error-types",
+          "description": "Hires who start with the AI's failures reject more wrong suggestions and many more right ones."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.payroll-verdicts",
+          "pattern": "choose-the-intervention",
+          "description": "Reviewers read the AI's verdict, reasons and score before the code and follow it when it's wrong."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.two-review-screens",
+          "pattern": "conflicting-measures",
+          "description": "One review screen gets better ratings and the other lets fewer wrong verdicts through."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.web-team-and-data-team",
+          "pattern": "one-fix-two-problems",
+          "description": "The same warning session is planned for a team that trusts too much and one that trusts too little."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.workshop-results",
+          "pattern": "find-the-missing-count",
+          "description": "A lead claims better judgment after a workshop from fewer wrong suggestions let through."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.locked-accept-key",
+          "pattern": "link-is-not-cause",
+          "description": "A course forces a delay on accepting because slow accepters understood more, and scores don't change."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.volunteer-reviewers",
+          "pattern": "selection-over-time",
+          "description": "Self-selection fills the review group with people who expect the AI to be right."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.ok-in-two-seconds",
+          "pattern": "safeguard-decays",
+          "description": "A step that asks for a verdict first turns into a two-second habit within a year."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.insurer-first-day",
+          "pattern": "locate-the-hidden-cost",
+          "description": "An introduction built on billing failures leaves a team avoiding the AI where it does well."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.booking-service-year",
+          "pattern": "choose-the-early-check",
+          "description": "A team ships on time for a year with quick accepts and can't explain its own service when it breaks."
+        },
+        {
+          "id": "ai_code_review.set-up-independent-judgment.split-the-duty",
+          "pattern": "redesign-the-incentive",
+          "description": "A rule that finders must fix has cut the reports of AI mistakes while users see more bugs."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Skeptical reviewers caught errors more reliably, and a required correction made people accept more wrong suggestions. Annotation task, not code."
+        },
+        {
+          "claimId": "ai_code_review-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Committing to a judgment first reduced overreliance more than explanations, and people liked it least. Decision tasks other than code."
+        },
+        {
+          "claimId": "ai_code_review-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Debugging the AI first lowered reliance across the board. 234 participants on a prediction task."
+        },
+        {
+          "claimId": "ai_code_review-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fast acceptance went with less engagement among students. Association only, one study."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.test-the-verdict",
+      "category": "AI Reviewers",
+      "action": "Check an AI reviewer's verdict against a test, a rule or a reproduced bug before acting on it",
+      "principle": "An AI reviewer's verdict is a claim about the code, and only something outside the reviewer can show that the claim is true",
+      "prerequisites": [
+        "What a test shows about code",
+        "What a false alarm is"
+      ],
+      "misconception": "A confident, well-explained verdict from an AI reviewer is evidence about the code",
+      "limits": [
+        "The error rates come from particular models and projects, and newer reviewers may do better",
+        "A failed attempt to reproduce a bug doesn't prove that the code is right"
+      ],
+      "takeaway": "Reproduce the bug or run a known case before you change or merge code on the word of an AI reviewer",
+      "situations": [
+        {
+          "id": "ai_code_review.test-the-verdict.approved-date-function",
+          "pattern": "verdict-versus-known-answer",
+          "description": "An AI reviewer with a known record of 60 right verdicts in 90 approves a generated date function."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.sales-script-bug-list",
+          "pattern": "act-on-uncertain-report",
+          "description": "An AI reviewer whose past reports were right half the time lists 12 bugs in a sales report script."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.free-shipping-promise",
+          "pattern": "find-the-missing-input",
+          "description": "An AI approves a shipping function because nobody told it about the free shipping rule."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.library-books-two-questions",
+          "pattern": "same-code-two-prompts",
+          "description": "The same function gets a yes from a neutral question and a defect from a request to explain and fix it."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.fifty-trusted-functions",
+          "pattern": "control-with-known-good",
+          "description": "An AI rejects 20 of 50 functions that thorough tests and years of use support."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.library-eighty-discarded",
+          "pattern": "meaning-of-no-confirmation",
+          "description": "A second step triggers 20 of 100 bugs that an AI reported and discards the rest."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.ninety-times-correct",
+          "pattern": "accuracy-without-information",
+          "description": "An AI calls all 90 functions correct, and 60 of them are."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.web-and-satellite",
+          "pattern": "same-rate-different-cost",
+          "description": "Two teams get the same share of false alarms, and checking one takes a minute or half a day."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.school-app-blocked-pile",
+          "pattern": "base-rate-of-good-code",
+          "description": "An AI reviewer that's right two times in three blocks functions when 90 of 120 work."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.payroll-tax-office-examples",
+          "pattern": "argument-versus-authority",
+          "description": "A checker argues well that a function is wrong, and the tax office's examples say it's right."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.rewrite-until-no-complaints",
+          "pattern": "stopping-rule-for-a-loop",
+          "description": "An agent keeps rewriting good functions because its AI checker is told to explain and fix something in every round."
+        },
+        {
+          "id": "ai_code_review.test-the-verdict.fifty-reports-a-week",
+          "pattern": "move-the-checking-cost",
+          "description": "A volunteer maintainer gets five times as many bug reports and confirms as few as before."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4o and Gemini 2.0 Flash judged correctness about two times in three on 492 generated code blocks, and did worse without the description. Two models, 2025"
+        },
+        {
+          "claimId": "ai_code_review-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models often called correct code defective, more so when asked for an explanation and a fix. One study on benchmarks"
+        },
+        {
+          "claimId": "ai_code_review-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About half of Copilot's reported bugs were confirmed in two space projects, and one pipeline discarded about 80 percent of proposed defects"
+        },
+        {
+          "claimId": "ai_code_review-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an AI reviewer raises review quality was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.look-for-the-misses",
+      "category": "AI Reviewers",
+      "action": "Find out which problems an AI reviewer stays silent about before relying on its silence",
+      "principle": "What a reviewer reports says nothing about what it missed, so its blind spots only show up against problems found some other way",
+      "prerequisites": [
+        "What a code review comment is",
+        "That a tool can miss a problem without saying so"
+      ],
+      "misconception": "If the comments an AI reviewer leaves are good, the code it says nothing about is good too",
+      "limits": [
+        "Human reviewers miss problems too, so their list isn't complete",
+        "The share that is found depends on the model, the project and the size of the change"
+      ],
+      "takeaway": "Run the reviewer on old changes with known bugs, split by size and kind, and keep people on what it misses",
+      "situations": [
+        {
+          "id": "ai_code_review.look-for-the-misses.booking-app-old-issues",
+          "pattern": "predict-from-found-share",
+          "description": "An AI reviewer finds 25 of 100 issues that people had flagged, and a teammate wants it to review alone."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.music-app-600-lines",
+          "pattern": "meaning-of-silence",
+          "description": "An AI reviewer that misses nearly all bugs in large changes says nothing about a 600-line change."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.delivery-app-all-files",
+          "pattern": "more-input-worse-result",
+          "description": "An AI reviewer finds fewer known issues after it gets every other file of the project."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.vendor-85-of-100",
+          "pattern": "representative-test-set",
+          "description": "A vendor's score for an AI reviewer rests on bugs planted by flipping signs and deleting checks."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.hospital-28-right",
+          "pattern": "correct-but-incomplete",
+          "description": "All 28 of an AI reviewer's comments were right, and a manager wants to drop human review."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.twelve-to-280-lines",
+          "pattern": "score-goes-stale",
+          "description": "An AI reviewer's old score was measured on 12-line changes, and agents now write changes of 280 lines."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.only-flagged-lines",
+          "pattern": "blind-spot-becomes-policy",
+          "description": "People will read only flagged lines, and the AI reviewer never flags slow code."
+        },
+        {
+          "id": "ai_code_review.look-for-the-misses.news-site-chart-drops",
+          "pattern": "observer-changed",
+          "description": "The number of flagged issues falls from 100 to 25 a month when an AI replaces two reviewers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Eight 2026 models found 15 to 31 percent of the issues humans flagged on 350 pull requests, and more repository context made them worse"
+        },
+        {
+          "claimId": "ai_code_review-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five 2026 models did far worse on large diffs and on real bugs than on injected ones. 150 samples, one study"
+        },
+        {
+          "claimId": "ai_code_review-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that agents can handle most pull requests alone is an industry claim that the studies contradict"
+        },
+        {
+          "claimId": "ai_code_review-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an AI reviewer raises review quality was contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.pair-tools-by-ability",
+      "category": "AI Reviewers",
+      "action": "Combine an AI reviewer with another model or tool on the strength of measured results for that pairing",
+      "principle": "A second checker helps only through what it can do in that pairing, and a different maker or a second opinion is no guarantee",
+      "prerequisites": [
+        "That one AI model can review the output of another",
+        "What a false alarm is"
+      ],
+      "misconception": "A second model from another company always catches what the first one missed",
+      "limits": [
+        "The studies don't separate a reviewer's strength from its model family",
+        "Results for one pairing don't carry over to the next version of either model"
+      ],
+      "takeaway": "Measure the pair on your own known bugs, and measure again when either half changes",
+      "situations": [
+        {
+          "id": "ai_code_review.pair-tools-by-ability.warehouse-alarm-sorting",
+          "pattern": "locate-the-saving",
+          "description": "An AI judges 400 alarms from a code scanning tool before people check the ones it calls real."
+        },
+        {
+          "id": "ai_code_review.pair-tools-by-ability.recipe-site-two-candidates",
+          "pattern": "choose-by-measured-ability",
+          "description": "A developer picks an AI reviewer from two candidates and has 60 old changes with known bugs."
+        },
+        {
+          "id": "ai_code_review.pair-tools-by-ability.weaker-reviewer-72",
+          "pattern": "explain-a-drop",
+          "description": "A strong model's score falls from 80 to 72 after a weaker model starts reviewing its code."
+        },
+        {
+          "id": "ai_code_review.pair-tools-by-ability.train-tickets-350-dropped",
+          "pattern": "check-the-discard-pile",
+          "description": "An AI filter discards 350 of 400 alarms, and about 40 of the 400 are real bugs."
+        },
+        {
+          "id": "ai_code_review.pair-tools-by-ability.invoice-tax-rate",
+          "pattern": "limit-of-second-stage",
+          "description": "An AI sorts alarms from a scan for crashes, and a wrong tax rate gets through."
+        },
+        {
+          "id": "ai_code_review.pair-tools-by-ability.upgraded-writer-old-reviewer",
+          "pattern": "pair-goes-stale",
+          "description": "A review step that once helped now lowers the results, because only the writing model was upgraded."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-48",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A reviewer from another family wasn't significantly better than a fresh session of the same model, and a weaker one lowered a stronger model's pass rate. 2026 models"
+        },
+        {
+          "claimId": "ai_code_review-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A model that judged a static analyzer's alarms removed 94 to 98 percent of the false ones at Tencent. 433 alarms, one study"
+        },
+        {
+          "claimId": "ai_code_review-77",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that another model family catches what the first one missed is contested"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.count-the-reading-cost",
+      "category": "AI Reviewers",
+      "action": "Shape and route AI review output so that the person who must act on it can do so quickly",
+      "principle": "Every AI comment costs reading time for each person who sees it, so its form, its number and its audience decide what it is worth",
+      "prerequisites": [
+        "What a review comment and an inline code suggestion are",
+        "The roles of author and reviewer on a pull request"
+      ],
+      "misconception": "Extra comments and extra detail are free, because people can skip what they don't need",
+      "limits": [
+        "A comment that is easy to act on can still be wrong",
+        "The link between many comments and slow pull requests is an association"
+      ],
+      "takeaway": "Post few, short comments with the fix attached, and show them only to the person who will use them",
+      "situations": [
+        {
+          "id": "ai_code_review.count-the-reading-cost.ana-and-ben-same-bug",
+          "pattern": "same-finding-two-forms",
+          "description": "Two authors get the same finding, one as four paragraphs and one as a sentence with a ready fix."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.limit-from-5-to-30",
+          "pattern": "what-more-output-adds",
+          "description": "A team raises the comment limit of an AI reviewer that posts its best-ranked comments first."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.fix-under-each-comment",
+          "pattern": "route-output-to-user",
+          "description": "An AI adds fixes under review comments, and reviewers lose time reading them."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.mia-page-long-comments",
+          "pattern": "separate-two-costs",
+          "description": "A new developer finds AI comments easier to take than her lead's, but too long to read."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.leo-avoids-maria",
+          "pattern": "comfort-versus-knowledge",
+          "description": "A developer wants to swap a stressful human reviewer who knows the payment rules for a gentle AI."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.calendar-five-in-one",
+          "pattern": "split-a-mixed-comment",
+          "description": "An important bug shares one long AI comment with four smaller remarks, and gets lost."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.apply-button-same-findings",
+          "pattern": "isolate-what-changed",
+          "description": "Authors act on more comments after the same findings get a shorter form and an Apply button."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.limit-to-save-a-week",
+          "pattern": "design-a-fair-trial",
+          "description": "A manager wants to cap bot comments because pull requests with many comments close later, though they're also larger."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.trial-missed-reviewers",
+          "pattern": "measure-the-bystander",
+          "description": "A trial of AI fixes looks good for authors, and reviews slow down after the launch."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.new-hire-and-veteran",
+          "pattern": "same-input-different-cost",
+          "description": "The same AI review takes a veteran 10 minutes and a new hire an afternoon."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.five-line-rule",
+          "pattern": "rule-hides-a-category",
+          "description": "A rule lets an AI reviewer post only comments with a ready fix of up to five lines."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.three-thousand-reviews",
+          "pattern": "small-cost-large-total",
+          "description": "Reviews take one minute longer with AI fixes on the page, and a survey of reviewers finds no complaint."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.insurance-old-rules",
+          "pattern": "trust-as-a-signal",
+          "description": "Use of AI comments falls after a company changes its design rules without telling the AI."
+        },
+        {
+          "id": "ai_code_review.count-the-reading-cost.fourth-bot-ready",
+          "pattern": "local-limits-global-load",
+          "description": "Three bots each keep to 10 comments, and a pull request ends up with 30."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Concise comments with an inline code suggestion were acted on more often than long, complex ones, in two studies of 2025 tools"
+        },
+        {
+          "claimId": "ai_code_review-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More bot comments went with slower resolution and lower average relevance on 4,532 agent pull requests. Association only"
+        },
+        {
+          "claimId": "ai_code_review-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fixes shown to reviewers slowed reviews by over 5 percent, and fixes shown only to authors didn't. One trial at Meta"
+        },
+        {
+          "claimId": "ai_code_review-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "20 engineers found LLM feedback less emotionally costly but too detailed, and used it as far as they trusted it and it had the context. Self-report"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.measure-what-review-changed",
+      "category": "AI Reviewers",
+      "action": "Judge an AI reviewer by the result it was bought for instead of by activity around its comments",
+      "principle": "Resolved, accepted and posted comments count what people did with them, which isn't the same as better or faster reviews",
+      "prerequisites": [
+        "What it means to resolve or accept a review comment",
+        "How to read a before and after count"
+      ],
+      "misconception": "A high resolved or accepted rate shows that an AI reviewer is useful",
+      "limits": [
+        "Before and after counts can change for other reasons",
+        "Several of the figures come from one company or from the team that built the tool"
+      ],
+      "takeaway": "Name the result you want first, then measure that result and read a sample of the comments",
+      "situations": [
+        {
+          "id": "ai_code_review.measure-what-review-changed.hotel-two-comments",
+          "pattern": "what-settles-each-comment",
+          "description": "An AI reviewer leaves one comment on structure and one on behavior in a hotel app."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.omar-release-hour",
+          "pattern": "what-an-action-shows",
+          "description": "A developer resolves 12 AI comments in one minute because open comments block the merge before a release."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.payroll-longer-open",
+          "pattern": "reconcile-two-numbers",
+          "description": "Developers resolve most comments of a new AI reviewer while pull requests stay open longer."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.clinic-46-bugs",
+          "pattern": "split-the-total",
+          "description": "A report calls 46 accepted comments bug fixes, though 36 of them were about tidiness."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.bought-for-speed",
+          "pattern": "match-metric-to-goal",
+          "description": "A company bought an AI reviewer for faster merges, and the vendor reports the share of resolved comments."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.forty-down-to-twelve",
+          "pattern": "cost-of-a-filter",
+          "description": "A filter cuts an AI reviewer's comments from 40 to 12, and right ones from 14 to 9."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.three-teams-one-average",
+          "pattern": "average-hides-opposite",
+          "description": "A company average gets worse with an AI reviewer although one of three teams gets faster."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.seventy-five-and-thirty-nine",
+          "pattern": "two-rates-one-tool",
+          "description": "A colleague reads the share of comments that led to a change as the share that was right."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.forty-of-five-hundred",
+          "pattern": "selection-credits-the-tool",
+          "description": "A reviewer posts 40 of 500 AI comments, and those do as well as the reviewer's own."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.ticket-app-launch-rush",
+          "pattern": "inaction-is-not-a-verdict",
+          "description": "Developers act on far fewer AI comments in the weeks before a launch, although the AI and the code are the same."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.second-ai-labels",
+          "pattern": "check-the-new-measure",
+          "description": "A second AI labels review comments as useful, and it agrees with developers on 55 of 100."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.four-an-hour",
+          "pattern": "longer-stay-more-stock",
+          "description": "Pull requests arrive at the same pace but stay open two hours longer after an AI reviewer arrives."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.ninety-to-sixty",
+          "pattern": "replacement-or-loss",
+          "description": "Human review comments fall by a third after an AI reviewer arrives, and a director calls it saved work."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.tuned-for-acceptance",
+          "pattern": "reward-shapes-the-mix",
+          "description": "An AI reviewer is tuned every month for acceptance, and tidying comments are accepted most."
+        },
+        {
+          "id": "ai_code_review.measure-what-review-changed.builders-grade-themselves",
+          "pattern": "who-grades-the-tool",
+          "description": "An internal team reports only good news about its own AI reviewer before a company-wide launch."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "73.8 percent of comments were resolved while average closure time rose by about two and a half hours. One company, and the trend varied by project"
+        },
+        {
+          "claimId": "ai_code_review-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Acting on a bot comment reflected workflow pressure as much as quality at Beko, and LLM judges agreed with the labels only 0.44 to 0.62 of the time"
+        },
+        {
+          "claimId": "ai_code_review-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Refactoring comments were accepted about 18 percent of the time and functional ones about 5, on 587 patch reviews in 2024"
+        },
+        {
+          "claimId": "ai_code_review-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Filtered industrial reviewers reached about 75 percent precision and changed code after 38.7 percent of comments. Reported by their builders"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.keep-people-deciding",
+      "category": "AI Reviewers",
+      "action": "Keep a person's own reading and decision in the review when an AI reviewer takes part",
+      "principle": "An AI reviewer steers attention and offers changes, but someone still has to look elsewhere, reject the bad ones and decide on the merge",
+      "prerequisites": [
+        "What a reviewer does before a merge",
+        "What a merge rate is"
+      ],
+      "misconception": "An AI reviewer can take over the review, and people only need to follow its comments",
+      "limits": [
+        "The anchoring result comes from a 2024 reviewer and 29 developers",
+        "Pull requests aren't assigned to AI or human review at random, so gaps in merge rate don't prove a cause"
+      ],
+      "takeaway": "Read the change yourself first, then use the AI's comments, and judge each suggestion before you apply it",
+      "situations": [
+        {
+          "id": "ai_code_review.keep-people-deciding.five-lines-checkout",
+          "pattern": "predict-attention",
+          "description": "A reviewer starts a large checkout change from an AI list of five lines."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.travel-app-auto-apply",
+          "pattern": "remove-a-human-step",
+          "description": "A teammate wants to apply every AI suggestion automatically, although authors turned down 60 of 100."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.weather-app-50-comments",
+          "pattern": "choose-the-next-step",
+          "description": "An AI reviewer leaves 50 comments on an agent's pull request, 20 of them useful, and no person has looked."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.fourteen-against-nine",
+          "pattern": "count-versus-goal",
+          "description": "Reviewers with an AI list report five more problems than others, and all five are cosmetic."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.map-library-two-groups",
+          "pattern": "selection-before-comparison",
+          "description": "Maintainers review what they care about and leave the rest to an AI, and merge rates differ."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.museum-dashboard-ten",
+          "pattern": "what-a-count-misses",
+          "description": "A dashboard credits an AI reviewer only for suggestions that authors applied word for word."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.parking-file-doubles",
+          "pattern": "small-steps-add-up",
+          "description": "A payment file doubles in size through accepted AI suggestions that each work."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.bank-steady-rates",
+          "pattern": "what-a-metric-cannot-see",
+          "description": "Merge and undo rates stay flat while AI-only review grows from 10 to 60 percent."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.eighty-percent-rule",
+          "pattern": "target-versus-supply",
+          "description": "A manager sets an 80 percent target for applied AI suggestions, though 50 of 100 would break something."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.chat-app-open-requests",
+          "pattern": "result-flips-with-choice",
+          "description": "Two reasonable ways of counting open pull requests lead to opposite conclusions about AI-only review."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.ferry-list-order",
+          "pattern": "order-of-information",
+          "description": "Reviewers who read an AI's list first comment only on listed places, and outages come from elsewhere."
+        },
+        {
+          "id": "ai_code_review.keep-people-deciding.hotel-two-reviewers",
+          "pattern": "lost-independence",
+          "description": "Two reviewers who used to catch different bugs now start from one AI list, and the second adds little."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "29 developers who started from an LLM review looked where it pointed, found more minor issues, no more serious ones, and saved no time"
+        },
+        {
+          "claimId": "ai_code_review-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "AI suggestions were adopted less than human ones, over half of the unadopted ones were wrong or fixed another way, and adopted ones added size and complexity"
+        },
+        {
+          "claimId": "ai_code_review-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agent-only reviewed pull requests merged at 45.2 percent against 68.37 for human-only. Selection isn't random, and trends flip with analysis choices"
+        },
+        {
+          "claimId": "ai_code_review-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an AI reviewer raises review quality was contradicted"
+        },
+        {
+          "claimId": "ai_code_review-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that agents can handle most pull requests alone was contradicted"
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.read-a-merge-as-a-decision",
+      "category": "Pull Request Outcomes",
+      "action": "Tell what a merge or a rejection shows about an agent's pull request, and name the check that would show the rest",
+      "principle": "A merge records that someone accepted a change, and a rejection records that someone didn't. Neither one tests the code.",
+      "prerequisites": [
+        "What a pull request and a merge are"
+      ],
+      "misconception": "Merged code is correct code and rejected code is bad code",
+      "limits": [
+        "A merge still says something when the project tests and reads each change with care",
+        "A rejection with a written reason about the code does count against the code"
+      ],
+      "takeaway": "Next to the merge rate, look at evidence about the code itself, such as measurements, tests and later fixes.",
+      "situations": [
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.twice-as-fast-search",
+          "pattern": "pick-the-evidence",
+          "description": "A merged agent change promises a speedup that nobody measured."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.two-unopened-pull-requests",
+          "pattern": "what-metadata-shows",
+          "description": "Two unread agent pull requests differ in size and in kinds of files."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.effort-tool-not-dates",
+          "pattern": "match-tool-to-job",
+          "description": "A prediction tool is accurate about review effort and poor about dates."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.fifty-merged-samples",
+          "pattern": "find-the-missing-cases",
+          "description": "A developer judges how an agent handles comments by merged pull requests only."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.famous-and-unknown-projects",
+          "pattern": "rule-out-causes",
+          "description": "Equally good fixes get merged at different rates in two groups of projects."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.merged-means-good-labels",
+          "pattern": "what-labels-mean",
+          "description": "A bug finder is trained with merge outcomes as labels for good and bad code."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.duplicate-work-across-teams",
+          "pattern": "choose-the-lever",
+          "description": "A company blames the model for rejections that come from duplicated work."
+        },
+        {
+          "id": "ai_code_review.read-a-merge-as-a-decision.self-fulfilling-scores",
+          "pattern": "long-term-consequence",
+          "description": "A merge prediction decides the order of review and then learns from the result."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Only part of the rejections were clear agent failures, repository popularity moved the merge rate, and merged fixes often didn't deliver. 2025 agents."
+        },
+        {
+          "claimId": "ai_code_review-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Merging can be predicted from the description and metadata at creation, with repository context the strongest signal. Comment counts and time to merge are only modestly predictable."
+        },
+        {
+          "claimId": "ai_code_review-47",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a merge shows correct code was searched for and contradicted."
+        },
+        {
+          "claimId": "ai_code_review-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Many agent pull requests are abandoned during review, so merged ones are a selected group."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.count-the-human-work",
+      "category": "Pull Request Outcomes",
+      "action": "Find the human work, or the lack of it, behind a count of agent pull requests",
+      "principle": "Counts of pull requests, approvals and merges leave out who did the checking and repairing.",
+      "prerequisites": [
+        "What a review comment and an approval are"
+      ],
+      "misconception": "A merged or approved agent pull request cost people nothing, or was read by a person",
+      "limits": [
+        "Most of the evidence is open source projects with 2025 agents",
+        "The enterprise result comes from one company"
+      ],
+      "takeaway": "Record who reviewed, who repaired and how long it took, next to the number of merges.",
+      "situations": [
+        {
+          "id": "ai_code_review.count-the-human-work.manager-counts-merges",
+          "pattern": "what-inflates-a-count",
+          "description": "A manager uses a count of merged agent pull requests as a count of work finished without people."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.three-bot-approvals",
+          "pattern": "read-the-names",
+          "description": "A pull request looks well reviewed until you read the account names."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.twenty-developers-double-output",
+          "pattern": "predict-the-load",
+          "description": "Pull requests double while the people and time for each review stay the same."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.twelve-each-this-month",
+          "pattern": "what-a-count-omits",
+          "description": "A lead compares a new hire with an expert by the number of opened pull requests."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.odd-function-from-march",
+          "pattern": "question-the-premise",
+          "description": "A developer looks for the reviewer of an agent change in a project that doesn't require one."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.judge-first-attempts",
+          "pattern": "pick-the-version",
+          "description": "Someone judges an agent's first attempts by code that was already merged."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.two-minute-first-review",
+          "pattern": "what-the-metric-measures",
+          "description": "An AI reviewer's instant replies change a review speed figure."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.script-counts-commits",
+          "pattern": "what-the-metric-misses",
+          "description": "A script finds human help only when a person adds a commit."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.billing-stops-at-night",
+          "pattern": "long-term-consequence",
+          "description": "A service built and reviewed without people fails, and the agents are stuck."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.fifty-new-developers",
+          "pattern": "follow-the-time",
+          "description": "An agent for new developers takes time from the seniors it should have relieved."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.dropped-reviews-in-report",
+          "pattern": "true-cost",
+          "description": "A report leaves the review time of dropped agent pull requests out."
+        },
+        {
+          "id": "ai_code_review.count-the-human-work.reviewers-moved-away",
+          "pattern": "long-term-consequence",
+          "description": "A company moves most reviewers away from an agent whose merges they had helped to finish."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "45.1 percent of merged Claude Code pull requests needed further changes, and 15.4 percent of merged agentic ones needed explicit feedback or commits. 2025."
+        },
+        {
+          "claimId": "ai_code_review-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most agent pull requests have no recorded human review, and AI agents dominate the reviews. The three analyses share one dataset."
+        },
+        {
+          "claimId": "ai_code_review-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pull requests from less experienced developers were larger and drew more comments. One study of 2025 agents."
+        },
+        {
+          "claimId": "ai_code_review-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Merged pull requests and reviewer load both about doubled at one company under a mandate."
+        },
+        {
+          "claimId": "ai_code_review-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Many agent pull requests are abandoned during review, so their review time never shows in the merges."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.prevent-predictable-rejections",
+      "category": "Pull Request Outcomes",
+      "action": "Choose the change to a task, a pull request or a comment that removes a common reason for rejection",
+      "principle": "Agent pull requests get turned down for a few repeated reasons, so most of the prevention happens before a person reviews them.",
+      "prerequisites": [
+        "What an issue or task description is"
+      ],
+      "misconception": "Rejections are random or need a stronger model",
+      "limits": [
+        "The reasons come from 2025 agents on open source projects",
+        "Size and merging are linked, which doesn't prove that a smaller change will be accepted"
+      ],
+      "takeaway": "Check each agent change against the full task, its tests and its size before you ask for a review.",
+      "situations": [
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.library-date-fix",
+          "pattern": "choose-how-to-send",
+          "description": "A tiny urgent fix sits next to two larger agent changes."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.make-it-nicer",
+          "pattern": "pick-the-comment",
+          "description": "A vague review comment sends an agent through three failed versions."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.same-agent-two-developers",
+          "pattern": "rule-out-causes",
+          "description": "The same agent and task lead to pull requests of very different sizes."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.guest-list-sorting",
+          "pattern": "compare-with-request",
+          "description": "A clean agent change does one of four requested things."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.deleted-notes-box",
+          "pattern": "compare-with-request",
+          "description": "A well tested agent change solves a nearby problem instead of the requested one."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.password-reset-900-lines",
+          "pattern": "compare-two-cases",
+          "description": "Two security fixes from one agent get opposite results, and they differ in size."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.export-code-without-owner",
+          "pattern": "compare-two-cases",
+          "description": "Two equally small agent changes differ in whether a maintainer is there."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.fourteen-bot-rounds",
+          "pattern": "what-is-missing",
+          "description": "Two agents keep a pull request going without anyone who can decide."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.six-parts-that-need-each-other",
+          "pattern": "improve-the-split",
+          "description": "A large agent change is split into small parts that can't run alone."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.same-comments-every-week",
+          "pattern": "choose-the-lever",
+          "description": "Most of a year's rejections fall into three repeated groups."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.one-line-tasks",
+          "pattern": "follow-the-time",
+          "description": "Shorter task descriptions save writing time and raise mismatches."
+        },
+        {
+          "id": "ai_code_review.prevent-predictable-rejections.year-of-unread-comments",
+          "pattern": "choose-the-lever",
+          "description": "Rejection comments never reach the agent's next task."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Incomplete work, mismatch with the request and inadequate tests lead the reasons in three studies of rejected agent pull requests."
+        },
+        {
+          "claimId": "ai_code_review-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small changes with engaged, quick reviewers were more likely to integrate. An association on one dataset."
+        },
+        {
+          "claimId": "ai_code_review-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Many agent pull requests stall when the feedback is subjective, and more are abandoned when only agents review them."
+        },
+        {
+          "claimId": "ai_code_review-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rejection of security pull requests tracked complexity and verbosity rather than the security topic. One study."
+        },
+        {
+          "claimId": "ai_code_review-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pull requests from less experienced developers were larger and accepted less often. One study."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.follow-code-after-the-merge",
+      "category": "Pull Request Outcomes",
+      "action": "Choose what to track after an agent's change is merged, and say what a count of undone changes leaves out",
+      "principle": "Some costs of a change show only after the merge, as side effects, extra code to maintain, later fixes and reverts.",
+      "prerequisites": [
+        "That a merged change can be reverted, which means undone"
+      ],
+      "misconception": "The work on a change ends when it's merged, or tidy code needs no follow up",
+      "limits": [
+        "The link between less review and more maintenance is an association from one study",
+        "The extra corrective work is modest, and agent code was changed less overall in one study"
+      ],
+      "takeaway": "Track fixes and maintenance by change for some months, and count reverts and repairs separately.",
+      "situations": [
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.hundred-changes-each",
+          "pattern": "pick-the-measure",
+          "description": "A developer compares repairs after the merge for their own and an agent's changes."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.coupon-price-function",
+          "pattern": "where-to-look",
+          "description": "An agent fixes one feature by editing a function that other pages share."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.discount-plugin-system",
+          "pattern": "choose-the-request",
+          "description": "A working agent change is undone because it brought a large unrequested structure."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.edits-and-bug-fixes",
+          "pattern": "split-a-total",
+          "description": "Total edits and bug-fix edits point in opposite directions for agent code."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.thirty-hours-saved",
+          "pattern": "what-to-weigh-against",
+          "description": "A team counts saved review hours one month after it stops reviewing."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.eighty-merges-with-repairs",
+          "pattern": "trace-the-metric",
+          "description": "A merge count includes an agent's repairs of its own mistakes."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.tidy-skips-review",
+          "pattern": "what-a-rule-selects",
+          "description": "A lead plans to skip review for agent changes that look tidy."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.director-trusts-two-percent",
+          "pattern": "what-the-metric-misses",
+          "description": "A steady revert rate is taken as proof that automated review is as good as before."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.double-the-feature-tests",
+          "pattern": "match-fix-to-cause",
+          "description": "A lead plans more feature tests while most undone changes had working features."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.extra-reviews-on-help-pages",
+          "pattern": "explain-no-effect",
+          "description": "A higher review rate leaves the upkeep of one part of an app unchanged."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.bugs-missing-from-reverts",
+          "pattern": "where-to-look",
+          "description": "A revert list holds few bugs because the team patches them instead."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.four-refund-rules",
+          "pattern": "what-nobody-sees",
+          "description": "Seventy small correct changes lead to four versions of the same rule."
+        },
+        {
+          "id": "ai_code_review.follow-code-after-the-merge.neater-model-less-review",
+          "pattern": "set-the-rule",
+          "description": "A company has lowered review with each neater model, and upkeep has grown."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Side effects and overengineering led the reasons for 500 reverting commits, ahead of functional errors. One study."
+        },
+        {
+          "claimId": "ai_code_review-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Merged agent code needed corrective fixes more often than human code. The effect is small and limited to corrective work."
+        },
+        {
+          "claimId": "ai_code_review-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Each 10 point rise in a project's no-review rate went with about 6 percent more maintenance burden. Association only."
+        },
+        {
+          "claimId": "ai_code_review-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Revert rates held steady at one company while merges doubled. A revert rate says nothing about other costs."
+        },
+        {
+          "claimId": "ai_code_review-78",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that tidy AI code needs less review was searched for and contradicted."
+        },
+        {
+          "claimId": "ai_code_review-36",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Small changes with quick reviewers are more likely to go in. That many small merges can add up to a messy design is our own reasoning."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.keep-the-queue-moving",
+      "category": "Pull Request Outcomes",
+      "action": "Predict what waiting and overlapping work do to agent pull requests, and choose what clears the queue",
+      "principle": "Agents add pull requests faster than people can judge them. Changes that wait meet other changes to the same code and lose the attention they need.",
+      "prerequisites": [
+        "What a branch and a merge conflict are"
+      ],
+      "misconception": "More agents or more pull requests clear the queue faster",
+      "limits": [
+        "The conflict figure comes from simulated merges in one dataset",
+        "A merge without a conflict can still break the app"
+      ],
+      "takeaway": "Limit work in progress and plan reviewer time before you start more agents.",
+      "situations": [
+        {
+          "id": "ai_code_review.keep-the-queue-moving.login-branch-stood-still",
+          "pattern": "explain-what-changed",
+          "description": "An untouched agent branch gets a merge conflict three days after its tests passed."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.delivery-cost-conflict",
+          "pattern": "what-you-need-to-know",
+          "description": "Two changes to the same delivery cost lines have to be combined."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.renamed-price",
+          "pattern": "explain-a-silent-failure",
+          "description": "Two agent changes merge without a conflict and break the app together."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.steady-share-double-merges",
+          "pattern": "rate-to-count",
+          "description": "Merges double while the share of undone changes stays the same."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.login-fix-twelve-days",
+          "pattern": "read-the-log",
+          "description": "A security fix is open for 12 days and reviewed for ten minutes."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.thirty-always-waiting",
+          "pattern": "choose-the-lever",
+          "description": "A steady queue of agent changes goes stale while it waits for review."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.forty-day-public-fix",
+          "pattern": "long-term-consequence",
+          "description": "Public security fixes wait longer and longer for a review."
+        },
+        {
+          "id": "ai_code_review.keep-the-queue-moving.security-in-the-title",
+          "pattern": "long-term-consequence",
+          "description": "A slow queue for labelled security changes makes the label disappear."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "27.67 percent of 107,000 simulated merges of agent pull requests had a textual conflict. One dataset study."
+        },
+        {
+          "claimId": "ai_code_review-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agent pull requests that touch security waited longer for review and merged less often. One study."
+        },
+        {
+          "claimId": "ai_code_review-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Each reviewer's load roughly doubled at one company when merges per engineer doubled."
+        },
+        {
+          "claimId": "ai_code_review-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Engaged, quick reviewers went with more integration. An association."
+        }
+      ]
+    },
+    {
+      "id": "ai_code_review.compare-like-with-like",
+      "category": "Pull Request Outcomes",
+      "action": "Find what makes a comparison of agents, teams or periods unfair, and choose the comparison that would answer the question",
+      "principle": "Merge and revert rates move with the task, the agent, the project, the counting method and the time that has passed, so a gap means little until those match.",
+      "prerequisites": [
+        "How to read a rate such as 5 in 100"
+      ],
+      "misconception": "A higher merge rate or a lower revert rate shows the better agent, team or rule",
+      "limits": [
+        "Matching a few conditions lowers the risk of a wrong conclusion and doesn't remove it"
+      ],
+      "takeaway": "Before you act on a gap, ask what else differs between the two groups.",
+      "situations": [
+        {
+          "id": "ai_code_review.compare-like-with-like.blog-number-for-another-agent",
+          "pattern": "pick-the-right-source",
+          "description": "A team that uses one agent reads a revert figure about a different agent."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.comments-per-line",
+          "pattern": "normalize-a-count",
+          "description": "A gap in review comments disappears once you divide by size."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.two-agents-one-average",
+          "pattern": "split-a-total",
+          "description": "A combined revert count for two agents hides that one does better than people."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.reviewed-changes-fail-more",
+          "pattern": "alternative-explanation",
+          "description": "Changes that people chose to review cause more bugs than the ones they skipped."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.banking-security-merges",
+          "pattern": "pick-the-test",
+          "description": "A colleague reads a lower merge rate as proof of more security holes."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.two-ways-to-count-undone",
+          "pattern": "what-is-needed",
+          "description": "Two teams report undone changes with different definitions."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.january-against-june",
+          "pattern": "find-the-unfair-part",
+          "description": "Fixes are compared between code merged in January and code merged in June."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.hundred-line-limit",
+          "pattern": "question-the-forecast",
+          "description": "A lead expects a size limit to give features the merge rate of small text fixes."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.easy-work-moves-to-agent",
+          "pattern": "explain-a-trend",
+          "description": "People's merge rate falls after an agent takes over the easiest kinds of work."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.forty-teams-in-march",
+          "pattern": "design-the-comparison",
+          "description": "An agent rollout coincides with another large change in the company."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.shop-tool-in-hospital",
+          "pattern": "transfer-to-new-setting",
+          "description": "A merge prediction tool loses its accuracy in another project."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.four-agents-no-label",
+          "pattern": "what-to-record",
+          "description": "A company can't trace undone changes to the agent that wrote them."
+        },
+        {
+          "id": "ai_code_review.compare-like-with-like.light-review-for-good",
+          "pattern": "what-the-number-describes",
+          "description": "A permanent rule rests on a revert rate from before two model changes."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_code_review-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agent pull requests merged best on documentation and CI and worst on bug fixes and performance work. One shared dataset."
+        },
+        {
+          "claimId": "ai_code_review-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Repository popularity moved the merge rate from 91.58 to 60.05 percent."
+        },
+        {
+          "claimId": "ai_code_review-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Revert rates differ widely by agent, and two studies count reverts differently."
+        },
+        {
+          "claimId": "ai_code_review-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Studies of later fixes follow code over time after the merge."
+        },
+        {
+          "claimId": "ai_code_review-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Only a minority of agent pull requests get human review. That people pick which ones is our own assumption in the question."
+        },
+        {
+          "claimId": "ai_code_review-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Large changes had lower odds of a merge. An association, so the task may explain part of it."
+        },
+        {
+          "claimId": "ai_code_review-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The study measured review and merging of security pull requests, not vulnerabilities."
+        },
+        {
+          "claimId": "ai_code_review-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Repository context was the strongest signal in one merge prediction study, and agent identity added almost nothing."
+        },
+        {
+          "claimId": "ai_code_review-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Less experienced developers sent larger pull requests that drew more comments. One study."
+        },
+        {
+          "claimId": "ai_code_review-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The study compared teams that adopted AI at different times. One company."
+        }
+      ]
+    }
+  ]
+}

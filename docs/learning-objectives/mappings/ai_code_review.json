@@ -1,0 +1,2805 @@
+{
+  "area": "ai_code_review",
+  "questions": [
+    {
+      "questionKey": "NFjErWs4QHKt",
+      "version": "NFjErWs4QHKt",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.opposite-customer-list"
+    },
+    {
+      "questionKey": "QEzCFsrI+JNN",
+      "version": "QEzCFsrI+JNN",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.unknown-email-function"
+    },
+    {
+      "questionKey": "Z2w8tX2oDnwJ",
+      "version": "Z2w8tX2oDnwJ",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.known-text-comparison"
+    },
+    {
+      "questionKey": "sdct0Y8/20fX",
+      "version": "sdct0Y8/20fX",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.split-the-bill"
+    },
+    {
+      "questionKey": "F304W1YpSlrr",
+      "version": "F304W1YpSlrr",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.free-delivery-limit"
+    },
+    {
+      "questionKey": "P1y8pdehHPFm",
+      "version": "P1y8pdehHPFm",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.leap-year-check"
+    },
+    {
+      "questionKey": "nRRN77A1bUjL",
+      "version": "nRRN77A1bUjL",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.accepting-is-not-reading",
+      "scenarioId": "ai_code_review.accepting-is-not-reading.accepted-count-in-report"
+    },
+    {
+      "questionKey": "h+eUvZZhvP3M",
+      "version": "h+eUvZZhvP3M",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.two-ticket-price-checks"
+    },
+    {
+      "questionKey": "juFwC00gaMWn",
+      "version": "juFwC00gaMWn",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.unknown-author-of-calendar-code"
+    },
+    {
+      "questionKey": "TQt6rUp3yZdg",
+      "version": "TQt6rUp3yZdg",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.first-morning-with-suggestions"
+    },
+    {
+      "questionKey": "9Oj2TVfnPJfa",
+      "version": "9Oj2TVfnPJfa",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.wedding-seating-planner"
+    },
+    {
+      "questionKey": "lYJCWzRlSfqV",
+      "version": "lYJCWzRlSfqV",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.march-sales-total"
+    },
+    {
+      "questionKey": "WnVAwhRW2rJq",
+      "version": "WnVAwhRW2rJq",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.unrated-product"
+    },
+    {
+      "questionKey": "l3lySt33WkHX",
+      "version": "l3lySt33WkHX",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.silent-converter-test"
+    },
+    {
+      "questionKey": "zDNzWU3LPMVV",
+      "version": "zDNzWU3LPMVV",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.add-workdays"
+    },
+    {
+      "questionKey": "HNNw2/MXZcpy",
+      "version": "HNNw2/MXZcpy",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.forty-warnings"
+    },
+    {
+      "questionKey": "JwzS5rMiCYjv",
+      "version": "JwzS5rMiCYjv",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.beginner-quiz-score"
+    },
+    {
+      "questionKey": "tFrYRDCXv5lc",
+      "version": "tFrYRDCXv5lc",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.two-groups-planted-bugs"
+    },
+    {
+      "questionKey": "9jKp+rB+wO35",
+      "version": "9jKp+rB+wO35",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.music-player-closed"
+    },
+    {
+      "questionKey": "kirGLA45DUmD",
+      "version": "kirGLA45DUmD",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.two-python-beginners"
+    },
+    {
+      "questionKey": "a/OFE6V4OPPq",
+      "version": "a/OFE6V4OPPq",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.phone-check-two-versions"
+    },
+    {
+      "questionKey": "R1cD2iqX0hcM",
+      "version": "R1cD2iqX0hcM",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.uncolored-price-calculation"
+    },
+    {
+      "questionKey": "hTlJb7dakcBm",
+      "version": "hTlJb7dakcBm",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.approved-date-function"
+    },
+    {
+      "questionKey": "b2kEC/xO8QEd",
+      "version": "b2kEC/xO8QEd",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.booking-app-old-issues"
+    },
+    {
+      "questionKey": "nCny5NHEUTKA",
+      "version": "nCny5NHEUTKA",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.sales-script-bug-list"
+    },
+    {
+      "questionKey": "brkJcCkVaJEk",
+      "version": "brkJcCkVaJEk",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.manager-counts-merges"
+    },
+    {
+      "questionKey": "Or99YgmIHHUE",
+      "version": "Or99YgmIHHUE",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.blog-number-for-another-agent"
+    },
+    {
+      "questionKey": "rU/fFquaTDJn",
+      "version": "rU/fFquaTDJn",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.login-branch-stood-still"
+    },
+    {
+      "questionKey": "7DI4l14PEzGw",
+      "version": "7DI4l14PEzGw",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.line-seen-before"
+    },
+    {
+      "questionKey": "H8Mw/GXN/gnO",
+      "version": "H8Mw/GXN/gnO",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.one-payment-message"
+    },
+    {
+      "questionKey": "GzNT98hUevIN",
+      "version": "GzNT98hUevIN",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.four-school-programs"
+    },
+    {
+      "questionKey": "nOcntzbNopRF",
+      "version": "nOcntzbNopRF",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.jacket-discount"
+    },
+    {
+      "questionKey": "mc3bvgjAdI/C",
+      "version": "mc3bvgjAdI/C",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.theatre-seats"
+    },
+    {
+      "questionKey": "p84vvLsKWlTm",
+      "version": "p84vvLsKWlTm",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.recipe-app-filter"
+    },
+    {
+      "questionKey": "MvfE/P7Zy+kB",
+      "version": "MvfE/P7Zy+kB",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.accepting-is-not-reading",
+      "scenarioId": "ai_code_review.accepting-is-not-reading.half-written-invoice-script"
+    },
+    {
+      "questionKey": "ClK9bamz9v8D",
+      "version": "ClK9bamz9v8D",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.empty-cart-test-claim"
+    },
+    {
+      "questionKey": "e4oV31p52bJi",
+      "version": "e4oV31p52bJi",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.nora-january-june"
+    },
+    {
+      "questionKey": "3pd19EUL9lVj",
+      "version": "3pd19EUL9lVj",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.slide-with-shown-lines"
+    },
+    {
+      "questionKey": "sXYTAvz8tdxY",
+      "version": "sXYTAvz8tdxY",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.email-one-day-after"
+    },
+    {
+      "questionKey": "LbyPt7eODDCb",
+      "version": "LbyPt7eODDCb",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.offer-of-tests"
+    },
+    {
+      "questionKey": "GzmF+kn1Uwly",
+      "version": "GzmF+kn1Uwly",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.ana-and-ben-same-bug"
+    },
+    {
+      "questionKey": "2hh+J8RGZZyE",
+      "version": "2hh+J8RGZZyE",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.hotel-two-comments"
+    },
+    {
+      "questionKey": "NMp3NZGBjLGi",
+      "version": "NMp3NZGBjLGi",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.limit-from-5-to-30"
+    },
+    {
+      "questionKey": "iSVEMOY2Jr2s",
+      "version": "iSVEMOY2Jr2s",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.library-date-fix"
+    },
+    {
+      "questionKey": "WNrdaGEzxch/",
+      "version": "WNrdaGEzxch/",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.make-it-nicer"
+    },
+    {
+      "questionKey": "ml/J6sie5JhX",
+      "version": "ml/J6sie5JhX",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.hundred-changes-each"
+    },
+    {
+      "questionKey": "tNwbLE0aGBVu",
+      "version": "tNwbLE0aGBVu",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.loyalty-field"
+    },
+    {
+      "questionKey": "I5y6U8lgAV1T",
+      "version": "I5y6U8lgAV1T",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.here-in-the-log"
+    },
+    {
+      "questionKey": "ztys+KJI0mIP",
+      "version": "ztys+KJI0mIP",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.two-sales-scripts"
+    },
+    {
+      "questionKey": "kQyWfExA3L3B",
+      "version": "kQyWfExA3L3B",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.dentist-booking-limit"
+    },
+    {
+      "questionKey": "WVmkrO3izkLN",
+      "version": "WVmkrO3izkLN",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.invoice-last-step"
+    },
+    {
+      "questionKey": "OQhvF8V+y3D/",
+      "version": "OQhvF8V+y3D/",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.shrink-and-restore"
+    },
+    {
+      "questionKey": "AgARh0FXy7/u",
+      "version": "AgARh0FXy7/u",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.price-line-or-delivery-rule"
+    },
+    {
+      "questionKey": "WLGsXxi0Vc5n",
+      "version": "WLGsXxi0Vc5n",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.cancelled-bakery-orders"
+    },
+    {
+      "questionKey": "XVm8evgRG0Gp",
+      "version": "XVm8evgRG0Gp",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.tom-payment-merge"
+    },
+    {
+      "questionKey": "gPuSvPWV9Z5R",
+      "version": "gPuSvPWV9Z5R",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.bill-split-explained"
+    },
+    {
+      "questionKey": "nzfz7mT2kCed",
+      "version": "nzfz7mT2kCed",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.ivan-and-dana"
+    },
+    {
+      "questionKey": "/cS0K4FYxWE5",
+      "version": "/cS0K4FYxWE5",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.discount-over-fifty"
+    },
+    {
+      "questionKey": "uMjsw9nNxAPO",
+      "version": "uMjsw9nNxAPO",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.five-lines-checkout"
+    },
+    {
+      "questionKey": "rAE0ubgLKMhh",
+      "version": "rAE0ubgLKMhh",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.travel-app-auto-apply"
+    },
+    {
+      "questionKey": "kqyfG2N+xEcs",
+      "version": "kqyfG2N+xEcs",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.warehouse-alarm-sorting"
+    },
+    {
+      "questionKey": "GyvpsCRJzrT0",
+      "version": "GyvpsCRJzrT0",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.three-bot-approvals"
+    },
+    {
+      "questionKey": "xHsqIhstK4KA",
+      "version": "xHsqIhstK4KA",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.twice-as-fast-search"
+    },
+    {
+      "questionKey": "zrrJD69rn9oo",
+      "version": "zrrJD69rn9oo",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.same-agent-two-developers"
+    },
+    {
+      "questionKey": "v5BYezTBlL7o",
+      "version": "v5BYezTBlL7o",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.two-teams-one-ai"
+    },
+    {
+      "questionKey": "M6fRNasZyO4U",
+      "version": "M6fRNasZyO4U",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.files-left-open"
+    },
+    {
+      "questionKey": "J1GRe9sw1uYX",
+      "version": "J1GRe9sw1uYX",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.unused-weather-functions"
+    },
+    {
+      "questionKey": "pM/IgTesrywc",
+      "version": "pM/IgTesrywc",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.roman-numerals-and-ferries"
+    },
+    {
+      "questionKey": "vHn+qN4m0OKP",
+      "version": "vHn+qN4m0OKP",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.four-checkout-faults"
+    },
+    {
+      "questionKey": "OwGnxZytNTVs",
+      "version": "OwGnxZytNTVs",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.fifty-own-programs"
+    },
+    {
+      "questionKey": "BY0NGH6b+S3P",
+      "version": "BY0NGH6b+S3P",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.timetable-without-owner"
+    },
+    {
+      "questionKey": "46qUSHa7jlrF",
+      "version": "46qUSHa7jlrF",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.second-date-formatter"
+    },
+    {
+      "questionKey": "vYWJ3SJT2/rg",
+      "version": "vYWJ3SJT2/rg",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.gym-fee-tag"
+    },
+    {
+      "questionKey": "Q3OelS2vJX6f",
+      "version": "Q3OelS2vJX6f",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.maya-writes-first"
+    },
+    {
+      "questionKey": "BZGMmAhKUWK7",
+      "version": "BZGMmAhKUWK7",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.seventy-tabs"
+    },
+    {
+      "questionKey": "/dTrjREqHM0L",
+      "version": "/dTrjREqHM0L",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.line-or-old-files"
+    },
+    {
+      "questionKey": "3DyG2uJBzsLa",
+      "version": "3DyG2uJBzsLa",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.recipe-site-two-candidates"
+    },
+    {
+      "questionKey": "dtjH407DKqNT",
+      "version": "dtjH407DKqNT",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.fix-under-each-comment"
+    },
+    {
+      "questionKey": "htcZWDXQVF2v",
+      "version": "htcZWDXQVF2v",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.omar-release-hour"
+    },
+    {
+      "questionKey": "SMeSp9vGE7Dg",
+      "version": "SMeSp9vGE7Dg",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.twenty-developers-double-output"
+    },
+    {
+      "questionKey": "DyzhqWzz2Ab9",
+      "version": "DyzhqWzz2Ab9",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.coupon-price-function"
+    },
+    {
+      "questionKey": "uFxHh7YMJNpE",
+      "version": "uFxHh7YMJNpE",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.guest-list-sorting"
+    },
+    {
+      "questionKey": "OxESKt1QbQ1B",
+      "version": "OxESKt1QbQ1B",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.cafe-takings"
+    },
+    {
+      "questionKey": "HX8GctWR5FU0",
+      "version": "HX8GctWR5FU0",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.eighty-out-of-hundred"
+    },
+    {
+      "questionKey": "hDnp6VPWtql3",
+      "version": "hDnp6VPWtql3",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.library-late-fee"
+    },
+    {
+      "questionKey": "hWAVd5wbdQPB",
+      "version": "hWAVd5wbdQPB",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.cafe-stamp-card"
+    },
+    {
+      "questionKey": "9/GODrIe/Jo2",
+      "version": "9/GODrIe/Jo2",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.fifteen-or-six-comments"
+    },
+    {
+      "questionKey": "2gsFpI8zsq46",
+      "version": "2gsFpI8zsq46",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.hotel-discount-by-hand"
+    },
+    {
+      "questionKey": "0KjaZYOY/3e4",
+      "version": "0KjaZYOY/3e4",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.guess-before-code"
+    },
+    {
+      "questionKey": "AwkQQXwQeHXV",
+      "version": "AwkQQXwQeHXV",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.empty-cart-comment"
+    },
+    {
+      "questionKey": "kPQMkvbnpNwZ",
+      "version": "kPQMkvbnpNwZ",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.dates-on-screen"
+    },
+    {
+      "questionKey": "i4lpdY/gBy2H",
+      "version": "i4lpdY/gBy2H",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.friday-failure-labels"
+    },
+    {
+      "questionKey": "pQ8jTLCsKW72",
+      "version": "pQ8jTLCsKW72",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.payroll-longer-open"
+    },
+    {
+      "questionKey": "/QVauKwDPT4w",
+      "version": "/QVauKwDPT4w",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.weather-app-50-comments"
+    },
+    {
+      "questionKey": "+wXBlLkvIrOK",
+      "version": "+wXBlLkvIrOK",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.free-shipping-promise"
+    },
+    {
+      "questionKey": "izPmQE0N6z2M",
+      "version": "izPmQE0N6z2M",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.mia-page-long-comments"
+    },
+    {
+      "questionKey": "2nGCtOryM3sV",
+      "version": "2nGCtOryM3sV",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.two-unopened-pull-requests"
+    },
+    {
+      "questionKey": "XYcGELjZJFGj",
+      "version": "XYcGELjZJFGj",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.twelve-each-this-month"
+    },
+    {
+      "questionKey": "0oj7NaLNZVeO",
+      "version": "0oj7NaLNZVeO",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.delivery-cost-conflict"
+    },
+    {
+      "questionKey": "I92fPRtpU4J5",
+      "version": "I92fPRtpU4J5",
+      "file": "junior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.odd-function-from-march"
+    },
+    {
+      "questionKey": "BjvGJ7SOIFbe",
+      "version": "BjvGJ7SOIFbe",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.seven-pay-tests"
+    },
+    {
+      "questionKey": "7O/R1is2+ICg",
+      "version": "7O/R1is2+ICg",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.three-tax-copies"
+    },
+    {
+      "questionKey": "YoKlWx4rKvv5",
+      "version": "YoKlWx4rKvv5",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.library-books-two-questions"
+    },
+    {
+      "questionKey": "mLKFFA53WQ7c",
+      "version": "mLKFFA53WQ7c",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.address-reader"
+    },
+    {
+      "questionKey": "IPOKdeZjgLFK",
+      "version": "IPOKdeZjgLFK",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.fourteen-against-nine"
+    },
+    {
+      "questionKey": "9CV+rt6US1RI",
+      "version": "9CV+rt6US1RI",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.tax-rewrite-no-mistake"
+    },
+    {
+      "questionKey": "YVcFeCPQTcOy",
+      "version": "YVcFeCPQTcOy",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.news-app-rejections"
+    },
+    {
+      "questionKey": "AdKvzLo+4VvS",
+      "version": "AdKvzLo+4VvS",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.lea-and-jon"
+    },
+    {
+      "questionKey": "EeAlmtzHGw53",
+      "version": "EeAlmtzHGw53",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.rosa-revises"
+    },
+    {
+      "questionKey": "W/aA5XByncWM",
+      "version": "W/aA5XByncWM",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.tom-rejects-all"
+    },
+    {
+      "questionKey": "rq+5Nx0j1vEQ",
+      "version": "rq+5Nx0j1vEQ",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.loan-and-cancellation"
+    },
+    {
+      "questionKey": "+EJj8UkxnMLv",
+      "version": "+EJj8UkxnMLv",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.dollars-as-cents"
+    },
+    {
+      "questionKey": "jEmQw8H3UdrT",
+      "version": "jEmQw8H3UdrT",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.slow-product-search"
+    },
+    {
+      "questionKey": "P/vWW8wggiii",
+      "version": "P/vWW8wggiii",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.hotel-cancellation"
+    },
+    {
+      "questionKey": "f0QAnMl98A/p",
+      "version": "f0QAnMl98A/p",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.payroll-trial"
+    },
+    {
+      "questionKey": "ZlQ1X5ExxWiJ",
+      "version": "ZlQ1X5ExxWiJ",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.double-refund"
+    },
+    {
+      "questionKey": "a8Oj0B4NBJp1",
+      "version": "a8Oj0B4NBJp1",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.recipe-site-fresh-eyes"
+    },
+    {
+      "questionKey": "FC7x5w9SflY2",
+      "version": "FC7x5w9SflY2",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.missing-login-limit"
+    },
+    {
+      "questionKey": "1yL/NxL3Ylo6",
+      "version": "1yL/NxL3Ylo6",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.chat-app-merge-times"
+    },
+    {
+      "questionKey": "NlfgsCeMMNXO",
+      "version": "NlfgsCeMMNXO",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.refund-after-a-day"
+    },
+    {
+      "questionKey": "iIB2kSTdh57e",
+      "version": "iIB2kSTdh57e",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.summary-above-large-changes"
+    },
+    {
+      "questionKey": "fZERu6IFa3k4",
+      "version": "fZERu6IFa3k4",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.travel-site-fixes"
+    },
+    {
+      "questionKey": "S5CPaHagnNIy",
+      "version": "S5CPaHagnNIy",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.music-app-600-lines"
+    },
+    {
+      "questionKey": "c1qdibAS20ls",
+      "version": "c1qdibAS20ls",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.clinic-46-bugs"
+    },
+    {
+      "questionKey": "Ksi8/MYDulP7",
+      "version": "Ksi8/MYDulP7",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.weaker-reviewer-72"
+    },
+    {
+      "questionKey": "cTVhaPc+E+kl",
+      "version": "cTVhaPc+E+kl",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.discount-plugin-system"
+    },
+    {
+      "questionKey": "8XKTM4SEW3Us",
+      "version": "8XKTM4SEW3Us",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.edits-and-bug-fixes"
+    },
+    {
+      "questionKey": "pGRGPST/+6U7",
+      "version": "pGRGPST/+6U7",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.comments-per-line"
+    },
+    {
+      "questionKey": "HhTSpPN/vQno",
+      "version": "HhTSpPN/vQno",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.nine-shipping-rules"
+    },
+    {
+      "questionKey": "xjMvX4VZ0BSb",
+      "version": "xjMvX4VZ0BSb",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.hundred-wrong-programs"
+    },
+    {
+      "questionKey": "zJqwj4e9tBov",
+      "version": "zJqwj4e9tBov",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.full-disk-notes"
+    },
+    {
+      "questionKey": "vti8a+EULib7",
+      "version": "vti8a+EULib7",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.car-park-fee"
+    },
+    {
+      "questionKey": "geFdWyzne15k",
+      "version": "geFdWyzne15k",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.loyalty-points"
+    },
+    {
+      "questionKey": "xcPWEV7opFhX",
+      "version": "xcPWEV7opFhX",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.overcharged-invoices"
+    },
+    {
+      "questionKey": "8jhe91l1aTdm",
+      "version": "8jhe91l1aTdm",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.mina-removes-label"
+    },
+    {
+      "questionKey": "iX6AHATiqFlZ",
+      "version": "iX6AHATiqFlZ",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.bank-optional-label"
+    },
+    {
+      "questionKey": "AXYwPqqhG6Tk",
+      "version": "AXYwPqqhG6Tk",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.search-page-first-line"
+    },
+    {
+      "questionKey": "oPv5xcBgg0jC",
+      "version": "oPv5xcBgg0jC",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.report-means-fix"
+    },
+    {
+      "questionKey": "6sZddEhYQ47L",
+      "version": "6sZddEhYQ47L",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.mail-server-address"
+    },
+    {
+      "questionKey": "hJIYtgrG6cxK",
+      "version": "hJIYtgrG6cxK",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.filter-by-history"
+    },
+    {
+      "questionKey": "2Sn2i3aT7ZOK",
+      "version": "2Sn2i3aT7ZOK",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.fifty-trusted-functions"
+    },
+    {
+      "questionKey": "zi+zZjd2y9Al",
+      "version": "zi+zZjd2y9Al",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.bought-for-speed"
+    },
+    {
+      "questionKey": "idlOYEf8FS02",
+      "version": "idlOYEf8FS02",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.forty-down-to-twelve"
+    },
+    {
+      "questionKey": "wETBkG8/c3UV",
+      "version": "wETBkG8/c3UV",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.deleted-notes-box"
+    },
+    {
+      "questionKey": "rqN8We1kmZr5",
+      "version": "rqN8We1kmZr5",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.judge-first-attempts"
+    },
+    {
+      "questionKey": "5HIrL3m+w2YF",
+      "version": "5HIrL3m+w2YF",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.two-agents-one-average"
+    },
+    {
+      "questionKey": "+AdItvUPEOxn",
+      "version": "+AdItvUPEOxn",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.one-month-later"
+    },
+    {
+      "questionKey": "oo7inPDJljQx",
+      "version": "oo7inPDJljQx",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.sixty-second-report"
+    },
+    {
+      "questionKey": "CwWsnyB1G7of",
+      "version": "CwWsnyB1G7of",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.release-plan"
+    },
+    {
+      "questionKey": "X5BGRCR3CMFj",
+      "version": "X5BGRCR3CMFj",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.split-the-work"
+    },
+    {
+      "questionKey": "HnXAT/lNnkoa",
+      "version": "HnXAT/lNnkoa",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.grading-message"
+    },
+    {
+      "questionKey": "EM3+GwfDrnJ9",
+      "version": "EM3+GwfDrnJ9",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.museum-under-five"
+    },
+    {
+      "questionKey": "a3NsnBCPCjZa",
+      "version": "a3NsnBCPCjZa",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.tidy-hotel-change"
+    },
+    {
+      "questionKey": "8onOTjvGF7XG",
+      "version": "8onOTjvGF7XG",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.intern-checks-booking-code"
+    },
+    {
+      "questionKey": "4e4ov4zKB9ab",
+      "version": "4e4ov4zKB9ab",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.ninety-silent-rejections"
+    },
+    {
+      "questionKey": "yfWQ/pYkTMB/",
+      "version": "yfWQ/pYkTMB/",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.nina-two-changes"
+    },
+    {
+      "questionKey": "O7JjamQ3wcKL",
+      "version": "O7JjamQ3wcKL",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.what-is-a-duplicate"
+    },
+    {
+      "questionKey": "Nwy34i0XNuZf",
+      "version": "Nwy34i0XNuZf",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.time-zone-claim"
+    },
+    {
+      "questionKey": "/jh0TfqtL06J",
+      "version": "/jh0TfqtL06J",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.library-eighty-discarded"
+    },
+    {
+      "questionKey": "Oggi1OxIlNLH",
+      "version": "Oggi1OxIlNLH",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.ninety-times-correct"
+    },
+    {
+      "questionKey": "G0uMbzR8oKop",
+      "version": "G0uMbzR8oKop",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.map-library-two-groups"
+    },
+    {
+      "questionKey": "hYm/abgRpeGP",
+      "version": "hYm/abgRpeGP",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.thirty-hours-saved"
+    },
+    {
+      "questionKey": "domciL2RqYG6",
+      "version": "domciL2RqYG6",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.renamed-price"
+    },
+    {
+      "questionKey": "tMORcS9xTIo1",
+      "version": "tMORcS9xTIo1",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.password-reset-900-lines"
+    },
+    {
+      "questionKey": "2t2pu8WuxwDd",
+      "version": "2t2pu8WuxwDd",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.fee-and-method"
+    },
+    {
+      "questionKey": "XYT0Bh9cK3fR",
+      "version": "XYT0Bh9cK3fR",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.photo-function-temperature"
+    },
+    {
+      "questionKey": "mGp4q125VWHX",
+      "version": "mGp4q125VWHX",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.pretend-courier"
+    },
+    {
+      "questionKey": "xDzWj1DfpBAd",
+      "version": "xDzWj1DfpBAd",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.empty-sorted-list"
+    },
+    {
+      "questionKey": "W632A7Us3y70",
+      "version": "W632A7Us3y70",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.courier-second-model"
+    },
+    {
+      "questionKey": "NaoEsf8zo0S6",
+      "version": "NaoEsf8zo0S6",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.tidy-lending-program"
+    },
+    {
+      "questionKey": "ZUHPibND5eBF",
+      "version": "ZUHPibND5eBF",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.empty-file-twice"
+    },
+    {
+      "questionKey": "boKRW312NeXv",
+      "version": "boKRW312NeXv",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.one-extra-store-reviewer"
+    },
+    {
+      "questionKey": "Z3lQt2TE9L/i",
+      "version": "Z3lQt2TE9L/i",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.dan-168-of-200"
+    },
+    {
+      "questionKey": "DlNN/eupTLte",
+      "version": "DlNN/eupTLte",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.first-day-bug-hunt"
+    },
+    {
+      "questionKey": "UrGgZP/qQRbI",
+      "version": "UrGgZP/qQRbI",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.trust-score-rises"
+    },
+    {
+      "questionKey": "lJzMC/ajOkAp",
+      "version": "lJzMC/ajOkAp",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.keep-five-of-ten"
+    },
+    {
+      "questionKey": "b5XlwuULILk3",
+      "version": "b5XlwuULILk3",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.leo-avoids-maria"
+    },
+    {
+      "questionKey": "IodAwGDBrPS0",
+      "version": "IodAwGDBrPS0",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.train-tickets-350-dropped"
+    },
+    {
+      "questionKey": "bMY21tHDJazR",
+      "version": "bMY21tHDJazR",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.delivery-app-all-files"
+    },
+    {
+      "questionKey": "PbKCj+ZhVMyo",
+      "version": "PbKCj+ZhVMyo",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.eighty-merges-with-repairs"
+    },
+    {
+      "questionKey": "tFdhQWeFJnln",
+      "version": "tFdhQWeFJnln",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.two-minute-first-review"
+    },
+    {
+      "questionKey": "2V52Z1qJo2wT",
+      "version": "2V52Z1qJo2wT",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.export-code-without-owner"
+    },
+    {
+      "questionKey": "ZFvySLrf5qHm",
+      "version": "ZFvySLrf5qHm",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.shared-date-formatter"
+    },
+    {
+      "questionKey": "umhuAWLe9GHW",
+      "version": "umhuAWLe9GHW",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.forty-issues"
+    },
+    {
+      "questionKey": "I9XU9QEqaN9+",
+      "version": "I9XU9QEqaN9+",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.nightly-map-function"
+    },
+    {
+      "questionKey": "zL9vL9AKYuko",
+      "version": "zL9vL9AKYuko",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.order-helpers"
+    },
+    {
+      "questionKey": "2kMdv0Mz80bU",
+      "version": "2kMdv0Mz80bU",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.overnight-tests"
+    },
+    {
+      "questionKey": "cv47EIOtm5PC",
+      "version": "cv47EIOtm5PC",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.shared-total"
+    },
+    {
+      "questionKey": "7ozeHNvH2Kka",
+      "version": "7ozeHNvH2Kka",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.empty-test-folder"
+    },
+    {
+      "questionKey": "v15ZaODTnci2",
+      "version": "v15ZaODTnci2",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.sam-ticket-prices"
+    },
+    {
+      "questionKey": "P9eJSTB7nPGK",
+      "version": "P9eJSTB7nPGK",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.weather-app-second-try"
+    },
+    {
+      "questionKey": "aeGPPTg5D3/h",
+      "version": "aeGPPTg5D3/h",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.bank-only-author-knows"
+    },
+    {
+      "questionKey": "CvhRoKZr+sdY",
+      "version": "CvhRoKZr+sdY",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.payroll-verdicts"
+    },
+    {
+      "questionKey": "hrxFq1Iv5XbI",
+      "version": "hrxFq1Iv5XbI",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.calendar-five-in-one"
+    },
+    {
+      "questionKey": "ZKMxuhzxo1/7",
+      "version": "ZKMxuhzxo1/7",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.museum-dashboard-ten"
+    },
+    {
+      "questionKey": "a1KnO1T3vr00",
+      "version": "a1KnO1T3vr00",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.vendor-85-of-100"
+    },
+    {
+      "questionKey": "LcDONJfu2lcs",
+      "version": "LcDONJfu2lcs",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.fourteen-bot-rounds"
+    },
+    {
+      "questionKey": "Brm5AX+2b/Tu",
+      "version": "Brm5AX+2b/Tu",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.steady-share-double-merges"
+    },
+    {
+      "questionKey": "7Dkbi0wvh7kH",
+      "version": "7Dkbi0wvh7kH",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.tidy-skips-review"
+    },
+    {
+      "questionKey": "PQV54//IWx0x",
+      "version": "PQV54//IWx0x",
+      "file": "mid.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.login-fix-twelve-days"
+    },
+    {
+      "questionKey": "Ol2pszqPT0eh",
+      "version": "Ol2pszqPT0eh",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.vanished-issues"
+    },
+    {
+      "questionKey": "726ewpAaCktt",
+      "version": "726ewpAaCktt",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.museum-warm-comments"
+    },
+    {
+      "questionKey": "WTUUZqvptgtt",
+      "version": "WTUUZqvptgtt",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.one-strong-call"
+    },
+    {
+      "questionKey": "o0PJLRss6Uj2",
+      "version": "o0PJLRss6Uj2",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.trial-mix"
+    },
+    {
+      "questionKey": "dRtWvRPZbS0E",
+      "version": "dRtWvRPZbS0E",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.apply-button-same-findings"
+    },
+    {
+      "questionKey": "TsyZOWvJ6ej3",
+      "version": "TsyZOWvJ6ej3",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.three-teams-one-average"
+    },
+    {
+      "questionKey": "d9IU80wxU9uM",
+      "version": "d9IU80wxU9uM",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.parking-file-doubles"
+    },
+    {
+      "questionKey": "F9U3SwEomD1T",
+      "version": "F9U3SwEomD1T",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.queue-with-224-rounds"
+    },
+    {
+      "questionKey": "1DhA24WEgFqe",
+      "version": "1DhA24WEgFqe",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.bank-steady-rates"
+    },
+    {
+      "questionKey": "E8XcfDNbyB5Z",
+      "version": "E8XcfDNbyB5Z",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.reviewed-changes-fail-more"
+    },
+    {
+      "questionKey": "EqYCRzoUcbsX",
+      "version": "EqYCRzoUcbsX",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.whole-project-view"
+    },
+    {
+      "questionKey": "GyfUVA3nrRtj",
+      "version": "GyfUVA3nrRtj",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.classes-that-now-build"
+    },
+    {
+      "questionKey": "ITtrZF79H6vX",
+      "version": "ITtrZF79H6vX",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.image-job-limit"
+    },
+    {
+      "questionKey": "tuv+SXOJnNo9",
+      "version": "tuv+SXOJnNo9",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.box-plus-weight"
+    },
+    {
+      "questionKey": "o9C9+Q+Qevxa",
+      "version": "o9C9+Q+Qevxa",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.four-invoice-jobs"
+    },
+    {
+      "questionKey": "TcyIJQzQQBUH",
+      "version": "TcyIJQzQQBUH",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.thirty-working-days"
+    },
+    {
+      "questionKey": "MYaQVEUyQJy7",
+      "version": "MYaQVEUyQJy7",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.festival-question-buried"
+    },
+    {
+      "questionKey": "Tc4/97X1fyl1",
+      "version": "Tc4/97X1fyl1",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.structured-map-descriptions"
+    },
+    {
+      "questionKey": "OqfUPzpKYxVH",
+      "version": "OqfUPzpKYxVH",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.ines-login-repair"
+    },
+    {
+      "questionKey": "eNbZJEid0KLp",
+      "version": "eNbZJEid0KLp",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.two-review-screens"
+    },
+    {
+      "questionKey": "8blSkyysOcyW",
+      "version": "8blSkyysOcyW",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.label-fix-and-pricing"
+    },
+    {
+      "questionKey": "gsKh/eoMaCll",
+      "version": "gsKh/eoMaCll",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.web-team-and-data-team"
+    },
+    {
+      "questionKey": "lqGWOovTt1/U",
+      "version": "lqGWOovTt1/U",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.seventy-five-and-thirty-nine"
+    },
+    {
+      "questionKey": "E7QVOGpYmGwl",
+      "version": "E7QVOGpYmGwl",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.invoice-tax-rate"
+    },
+    {
+      "questionKey": "hlF0q6PRChe5",
+      "version": "hlF0q6PRChe5",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.limit-to-save-a-week"
+    },
+    {
+      "questionKey": "/hmk70nycx5y",
+      "version": "/hmk70nycx5y",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.banking-security-merges"
+    },
+    {
+      "questionKey": "q9LD2uSzF+30",
+      "version": "q9LD2uSzF+30",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.effort-tool-not-dates"
+    },
+    {
+      "questionKey": "Tp4T2Pr+wLWa",
+      "version": "Tp4T2Pr+wLWa",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.fifty-merged-samples"
+    },
+    {
+      "questionKey": "TPRYt4+SIRe/",
+      "version": "TPRYt4+SIRe/",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.high-quality-scores"
+    },
+    {
+      "questionKey": "Gy8IVfXfsn2T",
+      "version": "Gy8IVfXfsn2T",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.reviewer-training-set"
+    },
+    {
+      "questionKey": "i3nAOf2I9NMS",
+      "version": "i3nAOf2I9NMS",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.library-against-private-app"
+    },
+    {
+      "questionKey": "wxUC3iXwiH+7",
+      "version": "wxUC3iXwiH+7",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.crash-then-totals"
+    },
+    {
+      "questionKey": "99YhD990vnDl",
+      "version": "99YhD990vnDl",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.thirty-five-comments"
+    },
+    {
+      "questionKey": "Hxpih0rDYkqD",
+      "version": "Hxpih0rDYkqD",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.famous-project"
+    },
+    {
+      "questionKey": "gkjjlrWje4x3",
+      "version": "gkjjlrWje4x3",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.zero-dollar-parcel"
+    },
+    {
+      "questionKey": "M5HYRoMjf5b9",
+      "version": "M5HYRoMjf5b9",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.games-project-script"
+    },
+    {
+      "questionKey": "7zVpkh6S0GMR",
+      "version": "7zVpkh6S0GMR",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.video-library-owners"
+    },
+    {
+      "questionKey": "pPpqs75vHJGz",
+      "version": "pPpqs75vHJGz",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.leap-year-vote"
+    },
+    {
+      "questionKey": "PuOx4hY+ZEPb",
+      "version": "PuOx4hY+ZEPb",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.seniors-only-comments"
+    },
+    {
+      "questionKey": "OgXesOMt2woo",
+      "version": "OgXesOMt2woo",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.refactored-stock-count"
+    },
+    {
+      "questionKey": "XeboOeNphcqi",
+      "version": "XeboOeNphcqi",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.eighty-percent-rule"
+    },
+    {
+      "questionKey": "6jUGi7bcKa4x",
+      "version": "6jUGi7bcKa4x",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.chat-app-open-requests"
+    },
+    {
+      "questionKey": "uopW/JFQLm4F",
+      "version": "uopW/JFQLm4F",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.trial-missed-reviewers"
+    },
+    {
+      "questionKey": "vII5i1TQy3g6",
+      "version": "vII5i1TQy3g6",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.famous-and-unknown-projects"
+    },
+    {
+      "questionKey": "hPO26/BtUhOZ",
+      "version": "hPO26/BtUhOZ",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.director-trusts-two-percent"
+    },
+    {
+      "questionKey": "CgN36F1O01nF",
+      "version": "CgN36F1O01nF",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.double-the-feature-tests"
+    },
+    {
+      "questionKey": "lc7Tp3xRHYJA",
+      "version": "lc7Tp3xRHYJA",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.ninety-old-mistakes"
+    },
+    {
+      "questionKey": "1L/XPUCWFUB3",
+      "version": "1L/XPUCWFUB3",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.agent-stops-early"
+    },
+    {
+      "questionKey": "M67cYvdy2Hki",
+      "version": "M67cYvdy2Hki",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.missing-exchange-rate"
+    },
+    {
+      "questionKey": "BbKk2NbBOdQa",
+      "version": "BbKk2NbBOdQa",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.four-hundred-hours"
+    },
+    {
+      "questionKey": "LoUNqhlj0X/+",
+      "version": "LoUNqhlj0X/+",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.added-price-service"
+    },
+    {
+      "questionKey": "cNEV7MmD5bB8",
+      "version": "cNEV7MmD5bB8",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.warehouse-misses"
+    },
+    {
+      "questionKey": "goiYtetDqPco",
+      "version": "goiYtetDqPco",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.accepting-is-not-reading",
+      "scenarioId": "ai_code_review.accepting-is-not-reading.warning-inside-suggestion"
+    },
+    {
+      "questionKey": "Yi5BE839Oeu8",
+      "version": "Yi5BE839Oeu8",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.payroll-five-claims"
+    },
+    {
+      "questionKey": "BTdn0f6AL///",
+      "version": "BTdn0f6AL///",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.payroll-label-tiring"
+    },
+    {
+      "questionKey": "5vpidVNtZYvC",
+      "version": "5vpidVNtZYvC",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.nadia-net-time"
+    },
+    {
+      "questionKey": "ftL/86SnyLQ4",
+      "version": "ftL/86SnyLQ4",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.wait-for-commit"
+    },
+    {
+      "questionKey": "bF7xRYjw2lpz",
+      "version": "bF7xRYjw2lpz",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.billing-summaries"
+    },
+    {
+      "questionKey": "y1bf+ToAK1tR",
+      "version": "y1bf+ToAK1tR",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.hospital-28-right"
+    },
+    {
+      "questionKey": "tBl8LnObINJw",
+      "version": "tBl8LnObINJw",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.new-hire-and-veteran"
+    },
+    {
+      "questionKey": "XEa4ry0GbbcS",
+      "version": "XEa4ry0GbbcS",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.five-line-rule"
+    },
+    {
+      "questionKey": "5Y4TdyEpEwPk",
+      "version": "5Y4TdyEpEwPk",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.six-parts-that-need-each-other"
+    },
+    {
+      "questionKey": "BPCrT36/GESR",
+      "version": "BPCrT36/GESR",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.script-counts-commits"
+    },
+    {
+      "questionKey": "0kxPNqBkmv1r",
+      "version": "0kxPNqBkmv1r",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.two-ways-to-count-undone"
+    },
+    {
+      "questionKey": "Y21nSVxzS+ci",
+      "version": "Y21nSVxzS+ci",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.three-times-slower-slide"
+    },
+    {
+      "questionKey": "6/T6K+PlARf1",
+      "version": "6/T6K+PlARf1",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.twelve-faster-loops"
+    },
+    {
+      "questionKey": "5I77t2JiFcHF",
+      "version": "5I77t2JiFcHF",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.six-order-functions"
+    },
+    {
+      "questionKey": "Lhqf0qXPAqEH",
+      "version": "Lhqf0qXPAqEH",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.museum-tram"
+    },
+    {
+      "questionKey": "99F1JnGTHxUR",
+      "version": "99F1JnGTHxUR",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.slow-report"
+    },
+    {
+      "questionKey": "2IeYMW6i+UJv",
+      "version": "2IeYMW6i+UJv",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.one-in-four"
+    },
+    {
+      "questionKey": "ll1g9ljvVC4P",
+      "version": "ll1g9ljvVC4P",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.old-phone-promise"
+    },
+    {
+      "questionKey": "SeHxBJtsaV8/",
+      "version": "SeHxBJtsaV8/",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.approvals-agent-and-people"
+    },
+    {
+      "questionKey": "eeyBNlZkSPZO",
+      "version": "eeyBNlZkSPZO",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.ada-and-ben"
+    },
+    {
+      "questionKey": "Wxqvzo7wVqBw",
+      "version": "Wxqvzo7wVqBw",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.ana-and-ben-swap"
+    },
+    {
+      "questionKey": "m29LgPHK2Toc",
+      "version": "m29LgPHK2Toc",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.import-tax-amount"
+    },
+    {
+      "questionKey": "runIU3zjB5qx",
+      "version": "runIU3zjB5qx",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.ten-percent-colored"
+    },
+    {
+      "questionKey": "9GxyjsQzmmn/",
+      "version": "9GxyjsQzmmn/",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.web-and-satellite"
+    },
+    {
+      "questionKey": "nrHS09vvJUO0",
+      "version": "nrHS09vvJUO0",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.forty-of-five-hundred"
+    },
+    {
+      "questionKey": "peIo/DQbdn7w",
+      "version": "peIo/DQbdn7w",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.school-app-blocked-pile"
+    },
+    {
+      "questionKey": "bznGSf20C4ND",
+      "version": "bznGSf20C4ND",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.extra-reviews-on-help-pages"
+    },
+    {
+      "questionKey": "vEFmhhkcQFen",
+      "version": "vEFmhhkcQFen",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.thirty-always-waiting"
+    },
+    {
+      "questionKey": "C+ANMhGmILYv",
+      "version": "C+ANMhGmILYv",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.merged-means-good-labels"
+    },
+    {
+      "questionKey": "8DfOWT/aGQb3",
+      "version": "8DfOWT/aGQb3",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.line-8-and-line-22"
+    },
+    {
+      "questionKey": "a9pW7XKQL8mV",
+      "version": "a9pW7XKQL8mV",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.three-late-books"
+    },
+    {
+      "questionKey": "AZNc9Xd1YSKO",
+      "version": "AZNc9Xd1YSKO",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.refund-reason-query"
+    },
+    {
+      "questionKey": "wD0QKXS/0zU0",
+      "version": "wD0QKXS/0zU0",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.forty-two-left"
+    },
+    {
+      "questionKey": "PTdpHCzgEzjq",
+      "version": "PTdpHCzgEzjq",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.two-testers"
+    },
+    {
+      "questionKey": "YUYCXUgGo9e2",
+      "version": "YUYCXUgGo9e2",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.loose-wallet"
+    },
+    {
+      "questionKey": "QaCTu6sEGqYq",
+      "version": "QaCTu6sEGqYq",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.sales-page-export-button"
+    },
+    {
+      "questionKey": "36tgs48E4Jdh",
+      "version": "36tgs48E4Jdh",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.tuned-descriptions"
+    },
+    {
+      "questionKey": "3mkAZl3wh7Ie",
+      "version": "3mkAZl3wh7Ie",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.holiday-dates-two-copies"
+    },
+    {
+      "questionKey": "ESgPLbbi+vqj",
+      "version": "ESgPLbbi+vqj",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.ten-second-pause"
+    },
+    {
+      "questionKey": "K3a7ICrKdsEg",
+      "version": "K3a7ICrKdsEg",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.workshop-results"
+    },
+    {
+      "questionKey": "MRXlHMUPyHuG",
+      "version": "MRXlHMUPyHuG",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.locked-accept-key"
+    },
+    {
+      "questionKey": "lWL1PmuqF44y",
+      "version": "lWL1PmuqF44y",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.hospital-rota-reviewers"
+    },
+    {
+      "questionKey": "cmZe13H3ysDj",
+      "version": "cmZe13H3ysDj",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.suggestions-cost-attention",
+      "scenarioId": "ai_code_review.suggestions-cost-attention.game-studio-comparison"
+    },
+    {
+      "questionKey": "L6tqDL5mteKE",
+      "version": "L6tqDL5mteKE",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.payroll-tax-office-examples"
+    },
+    {
+      "questionKey": "szsIHxs+HnVw",
+      "version": "szsIHxs+HnVw",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.bugs-missing-from-reverts"
+    },
+    {
+      "questionKey": "fhCj/3y1y23D",
+      "version": "fhCj/3y1y23D",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.january-against-june"
+    },
+    {
+      "questionKey": "4QJkyWPKsQxI",
+      "version": "4QJkyWPKsQxI",
+      "file": "senior.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.hundred-line-limit"
+    },
+    {
+      "questionKey": "5H6TTtn4u6gO",
+      "version": "5H6TTtn4u6gO",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.monthly-retraining"
+    },
+    {
+      "questionKey": "XsII67RjZpsY",
+      "version": "XsII67RjZpsY",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.easy-work-moves-to-agent"
+    },
+    {
+      "questionKey": "NpY9RHCsjGWJ",
+      "version": "NpY9RHCsjGWJ",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.duplicate-work-across-teams"
+    },
+    {
+      "questionKey": "6fjxIeTIXnNS",
+      "version": "6fjxIeTIXnNS",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.same-comments-every-week"
+    },
+    {
+      "questionKey": "dAObWg//rFk7",
+      "version": "dAObWg//rFk7",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.four-refund-rules"
+    },
+    {
+      "questionKey": "sJOyfKfc5ZLw",
+      "version": "sJOyfKfc5ZLw",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.volunteer-reviewers"
+    },
+    {
+      "questionKey": "8PTr970DuQoW",
+      "version": "8PTr970DuQoW",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.ferry-list-order"
+    },
+    {
+      "questionKey": "vr+etpAsgz8y",
+      "version": "vr+etpAsgz8y",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.six-months-of-rereading"
+    },
+    {
+      "questionKey": "xCF71w9QXqnS",
+      "version": "xCF71w9QXqnS",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.year-of-snapshots"
+    },
+    {
+      "questionKey": "cg55MhEx3cCz",
+      "version": "cg55MhEx3cCz",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.tangled-insurance-prices"
+    },
+    {
+      "questionKey": "Bcl02Ymlp6XL",
+      "version": "Bcl02Ymlp6XL",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.forty-merged-speedups"
+    },
+    {
+      "questionKey": "v6IH6pNMDgn4",
+      "version": "v6IH6pNMDgn4",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.new-model-new-mix"
+    },
+    {
+      "questionKey": "cA15owMKIHN1",
+      "version": "cA15owMKIHN1",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.check-names-and-usage",
+      "scenarioId": "ai_code_review.check-names-and-usage.fourteen-price-functions"
+    },
+    {
+      "questionKey": "SFlK7QkCzrki",
+      "version": "SFlK7QkCzrki",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.filter-generated-tests",
+      "scenarioId": "ai_code_review.filter-generated-tests.january-to-december"
+    },
+    {
+      "questionKey": "q2DliMBlP5/D",
+      "version": "q2DliMBlP5/D",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.quarterly-ranking"
+    },
+    {
+      "questionKey": "mCBFIaA7EPcm",
+      "version": "mCBFIaA7EPcm",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.falling-rejections"
+    },
+    {
+      "questionKey": "d1UvFJ1gQlcW",
+      "version": "d1UvFJ1gQlcW",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.loan-checks-sure-unsure"
+    },
+    {
+      "questionKey": "C7hfiu0qJhxH",
+      "version": "C7hfiu0qJhxH",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.bugs-per-hour"
+    },
+    {
+      "questionKey": "Q4yADxZ9L7sa",
+      "version": "Q4yADxZ9L7sa",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.twelve-comments-each-month"
+    },
+    {
+      "questionKey": "Blyr8EhW2YDB",
+      "version": "Blyr8EhW2YDB",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.mia-sees-nothing"
+    },
+    {
+      "questionKey": "sUxPB+HI9pTE",
+      "version": "sUxPB+HI9pTE",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.explanation-pilot"
+    },
+    {
+      "questionKey": "QNafxGHipkKY",
+      "version": "QNafxGHipkKY",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.accepters-and-rejecters"
+    },
+    {
+      "questionKey": "OnA+6fHk+jpk",
+      "version": "OnA+6fHk+jpk",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.ticket-app-launch-rush"
+    },
+    {
+      "questionKey": "gFgo4W3BscRa",
+      "version": "gFgo4W3BscRa",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.three-thousand-reviews"
+    },
+    {
+      "questionKey": "qpm1mff7RPus",
+      "version": "qpm1mff7RPus",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.insurance-old-rules"
+    },
+    {
+      "questionKey": "tHesu8tMWulQ",
+      "version": "tHesu8tMWulQ",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.forty-teams-in-march"
+    },
+    {
+      "questionKey": "nYCnJLBTsXA4",
+      "version": "nYCnJLBTsXA4",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.follow-code-after-the-merge",
+      "scenarioId": "ai_code_review.follow-code-after-the-merge.neater-model-less-review"
+    },
+    {
+      "questionKey": "dvnm2jbwjLmy",
+      "version": "dvnm2jbwjLmy",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.billing-stops-at-night"
+    },
+    {
+      "questionKey": "mKcp8hoGAg5H",
+      "version": "mKcp8hoGAg5H",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.twenty-three-a-month"
+    },
+    {
+      "questionKey": "G2LHlWAXJZNb",
+      "version": "G2LHlWAXJZNb",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.after-the-name-list"
+    },
+    {
+      "questionKey": "Bh7z12zvdHls",
+      "version": "Bh7z12zvdHls",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.sixty-small-slowdowns"
+    },
+    {
+      "questionKey": "qEkbumA/eGH/",
+      "version": "qEkbumA/eGH/",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.nightly-price-rollback"
+    },
+    {
+      "questionKey": "iyVqiPGNvBED",
+      "version": "iyVqiPGNvBED",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.time-zone-outages"
+    },
+    {
+      "questionKey": "eUEMiVkExFHA",
+      "version": "eUEMiVkExFHA",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.verify-against-a-sound-specification",
+      "scenarioId": "ai_code_review.verify-against-a-sound-specification.verified-label"
+    },
+    {
+      "questionKey": "BXYygfeY4TbU",
+      "version": "BXYygfeY4TbU",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.map-library-newcomers"
+    },
+    {
+      "questionKey": "sNocY4mzym4H",
+      "version": "sNocY4mzym4H",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.what-people-add-to-review",
+      "scenarioId": "ai_code_review.what-people-add-to-review.shipping-untried-changes"
+    },
+    {
+      "questionKey": "Tdsq+Uu79CwA",
+      "version": "Tdsq+Uu79CwA",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.late-fee-five-days"
+    },
+    {
+      "questionKey": "kOG/lzgqFDiB",
+      "version": "kOG/lzgqFDiB",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.ok-in-two-seconds"
+    },
+    {
+      "questionKey": "JFgwe3G1rHBf",
+      "version": "JFgwe3G1rHBf",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.fifty-minute-tests"
+    },
+    {
+      "questionKey": "cqX0XV2lJQn5",
+      "version": "cqX0XV2lJQn5",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.insurer-first-day"
+    },
+    {
+      "questionKey": "Bx6WOZ2+/QZ0",
+      "version": "Bx6WOZ2+/QZ0",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.pair-tools-by-ability",
+      "scenarioId": "ai_code_review.pair-tools-by-ability.upgraded-writer-old-reviewer"
+    },
+    {
+      "questionKey": "fB5/StlIB00k",
+      "version": "fB5/StlIB00k",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.second-ai-labels"
+    },
+    {
+      "questionKey": "io6wbmmTwSrE",
+      "version": "io6wbmmTwSrE",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.twelve-to-280-lines"
+    },
+    {
+      "questionKey": "6yPQvbMYFFL7",
+      "version": "6yPQvbMYFFL7",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.forty-day-public-fix"
+    },
+    {
+      "questionKey": "rS62CYsbjVMm",
+      "version": "rS62CYsbjVMm",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.shop-tool-in-hospital"
+    },
+    {
+      "questionKey": "/3c9TlDOCLKX",
+      "version": "/3c9TlDOCLKX",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.fifty-new-developers"
+    },
+    {
+      "questionKey": "4sn9S5T7Z1L5",
+      "version": "4sn9S5T7Z1L5",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.one-marked-line"
+    },
+    {
+      "questionKey": "186rok82S1BY",
+      "version": "186rok82S1BY",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.clear-out-leftovers",
+      "scenarioId": "ai_code_review.clear-out-leftovers.three-assistants"
+    },
+    {
+      "questionKey": "k20WTsMd2Xb9",
+      "version": "k20WTsMd2Xb9",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.six-linked-parts"
+    },
+    {
+      "questionKey": "itUB89vtYRvl",
+      "version": "itUB89vtYRvl",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.four-hundred-stored-tests"
+    },
+    {
+      "questionKey": "A4OkfwGTtVD8",
+      "version": "A4OkfwGTtVD8",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.repair-with-outside-feedback",
+      "scenarioId": "ai_code_review.repair-with-outside-feedback.warnings-without-judgment"
+    },
+    {
+      "questionKey": "awy2EcoAccR5",
+      "version": "awy2EcoAccR5",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.four-pieces-one-check"
+    },
+    {
+      "questionKey": "elcee9wv+eoG",
+      "version": "elcee9wv+eoG",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.hospital-label-rule"
+    },
+    {
+      "questionKey": "QvCZWTMFbAWR",
+      "version": "QvCZWTMFbAWR",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.eighteen-months-five-reviewers"
+    },
+    {
+      "questionKey": "n/dZmxix8cEX",
+      "version": "n/dZmxix8cEX",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.check-the-description",
+      "scenarioId": "ai_code_review.check-the-description.how-i-tested-this"
+    },
+    {
+      "questionKey": "q0/cuAAe+JVz",
+      "version": "q0/cuAAe+JVz",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.new-version-less-color"
+    },
+    {
+      "questionKey": "k40+tFhoi8Ls",
+      "version": "k40+tFhoi8Ls",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.comments-for-maintainers"
+    },
+    {
+      "questionKey": "47RQc6qwCdBB",
+      "version": "47RQc6qwCdBB",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.vanishing-functions"
+    },
+    {
+      "questionKey": "T+AnOGY5+nYm",
+      "version": "T+AnOGY5+nYm",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.rewrite-until-no-complaints"
+    },
+    {
+      "questionKey": "70GVhrwNPyr0",
+      "version": "70GVhrwNPyr0",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.four-an-hour"
+    },
+    {
+      "questionKey": "1vAzRh4ESNH+",
+      "version": "1vAzRh4ESNH+",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.ninety-to-sixty"
+    },
+    {
+      "questionKey": "b+6L+ff1eGL+",
+      "version": "b+6L+ff1eGL+",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.one-line-tasks"
+    },
+    {
+      "questionKey": "l9e11I4SOUrv",
+      "version": "l9e11I4SOUrv",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.dropped-reviews-in-report"
+    },
+    {
+      "questionKey": "PbsqbyhYOD5I",
+      "version": "PbsqbyhYOD5I",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.read-a-merge-as-a-decision",
+      "scenarioId": "ai_code_review.read-a-merge-as-a-decision.self-fulfilling-scores"
+    },
+    {
+      "questionKey": "/Kj2LiW6Uvj3",
+      "version": "/Kj2LiW6Uvj3",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.twelve-booking-screens"
+    },
+    {
+      "questionKey": "n3I+sC5RirPw",
+      "version": "n3I+sC5RirPw",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.monthly-text-mistake"
+    },
+    {
+      "questionKey": "4CzE8PUPfP6J",
+      "version": "4CzE8PUPfP6J",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.recognize-generated-bugs",
+      "scenarioId": "ai_code_review.recognize-generated-bugs.ten-year-checklist"
+    },
+    {
+      "questionKey": "sKJtQRz0OEIw",
+      "version": "sKJtQRz0OEIw",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.eighty-percent-rule"
+    },
+    {
+      "questionKey": "idcjvX4mreFu",
+      "version": "idcjvX4mreFu",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-a-score-by-its-tests",
+      "scenarioId": "ai_code_review.judge-a-score-by-its-tests.may-report"
+    },
+    {
+      "questionKey": "k1zapITAiQDD",
+      "version": "k1zapITAiQDD",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.ninety-percent-rule"
+    },
+    {
+      "questionKey": "TzNhUsSkUXKg",
+      "version": "TzNhUsSkUXKg",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.accepting-is-not-reading",
+      "scenarioId": "ai_code_review.accepting-is-not-reading.two-reader-rule"
+    },
+    {
+      "questionKey": "7pTLm5xfkpl4",
+      "version": "7pTLm5xfkpl4",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.easy-approval-is-not-quality",
+      "scenarioId": "ai_code_review.easy-approval-is-not-quality.bookstore-search-module"
+    },
+    {
+      "questionKey": "HGG+oZRYI1W1",
+      "version": "HGG+oZRYI1W1",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.label-on-ninety-two"
+    },
+    {
+      "questionKey": "aEoz9/G58TTB",
+      "version": "aEoz9/G58TTB",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.booking-service-year"
+    },
+    {
+      "questionKey": "PMrPksc5DkPC",
+      "version": "PMrPksc5DkPC",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.set-up-independent-judgment",
+      "scenarioId": "ai_code_review.set-up-independent-judgment.split-the-duty"
+    },
+    {
+      "questionKey": "mjs2nNBAQwqy",
+      "version": "mjs2nNBAQwqy",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.payment-retry-docs"
+    },
+    {
+      "questionKey": "3fF/9gIK94Vl",
+      "version": "3fF/9gIK94Vl",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-reading-cost",
+      "scenarioId": "ai_code_review.count-the-reading-cost.fourth-bot-ready"
+    },
+    {
+      "questionKey": "zNl2EhiqUMUc",
+      "version": "zNl2EhiqUMUc",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.only-flagged-lines"
+    },
+    {
+      "questionKey": "TdNcYDrukzw7",
+      "version": "TdNcYDrukzw7",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.keep-people-deciding",
+      "scenarioId": "ai_code_review.keep-people-deciding.hotel-two-reviewers"
+    },
+    {
+      "questionKey": "LdzuayU2Xn+C",
+      "version": "LdzuayU2Xn+C",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.count-the-human-work",
+      "scenarioId": "ai_code_review.count-the-human-work.reviewers-moved-away"
+    },
+    {
+      "questionKey": "szpYStC+qEm/",
+      "version": "szpYStC+qEm/",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.keep-the-queue-moving",
+      "scenarioId": "ai_code_review.keep-the-queue-moving.security-in-the-title"
+    },
+    {
+      "questionKey": "PLT12cpnt6+Y",
+      "version": "PLT12cpnt6+Y",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.four-agents-no-label"
+    },
+    {
+      "questionKey": "I+taIVU5sEPo",
+      "version": "I+taIVU5sEPo",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.match-expectations-to-task",
+      "scenarioId": "ai_code_review.match-expectations-to-task.yearly-hundred-tasks"
+    },
+    {
+      "questionKey": "M/V/icUhtOoV",
+      "version": "M/V/icUhtOoV",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.forty-store-timings"
+    },
+    {
+      "questionKey": "TDE96m2x/jB4",
+      "version": "TDE96m2x/jB4",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-running-cost",
+      "scenarioId": "ai_code_review.measure-running-cost.thirty-monthly-rewrites"
+    },
+    {
+      "questionKey": "5+AsyC2CXv3z",
+      "version": "5+AsyC2CXv3z",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.look-past-a-clean-run",
+      "scenarioId": "ai_code_review.look-past-a-clean-run.every-line-rule"
+    },
+    {
+      "questionKey": "8+7yHSgu712f",
+      "version": "8+7yHSgu712f",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.take-expected-results-from-outside",
+      "scenarioId": "ai_code_review.take-expected-results-from-outside.gym-fee-circle"
+    },
+    {
+      "questionKey": "CBT00KEGsRR3",
+      "version": "CBT00KEGsRR3",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-tests-notice",
+      "scenarioId": "ai_code_review.measure-what-tests-notice.trim-nine-hundred"
+    },
+    {
+      "questionKey": "wtXwgAWgq/Aj",
+      "version": "wtXwgAWgq/Aj",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.accepting-is-not-reading",
+      "scenarioId": "ai_code_review.accepting-is-not-reading.agency-forty-to-eighty"
+    },
+    {
+      "questionKey": "6EMgDInqnoG4",
+      "version": "6EMgDInqnoG4",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.a-label-is-not-a-check",
+      "scenarioId": "ai_code_review.a-label-is-not-a-check.second-reviewer-for-ai-only"
+    },
+    {
+      "questionKey": "JOqblWk5eFD6",
+      "version": "JOqblWk5eFD6",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.judge-against-something-outside",
+      "scenarioId": "ai_code_review.judge-against-something-outside.billing-beginners-two-years"
+    },
+    {
+      "questionKey": "9/vBmlYaweBe",
+      "version": "9/vBmlYaweBe",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.explanation-is-not-a-check",
+      "scenarioId": "ai_code_review.explanation-is-not-a-check.explained-skips-review"
+    },
+    {
+      "questionKey": "6TIKQizVXJfR",
+      "version": "6TIKQizVXJfR",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.acceptance-is-not-quality",
+      "scenarioId": "ai_code_review.acceptance-is-not-quality.number-for-the-board"
+    },
+    {
+      "questionKey": "pKzDUFS0kbPS",
+      "version": "pKzDUFS0kbPS",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.cheap-checks-set-reliance",
+      "scenarioId": "ai_code_review.cheap-checks-set-reliance.pages-and-stock-job"
+    },
+    {
+      "questionKey": "0oa/EXhswIvQ",
+      "version": "0oa/EXhswIvQ",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.test-the-verdict",
+      "scenarioId": "ai_code_review.test-the-verdict.fifty-reports-a-week"
+    },
+    {
+      "questionKey": "yo7OdMLMwOp2",
+      "version": "yo7OdMLMwOp2",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.tuned-for-acceptance"
+    },
+    {
+      "questionKey": "CjWbyiT8FtHK",
+      "version": "CjWbyiT8FtHK",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.measure-what-review-changed",
+      "scenarioId": "ai_code_review.measure-what-review-changed.builders-grade-themselves"
+    },
+    {
+      "questionKey": "xb6nj+pojg/V",
+      "version": "xb6nj+pojg/V",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.look-for-the-misses",
+      "scenarioId": "ai_code_review.look-for-the-misses.news-site-chart-drops"
+    },
+    {
+      "questionKey": "+wtWCfCDWl/A",
+      "version": "+wtWCfCDWl/A",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.prevent-predictable-rejections",
+      "scenarioId": "ai_code_review.prevent-predictable-rejections.year-of-unread-comments"
+    },
+    {
+      "questionKey": "E9YGyOP0oGzF",
+      "version": "E9YGyOP0oGzF",
+      "file": "staff.ts",
+      "objectiveId": "ai_code_review.compare-like-with-like",
+      "scenarioId": "ai_code_review.compare-like-with-like.light-review-for-good"
+    }
+  ]
+}
