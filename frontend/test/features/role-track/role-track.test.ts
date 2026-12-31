@@ -195,7 +195,7 @@ describe('RoleTrack branch card', () => {
     const gameCreatedEvents = wrapper.emitted('gameCreated');
     expect([startUrl, gameCreatedEvents]).toEqual([
       expect.stringMatching(/\?questioner_type=prompting&player_id=[^&]+&tags=Personas%20%26%20Tone$/),
-      [['sitting-3', 'prompting', undefined]],
+      [['sitting-3', 'prompting', undefined, 'Personas & Tone']],
     ]);
   });
 
@@ -712,7 +712,7 @@ describe('RoleTrack and the dashboard', () => {
 
     const created = wrapper.emitted('gameCreated');
     const address = String(vi.mocked(fetch).mock.lastCall?.[0]);
-    expect(created).toEqual([['session-9', 'prompting', undefined]]);
+    expect(created).toEqual([['session-9', 'prompting', undefined, 'Chain of Thought']]);
     expect(address).toContain('questioner_type=prompting');
     expect(address).toContain('tags=Chain%20of%20Thought');
   });
@@ -775,7 +775,7 @@ describe('RoleTrack – the 10-question role test', () => {
     await flushPromises();
 
     const gameCreatedEvents = wrapper.emitted('gameCreated');
-    expect(gameCreatedEvents).toEqual([['sitting-9', 'backend-developer', undefined]]);
+    expect(gameCreatedEvents).toEqual([['sitting-9', 'backend-developer', undefined, undefined]]);
   });
 
   it('does not offer the test while the track is still loading', () => {

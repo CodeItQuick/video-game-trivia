@@ -247,7 +247,7 @@ const properties = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [sessionId: string, questionerType: string, notice?: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string, topic?: string];
 }>();
 
 interface BranchRating {
@@ -560,7 +560,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   try {
     const token = await session.token();
     const started = await startQuiz(properties.hostAddress, questionerType, tags, token);
-    if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice);}
+    // QUIZ-1400. A topic quiz names its topic, so the sitting can show it and repeat it.
+    if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice, tags[0]);}
     else {error.value = started.error;}
   } finally {
     starting.value = undefined;
