@@ -9,6 +9,7 @@ import { startQuiz } from '../../start-quiz';
 import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
+import SubjectCover from '../../components/SubjectCover.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
 import TopicStatus from '../../components/TopicStatus.vue';
 import { sentenceCase, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
@@ -232,9 +233,14 @@ const startTopicQuiz = async (topic: string | null) => {
     <div v-if="loading" class="lesson-loading motion-safe:animate-pulse" role="status">
       <span class="sr-only">Loading the lessons…</span>
       <div class="h-5 w-32 rounded bg-border mb-2" />
-      <div class="h-9 w-1/2 rounded bg-border mb-1" />
-      <div class="h-5 w-36 rounded bg-border mb-4" />
-      <div class="h-11 w-72 max-w-full rounded-md bg-border" />
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+        <div class="h-30 sm:h-43.75 sm:w-70 shrink-0 rounded-(--corner-lg) bg-border" />
+        <div class="grow">
+          <div class="h-9 sm:h-12 w-3/4 rounded bg-border mb-1" />
+          <div class="h-5 w-36 rounded bg-border mb-4" />
+          <div class="h-12.5 w-72 max-w-full rounded-full bg-border" />
+        </div>
+      </div>
       <ul class="flex flex-col gap-2 mt-6">
         <li v-for="row in 6" :key="row" class="h-8 rounded bg-border" />
       </ul>
@@ -250,38 +256,52 @@ const startTopicQuiz = async (topic: string | null) => {
       <a :href="backHref()" class="text-accent underline lesson-back inline-block text-(length:--type-sm) mb-2">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
-      <!-- QUIZ-694. The heading font, as on the results screens. -->
-      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
-      <!-- QUIZ-889. The header and the branch quiz show also with no topics, so a
-           bank with no categories (Fundamentals) can still be sat from here. -->
-      <template v-if="sections.length > 0 || branch?.questionerType">
-        <!-- QUIZ-889. The same two figures as the branch card on the track. -->
-        <p class="lesson-list-completed text-(length:--type-sm) mb-1">
-          {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="topicQuizCount.total > 0"> · {{ topicQuizCount.taken }} of {{ topicQuizCount.total }} topic quizzes</template>
-        </p>
-        <!-- QUIZ-1126. Every measure apart, with how each is calculated. -->
-        <a v-if="branch" :href="progressHref" class="lesson-list-progress text-accent underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
-        <div class="flex flex-wrap items-center gap-3 mb-2">
-          <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue">
-            {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
-          </AppButton>
-          <AppButton
-            v-if="branch?.questionerType"
-            variant="secondary"
-            class="lesson-list-branch-quiz"
-            :disabled="starting !== null"
-            @click="startTopicQuiz(null)"
-          >
-            {{ branchQuizLabel() }}
-          </AppButton>
+      <!-- QUIZ-1403. The cover of the card that led here. 175 px keeps the whole drawing at 280 px wide. -->
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+        <div
+          v-if="branch"
+          class="lesson-list-cover h-30 sm:h-43.75 sm:w-70 shrink-0 overflow-hidden rounded-(--corner-lg)"
+        >
+          <SubjectCover
+            class="h-full"
+            :subject="branch.id"
+          />
         </div>
-        <!-- QUIZ-1118. The button says whether the whole-branch quiz was taken; its score shows once, here. -->
-        <QuizStatus v-if="branch?.branchQuiz" class="lesson-list-branch-status mb-2" :summary="branch.branchQuiz" label="Whole-branch quiz" :scores-only="true" />
-        <div v-if="quizError" class="error-banner" role="alert">
-          <span>{{ quizError }}</span>
-          <button type="button" class="error-dismiss" @click="quizError = null">Dismiss</button>
+        <div class="min-w-0 grow">
+          <!-- QUIZ-694. The heading font, as on the results screens. -->
+          <h1 class="font-heading text-(length:--type-xl) sm:text-(length:--type-2xl) leading-tight font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
+          <!-- QUIZ-889. The header and the branch quiz show also with no topics, so a
+               bank with no categories (Fundamentals) can still be sat from here. -->
+          <template v-if="sections.length > 0 || branch?.questionerType">
+            <!-- QUIZ-889. The same two figures as the branch card on the track. -->
+            <p class="lesson-list-completed text-(length:--type-sm) mb-1">
+              {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="topicQuizCount.total > 0"> · {{ topicQuizCount.taken }} of {{ topicQuizCount.total }} topic quizzes</template>
+            </p>
+            <!-- QUIZ-1126. Every measure apart, with how each is calculated. -->
+            <a v-if="branch" :href="progressHref" class="lesson-list-progress text-accent underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue">
+                {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
+              </AppButton>
+              <AppButton
+                v-if="branch?.questionerType"
+                variant="secondary"
+                class="lesson-list-branch-quiz"
+                :disabled="starting !== null"
+                @click="startTopicQuiz(null)"
+              >
+                {{ branchQuizLabel() }}
+              </AppButton>
+            </div>
+            <!-- QUIZ-1118. The button says whether the whole-branch quiz was taken; its score shows once, here. -->
+            <QuizStatus v-if="branch?.branchQuiz" class="lesson-list-branch-status mb-2" :summary="branch.branchQuiz" label="Whole-branch quiz" :scores-only="true" />
+            <div v-if="quizError" class="error-banner" role="alert">
+              <span>{{ quizError }}</span>
+              <button type="button" class="error-dismiss" @click="quizError = null">Dismiss</button>
+            </div>
+          </template>
         </div>
-      </template>
+      </div>
       <p v-if="sections.length === 0 && !branch?.questionerType" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-if="sections.length > 0">
         <!-- QUIZ-685. A flex gap does not collapse, so the groups sit 32 px apart. -->
