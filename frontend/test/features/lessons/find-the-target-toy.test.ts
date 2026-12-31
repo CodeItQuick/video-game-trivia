@@ -3,7 +3,7 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
 import FindTheTargetToy from '../../../src/features/lessons/play/toys/FindTheTargetToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import { focused } from '../../support/focus';
-import { textAt } from '../../support/lesson-wrapper';
+import { press, textAt } from '../../support/lesson-wrapper';
 import absentValues from '../../../src/absent.json';
 
 const { absent } = absentValues;
@@ -45,11 +45,6 @@ type Toy = ReturnType<typeof mountToy>;
 
 const mountToy = () => mount(FindTheTargetToy, { props: { lesson: LESSON }, attachTo: document.body });
 
-const press = async (toy: Toy, selector: string) => {
-  const button = toy.get(selector);
-  await button.trigger('click');
-  await flushPromises();
-};
 
 const fired = async () => {
   const toy = mountToy();

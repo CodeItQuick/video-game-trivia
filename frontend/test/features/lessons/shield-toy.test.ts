@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
 import ShieldToy from '../../../src/features/lessons/play/toys/ShieldToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import absentValues from '../../../src/absent.json';
-import { textAt, textsAt } from '../../support/lesson-wrapper';
+import { press, textAt, textsAt } from '../../support/lesson-wrapper';
 
 const { absent } = absentValues;
 
@@ -40,11 +40,6 @@ enableAutoUnmount(afterEach);
 const mountToy = () => mount(ShieldToy, { props: { lesson: LESSON, bet: 4 }, attachTo: globalThis.document.body });
 type Toy = ReturnType<typeof mountToy>;
 
-const press = async (toy: Toy, selector: string) => {
-  const button = toy.get(selector);
-  await button.trigger('click');
-  await flushPromises();
-};
 const sendRounds = async (toy: Toy, count: number) => {
   for (let sent = 0; sent < count; sent += 1) {
     await press(toy, '.shield__go');
