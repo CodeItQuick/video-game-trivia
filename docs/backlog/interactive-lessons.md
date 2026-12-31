@@ -617,7 +617,7 @@ description of the pull request, and do not commit it.
 **Shipped:** `.claude/skills/writing-a-lesson/SKILL.md`. A fresh agent wrote a lesson from it, which is in the pull request.
 
 ### QUIZ-1415 · Pull the page that misleads the bot
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1414
 **Discovered by:** the drawings of 2026-12-31.
 
@@ -714,6 +714,8 @@ the logic, and only the third can come up on the screen.
 **Acceptance Criteria:**
 - The end looks like the picture. A page name fits its spine at 1280 px
 - A player who pulls the right page first still sees the headline, the study and the way on
+
+**Shipped:** `PullAPageToy.vue` and `pull-a-page.ts`, in the lesson now titled "Which page did the damage".
 
 ### QUIZ-1416 · Find the target behind ten equal grades
 **Type:** Feature | **Priority:** P2
@@ -1275,7 +1277,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1412 | Play the first lesson and decide whether to go on | E109 Lessons You Play | P1 | No |
 | QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | No |
+| QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | No |
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | No |
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | No |
