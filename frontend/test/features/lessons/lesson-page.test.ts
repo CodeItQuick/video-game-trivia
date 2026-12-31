@@ -4,7 +4,7 @@ import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
-import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, hrefAt, press, textAt, textsAt } from '../../support/lesson-wrapper';
 import absentValues from '../../../src/absent.json';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
@@ -1111,5 +1111,60 @@ describe('a lesson that the player plays', () => {
     await flushPromises();
 
     expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 1 of 5');
+  });
+});
+
+// QUIZ-1428. The same lesson with the belief as its boss.
+describe('a lesson with a boss', () => {
+  const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
+  const BOSS_LESSON = { ...PLAYED_LESSON, close: undefined, questions: [question] };
+  const boss = { belief: 'More is better.', leaving: 'Fewer is clearer.' };
+
+  it('shows the fight in the panel, with no step buttons', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+
+    const wrapper = await mountLesson(4);
+
+    expect(textAt(wrapper, '.fight h1')).toBe('Which tool?');
+    expect(wrapper.findAll('h1')).toHaveLength(1);
+    expect(wrapper.find('nav[aria-label="Lesson steps"]').exists()).toBe(false);
+    expect(wrapper.find('.boss-fight').exists()).toBe(false);
+  });
+
+  it('keeps the fight of before without a boss', async () => {
+    mockFetchJson(BOSS_LESSON);
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.find('.boss-fight').exists()).toBe(true);
+    expect(wrapper.find('.fight').exists()).toBe(false);
+  });
+
+  it.each([
+    ['.fight-back', 'Step 3 of 5'],
+    ['.fight-skip', 'Step 5 of 5'],
+  ])('leads from %s to %s', async (control, step) => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+
+    await press(wrapper, control);
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe(step);
+  });
+
+  // A fight of one question: the belief has 2 and the player 3, so a poke wins nothing.
+  it.each([
+    ['won', 0, 2, 'Gone.'],
+    ['lost', 1, 3, 'It got you.'],
+  ])('is completed after a fight that was %s', async (_name, pick, force, heading) => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+
+    await wrapper.findAll('.fight-option__radio')[pick]!.setValue();
+    await press(wrapper, `.fight-force--${force}`);
+    await press(wrapper, '.fight-next');
+
+    expect(textAt(wrapper, 'h1')).toBe(heading);
+    expect(progressBodies()).toEqual(['{"completed":false,"step":4}', '{"completed":true,"step":4}']);
   });
 });

@@ -105,6 +105,9 @@ export type Decide = {
   leaving: string;
 };
 
+// The belief as the boss of the last game, and what the player leaves with once it's gone. QUIZ-1428.
+export type Boss = { belief: string; leaving: string };
+
 export type StepKey = 'bet' | 'play' | 'decide' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
@@ -121,6 +124,7 @@ export type LessonView = {
   title: string;
   claimIds: string[];
   bet?: Bet;
+  boss?: Boss;
   play?: Play;
   decide?: Decide;
   // The claims that the three questions are about. QUIZ-1410.

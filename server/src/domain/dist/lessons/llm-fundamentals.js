@@ -43,6 +43,7 @@ exports.whatTemperatureChanges = {
         walkedIn: 'Low means smarter.',
         leaving: 'Low means steadier. Use it where one odd pick breaks things.',
     },
+    boss: { belief: 'Low means smarter.', leaving: 'Low means steadier. Use it where one odd pick breaks things.' },
     prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41'],
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };

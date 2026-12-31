@@ -10,6 +10,7 @@ import ShipItGame from './ShipItGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
+import BeliefFight from './boss/BeliefFight.vue';
 import BeliefStrip from './play/BeliefStrip.vue';
 import BetScreen from './play/BetScreen.vue';
 import DecideScreen from './play/DecideScreen.vue';
@@ -228,10 +229,15 @@ const onGameStep = computed(() => {
   const isGameStep = GAME_STEPS.has(key);
   return isGameStep;
 });
+// QUIZ-1428. The boss and the questions of its fight, for a lesson that has both.
+const beliefFight = computed(() => {
+  const { boss, questions } = lesson.value ?? {};
+  return boss && questions?.length ? { boss, questions } : undefined;
+});
 // QUIZ-1407. Such a step fills a panel with a head of its own in place of the page.
 const onPlayStep = computed(() => {
   const key = stepKey.value ?? '';
-  const isPlayStep = PLAY_STEPS.has(key);
+  const isPlayStep = PLAY_STEPS.has(key) || (key === 'close' && Boolean(beliefFight.value));
   return isPlayStep;
 });
 // QUIZ-1408. The lesson once more, for the screens that need its toy and its call to make.
@@ -296,6 +302,9 @@ const goToStep = (event: MouseEvent, index: number) => {
 provide(LESSON_NAVIGATION, { stepHref, goToStep });
 const openNextStep = () => {
   openStep(stepIndex.value + 1);
+};
+const openPreviousStep = () => {
+  openStep(stepIndex.value - 1);
 };
 // QUIZ-1407. Read back from the browser, so the strip shows only a bet that a reload keeps too.
 const bet = ref(rememberedBet(lessonId));
@@ -388,6 +397,17 @@ onUnmounted(() => {
       <PlayScreen v-if="playedLesson && mounted('play')" v-show="isVisible('play')" :lesson="playedLesson" :bet="bet" @next="openNextStep" />
       <DecideScreen v-if="playedLesson && mounted('decide')" v-show="isVisible('decide')" :lesson="playedLesson" :bet="bet" @next="openNextStep" />
 
+      <BeliefFight
+        v-if="beliefFight && mounted('close')"
+        v-show="isVisible('close')"
+        :lesson="lesson"
+        :boss="beliefFight.boss"
+        :questions="beliefFight.questions"
+        @back="openPreviousStep"
+        @leave="openNextStep"
+        @finished="finishedByStep.close = true"
+      />
+
       <!-- QUIZ-1133. A second read is safe, and the page says so on its first step. -->
       <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary" :class="onPlayStep ? 'lesson-completed-note--under mt-4' : 'mb-2'">
         You completed this lesson on {{ dateText(lesson.completedAt) }}. Reading it again does not change your progress.
@@ -462,7 +482,7 @@ onUnmounted(() => {
 
       <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="isVisible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
 
-      <section v-if="mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
+      <section v-if="!beliefFight && mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
         <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" :belief="lesson.decide?.walkedIn" @finished="finishedByStep.close = $event" />
         <p v-if="lesson.bossFight" class="lesson-not-covered text-(length:--type-sm) mt-3">
           {{ lesson.bossFight.notCovered }}

@@ -1394,7 +1394,7 @@ all in on the top answer isn't a fight.
 ---
 
 ### QUIZ-1428 · Fight the belief of the first lesson
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1427
 **Discovered by:** the user, on 2026-12-31: the boss fight is too plain.
 
@@ -1516,6 +1516,8 @@ rounds (QUIZ-1430), and every other lesson.
 - A whole fight works with Tab, the arrow keys, Space and Enter alone
 - The lesson counts as completed after a fight that was won, and after one that was lost
 - The six other lessons that are played, and every lesson that is read, look and work as before
+
+**Shipped:** `BeliefFight.vue` and its parts in `frontend/src/features/lessons/boss/`, with the rules in `fight.ts`. A picked answer also has a check mark, so its color doesn't say it alone.
 
 ---
 
@@ -1772,7 +1774,7 @@ lessons get one.
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
-| QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | No |
 | QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | No |

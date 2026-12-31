@@ -111,6 +111,23 @@ describe('lessonProblems', () => {
         expect(problems).toEqual(expected);
     });
 
+    // QUIZ-1428.
+    const boss = { belief: 'Low means smarter.', leaving: 'Low means steadier.' };
+    it('accepts a boss that says what decide says', () => {
+        const problems = lessonProblems([{ ...played, boss }], citations);
+        expect(problems).toEqual([]);
+    });
+
+    it.each<[string, Lesson, string[]]>([
+        ['another belief than decide', { ...played, boss: { ...boss, belief: 'Low is best.' } }, ['valid: the boss and decide say different things']],
+        ['another last word than decide', { ...played, boss: { ...boss, leaving: 'Low is calmer.' } }, ['valid: the boss and decide say different things']],
+        ['a lesson with a close', { ...valid, boss }, ['valid: has a boss, so it needs bossFight']],
+        ['a belief of 13 words', { ...valid, close: undefined, bossFight: { notCovered: 'Memory.' }, boss: { ...boss, belief: 'One two three four five six seven eight nine ten eleven twelve thirteen.' } }, ['valid: boss belief has 13 words, over 12']],
+    ])('reports a boss with %s', (_name, lesson, expected) => {
+        const problems = lessonProblems([lesson], citations);
+        expect(problems).toEqual(expected);
+    });
+
     it('reports an unknown claim', () => {
         const problems = lessonProblems([{ ...valid, claimIds: [...valid.claimIds, 'zz-9'] }], citations);
         expect(problems)

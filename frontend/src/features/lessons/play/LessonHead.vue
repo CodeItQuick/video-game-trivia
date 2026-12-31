@@ -2,7 +2,7 @@
 /**
 QUIZ-1407. The head of Bet, Play and Decide: the subject, the title and the marks. An
 earlier mark leads back to its step. `ground` is what the head stands on. `large` is the
-title size of a split panel.
+title size of a split panel. Without `current` it draws no marks, as in the boss fight.
 */
 import { computed, inject } from 'vue';
 import { withTrack } from '../../../lesson-link';
@@ -12,7 +12,7 @@ import { PLAY_MARKS, type PlayStep } from './play-steps';
 
 const { lesson, current, ground = 'dark', large = false } = defineProps<{
   lesson: LessonView;
-  current: PlayStep;
+  current?: PlayStep;
   ground?: 'dark' | 'light';
   large?: boolean;
 }>();
@@ -20,6 +20,7 @@ const { lesson, current, ground = 'dark', large = false } = defineProps<{
 const navigation = inject(LESSON_NAVIGATION, PLAIN_NAVIGATION);
 
 const marks = computed(() => {
+  if (!current) {return [];}
   const present = PLAY_MARKS.filter(mark => lesson.order.includes(mark.key));
   const currentIndex = present.findIndex(mark => mark.key === current);
   const placed = present.map((mark, index) => ({
