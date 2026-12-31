@@ -178,5 +178,6 @@ question. A survey has no right answer, so it goes on at once.
 | The header has no track button | It keeps one | It is the way back from every other page, and between tracks when two are listed |
 | The dashboard, the score and the counts are missing | They stay, below the panel and at the foot | Players use them, and nobody decided to remove them |
 | The verdict stands under the options, and a wrong answer says "Not quite" | It stands above the question, and says `Wrong` | It is the reply of the Practice page, and a phone shows it with no scroll |
+| The subject's name and its topics have no mark | A "›" ends each one | A phone has no hover to show that they are links |
 | "Complete" means that every lesson is read | It keeps the app's meaning | A subject also needs its topics and its whole-subject quiz |
 | A phone shows the drawing above the question | It does not | The drawing pushed the question more than 400 px down |

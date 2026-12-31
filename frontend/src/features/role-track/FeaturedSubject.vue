@@ -177,6 +177,14 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
   text-decoration: none;
 }
 
+/* QUIZ-1405. A phone has no hover, so this says that they are links. The empty
+   second value keeps it from a screen reader, and an old browser takes the first line. */
+.featured__chapter::after,
+.featured__topic-note::after {
+  content: '\00a0›';
+  content: '\00a0›' / '';
+}
+
 .featured__chapter:hover,
 .featured__topic:hover {
   text-decoration: underline;

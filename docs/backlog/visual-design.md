@@ -64,7 +64,7 @@ The epic closes after QUIZ-1391 to QUIZ-1404 are done or skipped, and after an
 `adversarial-pr-review` of its whole diff.
 
 The review of QUIZ-1391 to QUIZ-1404 ran on 2026-12-31, with one more pass for QUIZ-1401. The
-defects are fixed, and QUIZ-1405 holds what is left to decide.
+defects are fixed, and the user decided the three details of QUIZ-1405. The epic is complete.
 
 ### QUIZ-1391 · Give every screen the Catalogue colors and font
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -656,8 +656,9 @@ other pages call the same thing a "branch". A developer can read that as a Git b
 - The tests of the root, the domain, the server and the frontend pass, with new text only
 
 ### QUIZ-1405 · Decide the details that the E108 review questioned
-**Type:** Design | **Priority:** P3
+**Type:** Design | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-1398, QUIZ-1403
+**Shipped:** 2026-12-31. The user decided all three. A subject card links to the page of its subject. The name and the topics of the open subject end with a "›". The chapter cover stays 120 px high on a phone, because the drawing is decoration and the lessons matter more.
 **Discovered by:** the interface review of E108 on 2026-12-31. The stories asked for each of
 these, so the build followed them.
 
@@ -710,5 +711,5 @@ as any other page.
 | QUIZ-1402 | Give the results the same cover and a clear order | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | Yes |
-| QUIZ-1405 | Decide the details that the E108 review questioned | E108 The Catalogue Design | P3 | No |
+| QUIZ-1405 | Decide the details that the E108 review questioned | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1406 | Give the question screen a main heading | E108 The Catalogue Design | P3 | Yes |

@@ -240,7 +240,8 @@ that it lies on top, without its drawing. The quiz puts its progress in the slot
 ### Track page
 
 `FeaturedSubject.vue` shows one subject open on `--color-surface` with
-`--corner-xl`, and holds the one filled button of the page. `SubjectCard.vue` is
+`--corner-xl`, and holds the one filled button of the page. Its name and its topics end with
+a "›", because a phone has no hover to show that they are links. `SubjectCard.vue` is
 one link to the page of its subject: a cover with `--corner-lg`, the name, the status in words, and a 4 px bar
 in the color of the cover.
 `shelves.ts` names the shelves, four cards a row from 768 px and two below.
