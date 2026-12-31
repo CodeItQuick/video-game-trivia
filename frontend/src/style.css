@@ -157,7 +157,6 @@ body {
   background-color: var(--color-error-action-hover);
 }
 
-/* The AppButton ring, on every error banner's Try again and Dismiss buttons. */
 /* A link with no button around it: 44px high for a finger. */
 .text-link {
   display: inline-flex;
@@ -167,10 +166,11 @@ body {
   text-decoration: underline;
 }
 
+/* QUIZ-1392. The AppButton ring. */
 .text-link:focus-visible,
 .error-dismiss:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-accent-hover);
+  outline-offset: 3px;
 }
 
 /* ── Question setup ──
