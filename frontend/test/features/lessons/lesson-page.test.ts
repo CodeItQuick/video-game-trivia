@@ -5,11 +5,14 @@ import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import absentValues from '../../../src/absent.json';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 import { setAuth0Hook } from '../../../src/auth';
 import { expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
+
+const { absent } = absentValues;
 
 // A page listens on the window, so one that stays mounted hears the next test.
 enableAutoUnmount(afterEach);
@@ -1013,6 +1016,34 @@ describe('a lesson with a bet', () => {
 
     expect(textAt(wrapper, '.belief-strip__bet')).toBe('You bet: Certain');
     expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 2 of 8');
+  });
+
+  it('has the kept bet picked when the player comes back', async () => {
+    localStorage.setItem('quiz.lessonBet.tool-selection', '3');
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson();
+
+    const radios = wrapper.findAll<HTMLInputElement>('.bet__radio');
+    expect(radios.map(radio => radio.element.checked)).toEqual([false, false, false, true, false]);
+  });
+
+  it('goes on when the browser cannot keep the bet', async () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => absent,
+      setItem: () => {throw new Error('Storage is off');},
+      removeItem: () => {},
+      clear: () => {},
+    });
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    await wrapper.findAll('.bet__radio')[4]!.setValue();
+
+    await wrapper.get('.bet__lock').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 2 of 8');
+    expect(textAt(wrapper, '.belief-strip')).toBe('“More tools make it better.”');
   });
 
   it('shows only the belief when this browser kept no bet', async () => {
