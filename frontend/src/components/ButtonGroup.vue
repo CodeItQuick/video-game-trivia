@@ -61,7 +61,7 @@ const getGapClass = () => {
       :key="button.id"
       :disabled="button.disabled"
       :class="[
-        'flex items-center gap-x-3 min-h-15 text-left text-base font-medium rounded-(--corner-lg) border px-5.5 py-2.5 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'flex items-center gap-x-3 min-h-15 text-left text-base font-medium rounded-(--corner-lg) border px-5.5 py-2.5 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent-hover',
         getVariantClasses(button.variant),
         button.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
         selectedId === button.id ? 'ring-2 ring-accent ring-offset-2' : ''

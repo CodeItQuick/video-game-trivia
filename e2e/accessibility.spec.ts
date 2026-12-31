@@ -110,6 +110,17 @@ test('landmark, skip link and nav semantics', async ({ page }) => {
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
 
+test('an answer option shows the focus ring of every other button', async ({ page }) => {
+    await startBranch(page, branchId);
+    // The browser draws the ring only after a key. A setup can hold a table that takes
+    // the focus first, so the test then moves the focus to the option itself.
+    await page.keyboard.press('Tab');
+    await firstOption(page).focus();
+    await expect(firstOption(page)).toHaveCSS('outline-width', '3px');
+    await expect(firstOption(page)).toHaveCSS('outline-color', 'rgb(52, 70, 143)');
+    await expect(firstOption(page)).toHaveCSS('outline-offset', '3px');
+});
+
 test('the answer options carry a 3:1 boundary', async ({ page }) => {
     await startBranch(page, branchId);
     // Target an answer option by its label. 'button:has(span)' matched the nav

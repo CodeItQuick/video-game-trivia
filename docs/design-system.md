@@ -220,7 +220,8 @@ phone does not cut it.
 
 `ButtonGroup.vue` draws one left-aligned column, 720 px wide at most, with a 10 px
 gap. An option is at least 60 px high, with `--corner-lg`, 10 px by 22 px padding
-and 500 weight. The question above takes `--type-question`, and its setup is
+and 500 weight. Its focus ring is the ring of `AppButton.vue`. The question above is the
+`h1` of the screen and takes `--type-question`, and its setup is
 `--color-text-secondary` at 1.1875rem.
 
 ### Reply to an answer

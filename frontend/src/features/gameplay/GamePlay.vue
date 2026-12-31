@@ -222,7 +222,7 @@ void askQuestion();
       <Transition v-if="currentCategory !== 'Default Category'" name="question" mode="out-in">
       <!-- QUIZ-1401. The result, the reason and the evidence at once. -->
       <section v-if="reply" key="reply" class="quiz-reply max-w-180">
-        <h2 v-focus tabindex="-1" class="quiz-verdict text-xl font-bold mb-3 outline-none scroll-mt-48 sm:scroll-mt-24" :class="verdict.color">{{ verdict.text }}</h2>
+        <h1 v-focus tabindex="-1" class="quiz-verdict text-xl font-bold mb-3 outline-none scroll-mt-48 sm:scroll-mt-24" :class="verdict.color">{{ verdict.text }}</h1>
         <!-- The review has its own 16 px inside, so this lines it up with the button. -->
         <QuestionReview class="-mx-4" :review="reply.review" :lesson-index="lessonIndex" :host-address="hostAddress" why-after-answers />
         <!-- Beside the button, which tries again. The top of the page is off screen here. -->
@@ -234,7 +234,7 @@ void askQuestion();
              the emphasis, with a setup and without one. -->
         <div v-focus tabindex="-1" role="group" aria-labelledby="question-setup question" class="question-text max-w-180 mb-6 outline-none scroll-mt-48 sm:scroll-mt-24">
           <QuestionSetup v-if="currentSetup" id="question-setup" :setup="currentSetup" />
-          <h3 id="question" class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
+          <h1 id="question" class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h1>
         </div>
         <!-- A named group: the options carry only their answer text now, so
              this is what identifies the set, to a screen reader and to a test. -->
@@ -267,7 +267,7 @@ void askQuestion();
   color: var(--color-text-secondary);
 }
 
-.question-text h3 {
+.question-text h1 {
   font-size: var(--type-question);
   font-weight: 700;
   line-height: 1.18;

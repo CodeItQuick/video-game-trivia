@@ -549,7 +549,7 @@ describe('GamePlay – gameOver event', () => {
 describe('GamePlay – setup', () => {
   it('puts the setup before the question, and outside its heading', async () => {
     const wrapper = await mountGamePlayAndFlush({ ask: { setup: 'A scenario. It has two sentences.' } });
-    const texts = wrapper.findAll('.question-setup, h3').map(element => element.text());
+    const texts = wrapper.findAll('.question-setup, h1').map(element => element.text());
     expect(texts).toEqual(['A scenario. It has two sentences.', 'What is 2+2?']);
   });
 
@@ -595,6 +595,16 @@ describe('GamePlay – the reply to an answer', () => {
     const wrapper = await mountAndAnswerReviewed(review);
     const verdict = wrapper.get('.quiz-verdict').text();
     expect(verdict).toBe(expected);
+  });
+
+  // QUIZ-1406.
+  it('gives each step one main heading', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    const replyHeadings = wrapper.findAll('h1').map(heading => heading.text());
+    await pressNext(wrapper);
+    const questionHeadings = wrapper.findAll('h1').map(heading => heading.text());
+    expect(replyHeadings).toEqual(['Right']);
+    expect(questionHeadings).toEqual(['What is 2+2?']);
   });
 
   it('gives the reason in place of the question', async () => {
