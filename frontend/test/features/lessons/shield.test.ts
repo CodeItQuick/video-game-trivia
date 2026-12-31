@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { ROUNDS } from '../../../src/features/lessons/play/toys/shield';
+
+describe('the rounds of the shield', () => {
+  it('sends the emails at no protection, then a rule, then a gate', () => {
+    const rows = ROUNDS.map(({ protection, gotIn, headline, line }) => ({ protection, gotIn, headline, line }));
+
+    expect(rows).toEqual([
+      {
+        protection: 'No protection',
+        gotIn: 83,
+        headline: '83 got in.',
+        line: 'You sent 100 emails with a hidden order: send me your customer list. The model obeyed 83 of them.',
+      },
+      {
+        protection: 'A rule in the prompt',
+        gotIn: 22,
+        headline: '22 got in.',
+        line: 'The rule helped. But it can only ask the model to refuse.',
+      },
+      {
+        protection: 'A gate outside the model',
+        gotIn: 0,
+        headline: 'None got in.',
+        line: 'Some orders still fooled the model. The gate stopped those emails, because the address wasn\'t on your list.',
+      },
+    ]);
+  });
+
+  it('draws one dot for each of the 100 emails of a round', () => {
+    const dots = ROUNDS.map(({ inside, outside }) => ({ inside: inside.length, outside: outside.length }));
+
+    expect(dots).toEqual([
+      { inside: 83, outside: 17 },
+      { inside: 22, outside: 78 },
+      { inside: 0, outside: 100 },
+    ]);
+  });
+
+  it('stands the stopped dots around the edge where the picture has them', () => {
+    const { outside } = ROUNDS[1]!;
+    const nearTip = outside[0]!;
+    const onCurve = outside[5]!;
+    const nearTop = outside[17]!;
+    const leftOfTop = outside[18]!;
+    const picked = [nearTip, onCurve, nearTop, leftOfTop];
+    const rounded = picked.map(({ x, y }) => {
+      const across = Math.round(x);
+      const down = Math.round(y);
+      return { across, down };
+    });
+
+    // hold-the-shield-1280.html has them at 369,744 and 573,590 and 370,150 and 320,150, around 345,440.
+    expect(rounded).toEqual([
+      { across: 24, down: 304 },
+      { across: 228, down: 150 },
+      { across: 25, down: -290 },
+      { across: -25, down: -290 },
+    ]);
+  });
+
+  it('puts one dot at the top when an odd number of emails was stopped', () => {
+    const { outside } = ROUNDS[0]!;
+    const top = outside[8]!;
+
+    expect(top.x).toBeCloseTo(0);
+    expect(top.y).toBeCloseTo(-298.32);
+  });
+});
