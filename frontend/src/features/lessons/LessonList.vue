@@ -336,7 +336,7 @@ const startTopicQuiz = async (topic: string | null) => {
             </div>
           </div>
           <p v-if="section.lessons.length === 0" class="lesson-group-soon text-text-secondary">Lessons coming soon</p>
-          <!-- QUIZ-889. One short row a lesson: its status, its title and its read time. -->
+          <!-- QUIZ-889. One short row a lesson: its status, its title, the belief of a lesson with a bet, and its read time. -->
           <ul v-else class="lesson-rows divide-y divide-border border-y border-border">
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-row" :class="{ 'lesson-row--completed': lesson.status === 'completed' }">
               <a :href="lessonHref(lesson)" class="lesson-list-title group flex items-baseline gap-3 py-2 text-accent">
@@ -346,7 +346,11 @@ const startTopicQuiz = async (topic: string | null) => {
                     <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
                   </svg>{{ lesson.status === 'completed' ? '✓ Done' : lesson.status === 'started' ? 'Started' : lesson.id === nextUp?.id ? 'Next' : '' }}
                 </span>
-                <span class="lesson-row-title grow underline group-hover:text-accent-hover">{{ lesson.title }}</span>
+                <span class="min-w-0 grow">
+                  <span class="lesson-row-title underline group-hover:text-accent-hover">{{ lesson.title }}</span>
+                  <!-- QUIZ-1411. The curly quotes mark a belief. Any other opening is the first sentence of the text, and stays out of the row. -->
+                  <span v-if="lesson.opening.startsWith('“')" class="lesson-row-belief block text-pretty text-(length:--type-sm) text-text-secondary">{{ lesson.opening }}</span>
+                </span>
                 <span class="lesson-list-minutes shrink-0 text-(length:--type-sm) text-text-secondary">{{ lesson.minutes }} min</span>
               </a>
             </li>

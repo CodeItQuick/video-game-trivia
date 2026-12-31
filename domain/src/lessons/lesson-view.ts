@@ -18,6 +18,7 @@ export type LessonView = Lesson & {
     claims: LessonClaim[];
     questionCount: number;
     branchId?: string;
+    branchLabel?: string;
     trackId?: string;
 };
 
@@ -63,6 +64,7 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     const questionCount = citedStems.length;
 
     let branchId: string | undefined;
+    let branchLabel: string | undefined;
     let trackId: string | undefined;
     for (const track of tracks) {
         const branch = track.branches.find(b => {
@@ -71,16 +73,17 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
         });
         if (branch) {
             branchId = branch.id;
+            branchLabel = branch.label;
             trackId = track.id;
             break;
         }
     }
 
-    return { ...lesson, claims, questionCount, branchId, trackId };
+    return { ...lesson, claims, questionCount, branchId, branchLabel, trackId };
 }
 
 /**
-`opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
+`opening` is the belief of a lesson with a bet (QUIZ-1411), or the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
 `group` is the heading the lesson sits under, or undefined for an area with no groups (QUIZ-584).
 */
 export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group?: string };
@@ -138,13 +141,13 @@ export function lessonSummaries(
     const ordered = readingOrder(lessons, area, groups);
     const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
-        const ideaSentences = sentencesOf(lesson.idea);
+        const opening = 'bet' in lesson ? `“${lesson.bet.belief}”` : sentencesOf(lesson.idea)[0];
         const minutes = readMinutes(lesson);
         return {
             id: lesson.id,
             title: lesson.title,
             questionCount,
-            opening: ideaSentences[0],
+            opening,
             minutes,
             group,
         };

@@ -9,107 +9,42 @@ exports.whatTemperatureChanges = {
     area: 'llm_fundamentals',
     title: 'What temperature changes',
     claimIds: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41', 'llm_fundamentals-61'],
-    headings: {
-        idea: 'One dial, several effects',
-        show: 'What moved with the temperature',
-        apply: 'Setting the temperature',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said in a code review', belief: 'Turn the temperature down and it gets smarter.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2024, nine models took multiple-choice problems at temperatures from 0 to 1. Their accuracy didn\'t change significantly.',
+        claimId: 'llm_fundamentals-06',
+        note: 'The dial is a toy. The study is real.',
     },
-    idea: 'Suppose that you set the temperature of a model call, and you want to know what the setting buys you. You may have heard that a low temperature makes a model careful and a high one makes it creative, like a developer after a third coffee. The studies tell a narrower story, and it depends on the task and on what you measure. This lesson looks at what temperature changed in accuracy, in code and in agreement between runs, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort five measures by what happened when the temperature went up. Multiple-choice accuracy from 0.0 to 1.0 in a 2024 study and annotation accuracy for GPT-4.1-mini in 2026 showed no clear change. Failing code for GPT-era models and agreement between runs for GPT-4.1-mini got worse. The best temperature for accuracy depended on the skill tested, in a 2025 study.',
-        // QUIZ-753. The lineup is the recap: one card for each finding, plus the flat accuracy that the -61 boundary states.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Raise the temperature. What happened to each measure in its study?',
-            bins: ['It got worse', 'No clear change', 'It depends on the skill'],
-            cards: [
-                { label: 'Multiple-choice accuracy, 0.0 to 1.0, a 2024 study', bin: 1, result: 'No statistically significant effect on accuracy.' },
-                { label: 'Failing and non-executable code, GPT-era models', bin: 0, result: 'Higher temperature raised the rate.' },
-                { label: 'The best temperature for accuracy, a 2025 study', bin: 2, result: 'The best setting depended on the skill tested.' },
-                { label: 'Agreement between repeated runs, GPT-4.1-mini, 2026', bin: 0, result: 'Agreement fell. It was excellent only at 0.2 and below.' },
-                { label: 'Annotation accuracy, GPT-4.1-mini, 2026', bin: 1, result: 'Accuracy stayed flat across nine temperatures.' },
-            ],
+    decide: {
+        who: 'Sam',
+        ask: 'The nightly job writes a script and runs it. It\'s at 1.2, and 6 of the last 10 crashed. Do I turn it down?',
+        job: {
+            title: 'The nightly script',
+            unit: 'scripts ran',
+            before: { label: 'At 1.2', good: 4 },
+            after: { label: 'At 0.2', good: 9 },
         },
-    },
-    // QUIZ-753. From the reader's own case (accuracy), to code, to the limit of one setting, to what temperature does move.
-    findings: [
-        {
-            heading: 'Does temperature move accuracy?',
-            text: 'Does a lower temperature give you more right answers? In a 2024 study of nine popular models with five prompting techniques, changing temperature from 0.0 to 1.0 had no statistically significant effect on accuracy. The study used multiple-choice problem solving, so the result does not carry to open-ended code. The row counts the models but does not name them.',
-            claimId: 'llm_fundamentals-06',
-            check: { statement: 'On multiple-choice problems, accuracy rose sharply as temperature fell from 1.0 to 0.0.', verdict: 'False' },
-            badge: 'Multiple choice, nine models, 2024',
-        },
-        {
-            heading: 'What happens when the model writes code?',
-            text: 'What happens when the model writes code? For code generation, higher temperature raises the rate of failing and non-executable code, and single-attempt correctness is best below a temperature of about 0.5. This held for GPT-era models on Python tasks, from 2024 to 2025. One study looked at 14,742 generated segments, and another tested ChatGPT bug fixes at temperatures 0, 0.5 and 1.',
-            claimId: 'llm_fundamentals-07',
-            check: { statement: 'For code generation, higher temperature raised the rate of failing code.', verdict: 'True' },
-            badge: 'Code, GPT-era models, 2024 to 2025',
-        },
-        {
-            heading: 'Is there one best setting?',
-            text: 'Is there one temperature that is best for every task? The temperature that gives the best accuracy depends on the skill being tested, so no single setting is best for every task. A 2025 study tested open models of 1B to 80B parameters across six capabilities, at temperatures from 0 to 2. Read it beside the multiple-choice result, where accuracy did not move between 0 and 1.',
-            claimId: 'llm_fundamentals-41',
-            check: { statement: 'One temperature gave the best accuracy for every skill tested.', verdict: 'False' },
-            badge: 'Six capabilities, open models, 2025',
-        },
-        {
-            heading: 'What temperature does move',
-            text: 'So what does temperature move? Raising temperature lowers agreement between repeated runs far more than it lowers accuracy. In a 2026 study of GPT-4.1-mini on 450,000 annotations, accuracy stayed flat across nine temperatures. Agreement between runs was excellent at 0.2 and below, and over half of the outputs were unparsable at 2.0.',
-            claimId: 'llm_fundamentals-61',
-            check: { statement: 'Raising temperature lowered agreement between runs more than it lowered accuracy.', verdict: 'True' },
-            badge: 'Agreement, GPT-4.1-mini, 2026',
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'For code generation, below about what temperature was single-attempt correctness best?',
-                min: 0, max: 2, low: 0.5, high: 0.5, unit: '', claimId: 'llm_fundamentals-07',
-                reveal: 'About 0.5, for GPT-era models on Python tasks, 2024 to 2025.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your service makes two model calls: one writes a small Python function, and one labels support tickets. A teammate sets the temperature of both calls to 1.2 for variety, and says that temperature does not change accuracy anyway. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Set 0 for a multiple-choice grader as well, because accuracy rises as temperature falls.',
-                claimId: 'llm_fundamentals-06',
-                feedback: 'The finding "Does temperature move accuracy?" rules this out.',
+                text: 'Leave it. Temperature didn\'t change the exam score.',
+                reply: 'I left it at 1.2, and another six crashed last night. An exam answer is one pick. A script is hundreds of them, and one odd one breaks it.',
             },
             {
-                text: 'Keep 1.2 for the code. Multiple-choice accuracy did not move, so code is safe too.',
-                claimId: 'llm_fundamentals-07',
-                feedback: 'The finding "What happens when the model writes code?" rules this out.',
+                text: 'Turn it down, then run it again.',
+                reply: 'It\'s at 0.2 now, and 9 of 10 ran. I\'d have said it got smarter.',
+                right: true,
             },
             {
-                text: 'Find the one temperature that is best for every task, and use it for both calls.',
-                claimId: 'llm_fundamentals-41',
-                feedback: 'The finding "Is there one best setting?" rules this out.',
-            },
-            {
-                text: 'Keep 1.2 for the labels. If accuracy stays flat, the labels repeat between runs too.',
-                claimId: 'llm_fundamentals-61',
-                feedback: 'The finding "What temperature does move" rules this out.',
-            },
-            {
-                text: 'Use a low temperature for the code and for the labels, then test the setting on your own task.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Turn it up, so the model thinks harder.',
+                reply: 'At 1.5, nine crashed. It didn\'t think harder. It just picked stranger words.',
             },
         ],
+        walkedIn: 'Low means smarter.',
+        leaving: 'Low means steadier. Use it where one odd pick breaks things.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover why output still varies at temperature 0.',
-        seeLessonId: 'temperature-zero-still-varies',
-    },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.temperatureZeroStillVaries = {
     id: 'temperature-zero-still-varies',

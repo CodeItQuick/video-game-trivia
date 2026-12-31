@@ -1,0 +1,345 @@
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+import { defineComponent, h, vShow, withDirectives } from 'vue';
+import absentValues from '../../../src/absent.json';
+import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
+import StopTheRunToy from '../../../src/features/lessons/play/toys/StopTheRunToy.vue';
+import { focused } from '../../support/focus';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
+
+const { absent } = absentValues;
+
+const LESSON: PlayedLessonView = {
+  id: 'who-catches-the-misalignment',
+  area: 'agentic_coding',
+  title: 'When to step in',
+  claimIds: ['agentic_coding-48'],
+  bet: { saidIn: 'Said before lunch', belief: 'Leave it alone.' },
+  play: { toy: 'stop-the-run', study: 'The developer had to speak up.', claimId: 'agentic_coding-48', note: 'The run is made up.' },
+  decide: {
+    who: 'Priya',
+    ask: 'Do I let it run?',
+    job: { title: 'Ten jobs', unit: 'usable', before: { label: 'Before', good: 4 }, after: { label: 'After', good: 9 } },
+    options: [{ text: 'Read the first file.', reply: 'Good thing I looked.', right: true }],
+    walkedIn: 'It will notice.',
+    leaving: 'Look early.',
+  },
+  headings: { idea: '', show: '', apply: '', close: '' },
+  idea: '',
+  show: { graphic: { kind: 'flow', nodes: [], edges: [] }, alt: '', illustrative: false },
+  findings: [],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+  claims: [],
+  questionCount: 0,
+  nextLesson: absent,
+  branchId: 'agentic-coding',
+  branchLabel: 'Agents & Tool Use',
+  trackId: 'ai-assisted-developer',
+};
+
+const mountToy = () => mount(StopTheRunToy, { props: { lesson: LESSON }, attachTo: document.body });
+type Toy = ReturnType<typeof mount>;
+
+const press = (wrapper: Toy, selector: string) => wrapper.get(selector).trigger('click');
+// One step lights up every 1.4 seconds. The first one lights up with the start.
+const waitForSteps = (count: number) => vi.advanceTimersByTimeAsync(1400 * count);
+const runTo = async (wrapper: Toy, step: number) => {
+  await press(wrapper, '.stop-run__start');
+  await waitForSteps(step - 1);
+};
+const stubReducedMotion = (isReduced: boolean) => {
+  vi.stubGlobal('matchMedia', () => ({ matches: isReduced }));
+};
+
+enableAutoUnmount(afterEach);
+
+beforeEach(() => {
+  // Only the timer of the run. jsdom sets a timeout of its own when the focus moves.
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  stubReducedMotion(false);
+});
+
+afterEach(() => {
+  // jsdom has no scrollIntoView, so one test adds one.
+  delete (Element.prototype as Partial<Element>).scrollIntoView;
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+describe('StopTheRunToy', () => {
+  it('gives nothing away before the first run', () => {
+    const wrapper = mountToy();
+
+    expect(textAt(wrapper, 'h1')).toBe('Watch it work.');
+    expect(textAt(wrapper, '.stop-run__job')).toBe('The job: Show delivery times at checkout');
+    expect(textsAt(wrapper, 'button')).toEqual(['Start the run', 'Show me the answer']);
+    expect(wrapper.find('.stop-run__study').exists()).toBe(false);
+  });
+
+  it('moves on by itself, one step every 1.4 seconds', async () => {
+    const wrapper = mountToy();
+
+    await runTo(wrapper, 3);
+
+    expect(textsAt(wrapper, '.stop-run__steps li')).toEqual(['Read the ticket', 'Searched for “delivery”', 'Opened checkout.ts']);
+    expect(textAt(wrapper, '[role="status"]')).toBe('Step 3: Opened checkout.ts.');
+  });
+
+  it('brings the loop into view, because a phone scrolled past it to the button', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const wrapper = mountToy();
+
+    await press(wrapper, '.stop-run__start');
+
+    const loop = wrapper.get('.stop-run__loop').element;
+    expect(scrollIntoView.mock.contexts).toEqual([loop]);
+  });
+
+  it('does not mark the wrong step while the run goes on', async () => {
+    const wrapper = mountToy();
+
+    await runTo(wrapper, 6);
+
+    expect(wrapper.findAll('.loop-step--wrong')).toHaveLength(0);
+    expect(wrapper.findAll('.loop-name')).toHaveLength(0);
+  });
+
+  it('ends at the step that is lit when the player presses Stop', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 9);
+
+    await press(wrapper, '.stop-run__stop');
+    await waitForSteps(3);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('It didn\'t. 4 steps late. It opened last year\'s config at step 5, and every step after that was built on it.');
+    expect(textsAt(wrapper, '.loop-step--wrong')).toEqual(['5', '6', '7', '8', '9']);
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Last year\'s config', '9You hit stop here']);
+  });
+
+  it('counts from the start of the press when the run moves on before the click', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+
+    await wrapper.get('.stop-run__stop').trigger('pointerdown');
+    await waitForSteps(1);
+    await wrapper.get('.stop-run__stop').trigger('click', { detail: 1 });
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('forgets a press that slid off the button when a key stops the run later', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 2);
+    await wrapper.get('.stop-run__stop').trigger('pointerdown');
+    await waitForSteps(3);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('counts from the first moment of a key that is held down', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+    const stop = wrapper.get('.stop-run__stop');
+    await stop.trigger('keydown', { key: ' ' });
+    await waitForSteps(1);
+
+    await stop.trigger('keydown', { key: ' ', repeat: true });
+    await stop.trigger('click');
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('ends after step 12 when nobody stops it, and does not say that the player did', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 12);
+
+    await waitForSteps(1);
+
+    expect(textAt(wrapper, '.stop-run__middle')).toBe('7steps late');
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Last year\'s config']);
+  });
+
+  it('offers only another run after a stop that came too soon', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 4);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('Too soon.');
+    expect(textsAt(wrapper, 'button')).toEqual(['Run it again', 'Show me the answer']);
+    expect(wrapper.find('.stop-run__study').exists()).toBe(false);
+  });
+
+  it('dares the player to run it again after a late stop, with the way on outlined', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 6);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, '.stop-run__dare')).toBe('Can you catch it sooner?');
+    expect(classesAt(wrapper, '.stop-run__again')).not.toContain('panel-button--outlined');
+    expect(classesAt(wrapper, '.stop-run__use')).toContain('panel-button--outlined');
+  });
+
+  it('leads on after a catch, with another run outlined', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(classesAt(wrapper, '.stop-run__use')).not.toContain('panel-button--outlined');
+    expect(classesAt(wrapper, '.stop-run__again')).toContain('panel-button--outlined');
+    expect(wrapper.find('.stop-run__dare').exists()).toBe(false);
+  });
+
+  it('asks for the next step of the lesson', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+    await press(wrapper, '.stop-run__stop');
+
+    await press(wrapper, '.stop-run__use');
+
+    expect(wrapper.emitted('next')).toHaveLength(1);
+  });
+
+  it('keeps the study and the way on in the second run', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+    await press(wrapper, '.stop-run__stop');
+
+    await press(wrapper, '.stop-run__again');
+
+    expect(textAt(wrapper, '.stop-run__job')).toBe('The job: Remove the spring coupon banner');
+    expect(textAt(wrapper, '.stop-run__study')).toBe('The developer had to speak up.');
+    expect(textAt(wrapper, '.stop-run__note')).toBe('The run is made up.');
+    expect(textsAt(wrapper, 'button')).toEqual(['Stop', 'Use it on a real job']);
+  });
+
+  it('goes back to the first run after the second', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 1);
+    await press(wrapper, '.stop-run__stop');
+    await press(wrapper, '.stop-run__again');
+    await press(wrapper, '.stop-run__stop');
+
+    await press(wrapper, '.stop-run__again');
+
+    expect(textAt(wrapper, '.stop-run__job')).toBe('The job: Show delivery times at checkout');
+  });
+
+  it('shows the end of the first run to a player who asks for the answer in the second', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 1);
+    await press(wrapper, '.stop-run__stop');
+    await press(wrapper, '.stop-run__again');
+
+    await press(wrapper, '.stop-run__skip');
+
+    expect(textAt(wrapper, '.stop-run__line')).toBe('It opened last year\'s config at step 5, and every step after that was built on it.');
+    expect(textAt(wrapper, '.stop-run__middle')).toBe('7steps late');
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Last year\'s config']);
+    expect(textAt(wrapper, '.stop-run__study')).toBe('The developer had to speak up.');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe('StopTheRunToy under reduced motion', () => {
+  it('runs no timer', async () => {
+    stubReducedMotion(true);
+    const wrapper = mountToy();
+
+    await runTo(wrapper, 4);
+
+    expect(textsAt(wrapper, '.stop-run__steps li')).toEqual(['Read the ticket']);
+  });
+
+  it('moves on with Next step', async () => {
+    stubReducedMotion(true);
+    const wrapper = mountToy();
+    await press(wrapper, '.stop-run__start');
+
+    await press(wrapper, '.stop-run__next-step');
+
+    expect(textsAt(wrapper, '.stop-run__steps li')).toEqual(['Read the ticket', 'Searched for “delivery”']);
+  });
+});
+
+describe('StopTheRunToy focus', () => {
+  it('moves from Start to Stop', async () => {
+    const wrapper = mountToy();
+    wrapper.get<HTMLButtonElement>('.stop-run__start').element.focus();
+
+    await press(wrapper, '.stop-run__start');
+    await flushPromises();
+
+    const stop = wrapper.get('.stop-run__stop').element;
+    expect(document.activeElement).toBe(stop);
+  });
+
+  it('moves from Stop to the verdict', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+
+    await press(wrapper, '.stop-run__stop');
+    await flushPromises();
+
+    expect(focused()).toBe('stop-run__headline');
+  });
+
+  it('stays on a link of the head when the run ends by itself', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 12);
+    wrapper.get<HTMLAnchorElement>('.lesson-list-link').element.focus();
+
+    await waitForSteps(1);
+
+    expect(textAt(wrapper, 'h1')).toBe('It didn\'t.');
+    expect(focused()).toBe('lesson-list-link');
+  });
+});
+
+describe('StopTheRunToy when the player leaves', () => {
+  // The lesson page hides a step with v-show, and does not unmount it.
+  const Step = defineComponent({
+    props: { shown: { type: Boolean, required: true } },
+    setup: properties => () => withDirectives(h(StopTheRunToy, { lesson: LESSON }), [[vShow, properties.shown]]),
+  });
+
+  it('stops the timer of a hidden step, and waits at the start of the run', async () => {
+    const wrapper = mount(Step, { props: { shown: true }, attachTo: document.body });
+    await runTo(wrapper, 4);
+    expect(vi.getTimerCount()).toBe(1);
+
+    await wrapper.setProps({ shown: false });
+    await flushPromises();
+
+    expect(vi.getTimerCount()).toBe(0);
+    await wrapper.setProps({ shown: true });
+    expect(textsAt(wrapper, 'button')).toEqual(['Start the run', 'Show me the answer']);
+    expect(wrapper.findAll('.loop-step--waiting')).toHaveLength(12);
+  });
+
+  it('keeps the end of a run on a step that is hidden and shown again', async () => {
+    const wrapper = mount(Step, { props: { shown: true }, attachTo: document.body });
+    await runTo(wrapper, 5);
+    await press(wrapper, '.stop-run__stop');
+
+    await wrapper.setProps({ shown: false });
+    await flushPromises();
+    await wrapper.setProps({ shown: true });
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('stops the timer when the page goes away', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 4);
+
+    wrapper.unmount();
+
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});

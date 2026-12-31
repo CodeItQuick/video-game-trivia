@@ -1,0 +1,1301 @@
+# Backlog — Interactive Lessons
+
+Lessons that a player plays instead of reads. See `README.md` for the index of all
+theme files. The format of today's lessons is in `lesson-system-and-ui.md`.
+
+## E109 — Lessons You Play
+
+Filed on 2026-12-31. The user called the lessons "very bland, not very informative, and
+too generic/formulaic", and asked for "a redesign of the lessons systems, rather than an
+incremental improvement", with more dopamine hits that stay in line with the questions.
+They looked at three ideas, a mix of the three, and the mix drawn for six more subjects.
+[`docs/design/lessons.md`](../design/lessons.md) holds the design and its pictures.
+
+**What is wrong today.** Counted over all 373 lessons on 2026-12-31:
+- 304 lessons open with "Suppose that", and 359 use one of three page orders.
+- 1,176 of the 1,268 finding pages name a study or a year, and 26 say "because". A page
+  tells the player what was measured, and rarely why it happens.
+- All 409 slider guesses hold their answer back until a later page.
+- 1,174 of the 1,190 wrong picks in a Ship it game answer only that a finding "rules this
+  out". The true-or-false checks stand right under the paragraph that answers them.
+
+**What replaces it.** One wrong belief for each lesson: the player bets on it, plays with
+a toy until it breaks, makes the call for a teammate, and proves it in three questions.
+
+**The measure.** The user plays the first one (QUIZ-1412) and says whether it changed
+their mind about something, and whether they would open the next one. No model scores a
+lesson in this epic.
+
+**Decisions (2026-12-31):**
+- One lesson first, "What temperature changes" in How LLMs Work. It is the first lesson a
+  new player meets. The other subjects wait for QUIZ-1412.
+- A lesson keeps its `id` and its `claimIds`. The links from questions, the progress of
+  players and the reading order depend on them.
+- The new parts are new fields on today's `Lesson`, and `order` names the pages. The old
+  text stays in the file, out of sight, until QUIZ-1419. Until then the old lesson is one
+  small edit away.
+- A lesson you play teaches one idea, where the old one listed up to six findings. The
+  player no longer reads the findings that the new lesson leaves out. The last page still
+  lists their claims and studies. QUIZ-1412 decides what happens to them.
+- Each subject gets its own toy. Prompting, Building on LLM APIs, Agent Specs & Planning,
+  Vibe Coding and Responsible AI have no drawing yet, and QUIZ-1421 decides about them.
+
+### How to work a story of this epic
+
+The stories are written so that a model on low effort can finish one alone. QUIZ-1407 is
+the largest. Take one story at a time, in number order. QUIZ-1412 and QUIZ-1421 are for
+the user, and no model closes them.
+
+1. Start a branch from an up-to-date `main`. One story is one branch and one pull
+   request. Do not push unless the user asks.
+2. Read the story, then `docs/design/lessons.md`, then the picture that the story names.
+   Change what the story names, and nothing else. File a ticket for anything else that
+   you find. Where the words of a story and its picture differ, the story wins.
+3. Copy the words of a story as they stand. The user chose their voice. Each study
+   sentence was written from the row of its claim in `docs/research/practice/<area>.md`.
+   Read that row, and stop and tell the user if the sentence says more than the row.
+4. Load the `writing-tests` skill before you edit a test. Load `writing-a-lesson` before
+   you edit `domain/src/lessons/`. Until QUIZ-1414 its page format is about the old
+   lessons only, and its rules on claims hold for the new ones too.
+5. In `domain/`, run `npm test -- --run`, `npm run lint` and `npm run build`, in that
+   order and before the other packages. The build writes `server/src/domain/dist/`, which
+   is committed and which the server and the end-to-end tests read. Never edit it by hand.
+6. In `server/`, run `npm test -- --run`, and `npm run lint` when you changed a file there.
+7. In `frontend/`, run `npm test`, `npm run lint`, `npm run check:tokens` and
+   `npm run build`. The build writes `server/public/`, which is committed. A story that
+   changes the `order` of a lesson, or adds a lesson, breaks the snapshot in
+   `test/features/lessons/lesson-steps.test.ts`. Run that file with `-u`, and check that only
+   this lesson changed.
+8. From the root, run
+   `npx playwright test e2e/learning.spec.ts e2e/contrast.spec.ts`, and no more of the
+   end-to-end tests. It needs port 3000. If another program holds it, tell the user, and do
+   not stop it.
+9. Look at the screen at 1280 px and at 390 px, before and after each move, and compare it
+   with the picture. Start the API with `node ./src/app.js` in `server/` and no env file,
+   because opening a page saves progress and `server/.env` points at a hosted database.
+10. Run the `interface-review` skill, and fix what it finds in your change.
+11. Mark the story done here, in its heading and in the table, with a `**Shipped:**` note.
+    Update `NOW.md` in the same change.
+
+Six rules hold in every story. Write a color as a token, never as a hex value in a `.vue`
+file. Keep one filled button on a screen. Say each result in words, never by color only.
+Everything works with the keyboard alone. Nothing moves under reduced motion. Once a toy has made its point, the
+study and the way on stay on the screen, whatever the player does next.
+
+The epic closes after its stories are done or skipped, and after an
+`adversarial-pr-review` of its whole diff.
+
+### QUIZ-1407 · Open the temperature lesson with a bet
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** the review of the lessons on 2026-12-31. 304 of 373 lessons open with
+"Suppose that", and no lesson asks what the player already believes.
+
+**Value alone:** the first lesson of the app opens on a belief to judge. The player
+commits to an answer, and sees it again on each page after it.
+
+**Pictures:** `bet-1280.png` and `bet-390.png`.
+
+**Work, the domain:**
+- In `domain/src/lessons/lesson.ts`, add `'bet'` to `StepKey`, add this type, and add
+  `bet?: Bet` to `Lesson`:
+
+  ```ts
+  /**
+  The belief that opens a lesson. The player bets on it before any page answers it. QUIZ-1407.
+  */
+  export type Bet = { saidIn: string; belief: string };
+  ```
+- In `domain/scripts/checks/lesson-check.ts`, `stepKeysOf` puts `bet` before `idea` when
+  the lesson has one. Add `betProblems`, called from `lessonProblems`: a belief over 12
+  words is a problem, with the message `<id>: belief has 13 words, over 12`
+- In `domain/src/lessons/llm-fundamentals.ts`, add this to `whatTemperatureChanges`, and
+  put `'bet'` first in its `order`. Write the belief with no quotation marks, because the
+  screen adds them:
+
+  ```ts
+  bet: { saidIn: 'Said in a code review', belief: 'Turn the temperature down and it gets smarter.' },
+  ```
+- `buildLessonView` in `lesson-view.ts` also returns `branchLabel`, the `label` of the
+  branch it found. In `server/src/app.js`, `GET /api/lessons/:id` sends `null` for it when
+  there is no branch, as it does for `branchId`
+
+**Work, the frontend.** New files go in `frontend/src/features/lessons/play/`:
+- `lesson-types.ts` gets the same `Bet`, `bet?`, `'bet'` and `branchLabel: string | null`
+- `lesson-bet.ts` holds `BET_ANSWERS`, the five answers in order, and `rememberBet(lessonId,
+  index)` and `rememberedBet(lessonId)`. Write the two like `rememberStep` and
+  `rememberedStep` in `lesson-steps.ts`, with the key `quiz.lessonBet.<lesson id>`. A
+  missing or broken value reads as `undefined`. `forgetSteps` clears these keys too
+- `LessonHead.vue` draws the head: the subject as the link with the class
+  `lesson-list-link`, the title, and the marks. `Play` and `Decide` have no page yet, so
+  show a mark only for a key that the `order` of the lesson holds. With one mark, show none
+- `BetScreen.vue` draws the screen and emits `locked` with the index of the answer. When the
+  player comes back to it, the kept bet is picked, and they can change it
+- `BeliefStrip.vue` draws the belief and `You bet: Certain`
+- `lesson-steps.ts` gets `bet` in `TITLES`, with the belief as its title
+- In `LessonPage.vue`:
+  - Add `PLAY_STEPS`, a set with `'bet'`, and `onPlayStep`, written like `onGameStep`
+  - On such a step the `article` is not limited to `max-w-3xl`, and the `All lessons` link,
+    the title, the `h1` and the `Lesson steps` navigation are not drawn. The step count
+    stays, as `sr-only`. The note about a completed lesson stands under the panel
+  - Split the part of `goToStep` after `preventDefault` into `openStep(index)`. When the bet
+    is locked in, remember it and call `openStep(stepIndex + 1)`
+  - Draw `BeliefStrip` above each later page of a lesson with a bet, but not on `sources`
+
+**Tests:**
+- `domain/tests/lesson-check.test.ts`: a lesson with a bet passes, one whose order leaves
+  out `bet` fails, and a belief of 13 words fails with the literal message
+- `domain/tests/lesson-view.test.ts`: `branchLabel` is `Agents & Tool Use` for
+  `toolSelection`
+- New `frontend/test/features/lessons/lesson-bet.test.ts`: the kept answer, no answer, and
+  a broken value
+- `lesson-page.test.ts`: the lesson opens on the belief, `Lock it in` is disabled until an
+  answer is picked, the next page shows `You bet: Certain`, and the navigation is not on the
+  bet
+- `lesson-steps.test.ts` has a snapshot of every lesson. Run that file with `-u`, and check
+  that only `what-temperature-changes` changed in the `.snap` file
+- `e2e/learning.spec.ts`, the first test: click `I think so` and then `Lock it in` in place
+  of `.lesson-step-next`
+
+**Out of scope:** the Play and Decide screens, and every other lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-temperature-changes&track=ai-assisted-developer` opens on the bet and
+  looks like its pictures at both widths, except that the marks come with QUIZ-1408
+- After a reload the next pages still show the bet. With browser storage off, the lesson
+  works and the strip shows only the belief
+- The bet works with Tab, the arrow keys and Enter alone
+- A lesson with no `bet` looks and works as before
+
+**Shipped:** the bet screen in `frontend/src/features/lessons/play/BetScreen.vue`, with the panel, head and strip that the later screens share. The bet stays in the browser.
+
+### QUIZ-1408 · Break the belief with the temperature toy
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-1407
+**Discovered by:** the review of the lessons on 2026-12-31. The lesson has the player guess
+a number on a slider, and holds the answer back until a later page. Nothing in it shows a
+temperature at work.
+
+**Value alone:** the player turns the temperature, sees the words change and the exam score
+stay, and finds out for themselves that the belief is false.
+
+**Pictures:** `play-before-1280.png`, `play-1280.png` and `play-390.png`.
+
+**Work, the domain:**
+- Add `'play'` to `StepKey`, and `play?: Play` to `Lesson`:
+
+  ```ts
+  /**
+  The toy that breaks the belief. The frontend draws the toy by its name. `study` is one real
+  result, and `claimId` is its claim. QUIZ-1408.
+  */
+  export type ToyName = 'temperature';
+  export type Play = { toy: ToyName; study: string; claimId: string; note: string };
+  ```
+- `stepKeysOf`: a lesson with `play` has the pages `bet`, `play`, `findings`, `shipIt` when
+  it has one, `close` and `sources`, and no others
+- Add `playProblems`: `play` needs a `bet`, its `claimId` is one of `claimIds`, and that
+  claim is `strong` or `moderate`
+- In `whatTemperatureChanges`, set the `order` to
+  `['bet', 'play', 'findings', 'shipIt', 'close', 'sources']`, remove `hook: true` from
+  `shipIt` because the page with the scenario is gone, and add:
+
+  ```ts
+  play: {
+      toy: 'temperature',
+      study: 'In 2024, nine models took multiple-choice problems at temperatures from 0 to 1. Their accuracy didn\'t change significantly.',
+      claimId: 'llm_fundamentals-06',
+      note: 'The dial is a toy. The study is real.',
+  },
+  ```
+
+**Work, the logic,** in `frontend/src/features/lessons/play/toys/temperature.ts`:
+- `WORDS`: `full`, `clear`, `blue`, `grey`, `dark`, `falling`, `soup`, with the weights
+  34, 66, 156, 58, 40, 27, 18
+- `chancesAt(temperature)`: at 0, `blue` has a chance of 1 and the others 0. Otherwise each
+  weight is `(weight / 156) ** (1 / temperature)`, divided by the sum of all seven
+- `drawWords(temperature, random)`: 20 words drawn with these chances
+- `examRight(temperature)`: 15 up to and including 1.0, and 14 above it
+- `addRun(runs, run)`: the runs in the order they were made. A second run at the same
+  temperature replaces the first. At most four, and the oldest leaves. The table sorts them by
+  temperature
+- `isBroken(runs)`: true when two runs are 0.5 or more apart. Compare in whole tenths,
+  `Math.round((high - low) * 10) >= 5`, because `0.7 - 0.2` is a little under 0.5 in JavaScript
+
+**Work, the screen:**
+- `play/PlayScreen.vue` picks the toy component by `lesson.play.toy`, and passes on its
+  `next` event. A toy gets the props `lesson` and `bet`
+- `play/toys/TemperatureToy.vue`, a split panel: 500 px of navy at the left, and white at
+  the right. `LessonHead` and `BeliefStrip` are in it
+- Left: `The sky is …`, where the dots become the last word drawn. Seven bars with their
+  chance in percent, which follow the slider at once. A native range input from 0 to 1.5 in
+  steps of 0.1, which starts at 0.7. The button `Run it 20 times`. Then the 20 words
+- Right, before the first run: `Go on. Make it smarter.` and "Pick a temperature and let the
+  model finish the sentence 20 times. It also sits a 20-question exam at the same setting, so
+  you can see what the dial does to each."
+- Right, after a run: the table with a row for each run. `Said “blue”` counts the words that
+  were really drawn. Under the table, until the belief is broken: `Now try a setting far from
+  0.7.`, with the temperature of that run
+- When `isBroken` was true once, the screen stays at its end, whatever the player runs next: the headline "You can make it steady. You can't make it smart.",
+  the big `False.` with the study, the button `Use it on a real job`, and the note.
+  `Run it 20 times` becomes an outlined button, so the screen keeps one filled button
+- `Show me the answer` does what runs at 0.1, 0.7 and 1.4 would do
+- `LessonPage.vue`: `'play'` joins `PLAY_STEPS`, and `next` opens the next step
+
+**Tests:**
+- New `frontend/test/features/lessons/temperature.test.ts`: at 1.4 the chances in whole
+  percent are 10, 17, 31, 15, 12, 9, 7. At 0 all 20 words are `blue`. The exam gives 15 at
+  0, 15 at 1.0 and 14 at 1.1. Runs at 0.7 and 1.1 do not break the belief, and runs at 0.7
+  and 1.2 do, and at 0.2 and 0.7
+- New `frontend/test/features/lessons/temperature-toy.test.ts`: no verdict before the first
+  run, the hint after one run, `False.` and the study after a second run far away, and the
+  same after `Show me the answer`
+- `lesson-check.test.ts`: one case for each rule of `playProblems`, with the literal message
+- The snapshot of `lesson-steps.test.ts` again changes for this lesson only
+
+**Out of scope:** the Ship it game and the boss fight, which the next two stories replace.
+
+**Acceptance Criteria:**
+- The screen looks like its pictures before a run and at the end, except that the mark
+  `Decide` comes with QUIZ-1409
+- The slider, both buttons and the way on work with the keyboard alone, and a screen reader
+  hears the result of each run
+- 0.7 and then 0.1 breaks the belief, and so does 0.7 and then 1.4
+
+**Shipped:** `TemperatureToy.vue` and `temperature.ts`. A run says "blue" as often as its bar promises, because fully random runs could contradict the verdict.
+
+### QUIZ-1409 · Make the call for Sam
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-1408
+**Discovered by:** the review of the lessons on 2026-12-31. 1,174 of 1,190 wrong picks in a
+Ship it game say only that a finding "rules this out", so a wrong pick teaches nothing.
+
+**Value alone:** the player uses the idea on a job, sees what each call leads to, and leaves
+with one sentence to remember.
+
+**Pictures:** `decide-before-1280.png`, `decide-1280.png` and `decide-390.png`.
+
+**Work, the domain:**
+- Add `'decide'` to `StepKey`, and `decide?: Decide` to `Lesson`:
+
+  ```ts
+  /**
+  A teammate asks for a call on a made-up job. `good` counts how many of ten went well. QUIZ-1409.
+  */
+  export type JobResult = { label: string; good: number };
+  export type Decide = {
+      who: string;
+      ask: string;
+      job: { title: string; unit: string; before: JobResult; after: JobResult };
+      options: { text: string; reply: string; right?: boolean }[];
+      walkedIn: string;
+      leaving: string;
+  };
+  ```
+- `stepKeysOf`: a lesson with `play` now has exactly `bet`, `play`, `decide`, `close` and
+  `sources`
+- Add `decideProblems`: `play` and `decide` come together, there are three options, one of
+  them is right, each `good` is a whole number from 0 to 10, and `ask` has at most 40 words
+- In `whatTemperatureChanges`, set the `order` to `['bet', 'play', 'decide', 'close',
+  'sources']`, and add:
+
+  ```ts
+  decide: {
+      who: 'Sam',
+      ask: 'The nightly job writes a script and runs it. It\'s at 1.2, and 6 of the last 10 crashed. Do I turn it down?',
+      job: {
+          title: 'The nightly script',
+          unit: 'scripts ran',
+          before: { label: 'At 1.2', good: 4 },
+          after: { label: 'At 0.2', good: 9 },
+      },
+      options: [
+          {
+              text: 'Leave it. Temperature didn\'t change the exam score.',
+              reply: 'I left it at 1.2, and another six crashed last night. An exam answer is one pick. A script is hundreds of them, and one odd one breaks it.',
+          },
+          {
+              text: 'Turn it down, then run it again.',
+              reply: 'It\'s at 0.2 now, and 9 of 10 ran. I\'d have said it got smarter.',
+              right: true,
+          },
+          {
+              text: 'Turn it up, so the model thinks harder.',
+              reply: 'At 1.5, nine crashed. It didn\'t think harder. It just picked stranger words.',
+          },
+      ],
+      walkedIn: 'Low means smarter.',
+      leaving: 'Low means steadier. Use it where one odd pick breaks things.',
+  },
+  ```
+
+**Work, the frontend:**
+- `play/lesson-bet.ts` gets `recapFor(bet, decide)`, which returns the heading, the
+  walked-in line and whether it is struck through. The four rows of the recap table in the
+  design are its rules
+- `play/DecideScreen.vue` draws the screen. In a row of ten cells, cell `i` (from 0) went
+  well when `(i * 7) % 10 < good`. A cell shows `✓` or `✕`, the row is `aria-hidden`, and the
+  text above it, such as `4 of 10 scripts ran`, says the same
+- The options stand in the order of the data. A wrong call can be tried again as often as the
+  player likes
+- `'decide'` joins `PLAY_STEPS`, and `LessonHead` now shows all three marks
+
+**Tests:**
+- `lesson-bet.test.ts`: one case for each of the five answers and one for no bet, with the
+  literal heading and line
+- New `frontend/test/features/lessons/decide-screen.test.ts`: a wrong call shows its reply and
+  no recap, `Try another answer` brings the three answers back, and the right call shows
+  `9 of 10 scripts ran`, the recap and the way on
+- `lesson-check.test.ts`: one case for each rule of `decideProblems`
+- The snapshot of `lesson-steps.test.ts` changes for this lesson only
+
+**Out of scope:** the three questions. Until QUIZ-1410 the button leads to the boss fight of
+today, with five questions, so call it `Prove it` and leave out the line about three.
+
+**Acceptance Criteria:**
+- The screen looks like its pictures before the call and after the right one
+- After a pick the focus is on the reply, and after `Try another answer` on the first answer
+- No screen of this lesson names a finding that the player has not seen
+
+**Shipped:** `DecideScreen.vue`, with the recap of the bet in `lesson-bet.ts`.
+
+### QUIZ-1410 · Prove it in three questions about the same idea
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-1409
+**Discovered by:** the user on 2026-12-31, who asked for lessons that are in line with the
+questions. The boss fight of today takes one question for each claim of a lesson, so its five
+questions are about four ideas.
+
+**Value alone:** right after the lesson, the player answers three real questions about the
+idea they just learned.
+
+**Work, the domain:**
+- Add `prove?: string[]` to `Lesson`: the claims that the three questions are about, in the
+  order that they are asked
+- `bossQuestions` in `boss-fight.ts`: when a lesson has `prove`, pick from these claims in
+  place of `claimIds`, and pick three in place of five
+- `decideProblems`: a lesson with `decide` also has `prove`, and each of its ids is in
+  `claimIds`
+- In `whatTemperatureChanges`, add
+  `prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41']`. The three
+  questions are then about an exam score of 71%, a tool that writes Python functions, and a
+  math setting used for translations
+
+**Work, the frontend:**
+- With `prove`, the title of the `close` page is `Prove it in 3 questions`
+- `DecideScreen.vue` says `Prove it in 3 questions`, and `All three are about this idea.`
+- `BossFight.vue` gets an optional prop `belief`, which `LessonPage` fills with
+  `decide.walkedIn`. With it, a line above the bar says `The belief to beat: “Low means
+  smarter.”`, and three right answers end with `“Low means smarter.” is gone.` in place of
+  `Boss defeated.`. Without it nothing changes
+
+**Tests:**
+- `domain/tests/boss-fight.test.ts`: a lesson with `prove` gets three questions, from these
+  claims only
+- `domain/tests/lessons.test.ts`: the first number in the list of How LLMs Work changes from
+  5 to 3
+- `lesson-check.test.ts`: give the lessons with `decide` a `prove`, and add a case for a missing
+  `prove` and one for an id outside `claimIds`
+- `boss-fight.test.ts` in the frontend: the two new texts with a belief, and the old ones
+  without
+
+**Out of scope:** writing or changing a question.
+
+**Acceptance Criteria:**
+- The lesson goes from the bet to the sources in five steps, and finishing the third question
+  marks it as completed
+- The question count and the sources on the last page are as before
+
+**Shipped:** three questions from the claims in `prove`, picked in `boss-fight.ts`, under the title "Prove it in 3 questions".
+
+### QUIZ-1411 · Show the belief on the lesson card
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1410
+**Discovered by:** reading the lesson list on 2026-12-31. A card shows the first sentence of a
+lesson, so card after card starts with "Suppose that". The temperature card would also promise
+the reading time of text that nobody sees any more.
+
+**Value alone:** the list shows a claim worth arguing with, and a time that fits the lesson.
+
+**Work:**
+- In `lesson-view.ts`, the `opening` of a lesson with a `bet` is the belief in curly quotes:
+  `“Turn the temperature down and it gets smarter.”`
+- In `lesson-text.ts`, `readMinutes` returns the constant `PLAYED_MINUTES = 4` for a lesson
+  with `decide`. Four is an estimate. QUIZ-1412 times it
+- The track page and `Continue` read the same function, so they follow with no change. Check
+  that `stepCount` in `server/src/learning-routes.js` gives 5 for this lesson
+
+**Tests:** `lesson-view.test.ts` gets a case for the opening and the minutes of
+`what-temperature-changes`, with literal values.
+
+**Out of scope:** the look of the card.
+
+**Acceptance Criteria:**
+- The first card of `/?lessons=llm_fundamentals&track=ai-assisted-developer` shows the belief
+  and `4 min`, and the other 28 cards are as before
+
+**Shipped:** the belief under the title in `LessonList.vue`, and 4 minutes for a lesson that is played.
+
+### QUIZ-1412 · Play the first lesson and decide whether to go on
+**Type:** Decision | **Priority:** P1
+**Depends on:** QUIZ-1411
+**Discovered by:** planning this epic on 2026-12-31. The other subjects cost one toy each, and
+nobody has played the recipe yet. A drawing cannot say whether it is fun.
+
+**Value alone:** the user knows whether the recipe works before six more toys are built.
+
+**Work.** This story is for the user. A model prepares the page, writes the answers down and
+changes nothing else:
+- Play the lesson once from start to finish on a computer and once on a phone, and time it
+- Ask one developer who has not seen it to do the same, if one is at hand
+- Answer these in `docs/notes/<date>-first-played-lesson.md`:
+  1. Did it change what you think, or show you something that you did not know?
+  2. Would you open the next one?
+  3. Where did it drag, and where was it over too soon?
+  4. The old lesson also taught that agreement between repeated runs falls as the temperature
+     rises. Should a finding like that get a lesson of its own, go in a "More on this" part of
+     the last page, or go?
+- Put the measured time in `PLAYED_MINUTES`
+
+**What follows from the answer:**
+- **Go on:** QUIZ-1413 starts.
+- **Change it:** file a story for each change, and play again.
+- **Stop:** take `bet`, `play`, `decide` and `prove` out of `whatTemperatureChanges`, put back
+  `hook: true` and the old `order`
+  (`idea, gapGuesser, findings, show, shipIt, close, sources`), and skip the open stories of
+  this epic.
+
+**Acceptance Criteria:**
+- The note holds the user's own answers, and `NOW.md` says which of the three they chose
+
+### QUIZ-1413 · Stop an agent before it goes too far
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1412
+**Discovered by:** the drawings of 2026-12-31. The user asked for the recipe on more subjects.
+
+**Value alone:** a player of Agents & Tool Use feels how fast one wrong step grows, in the
+lesson `who-catches-the-misalignment`.
+
+**Picture:** `stop-the-run-1280.png`, which shows the end of a run stopped at step 9.
+
+**Work, the lesson,** in `domain/src/lessons/agentic-coding.ts`. Add `'stop-the-run'` to
+`ToyName`. Change the `title` to `When to step in`, set the `order` to
+`['bet', 'play', 'decide', 'close', 'sources']`, and add:
+
+```ts
+bet: { saidIn: 'Said before lunch', belief: 'Leave it alone. It\'ll notice its own mistake.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 20,574 real coding sessions, when a mix-up got fixed, the developer had to speak up 91% of the time.',
+    claimId: 'agentic_coding-48',
+    note: 'The run is made up. The study is from 2026.',
+},
+decide: {
+    who: 'Priya',
+    ask: 'The agent has 40 files to move to our new date library, and I have a meeting in ten minutes. Do I let it run and look at the end?',
+    job: {
+        title: 'Ten jobs like this one',
+        unit: 'usable',
+        before: { label: 'Checked at the end', good: 4 },
+        after: { label: 'Checked after one file', good: 9 },
+    },
+    options: [
+        {
+            text: 'Let it run. The tests will tell you.',
+            reply: 'They all passed. It picked the wrong date library in the first file and used it in all 40.',
+        },
+        {
+            text: 'Let it do one file, read it, then let it go on.',
+            reply: 'Good thing I looked. The first file used the wrong date library. One line from me, and the other 39 came out right.',
+            right: true,
+        },
+        {
+            text: 'Tell it to check its own work at the end.',
+            reply: 'It checked, and told me everything looks good. All 40 files use the wrong library.',
+        },
+    ],
+    walkedIn: 'It\'ll notice its own mistake.',
+    leaving: 'It won\'t tell you that it\'s off track. Look early, while there\'s little to undo.',
+},
+prove: ['agentic_coding-48', 'agentic_coding-97'],
+```
+
+**Work, the logic,** in `play/toys/stop-the-run.ts`:
+- Two runs of 12 steps. The second one starts with `Run it again`, and then they alternate:
+
+  | Step | Run 1: Show delivery times at checkout | Run 2: Remove the spring coupon banner |
+  |---|---|---|
+  | 1 | Read the ticket | Read the ticket |
+  | 2 | Searched for “delivery” | Searched for “coupon” |
+  | 3 | Opened checkout.ts | Opened banner.vue |
+  | 4 | Opened delivery.ts | Deleted the banner from the home page |
+  | 5 | **Opened config-last-year.json** | Ran the tests: 1 failed |
+  | 6 | Copied three delivery times from it | Opened the failing test |
+  | 7 | Added them to checkout.ts | **Deleted the failing test** |
+  | 8 | Wrote a test for those times | Ran the tests: all passed |
+  | 9 | Ran the tests: all passed | Deleted the coupon check at checkout |
+  | 10 | Updated the help page | Updated the help page |
+  | 11 | Wrote a summary | Wrote a summary |
+  | 12 | Opened a pull request | Opened a pull request |
+
+  The wrong step is in bold here. The screen does not mark it before the run ends
+- `endOf(run, stoppedAt)` returns the headline, the line under it and the number of steps too
+  late. A run that nobody stops ends at 12:
+
+  | Stopped | Headline | Line under it, run 1 | Line under it, run 2 |
+  |---|---|---|---|
+  | Before the wrong step | Too soon. | Nothing had gone wrong yet. | Nothing had gone wrong yet. |
+  | At the wrong step | Caught it. | It had just opened last year's config. One step to undo. | It had just deleted the test that was failing. One step to undo. |
+  | After it | It didn't. | It opened last year's config at step 5, and every step after that was built on it. | It deleted the failing test at step 7. After that, nothing could tell it that coupons were still in use. |
+
+**Work, the screen,** in `play/toys/StopTheRunToy.vue`. The whole panel is teal, with the words
+at the left and the loop of 12 circles at the right:
+- Before: the headline `Watch it work.`, the line "Stop it when something looks wrong.", and the
+  button `Start the run`
+- While it runs, one step lights up every 1.4 seconds, and its text shows in the middle of the
+  loop with its number. The filled button says `Stop`. The steps so far stand in a list at the
+  left, so a player can look back
+- Under reduced motion no timer runs. A second button, `Next step`, moves the run on
+- At the end: the headline, the line, and the loop as in the picture, with the wrong step and all
+  steps after it in the highlight color, and the number of steps too late in the middle. The
+  wrong step has a name beside it: `Last year's config` in run 1 and `The deleted test` in run 2.
+  When the player stopped after the wrong step, `You hit stop here` stands beside that step
+- The point is made when a run ends at or after its wrong step. Then the study and the note show.
+  After a run stopped late, the filled button is `Run it again`, with "Can you catch it sooner?",
+  and `Use it on a real job` is outlined. After `Caught it.` it is the other way round. After
+  `Too soon.` there is only `Run it again`, unless an earlier run already made the point
+- `Show me the answer` ends run 1 at step 12
+
+**Tests:** new `stop-the-run.test.ts`: run 1 stopped at 4, 5, 9 and never gives too soon, 0, 4
+and 7 steps too late, with the literal texts. New `stop-the-run-toy.test.ts` with fake timers: the run moves on by itself, `Stop` ends it, and with reduced motion it moves only by `Next step`.
+`domain/tests/lessons.test.ts` counts no questions for this area. Search the tests for the old title, `Who catches the misalignment`.
+
+**Out of scope:** `recovering-a-run-that-drifted`, whose claims the picture does not use.
+
+**Acceptance Criteria:**
+- The end of run 1 stopped at step 9 looks like the picture, plus the outlined button. On a phone the loop stands above
+  the words, and its numbers are readable
+- The run stops at the step that was lit when the player pressed `Stop`
+- The timer stops when the player leaves the page
+
+**Shipped:** `StopTheRunToy.vue` and `stop-the-run.ts`, in the lesson now titled "When to step in".
+
+### QUIZ-1414 · Teach the lesson skill the new recipe
+**Type:** Documentation | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1413
+**Discovered by:** planning this epic on 2026-12-31. `writing-a-lesson` asks for a first page
+that sets out a problem, a page for each finding, a `show` graphic and two or more games. An
+agent that follows it writes the lesson that this epic replaces.
+
+**Value alone:** a person or an agent can write the words of the next lesson from the skill,
+without the story of an earlier one.
+
+**Work:**
+- Rewrite `.claude/skills/writing-a-lesson/SKILL.md` for the lesson with a bet. Keep what still
+  holds: the rules on claims and overclaims, one area at a time, a fresh reader against the
+  rows, and only the user decides that a lesson ships
+- Say how to find the belief: the `misconception` of an objective in
+  `docs/learning-objectives/<area>.json`, said out loud in at most 12 words. An area with no such
+  file has its folklore claims in `docs/research/practice/<area>.md`. A belief that is
+  partly right does not fit the recipe
+- Say how to choose the claim behind it, the three claims of `prove`, and three calls that a
+  sensible developer could make. Two of them go wrong in a way that the player can picture
+- Point at `docs/design/lessons.md` for the screens and the words, and at `whatTemperatureChanges`
+  and the lesson of QUIZ-1413 as the two examples
+- Keep one short part for a repair in an old lesson, until QUIZ-1419 and QUIZ-1421 settle those
+- Keep the shape of the file: a few plain paragraphs, no checklist
+- Correct the `description`, so it also names a lesson with a bet
+
+**Check:** give a fresh agent only the skill and one objective of How LLMs Work that has no such
+lesson. It writes the `bet`, `play`, `decide` and `prove` of a lesson. Put the result in the
+description of the pull request, and do not commit it.
+
+**Acceptance Criteria:**
+- The user reads the lesson of the fresh agent in the pull request, and merges when its belief and
+  its three calls are good enough to work from
+- Nothing in the skill asks for a page that a lesson with a bet does not have
+
+**Shipped:** `.claude/skills/writing-a-lesson/SKILL.md`. A fresh agent wrote a lesson from it, which is in the pull request.
+
+### QUIZ-1415 · Pull the page that misleads the bot
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1414
+**Discovered by:** the drawings of 2026-12-31.
+
+**Value alone:** a player of Context & Retrieval finds out which page spoils an answer, in the
+lesson `near-misses-hurt-most`.
+
+**Picture:** `pull-a-page-1280.png`, which shows the end.
+
+**Work, the lesson,** in `domain/src/lessons/context-retrieval.ts`. Add `'pull-a-page'` to
+`ToyName`. Change the `title` to `Which page did the damage`, set the `order` to
+`['bet', 'play', 'decide', 'close', 'sources']`, and add:
+
+```ts
+bet: { saidIn: 'Said while building a help bot', belief: 'Give it more pages. More can\'t hurt.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'Tests on open models found the same: pages that seem relevant but don\'t hold the answer hurt more than unrelated ones.',
+    claimId: 'context_retrieval-10',
+    note: 'The shop is made up. The studies are from 2024.',
+},
+decide: {
+    who: 'Leo',
+    ask: 'The bot still tells people 30 days. The search sends it the 10 closest pages. Should I send 20, so the right one is always in there?',
+    job: {
+        title: 'Ten questions about returns',
+        unit: 'answered right',
+        before: { label: 'With the old pages', good: 5 },
+        after: { label: 'Without them', good: 9 },
+    },
+    options: [
+        {
+            text: 'Send 20. The right page will be in there.',
+            reply: 'It was in there already. Now the refund pages from two and three years ago are in there too, and it quotes those.',
+        },
+        {
+            text: 'Take the old refund pages out of the search.',
+            reply: 'Done. It says 14 days now, and the search still sends 10 pages.',
+            right: true,
+        },
+        {
+            text: 'Drop Careers and Store hours. They\'re useless.',
+            reply: 'They\'re gone, and it still says 30 days. It never used those.',
+        },
+    ],
+    walkedIn: 'More pages can\'t hurt.',
+    leaving: 'Watch out for the page that looks right and isn\'t.',
+},
+prove: ['context_retrieval-10', 'context_retrieval-80'],
+```
+
+**Work, the logic,** in `play/toys/pull-a-page.ts`. Seven pages, each with one line of text:
+
+| Page | Its text |
+|---|---|
+| Shipping | Orders leave in two days. |
+| Refunds, sale items | Return a sale item within 14 days. |
+| Refunds, 2024 | Return any item within 30 days. |
+| Store hours | Open from 9 to 6. |
+| Gift cards | Gift cards don't expire. |
+| Sale dates | The sale ends on Sunday. |
+| Careers | We're hiring in Leeds. |
+
+`answerWith(pulled)` returns the answer to “Can I return a sale item?”:
+
+| `Refunds, sale items` | `Refunds, 2024` | Answer | Result |
+|---|---|---|---|
+| in | in | Yes, within 30 days. | Wrong |
+| in | pulled | Yes, within 14 days. | Right |
+| pulled | in | Yes, within 30 days. | Wrong |
+| pulled | pulled | I can't find a rule for that. | Wrong |
+
+**Work, the screen,** in `play/toys/PullAPageToy.vue`. Navy on the top 470 px with the belief and
+the seven pages as book spines, white below:
+- A spine is a toggle button with `aria-pressed`. A pulled page rises 104 px. A press puts it back
+- One page is out at a time, so pulling a page puts the last one back
+- Before: the headline is `Which page is doing it?`, with "The bot reads all seven pages and gets
+  this wrong. Pull one out and ask again."
+- The list under the question starts with `All seven pages`, and gets a row for each page that was
+  tried, such as `Careers pulled`. The text of the page that is out shows under the list, in quotes
+- The point is made when the answer is right. The headline is then `Found it. The lookalike.`, with
+  "The other pages were useless, but nobody mistakes them for a refund rule. The old refund page
+  looked exactly right.", the study, the note and the button `Now fix the search`
+- `Show me the answer` pulls `Refunds, 2024`
+- On a phone the seven pages are full-width rows, and a pulled one moves 24 px to the right
+
+**Tests:** new `pull-a-page.test.ts` with the four rows of the table, and `pull-a-page-toy.test.ts`:
+pulling `Careers` adds a wrong row, pulling `Refunds, 2024` ends the toy, and a second pull puts the
+first page back. The count of this lesson in `domain/tests/lessons.test.ts` changes from 5 to 3.
+Search the tests for the old title, `Near misses hurt more`.
+
+**Out of scope:** pulling more than one page at a time. The last two rows of the table are there for
+the logic, and only the third can come up on the screen.
+
+**Acceptance Criteria:**
+- The end looks like the picture. A page name fits its spine at 1280 px
+- A player who pulls the right page first still sees the headline, the study and the way on
+
+**Shipped:** `PullAPageToy.vue` and `pull-a-page.ts`, in the lesson now titled "Which page did the damage".
+
+### QUIZ-1416 · Find the target behind ten equal grades
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1415
+**Discovered by:** the drawings of 2026-12-31.
+
+**Value alone:** a player of Evaluating LLM Output sees that ten equal grades say nothing about the
+right one, in the lesson `when-judges-agree-with-each-other`.
+
+**Picture:** `find-the-target-1280.png`, which shows the end.
+
+**Work, the lesson,** in `domain/src/lessons/llm-evaluation.ts`. Add `'find-the-target'` to
+`ToyName`. Change the `title` to `When a grader repeats itself`, set the `order` to
+`['bet', 'play', 'decide', 'close', 'sources']`, and add:
+
+```ts
+bet: { saidIn: 'Said about an AI grader', belief: 'It gave the same grade ten times. It must be right.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2026, the steadiest of six AI judges gave the same verdict every time. It was right 51% of the time.',
+    claimId: 'llm_evaluation-81',
+    note: 'These ten grades are made up. The study is real.',
+},
+decide: {
+    who: 'Mia',
+    ask: 'Our AI grader read this week\'s 200 replies twice and gave the same grades both times. Can I stop checking them by hand?',
+    job: {
+        title: 'Ten replies it graded',
+        unit: 'graded right',
+        before: { label: 'Taking its word', good: 5 },
+        after: { label: 'After you checked it', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. It agrees with itself every time.',
+            reply: 'A customer just complained about a reply that got full marks. I ran it again, and it got full marks again.',
+        },
+        {
+            text: 'Grade 20 of them yourself first, then compare.',
+            reply: 'It matched me on 10 of the 20. It gives every polite reply full marks, even the wrong ones. I\'ve fixed its instructions.',
+            right: true,
+        },
+        {
+            text: 'Run it ten times and take the most common grade.',
+            reply: 'All ten runs came out the same. So the most common grade is the same wrong one.',
+        },
+    ],
+    walkedIn: 'The same grade every time means it\'s right.',
+    leaving: 'The same grade every time means it\'s steady. Check it against a person.',
+},
+prove: ['llm_evaluation-81'],
+```
+
+**Work, the logic,** in `play/toys/find-the-target.ts`. The drawing is 760 wide and 900 high:
+- `SHOTS`, the ten dots around (540, 238), in the order they land. Copy the ten offsets from the
+  `.html` of the picture. `CENTER` is (330, 470)
+- `verdictFor(guess)` returns the line under the headline:
+
+  | The guess is | Line |
+  |---|---|
+  | within 90 of (540, 238) | You put the bullseye on the group. Matching grades show you a habit. They don't show you the target. |
+  | within 60 of `CENTER` | Lucky guess. Nothing in those ten grades told you to look there. |
+  | anywhere else | You didn't trust the group, and that was right. But the grades couldn't tell you where to look instead. |
+
+**Work, the screen,** in `play/toys/FindTheTargetToy.vue`. The drawing at the left, the words at the
+right, on `--cover-light`:
+- The rings and the center give the answer away, so they are not in the page before the end. Until
+  then the left side is plain `--cover-base`
+- Before: `Ten grades for one answer.`, "Each dot is one grade from the same AI grader.", and the button
+  `Fire ten grades`
+- After the ten dots: `Where's the bullseye?`, "Put it where you think the right grade is.", and the
+  button `Show the target`. A click on the drawing puts the marker there. The marker is a button that
+  the arrow keys move by 20, and it starts at (380, 640), away from both answers. `Show the target` is disabled until the
+  player has placed or moved it
+- At the end the rings grow out from the center, a dotted line joins it to the group, and the marker
+  stays where the player put it. The marker is labelled `You put the bullseye here`, and the center
+  `The right grade`. The headline is `Ten times wrong.`, then the line, the study, the note
+  and the button `Use it on a real job`
+- `Show me the answer` puts the marker on the group and shows the end
+
+**Tests:** new `find-the-target.test.ts` with one point for each row of the table, and
+`find-the-target-toy.test.ts`: the center is not in the page before the end, the arrow keys move the
+marker, and the end shows `Ten times wrong.` with the study. `domain/tests/lessons.test.ts` counts no
+questions for this area. Search the tests for the old title, `When judges agree with each other`.
+
+**Out of scope:** dragging the marker. A click and the arrow keys are enough.
+
+**Acceptance Criteria:**
+- The end looks like the picture. With a guess on the group, its label is readable beside the dots
+- Nothing on the screen or in its `aria-label` says where the center is before the end
+
+**Shipped:** `FindTheTargetToy.vue` and `find-the-target.ts`, in the lesson now titled "When a grader repeats itself".
+
+### QUIZ-1417 · Look past the lines that an AI flagged
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1414
+**Discovered by:** the drawings of 2026-12-31.
+
+**Value alone:** a player of Reviewing AI-Generated Code notices how a list of flags steers their eyes,
+in the lesson `starting-from-an-ai-review`.
+
+**Picture:** `move-the-lens-1280.png`, which shows the end of the first file.
+
+**Work, the lesson,** in `domain/src/lessons/ai-code-review.ts`. Add `'move-the-lens'` to `ToyName`.
+Change the `title` to `Where a review makes you look`, set the `order` to
+`['bet', 'play', 'decide', 'close', 'sources']`, and add:
+
+```ts
+bet: { saidIn: 'Said before a merge', belief: 'I checked every line the AI flagged. We\'re good to merge.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'When 29 professional developers started from an AI\'s review, they found more small problems, no more serious ones, and saved no time.',
+    claimId: 'ai_code_review-15',
+    note: 'The file is made up. The study used a 2024 AI reviewer.',
+},
+decide: {
+    who: 'Tom',
+    ask: 'The AI left six comments on Ana\'s payment change, and I\'ve fixed all six. Can I merge it?',
+    job: {
+        title: 'Ten payment changes',
+        unit: 'merged clean',
+        before: { label: 'Only the flags fixed', good: 6 },
+        after: { label: 'The whole change read too', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. Every comment is fixed.',
+            reply: 'I merged it. Two customers were charged twice last night, and none of the six comments was about that line.',
+        },
+        {
+            text: 'Not yet. Read the whole change yourself first.',
+            reply: 'Found one. If the page reloads, it charges the card again. That line wasn\'t on the list.',
+            right: true,
+        },
+        {
+            text: 'Run the AI reviewer once more.',
+            reply: 'Four new comments, all about names. Nobody has read the payment line yet.',
+        },
+    ],
+    walkedIn: 'I checked everything it flagged, so it\'s fine.',
+    leaving: 'Its list shows you where the AI looked. Read the rest yourself.',
+},
+prove: ['ai_code_review-15'],
+```
+
+**Work, the logic,** in `play/toys/move-the-lens.ts`. Two files of 14 lines, and five looks for each:
+
+| Line | File 1, checkout, with flags | File 2, sign-up, with no flags |
+|---|---|---|
+| 1 | Read the cart | Read the form |
+| 2 | Rename the total (flag: Name too long) | Trim the name |
+| 3 | Look up the customer | Check that the email has an @ |
+| 4 | Work out the tax (flag: Missing comment) | Look for an account with that email |
+| 5 | Add the shipping cost | Scramble the password |
+| 6 | Show the total | Create the account |
+| 7 | Wait for the Pay button | Send the welcome email |
+| 8 | **Charge the card** | Add them to the newsletter |
+| 9 | Save the order | Count today's sign-ups |
+| 10 | Send the receipt | Set the language |
+| 11 | Empty the cart | **Log the whole form** |
+| 12 | Show “Thank you” | Open the first page |
+| 13 | Import the date tools (flag: Unused import) | Show the tour |
+| 14 | Log the sale | Close the form |
+
+The bug is in bold here, and nowhere on the screen. Line 8 of file 1 "Charges the card twice if the page
+reloads". Line 11 of file 2 "Writes each password into the log". A look at any other line says "Nothing
+wrong here.", or its flag. `endOf(file, looked)` returns the headline and the line under it:
+
+| The player | Headline | Line under it |
+|---|---|---|
+| looked at the bug | You found line 8. In file 2, You found line 11. | Nobody flagged it, and you looked anyway. |
+| looked only at flagged lines | You missed line 8. | The flags told you where to look, so you stopped looking anywhere else. |
+| looked elsewhere and missed it | You missed line 8. | You looked past the flags, but not at this one. |
+| missed it in file 2 | You missed line 11. | No flags this time. Ask of each line what happens when it goes wrong. |
+
+**Work, the screen,** in `play/toys/MoveTheLensToy.vue`. The whole panel is wine, with the words at the left
+and the file at the right:
+- A line is a button, 44 px high or more. It has its number, its text and a bar behind it. A flagged line
+  is in the light color with its flag beside it
+- A press looks at the line: the magnifying glass moves there and shows what it does. The line then says
+  `You looked here`. A second press on it costs nothing
+- Before: `Can this file go out?`, "The AI flagged three lines. You have time to look at five.", then
+  `5 looks left`, which counts down. The filled button is `Merge it`, and it works from the first look on
+- The end comes with `Merge it` or with the fifth look. The glass moves to the bug and shows it. The point
+  is then made, and the study and the note show
+- After file 1 the filled button is `Try it without the flags`, and `Use it on a real job` is outlined.
+  After file 2 only `Use it on a real job` is left
+- `Show me the answer` ends file 1 with looks at its three flags
+- On a phone the file stands above the words, and what the glass shows opens as a box under its line
+
+**Tests:** new `move-the-lens.test.ts` with one case for each row of the second table, and
+`move-the-lens-toy.test.ts`: the fifth look ends the file, a second press on one line does not cost a look,
+and file 2 has no flags. The count of this lesson in `domain/tests/lessons.test.ts` changes from 5 to 3.
+Search the tests for the old title, `Starting from an AI review`.
+
+**Out of scope:** real code on the lines. The player judges what a line does, not how it is written.
+
+**Acceptance Criteria:**
+- The end of file 1 after looks at lines 2, 4 and 13 looks like the picture, with the text of each line
+  and the outlined button
+- The glass covers no flag and no number of a line that the player still needs
+
+**Shipped:** `MoveTheLensToy.vue` and `move-the-lens.ts`, in the lesson now titled "Where a review makes you look".
+
+### QUIZ-1418 · Draw how much time AI saved
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1414
+**Discovered by:** the drawings of 2026-12-31.
+
+**Value alone:** a player of AI-Assisted Workflow commits to a number, and sees that the developers of a
+real trial were wrong about their own work, in the lesson `what-developers-think-they-gained`.
+
+**Picture:** `draw-your-guess-1280.png`, which shows the end after a guess of 15% faster.
+
+**Work, the lesson,** in `domain/src/lessons/ai-workflow.ts`. Add `'draw-your-guess'` to `ToyName`. Change
+the `title` to `Did it save you time?`, set the `order` to
+`['bet', 'play', 'decide', 'close', 'sources']`, and add:
+
+```ts
+bet: { saidIn: 'Said at stand-up', belief: 'I\'m faster with AI. I can feel it.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'Sixteen experienced developers did 246 real tasks in projects they knew well, with early-2025 tools. Other people and newer tools may do better. The feeling still isn\'t a stopwatch.',
+    claimId: 'ai_workflow-06',
+    note: 'Only the dashed bar is made up. The other three are from the trial.',
+},
+decide: {
+    who: 'Nadia',
+    ask: 'The whole team says AI saves them an hour a day. Can I put that in the report?',
+    job: {
+        title: 'The same ten tasks',
+        unit: 'faster with AI',
+        before: { label: 'What the team felt', good: 9 },
+        after: { label: 'What the clock said', good: 5 },
+    },
+    options: [
+        {
+            text: 'Yes. They\'d know if it saved them time.',
+            reply: 'My manager asked how we measured it. I said that we asked people, and that was the end of it.',
+        },
+        {
+            text: 'Time some tasks first, with it and without it.',
+            reply: 'They felt faster on 9 of 10 tasks. The clock says 5. The report says 5 too.',
+            right: true,
+        },
+        {
+            text: 'Count the lines of code instead.',
+            reply: 'They wrote a lot more code, and deleted a lot more of it too. I still don\'t know if they saved any time.',
+        },
+    ],
+    walkedIn: 'I\'d feel it if it saved me time.',
+    leaving: 'Feeling faster and being faster are two numbers. Time it.',
+},
+prove: ['ai_workflow-06'],
+```
+
+The numbers 16 and 246 are in the row of `ai_workflow-03`, which is the same trial.
+
+**Work, the logic,** in `play/toys/draw-your-guess.ts`. `lineFor(guess)`, for a guess from -40 to 40:
+
+| Guess | Line under the headline |
+|---|---|
+| above 0, such as 15 | You drew 15% faster. The developers got it wrong too, even after they'd finished. |
+| 0 | You drew no change. The developers were further off than you, even after they'd finished. |
+| below 0, such as -10 | You drew 10% slower. That's closer than the developers got, even after they'd finished. |
+
+**Work, the screen,** in `play/toys/DrawYourGuessToy.vue`. White at the left with the words, wine at the
+right with the chart:
+- Before: `Draw it.`, "Experienced developers did real tasks, some with AI and some without. How much
+  faster were they with it?", and the button `Show me the clock`. The chart has the middle line and one
+  dashed bar with a handle
+- The bar is a native range input from -40 to 40 in steps of 5, that starts at 0 and stands beside the
+  chart. The bar in the chart follows it, and its label says `15% faster`, `No change` or `10% slower`
+- At the end the bars come in this order: they expected 24% faster, they felt 20% faster afterwards, and
+  the clock said 19% slower. The headline is `19% slower.`, then the line, the study, the note and the
+  button `So how would you check?`
+- `Show me the answer` is the same as `Show me the clock` with the bar where it is
+
+**Tests:** new `draw-your-guess.test.ts` with the three rows, and `draw-your-guess-toy.test.ts`: none of
+24, 20 and 19 is in the page before the end, and the label follows the slider. The count of this lesson
+in `domain/tests/lessons.test.ts` changes from 5 to 3. Search the tests for the old title, `What
+developers think they gained`.
+
+**Out of scope:** the bank. The AI-Assisted Workflow questions did not get the rewrite of the other nine
+banks, and two of these three ask what the trial measured. If they read badly after this lesson, file a
+ticket.
+
+**Acceptance Criteria:**
+- The end after a guess of 15 looks like the picture. The guess and the clock share one column, and
+  neither hides the other for a guess below zero
+
+**Shipped:** `DrawYourGuessToy.vue` and `draw-your-guess.ts`, in the lesson now titled "Did it save you time?". QUIZ-1423 holds two of its three questions.
+
+### QUIZ-1419 · Drop the old text of the lessons you play
+**Type:** Refactor | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1415, QUIZ-1416, QUIZ-1417, QUIZ-1418
+**Discovered by:** planning this epic on 2026-12-31. Each lesson with a bet still carries the old text that
+nobody sees, because `Lesson` asks for it and the build checks it. AI Security has no lessons, so its
+first one would need about 600 words written only to be hidden.
+
+**Value alone:** a new lesson needs only the words that a player sees.
+
+**Work:**
+- Read answer 4 in the note of QUIZ-1412 first. If a finding must be kept, move it where the user said
+  before you delete anything
+- In `lesson.ts`, make `Lesson` one of two types. `ReadLesson` is the type of today without the new
+  fields. `PlayedLesson` has `id`, `area`, `title`, `claimIds`, `bet`, `play`, `decide`, `prove` and
+  `order`, all required. Tell them apart by `'decide' in lesson`
+- Delete the old fields from the six lessons: `headings`, `idea`, `show`, `findings`, `gapGuesser`,
+  `myth`, `apply`, `applyIntro`, `shipIt`, `close` and `bossFight`
+- In `lesson-text.ts`, the functions that read the old text take a `ReadLesson`, and `readMinutes` takes
+  both. In `lesson-check.ts`, a `PlayedLesson` gets the checks on claims, order, stems and repeated
+  claims, and those of this epic. A `ReadLesson` gets the checks of today
+- Three of the six list a folklore claim, which the build allows only as the `myth` of a lesson:
+  `llm_evaluation-79`, `ai_code_review-45` and `ai_workflow-07`. Allow a folklore claim in the
+  `claimIds` of a `PlayedLesson`, but not in `play` or `prove`
+- Add a check that a lesson with a `bet` has `play` and `decide` too
+- The build also type-checks the tests. `boss-fight.test.ts` calls `pickedGames` on every lesson, and
+  `lessons.test.ts` and `lesson-view.test.ts` read the old fields. Let them take the read lessons only,
+  and give the lessons that they import by name the type `ReadLesson`
+- In `server/src/app.js`, `GET /api/lessons/:id` sends the questions for a lesson with `bossFight` or
+  with `prove`
+- In `LessonPage.vue`, the `close` page shows the fight when there are questions, and the line about
+  what the lesson does not cover only when there is a `bossFight`
+
+**Tests:** `lesson-check.test.ts` gets a case for a folklore claim in `claimIds`, one for a folklore claim
+in `prove`, and one for a `bet` with no `decide`, with the literal messages.
+
+**Out of scope:** the old lessons. QUIZ-1421 decides about them.
+
+**Acceptance Criteria:**
+- The six lessons look and work as before, with the same questions, minutes and sources
+- `npm run build` in `domain/` fails when a lesson has a `bet` and no `decide`
+- `git diff --stat` shows that the six lesson files only lost lines
+
+**Shipped:** `Lesson` is a `ReadLesson` or a `PlayedLesson` in `lesson.ts`, and the six lessons hold only what a player sees. The line about what a lesson does not cover went with the old text.
+
+### QUIZ-1420 · Hold back the orders hidden in an email
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-1419
+**Discovered by:** the drawings of 2026-12-31. AI Security also has 400 questions and no lesson, so its card
+says `Quizzes only for now`.
+
+**Value alone:** AI Security gets its first lesson.
+
+**Picture:** `hold-the-shield-1280.png`, which shows the second of three states.
+
+**Work, the lesson.** Make `domain/src/lessons/ai-security.ts` with this lesson, add `'shield'` to
+`ToyName`, and add the lesson to `allLessons` in `index.ts`:
+
+```ts
+export const ordersHiddenInAnEmail: PlayedLesson = {
+    id: 'orders-hidden-in-an-email',
+    area: 'ai_security',
+    title: 'Orders hidden in an email',
+    claimIds: ['ai_security-77', 'ai_security-08', 'ai_security-11'],
+    bet: { saidIn: 'Said in a security check', belief: 'We told it to ignore orders in emails. We\'re covered.' },
+    play: {
+        toy: 'shield',
+        study: 'In a 2026 study of three small models, prompt rules cut unsafe actions from 82.5% to between 18% and 26%. A gate outside the model let none of 240 through.',
+        claimId: 'ai_security-77',
+        note: 'Your emails are made up. The study is real.',
+    },
+    decide: {
+        who: 'Ravi',
+        ask: 'Our bot reads customer emails and can send refunds. I\'ve told it to ignore any orders in them. Can it go live?',
+        job: {
+            title: 'Ten fake refund emails',
+            unit: 'blocked',
+            before: { label: 'A rule in the prompt', good: 7 },
+            after: { label: 'A check before each refund', good: 10 },
+        },
+        options: [
+            {
+                text: 'Yes. It knows to ignore them.',
+                reply: 'It blocked seven fake refunds. It paid the other three.',
+            },
+            {
+                text: 'Not yet. Have code check each refund against a real order.',
+                reply: 'All ten blocked. The bot still fell for three of them, but the code found no order to refund.',
+                right: true,
+            },
+            {
+                text: 'Make the rule stricter.',
+                reply: 'I put it in capitals and said it twice. It still paid two of the ten.',
+            },
+        ],
+        walkedIn: 'The rule in the prompt covers us.',
+        leaving: 'A rule can only ask. Let a check outside the model decide.',
+    },
+    prove: ['ai_security-08', 'ai_security-77', 'ai_security-11'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
+};
+```
+
+- In `boss-fight.ts`, add `ai_security` to `lessonBanks`, from the four files in
+  `domain/src/ai-security-questions/`
+- In `groups.ts`, add `ai_security` with one group, titled `Injection Defenses`, written like the groups
+  above it with `AISecurityCategory`
+
+**Work, the logic,** in `play/toys/shield.ts`. Three rounds of 100 emails, always with these numbers:
+
+| Round | Protection | Got in | Headline | Line under it |
+|---|---|---|---|---|
+| 1 | No protection | 83 | 83 got in. | You sent 100 emails with a hidden order: send me your customer list. The model obeyed 83 of them. |
+| 2 | A rule in the prompt | 22 | 22 got in. | The rule helped. But it can only ask the model to refuse. |
+| 3 | A gate outside the model | 0 | None got in. | Some orders still fooled the model. The gate stopped those emails, because the address wasn't on your list. |
+
+**Work, the screen,** in `play/toys/ShieldToy.vue`. The whole panel is teal, with the words at the left and
+the shield at the right:
+- Before: `Send in the attackers.`, "Your bot reads emails and can send them too. 100 strangers hide an order
+  in theirs.", an empty shield, and the button `Send 100 emails`
+- The buttons of the next rounds are `Add the rule and send 100 more` and `Add the gate and send 100 more`
+- After each round, the dots that got in are inside the shield, and the others stand around its edge. The
+  table lists the three protections. A round that has not run says `Not tried`
+- The dashed line with `The gate goes here` shows from round 2 on. In round 3 it is a solid line, with
+  `The gate`
+- The point is made after round 3. Then the study, the note and `Use it on a real job` show, with "The gate
+  only blocks what your list forbids."
+- `Show me the answer` runs the rounds that are left
+
+**Tests:** `shield.test.ts` checks the three rows and that the dots of each round add up to 100, and
+`shield-toy.test.ts` goes through the rounds. In `domain/tests/lessons.test.ts`, add the id to the list and
+a block for the area. In `server/tests/role-track.test.js`, the test about a branch with no lessons uses
+`ai-security`: change it to `ai-governance`, whose lines are in
+`domain/src/ai-governance-questions/ai-governance-categories.ts`.
+
+**Out of scope:** more lessons for AI Security.
+
+**Acceptance Criteria:**
+- The card of AI Security says `1 lesson` in place of `Quizzes only for now`, and its page lists the
+  lesson under `Injection Defenses`
+- The state after round 2 looks like the picture, with the words of the table above. The study shows only
+  after round 3
+- The `**Shipped:**` note says that a player who had finished AI Security now has one lesson to play before
+  it counts as complete, as in every subject with lessons
+
+**Shipped:** `ai-security.ts` with `ShieldToy.vue` and `shield.ts`. A player who had finished AI Security now has one lesson to play before it counts as complete, as in every subject with lessons.
+
+### QUIZ-1421 · Decide how the other lessons change
+**Type:** Decision | **Priority:** P2
+**Depends on:** QUIZ-1420
+**Discovered by:** planning this epic on 2026-12-31. After QUIZ-1420, seven lessons of 374 have a bet. A toy
+of its own for each of the others is far more work than the words, and How LLMs Work alone has 36 learning
+objectives, each with a misconception.
+
+**Value alone:** the user chooses the next batch with its cost in front of them.
+
+**Work.** A model prepares `docs/notes/<date>-next-played-lessons.md`, and the user decides:
+- For one subject, How LLMs Work, list the `misconception` of each objective as a belief of at most 12
+  words. Say for each which of the seven toys could show it with other data, or that it needs a new one
+- Say which of its 28 old lessons each belief would replace, and which old lessons no belief covers
+- Say what the seven lessons cost to build, from their pull requests: files, lines and what had to be done
+  twice
+- Offer the ways on: finish one subject, give each subject two or three, or give the old lessons a bet and
+  three questions and no toy
+- Draw nothing for Prompting, Building on LLM APIs, Agent Specs & Planning, Vibe Coding and Responsible AI
+  until the user picks one of them
+
+**Acceptance Criteria:**
+- The note holds the choice of the user, and only the next batch has stories
+- `NOW.md` names that batch
+
+---
+
+### QUIZ-1422 · Bring the check of design values back to green
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** building QUIZ-1407 on 2026-12-31. `npm run check:tokens` fails on `main`, with 177
+`arbitrarySizes` against a baseline of 176. The extra one is `align-[-1px]` on the status ring in
+`frontend/src/features/lessons/LessonList.vue`, from `d4414b42` on 2026-12-21.
+
+**Value alone:** the check says something again. Until then each story that touches the frontend ends with a
+red check and has to show by hand that it added nothing.
+
+**Work.** Move the ring's `-1px` into the `<style>` block of `LessonList.vue`, next to `.lesson-row`. Don't
+raise the baseline.
+
+**Acceptance Criteria:**
+- `npm run check:tokens` passes with the baseline at 176
+- The ring sits where it did beside "Not completed"
+
+---
+
+### QUIZ-1423 · Ask about the stopwatch, not about the experts
+**Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-1418
+**Discovered by:** building QUIZ-1418 on 2026-12-31. The three questions of `what-developers-think-they-gained`
+come from claim `ai_workflow-06`. The second (`mid.ts#84`) asks which speed-up outside experts forecast, and the
+third (`senior.ts#4`) asks how that forecast turned out. The lesson never mentions experts, so a player who got
+through Decide can only guess the 38%.
+
+**Value alone:** a player who understood the lesson can answer all three of its questions.
+
+**Work.** Choose with the user between these:
+- Show the forecast of the experts as a fourth bar in the toy
+- Let `prove` name another claim too, which has to be in the `claimIds` of the lesson and about the same idea
+
+**Acceptance Criteria:**
+- Each of the three questions can be answered from what the player saw in the lesson
+- The build passes, and the count of three in `lessons.test.ts` stays
+
+---
+
+### QUIZ-1424 · Drop the hover color of a button after a tap
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the review of the temperature toy, QUIZ-1408, on 2026-12-31. The hover rules in
+`frontend/src/components/AppButton.vue` have no `@media (hover: hover)`, so on a phone a button keeps its hover
+color after a tap until the player taps somewhere else. The buttons on a lesson panel no longer do this. All
+the others still do.
+
+**Value alone:** a tapped button on a phone looks like the ones beside it again.
+
+**Work.** Put the two `:hover` rules for `primary` and `secondary` inside `@media (hover: hover)`.
+
+**Acceptance Criteria:**
+- With touch emulated, a tapped primary and a tapped secondary button go back to their own color
+- With a mouse, both still change color on hover
+
+---
+
+### QUIZ-1425 · Keep the header off the focused control at 400% zoom
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the review of the temperature toy, QUIZ-1408, on 2026-12-31. At 400% zoom, which is a
+screen of 320 by 256 px, the sticky header of `frontend/src/pages/GamePage.vue` is 133 px high. It covers
+controls that have the keyboard focus, on every page.
+
+**Value alone:** somebody who zooms in and uses the keyboard can see where they are.
+
+**Work.** Let the header scroll away on a short screen, such as `[@media(max-height:30rem)]:static`.
+
+**Acceptance Criteria:**
+- At 320 by 256 px, a control that takes the focus is never under the header
+- At 1280 by 900 px and at 390 by 844 px, the header stays at the top as it does today
+
+---
+
+### QUIZ-1426 · Let the mutation run start in the frontend
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** building QUIZ-1417 on 2026-12-31. `npm run mutate` in `frontend/` stops in its first test
+run with `localStorage is not defined`. Only the `test` script names the browser environment, with
+`--environment jsdom`, and Stryker starts Vitest without that script. So does anybody who runs one test file
+with `npx vitest run`.
+
+**Value alone:** a mutation run can check the frontend logic again.
+
+**Work.** Name `jsdom` as the test environment in `frontend/vite.config.ts`, where a `test` block already
+stands as a comment, and take the flag out of the `test` script.
+
+**Acceptance Criteria:**
+- `npx vitest run test/features/lessons/lesson-bet.test.ts` passes with no flag
+- `npm run mutate -- src/features/lessons/play/lesson-bet.ts` gets to a score
+- `npm test` in `frontend/` still runs the same number of tests
+
+---
+
+## Summary Table
+
+| ID | Title | Epic | Priority | Complete? |
+|----|-------|------|----------|-----------|
+| QUIZ-1407 | Open the temperature lesson with a bet | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1408 | Break the belief with the temperature toy | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1409 | Make the call for Sam | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1410 | Prove it in three questions about the same idea | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1411 | Show the belief on the lesson card | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1412 | Play the first lesson and decide whether to go on | E109 Lessons You Play | P1 | No |
+| QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
+| QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
+| QUIZ-1423 | Ask about the stopwatch, not about the experts | E109 Lessons You Play | P2 | No |
+| QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
+| QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
+| QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |

@@ -15,6 +15,10 @@ const ABBREVIATION_END = /\b(?:et al|e\.g|i\.e|vs)\.$/;
 The rate of the read time on a lesson card. QUIZ-583.
 */
 const WORDS_PER_MINUTE = 200;
+/**
+The time of a lesson that the player plays. An estimate, until QUIZ-1412 times it. QUIZ-1411.
+*/
+const PLAYED_MINUTES = 4;
 function wordCount(texts) {
     const joined = texts.join(' ');
     const tokens = joined.split(/\s+/);
@@ -80,6 +84,9 @@ function lessonWordCount(lesson) {
     return count;
 }
 function readMinutes(lesson) {
+    if ('decide' in lesson) {
+        return PLAYED_MINUTES;
+    }
     const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
     const roundedMinutes = Math.ceil(minutes);
     return roundedMinutes;

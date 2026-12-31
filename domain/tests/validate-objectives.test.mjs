@@ -161,7 +161,7 @@ test('a mapping to the situation of another objective is a problem', () => {
     ]);
 });
 
-const LESSONS = [{ id: 'quiet-faults', findings: [{ claimId: 'demo-01', aside: { heading: 'A Worked Example', text: 'One test passes.' } }, { claimId: 'demo-02' }] }];
+const LESSONS = [{ id: 'quiet-faults', findings: [{ claimId: 'demo-01', aside: { heading: 'A Worked Example', text: 'One test passes.' } }, { claimId: 'demo-02' }] }, { id: 'played-faults' }];
 const LESSON_LINK = { lessonId: 'quiet-faults', exampleClaimId: 'demo-01', objectiveId: 'demo.check-it', scenarioId: 'demo.check-it.second', questionKey: 'key-1' };
 const lessonProblemsWith = changes => lessonProblems({ ...mappingWith({}), lessons: [{ ...LESSON_LINK, ...changes }] }, catalogueWith({}), LESSONS);
 
@@ -180,6 +180,7 @@ test('a lessons value that is not a list is a problem', () => {
 for (const [name, changes, problem] of [
     ['the situation of its question', { scenarioId: 'demo.check-it.first' }, 'the lesson and the question key-1 use the same situation demo.check-it.first'],
     ['an unknown lesson', { lessonId: 'no-lesson' }, 'the area has no lesson no-lesson'],
+    ['a lesson to play, which has no findings', { lessonId: 'played-faults' }, 'played-faults has no example in the aside of a finding on demo-01'],
     ['a finding with no example', { exampleClaimId: 'demo-02' }, 'quiet-faults has no example in the aside of a finding on demo-02'],
     ['a claim that no finding has', { exampleClaimId: 'demo-09' }, 'quiet-faults has no example in the aside of a finding on demo-09'],
     ['a question that is not mapped', { questionKey: 'key-2' }, 'the mapping has no question key-2'],

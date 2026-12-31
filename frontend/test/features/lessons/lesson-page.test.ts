@@ -5,11 +5,14 @@ import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import absentValues from '../../../src/absent.json';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 import { setAuth0Hook } from '../../../src/auth';
 import { expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
+
+const { absent } = absentValues;
 
 // A page listens on the window, so one that stays mounted hears the next test.
 enableAutoUnmount(afterEach);
@@ -61,6 +64,7 @@ const LESSON = {
   claims: [toolSelectionClaim('strong')],
   questionCount: 1,
   branchId: 'agentic-coding',
+  branchLabel: 'Agents & Tool Use',
   trackId: 'ai-assisted-developer',
   ...lastLesson,
 };
@@ -970,5 +974,142 @@ describe('LessonPage for a logged-in player', () => {
 
     const lessonRequest = vi.mocked(fetch).mock.calls[0]?.[1];
     expect(lessonRequest).toEqual({ headers: { Authorization: 'Bearer a-token' } });
+  });
+});
+
+// QUIZ-1407. A lesson that opens on a belief.
+const BET_LESSON = {
+  ...LESSON,
+  bet: { saidIn: 'Said at lunch', belief: 'More tools make it better.' },
+  order: ['bet', 'idea', 'show', 'findings', 'apply', 'close', 'sources'],
+};
+
+describe('a lesson with a bet', () => {
+  it('opens on the belief, in a panel with no step buttons', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson();
+
+    expect(textAt(wrapper, 'h1')).toBe('“More tools make it better.”');
+    expect(textAt(wrapper, '.lesson-list-link')).toBe('Agents & Tool Use');
+    expect(wrapper.find('nav[aria-label="Lesson steps"]').exists()).toBe(false);
+  });
+
+  it('locks in a bet only after an answer is picked', async () => {
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    const lock = wrapper.get<HTMLButtonElement>('.bet__lock');
+    expect(lock.element.disabled).toBe(true);
+
+    await wrapper.findAll('.bet__radio')[0]!.setValue();
+
+    expect(lock.element.disabled).toBe(false);
+  });
+
+  it('shows the bet on the next page', async () => {
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    await wrapper.findAll('.bet__radio')[4]!.setValue();
+
+    await wrapper.get('.bet__lock').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.belief-strip__bet')).toBe('You bet: Certain');
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 2 of 8');
+  });
+
+  it('has the kept bet picked when the player comes back', async () => {
+    localStorage.setItem('quiz.lessonBet.tool-selection', '3');
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson();
+
+    const radios = wrapper.findAll<HTMLInputElement>('.bet__radio');
+    expect(radios.map(radio => radio.element.checked)).toEqual([false, false, false, true, false]);
+  });
+
+  it('goes on when the browser cannot keep the bet', async () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => absent,
+      setItem: () => {throw new Error('Storage is off');},
+      removeItem: () => {},
+      clear: () => {},
+    });
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    await wrapper.findAll('.bet__radio')[4]!.setValue();
+
+    await wrapper.get('.bet__lock').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 2 of 8');
+    expect(textAt(wrapper, '.belief-strip')).toBe('“More tools make it better.”');
+  });
+
+  it('shows only the belief when this browser kept no bet', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(textAt(wrapper, '.belief-strip')).toBe('“More tools make it better.”');
+  });
+
+  it('leaves the belief off the sources', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.find('.belief-strip').exists()).toBe(false);
+  });
+});
+
+// QUIZ-1408, QUIZ-1409. The same lesson with a toy and a call to make.
+const PLAYED_LESSON = {
+  ...BET_LESSON,
+  play: { toy: 'temperature', study: 'One study.', claimId: 'agentic_coding-26', note: 'A toy.' },
+  decide: {
+    who: 'Sam',
+    ask: 'Do I add ten more?',
+    job: { title: 'The nightly job', unit: 'jobs ran', before: { label: 'Before', good: 4 }, after: { label: 'After', good: 9 } },
+    options: [{ text: 'Add them.', reply: 'It broke.' }, { text: 'Merge some.', reply: 'It ran.', right: true }, { text: 'Leave it.', reply: 'Six broke.' }],
+    walkedIn: 'More is better.',
+    leaving: 'Fewer is clearer.',
+  },
+  prove: ['agentic_coding-26'],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+};
+
+describe('a lesson that the player plays', () => {
+  it('marks the current screen, and leads back to an earlier one', async () => {
+    mockFetchJson(PLAYED_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(textsAt(wrapper, '.lesson-head__mark')).toEqual(['Bet', 'Play', 'Decide']);
+    expect(textAt(wrapper, '[aria-current="step"]')).toBe('Play');
+    expect(hrefAt(wrapper, '.lesson-head__mark a')).toBe('?lesson=tool-selection&step=1&track=ai-assisted-developer');
+  });
+
+  // QUIZ-1410.
+  it('asks to prove it in three questions, against the belief the player walked in with', async () => {
+    const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
+    mockFetchJson({ ...PLAYED_LESSON, close: undefined, bossFight: { notCovered: 'It does not cover memory.' }, questions: [question] });
+
+    const wrapper = await mountLesson(4);
+
+    const heading = textAt(wrapper, 'h1');
+    const beliefLine = textAt(wrapper, '.boss-belief');
+    expect(heading).toBe('Prove it in 3 questions');
+    expect(beliefLine).toBe('The belief to beat: “More is better.”');
+  });
+
+  it('opens an earlier screen from its mark with no page load', async () => {
+    mockFetchJson(PLAYED_LESSON);
+    const wrapper = await mountLesson(2);
+
+    await wrapper.get('.lesson-head__mark a').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 1 of 5');
   });
 });

@@ -1,17 +1,22 @@
 import type { LessonView, StepKey } from './lesson-types';
+import { forgetBets } from './play/lesson-bet';
 
 export type LessonStep = { key: string; title: string };
 
 const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => string> = {
-  idea: lesson => lesson.headings.idea,
+  bet: lesson => lesson.bet?.belief ?? '',
+  play: () => 'Play',
+  decide: () => 'Decide',
+  idea: lesson => lesson.headings?.idea ?? '',
   game: lesson => lesson.game?.heading ?? '',
-  show: lesson => lesson.headings.show,
+  show: lesson => lesson.headings?.show ?? '',
   gapGuesser: lesson => lesson.gapGuesser?.heading ?? '',
   detective: lesson => lesson.detective?.heading ?? '',
   myth: lesson => lesson.myth?.heading ?? '',
-  apply: lesson => lesson.headings.apply,
+  apply: lesson => lesson.headings?.apply ?? '',
   shipIt: lesson => lesson.shipIt?.heading ?? '',
-  close: lesson => lesson.headings.close,
+  // QUIZ-1410. With claims to prove, the page asks three questions in place of five.
+  close: lesson => (lesson.prove ? 'Prove it in 3 questions' : lesson.headings?.close ?? ''),
   sources: () => 'Sources',
 };
 
@@ -22,7 +27,7 @@ each page of the lesson once (`stepKeysOf`). `findings` is one page for each fin
 export function lessonSteps(lesson: LessonView): LessonStep[] {
   const steps = lesson.order.flatMap(key => {
     if (key === 'findings') {
-      const findingSteps = lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }));
+      const findingSteps = (lesson.findings ?? []).map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }));
       return findingSteps;
     }
     const title = TITLES[key](lesson);
@@ -41,9 +46,10 @@ const STEP_PREFIX = 'quiz.lessonStep.';
 const storageKey = (lessonId: string) => `${STEP_PREFIX}${lessonId}`;
 
 /**
-QUIZ-1193. A reset starts every lesson at step 1 here too.
+QUIZ-1193. A reset starts every lesson at step 1 here too, with no bet. QUIZ-1407.
 */
 export function forgetSteps(): void {
+  forgetBets();
   try {
     const keys = Object.keys(localStorage).filter(key => key.startsWith(STEP_PREFIX));
     for (const key of keys) {localStorage.removeItem(key);}

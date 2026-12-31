@@ -61,7 +61,12 @@ const junior_js_14 = __importDefault(require("../systems-integration-questions/j
 const mid_js_14 = __importDefault(require("../systems-integration-questions/mid.js"));
 const senior_js_14 = __importDefault(require("../systems-integration-questions/senior.js"));
 const staff_js_14 = __importDefault(require("../systems-integration-questions/staff.js"));
+const junior_js_15 = __importDefault(require("../ai-security-questions/junior.js"));
+const mid_js_15 = __importDefault(require("../ai-security-questions/mid.js"));
+const senior_js_15 = __importDefault(require("../ai-security-questions/senior.js"));
+const staff_js_15 = __importDefault(require("../ai-security-questions/staff.js"));
 const BOSS_QUESTIONS = 5;
+const PROVE_QUESTIONS = 3;
 /**
 The banks of each area that has lessons, every tier in one list.
 */
@@ -80,11 +85,13 @@ exports.lessonBanks = {
     pilot_delivery: [...junior_js_12.default, ...mid_js_12.default, ...senior_js_12.default, ...staff_js_12.default],
     solution_scoping: [...junior_js_13.default, ...mid_js_13.default, ...senior_js_13.default, ...staff_js_13.default],
     systems_integration: [...junior_js_14.default, ...mid_js_14.default, ...senior_js_14.default, ...staff_js_14.default],
+    ai_security: [...junior_js_15.default, ...mid_js_15.default, ...senior_js_15.default, ...staff_js_15.default],
 };
 /**
 Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
 gets one question before any claim gets a second. The options are sorted, so the right answer,
 which a bank always stores as `c`, does not sit in one place.
+A lesson with `prove` asks three, about those claims only. QUIZ-1410.
 */
 function bossQuestions(lesson, citations, bank) {
     const isKeyedTo = (raw, claimId) => {
@@ -92,7 +99,10 @@ function bossQuestions(lesson, citations, bank) {
         const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
         return isKeyed;
     };
-    const byClaim = lesson.claimIds.map(claimId => {
+    const [askedClaimIds, limit] = 'prove' in lesson
+        ? [lesson.prove, PROVE_QUESTIONS]
+        : [lesson.claimIds, BOSS_QUESTIONS];
+    const byClaim = askedClaimIds.map(claimId => {
         const keyedToClaim = bank.filter(raw => {
             const isKeyedToClaim = isKeyedTo(raw, claimId);
             return isKeyedToClaim;
@@ -101,11 +111,11 @@ function bossQuestions(lesson, citations, bank) {
         return claimQuestions;
     });
     const picked = [];
-    const hasRoundToPick = (round) => picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round);
+    const hasRoundToPick = (round) => picked.length < limit && byClaim.some(list => list.length > round);
     for (let round = 0; hasRoundToPick(round); round++) {
         for (const list of byClaim) {
             const candidate = list[round];
-            const canPick = candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw);
+            const canPick = candidate && picked.length < limit && picked.every(p => p.raw !== candidate.raw);
             if (canPick) {
                 picked.push(candidate);
             }

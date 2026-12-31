@@ -57,6 +57,10 @@ import juniorIntegration from '../systems-integration-questions/junior.js';
 import midIntegration from '../systems-integration-questions/mid.js';
 import seniorIntegration from '../systems-integration-questions/senior.js';
 import staffIntegration from '../systems-integration-questions/staff.js';
+import juniorAISecurity from '../ai-security-questions/junior.js';
+import midAISecurity from '../ai-security-questions/mid.js';
+import seniorAISecurity from '../ai-security-questions/senior.js';
+import staffAISecurity from '../ai-security-questions/staff.js';
 
 /**
 A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600.
@@ -71,6 +75,7 @@ export type BossQuestion = {
 };
 
 const BOSS_QUESTIONS = 5;
+const PROVE_QUESTIONS = 3;
 
 /**
 The banks of each area that has lessons, every tier in one list.
@@ -90,12 +95,14 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     pilot_delivery: [...juniorPilot, ...midPilot, ...seniorPilot, ...staffPilot],
     solution_scoping: [...juniorScoping, ...midScoping, ...seniorScoping, ...staffScoping],
     systems_integration: [...juniorIntegration, ...midIntegration, ...seniorIntegration, ...staffIntegration],
+    ai_security: [...juniorAISecurity, ...midAISecurity, ...seniorAISecurity, ...staffAISecurity],
 };
 
 /**
 Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
 gets one question before any claim gets a second. The options are sorted, so the right answer,
 which a bank always stores as `c`, does not sit in one place.
+A lesson with `prove` asks three, about those claims only. QUIZ-1410.
 */
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
     const isKeyedTo = (raw: RawQuestion, claimId: string) => {
@@ -103,7 +110,10 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
         const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
         return isKeyed;
     };
-    const byClaim = lesson.claimIds.map(claimId => {
+    const [askedClaimIds, limit] = 'prove' in lesson
+        ? [lesson.prove, PROVE_QUESTIONS] as const
+        : [lesson.claimIds, BOSS_QUESTIONS] as const;
+    const byClaim = askedClaimIds.map(claimId => {
         const keyedToClaim = bank.filter(raw => {
             const isKeyedToClaim = isKeyedTo(raw, claimId);
             return isKeyedToClaim;
@@ -113,11 +123,11 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
     });
 
     const picked: { raw: RawQuestion; claimId: string }[] = [];
-    const hasRoundToPick = (round: number) => picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round);
+    const hasRoundToPick = (round: number) => picked.length < limit && byClaim.some(list => list.length > round);
     for (let round = 0; hasRoundToPick(round); round++) {
         for (const list of byClaim) {
             const candidate = list[round];
-            const canPick = candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw);
+            const canPick = candidate && picked.length < limit && picked.every(p => p.raw !== candidate.raw);
             if (canPick) {
                 picked.push(candidate);
             }

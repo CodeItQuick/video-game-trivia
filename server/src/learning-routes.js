@@ -10,6 +10,7 @@ const { activeMsOf } = require('./answer-history');
 const { areaOf } = require('./domain/dist/lessons/lesson-view');
 const { readMinutes } = require('./domain/dist/lessons/lesson-text');
 const { ANSWER_SLOTS, RIGHT_SLOT, entryFor, questionsFor } = require('./question-catalog');
+const { openedStep } = require('./lesson-step');
 const { absent } = require('./absent.json');
 
 const PAGE_SIZE = 20;
@@ -386,7 +387,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
         const lesson = lessons.find(candidate => candidate.id === visit.lessonId);
         const branch = branchOfArea.get(lesson.area);
         const steps = stepCount(lesson);
-        const step = Math.min(visit.step, steps);
+        const step = Math.min(openedStep(lesson, visit.step), steps);
         const minutes = Math.max(Math.ceil(readMinutes(lesson) * (steps - step + 1) / steps), 1);
         const topic = branch.topics.find(candidate => candidate.lessons.some(({ id }) => id === lesson.id));
         return { id: lesson.id, title: lesson.title, topic: topic?.title ?? absent, branch: branch.label, step, minutes };

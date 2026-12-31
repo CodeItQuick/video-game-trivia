@@ -1,4 +1,4 @@
-import type { mount } from '@vue/test-utils';
+import { flushPromises, type mount } from '@vue/test-utils';
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -31,4 +31,10 @@ export const classesAt = (wrapper: Wrapper, selector: string) => {
   const element = wrapper.get(selector);
   const classes = element.classes();
   return classes;
+};
+
+export const press = async (wrapper: Wrapper, selector: string) => {
+  const button = wrapper.get(selector);
+  await button.trigger('click');
+  await flushPromises();
 };

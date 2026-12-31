@@ -173,16 +173,15 @@ describe('GET /api/track topics', () => {
     });
 
     it('lists the categories of a branch with no lessons, each with none', async () => {
-        const topics = await topicsOf('ai-security');
+        const topics = await topicsOf('ai-governance');
 
         const counts = topics.map(topic => [topic.title, topic.lessonCount]);
         expect(counts).toEqual([
-            ['Prompt Injection & Leakage', 0],
-            ['Injection Defenses', 0],
-            ['Agent & Tool Attacks', 0],
-            ['Data & Memory Poisoning', 0],
-            ['Model Supply Chain', 0],
-            ['Hallucinated Packages', 0],
+            ['Licensing & Provenance', 0],
+            ['Privacy & Data Use', 0],
+            ['Disclosure & Detection', 0],
+            ['Policy & Regulation', 0],
+            ['Bias & Fairness', 0],
         ]);
     });
 

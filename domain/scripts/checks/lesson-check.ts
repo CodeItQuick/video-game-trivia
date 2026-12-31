@@ -1,4 +1,4 @@
-import type { Game, GapGuesser, Graphic, Lesson, StepKey } from '../../src/lessons/lesson.js';
+import type { Game, GapGuesser, Graphic, Lesson, PlayedLesson, ReadLesson, StepKey } from '../../src/lessons/lesson.js';
 import { claimsById, type Citations } from '../../src/lessons/lesson-view.js';
 import { lessonGroups, type LessonGroup } from '../../src/lessons/groups.js';
 import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } from '../../src/lessons/lesson-text.js';
@@ -16,11 +16,15 @@ const MAX_HEADLINE_WORDS = 10;
 const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
+const MAX_BELIEF_WORDS = 12;
+const MAX_ASK_WORDS = 40;
+const DECIDE_OPTIONS = 3;
+const JOB_RUNS = 10;
 
 /**
 The games a writer picks for a lesson. QUIZ-607.
 */
-export function pickedGames(lesson: Lesson): string[] {
+export function pickedGames(lesson: ReadLesson): string[] {
     const graphics = graphicsOf(lesson);
     const hasLineup = graphics.some(graphic => graphic.kind === 'lineup');
     const games = [
@@ -37,7 +41,7 @@ export function pickedGames(lesson: Lesson): string[] {
 /**
 Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607.
 */
-function gameLessonProblems(lesson: Lesson): string[] {
+function gameLessonProblems(lesson: ReadLesson): string[] {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
     const apply = lesson.apply ?? [];
@@ -63,8 +67,10 @@ function gameLessonProblems(lesson: Lesson): string[] {
 
 /**
 The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726.
+A lesson that is played always has the same five. QUIZ-1409.
 */
 export function stepKeysOf(lesson: Lesson): StepKey[] {
+    if ('decide' in lesson) {return ['bet', 'play', 'decide', 'close', 'sources'];}
     const hasMythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
@@ -118,7 +124,7 @@ function firstWords(paragraph: string): string {
     return opening;
 }
 
-function graphicsOf(lesson: Lesson): Graphic[] {
+function graphicsOf(lesson: ReadLesson): Graphic[] {
     return [lesson.show.graphic];
 }
 
@@ -134,42 +140,20 @@ export function lessonProblems(
 
     const indexedLessons = lessons.entries();
     for (const [index, lesson] of indexedLessons) {
+        // The other checks read these fields, so half of them would crash the check.
+        const half = halfPlayedProblems(lesson);
+        if (half.length > 0) {
+            problems.push(...half);
+            continue;
+        }
         const claimGrade = claimGradeProblems(lesson, byId);
-        const unlistedClaims = unlistedClaimProblems(lesson);
-        const myth = mythProblems(lesson, byId);
-        const bars = barsProblems(lesson, byId);
-        const puzzles = puzzleProblems(lesson, byId);
-        const tableRows = tableRowProblems(lesson);
-        const lineups = lineupProblems(lesson);
+        const ofKind = 'decide' in lesson ? playedLessonProblems(lesson, byId) : readLessonProblems(lesson, lessons, byId);
         const quotedStems = stemProblems(lesson, stems);
-        // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
-        const gameLesson = gameLessonProblems(lesson);
         const order = orderProblems(lesson);
-        const length = lengthProblems(lesson);
-        const parts = partProblems(lesson, lessons);
-        const paragraphs = paragraphProblems(lesson);
-        const applySteps = applyStepProblems(lesson);
-        const findings = findingProblems(lesson);
+        const bet = betProblems(lesson);
         const earlierLessons = lessons.slice(0, index);
         const repeatedClaims = repeatedClaimProblems(lesson, earlierLessons, byId);
-        problems.push(
-            ...claimGrade,
-            ...unlistedClaims,
-            ...myth,
-            ...bars,
-            ...puzzles,
-            ...tableRows,
-            ...lineups,
-            ...quotedStems,
-            ...gameLesson,
-            ...order,
-            ...length,
-            ...parts,
-            ...paragraphs,
-            ...applySteps,
-            ...findings,
-            ...repeatedClaims,
-        );
+        problems.push(...claimGrade, ...ofKind, ...quotedStems, ...order, ...bet, ...repeatedClaims);
     }
 
     const groupIssues = groupProblems(lessons, groups);
@@ -178,11 +162,51 @@ export function lessonProblems(
 
 type ClaimsById = ReturnType<typeof claimsById>;
 
+function readLessonProblems(lesson: ReadLesson, lessons: readonly Lesson[], byId: ClaimsById): string[] {
+    return [
+        ...unlistedClaimProblems(lesson),
+        ...mythProblems(lesson, byId),
+        ...barsProblems(lesson, byId),
+        ...puzzleProblems(lesson, byId),
+        ...tableRowProblems(lesson),
+        ...lineupProblems(lesson),
+        // Every lesson to read is a game lesson. QUIZ-607, QUIZ-620.
+        ...gameLessonProblems(lesson),
+        ...lengthProblems(lesson),
+        ...partProblems(lesson, lessons),
+        ...paragraphProblems(lesson),
+        ...applyStepProblems(lesson),
+        ...findingProblems(lesson),
+    ];
+}
+
+const PLAYED_FIELDS = ['bet', 'play', 'decide', 'prove'];
+
+/**
+A lesson has all four fields of a played lesson, or none. QUIZ-1419.
+*/
+function halfPlayedProblems(lesson: Lesson): string[] {
+    const fields = new Set(Object.keys(lesson));
+    const present = PLAYED_FIELDS.filter(field => fields.has(field));
+    const missing = PLAYED_FIELDS.filter(field => !fields.has(field));
+    const isWhole = present.length === 0 || missing.length === 0;
+    return isWhole ? [] : [`${lesson.id}: has ${present.join(', ')}, so it needs ${missing.join(', ')}`];
+}
+
+function playedLessonProblems(lesson: PlayedLesson, byId: ClaimsById): string[] {
+    const play = playProblems(lesson, byId);
+    const decide = decideProblems(lesson, byId);
+    return [...play, ...decide];
+}
+
 /**
 The claims of a lesson that no question uses, or whose grade a lesson cannot teach.
 */
 export function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
     const { id } = lesson;
+    // A lesson that is played lists folklore among its sources. Its toy and its questions cannot use it. QUIZ-1419.
+    const isPlayed = 'decide' in lesson;
+    const mythClaimId = isPlayed ? undefined : lesson.myth?.claimId;
     const problems: string[] = [];
     for (const claimId of lesson.claimIds) {
         const claim = byId.get(claimId);
@@ -196,7 +220,7 @@ export function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
             const message = `${id}: claim ${claimId} is ${claim.grade}`;
             problems.push(message);
         }
-        const isFolkloreOutsideMyth = claim.grade === 'folklore' && claimId !== lesson.myth?.claimId;
+        const isFolkloreOutsideMyth = !isPlayed && claim.grade === 'folklore' && claimId !== mythClaimId;
         if (!isFolkloreOutsideMyth) {continue;}
         const message = `${id}: folklore claim ${claimId} is not the myth`;
         problems.push(message);
@@ -231,7 +255,7 @@ function claimIdsOf(items: readonly { claimId?: string }[]): string[] {
     return ids;
 }
 
-function unlistedClaimProblems(lesson: Lesson): string[] {
+function unlistedClaimProblems(lesson: ReadLesson): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
@@ -258,14 +282,14 @@ function unlistedClaimProblems(lesson: Lesson): string[] {
     return problems;
 }
 
-function mythProblems(lesson: Lesson, byId: ClaimsById): string[] {
+function mythProblems(lesson: ReadLesson, byId: ClaimsById): string[] {
     if (!lesson.myth) {return [];}
     const mythClaim = byId.get(lesson.myth.claimId);
     const mythNotFolklore = mythClaim && mythClaim.grade !== 'folklore';
     return mythNotFolklore ? [`${lesson.id}: myth ${lesson.myth.claimId} is not folklore`] : [];
 }
 
-function barsProblems(lesson: Lesson, byId: ClaimsById): string[] {
+function barsProblems(lesson: ReadLesson, byId: ClaimsById): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
@@ -282,7 +306,7 @@ function barsProblems(lesson: Lesson, byId: ClaimsById): string[] {
     return problems;
 }
 
-function puzzleProblems(lesson: Lesson, byId: ClaimsById): string[] {
+function puzzleProblems(lesson: ReadLesson, byId: ClaimsById): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     if (lesson.game) {
@@ -312,7 +336,7 @@ function puzzleProblems(lesson: Lesson, byId: ClaimsById): string[] {
 /**
 One claim for each table row. QUIZ-729.
 */
-function tableRowProblems(lesson: Lesson): string[] {
+function tableRowProblems(lesson: ReadLesson): string[] {
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
     for (const graphic of graphics) {
@@ -326,7 +350,7 @@ function tableRowProblems(lesson: Lesson): string[] {
     return problems;
 }
 
-function lineupProblems(lesson: Lesson): string[] {
+function lineupProblems(lesson: ReadLesson): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
@@ -362,12 +386,12 @@ function stemProblems(lesson: Lesson, stems: readonly string[]): string[] {
     return stemMessages;
 }
 
-function lengthProblems(lesson: Lesson): string[] {
+function lengthProblems(lesson: ReadLesson): string[] {
     const words = lessonWordCount(lesson);
     return words > MAX_WORDS ? [`${lesson.id}: ${words} words, over ${MAX_WORDS}`] : [];
 }
 
-function partProblems(lesson: Lesson, lessons: readonly Lesson[]): string[] {
+function partProblems(lesson: ReadLesson, lessons: readonly Lesson[]): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const hasApply = Boolean(lesson.apply);
@@ -391,7 +415,7 @@ function partProblems(lesson: Lesson, lessons: readonly Lesson[]): string[] {
     return problems;
 }
 
-function paragraphProblems(lesson: Lesson): string[] {
+function paragraphProblems(lesson: ReadLesson): string[] {
     const problems: string[] = [];
     const paragraphs = paragraphsOf(lesson);
     for (const paragraph of paragraphs) {
@@ -404,7 +428,7 @@ function paragraphProblems(lesson: Lesson): string[] {
     return problems;
 }
 
-function applyStepProblems(lesson: Lesson): string[] {
+function applyStepProblems(lesson: ReadLesson): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const steps = lesson.apply ?? [];
@@ -448,7 +472,7 @@ function repeatedClaimProblems(lesson: Lesson, earlier: readonly Lesson[], byId:
 /**
 Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726.
 */
-function findingProblems(lesson: Lesson): string[] {
+function findingProblems(lesson: ReadLesson): string[] {
     const { id } = lesson;
     const { findings } = lesson;
     const problems: string[] = [];
@@ -475,6 +499,77 @@ function findingProblems(lesson: Lesson): string[] {
         const sentences = sentenceCount(text);
         if (sentences <= MAX_SENTENCES) {continue;}
         const message = `${id}: aside "${firstWords(text)}" has ${sentences} sentences, over ${MAX_SENTENCES}`;
+        problems.push(message);
+    }
+    return problems;
+}
+
+/**
+A belief that somebody could say out loud, on a lesson that goes on to test it. QUIZ-1407, QUIZ-1419.
+*/
+function betProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    if (!('decide' in lesson)) {return [];}
+    const words = wordCount([lesson.bet.belief]);
+    return words > MAX_BELIEF_WORDS ? [`${id}: belief has ${words} words, over ${MAX_BELIEF_WORDS}`] : [];
+}
+
+/**
+The study of a toy is a claim of the lesson that a lesson may teach as fact. QUIZ-1408.
+*/
+function playProblems(lesson: PlayedLesson, byId: ClaimsById): string[] {
+    const { id, play } = lesson;
+    const problems: string[] = [];
+    if (!lesson.claimIds.includes(play.claimId)) {
+        const message = `${id}: play claim ${play.claimId} is not in claimIds`;
+        problems.push(message);
+    }
+    const grade = byId.get(play.claimId)?.grade;
+    const isTeachable = grade === undefined || grade === 'strong' || grade === 'moderate';
+    if (!isTeachable) {
+        const message = `${id}: play claim ${play.claimId} is ${grade}, not strong or moderate`;
+        problems.push(message);
+    }
+    return problems;
+}
+
+/**
+One right call of three on a job of ten runs, then the claims to prove it on. QUIZ-1409, QUIZ-1410.
+*/
+function decideProblems(lesson: PlayedLesson, byId: ClaimsById): string[] {
+    const { id, decide, prove } = lesson;
+    const problems: string[] = [];
+    if (decide.options.length !== DECIDE_OPTIONS) {
+        const message = `${id}: decide has ${decide.options.length} options, not ${DECIDE_OPTIONS}`;
+        problems.push(message);
+    }
+    const rightOptions = decide.options.filter(option => option.right).length;
+    if (rightOptions !== 1) {
+        const message = `${id}: decide has ${rightOptions} right options, not 1`;
+        problems.push(message);
+    }
+    for (const { label, good } of [decide.job.before, decide.job.after]) {
+        const isCount = Number.isSafeInteger(good) && good >= 0 && good <= JOB_RUNS;
+        if (isCount) {continue;}
+        const message = `${id}: "${label}" counts ${good}, not a whole number from 0 to ${JOB_RUNS}`;
+        problems.push(message);
+    }
+    const askWords = wordCount([decide.ask]);
+    if (askWords > MAX_ASK_WORDS) {
+        const message = `${id}: ask has ${askWords} words, over ${MAX_ASK_WORDS}`;
+        problems.push(message);
+    }
+    if (prove.length === 0) {
+        const message = `${id}: decide has no claims to prove`;
+        problems.push(message);
+    }
+    for (const claimId of prove) {
+        if (byId.get(claimId)?.grade === 'folklore') {
+            const message = `${id}: prove names ${claimId}, which is folklore`;
+            problems.push(message);
+        }
+        if (lesson.claimIds.includes(claimId)) {continue;}
+        const message = `${id}: prove names ${claimId}, which is not in claimIds`;
         problems.push(message);
     }
     return problems;

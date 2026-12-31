@@ -54,6 +54,7 @@ function buildLessonView(lesson, citations, tracks) {
     });
     const questionCount = citedStems.length;
     let branchId;
+    let branchLabel;
     let trackId;
     for (const track of tracks) {
         const branch = track.branches.find(b => {
@@ -62,11 +63,12 @@ function buildLessonView(lesson, citations, tracks) {
         });
         if (branch) {
             branchId = branch.id;
+            branchLabel = branch.label;
             trackId = track.id;
             break;
         }
     }
-    return { ...lesson, claims, questionCount, branchId, trackId };
+    return { ...lesson, claims, questionCount, branchId, branchLabel, trackId };
 }
 /**
 The lessons of one area in reading order, each with its group. QUIZ-657: the
@@ -114,13 +116,13 @@ function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGr
     const ordered = readingOrder(lessons, area, groups);
     const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
-        const ideaSentences = (0, lesson_text_js_1.sentencesOf)(lesson.idea);
+        const opening = 'bet' in lesson ? `“${lesson.bet.belief}”` : (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0];
         const minutes = (0, lesson_text_js_1.readMinutes)(lesson);
         return {
             id: lesson.id,
             title: lesson.title,
             questionCount,
-            opening: ideaSentences[0],
+            opening,
             minutes,
             group,
         };

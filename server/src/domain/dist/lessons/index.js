@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.allLessons = void 0;
+const ai_security_js_1 = require("./ai-security.js");
 const agentic_coding_js_1 = require("./agentic-coding.js");
 const prompting_js_1 = require("./prompting.js");
 const llm_evaluation_js_1 = require("./llm-evaluation.js");
@@ -97,4 +98,5 @@ exports.allLessons = [
     ...pilot_delivery_js_1.quiz992Lessons,
     ...solution_scoping_js_1.quiz990Lessons,
     ...systems_integration_js_1.quiz991Lessons,
+    ai_security_js_1.ordersHiddenInAnEmail,
 ];

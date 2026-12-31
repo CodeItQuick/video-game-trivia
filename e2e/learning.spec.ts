@@ -26,7 +26,8 @@ test('a new player gets a first lesson, and continues it at the same step in a c
     await page.locator('.featured__go').click();
     await expect(page.locator('.lesson-step-count')).toContainText('Step 1 of');
     const saved = page.waitForResponse(isSecondStepSaved);
-    await page.locator('.lesson-step-next').click();
+    await page.getByText('I think so').click();
+    await page.getByRole('button', { name: 'Lock it in' }).click();
     await saved;
     await forgetLessonSteps(page);
 

@@ -43,6 +43,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
 | [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | [visual-design.md](visual-design.md) | How the whole app looks: the track page, the quiz and the lessons | E108 |
+| [interactive-lessons.md](interactive-lessons.md) | Lessons that a player plays: a bet, a toy, a decision and three questions | E109 |
 
 ---
 
@@ -50,7 +51,7 @@ then a summary table for the tickets in that file. This file is the index.
 
 An initiative is a group of open epics with one purpose. The **Initiative** field on
 the Dev Drills project shows it. The sync script does not set that field, so set it
-by hand when an epic is filed. E84 only moves the lessons: no open epic improves them.
+by hand when an epic is filed. E84 only moves the lessons, and E109 changes what they are.
 
 | Initiative | Epics |
 |------------|-------|
@@ -58,6 +59,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | Automated maintenance | E104 |
 | Catalogue design | E108 |
+| Lessons you play | E109 |
 
 ---
 
@@ -173,6 +175,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | E106 | Reduce Reading Effort and Increase Technical Depth | Make a question quick to understand and difficult to answer, and test that with developers. | [question-quality.md](question-quality.md) |
 | E107 | Improve Developer Authenticity, Question Variety and Technical Reasoning | Skipped on 2026-12-26. Make each question a problem that a developer recognizes, and each quiz a varied one. | [question-quality.md](question-quality.md) |
 | E108 | The Catalogue Design | Give each subject its own cover, put the subjects on named shelves, and open the track page on the next one. | [visual-design.md](visual-design.md) |
+| E109 | Lessons You Play | Take one wrong belief for each lesson, let the player bet on it, break it with a toy and use it on a job. | [interactive-lessons.md](interactive-lessons.md) |
 
 ---
 

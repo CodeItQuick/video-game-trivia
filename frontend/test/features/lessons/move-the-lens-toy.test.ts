@@ -1,0 +1,194 @@
+import { describe, it, expect, afterEach } from 'vitest';
+import { mount } from '@vue/test-utils';
+import MoveTheLensToy from '../../../src/features/lessons/play/toys/MoveTheLensToy.vue';
+import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
+
+const LESSON: PlayedLessonView = {
+  id: 'starting-from-an-ai-review',
+  area: 'ai_code_review',
+  title: 'Where a review makes you look',
+  claimIds: ['ai_code_review-15'],
+  bet: { saidIn: 'Said before a merge', belief: 'I checked every line.' },
+  play: { toy: 'move-the-lens', study: 'They found more small problems.', claimId: 'ai_code_review-15', note: 'The file is made up.' },
+  decide: {
+    who: 'Tom',
+    ask: 'Can I merge it?',
+    job: { title: 'Ten changes', unit: 'merged clean', before: { label: 'Before', good: 6 }, after: { label: 'After', good: 9 } },
+    options: [],
+    walkedIn: 'It is fine.',
+    leaving: 'Read the rest.',
+  },
+  headings: { idea: '', show: '', apply: '', close: '' },
+  idea: '',
+  show: { graphic: { kind: 'table', columns: [], rows: [] }, alt: '', illustrative: false },
+  findings: [],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+  claims: [],
+  questionCount: 3,
+  nextLesson: { id: 'models-judging-code', title: 'Models judging code' },
+  branchId: 'ai-code-review',
+  branchLabel: 'Reviewing AI-Generated Code',
+  trackId: 'ai-assisted-developer',
+};
+
+type Toy = ReturnType<typeof mountToy>;
+const mountToy = () => mount(MoveTheLensToy, { props: { lesson: LESSON }, attachTo: document.body });
+
+const lookAtLine = async (toy: Toy, lineNumber: number) => {
+  const lines = toy.findAll('.lens__line');
+  await lines[lineNumber - 1]!.trigger('click');
+};
+
+const press = async (toy: Toy, label: string) => {
+  const button = toy.findAll('.app-button').find(candidate => candidate.text() === label)!;
+  await button.trigger('click');
+};
+
+const openSecondFile = async (toy: Toy) => {
+  await press(toy, 'Show me the answer');
+  await press(toy, 'Try it without the flags');
+};
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('MoveTheLensToy', () => {
+  it('starts with five looks, and gives nothing away', () => {
+    const toy = mountToy();
+
+    expect(textAt(toy, 'h1')).toBe('Can this file go out?');
+    expect(textAt(toy, '.lens__lead')).toBe('The AI flagged three lines. You have time to look at five.');
+    expect(textAt(toy, '.lens__looks')).toBe('5 looks left');
+    expect(textsAt(toy, '.app-button')).toEqual(['Merge it', 'Show me the answer']);
+    expect(toy.text()).not.toContain('They found more small problems.');
+  });
+
+  it('does not merge a file that nobody looked at', () => {
+    const toy = mountToy();
+
+    const mergeButton = toy.get('.panel-button');
+
+    expect(mergeButton.attributes('disabled')).toBe('');
+  });
+
+  it('shows what a line does, and marks the line', async () => {
+    const toy = mountToy();
+
+    await lookAtLine(toy, 3);
+
+    expect(textAt(toy, '.lens__glass')).toBe('Nothing wrong here.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 3: Nothing wrong here. 4 looks left.');
+    expect(textsAt(toy, '.lens__looked')).toEqual(['You looked here']);
+  });
+
+  it('charges nothing for a second look at one line', async () => {
+    const toy = mountToy();
+
+    await lookAtLine(toy, 3);
+    await lookAtLine(toy, 3);
+
+    expect(textAt(toy, '.lens__looks')).toBe('4 looks left');
+  });
+
+  it('counts the last look as one look', async () => {
+    const toy = mountToy();
+
+    await lookAtLine(toy, 1);
+    await lookAtLine(toy, 2);
+    await lookAtLine(toy, 3);
+    await lookAtLine(toy, 4);
+
+    expect(textAt(toy, '.lens__looks')).toBe('1 look left');
+    expect(textAt(toy, 'h1')).toBe('Can this file go out?');
+  });
+
+  it('ends the file with the fifth look, and moves the glass to the bug', async () => {
+    const toy = mountToy();
+
+    await lookAtLine(toy, 1);
+    await lookAtLine(toy, 2);
+    await lookAtLine(toy, 3);
+    await lookAtLine(toy, 4);
+    await lookAtLine(toy, 5);
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 8.');
+    expect(textAt(toy, '.lens__line--open .lens__number')).toBe('8');
+    expect(textAt(toy, '.lens__glass')).toBe('Charges the card twice if the page reloads');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 8: Charges the card twice if the page reloads.');
+  });
+
+  it('ends the file with the merge, and makes the point', async () => {
+    const toy = mountToy();
+    await lookAtLine(toy, 8);
+
+    await press(toy, 'Merge it');
+
+    expect(textAt(toy, 'h1')).toBe('You found line 8.');
+    expect(focused()).toBe('lens__headline');
+    expect(textAt(toy, '.lens__study')).toBe('They found more small problems.');
+    expect(textAt(toy, '.lens__note')).toBe('The file is made up.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Try it without the flags', 'Use it on a real job']);
+  });
+
+  it('shows the answer as looks at the three flags', async () => {
+    const toy = mountToy();
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 8.');
+    expect(textAt(toy, '.lens__lead')).toBe('The flags told you where to look, so you stopped looking anywhere else.');
+    expect(textsAt(toy, '.lens__marks')).toEqual([
+      'Flagged: Name too longYou looked here',
+      'Flagged: Missing commentYou looked here',
+      'Flagged: Unused importYou looked here',
+    ]);
+  });
+
+  it('keeps the looks of a player who asks for the answer halfway', async () => {
+    const toy = mountToy();
+    await lookAtLine(toy, 1);
+    await lookAtLine(toy, 5);
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 8.');
+    expect(textsAt(toy, '.lens__marks').filter(marks => marks.includes('You looked here'))).toHaveLength(2);
+  });
+
+  it('opens a second file with no flags and five new looks, and keeps the study', async () => {
+    const toy = mountToy();
+
+    await openSecondFile(toy);
+
+    expect(textAt(toy, '.lens__bar')).toBe('Read the form');
+    expect(textsAt(toy, '.lens__marks')).toEqual([]);
+    expect(textAt(toy, '.lens__looks')).toBe('5 looks left');
+    expect(textAt(toy, '.lens__study')).toBe('They found more small problems.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Merge it', 'Use it on a real job']);
+    expect(focused()).toBe('lens__file');
+  });
+
+  it('leaves only the way on after the second file', async () => {
+    const toy = mountToy();
+    await openSecondFile(toy);
+    await lookAtLine(toy, 1);
+
+    await press(toy, 'Merge it');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 11.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Use it on a real job']);
+    expect(classesAt(toy, '.panel-button')).not.toContain('panel-button--outlined');
+  });
+
+  it('asks for the next step', async () => {
+    const toy = mountToy();
+    await press(toy, 'Show me the answer');
+
+    await press(toy, 'Use it on a real job');
+
+    expect(toy.emitted('next')).toEqual([[]]);
+  });
+});

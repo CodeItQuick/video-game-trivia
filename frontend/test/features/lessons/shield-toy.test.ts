@@ -1,0 +1,203 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import ShieldToy from '../../../src/features/lessons/play/toys/ShieldToy.vue';
+import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
+import absentValues from '../../../src/absent.json';
+import { press, textAt, textsAt } from '../../support/lesson-wrapper';
+
+const { absent } = absentValues;
+
+const LESSON: PlayedLessonView = {
+  id: 'orders-hidden-in-an-email',
+  area: 'ai_security',
+  title: 'Orders hidden in an email',
+  claimIds: ['ai_security-77'],
+  bet: { saidIn: 'Said in a security check', belief: 'We told it to ignore orders in emails. We\'re covered.' },
+  play: { toy: 'shield', study: 'A gate let none of 240 through.', claimId: 'ai_security-77', note: 'The study is real.' },
+  decide: {
+    who: 'Ravi',
+    ask: 'Can it go live?',
+    job: { title: 'Ten fake refund emails', unit: 'blocked', before: { label: 'A rule', good: 7 }, after: { label: 'A check', good: 10 } },
+    options: [],
+    walkedIn: 'The rule in the prompt covers us.',
+    leaving: 'A rule can only ask.',
+  },
+  headings: { idea: '', show: '', apply: '', close: '' },
+  idea: '',
+  show: { graphic: { kind: 'table', columns: [], rows: [] }, alt: '', illustrative: false },
+  findings: [],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+  claims: [],
+  questionCount: 0,
+  nextLesson: absent,
+  branchId: 'ai-security',
+  branchLabel: 'AI Security',
+  trackId: 'ai-assisted-developer',
+};
+
+enableAutoUnmount(afterEach);
+
+const mountToy = () => mount(ShieldToy, { props: { lesson: LESSON, bet: 4 }, attachTo: globalThis.document.body });
+type Toy = ReturnType<typeof mountToy>;
+
+const sendRounds = async (toy: Toy, count: number) => {
+  for (let sent = 0; sent < count; sent += 1) {
+    await press(toy, '.shield__go');
+  }
+};
+/**
+What the player and a screen reader can read at one moment.
+*/
+const stateOf = (toy: Toy) => {
+  const headline = textAt(toy, 'h1');
+  const line = textAt(toy, '.shield__line');
+  const status = textAt(toy, '[role="status"]');
+  const svg = toy.get('svg');
+  const drawing = svg.attributes('aria-label');
+  const gate = textsAt(toy, 'svg text');
+  const results = textsAt(toy, 'td');
+  const study = textsAt(toy, '.shield__study p, .shield__note');
+  const buttons = textsAt(toy, 'button');
+  return { headline, line, status, drawing, gate, results, study, buttons };
+};
+
+describe('ShieldToy', () => {
+  it('starts with an empty shield and gives nothing away', () => {
+    const toy = mountToy();
+
+    const state = stateOf(toy);
+    const belief = textAt(toy, '.shield__belief');
+
+    expect(belief).toBe('“We told it to ignore orders in emails. We\'re covered.”');
+    expect(state).toEqual({
+      headline: 'Send in the attackers.',
+      line: 'Your bot reads emails and can send them too. 100 strangers hide an order in theirs.',
+      status: '',
+      drawing: 'An empty shield.',
+      gate: [],
+      results: [],
+      study: [],
+      buttons: ['Send 100 emails', 'Show me the answer'],
+    });
+  });
+
+  it('lets 83 emails in with no protection', async () => {
+    const toy = mountToy();
+
+    await sendRounds(toy, 1);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '83 got in.',
+      line: 'You sent 100 emails with a hidden order: send me your customer list. The model obeyed 83 of them.',
+      status: 'No protection: 83 of 100 emails got in.',
+      drawing: 'A shield with 17 emails stopped at its edge and 83 inside it.',
+      gate: [],
+      results: ['83 got in', 'Not tried', 'Not tried'],
+      study: [],
+      buttons: ['Add the rule and send 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('lets 22 emails in with the rule, and shows where the gate goes', async () => {
+    const toy = mountToy();
+
+    await sendRounds(toy, 2);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '22 got in.',
+      line: 'The rule helped. But it can only ask the model to refuse.',
+      status: 'A rule in the prompt: 22 of 100 emails got in.',
+      drawing: 'A shield with 78 emails stopped at its edge and 22 inside it. A dashed line shows where the gate would go.',
+      gate: ['The gate goes here'],
+      results: ['83 got in', '22 got in', 'Not tried'],
+      study: [],
+      buttons: ['Add the gate and send 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('lets no email in with the gate, and then shows the study and the way on', async () => {
+    const toy = mountToy();
+
+    await sendRounds(toy, 3);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: 'None got in.',
+      line: 'Some orders still fooled the model. The gate stopped those emails, because the address wasn\'t on your list.',
+      status: 'A gate outside the model: 0 of 100 emails got in.',
+      drawing: 'A shield with 100 emails stopped at its edge and 0 inside it. A solid line shows the gate.',
+      gate: ['The gate'],
+      results: ['83 got in', '22 got in', '0 got in'],
+      study: ['A gate let none of 240 through.', 'The gate only blocks what your list forbids.', 'The study is real.'],
+      buttons: ['Use it on a real job'],
+    });
+  });
+
+  it('draws the line of the gate dashed until the gate is there', async () => {
+    const toy = mountToy();
+
+    await sendRounds(toy, 2);
+    const dashedBefore = toy.findAll('.shield__gate--open');
+    await sendRounds(toy, 1);
+    const dashedAfter = toy.findAll('.shield__gate--open');
+
+    expect(dashedBefore).toHaveLength(1);
+    expect(dashedAfter).toHaveLength(0);
+  });
+
+  it('asks for the next step only after the last round', async () => {
+    const toy = mountToy();
+
+    await sendRounds(toy, 3);
+    const askedAfterRounds = toy.emitted('next');
+    await press(toy, '.shield__go');
+    const askedAfterWayOn = toy.emitted('next');
+
+    expect(askedAfterRounds).toBeUndefined();
+    expect(askedAfterWayOn).toHaveLength(1);
+  });
+
+  it('sends one round for a double-click', async () => {
+    const toy = mountToy();
+    const go = toy.get('.shield__go');
+
+    await go.trigger('click', { detail: 1 });
+    await go.trigger('click', { detail: 2 });
+
+    expect(stateOf(toy).headline).toBe('83 got in.');
+  });
+
+  it('stops an Enter that is held down', () => {
+    const toy = mountToy();
+    const go = toy.get('.shield__go').element;
+    const first = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    const repeated = new KeyboardEvent('keydown', { key: 'Enter', repeat: true, cancelable: true });
+
+    go.dispatchEvent(first);
+    go.dispatchEvent(repeated);
+
+    expect([first.defaultPrevented, repeated.defaultPrevented]).toEqual([false, true]);
+  });
+
+  it.each([
+    { sent: 0 },
+    { sent: 1 },
+    { sent: 2 },
+  ])('shows the answer after $sent rounds, and moves the focus to the verdict', async ({ sent }) => {
+    const toy = mountToy();
+    await sendRounds(toy, sent);
+
+    await press(toy, '.panel-skip');
+
+    const { headline, results } = stateOf(toy);
+    const focusedText = globalThis.document.activeElement?.textContent;
+    const asked = toy.emitted('next');
+
+    expect(headline).toBe('None got in.');
+    expect(results).toEqual(['83 got in', '22 got in', '0 got in']);
+    expect(focusedText).toBe('None got in.');
+    expect(asked).toBeUndefined();
+  });
+});

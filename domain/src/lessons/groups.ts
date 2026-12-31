@@ -7,6 +7,7 @@ import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe-coding-
 import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent-specs-questions/agent-specs-categories.js';
 import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm-apis-questions/llm-apis-categories.js';
 import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai-workflow-questions/ai-workflow-categories.js';
+import { AI_SECURITY_CATEGORIES, type AISecurityCategory } from '../ai-security-questions/ai-security-categories.js';
 import { AI_CODE_REVIEW_CATEGORIES, type AICodeReviewCategory } from '../ai-code-review-questions/ai-code-review-categories.js';
 
 /**
@@ -65,6 +66,10 @@ const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehe
 const reviewGroup = (title: AICodeReviewCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [generatedCodeDefects, verificationTests, humanReview, trustAcceptance, aiReviewers, pullRequestOutcomes] = AI_CODE_REVIEW_CATEGORIES;
+
+const securityGroup = (title: AISecurityCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [, injectionDefenses] = AI_SECURITY_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -507,5 +512,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'reverts-and-follow-up-fixes',
             'the-cost-after-merge',
         ]),
+    ],
+    ai_security: [
+        securityGroup(injectionDefenses, ['orders-hidden-in-an-email']),
     ],
 };
