@@ -58,7 +58,7 @@ const practiceTopicHref = (title: string) => mistakesHref({ type: properties.que
     <p v-else-if="!learning" class="text-text-secondary text-(length:--type-sm)" role="status">Loading your answers…</p>
 
     <template v-else>
-      <p class="answer-accuracy__branch mb-4">Quiz answers right in this branch: <strong class="tabular-nums">{{ accuracyText(accuracy) }}</strong></p>
+      <p class="answer-accuracy__branch mb-4">Quiz answers right in this subject: <strong class="tabular-nums">{{ accuracyText(accuracy) }}</strong></p>
 
       <template v-if="weak.length > 0">
         <h3 class="font-semibold mb-2">Topics that need work</h3>

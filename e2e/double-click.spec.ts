@@ -5,11 +5,9 @@ import { startBranch, firstOption, doubleClickFirstOption, countAnswersSubmitted
 /**
  * QUIZ-053: a candidate double-clicking an answer must not answer twice.
  *
- * Every quiz auto-advances, so the options are replaced in place and the second
- * click of a double-click lands on the *next* question, in the same screen
- * position, before the candidate has read a word of it. On a scored quiz they
- * lose a question they never saw. On the 99-item work-style survey it skews a
- * factor score, and the result is a profile an employer may act on.
+ * The reply to an answer (QUIZ-1401) replaces the options in place, so a second
+ * click lands on what came after. Only a multiple-choice quiz has a reply, and no
+ * track holds a survey today.
  *
  * Asserted by counting `/api/answer-question` requests rather than by reading
  * the screen. Multiple-choice quizzes render no progress counter, and "how many
@@ -19,29 +17,18 @@ import { startBranch, firstOption, doubleClickFirstOption, countAnswersSubmitted
  * browser dispatching two real clicks at browser speed against a real re-render.
  */
 
-/** One per answer style: the two paths render different option counts. */
-const oneOfEachStyle = ['multiple-choice', 'likert']
-    .map(style => trackBranches.find(branch => branch.quiz.answerStyle === style))
-    .filter((branch): branch is NonNullable<typeof branch> => branch !== undefined);
+const { branchId } = trackBranches.find(branch => branch.quiz.answerStyle === 'multiple-choice')!;
 
-test.describe('a double-click answers one question', () => {
-    for (const { branchId, quiz } of oneOfEachStyle) {
-        test(`${quiz.id} ignores the second click`, async ({ page }) => {
-            const answersSubmitted = await countAnswersSubmitted(page);
+test('a double-click answers one question', async ({ page }) => {
+    const answersSubmitted = await countAnswersSubmitted(page);
 
-            await startBranch(page, branchId);
-            await doubleClickFirstOption(page);
+    await startBranch(page, branchId);
+    await doubleClickFirstOption(page);
 
-            expect(
-                answersSubmitted(),
-                `${quiz.id}: a double-click submitted ${answersSubmitted()} answers`,
-            ).toBe(1);
-        });
-    }
+    expect(answersSubmitted()).toBe(1);
 });
 
 test('the answer buttons are disabled while an answer is in flight', async ({ page }) => {
-    const { branchId } = oneOfEachStyle[0]!;
     await startBranch(page, branchId);
 
     // Hold the answer request open until the assertion has run, so the

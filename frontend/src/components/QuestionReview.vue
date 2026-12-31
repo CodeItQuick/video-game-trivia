@@ -45,7 +45,7 @@ const hasWhy = computed(() => {
       v-if="heading"
       class="text-xl font-bold mb-3"
       :class="{
-        'text-sage': isCorrect,
+        'text-accent': isCorrect,
         'text-amber': isPartialAnswer,
         'text-incorrect': !isCorrect && !isPartialAnswer
       }"
@@ -80,7 +80,7 @@ const hasWhy = computed(() => {
           class="p-3 rounded flex items-start gap-2"
           :class="{
             'bg-correct/10 border-2 border-correct': index === review.correctAnswerIndex,
-            'bg-amber/10 border-2 border-amber': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
+            'bg-bg border-2 border-amber': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
             'bg-incorrect/10 border-2 border-incorrect': index === review.userAnswerIndex && index !== review.correctAnswerIndex && !isPartialAnswer,
             'bg-white/5': index !== review.correctAnswerIndex && index !== review.userAnswerIndex
           }"

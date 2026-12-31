@@ -39,5 +39,5 @@ test('a locked lesson says that it needs a subscription', async ({ page }) => {
 
     await page.goto('/?lesson=prompting-any');
 
-    await expect(page.locator('#lesson-locked')).toContainText('This branch needs a subscription.');
+    await expect(page.locator('#lesson-locked')).toContainText('This subject needs a subscription.');
 });

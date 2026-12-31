@@ -131,7 +131,7 @@ const getMBTIDescription = (mbtiType: string): string => {
   <section v-if="calculatedMBTIType" class="bg-bg rounded-lg p-5 text-center">
     <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Your Developer Personality Type</h3>
     <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3">
-      <div id="mbti-type-large" class="text-[3rem] font-extrabold text-sage-hover tracking-[0.2rem]">{{ calculatedMBTIType }}</div>
+      <div id="mbti-type-large" class="text-[3rem] font-extrabold text-accent-hover tracking-[0.2rem]">{{ calculatedMBTIType }}</div>
       <div class="text-[1.2rem] font-semibold text-text-primary" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
       <div class="text-[0.9rem] text-text-secondary">
         Based on your responses, you lean towards this combination of traits
@@ -174,8 +174,8 @@ const getMBTIDescription = (mbtiType: string): string => {
                 class="absolute top-1/2 translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5"
                 :style="{ right: `${getScalePosition(dimension.score)}%` }"
               >
-                <div class="w-4 h-4 bg-sage rounded-full border-2 border-surface shadow-sm" />
-                <div class="text-xs font-bold text-sage-hover mt-1">{{ dimension.letter }}</div>
+                <div class="w-4 h-4 bg-accent rounded-full border-2 border-surface shadow-sm" />
+                <div class="text-xs font-bold text-accent-hover mt-1">{{ dimension.letter }}</div>
               </div>
             </div>
           </div>
@@ -195,7 +195,7 @@ const getMBTIDescription = (mbtiType: string): string => {
           <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
         <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
-          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }" />
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-accent-hover" :style="{ width: `${topic.percentage}%` }" />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>

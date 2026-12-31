@@ -77,7 +77,7 @@ const gameOver = ref(false);
 const finalMMR = ref(0);
 const correctAnswers = ref(0);
 /**
-QUIZ-890. The topic a sitting from a branch's lessons was drafted to. Play again keeps it.
+QUIZ-890. The one topic a sitting was drafted to. Play again keeps it.
 */
 const topic = ref<string | null>(absent);
 const sessionId = ref<string>('');
@@ -141,8 +141,8 @@ const onRestart = () => {
 };
 
 /**
-QUIZ-628. The same quiz again, through the path a branch start takes. Topic
-picks from the first start are not carried: the track held them, not this.
+QUIZ-628. The same quiz again, through the path a branch start takes. A quiz on
+one topic repeats its topic (QUIZ-1400).
 */
 const session = useAuthSession();
 
@@ -181,7 +181,7 @@ const handleBackToGame = () => {
     <!-- First focusable element, so the keyboard can pass the nav. -->
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-lg focus:bg-sage focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
     >
       Skip to content
     </a>
@@ -198,13 +198,13 @@ const handleBackToGame = () => {
 
     <!-- Main content area -->
     <main id="main-content" class="flex-1">
-      <div class="container mx-auto px-4 py-8">
+      <div class="container mx-auto px-6 py-8">
         <!-- Game Section -->
-        <div v-if="currentPage === 'quiz'" class="card">
+        <div v-if="currentPage === 'quiz'" class="card max-w-290 mx-auto">
           <!-- QUIZ-155. The bank came round again. A notice, not an error:
                the sitting started, and the player is told why the questions
                look familiar. -->
-          <div v-if="notice && gameInstance && !gameOver" id="recycled-notice" class="error-banner" role="status">
+          <div v-if="notice && gameInstance && !gameOver" id="recycled-notice" class="error-banner mb-6" role="status">
             <span>{{ notice }}</span>
             <button type="button" class="error-dismiss" @click="notice = null">Dismiss</button>
           </div>
@@ -215,11 +215,12 @@ const handleBackToGame = () => {
             :session-id="sessionId"
             :host-address="properties.hostAddress"
             :questioner-type="questionerType"
+            :topic="topic"
             @game-over="onGameOver"
             @quit="onRestart"
           />
 
-          <div v-if="replayError && gameOver" id="replay-error" class="error-banner" role="alert">
+          <div v-if="replayError && gameOver" id="replay-error" class="error-banner mb-6" role="alert">
             <span>{{ replayError }}</span>
           </div>
 
@@ -250,7 +251,7 @@ const handleBackToGame = () => {
           <RoleTrack
             :host-address="properties.hostAddress"
             :track-id="requestedTrack"
-            @game-created="(id, type, note) => { currentPage = 'quiz'; topic = null; onGameCreated(id, type, note); }"
+            @game-created="(id, type, note, drafted?: string) => { currentPage = 'quiz'; topic = drafted ?? null; onGameCreated(id, type, note); }"
           />
         </div>
 
@@ -282,10 +283,10 @@ const handleBackToGame = () => {
         <ReviewsPage v-else-if="currentPage === 'reviews'" :host-address="properties.hostAddress" :track="lessonTrack" />
         <PracticePage v-else-if="currentPage === 'practice' && requestedPractice" :host-address="properties.hostAddress" :session-id="requestedPractice" :track="lessonTrack" />
         <!-- QUIZ-308. A broken link says it is broken. -->
-        <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
+        <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card max-w-290 mx-auto">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
           <p class="mb-4">This link names a track that does not exist.</p>
-          <a href="/" class="text-sage underline">Go to the start</a>
+          <a href="/" class="text-accent underline">Go to the start</a>
         </section>
 
         <!-- User Profile Section -->

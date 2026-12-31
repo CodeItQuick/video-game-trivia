@@ -23,9 +23,7 @@ const { variant = 'primary', href = '', disabled } = defineProps<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 24px;
   border: 1px solid transparent;
-  border-radius: var(--corner-md);
   font-family: var(--font-body);
   font-weight: 600;
   text-decoration: none;
@@ -35,11 +33,11 @@ const { variant = 'primary', href = '', disabled } = defineProps<{
     color var(--duration-base) var(--ease-out);
 }
 
-/* The ring is text-primary, which measures 15:1 or more on the page and the
-   surface. The offset puts it on the page, not on a sage fill. */
+/* QUIZ-1392. The ring measures 7.90:1 or more on the page and the surface. The
+   offset leaves a gap, so it reads apart from a fill or an edge. */
 :where(.app-button):focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-accent-hover);
+  outline-offset: 3px;
 }
 
 :where(.app-button):disabled {
@@ -48,26 +46,30 @@ const { variant = 'primary', href = '', disabled } = defineProps<{
 }
 
 :where(.app-button--primary, .app-button--secondary) {
-  min-height: 44px;
+  border-radius: var(--corner-full);
 }
 
 :where(.app-button--primary) {
-  background-color: var(--color-sage);
+  min-height: 50px;
+  padding: 10px 26px;
+  background-color: var(--color-accent);
   color: white;
 }
 
 :where(.app-button--primary):hover:not(:disabled) {
-  background-color: var(--color-sage-hover);
+  background-color: var(--color-accent-hover);
 }
 
 :where(.app-button--secondary) {
-  background-color: var(--color-surface);
-  border-color: var(--color-border-control);
+  min-height: 48px;
+  padding: 10px 20px;
+  background-color: transparent;
+  border: 1.5px solid var(--color-accent);
   color: var(--color-text-primary);
 }
 
 :where(.app-button--secondary):hover:not(:disabled) {
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
 }
 
 :where(.app-button--text) {

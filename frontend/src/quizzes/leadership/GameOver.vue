@@ -58,14 +58,14 @@ onMounted(fetchLeadershipStyle);
 
     <div v-else class="my-8 p-8 bg-surface rounded-xl border border-border">
       <p class="text-base text-text-secondary mb-4">Your Leadership Style:</p>
-      <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ style || '...' }}</p>
+      <p class="text-6xl font-bold my-4 text-accent tracking-widest">{{ style || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-text-primary">{{ readableName }}</p>
 
-      <div v-if="letters.length === 4" class="flex flex-wrap justify-center gap-2 mt-6">
+      <div v-if="letters.length === 4" class="flex flex-wrap gap-2 mt-6">
         <span
           v-for="letter in letters"
           :key="letter"
-          class="px-3 py-1 text-sm rounded-full bg-amber/10 text-amber border border-amber/30"
+          class="px-3 py-1 text-sm rounded-full bg-bg text-amber border border-amber/30"
         >
           {{ letterLabel(letter) }}
         </span>

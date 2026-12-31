@@ -1,57 +1,70 @@
 @import "tailwindcss";
 
 /* Tokens are the single source of truth. @theme registers each one as a
-   Tailwind utility too, so `bg-sage` and `var(--color-sage)` cannot drift. */
+   Tailwind utility too, so `bg-accent` and `var(--color-accent)` cannot drift. */
 @theme {
-  --color-bg: #F5F4F1;
-  --color-surface: #FFFFFF;
-  --color-border: #E0DDD8;
+  --color-bg: #FFFFFF;
+  --color-surface: #F3F4F8;
+  --color-border: #D5D8E3;
   /* Structural borders may be faint; a control's boundary is what identifies it
-     as a control, so it needs 3:1. Same hue as --color-border, 3.25:1 on
-     --color-bg. */
-  --color-border-control: #918675;
-  --color-sage: #4A7C6B;
-  --color-sage-hover: #3A6357;
+     as a control, so it needs 3:1. 3.82:1 on --color-bg, 3.48:1 on
+     --color-surface. */
+  --color-border-control: #7C8296;
+  --color-accent: #171B2E;
+  --color-accent-hover: #34468F;
   --color-rose: #C4756A;
-  /* The "Partly" verdict of a truth check (QUIZ-599). About 4.8:1 on --color-bg. */
+  /* The "Partly" verdict of a truth check (QUIZ-599). 5.52:1 on --color-bg. */
   --color-amber: #8A6116;
-  --color-text-primary: #1E2328;
-  /* Darkened from #6B7280, which measured 4.40:1 on --color-bg and missed the
-     4.5 floor. Same hue (220deg) and saturation, four points of lightness. */
-  --color-text-secondary: #626875;
+  --color-text-primary: #171B2E;
+  /* 6.63:1 on --color-bg, 6.03:1 on --color-surface. */
+  --color-text-secondary: #565C72;
   /* Text steps of the two accents (QUIZ-722). Ratios are on --color-bg, then
-     --color-surface. Sage text is the hover value: 6.15:1, 6.77:1. */
-  --color-sage-text: #3A6357;
-  /* Same hue as --color-rose, darker. 4.85:1, 5.33:1. */
+     --color-surface. Accent text is the hover value: 8.68:1, 7.90:1. */
+  --color-accent-text: #34468F;
+  /* Same hue as --color-rose, darker. 5.33:1, 4.85:1. */
   --color-rose-text: #A2554B;
-  /* Answer feedback. Not sage, so a right answer does not read as a link.
-     5.80:1, 6.38:1 and 5.69:1, 6.26:1. */
+  /* Answer feedback. Not accent, so a right answer does not read as a link.
+     6.38:1, 5.81:1 and 6.26:1, 5.70:1. */
   --color-correct: #2E6B3F;
   --color-incorrect: #A4402F;
-  /* Evidence grades, for the badge text. Contested stays amber (5.02:1,
-     5.52:1). Strong 6.32:1, 6.95:1. Moderate 6.55:1, 7.20:1. Folklore
-     6.14:1, 6.76:1. Unsupported and retired 5.08:1, 5.59:1. */
+  /* Evidence grades, for the badge text. Contested stays amber (5.52:1,
+     5.03:1). Strong 6.95:1, 6.33:1. Moderate 7.20:1, 6.55:1. Folklore
+     6.76:1, 6.15:1. Unsupported and retired 5.59:1, 5.09:1. */
   --color-grade-strong: #245E86;
   --color-grade-moderate: #4A4FA0;
   --color-grade-contested: #8A6116;
   --color-grade-folklore: #7A4A7E;
   --color-grade-unsupported: #626875;
   --color-grade-retired: #626875;
+  /* The covers of the subjects (QUIZ-1394): a ground, its quiet shapes, and its
+     bright shapes. Small text in the light step on its ground: navy 7.49:1,
+     teal 6.68:1, wine 7.20:1. All three share the highlight. */
+  --color-cover-navy: #1C2B63;
+  --color-cover-navy-mid: #34468F;
+  --color-cover-navy-light: #B4C1EE;
+  --color-cover-teal: #0F4746;
+  --color-cover-teal-mid: #1F6A67;
+  --color-cover-teal-light: #A9D8D1;
+  --color-cover-wine: #5F1D3A;
+  --color-cover-wine-mid: #87355A;
+  --color-cover-wine-light: #EDB9CB;
+  --color-cover-highlight: #F3B27C;
   --color-error-bg: #fef2f2;
   --color-error-border: #fca5a5;
   --color-error-text: #b91c1c;
   --color-error-action: #dc2626;
   --color-error-action-hover: #b91c1c;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-card: none;
   --duration-fast: 150ms;
   --duration-base: 200ms;
   /* Corner, not radius (QUIZ-715). Tailwind's rounded-lg reads --corner-lg,
-     so a --corner-lg of 12px would grow its 243 uses from 8px. A nested
+     so a --corner-lg of 14px would grow its 243 uses from 8px. A nested
      corner is the outer corner less the padding, and never more than the
      outer corner. */
   --corner-sm: 6px;
   --corner-md: 8px;
-  --corner-lg: 12px;
+  --corner-lg: 14px;
+  --corner-xl: 20px;
   --corner-full: 9999px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Type, not text (QUIZ-714). Tailwind's text-xl reads --text-xl, so a
@@ -64,9 +77,14 @@
   --type-lg: 1.25rem;
   --type-xl: 1.75rem;
   --type-2xl: 2.5rem;
-  --font-heading: 'Libre Baskerville', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  /* E108. The track name, and the question of a quiz. */
+  --type-display: clamp(2.25rem, 4.6vw, 3.5rem);
+  --type-question: clamp(1.6875rem, 2.8vw, 2.125rem);
+  --font-heading: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
 }
+
+@layer base { h1, h2 { letter-spacing: -0.02em; } }
 
 body {
   font-family: var(--font-body);
@@ -74,12 +92,36 @@ body {
   color: var(--color-text-primary);
 }
 
-/* QUIZ-695. DM Sans has no tabular figures. index.html loads Plus Jakarta Sans
-   with the digits only, so a digit takes it and every other letter falls back to
-   DM Sans. Its digits are geometric like DM Sans, with a plain zero, and it has
-   a real 600 and 700. */
+/* QUIZ-695. The tabular figures of Schibsted Grotesk also widen the comma and the
+   period, which leaves gaps in a number. index.html loads Plus Jakarta Sans with
+   the digits only, so a digit takes it and every other letter falls back to
+   Schibsted Grotesk. It has a plain zero, and a real 600 and 700. */
 .tabular-nums {
   font-family: 'Plus Jakarta Sans', var(--font-body);
+}
+
+/* ── Subject covers ──
+   QUIZ-1394. One class a family, for the drawing and for what stands around it.
+   Each token name is written in full, because Tailwind drops one it cannot find. */
+.cover-navy {
+  --cover-base: var(--color-cover-navy);
+  --cover-mid: var(--color-cover-navy-mid);
+  --cover-light: var(--color-cover-navy-light);
+  --cover-highlight: var(--color-cover-highlight);
+}
+
+.cover-teal {
+  --cover-base: var(--color-cover-teal);
+  --cover-mid: var(--color-cover-teal-mid);
+  --cover-light: var(--color-cover-teal-light);
+  --cover-highlight: var(--color-cover-highlight);
+}
+
+.cover-wine {
+  --cover-base: var(--color-cover-wine);
+  --cover-mid: var(--color-cover-wine-mid);
+  --cover-light: var(--color-cover-wine-light);
+  --cover-highlight: var(--color-cover-highlight);
 }
 
 /* ── Error banner ──
@@ -115,20 +157,20 @@ body {
   background-color: var(--color-error-action-hover);
 }
 
-/* The AppButton ring, on every error banner's Try again and Dismiss buttons. */
 /* A link with no button around it: 44px high for a finger. */
 .text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--color-sage-text);
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 
+/* QUIZ-1392. The AppButton ring. */
 .text-link:focus-visible,
 .error-dismiss:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-accent-hover);
+  outline-offset: 3px;
 }
 
 /* ── Question setup ──

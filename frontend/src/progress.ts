@@ -1,4 +1,5 @@
 import absentValues from './absent.json';
+import { countOf } from './learning';
 
 const { absent } = absentValues;
 
@@ -194,7 +195,7 @@ export const branchActivity = (branch: ProgressBranch): Activity[] => {
   const topicQuizzes = topics.flatMap(topic => (topic.quiz?.history ?? [])
     .map(attempt => ({ kind: 'quiz' as const, title: `Topic quiz: ${topic.title}`, at: attempt.finishedAt, score: attempt })));
   const branchQuizzes = (branch.branchQuiz?.history ?? [])
-    .map(attempt => ({ kind: 'quiz' as const, title: 'Whole-branch quiz', at: attempt.finishedAt, score: attempt }));
+    .map(attempt => ({ kind: 'quiz' as const, title: 'Subject quiz', at: attempt.finishedAt, score: attempt }));
   const activity = [...lessons, ...topicQuizzes, ...branchQuizzes];
   activity.sort((first, second) => second.at.localeCompare(first.at));
   return activity.slice(0, ACTIVITY_LIMIT);
@@ -206,3 +207,32 @@ a branch whose lessons are all complete.
 */
 export const firstUnpassedTopic = (branch: ProgressBranch): ProgressTopic | undefined =>
   (branch.topics ?? []).find(topic => topic.passed !== true);
+
+// A subject with no lessons still says when it is started and when it is complete.
+const quizOnlyStatus = (branch: ProgressBranch): string => {
+  if (branch.progress?.complete) {return 'Complete';}
+  const hasQuiz = Boolean(branch.branchQuiz) || (branch.topics ?? []).some(topic => topic.taken);
+  return hasQuiz ? 'Quiz taken' : 'Quizzes only for now';
+};
+
+/**
+QUIZ-1396. The state of a subject in words. The rules are the first table under
+"The words of a status" in docs/design/catalogue.md, and the first that fits wins.
+*/
+export const subjectStatus = (branch: ProgressBranch & { built: boolean }): string => {
+  if (!branch.built) {return 'No bank yet';}
+  if (branch.lessonCount === 0) {return quizOnlyStatus(branch);}
+  const lessons = countOf(branch.lessonCount, 'lesson');
+  if (branch.progress?.complete) {return `Complete, ${lessons}`;}
+  return branch.lessonsCompleted > 0 ? `${branch.lessonsCompleted} of ${lessons}` : lessons;
+};
+
+/**
+QUIZ-1396. The same for a topic, from the second table.
+*/
+export const topicNote = (topic: ProgressTopic): string => {
+  if (topic.quiz) {return `Quiz ${topic.quiz.latest.correct} of ${topic.quiz.latest.total}`;}
+  if (topic.taken) {return 'Quiz passed';}
+  if (topic.lessonCount === 0) {return 'Quiz';}
+  return topic.lessonsCompleted > 0 ? `${topic.lessonsCompleted} of ${topic.lessonCount}` : countOf(topic.lessonCount, 'lesson');
+};

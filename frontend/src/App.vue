@@ -26,9 +26,9 @@ watch(
 </script>
 
 <template>
-  <div v-if="claimNotice" class="claim-notice mx-auto max-w-3xl mt-4 px-4 py-3 flex items-center justify-between gap-4 rounded border border-sage bg-surface text-(length:--type-sm)" role="status">
+  <div v-if="claimNotice" class="claim-notice mx-auto max-w-3xl mt-4 px-4 py-3 flex items-center justify-between gap-4 rounded border border-accent bg-surface text-(length:--type-sm)" role="status">
     <span>{{ claimNotice }}</span>
-    <button type="button" class="claim-notice__dismiss text-sage-text underline" @click="claimNotice = ''">Dismiss</button>
+    <button type="button" class="claim-notice__dismiss text-accent-text underline" @click="claimNotice = ''">Dismiss</button>
   </div>
   <GamePage :host-address="hostAddress" />
 </template>

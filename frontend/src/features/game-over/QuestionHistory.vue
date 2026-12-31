@@ -115,7 +115,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
         <span aria-hidden="true">✕</span>
       </button>
 
-      <h2 id="question-history-title" class="mt-0 mb-6 text-sage text-2xl">📝 Your Answers</h2>
+      <h2 id="question-history-title" class="mt-0 mb-6 text-accent text-2xl">📝 Your Answers</h2>
 
       <div v-if="loading" class="text-center p-8 text-text-secondary">Loading your answers...</div>
 

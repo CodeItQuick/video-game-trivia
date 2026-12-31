@@ -28,5 +28,5 @@ defineProps<{ state: TopicState }>();
 <style scoped>
 .topic-status--not-started { color: var(--color-text-secondary); }
 .topic-status--in-progress,
-.topic-status--complete { color: var(--color-sage-text); }
+.topic-status--complete { color: var(--color-accent-text); }
 </style>

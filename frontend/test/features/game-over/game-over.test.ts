@@ -5,6 +5,7 @@ import GameOver from '../../../src/features/game-over/GameOver.vue';
 const mountFor = (questionerType: string) =>
   shallowMount(GameOver, {
     props: { finalMmr: 1250, correctAnswers: 2, sessionId: 's1', hostAddress: '', questionerType },
+    global: { stubs: { AppButton: false } },
   });
 
 const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) => {
@@ -102,6 +103,32 @@ describe('GameOver - one name for a sitting (QUIZ-628)', () => {
     const startAnotherButtons = buttonNamed(wrapper, 'Start another assessment');
     expect(backButtons).toHaveLength(1);
     expect(startAnotherButtons).toHaveLength(0);
+  });
+});
+
+// QUIZ-1402. The cover says the same as beside the questions.
+describe('GameOver - the cover', () => {
+  it.each([
+    ['a topic under its quiz', 'Chain of Thought', { subject: 'prompting', title: 'Chain of thought', eyebrow: 'Prompting' }],
+    ['a quiz on the whole branch', undefined, { subject: 'prompting', title: 'Prompting', eyebrow: '' }],
+  ])('names %s', (_name, topic, expected) => {
+    const wrapper = mountTopic(8, topic);
+    const panel = wrapper.findComponent({ name: 'CoverPanel' });
+    const properties = panel.props();
+    expect(properties).toEqual(expected);
+  });
+});
+
+// QUIZ-1392.
+describe('GameOver - the next step', () => {
+  it('fills one button, the review of the answers', () => {
+    const wrapper = mountFor('developer');
+    const primaryButtons = wrapper.findAll('.app-button--primary');
+    const labels = primaryButtons.map(button => {
+      const label = button.text();
+      return label;
+    });
+    expect(labels).toEqual(['Review your answers']);
   });
 });
 

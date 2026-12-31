@@ -8,7 +8,7 @@ import { LESSON_TRACK as TRACK } from './support/candidate';
  */
 
 // The first lesson of How LLMs Work, in the topic Sampling & Reproducibility of five lessons.
-const FIRST_TOPIC_COUNT = '#branch-llm-fundamentals .branch__topic-count';
+const FIRST_TOPIC_COUNT = '.featured__topic-note';
 
 /**
  * Opens the last step of the first lesson of How LLMs Work, which completes it,
@@ -33,13 +33,13 @@ test('a completed lesson stays complete after a reload and in a new browser sess
     await page.goto(`/?track=${TRACK}`);
     await page.reload();
 
-    await expect(page.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1/5');
+    await expect(page.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1 of 5');
 
     const storageState = await page.context().storageState();
     const secondSession = await browser.newContext({ storageState });
     const secondPage = await secondSession.newPage();
     await secondPage.goto(`/?track=${TRACK}`);
-    await expect(secondPage.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1/5');
+    await expect(secondPage.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1 of 5');
     await secondSession.close();
 });
 
@@ -51,5 +51,5 @@ test('the counts are current after a return by an in-page link, with no reload',
     await expect(page.locator('.lesson-list-completed')).toContainText('Lessons 1 of');
 
     await page.locator('.lesson-back').first().click();
-    await expect(page.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1/5');
+    await expect(page.locator(FIRST_TOPIC_COUNT).first()).toHaveText('1 of 5');
 });

@@ -34,6 +34,29 @@ describe('Navbar – with no tenant configured', () => {
   });
 });
 
+// QUIZ-1393. The track button of ITEMS has the same name, so these find the link by its address.
+describe('Navbar – the site name', () => {
+  it('links the site name to the start, once', () => {
+    const wrapper = mountNavbar();
+
+    const siteLinks = wrapper.findAll('a[href="/"]');
+    const [siteLink] = siteLinks;
+    const siteName = siteLink.text();
+
+    expect(siteLinks).toHaveLength(1);
+    expect(siteName).toBe('Developer Quizzes');
+  });
+
+  it('never marks the site name as the open page', () => {
+    const wrapper = mountNavbar();
+
+    const siteLink = wrapper.get('a[href="/"]');
+    const current = siteLink.attributes('aria-current');
+
+    expect(current).toBeUndefined();
+  });
+});
+
 describe('Navbar – logged out', () => {
   it('offers a log in control', () => {
     setAuth0Hook(loggedOutAuth);

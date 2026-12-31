@@ -24,8 +24,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
     await expect(page.getByText('Quiz complete')).toBeVisible();
     await expect(page.getByText(tiered.quiz.gameOverSentence)).toBeVisible();
 
-    // Since QUIZ-073 the score is not shown during play at all: every quiz
-    // auto-advances and the answers are reviewed together at the end. The
+    // The score is not shown during play at all (QUIZ-073). The
     // game-over screen is now the only place the candidate sees the number, so
     // it is the only place this can be asserted.
     await expect(page.getByText(/^\d{3,5}$/)).toBeVisible();

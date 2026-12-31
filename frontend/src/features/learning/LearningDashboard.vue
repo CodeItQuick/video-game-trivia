@@ -18,10 +18,13 @@ const properties = defineProps<{
   True while a quiz starts anywhere on the page.
   */
   starting: boolean;
+  /**
+  The lesson that the panel above names. QUIZ-1396.
+  */
+  namedLessonId?: string;
 }>();
 
 const emit = defineEmits<{
-  ready: [];
   startQuiz: [questionerType: string, topic?: string];
   reset: [];
 }>();
@@ -40,7 +43,6 @@ const load = async () => {
   try {
     learning.value = await api.get<LearningResponse>('/api/learning', { track: properties.trackId, tz: timeZone() });
     shown.value = 0;
-    emit('ready');
   } catch {
     loadError.value = true;
   }
@@ -51,8 +53,17 @@ const activity = computed(() => {
   const activities = learning.value?.activities ?? [];
   return activities[shown.value % activities.length];
 });
+// QUIZ-1396. On a first visit the panel above already offers this lesson, so a
+// second button for it would only ask the player to choose.
+const isNamedAbove = computed(() => {
+  const { kind, lessonId, step = 1 } = activity.value ?? {};
+  return learning.value?.isNew === true && kind === 'lesson' && step === 1 && lessonId === properties.namedLessonId;
+});
 const continueWith = computed(() => {
   const next = learning.value?.continueWith;
+  // The panel above already offers a lesson that is not begun.
+  const isInPanel = (next?.step ?? 1) === 1 && next?.lessonId === properties.namedLessonId;
+  if (isInPanel) {return;}
   return next && next.id !== activity.value?.id ? next : undefined;
 });
 
@@ -124,16 +135,16 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
 </script>
 
 <template>
-  <section class="learning max-w-3xl mx-auto px-4 text-left" aria-labelledby="learning-heading">
+  <section v-if="!isNamedAbove" class="learning max-w-3xl text-left" aria-labelledby="learning-heading">
     <div v-if="loadError" class="error-banner" role="alert">
-      <span>Your next step did not load. The branches below still work.</span>
+      <span>Your next step did not load. The subjects below still work.</span>
       <button type="button" class="error-dismiss" @click="load">Try again</button>
     </div>
-    <p v-else-if="!learning" class="learning-loading text-text-secondary text-center" role="status">Finding your next step…</p>
+    <p v-else-if="!learning" class="learning-loading text-text-secondary" role="status">Finding your next step…</p>
 
     <template v-else>
-      <div class="learning-next p-5 rounded-lg border-2 border-sage bg-surface">
-        <h2 id="learning-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-sage-text">{{ learning.isNew ? 'Start here' : 'Do this next' }}</h2>
+      <div class="learning-next p-5 rounded-lg border border-border bg-surface">
+        <h2 id="learning-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-accent-text">{{ learning.isNew ? 'Start here' : 'Do this next' }}</h2>
         <template v-if="activity">
           <div aria-live="polite">
             <p class="learning-next__title font-heading text-(length:--type-lg) font-bold mt-1">{{ activity.title }}</p>
@@ -141,8 +152,8 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
             <p class="learning-next__reason mt-2">{{ activity.reason }} <span class="text-text-secondary">About {{ countOf(activity.minutes, 'minute') }}.</span></p>
           </div>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4">
-            <AppButton v-if="hrefOf(activity)" class="learning-next__go" :href="hrefOf(activity)">{{ startLabel(activity) }}</AppButton>
-            <AppButton v-else class="learning-next__go" :disabled="isBusy || starting" @click="start(activity)">{{ startLabel(activity) }}</AppButton>
+            <AppButton v-if="hrefOf(activity)" class="learning-next__go" variant="secondary" :href="hrefOf(activity)">{{ startLabel(activity) }}</AppButton>
+            <AppButton v-else class="learning-next__go" variant="secondary" :disabled="isBusy || starting" @click="start(activity)">{{ startLabel(activity) }}</AppButton>
             <AppButton v-if="learning.activities.length > 1" class="learning-next__another" variant="text" @click="shown += 1">Show another</AppButton>
             <AppButton class="learning-next__dismiss" variant="text" :aria-label="`Not today: ${activity.title}`" @click="dismiss(activity)">Not today</AppButton>
           </div>
@@ -152,7 +163,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
             <p class="mb-3">You put every suggestion aside for today.</p>
             <AppButton class="learning-next__restore" variant="secondary" :disabled="isBusy" @click="save({ showDismissed: true })">Show them again</AppButton>
           </template>
-          <p v-else>There is nothing to suggest now. Choose any branch below.</p>
+          <p v-else>There is nothing to suggest now. Choose any subject below.</p>
         </div>
         <div v-if="actionError" class="error-banner mt-3" role="alert">
           <span class="learning-error">{{ actionError }}</span>

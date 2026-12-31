@@ -63,11 +63,11 @@ describe('the color of a rank', () => {
     { quizId: 'vibe-coding', mmr: 1999, color: 'text-incorrect' },
     { quizId: 'vibe-coding', mmr: 2399, color: 'text-rose-text' },
     { quizId: 'vibe-coding', mmr: 2849, color: 'text-amber' },
-    { quizId: 'vibe-coding', mmr: 3249, color: 'text-sage' },
-    { quizId: 'vibe-coding', mmr: 3699, color: 'text-sage' },
+    { quizId: 'vibe-coding', mmr: 3249, color: 'text-accent' },
+    { quizId: 'vibe-coding', mmr: 3699, color: 'text-accent' },
     { quizId: 'vibe-coding', mmr: 3700, color: 'text-rose' },
     // This ladder has one rank fewer.
-    { quizId: 'software-testing', mmr: 3999, color: 'text-sage' },
+    { quizId: 'software-testing', mmr: 3999, color: 'text-accent' },
     { quizId: 'software-testing', mmr: 4000, color: 'text-rose' },
   ];
   for (const { quizId, mmr, color } of cases) {

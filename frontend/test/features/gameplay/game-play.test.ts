@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 import { HOST, SESSION } from '../../support/api';
-import { mockFetchHolding, mockFetchSequence } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchByPathRefusing, mockFetchHolding } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 import { answerWithNoReview } from '../../fixtures/api.json';
 
@@ -31,14 +31,16 @@ const PLAYER = 'Alice';
 interface MountOptions {
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti';
+  questionerType?: 'developer' | 'mbti' | 'llm-fundamentals';
+  topic?: string;
 }
 
 const gameplayProperties = ({
   sessionId = SESSION,
   hostAddress = HOST,
   questionerType = 'developer',
-}: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
+  topic,
+}: MountOptions = {}) => ({ sessionId, hostAddress, questionerType, topic });
 
 const mountGamePlay = (options: MountOptions = {}) => {
   const properties = gameplayProperties(options);
@@ -57,6 +59,28 @@ const emitAnswer = (wrapper: ReturnType<typeof mount>, answerIndex: string) => {
   group.vm.$emit('buttonClick', answerIndex);
 };
 
+const pressNext = async (wrapper: ReturnType<typeof mount>) => {
+  await wrapper.get('.quiz-next').trigger('click');
+  await flushPromises();
+};
+
+const askCalls = () => {
+  const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+  const asks = urls.filter(url => url.includes('/api/ask-question'));
+  return asks;
+};
+
+const REVIEW = {
+  questionerType: 'developer',
+  questionKey: 'key-1',
+  questionText: 'What is 2+2?',
+  answers: ['3', '4', '5', '6'],
+  userAnswerIndex: 1,
+  correctAnswerIndex: 1,
+  partialCredit: 0,
+  explanation: 'Two and two make four.',
+};
+
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
   category: 'The category is General',
@@ -73,7 +97,7 @@ const makeAnswerResponse = (overrides: Record<string, unknown> = {}) => ({
   gameOver: false,
   currentPlayer: PLAYER,
   correctAnswer: true,
-  ...answerWithNoReview,
+  questionReview: REVIEW,
   currentPlayerCoins: 1,
   totalQuestionsAnswered: 1,
   currentPlayerMMR: 2100,
@@ -88,12 +112,21 @@ const makeEndTurnResponse = () => ({
   currentPlayerMMR: 2100,
 });
 
+// By path, because the page also asks for the lesson index.
+const mockApi = (
+  { ask = makeAskResponse(), answer = makeAnswerResponse() }: { ask?: Record<string, unknown>; answer?: Record<string, unknown> } = {},
+) => mockFetchByPath({
+  '/api/ask-question': ask,
+  '/api/answer-question': answer,
+  '/api/end-turn': makeEndTurnResponse(),
+}, {});
+
 // Convenience: mount + flush the initial askQuestion call
 const mountGamePlayAndFlush = async (
   { options = {}, ask = {} }: { options?: MountOptions; ask?: Record<string, unknown> } = {},
 ) => {
   const askResponse = makeAskResponse(ask);
-  mockFetchSequence(askResponse);
+  mockApi({ ask: askResponse });
   const properties = gameplayProperties(options);
   const wrapper = await mountAndFlush(GamePlay, properties);
   return wrapper;
@@ -106,14 +139,14 @@ const mountGamePlayAndFlush = async (
 describe('GamePlay – askQuestion called on mount', () => {
   beforeEach(() => {
     const askResponse = makeAskResponse();
-    mockFetchSequence(askResponse);
+    mockApi({ ask: askResponse });
   });
 
-  it('calls fetch once when the component mounts', async () => {
+  it('asks for one question when the component mounts', async () => {
     mountGamePlay();
     await flushPromises();
-    const fetchMock = vi.mocked(fetch);
-    expect(fetchMock).toHaveBeenCalledOnce();
+    const asks = askCalls();
+    expect(asks).toHaveLength(1);
   });
 
   it('calls the ask-question endpoint', async () => {
@@ -155,6 +188,15 @@ describe('GamePlay – askQuestion called on mount', () => {
 // Rendering – progress bar
 // ---------------------------------------------------------------------------
 
+const panelLinesOf = (wrapper: ReturnType<typeof mount>) => {
+  const lines = wrapper.findAll('.cover-panel p');
+  const texts = lines.map(line => {
+    const text = line.text();
+    return text;
+  });
+  return texts;
+};
+
 describe('GamePlay – progress bar rendering', () => {
   it.each([
     ['does not show the MBTI progress bar for developer type', 'developer', 'Personality Assessment'],
@@ -176,10 +218,20 @@ describe('GamePlay – progress bar rendering', () => {
   // and the trailing "Quiz" is dropped.
   it('names the quiz beside the question count', async () => {
     const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
-    const pageText = wrapper.text();
-    expect(pageText).toContain('Senior Developer · Question 1 of 10');
+    const panelLines = panelLinesOf(wrapper);
+    expect(panelLines).toEqual(['Senior Developer', 'Question 1 of 10']);
   });
 
+  // QUIZ-1400.
+  it.each([
+    ['a topic under its quiz', { questionerType: 'llm-fundamentals', topic: 'Hallucination & Fabrication' }, ['How LLMs Work', 'Hallucination & fabrication', 'Question 1 of 10']],
+    ['a quiz on the whole branch once', { questionerType: 'llm-fundamentals' }, ['How LLMs Work', 'Question 1 of 10']],
+    ['what a survey is', { questionerType: 'mbti' }, ['Personality Assessment', 'MBTI Personality', 'Question 1 of 10']],
+  ] as const)('names %s on the cover', async (_name, options, expected) => {
+    const wrapper = await mountGamePlayAndFlush({ options });
+    const panelLines = panelLinesOf(wrapper);
+    expect(panelLines).toEqual(expected);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -218,7 +270,7 @@ describe('GamePlay – question display after askQuestion resolves', () => {
 
   it('does not render the ButtonGroup before the fetch resolves', () => {
     const askResponse = makeAskResponse();
-    mockFetchSequence(askResponse);
+    mockApi({ ask: askResponse });
     const wrapper = mountGamePlay();
     // flush not called yet
     const group = wrapper.findComponent({ name: 'ButtonGroup' });
@@ -233,6 +285,14 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     const group = wrapper.findComponent({ name: 'ButtonGroup' });
     const buttons = (group.props('buttons') as { id: string }[]);
     expect(buttons).toHaveLength(4);
+  });
+
+  // QUIZ-1399.
+  it('sets the options of a multiple-choice question in one column', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const direction = group.props('direction');
+    expect(direction).toBe('vertical');
   });
 
   it('renders 4-button layout for mbti quiz', async () => {
@@ -254,7 +314,7 @@ describe('GamePlay – answerQuestion fetch', () => {
   it('calls the answer-question endpoint when ButtonGroup emits buttonClick', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
 
@@ -271,7 +331,7 @@ describe('GamePlay – answerQuestion fetch', () => {
   it('includes the answer index in the answer-question URL', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
 
@@ -288,7 +348,7 @@ describe('GamePlay – answerQuestion fetch', () => {
   it('includes the session id in the answer-question URL', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay({ sessionId: 'session-77' });
     await flushPromises();
 
@@ -305,20 +365,11 @@ describe('GamePlay – answerQuestion fetch', () => {
   it('ignores a second answer click while the first is in flight', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    const endTurnResponse = makeEndTurnResponse();
-    const nextAskResponse = makeAskResponse();
-    mockFetchSequence(
-      askResponse,
-      answerResponse,
-      endTurnResponse,
-      nextAskResponse,
-    );
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
 
-    // Both clicks land before anything is awaited, which is the real race: every
-    // quiz auto-advances, so the second would answer the question that replaces
-    // this one in the same screen position.
+    // Both clicks land before anything is awaited, which is the real race.
     const group = wrapper.findComponent({ name: 'ButtonGroup' });
     group.vm.$emit('buttonClick', '2');
     group.vm.$emit('buttonClick', '2');
@@ -330,14 +381,13 @@ describe('GamePlay – answerQuestion fetch', () => {
   });
 
   it('disables the answer buttons while an answer is in flight', async () => {
-    // Call 1 is the answer request, held open.
+    // Call 1 is the lesson index, and call 2 is the answer request, held open.
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
     const endTurnResponse = makeEndTurnResponse();
-    const nextAskResponse = makeAskResponse();
     const releaseAnswer = mockFetchHolding(
-      [askResponse, answerResponse, endTurnResponse, nextAskResponse],
-      1,
+      [askResponse, {}, answerResponse, endTurnResponse],
+      2,
     );
 
     const wrapper = mountGamePlay();
@@ -358,7 +408,7 @@ describe('GamePlay – answerQuestion fetch', () => {
     vi.useFakeTimers({ toFake: ['performance'], now: 0 });
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
     vi.advanceTimersByTime(1500);
@@ -383,18 +433,10 @@ describe('GamePlay – answerQuestion fetch', () => {
 // ---------------------------------------------------------------------------
 
 
-// Answering advances on its own now: it calls end-turn and then re-asks.
 const mountAndAnswer = async () => {
   const askResponse = makeAskResponse();
   const answerResponse = makeAnswerResponse();
-  const endTurnResponse = makeEndTurnResponse();
-  const nextAskResponse = makeAskResponse();
-  mockFetchSequence(
-    askResponse,
-    answerResponse,
-    endTurnResponse,
-    nextAskResponse, // re-asked once the turn ends
-  );
+  mockApi({ ask: askResponse, answer: answerResponse });
   const wrapper = mountGamePlay();
   await flushPromises();
   await emitAnswer(wrapper, '2');
@@ -413,14 +455,7 @@ describe('GamePlay – endTurn fetch', () => {
   it('includes the session id in the end-turn URL', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
-    const endTurnResponse = makeEndTurnResponse();
-    const nextAskResponse = makeAskResponse();
-    mockFetchSequence(
-      askResponse,
-      answerResponse,
-      endTurnResponse,
-      nextAskResponse,
-    );
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay({ sessionId: 'session-55' });
     await flushPromises();
     await emitAnswer(wrapper, '2');
@@ -438,17 +473,6 @@ describe('GamePlay – endTurn fetch', () => {
       expectedUrl,
     );
   });
-
-  it('hides the "Next Question" button after end turn resolves', async () => {
-    await mountAndAnswer();
-    // fetch calls: initial ask + answer + end-turn + re-ask = 4
-    const fetchMock = vi.mocked(fetch);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    const expectedUrl = `${HOST}/api/ask-question?session_id=${SESSION}`;
-    expect(fetchMock).toHaveBeenLastCalledWith(
-      expectedUrl,
-    );
-  });
 });
 
 // ---------------------------------------------------------------------------
@@ -458,14 +482,12 @@ describe('GamePlay – endTurn fetch', () => {
 const mountAndAnswerWithGameOver = async (overrides: Record<string, unknown> = {}) => {
   const askResponse = makeAskResponse();
   const answerResponse = makeAnswerResponse({ gameOver: true, currentPlayer: PLAYER, currentPlayerMMR: 3500, ...overrides });
-  mockFetchSequence(
-    askResponse,
-    answerResponse,
-  );
+  mockApi({ ask: askResponse, answer: answerResponse });
   const wrapper = mountGamePlay();
   await flushPromises();
   await emitAnswer(wrapper, '2');
   await flushPromises();
+  await pressNext(wrapper);
   return wrapper;
 };
 
@@ -497,7 +519,7 @@ describe('GamePlay – gameOver event', () => {
   it('does not emit gameOver when the game is not over', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse({ gameOver: false });
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
     await emitAnswer(wrapper, '2');
@@ -509,7 +531,7 @@ describe('GamePlay – gameOver event', () => {
   it('does not emit gameOver when gameOver field is missing from the response', async () => {
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse({ gameOver: undefined });
-    mockFetchSequence(askResponse, answerResponse);
+    mockApi({ ask: askResponse, answer: answerResponse });
     const wrapper = mountGamePlay();
     await flushPromises();
     await emitAnswer(wrapper, '2');
@@ -520,24 +542,14 @@ describe('GamePlay – gameOver event', () => {
 });
 
 // ---------------------------------------------------------------------------
-// QUIZ-1243. Feedback on the question before
+// The setup, and the feedback
 // ---------------------------------------------------------------------------
-
-const reviewOf = (questionText: string) => ({ questionerType: 'developer', questionKey: `key-${questionText}`, setup: 'A scenario.', questionText });
-
-// Answers one question, whose review names `questionText`.
-const answerQuestionNamed = async (wrapper: ReturnType<typeof mount>, questionText: string) => {
-  const answerResponse = makeAnswerResponse({ questionReview: reviewOf(questionText) });
-  mockFetchSequence(answerResponse, makeEndTurnResponse(), makeAskResponse());
-  emitAnswer(wrapper, '1');
-  await flushPromises();
-};
 
 // QUIZ-1336.
 describe('GamePlay – setup', () => {
   it('puts the setup before the question, and outside its heading', async () => {
     const wrapper = await mountGamePlayAndFlush({ ask: { setup: 'A scenario. It has two sentences.' } });
-    const texts = wrapper.findAll('.question-setup, h3').map(element => element.text());
+    const texts = wrapper.findAll('.question-setup, h1').map(element => element.text());
     expect(texts).toEqual(['A scenario. It has two sentences.', 'What is 2+2?']);
   });
 
@@ -555,28 +567,182 @@ describe('GamePlay – feedback', () => {
     expect(controls).toHaveLength(0);
   });
 
-  it('offers feedback on the question that was just answered', async () => {
-    const wrapper = await mountGamePlayAndFlush();
-    await answerQuestionNamed(wrapper, 'First');
-    const named = wrapper.get('.question-report__question').text();
-    expect(named).toBe('A scenario.First');
+  it('offers feedback once on the question that was just answered', async () => {
+    const wrapper = await mountAndAnswer();
+    const controls = wrapper.findAll('.question-report');
+    expect(controls).toHaveLength(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QUIZ-1401. Right or wrong after each answer
+// ---------------------------------------------------------------------------
+
+const mountAndAnswerReviewed = async (review: Record<string, unknown>, answer: Record<string, unknown> = {}) => {
+  mockApi({ answer: makeAnswerResponse({ questionReview: { ...REVIEW, ...review }, ...answer }) });
+  const wrapper = await mountAndFlush(GamePlay, gameplayProperties());
+  emitAnswer(wrapper, '2');
+  await flushPromises();
+  return wrapper;
+};
+
+describe('GamePlay – the reply to an answer', () => {
+  it.each([
+    ['Right', 'the right answer', { userAnswerIndex: 1 }],
+    ['Wrong', 'a wrong answer', { userAnswerIndex: 0 }],
+    ['Partly right', 'an answer with partial credit', { userAnswerIndex: 0, partialCredit: 0.5 }],
+  ] as const)('says %s for %s', async (expected, _name, review) => {
+    const wrapper = await mountAndAnswerReviewed(review);
+    const verdict = wrapper.get('.quiz-verdict').text();
+    expect(verdict).toBe(expected);
   });
 
-  it('sets the setup of the last question apart from the question', async () => {
-    const wrapper = await mountGamePlayAndFlush();
-    await answerQuestionNamed(wrapper, 'First');
-    const parts = wrapper.findAll('.question-report__question > *').map(element => element.text());
-    expect(parts).toEqual(['A scenario.', 'First']);
+  // QUIZ-1406.
+  it('gives each step one main heading', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    const replyHeadings = wrapper.findAll('h1').map(heading => heading.text());
+    await pressNext(wrapper);
+    const questionHeadings = wrapper.findAll('h1').map(heading => heading.text());
+    expect(replyHeadings).toEqual(['Right']);
+    expect(questionHeadings).toEqual(['What is 2+2?']);
   });
 
-  it('keeps the form on its question while the player writes', async () => {
-    const wrapper = await mountGamePlayAndFlush();
-    await answerQuestionNamed(wrapper, 'First');
-    const details = wrapper.get<HTMLDetailsElement>('.question-report details');
-    details.element.open = true;
-    await details.trigger('toggle');
-    await answerQuestionNamed(wrapper, 'Second');
-    const named = wrapper.get('.question-report__question').text();
-    expect(named).toBe('A scenario.First');
+  it('gives the reason in place of the question', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    const options = wrapper.findAllComponents({ name: 'ButtonGroup' });
+    const replyText = wrapper.get('.quiz-reply').text();
+    expect(options).toHaveLength(0);
+    expect(replyText).toContain('Two and two make four.');
+  });
+
+  it('stays on the question that was answered, and asks for no other', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    const panelLines = panelLinesOf(wrapper);
+    const asks = askCalls();
+    expect(panelLines).toEqual(['Senior Developer', 'Question 1 of 10']);
+    expect(asks).toHaveLength(1);
+  });
+
+  it('asks one more question for two fast presses of the button', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    const next = wrapper.get('.quiz-next');
+    void next.trigger('click');
+    void next.trigger('click');
+    await flushPromises();
+    const asks = askCalls();
+    const options = wrapper.findAllComponents({ name: 'ButtonGroup' });
+    expect(asks).toHaveLength(2);
+    expect(options).toHaveLength(1);
+  });
+
+  it.each([
+    ['Next question', false],
+    ['See your results', true],
+  ])('names the button "%s"', async (expected, gameOver) => {
+    const wrapper = await mountAndAnswerReviewed({}, { gameOver });
+    const label = wrapper.get('.quiz-next').text();
+    expect(label).toBe(expected);
+  });
+
+  it('marks the answer of the player and the right one in words', async () => {
+    const wrapper = await mountAndAnswerReviewed({ userAnswerIndex: 0 });
+    const replyText = wrapper.get('.quiz-reply').text();
+    expect(replyText).toContain('✗ Your Answer');
+    expect(replyText).toContain('✓ Correct');
+  });
+
+  it('ends no turn after the last answer', async () => {
+    await mountAndAnswerReviewed({}, { gameOver: true });
+    const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+    const endTurns = urls.filter(url => url.includes('/api/end-turn'));
+    expect(endTurns).toHaveLength(0);
+  });
+
+  it('offers no way past the results after the last answer', async () => {
+    const wrapper = await mountAndAnswerReviewed({}, { gameOver: true });
+    const quitButtons = wrapper.findAll('#quit-quiz');
+    expect(quitButtons).toHaveLength(0);
+  });
+
+  it('asks the next question only after the turn has ended', async () => {
+    // Call 1 is the lesson index, call 2 the answer, and call 3 the end of the turn, held open.
+    const releaseEndTurn = mockFetchHolding([makeAskResponse(), {}, makeAnswerResponse(), makeEndTurnResponse(), makeAskResponse()], 3);
+    const wrapper = await mountAndFlush(GamePlay, gameplayProperties());
+    emitAnswer(wrapper, '2');
+    await flushPromises();
+    await pressNext(wrapper);
+    const asksBefore = askCalls();
+    releaseEndTurn();
+    await flushPromises();
+    const asksAfter = askCalls();
+    expect(asksBefore).toHaveLength(1);
+    expect(asksAfter).toHaveLength(2);
+  });
+
+  it('says beside the button that the next question did not load, and tries again', async () => {
+    const wrapper = await mountAndAnswerReviewed({});
+    mockFetchByPathRefusing({}, {}, '/api/ask-question', 500);
+    await pressNext(wrapper);
+    const message = wrapper.get('.quiz-reply [role="alert"]').text();
+    mockApi();
+    await pressNext(wrapper);
+    const options = wrapper.findAllComponents({ name: 'ButtonGroup' });
+    expect(message).toBe('Failed to load question. Please try again.');
+    expect(options).toHaveLength(1);
+  });
+
+  // The real fade keeps the old button in the page for a moment.
+  it('skips no question for a press while the reply fades out', async () => {
+    mockApi();
+    const wrapper = mount(GamePlay, { props: gameplayProperties(), global: { stubs: { transition: false } } });
+    await flushPromises();
+    emitAnswer(wrapper, '2');
+    await vi.waitFor(() => wrapper.get('.quiz-next'));
+    const next = wrapper.get('.quiz-next');
+    await next.trigger('click');
+    await flushPromises();
+    await next.trigger('click');
+    await flushPromises();
+    const asks = askCalls();
+    expect(asks).toHaveLength(2);
+  });
+
+  it('shows the results only after the button is pressed', async () => {
+    const wrapper = await mountAndAnswerReviewed({}, { gameOver: true });
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toBeUndefined();
+  });
+
+  it('goes to the results for an answer that was sent again after the quiz ended', async () => {
+    const wrapper = await mountAndAnswerReviewed({}, { ...answerWithNoReview, gameOver: true, currentPlayerMMR: 3500 });
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toEqual([[3500, 1]]);
+  });
+
+  it('asks the next question of a survey with no extra press', async () => {
+    mockApi({ answer: makeAnswerResponse() });
+    const wrapper = await mountAndFlush(GamePlay, gameplayProperties({ questionerType: 'mbti' }));
+    emitAnswer(wrapper, '2');
+    await flushPromises();
+    const asks = askCalls();
+    const replies = wrapper.findAll('.quiz-reply');
+    expect(asks).toHaveLength(2);
+    expect(replies).toHaveLength(0);
+  });
+
+  it('moves the focus to the verdict, and then to the next question', async () => {
+    mockApi();
+    const wrapper = mount(GamePlay, { props: gameplayProperties(), attachTo: document.body });
+    await flushPromises();
+    emitAnswer(wrapper, '2');
+    await flushPromises();
+    const { activeElement: verdict } = document;
+    const focusedAfterAnswer = verdict?.textContent;
+    await pressNext(wrapper);
+    const { activeElement: question } = document;
+    const focusedAfterNext = question?.textContent;
+    wrapper.unmount();
+    expect(focusedAfterAnswer).toBe('Right');
+    expect(focusedAfterNext).toBe('What is 2+2?');
   });
 });

@@ -502,8 +502,8 @@ describe('LessonList as a chapter', () => {
     const takenView = [textAt(taken, '.lesson-list-branch-quiz'), textAt(taken, '.lesson-list-branch-status .quiz-status__latest')];
 
     expect([notTakenView, takenView]).toEqual([
-      ['Take the whole-branch quiz', false],
-      ['Retake the whole-branch quiz', 'Whole-branch quiz: 6/10 (60%) latest'],
+      ['Take the subject quiz', false],
+      ['Retake the subject quiz', 'Subject quiz: 6/10 (60%) latest'],
     ]);
   });
 
@@ -528,6 +528,26 @@ describe('LessonList as a chapter', () => {
 
     const primaryButtons = wrapper.findAll('.app-button--primary');
     expect(primaryButtons).toHaveLength(1);
+  });
+
+  // QUIZ-1403. Agents & Tool Use has a teal cover, and a subject with no drawing has a navy one.
+  it('opens with the cover of its subject', async () => {
+    const wrapper = await mountChapter();
+
+    const cover = wrapper.get('.lesson-list-cover svg');
+    const classes = cover.classes();
+    expect(classes).toContain('cover-teal');
+  });
+
+  it('draws no cover when the track names no branch', async () => {
+    mockFetchByPath({ '/api/track': { branches: [] } }, GROUPED);
+
+    const wrapper = await mountLessonList();
+
+    const heading = textAt(wrapper, 'h1');
+    const covers = wrapper.findAll('.lesson-list-cover');
+    expect(heading).toBe('Lessons');
+    expect(covers).toHaveLength(0);
   });
 
   it('keeps its topic sections and quizzes when the branch has no lessons', async () => {

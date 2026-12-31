@@ -131,17 +131,17 @@ const barsName = (lessons: { completed: boolean }[]) => {
     <!-- QUIZ-1126. An unknown area says so, as the chapter does. -->
     <section v-else-if="!branch || !measures" class="progress-empty">
       <p class="mb-4">No lessons yet</p>
-      <a href="/" class="text-sage underline">Go to the start</a>
+      <a href="/" class="text-accent underline">Go to the start</a>
     </section>
 
     <template v-else>
-      <a :href="chapterHref" class="progress-back text-sage underline inline-block text-(length:--type-sm) mb-2">Back to the lessons</a>
+      <a :href="chapterHref" class="progress-back text-accent underline inline-block text-(length:--type-sm) mb-2">Back to the lessons</a>
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ branch.label }}: your progress</h1>
 
       <!-- QUIZ-1138. The next activity leads the page. -->
-      <section v-if="nextUp" class="progress-next mb-4 p-4 rounded border-2 border-sage bg-surface flex flex-wrap items-center justify-between gap-3" aria-labelledby="progress-next-heading">
+      <section v-if="nextUp" class="progress-next mb-4 p-4 rounded border-2 border-accent bg-surface flex flex-wrap items-center justify-between gap-3" aria-labelledby="progress-next-heading">
         <div>
-          <h2 id="progress-next-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-sage-text">Next up</h2>
+          <h2 id="progress-next-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-accent-text">Next up</h2>
           <p class="progress-next__title font-semibold">{{ nextUp.title }}</p>
           <p class="progress-next__detail text-(length:--type-sm) text-text-secondary">
             <template v-if="nextUp.kind === 'lesson' && nextUp.topic">{{ sentenceCase(nextUp.topic) }}</template>
@@ -155,11 +155,11 @@ const barsName = (lessons: { completed: boolean }[]) => {
       <!-- QUIZ-1130. Where the progress is kept. No sync time: nothing records one. -->
       <p class="progress-saved text-(length:--type-sm) text-text-secondary mb-6">
         <template v-if="session.isAuthenticated.value">Saved to your account</template>
-        <template v-else>Saved on this device. <button type="button" class="progress-saved__login text-sage-text underline" @click="session.logIn()">Log in</button> to keep it on every device.</template>
+        <template v-else>Saved on this device. <button type="button" class="progress-saved__login text-accent-text underline" @click="session.logIn()">Log in</button> to keep it on every device.</template>
       </p>
 
       <!-- QUIZ-1122. Each measure apart, with a label that says what it counts. -->
-      <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">This branch</h2>
+      <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">This subject</h2>
       <dl class="progress-measures grid gap-3 mb-4">
         <div class="progress-measure">
           <dt>Lessons completed</dt>
@@ -178,7 +178,7 @@ const barsName = (lessons: { completed: boolean }[]) => {
           <dd class="progress-measure__value">{{ countText(measures.topicsComplete) }}</dd>
         </div>
         <div class="progress-measure">
-          <dt>Whole-branch quiz</dt>
+          <dt>Subject quiz</dt>
           <dd class="progress-measure__value">{{ measures.branchQuiz ? scoreText(measures.branchQuiz.latest) : 'Not attempted' }}</dd>
         </div>
       </dl>
@@ -187,12 +187,12 @@ const barsName = (lessons: { completed: boolean }[]) => {
       <details class="progress-formulas mb-8 text-(length:--type-sm)" open>
         <summary class="cursor-pointer font-semibold">How these numbers are calculated</summary>
         <ul class="mt-2 flex flex-col gap-1 list-disc pl-5">
-          <li><strong>Lessons completed</strong>: the lessons of this branch that you read to the last step.</li>
+          <li><strong>Lessons completed</strong>: the lessons of this subject that you read to the last step.</li>
           <li><strong>Topic quizzes taken</strong>: the topics whose quiz you finished at least once, at any score. A retake does not add one.</li>
           <li><strong>Average latest topic score</strong>: the mean of the latest score of each topic quiz you took. A topic you never quizzed is left out.</li>
           <li><strong>Topics complete</strong>: the topics with every lesson complete and a pass at 7 of 10 or better. The best score counts.</li>
-          <li><strong>Whole-branch quiz</strong>: your latest score on the quiz over the whole branch.</li>
-          <li><strong>Role counts</strong>: the same counts added up over every branch of the role. A branch is complete when every topic is complete and you took its whole-branch quiz.</li>
+          <li><strong>Subject quiz</strong>: your latest score on the quiz over the whole subject.</li>
+          <li><strong>Role counts</strong>: the same counts added up over every subject of the role. A subject is complete when every topic is complete and you took its subject quiz.</li>
           <li>A lesson never changes a score, and a quiz never marks a lesson complete.</li>
         </ul>
       </details>
@@ -260,9 +260,9 @@ const barsName = (lessons: { completed: boolean }[]) => {
         <div class="progress-measure"><dt>Lessons completed</dt><dd class="progress-measure__value">{{ countText(role.lessons) }}</dd></div>
         <div class="progress-measure"><dt>Topics complete</dt><dd class="progress-measure__value">{{ countText(role.topics) }}</dd></div>
         <div class="progress-measure"><dt>Quizzes taken</dt><dd class="progress-measure__value">{{ countText(role.quizzes) }}</dd></div>
-        <div class="progress-measure"><dt>Branches complete</dt><dd class="progress-measure__value">{{ countText(role.branches) }}</dd></div>
+        <div class="progress-measure"><dt>Subjects complete</dt><dd class="progress-measure__value">{{ countText(role.branches) }}</dd></div>
       </dl>
-      <a :href="trackHref" class="progress-track-link text-sage underline text-(length:--type-sm)">See the whole track</a>
+      <a :href="trackHref" class="progress-track-link text-accent underline text-(length:--type-sm)">See the whole track</a>
     </template>
   </div>
 </template>
@@ -330,7 +330,7 @@ const barsName = (lessons: { completed: boolean }[]) => {
 }
 
 .progress-topic__bar--done {
-  background-color: var(--color-sage);
+  background-color: var(--color-accent);
 }
 
 /* QUIZ-1139. On a phone each topic is a card, and each cell says what it is. */

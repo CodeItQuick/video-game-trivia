@@ -450,7 +450,7 @@ describe('LessonPage', () => {
     const backClasses = classesAt(wrapper, '.lesson-back');
     const backText = textAt(wrapper, '.lesson-back');
     expect(nextLessonLinks).toHaveLength(0);
-    expect(branchFinished).toBe('You finished the last lesson in this branch.');
+    expect(branchFinished).toBe('You finished the last lesson in this subject.');
     expect(backClasses).toContain('app-button--primary');
     expect(backText).toBe('Go to the track');
   });
@@ -463,7 +463,7 @@ describe('LessonPage', () => {
     const branchFinishedNotes = wrapper.findAll('.lesson-branch-finished');
     const backClasses = classesAt(wrapper, '.lesson-back');
     expect(branchFinishedNotes).toHaveLength(0);
-    expect(backClasses).toEqual(['lesson-back', 'text-sage', 'underline']);
+    expect(backClasses).toEqual(['lesson-back', 'text-accent', 'underline']);
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.
@@ -887,7 +887,7 @@ describe('LessonPage on a locked branch', () => {
     const wrapper = await mountLesson();
 
     const lockedText = wrapper.get('#lesson-locked p').text();
-    expect(lockedText).toBe('This branch needs a subscription. The first branch of each track is free.');
+    expect(lockedText).toBe('This subject needs a subscription. The first subject of each track is free.');
   });
 });
 

@@ -12,7 +12,7 @@ export const aiAssistedDeveloperQuizDefinition: QuizDefinition = {
   label: 'AI-Assisted Developer Test',
   description: 'Where you stand across the whole AI-assisted developer role, not one corner of it.',
   emoji: '🧭',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-10-31',
   questionerType: 'ai-assisted-developer',

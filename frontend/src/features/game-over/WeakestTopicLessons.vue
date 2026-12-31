@@ -54,7 +54,7 @@ onMounted(async () => {
 
 <template>
   <p v-if="topic" class="weakest-topic-lessons mt-6">
-    <a :href="`?lessons=${area}#${encodeURIComponent(topic)}`" class="text-sage underline font-semibold">
+    <a :href="`?lessons=${area}#${encodeURIComponent(topic)}`" class="text-accent underline font-semibold">
       Read the lessons for your weakest topic: {{ topic }}
     </a>
   </p>

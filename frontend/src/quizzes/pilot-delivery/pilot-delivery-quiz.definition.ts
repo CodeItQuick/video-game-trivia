@@ -7,7 +7,7 @@ export const pilotDeliveryQuizDefinition: QuizDefinition = {
   label: 'Pilots & Handover Quiz',
   description: 'Taking a customer pilot to production and handing it to the team that keeps it.',
   emoji: '🚀',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-12-19',
   questionerType: 'pilot-delivery',

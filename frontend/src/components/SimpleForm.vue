@@ -109,7 +109,7 @@ const getButtonAlignmentClass = () => {
             :value="formData[field.id]"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
+              'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40',
               'bg-surface text-text-primary border-border-control'
             ]"
             @input="handleFieldChange(field.id, ($event.target as HTMLInputElement).value)"
@@ -125,7 +125,7 @@ const getButtonAlignmentClass = () => {
             :value="formData[field.id]"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
+              'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40',
               'bg-surface text-text-primary border-border-control'
             ]"
             @input="handleFieldChange(field.id, ($event.target as HTMLTextAreaElement).value)"
@@ -139,7 +139,7 @@ const getButtonAlignmentClass = () => {
             :value="formData[field.id]"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
+              'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40',
               'bg-surface text-text-primary border-border-control'
             ]"
             @change="handleFieldChange(field.id, ($event.target as HTMLSelectElement).value)"
@@ -160,14 +160,14 @@ const getButtonAlignmentClass = () => {
         <button
           v-if="showCancelButton"
           type="button"
-          class="px-8 py-2.5 leading-5 text-text-primary transition-colors duration-200 bg-surface border border-border rounded-md hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+          class="px-8 py-2.5 leading-5 text-text-primary transition-colors duration-200 bg-surface border border-border rounded-md hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           @click="handleCancel"
         >
           {{ cancelButtonText }}
         </button>
         <button
           type="submit"
-          class="px-8 py-2.5 leading-5 text-white transition-colors duration-200 bg-sage rounded-md hover:bg-sage-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+          class="px-8 py-2.5 leading-5 text-white transition-colors duration-200 bg-accent rounded-md hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {{ submitButtonText }}
         </button>

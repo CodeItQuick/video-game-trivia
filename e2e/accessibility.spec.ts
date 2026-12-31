@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { openTrack, startBranch, playToGameOver, firstOption } from './support/candidate';
+import { openTrack, startBranch, playToGameOver, firstOption, nextButton } from './support/candidate';
 import { contrastRatio } from './support/styles';
 const { branchId, quiz } = trackBranches[0]!;
 
@@ -48,9 +48,10 @@ test('a failed end-turn does not raise a banner the player cannot act on', async
     await firstOption(page).click();
     await endTurnFailed;
 
-    // The answer landed and the next question loaded, so there is nothing for
-    // the player to retry. Previously this painted "Failed to advance turn".
-    await expect(firstOption(page)).toBeVisible();
+    // The answer landed and the quiz can go on, so there is nothing for the
+    // player to retry. Previously this painted "Failed to advance turn".
+    await nextButton(page).click();
+    await expect(page.getByText('Question 2 of')).toBeVisible();
     await expect(page.getByText('Failed to advance turn')).toHaveCount(0);
 });
 
@@ -109,10 +110,21 @@ test('landmark, skip link and nav semantics', async ({ page }) => {
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
 
+test('an answer option shows the focus ring of every other button', async ({ page }) => {
+    await startBranch(page, branchId);
+    // The browser draws the ring only after a key. A setup can hold a table that takes
+    // the focus first, so the test then moves the focus to the option itself.
+    await page.keyboard.press('Tab');
+    await firstOption(page).focus();
+    await expect(firstOption(page)).toHaveCSS('outline-width', '3px');
+    await expect(firstOption(page)).toHaveCSS('outline-color', 'rgb(52, 70, 143)');
+    await expect(firstOption(page)).toHaveCSS('outline-offset', '3px');
+});
+
 test('the answer options carry a 3:1 boundary', async ({ page }) => {
     await startBranch(page, branchId);
     // Target an answer option by its label. 'button:has(span)' matched the nav
-    // button, whose sage border reads 4.35 and passed for the wrong reason.
+    // button, whose accent border read 4.35 then and passed for the wrong reason.
     const option = firstOption(page);
     await expect(option).toBeVisible();
     const borderRatio = async () => {

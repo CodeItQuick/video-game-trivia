@@ -73,7 +73,7 @@ describe('ProgressPage', () => {
       ['Topic quizzes taken', '1/2'],
       ['Average latest topic score', '50%'],
       ['Topics complete', '0/2'],
-      ['Whole-branch quiz', 'Not attempted'],
+      ['Subject quiz', 'Not attempted'],
     ]);
   });
 

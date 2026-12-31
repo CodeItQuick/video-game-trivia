@@ -1,10 +1,17 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { afterAll, afterEach, describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
 import { startQuiz } from '../../src/start-quiz';
 import { signedOutToken } from '../fixtures/auth.json';
 import { noHistoryState } from '../fixtures/browser.json';
 import { startedSessionTwo, refusedStart } from '../fixtures/start-quiz.json';
+
+// The navbar reads this flag when its module loads, so it is off before the imports.
+vi.hoisted(() => vi.stubEnv('VITE_FORWARD_DEPLOYMENT_ENGINEER', ''));
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 // QUIZ-628. "Play again" starts through the same call a branch
 // does. Mocked here, so a test says what the server answered.
@@ -48,7 +55,7 @@ vi.mock('../../src/features/lessons/LessonList.vue', () => ({
 vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
-    props: ['sessionId', 'hostAddress', 'questionerType'],
+    props: ['sessionId', 'hostAddress', 'questionerType', 'topic'],
     emits: ['gameOver', 'quit'],
     template: '<div data-testid="game-play" />',
   },
@@ -452,6 +459,23 @@ describe('GamePage - a topic sitting', () => {
     expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
   });
 
+  // QUIZ-1400. The dashboard of a track also starts a quiz on one topic.
+  it('keeps the topic and the notice of a sitting from the track', async () => {
+    mockedStartQuiz.mockResolvedValue(startedSessionTwo);
+    const wrapper = mountMain();
+    await emitFrom(wrapper, 'RoleTrack', 'gameCreated', 'session-7', 'agentic-coding', 'You have seen these before.', 'Sandboxing');
+    await flushPromises();
+    const played = propertyOf(wrapper, 'GamePlay', 'topic');
+    const recycledNotice = wrapper.find('#recycled-notice span');
+    const noticeText = recycledNotice.text();
+    await emitFrom(wrapper, 'GamePlay', 'gameOver', 3500, 8);
+    await flushPromises();
+    await replay(wrapper);
+
+    expect([played, noticeText]).toEqual(['Sandboxing', 'You have seen these before.']);
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
+  });
+
   it('returns to the lessons after restart', async () => {
     const wrapper = mountMain('?lessons=agentic_coding');
     await playTopicToGameOver(wrapper);
@@ -578,13 +602,13 @@ describe('GamePage - navbar', () => {
     expect(activeItem).toBe('ai-assisted-developer');
   });
 
-  // QUIZ-892. Backend Developer is unlisted until its branches have lessons.
+  // QUIZ-892. Backend Developer is unlisted until its branches have lessons, and
+  // the feature flag of Forward Deployment Engineer is off.
   it('names every listed track and nothing else', () => {
     const wrapper = mountMain();
     const items = propertyOf(wrapper, 'Navbar', 'items');
     expect(items).toEqual([
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
-      { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer' },
     ]);
   });
 

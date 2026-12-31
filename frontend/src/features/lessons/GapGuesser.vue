@@ -60,7 +60,7 @@ const step = computed(() => {
   const finestDecimals = Math.max(lowDecimals, highDecimals);
   return 10 ** -finestDecimals;
 });
-// QUIZ-695. DM Sans as loaded has no tabular figures, so the guess gets a box as wide as its longest value.
+// QUIZ-695. The body font as used here has no tabular figures, so the guess gets a box as wide as its longest value.
 // A ch is the width of 0, the widest digit.
 const guessWidth = computed(() => {
   const minText = String(round.value.min);
@@ -158,7 +158,7 @@ const guessAgain = () => {
           ref="slider"
           v-model.number="guess"
           type="range"
-          class="gap-slider block w-full mt-2 accent-sage"
+          class="gap-slider block w-full mt-2 accent-accent"
           :min="round.min"
           :max="round.max"
           :step="step"
@@ -171,7 +171,7 @@ const guessAgain = () => {
       <button
         v-if="!locked"
         type="button"
-        class="gap-lock press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
+        class="gap-lock press-feedback px-6 py-2.5 rounded-md text-white bg-accent hover:bg-accent-hover"
         @click="lock"
       >
         Lock it in
@@ -182,7 +182,7 @@ const guessAgain = () => {
           <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-correct' : 'text-incorrect'">{{ resultText }}</p>
           <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
         </template>
-        <button ref="nextButton" type="button" class="gap-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button ref="nextButton" type="button" class="gap-next press-feedback px-6 py-2.5 rounded-md text-white bg-accent hover:bg-accent-hover" @click="next">
           {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>

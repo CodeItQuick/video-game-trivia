@@ -76,7 +76,7 @@ const reset = async () => {
           </select>
         </label>
         <label class="flex items-center gap-2 min-h-11">
-          <input id="reviews-off" type="checkbox" :checked="settings.reviewsOff" class="size-5 accent-sage" @change="emit('save', { reviewsOff: ($event.target as HTMLInputElement).checked })">
+          <input id="reviews-off" type="checkbox" :checked="settings.reviewsOff" class="size-5 accent-accent" @change="emit('save', { reviewsOff: ($event.target as HTMLInputElement).checked })">
           Do not suggest reviews
         </label>
       </fieldset>

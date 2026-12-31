@@ -22,19 +22,17 @@ test('the track draws every branch of the role, each startable', async ({ page }
     await expect(page.locator('#branch-databases a.branch__link')).toHaveCount(1);
 });
 
-test('a branch is startable from its lessons and the track shows it rated', async ({ page }) => {
-    await openTrack(page);
-    await expect(page.locator('#branch-concurrency .branch__branch-quiz-start')).toHaveText('Take the whole-branch quiz');
+test('a branch is startable from its lessons, which then show its quiz as taken', async ({ page }) => {
+    await page.goto('/?lessons=concurrency&track=backend-developer');
+    await expect(page.locator('.lesson-list-branch-quiz')).toHaveText('Take the subject quiz');
 
     await startBranch(page, 'concurrency');
     await playToGameOver(page, concurrency);
     await page.getByRole('button', { name: 'Back to the track' }).click();
 
     // QUIZ-889. The sitting started on the branch's lessons, so it returns
-    // there. QUIZ-1118: the chapter and the card now show the whole-branch quiz.
-    await expect(page.locator('.lesson-list-branch-quiz')).toHaveText('Retake the whole-branch quiz');
-    await page.locator('.lesson-back').click();
-    await expect(page.locator('#branch-concurrency .branch__branch-quiz-start')).toHaveText('Retake the whole-branch quiz');
+    // there. QUIZ-1118: the chapter shows whether the whole-branch quiz was taken.
+    await expect(page.locator('.lesson-list-branch-quiz')).toHaveText('Retake the subject quiz');
 });
 
 test('a track link opens the track directly', async ({ page }) => {
@@ -55,8 +53,8 @@ test('the navbar does not name the unlisted track', async ({ page }) => {
 
     await expect(page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' })).toHaveCount(1);
     await expect(page.locator('nav').getByRole('button', { name: 'Backend Developer' })).toHaveCount(0);
-    // QUIZ-993. Forward Deployment Engineer is listed.
-    await expect(page.locator('nav').getByRole('button', { name: 'Forward Deployment Engineer' })).toHaveCount(1);
+    // Its feature flag is off (playwright.config.ts).
+    await expect(page.locator('nav').getByRole('button', { name: 'Forward Deployment Engineer' })).toHaveCount(0);
 });
 
 // QUIZ-889. The chapter starts a quiz on one topic, through the same start as a branch.

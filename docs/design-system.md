@@ -6,7 +6,7 @@ the extensions that E49 in `docs/backlog/lesson-system-and-ui.md` plans.
 
 The source of truth for every value is `frontend/src/style.css`. Its `@theme`
 block registers each token as a CSS variable and as a Tailwind utility, so
-`bg-sage` and `var(--color-sage)` hold one value.
+`bg-accent` and `var(--color-accent)` hold one value.
 
 ## Audit
 
@@ -71,38 +71,39 @@ names that meaning.
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--color-bg` | `#F5F4F1` | The page background |
-| `--color-surface` | `#FFFFFF` | Cards and raised controls |
-| `--color-border` | `#E0DDD8` | Structural borders, which can be faint |
-| `--color-border-control` | `#918675` | The border of a control. It measures 3.25:1 on `--color-bg`. |
-| `--color-sage` | `#4A7C6B` | The one primary action on a page, as a fill with white text |
-| `--color-sage-hover` | `#3A6357` | Hover on sage, and sage-colored text. Plain sage text measures 4.35:1 on the page (QUIZ-632). |
+| `--color-bg` | `#FFFFFF` | The page background |
+| `--color-surface` | `#F3F4F8` | Panels, cards and raised controls. It stands out by its ground, with no shadow. |
+| `--color-border` | `#D5D8E3` | Structural borders, which can be faint |
+| `--color-border-control` | `#7C8296` | The border of a control. It measures 3.82:1 on `--color-bg`. |
+| `--color-accent` | `#171B2E` | The one primary action on a page, as a fill with white text |
+| `--color-accent-hover` | `#34468F` | Hover on accent, and the focus ring. 8.68:1 on `--color-bg`, 7.90:1 on `--color-surface`. |
 | `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
-| `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
-| `--color-sage-text` | `#3A6357` | Sage-colored text. The same value as `--color-sage-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
-| `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
-| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
-| `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
-| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.32:1 and 6.95:1. |
-| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 6.55:1 and 7.20:1. |
-| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.02:1 and 5.52:1. |
-| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.14:1 and 6.76:1. |
-| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.08:1 and 5.59:1. |
+| `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. 5.52:1 on `--color-bg`. |
+| `--color-accent-text` | `#34468F` | Accent-colored text. The same value as `--color-accent-hover`. 8.68:1 on `--color-bg`, 7.90:1 on `--color-surface`. |
+| `--color-rose-text` | `#A2554B` | Rose-colored text. 5.33:1 and 4.85:1. |
+| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 6.38:1 and 5.81:1. |
+| `--color-incorrect` | `#A4402F` | A wrong answer. 6.26:1 and 5.70:1. |
+| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.95:1 and 6.33:1. |
+| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 7.20:1 and 6.55:1. |
+| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.52:1 and 5.03:1. |
+| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.76:1 and 6.15:1. |
+| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.59:1 and 5.09:1. |
 | `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
-| `--color-text-primary` | `#1E2328` | Body text and headings |
-| `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
+| `--color-text-primary` | `#171B2E` | Body text and headings |
+| `--color-text-secondary` | `#565C72` | Supporting text. 6.63:1 on `--color-bg`, 6.03:1 on `--color-surface`. |
+| `--color-cover-*` | 10 values | The subject covers only. Navy, teal and wine have a ground, a `-mid` and a `-light` step, and all share `--color-cover-highlight`. |
 | `--color-error-*` | 5 values | The error banner only |
 
-**Accent rule.** A page has one full-sage element at rest. The role test
-button has it until the player has a rung. After that, the "Next step" branch
-has it, and the role test changes to an outline (QUIZ-656).
+**Accent rule.** A page has one full-accent element at rest. On the
+track page it is the button of the open subject, and the role test is always an
+outline (QUIZ-1396).
 
 ### Type
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--font-heading` | Libre Baskerville | Page and card titles |
-| `--font-body` | DM Sans | Everything else |
+| `--font-heading` | Schibsted Grotesk | Page and card titles |
+| `--font-body` | Schibsted Grotesk | Everything else |
 
 The size tokens are named `--type-*`, not `--text-*`. Tailwind's `text-xl`
 reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
@@ -116,7 +117,9 @@ reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
 | `--type-base` | `1rem` | Body text and card titles |
 | `--type-lg` | `1.25rem` | A section heading, or a large button |
 | `--type-xl` | `1.75rem` | A page heading on the lesson pages, or the track title on a phone |
-| `--type-2xl` | `2.5rem` | The track title, and the track score |
+| `--type-2xl` | `2.5rem` | The title of a chapter page, and the track score |
+| `--type-display` | `clamp(2.25rem, 4.6vw, 3.5rem)` | The title of the track page only |
+| `--type-question` | `clamp(1.6875rem, 2.8vw, 2.125rem)` | The question of a quiz or a practice |
 
 A size between two steps takes the nearest step. A tie moves away from
 `--type-base`. Thus 0.8rem takes `--type-xs`, and 1.5rem takes `--type-xl`.
@@ -138,8 +141,9 @@ The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
 | Token | Value | Use it for |
 |---|---|---|
 | `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
-| `--corner-md` | `8px` | A button, or the error banner |
-| `--corner-lg` | `12px` | A card, or a large button |
+| `--corner-md` | `8px` | The error banner |
+| `--corner-lg` | `14px` | A card, an answer option, or a cover |
+| `--corner-xl` | `20px` | A large panel, such as the cover beside a question |
 | `--corner-full` | `9999px` | A pill, or a bar with round ends |
 
 A nested corner is the outer corner less the padding. It is never more than
@@ -150,7 +154,7 @@ the outer corner. The error banner shows the rule: the dismiss button takes
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--shadow-card` | `0 1px 3px rgba(0, 0, 0, 0.06)` | A raised card |
+| `--shadow-card` | `none` | A card. The Catalogue design has no shadows (E108). |
 
 `style.css` stops all animation under `prefers-reduced-motion`, with one
 exception: the question cross-fade, which changes only opacity.
@@ -169,9 +173,9 @@ Every variant has these states:
 
 | State | Visual |
 |---|---|
-| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on sage. |
+| Focus | 3 px `--color-accent-hover` outline, 3 px offset. It measures 8.68:1 on `--color-bg` and 7.90:1 on `--color-surface`. `.text-link` and the error banner use the same ring. |
 | Disabled | 0.7 opacity, default cursor |
-| Touch screen | A 44 px minimum height |
+| Touch screen | A 44 px minimum height or more |
 
 The track page, the topic picker toggle and the step buttons of the lesson
 pages use it (QUIZ-719). The buttons of the error banner keep the error
@@ -179,51 +183,79 @@ banner pattern.
 
 ### Primary button
 
-A sage fill with white text, 600 weight, and a 44 px minimum height. Use it
-once a page, for the action that the page exists for.
+An accent fill with white text, a full pill, 600 weight, and a 50 px minimum
+height. Its padding is 10 px by 26 px. Use it once a page, for the action that the page exists for.
 
 | State | Visual |
 |---|---|
-| Default | `--color-sage` fill |
-| Hover | `--color-sage-hover` fill |
+| Default | `--color-accent` fill |
+| Hover | `--color-accent-hover` fill |
 
-Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
+Examples: `.featured__go` in `FeaturedSubject.vue`, `.lesson-step-next` in
 `LessonPage.vue`.
 
 ### Secondary button
 
-A `--color-surface` fill, a 1 px `--color-border-control` border, primary
-text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
-start button keeps the faint `--color-border`, and it fills with sage on
-hover, so the card under the pointer shows its action (QUIZ-120). Examples:
-`.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
+No fill, a 1.5 px `--color-accent` border, a full pill, primary text, and a 48 px
+minimum height. Its padding is 10 px by 20 px. Hover fills it with
+`--color-surface`. Examples: `#start-role-test` in `RoleTrack.vue`,
 `.lesson-step-back` in `LessonPage.vue`.
 
 ### Text button
 
 Underlined text with no fill, for an optional action. It takes the weight and
 the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
-screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
-in `RoleTrack.vue`.
+screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.featured__quiz`
+in `FeaturedSubject.vue`.
+
+### Header
+
+`TheNavbar.vue` has a `--color-bg` ground, a thin line below and a 1208 px
+maximum width. The site name is at the left and links to `/`. The links are at
+the right, 28 px apart and 44 px high, and take a row of their own on a phone. A
+2 px underline marks the open page. The focus ring has no offset, so the edge of a
+phone does not cut it.
+
+### Answer options
+
+`ButtonGroup.vue` draws one left-aligned column, 720 px wide at most, with a 10 px
+gap. An option is at least 60 px high, with `--corner-lg`, 10 px by 22 px padding
+and 500 weight. Its focus ring is the ring of `AppButton.vue`. The question above is the
+`h1` of the screen and takes `--type-question`, and its setup is
+`--color-text-secondary` at 1.1875rem.
+
+### Reply to an answer
+
+`GamePlay.vue` and `PracticePage.vue` put it in place of the question: a verdict in words,
+which takes the focus, then `QuestionReview` with `why-after-answers`, then one filled button.
+An error of that button shows beside it, because the top of the page can be off screen.
+
+### Cover panel
+
+`CoverPanel.vue` takes a `subject`, a `title` and an optional `eyebrow`, and a slot.
+It stands beside a question and beside the results, 340 px wide from 1024 px. Below
+that it lies on top, without its drawing. The quiz puts its progress in the slot: a
+4 px bar of `--cover-highlight` on `--cover-mid`.
+
+### Track page
+
+`FeaturedSubject.vue` shows one subject open on `--color-surface` with
+`--corner-xl`, and holds the one filled button of the page. Its name and its topics end with
+a "›", because a phone has no hover to show that they are links. `SubjectCard.vue` is
+one link to the page of its subject: a cover with `--corner-lg`, the name, the status in words, and a 4 px bar
+in the color of the cover.
+`shelves.ts` names the shelves, four cards a row from 768 px and two below.
+`subjectStatus` and `topicNote` in `progress.ts` give the words of each status.
+
+The page is 1208 px at most with 24 px at each side. `GamePage.vue` gives the
+sides, so a page adds none of its own.
 
 ### Chip
 
-A small label with a 1 px border. It states a fact in words, and its color only
-reinforces the word (QUIZ-152).
-
-| Variant | Visual | Meaning |
-|---|---|---|
-| Default | `--color-border` border, secondary text | A neutral fact, for example "No bank yet" |
-| Rated | `--color-border-control` border, primary text, 600 weight | A rung the player reached |
-| Complete | Sage border and text | A finished branch |
-| Next | Sage-hover border and text | The next step on the track |
-
-A branch that the player has not sat shows no chip. Twelve "Not started" chips
-repeated one fact (E47).
-
-Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip has a sage
-fill, and a chip with too few questions has a line through it, with its reason
-in visible text (QUIZ-631).
+A small label with a 1 px border that states a fact in words. The track has one,
+"Subscribers only". Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip
+has an accent fill, and a chip with too few questions has a line through it, with
+its reason in visible text (QUIZ-631).
 
 ### Error banner
 
@@ -231,10 +263,18 @@ The classes `.error-banner` and `.error-dismiss` in `style.css`, used on
 every screen. The dismiss button takes `--corner-sm` inside the banner's
 `--corner-md`, so the two curves stay concentric. Give the banner `role="alert"`.
 
+### Subject cover
+
+`SubjectCover.vue` draws the cover of one subject from `subject-covers.ts`. A
+subject with no drawing gets the plain cover. The classes `.cover-navy`,
+`.cover-teal` and `.cover-wine` in `style.css` set `--cover-base`, `--cover-mid`,
+`--cover-light` and `--cover-highlight`, so a card or a panel can use the colors of
+its cover. A cover is always `aria-hidden`: the name beside it says the same.
+
 ### Status in words
 
-A lesson card shows "✓ Completed" or "Started" (QUIZ-658, QUIZ-660). A branch
-card shows "✓ Complete" and "Next step". Never show a state by color only.
+A lesson card shows "✓ Completed" or "Started" (QUIZ-658, QUIZ-660). A subject
+card shows "Complete, 29 lessons", and the open subject shows "Next step". Never show a state by color only.
 
 ## Rules for a new component
 

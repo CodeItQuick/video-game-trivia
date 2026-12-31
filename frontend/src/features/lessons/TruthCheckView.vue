@@ -13,11 +13,11 @@ const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const VERDICTS: Verdict[] = ['True', 'False', 'Partly'];
 const STAMP: Record<Verdict, string> = {
-  True: 'border-sage text-sage-text',
+  True: 'border-accent text-accent-text',
   False: 'border-rose text-rose-text',
   Partly: 'border-amber text-amber',
 };
-const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose', Partly: 'border-amber' };
+const RULE: Record<Verdict, string> = { True: 'border-accent', False: 'border-rose', Partly: 'border-amber' };
 
 const list = useTemplateRef<HTMLElement>('list');
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.

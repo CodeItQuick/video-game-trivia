@@ -7,7 +7,7 @@ export const solutionScopingQuizDefinition: QuizDefinition = {
   label: 'Solution Scoping Quiz',
   description: 'Turning an estimate into a scope, a price and a build-or-buy choice that holds.',
   emoji: '📏',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-12-19',
   questionerType: 'solution-scoping',

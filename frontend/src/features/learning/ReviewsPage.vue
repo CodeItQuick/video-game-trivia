@@ -86,7 +86,7 @@ const placeOf = (row: { branch: string; topic: string | null }) => (row.topic ? 
     </section>
 
     <template v-else-if="retention">
-      <section v-if="retention.unfinished" class="reviews-unfinished mb-6 p-4 rounded-lg border-2 border-sage bg-surface flex flex-wrap items-center justify-between gap-3">
+      <section v-if="retention.unfinished" class="reviews-unfinished mb-6 p-4 rounded-lg border-2 border-accent bg-surface flex flex-wrap items-center justify-between gap-3">
         <p>You have a review with {{ countOf(retention.unfinished.left, 'question') }} left of {{ retention.unfinished.total }}.</p>
         <AppButton :href="practiceHref(retention.unfinished.id, track)">Continue</AppButton>
       </section>
