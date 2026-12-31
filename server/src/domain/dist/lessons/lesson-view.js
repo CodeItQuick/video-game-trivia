@@ -54,6 +54,7 @@ function buildLessonView(lesson, citations, tracks) {
     });
     const questionCount = citedStems.length;
     let branchId;
+    let branchLabel;
     let trackId;
     for (const track of tracks) {
         const branch = track.branches.find(b => {
@@ -62,11 +63,12 @@ function buildLessonView(lesson, citations, tracks) {
         });
         if (branch) {
             branchId = branch.id;
+            branchLabel = branch.label;
             trackId = track.id;
             break;
         }
     }
-    return { ...lesson, claims, questionCount, branchId, trackId };
+    return { ...lesson, claims, questionCount, branchId, branchLabel, trackId };
 }
 /**
 The lessons of one area in reading order, each with its group. QUIZ-657: the

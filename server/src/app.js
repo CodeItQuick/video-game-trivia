@@ -1109,7 +1109,7 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     const completedAt = completionTimes[lesson.id] ?? absent;
     // QUIZ-1186. Where a link with no step opens. A completed lesson opens at its start.
     const step = completedAt ? absent : openedSteps[lesson.id] ?? absent;
-    const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt, step };
+    const lessonPage = { ...view, branchId: view.branchId ?? absent, branchLabel: view.branchLabel ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt, step };
     reply.send(lessonPage);
 })
 const MAX_STEP = 100;

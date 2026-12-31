@@ -16,6 +16,7 @@ const MAX_HEADLINE_WORDS = 10;
 const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
+const MAX_BELIEF_WORDS = 12;
 
 /**
 The games a writer picks for a lesson. QUIZ-607.
@@ -67,7 +68,7 @@ The pages a lesson has. Its `order` names each of them once. A finding can carry
 export function stepKeysOf(lesson: Lesson): StepKey[] {
     const hasMythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
-        'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
+        Boolean(lesson.bet) && 'bet', 'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
         'findings', Boolean(lesson.detective) && 'detective',
         Boolean(lesson.myth) && !hasMythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
@@ -150,6 +151,7 @@ export function lessonProblems(
         const paragraphs = paragraphProblems(lesson);
         const applySteps = applyStepProblems(lesson);
         const findings = findingProblems(lesson);
+        const bet = betProblems(lesson);
         const earlierLessons = lessons.slice(0, index);
         const repeatedClaims = repeatedClaimProblems(lesson, earlierLessons, byId);
         problems.push(
@@ -168,6 +170,7 @@ export function lessonProblems(
             ...paragraphs,
             ...applySteps,
             ...findings,
+            ...bet,
             ...repeatedClaims,
         );
     }
@@ -478,6 +481,15 @@ function findingProblems(lesson: Lesson): string[] {
         problems.push(message);
     }
     return problems;
+}
+
+/**
+A belief that somebody could say out loud. QUIZ-1407.
+*/
+function betProblems(lesson: Lesson): string[] {
+    if (!lesson.bet) {return [];}
+    const words = wordCount([lesson.bet.belief]);
+    return words > MAX_BELIEF_WORDS ? [`${lesson.id}: belief has ${words} words, over ${MAX_BELIEF_WORDS}`] : [];
 }
 
 /**

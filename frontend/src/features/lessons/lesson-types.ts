@@ -86,7 +86,10 @@ export type Finding = {
   aside?: { heading: string; text: string };
 };
 
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+// The belief that opens a lesson. QUIZ-1407.
+export type Bet = { saidIn: string; belief: string };
+
+export type StepKey = 'bet' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
   /**
@@ -101,6 +104,7 @@ export type LessonView = {
   area: string;
   title: string;
   claimIds: string[];
+  bet?: Bet;
   headings: { idea: string; show: string; apply: string; close: string };
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
@@ -125,5 +129,7 @@ export type LessonView = {
   // The lesson after this one in the reading order, or null for the last. QUIZ-657.
   nextLesson: { id: string; title: string } | null;
   branchId: string | null;
+  // The name of the subject. Null when no track has the area. QUIZ-1407.
+  branchLabel: string | null;
   trackId: string | null;
 };

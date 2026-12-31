@@ -89,15 +89,21 @@ export type Finding = {
 };
 
 /**
+The belief that opens a lesson. The player bets on it before any page answers it. QUIZ-1407.
+*/
+export type Bet = { saidIn: string; belief: string };
+
+/**
 The key of a lesson page. `findings` stands for one page for each finding. QUIZ-725, QUIZ-726.
 */
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+export type StepKey = 'bet' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type Lesson = {
     id: string;
     area: string;
     title: string;
     claimIds: string[];
+    bet?: Bet;
     /**
     The heading of each section, in page order. The myth heading sits on `myth`, so a myth always has one. QUIZ-550.
     */

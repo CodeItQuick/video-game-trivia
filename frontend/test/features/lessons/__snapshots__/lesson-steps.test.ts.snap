@@ -3714,6 +3714,7 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "sources",
   ],
   "what-temperature-changes": [
+    "bet",
     "idea",
     "gapGuesser",
     "findings:0",

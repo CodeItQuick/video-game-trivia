@@ -9,6 +9,7 @@ exports.whatTemperatureChanges = {
     area: 'llm_fundamentals',
     title: 'What temperature changes',
     claimIds: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41', 'llm_fundamentals-61'],
+    bet: { saidIn: 'Said in a code review', belief: 'Turn the temperature down and it gets smarter.' },
     headings: {
         idea: 'One dial, several effects',
         show: 'What moved with the temperature',
@@ -109,7 +110,7 @@ exports.whatTemperatureChanges = {
         notCovered: 'This lesson does not cover why output still varies at temperature 0.',
         seeLessonId: 'temperature-zero-still-varies',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.temperatureZeroStillVaries = {
     id: 'temperature-zero-still-varies',

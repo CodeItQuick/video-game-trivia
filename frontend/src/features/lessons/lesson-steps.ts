@@ -1,8 +1,10 @@
 import type { LessonView, StepKey } from './lesson-types';
+import { forgetBets } from './play/lesson-bet';
 
 export type LessonStep = { key: string; title: string };
 
 const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => string> = {
+  bet: lesson => lesson.bet?.belief ?? '',
   idea: lesson => lesson.headings.idea,
   game: lesson => lesson.game?.heading ?? '',
   show: lesson => lesson.headings.show,
@@ -41,9 +43,10 @@ const STEP_PREFIX = 'quiz.lessonStep.';
 const storageKey = (lessonId: string) => `${STEP_PREFIX}${lessonId}`;
 
 /**
-QUIZ-1193. A reset starts every lesson at step 1 here too.
+QUIZ-1193. A reset starts every lesson at step 1 here too, with no bet. QUIZ-1407.
 */
 export function forgetSteps(): void {
+  forgetBets();
   try {
     const keys = Object.keys(localStorage).filter(key => key.startsWith(STEP_PREFIX));
     for (const key of keys) {localStorage.removeItem(key);}

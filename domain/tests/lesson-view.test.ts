@@ -60,6 +60,13 @@ describe('buildLessonView branch', () => {
         expect({ questionCount: view.questionCount, branchId: view.branchId, trackId: view.trackId })
             .toEqual({ questionCount: 1, branchId: 'agentic-coding', trackId: 'ai-assisted-developer' });
     });
+
+    // QUIZ-1407. The head of a lesson with a bet names its subject.
+    it('names the subject of the tool selection lesson', () => {
+        const { branchLabel } = buildLessonView(toolSelection, citationsByStem, roleTracks);
+
+        expect(branchLabel).toBe('Agents & Tool Use');
+    });
 });
 
 describe('lessonSummaries', () => {

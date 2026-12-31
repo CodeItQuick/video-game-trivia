@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, provide, reactive, ref, watch } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import AppButton from '../../components/AppButton.vue';
 import GraphicView from './graphics/GraphicView.vue';
@@ -10,6 +10,11 @@ import ShipItGame from './ShipItGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
+import BeliefStrip from './play/BeliefStrip.vue';
+import BetScreen from './play/BetScreen.vue';
+import { rememberBet, rememberedBet } from './play/lesson-bet';
+import { LESSON_NAVIGATION } from './play/lesson-navigation';
+import { PLAY_STEPS } from './play/play-steps';
 import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
 import { lessonLinkFromLocation, withTrack } from '../../lesson-link';
@@ -221,6 +226,13 @@ const onGameStep = computed(() => {
   const isGameStep = GAME_STEPS.has(key);
   return isGameStep;
 });
+// QUIZ-1407. Such a step fills a panel with a head of its own in place of the page.
+const onPlayStep = computed(() => {
+  const key = stepKey.value ?? '';
+  const isPlayStep = PLAY_STEPS.has(key);
+  return isPlayStep;
+});
+const showsStrip = computed(() => Boolean(lesson.value?.bet) && !onPlayStep.value && stepKey.value !== 'sources');
 // QUIZ-672. Undefined on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});
 const gameFinished = computed(() => {
@@ -255,17 +267,28 @@ const showStep = async (step: number) => {
   // Focus also scrolls the heading into view, as a page load would.
   pageTop.value?.focus();
 };
-const goToStep = (event: MouseEvent, index: number) => {
-  const isPrimaryButton = event.button === 0;
-  const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-  if (!isPrimaryButton || isModifiedClick) {return;}
-  event.preventDefault();
+const openStep = (index: number) => {
   const href = stepHref(index);
   globalThis.history.pushState(absent, '', href);
   const stepNumber = index + 1;
   void showStep(stepNumber);
   const isLastStep = stepIndex.value === steps.value.length - 1;
   void recordProgress(isLastStep);
+};
+const goToStep = (event: MouseEvent, index: number) => {
+  const isPrimaryButton = event.button === 0;
+  const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  if (!isPrimaryButton || isModifiedClick) {return;}
+  event.preventDefault();
+  openStep(index);
+};
+provide(LESSON_NAVIGATION, { stepHref, goToStep });
+// QUIZ-1407. Read back from the browser, so the strip shows only a bet that a reload keeps too.
+const bet = ref(rememberedBet(lessonId));
+const lockBet = (index: number) => {
+  rememberBet(lessonId, index);
+  bet.value = rememberedBet(lessonId);
+  openStep(stepIndex.value + 1);
 };
 const onPopState = () => {
   const link = lessonLinkFromLocation(globalThis.location.search);
@@ -294,7 +317,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <article class="lesson-page max-w-3xl mx-auto">
+  <article class="lesson-page mx-auto" :class="onPlayStep ? 'lesson-page--play max-w-302' : 'max-w-3xl'">
     <!-- QUIZ-709. Bars in the places of the lines that replace them, so the page does not jump. -->
     <div v-if="loading" class="lesson-loading motion-safe:animate-pulse" role="status">
       <span class="sr-only">Loading the lesson…</span>
@@ -340,19 +363,22 @@ onUnmounted(() => {
 
     <template v-else>
       <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
-      <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-accent underline mb-2">All lessons</a>
+      <a v-if="!onPlayStep" :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-accent underline mb-2">All lessons</a>
       <!-- QUIZ-682. The step heading is the main heading. The lesson title and the
            counter sit above it, small, and the counter is not styled as a content label. -->
-      <p class="lesson-title font-semibold">{{ lesson.title }}</p>
-      <p ref="pageTop" tabindex="-1" class="lesson-step-count text-(length:--type-sm) text-text-secondary tabular-nums mb-2 focus:outline-none">
+      <p v-if="!onPlayStep" class="lesson-title font-semibold">{{ lesson.title }}</p>
+      <p ref="pageTop" tabindex="-1" class="lesson-step-count" :class="onPlayStep ? 'sr-only' : 'text-(length:--type-sm) text-text-secondary tabular-nums mb-2 focus:outline-none'">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
+      <BetScreen v-if="lesson.bet && mounted('bet')" v-show="isVisible('bet')" :lesson="lesson" :bet="lesson.bet" :kept="bet" @locked="lockBet" />
+
       <!-- QUIZ-1133. A second read is safe, and the page says so on its first step. -->
-      <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary mb-2">
+      <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary" :class="onPlayStep ? 'lesson-completed-note--under mt-4' : 'mb-2'">
         You completed this lesson on {{ dateText(lesson.completedAt) }}. Reading it again does not change your progress.
       </p>
+      <BeliefStrip v-if="showsStrip && lesson.bet" :belief="lesson.bet.belief" :bet="bet" class="my-4" />
       <!-- A game draws its own heading, so a game step has none here. QUIZ-694: the heading font, which loads at 700. -->
-      <h1 v-if="!onGameStep" class="lesson-step-heading font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ steps[stepIndex]?.title }}</h1>
+      <h1 v-if="!onGameStep && !onPlayStep" class="lesson-step-heading font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ steps[stepIndex]?.title }}</h1>
 
       <section v-if="mounted('idea')" v-show="isVisible('idea')" class="lesson-idea mb-6">
         <p>{{ lesson.idea }}</p>
@@ -477,7 +503,7 @@ onUnmounted(() => {
       </div>
 
       <!-- QUIZ-706. Named, so it differs from the site navigation. -->
-      <nav class="lesson-steps flex justify-between gap-3 mt-8" aria-label="Lesson steps">
+      <nav v-if="!onPlayStep" class="lesson-steps flex justify-between gap-3 mt-8" aria-label="Lesson steps">
         <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back whitespace-nowrap" @click="goToStep($event, stepIndex - 1)">← Back</AppButton>
         <span v-else />
         <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next" @click="goToStep($event, stepIndex + 1)">Next →</AppButton>
@@ -493,7 +519,7 @@ onUnmounted(() => {
 /* QUIZ-693. The page stays 768 px wide for the games, but its prose keeps to
    about 70 characters a line. :deep() reaches the paragraphs a game draws.
    In em, not ch: a zero is wider than most letters, so 62ch holds many more characters. */
-.lesson-page :deep(:is(p, li)) {
+.lesson-page:not(.lesson-page--play) :deep(:is(p, li)) {
   max-width: 34em;
 }
 
@@ -517,7 +543,7 @@ onUnmounted(() => {
 }
 
 @media (max-width: 1023px) {
-  .lesson-page {
+  .lesson-page:not(.lesson-page--play) {
     padding-bottom: 88px;
   }
 

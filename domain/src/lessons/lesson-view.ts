@@ -18,6 +18,7 @@ export type LessonView = Lesson & {
     claims: LessonClaim[];
     questionCount: number;
     branchId?: string;
+    branchLabel?: string;
     trackId?: string;
 };
 
@@ -63,6 +64,7 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     const questionCount = citedStems.length;
 
     let branchId: string | undefined;
+    let branchLabel: string | undefined;
     let trackId: string | undefined;
     for (const track of tracks) {
         const branch = track.branches.find(b => {
@@ -71,12 +73,13 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
         });
         if (branch) {
             branchId = branch.id;
+            branchLabel = branch.label;
             trackId = track.id;
             break;
         }
     }
 
-    return { ...lesson, claims, questionCount, branchId, trackId };
+    return { ...lesson, claims, questionCount, branchId, branchLabel, trackId };
 }
 
 /**

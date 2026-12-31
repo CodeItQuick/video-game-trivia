@@ -61,6 +61,7 @@ const LESSON = {
   claims: [toolSelectionClaim('strong')],
   questionCount: 1,
   branchId: 'agentic-coding',
+  branchLabel: 'Agents & Tool Use',
   trackId: 'ai-assisted-developer',
   ...lastLesson,
 };
@@ -970,5 +971,63 @@ describe('LessonPage for a logged-in player', () => {
 
     const lessonRequest = vi.mocked(fetch).mock.calls[0]?.[1];
     expect(lessonRequest).toEqual({ headers: { Authorization: 'Bearer a-token' } });
+  });
+});
+
+// QUIZ-1407. A lesson that opens on a belief.
+const BET_LESSON = {
+  ...LESSON,
+  bet: { saidIn: 'Said at lunch', belief: 'More tools make it better.' },
+  order: ['bet', 'idea', 'show', 'findings', 'apply', 'close', 'sources'],
+};
+
+describe('a lesson with a bet', () => {
+  it('opens on the belief, in a panel with no step buttons', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson();
+
+    expect(textAt(wrapper, 'h1')).toBe('“More tools make it better.”');
+    expect(textAt(wrapper, '.lesson-list-link')).toBe('Agents & Tool Use');
+    expect(wrapper.find('nav[aria-label="Lesson steps"]').exists()).toBe(false);
+  });
+
+  it('locks in a bet only after an answer is picked', async () => {
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    const lock = wrapper.get<HTMLButtonElement>('.bet__lock');
+    expect(lock.element.disabled).toBe(true);
+
+    await wrapper.findAll('.bet__radio')[0]!.setValue();
+
+    expect(lock.element.disabled).toBe(false);
+  });
+
+  it('shows the bet on the next page', async () => {
+    mockFetchJson(BET_LESSON);
+    const wrapper = await mountLesson();
+    await wrapper.findAll('.bet__radio')[4]!.setValue();
+
+    await wrapper.get('.bet__lock').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.belief-strip__bet')).toBe('You bet: Certain');
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 2 of 8');
+  });
+
+  it('shows only the belief when this browser kept no bet', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(textAt(wrapper, '.belief-strip')).toBe('“More tools make it better.”');
+  });
+
+  it('leaves the belief off the sources', async () => {
+    mockFetchJson(BET_LESSON);
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.find('.belief-strip').exists()).toBe(false);
   });
 });

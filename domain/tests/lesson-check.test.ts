@@ -58,6 +58,28 @@ describe('lessonProblems', () => {
         expect(problems).toEqual([]);
     });
 
+    // QUIZ-1407. A lesson that opens on a belief to bet on.
+    const withBet: Lesson = { ...valid, bet: { saidIn: 'Said at lunch', belief: 'It always works.' }, order: ['bet', ...valid.order] };
+
+    it('accepts a lesson with a bet', () => {
+        const problems = lessonProblems([withBet], citations);
+        expect(problems).toEqual([]);
+    });
+
+    it('reports an order that leaves out the bet', () => {
+        const problems = lessonProblems([{ ...withBet, order: valid.order }], citations);
+        expect(problems)
+            .toEqual(['valid: order leaves out bet']);
+    });
+
+    it('reports a belief of 13 words', () => {
+        const belief = 'One two three four five six seven eight nine ten eleven twelve thirteen.';
+
+        const problems = lessonProblems([{ ...withBet, bet: { saidIn: 'Said at lunch', belief } }], citations);
+        expect(problems)
+            .toEqual(['valid: belief has 13 words, over 12']);
+    });
+
     it('reports an unknown claim', () => {
         const problems = lessonProblems([{ ...valid, claimIds: [...valid.claimIds, 'zz-9'] }], citations);
         expect(problems)
