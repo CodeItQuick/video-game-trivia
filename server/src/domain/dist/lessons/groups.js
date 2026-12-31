@@ -10,6 +10,7 @@ const vibe_coding_categories_js_1 = require("../vibe-coding-questions/vibe-codin
 const agent_specs_categories_js_1 = require("../agent-specs-questions/agent-specs-categories.js");
 const llm_apis_categories_js_1 = require("../llm-apis-questions/llm-apis-categories.js");
 const ai_workflow_categories_js_1 = require("../ai-workflow-questions/ai-workflow-categories.js");
+const ai_security_categories_js_1 = require("../ai-security-questions/ai-security-categories.js");
 const ai_code_review_categories_js_1 = require("../ai-code-review-questions/ai-code-review-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -31,6 +32,8 @@ const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
 const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
 const reviewGroup = (title, lessonIds) => ({ title, lessonIds });
 const [generatedCodeDefects, verificationTests, humanReview, trustAcceptance, aiReviewers, pullRequestOutcomes] = ai_code_review_categories_js_1.AI_CODE_REVIEW_CATEGORIES;
+const securityGroup = (title, lessonIds) => ({ title, lessonIds });
+const [, injectionDefenses] = ai_security_categories_js_1.AI_SECURITY_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -472,5 +475,8 @@ exports.lessonGroups = {
             'reverts-and-follow-up-fixes',
             'the-cost-after-merge',
         ]),
+    ],
+    ai_security: [
+        securityGroup(injectionDefenses, ['orders-hidden-in-an-email']),
     ],
 };

@@ -61,6 +61,10 @@ const junior_js_14 = __importDefault(require("../systems-integration-questions/j
 const mid_js_14 = __importDefault(require("../systems-integration-questions/mid.js"));
 const senior_js_14 = __importDefault(require("../systems-integration-questions/senior.js"));
 const staff_js_14 = __importDefault(require("../systems-integration-questions/staff.js"));
+const junior_js_15 = __importDefault(require("../ai-security-questions/junior.js"));
+const mid_js_15 = __importDefault(require("../ai-security-questions/mid.js"));
+const senior_js_15 = __importDefault(require("../ai-security-questions/senior.js"));
+const staff_js_15 = __importDefault(require("../ai-security-questions/staff.js"));
 const BOSS_QUESTIONS = 5;
 const PROVE_QUESTIONS = 3;
 /**
@@ -81,6 +85,7 @@ exports.lessonBanks = {
     pilot_delivery: [...junior_js_12.default, ...mid_js_12.default, ...senior_js_12.default, ...staff_js_12.default],
     solution_scoping: [...junior_js_13.default, ...mid_js_13.default, ...senior_js_13.default, ...staff_js_13.default],
     systems_integration: [...junior_js_14.default, ...mid_js_14.default, ...senior_js_14.default, ...staff_js_14.default],
+    ai_security: [...junior_js_15.default, ...mid_js_15.default, ...senior_js_15.default, ...staff_js_15.default],
 };
 /**
 Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
