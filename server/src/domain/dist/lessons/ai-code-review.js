@@ -2169,8 +2169,44 @@ exports.settingUpTheReviewer = {
 exports.startingFromAnAiReview = {
     id: 'starting-from-an-ai-review',
     area: 'ai_code_review',
-    title: 'Starting from an AI review',
+    title: 'Where a review makes you look',
     claimIds: ['ai_code_review-15', 'ai_code_review-61', 'ai_code_review-27', 'ai_code_review-45'],
+    // QUIZ-1417. The lesson that the player plays. The pages that `order` leaves out stay here until QUIZ-1419.
+    bet: { saidIn: 'Said before a merge', belief: 'I checked every line the AI flagged. We\'re good to merge.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'When 29 professional developers started from an AI\'s review, they found more small problems, no more serious ones, and saved no time.',
+        claimId: 'ai_code_review-15',
+        note: 'The file is made up. The study used a 2024 AI reviewer.',
+    },
+    decide: {
+        who: 'Tom',
+        ask: 'The AI left six comments on Ana\'s payment change, and I\'ve fixed all six. Can I merge it?',
+        job: {
+            title: 'Ten payment changes',
+            unit: 'merged clean',
+            before: { label: 'Only the flags fixed', good: 6 },
+            after: { label: 'The whole change read too', good: 9 },
+        },
+        options: [
+            {
+                text: 'Yes. Every comment is fixed.',
+                reply: 'I merged it. Two customers were charged twice last night, and none of the six comments was about that line.',
+            },
+            {
+                text: 'Not yet. Read the whole change yourself first.',
+                reply: 'Found one. If the page reloads, it charges the card again. That line wasn\'t on the list.',
+                right: true,
+            },
+            {
+                text: 'Run the AI reviewer once more.',
+                reply: 'Four new comments, all about names. Nobody has read the payment line yet.',
+            },
+        ],
+        walkedIn: 'I checked everything it flagged, so it\'s fine.',
+        leaving: 'Its list shows you where the AI looked. Read the rest yourself.',
+    },
+    prove: ['ai_code_review-15'],
     headings: {
         idea: 'Does the AI Review Save You a Read?',
         show: 'What an AI Review Changed',
@@ -2241,7 +2277,6 @@ exports.startingFromAnAiReview = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team adds an AI reviewer that posts before any person reads the pull request. Your plan is to have reviewers start from its review, and to show its suggested fixes to the reviewers. You will report its resolved comments as proof of faster reviews. What do you do?',
-        hook: true,
         options: [
             {
                 text: 'Have reviewers start from the AI review, so that they find the serious issues sooner.',
@@ -2268,7 +2303,7 @@ exports.startingFromAnAiReview = {
         notCovered: 'This lesson does not settle whether an AI reviewer shortens review in general, because the studies point both ways, and it does not cover AI reviewers that read the whole repository or the vulnerability outcome of a review.',
         seeLessonId: 'models-judging-code',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz851Lessons = [exports.whenASuggestionGetsUsed, exports.settingUpTheReviewer, exports.startingFromAnAiReview];
 // ---- QUIZ-852: lessons 25 to 27, AI Reviewers. ----
