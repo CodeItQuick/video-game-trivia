@@ -20,14 +20,15 @@ test('secondary text clears 4.5:1 on the page background', async ({ page }) => {
     await expect.poll(() => ratioOn('.track-subtitle')).toBeGreaterThanOrEqual(4.5);
 });
 
+// An h1 that shows during the load would let a page pass before its content came.
 const pagesToRead = [
-    { name: 'the track page', address: '/?track=ai-assisted-developer', ready: 'main h1' },
+    { name: 'the track page', address: '/?track=ai-assisted-developer', ready: '.shelf' },
     { name: 'the chapter page', address: '/?lessons=llm_fundamentals&track=ai-assisted-developer', ready: 'main h1' },
     // "Lesson not found" has an h1 too, so the lesson waits for its step count.
     { name: 'the lesson page', address: '/?lesson=what-temperature-changes&track=ai-assisted-developer', ready: '.lesson-step-count' },
     { name: 'the progress page', address: '/?progress=llm_fundamentals&track=ai-assisted-developer', ready: 'main h1' },
-    { name: 'the mistakes page', address: '/?mistakes', ready: 'main h1' },
-    { name: 'the reviews page', address: '/?reviews&track=ai-assisted-developer', ready: 'main h1' },
+    { name: 'the mistakes page', address: '/?mistakes', ready: '.mistakes-empty' },
+    { name: 'the reviews page', address: '/?reviews&track=ai-assisted-developer', ready: '.reviews-empty' },
     { name: 'the "Track not found" page', address: '/?track=astronaut', ready: 'main h1' },
 ];
 
