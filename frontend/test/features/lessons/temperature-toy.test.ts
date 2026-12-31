@@ -1,0 +1,214 @@
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+import TemperatureToy from '../../../src/features/lessons/play/toys/TemperatureToy.vue';
+import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import { lastLesson } from '../../fixtures/api.json';
+
+enableAutoUnmount(afterEach);
+
+// A draw of 0.3 is blue at every temperature.
+beforeEach(() => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.3);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const LESSON: PlayedLessonView = {
+  id: 'what-temperature-changes',
+  area: 'llm_fundamentals',
+  title: 'What temperature changes',
+  claimIds: ['llm_fundamentals-06'],
+  bet: { saidIn: 'Said at lunch', belief: 'Colder is smarter.' },
+  play: { toy: 'temperature', study: 'Nine models did not change.', claimId: 'llm_fundamentals-06', note: 'Only the study is real.' },
+  decide: {
+    who: 'Sam',
+    ask: 'Do I turn it down?',
+    job: { title: 'The job', unit: 'jobs ran', before: { label: 'Before', good: 4 }, after: { label: 'After', good: 9 } },
+    options: [],
+    walkedIn: 'Low is smart.',
+    leaving: 'Low is steady.',
+  },
+  headings: { idea: 'I', show: 'S', apply: 'A', close: 'C' },
+  idea: 'An idea.',
+  show: { illustrative: true, alt: 'A table.', graphic: { kind: 'table', columns: ['a'], rows: [['b']] } },
+  findings: [],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+  claims: [],
+  questionCount: 1,
+  branchId: 'llm-fundamentals',
+  branchLabel: 'How LLMs Work',
+  trackId: 'ai-assisted-developer',
+  ...lastLesson,
+};
+
+type Wrapper = ReturnType<typeof mount>;
+
+const mountToy = () => mount(TemperatureToy, { props: { lesson: LESSON, bet: 4 }, attachTo: document.body });
+
+const runAt = async (wrapper: Wrapper, temperature: number) => {
+  await wrapper.get('input[type="range"]').setValue(temperature);
+  await wrapper.get('.toy-run').trigger('click');
+};
+
+const clickAt = async (wrapper: Wrapper, selector: string) => {
+  await wrapper.get(selector).trigger('click');
+  await flushPromises();
+};
+
+// QUIZ-1408.
+describe('TemperatureToy before the belief breaks', () => {
+  it('gives an order and no verdict before the first run', () => {
+    const wrapper = mountToy();
+
+    expect(textAt(wrapper, 'h1')).toBe('Go on. Make it smarter.');
+    expect(textAt(wrapper, '.toy-sentence')).toBe('The sky is …');
+    expect(textAt(wrapper, '.belief-strip__bet')).toBe('You bet: Certain');
+    expect(wrapper.text()).not.toContain('False.');
+    expect(wrapper.find('table').exists()).toBe(false);
+    expect(wrapper.find('.toy-next').exists()).toBe(false);
+  });
+
+  it('moves the chances with the slider, before any run', async () => {
+    const wrapper = mountToy();
+    expect(textsAt(wrapper, '.toy-bar__percent')).toEqual(['6%', '15%', '52%', '13%', '7%', '4%', '2%']);
+
+    await wrapper.get('input[type="range"]').setValue(1.4);
+
+    const label = wrapper.get('[role="img"]').attributes('aria-label');
+    expect(label).toBe('The chance of each next word at 1.4: full 10%, clear 17%, blue 31%, grey 15%, dark 12%, falling 9%, soup 7%');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('1.4');
+  });
+
+  it('shows the 20 words, the row and the hint after one run', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.3).mockReturnValueOnce(0);
+    const wrapper = mountToy();
+
+    await clickAt(wrapper, '.toy-run');
+
+    expect(wrapper.findAll('.toy-word')).toHaveLength(20);
+    expect(textAt(wrapper, '.toy-sentence')).toBe('The sky is blue');
+    expect(textsAt(wrapper, 'tbody th, tbody td')).toEqual(['0.7', '19 of 20', '15 of 20']);
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try a setting far from 0.7.');
+    expect(wrapper.text()).not.toContain('False.');
+  });
+
+  it('names the last run in the hint, and sorts the rows by temperature', async () => {
+    const wrapper = mountToy();
+    await runAt(wrapper, 0.7);
+
+    await runAt(wrapper, 0.5);
+
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try a setting far from 0.5.');
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['0.5', '0.7']);
+  });
+});
+
+describe('TemperatureToy once the belief is broken', () => {
+  it.each([0.1, 1.4])('shows the verdict, the study and the way on after 0.7 and %d', async far => {
+    const wrapper = mountToy();
+    await runAt(wrapper, 0.7);
+
+    await runAt(wrapper, far);
+
+    expect(textAt(wrapper, 'h1')).toBe("You can make it steady. You can't make it smart.");
+    expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
+    expect(textAt(wrapper, '.toy-verdict__study')).toBe('Nine models did not change.');
+    expect(textAt(wrapper, '.toy-note')).toBe('Only the study is real.');
+    expect(wrapper.find('.toy-hint').exists()).toBe(false);
+    expect(wrapper.find('.toy-skip').exists()).toBe(false);
+  });
+
+  it('shows the same end after the answer is asked for, and moves the focus to it', async () => {
+    const wrapper = mountToy();
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
+    expect(textAt(wrapper, '.toy-verdict__study')).toBe('Nine models did not change.');
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['0.1', '0.7', '1.4']);
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('1.4');
+    expect(focused()).toBe('toy-headline');
+  });
+
+  it('stays at the end when the last four runs are close together', async () => {
+    const wrapper = mountToy();
+    await clickAt(wrapper, '.toy-skip');
+
+    await runAt(wrapper, 0.5);
+    await runAt(wrapper, 0.6);
+    await runAt(wrapper, 0.7);
+    await runAt(wrapper, 0.8);
+
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['0.5', '0.6', '0.7', '0.8']);
+    expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
+  });
+
+  it('keeps one filled button, which asks for the next step', async () => {
+    const wrapper = mountToy();
+    expect(classesAt(wrapper, '.toy-run')).not.toContain('panel-button--outlined');
+    await clickAt(wrapper, '.toy-skip');
+
+    await clickAt(wrapper, '.toy-next');
+
+    expect(classesAt(wrapper, '.toy-run')).toContain('panel-button--outlined');
+    expect(textAt(wrapper, '.toy-next')).toBe('Use it on a real job');
+    expect(wrapper.emitted('next')).toEqual([[]]);
+  });
+});
+
+// On a phone the results stand below the screen. The jsdom of the tests has no scrollIntoView.
+describe('TemperatureToy on a small screen', () => {
+  const scrolledTo = vi.fn<(className: string) => void>();
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) {
+      scrolledTo(this.className);
+    };
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    scrolledTo.mockReset();
+  });
+
+  it('brings in the hint, then the verdict, and leaves the player alone after that', async () => {
+    const wrapper = mountToy();
+
+    await runAt(wrapper, 0.7);
+    await runAt(wrapper, 1.4);
+    await runAt(wrapper, 0.1);
+    await flushPromises();
+
+    expect(scrolledTo.mock.calls).toEqual([['toy-hint'], ['toy-verdict']]);
+  });
+});
+
+describe('TemperatureToy for a screen reader', () => {
+  it('says the result of each run, and the verdict once', async () => {
+    const wrapper = mountToy();
+    expect(textAt(wrapper, '[role="status"]')).toBe('');
+    await runAt(wrapper, 0.7);
+    expect(textAt(wrapper, '[role="status"]')).toBe('At 0.7 it said “blue” 20 times out of 20, and got 15 exam answers right.');
+
+    await runAt(wrapper, 1.4);
+    const breakingRun = textAt(wrapper, '[role="status"]');
+    await runAt(wrapper, 1);
+    const laterRun = textAt(wrapper, '[role="status"]');
+
+    expect(breakingRun).toBe("At 1.4 it said “blue” 20 times out of 20, and got 14 exam answers right. You can make it steady. You can't make it smart.");
+    expect(laterRun).toBe('At 1.0 it said “blue” 20 times out of 20, and got 15 exam answers right.');
+  });
+
+  it('says one time for a single blue word', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0).mockReturnValueOnce(0.3);
+    const wrapper = mountToy();
+
+    await clickAt(wrapper, '.toy-run');
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('At 0.7 it said “blue” 1 time out of 20, and got 15 exam answers right.');
+  });
+});
