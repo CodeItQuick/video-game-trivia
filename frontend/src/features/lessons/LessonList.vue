@@ -309,7 +309,7 @@ const startTopicQuiz = async (topic: string | null) => {
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
             <div>
-              <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
+              <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold scroll-mt-48 sm:scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
               <!-- QUIZ-1134. The topic's state in an icon and a word. -->
               <TopicStatus v-if="section.topic" class="lesson-group-state" :state="topicState(section.topic)" />
               <!-- QUIZ-1115. The scores of a taken topic quiz. The button says whether it was taken. -->

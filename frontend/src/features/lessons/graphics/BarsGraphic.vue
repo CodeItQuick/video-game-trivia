@@ -15,9 +15,9 @@ const failed = ref(false);
 
 const styles = getComputedStyle(document.documentElement);
 const config = computed(() => {
-  const sageValue = styles.getPropertyValue('--color-accent');
+  const accentValue = styles.getPropertyValue('--color-accent');
   const textValue = styles.getPropertyValue('--color-text-secondary');
-  const bar = sageValue.trim();
+  const bar = accentValue.trim();
   const text = textValue.trim();
   const chartConfig = barChartConfig(properties.graphic, { bar, text });
   return chartConfig;

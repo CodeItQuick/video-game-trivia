@@ -65,7 +65,7 @@ onMounted(fetchLeadershipStyle);
         <span
           v-for="letter in letters"
           :key="letter"
-          class="px-3 py-1 text-sm rounded-full bg-amber/10 text-amber border border-amber/30"
+          class="px-3 py-1 text-sm rounded-full bg-bg text-amber border border-amber/30"
         >
           {{ letterLabel(letter) }}
         </span>

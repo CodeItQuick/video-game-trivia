@@ -61,7 +61,9 @@ const isNamedAbove = computed(() => {
 });
 const continueWith = computed(() => {
   const next = learning.value?.continueWith;
-  return next && next.id !== activity.value?.id ? next : undefined;
+  // The panel above already offers a lesson that is not begun.
+  const isInPanel = (next?.step ?? 1) === 1 && next?.lessonId === properties.namedLessonId;
+  return next && next.id !== activity.value?.id && !isInPanel ? next : undefined;
 });
 
 const MODES: Partial<Record<Activity['kind'], PracticeMode>> = { review: 'review', practice: 'practice', mixed: 'mixed' };
@@ -137,7 +139,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
       <span>Your next step did not load. The subjects below still work.</span>
       <button type="button" class="error-dismiss" @click="load">Try again</button>
     </div>
-    <p v-else-if="!learning" class="learning-loading text-text-secondary text-center" role="status">Finding your next step…</p>
+    <p v-else-if="!learning" class="learning-loading text-text-secondary" role="status">Finding your next step…</p>
 
     <template v-else>
       <div class="learning-next p-5 rounded-lg border border-border bg-surface">

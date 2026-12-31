@@ -52,7 +52,7 @@ const family = computed(() => {
   color: var(--cover-light);
 }
 
-/* A title of two lines and the progress of a quiz stay within 170px on a phone. */
+/* A title of three lines and the progress of a quiz stay within 170px on a phone. */
 .cover-panel__text {
   padding: 16px 20px;
 }
@@ -60,7 +60,7 @@ const family = computed(() => {
 .cover-panel__title {
   margin-bottom: 8px;
   font-family: var(--font-heading);
-  font-size: 1.875rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -80,6 +80,10 @@ const family = computed(() => {
 
   .cover-panel__text {
     padding: 32px;
+  }
+
+  .cover-panel__title {
+    font-size: 1.875rem;
   }
 
   .cover-panel__drawing {

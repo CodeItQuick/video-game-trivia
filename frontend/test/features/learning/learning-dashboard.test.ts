@@ -108,6 +108,13 @@ describe('LearningDashboard', () => {
     expect(lines).toHaveLength(0);
   });
 
+  it('leaves out a lesson that the panel above already offers', async () => {
+    const wrapper = await mountDashboard({ activities: [REVIEW], continueWith: { ...LESSON, step: 1 } });
+
+    const lines = wrapper.findAll('.learning-continue');
+    expect(lines).toHaveLength(0);
+  });
+
   it('links each number to its activity', async () => {
     const reviews = { due: 12, overdue: 3, nextReviewAt: absent, reviewedToday: 2, minutes: 12 };
     const wrapper = await mountDashboard({ openMistakes: 5, reviews, settings: { ...LEARNING.settings, dailyTarget: 10 } });

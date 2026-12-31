@@ -14,8 +14,8 @@ const cover = computed(() => coverFor(subject));
 <template>
   <svg class="subject-cover" :class="`cover-${cover.family}`" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path
-      v-for="shape in cover.shapes"
-      :key="shape.path"
+      v-for="(shape, index) in cover.shapes"
+      :key="index"
       :d="shape.path"
       :fill="shape.lineWidth ? 'none' : `var(--cover-${shape.tone})`"
       :stroke="shape.lineWidth ? `var(--cover-${shape.tone})` : undefined"
