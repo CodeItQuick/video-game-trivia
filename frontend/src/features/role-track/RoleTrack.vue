@@ -90,8 +90,9 @@
             v-for="branch in shelf.branches"
             :key="branch.id"
             :branch="branch"
-            :track-id="properties.trackId"
             :is-next-step="branch.id === nextStepId"
+            :is-open="branch.id === openId"
+            @open="openSubject(branch.id)"
           />
         </ul>
       </section>
@@ -129,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import AppButton from '../../components/AppButton.vue';
@@ -282,8 +283,8 @@ const DASHBOARD_QUIZ = 'dashboard';
 /**
 QUIZ-656. The first built branch, in the track's order, that is not complete.
 Undefined until the player has a rung or a completed lesson anywhere, because
-before that nothing is next. QUIZ-1141: a completed lesson starts the track too, so a reader who has
-not quizzed yet sees the next lesson.
+before that nothing is next. QUIZ-1141: a completed lesson starts the track too,
+so a reader who has not quizzed yet sees the next lesson.
 */
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
@@ -294,13 +295,31 @@ const nextStepId = computed<string | undefined>(() => {
 });
 
 /**
-QUIZ-1396. The subject that the panel shows. A new player, and one who finished
-every subject, has no next step, so they see the first one with a quiz.
+QUIZ-1398. The subject that the player opened from its card, if any.
+*/
+const openId = ref<string>();
+
+/**
+QUIZ-1396. The subject that the panel shows: the open one, then the next step. A
+new player, and one who finished every subject, has no next step, so they see the
+first one with a quiz.
 */
 const featured = computed(() => {
   const branches = track.value?.branches ?? [];
-  return branches.find(branch => branch.id === nextStepId.value) ?? branches.find(branch => branch.built);
+  const withId = (id?: string) => branches.find(branch => branch.id === id);
+  return withId(openId.value) ?? withId(nextStepId.value) ?? branches.find(branch => branch.built);
 });
+
+/**
+QUIZ-1398. Shows a subject in the panel, and takes the player there. jsdom has no
+scrollIntoView.
+*/
+const openSubject = async (id: string) => {
+  openId.value = id;
+  await nextTick();
+  document.querySelector('#featured')?.scrollIntoView?.();
+  document.querySelector<HTMLElement>('#featured-heading')?.focus({ preventScroll: true });
+};
 
 const shelves = computed(() => (track.value ? shelvesOf(track.value.id, track.value.branches) : []));
 

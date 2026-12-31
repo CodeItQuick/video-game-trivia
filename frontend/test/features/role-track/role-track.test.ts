@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { enableAutoUnmount, mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
@@ -81,8 +81,8 @@ enableAutoUnmount(afterEach);
 afterEach(() => vi.unstubAllGlobals());
 
 /**
-QUIZ-1397. Each card is one link to the lessons of its subject. The panel, which
-has its own spec, says the rest.
+QUIZ-1397, QUIZ-1398. Each card is one link, which opens its subject in the panel.
+The panel has its own spec.
 */
 const lessonEntry = (id: string, isCompleted: boolean) => ({ id, title: `Lesson ${id}`, completed: isCompleted });
 const summary = (correct: number) => summaryOf([attemptAt(correct)]);
@@ -109,10 +109,10 @@ describe('RoleTrack branch card', () => {
     nextLesson: { id: 'b', title: 'Lesson b', topic: 'Chain of Thought' },
   };
 
-  it('links the heading of the card to the lessons of its branch', async () => {
+  it('links the open subject to the lessons of its branch', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLink = wrapper.find('.featured__chapter');
     const promptingLinkAttribute = promptingLink.attributes('href');
     expect(promptingLinkAttribute).toBe('?lessons=prompting');
   });
@@ -121,7 +121,7 @@ describe('RoleTrack branch card', () => {
     const agenticCoding = branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding');
     const wrapper = await mountWith(agenticCoding);
 
-    const agenticCodingLink = wrapper.find('#branch-agentic-coding a.branch__link');
+    const agenticCodingLink = wrapper.find('.featured__chapter');
     const agenticCodingLinkAttribute = agenticCodingLink.attributes('href');
     expect(agenticCodingLinkAttribute).toBe('?lessons=agentic_coding');
   });
@@ -132,7 +132,7 @@ describe('RoleTrack branch card', () => {
     const wrapper = mount(RoleTrack, { props: { hostAddress: HOST, trackId: 'forward-deployment-engineer' } });
     await flushPromises();
 
-    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLink = wrapper.find('.featured__chapter');
     const promptingLinkAttribute = promptingLink.attributes('href');
     expect(promptingLinkAttribute).toBe('?lessons=prompting&track=forward-deployment-engineer');
   });
@@ -508,6 +508,64 @@ describe('RoleTrack and its open subject', () => {
 
     const created = wrapper.emitted('gameCreated');
     expect(created).toEqual([['sitting-4', 'developer', undefined, undefined]]);
+  });
+});
+
+// QUIZ-1398.
+describe('RoleTrack when a player opens a subject from its card', () => {
+  const PROMPTING = branch('prompting', 'Prompting', 'prompting');
+  const VIBE_CODING = branch('vibe-coding', 'Vibe Coding', 'vibe-coding');
+
+  // jsdom has no scrollIntoView, so this block adds one. The focus needs a page.
+  const scrollIntoView = vi.fn();
+  beforeEach(() => {
+    scrollIntoView.mockClear();
+    Element.prototype.scrollIntoView = scrollIntoView;
+  });
+  afterEach(() => {
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
+
+  const mountOnPage = async () => {
+    mockFetchJson({ ...TRACK, branches: [PROMPTING, VIBE_CODING] });
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST }, attachTo: document.body });
+    await flushPromises();
+    return wrapper;
+  };
+
+  const openVibeCoding = async () => {
+    const wrapper = await mountOnPage();
+    await wrapper.get('#branch-vibe-coding .branch__link').trigger('click');
+    await flushPromises();
+    return wrapper;
+  };
+
+  it('marks no card before the first click', async () => {
+    const wrapper = await mountOnPage();
+
+    const name = textAt(wrapper, '#featured h2');
+    const openCards = wrapper.findAll('[aria-current]');
+    expect(name).toBe('Prompting');
+    expect(openCards).toHaveLength(0);
+  });
+
+  it('shows the subject in the panel, and marks its card alone', async () => {
+    const wrapper = await openVibeCoding();
+
+    const name = textAt(wrapper, '#featured h2');
+    const openCards = textsAt(wrapper, '[aria-current="true"] h3');
+    expect(name).toBe('Vibe Coding');
+    expect(openCards).toEqual(['Vibe Coding']);
+  });
+
+  it('scrolls to the panel, and moves the focus to its heading', async () => {
+    await openVibeCoding();
+
+    const scrolledTo = scrollIntoView.mock.contexts.map(element => (element as Element).id);
+    const focusedElement = document.activeElement;
+    const focusedId = focusedElement?.id;
+    expect(scrolledTo).toEqual(['featured']);
+    expect(focusedId).toBe('featured-heading');
   });
 });
 

@@ -47,6 +47,7 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
       </p>
       <h2
         id="featured-heading"
+        tabindex="-1"
         class="featured__title"
       >
         <a
@@ -139,6 +140,8 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-bottom: 32px;
+  /* The sticky header does not cover the panel when a card opens it. */
+  scroll-margin-top: 96px;
   overflow: hidden;
   background-color: var(--color-surface);
   border-radius: var(--corner-xl);
@@ -182,6 +185,7 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
   text-decoration: underline;
 }
 
+.featured__title:focus-visible,
 .featured__chapter:focus-visible,
 .featured__topic:focus-visible {
   outline: 3px solid var(--color-accent-hover);
