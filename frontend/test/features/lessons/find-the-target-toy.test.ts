@@ -45,7 +45,6 @@ type Toy = ReturnType<typeof mountToy>;
 
 const mountToy = () => mount(FindTheTargetToy, { props: { lesson: LESSON }, attachTo: document.body });
 
-
 const fired = async () => {
   const toy = mountToy();
   await press(toy, '.target__fire');
@@ -124,6 +123,24 @@ describe('the marker', () => {
     expect(markerAt(toy)).toEqual({ cx: '380', cy: '620' });
     expect(textAt(toy, '[role="status"]')).toBe('Your bullseye is 8 steps left and 19 steps down from the group.');
     expect(isShowDisabled(toy)).toBe(false);
+  });
+
+  it('takes the focus back when the player clicks on the field', async () => {
+    const toy = await fired();
+    toy.get<HTMLElement>('.target__handle').element.blur();
+
+    await clickGroup(toy);
+
+    expect(focused()).toBe('target__handle');
+  });
+
+  it.each(['altKey', 'ctrlKey', 'metaKey'])('leaves an arrow with %s to the browser', async modifier => {
+    const toy = await fired();
+
+    await toy.get('.target__handle').trigger('keydown', { key: 'ArrowLeft', [modifier]: true });
+
+    expect(markerAt(toy)).toEqual({ cx: '380', cy: '640' });
+    expect(isShowDisabled(toy)).toBe(true);
   });
 
   it('does not count another key as a guess', async () => {

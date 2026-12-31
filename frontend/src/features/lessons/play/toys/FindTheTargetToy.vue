@@ -53,9 +53,13 @@ const place = (event: MouseEvent) => {
     x: ((event.clientX - left) / width) * FIELD.width,
     y: ((event.clientY - top) / height) * FIELD.height,
   });
+  // The press on the field took the focus away, and the arrow keys need it on the marker.
+  marker.value?.focus({ preventScroll: true });
 };
 
 const move = (event: KeyboardEvent) => {
+  // Alt and an arrow is a shortcut of the browser.
+  if (event.altKey || event.ctrlKey || event.metaKey) {return;}
   const moved = movedBy(event.key, guess.value);
   if (!moved) {return;}
   // The arrow keys scroll the page too.
