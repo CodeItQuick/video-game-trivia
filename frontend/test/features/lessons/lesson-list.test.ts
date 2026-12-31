@@ -295,6 +295,18 @@ describe('LessonList', () => {
     expect(rows)
       .toEqual([['How an agent chooses a tool', '4 min'], ['Another lesson', '5 min']]);
   });
+
+  // QUIZ-1411. The other row opens with ordinary text, which the row does not show.
+  it('shows the belief under the title of a lesson with a bet, and no text under another', async () => {
+    const [toolLesson, otherLesson] = ungroupedLessons;
+    const betLesson = { ...toolLesson, opening: '“Turn the temperature down and it gets smarter.”' };
+    mockFetchJson({ ...LISTING, lessons: [betLesson, otherLesson] });
+
+    const wrapper = await mountLessonList();
+
+    const beliefs = textsAt(wrapper, '.lesson-row-belief');
+    expect(beliefs).toEqual(['“Turn the temperature down and it gets smarter.”']);
+  });
 });
 
 // The start request a click sent, if any.
