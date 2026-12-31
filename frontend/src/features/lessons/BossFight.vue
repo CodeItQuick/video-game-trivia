@@ -10,7 +10,8 @@ const { absent } = absentValues;
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
-const properties = defineProps<{ questions: BossQuestion[] }>();
+// QUIZ-1410. `belief` is what the player walked in with. The line above the bar names it, and a clean sweep says that it is gone.
+const properties = defineProps<{ questions: BossQuestion[]; belief?: string }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
@@ -44,6 +45,7 @@ watch(fighting, active => {
 }, { immediate: true });
 // Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
 const bossLeft = computed(() => properties.questions.length - hits.value);
+const victoryText = computed(() => (properties.belief ? `“${properties.belief}” is gone.` : 'Boss defeated.'));
 const resultText = computed(() => {
   const answer = `The answer is “${question.value?.options[question.value.answer]}”.`;
   return picked.value === question.value?.answer ? `Right. ${answer} The boss takes a hit.` : `Wrong. ${answer} You lose a heart.`;
@@ -87,6 +89,7 @@ const optionClass = (option: number) => {
 <template>
   <div ref="fight" class="boss-fight rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="boss-announcement sr-only" role="status">{{ announcement }}</p>
+    <p v-if="belief" class="boss-belief mb-3">The belief to beat: <strong class="font-semibold">“{{ belief }}”</strong></p>
     <div class="flex items-center gap-3 mb-4">
       <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
       <span class="boss-hearts text-text-primary text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
@@ -128,7 +131,7 @@ const optionClass = (option: number) => {
     </div>
 
     <div v-else-if="won" key="won" class="boss-won" tabindex="-1">
-      <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
+      <p class="font-semibold text-lg">{{ bossLeft === 0 ? victoryText : 'You survived.' }}</p>
       <p>
         Score: {{ hits }} of {{ questions.length }}, with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
         <template v-if="bossLeft > 0">The boss has {{ bossLeft }} {{ bossLeft === 1 ? 'hit' : 'hits' }} left.</template>

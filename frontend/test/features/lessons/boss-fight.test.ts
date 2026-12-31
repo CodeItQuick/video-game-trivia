@@ -154,6 +154,25 @@ describe('BossFight', () => {
     expect(retryButtons).toHaveLength(0);
   });
 
+  // QUIZ-1410.
+  it('names the belief to beat, and says that it is gone after a clean sweep', async () => {
+    const wrapper = mount(BossFight, { props: { questions: ONE_QUESTION, belief: 'Low means smarter.' } });
+    const beliefLine = textAt(wrapper, '.boss-belief');
+    expect(beliefLine).toBe('The belief to beat: “Low means smarter.”');
+
+    await answerAndGoOn(wrapper, 1);
+
+    const victory = textAt(wrapper, '.boss-won p');
+    expect(victory).toBe('“Low means smarter.” is gone.');
+  });
+
+  it('names no belief for a lesson without one', () => {
+    const wrapper = mountFight();
+
+    const beliefLines = wrapper.findAll('.boss-belief');
+    expect(beliefLines).toHaveLength(0);
+  });
+
   it('says the reader survived, with the hits the boss has left, after a miss', async () => {
     const wrapper = mountFight();
 

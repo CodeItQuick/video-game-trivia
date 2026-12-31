@@ -462,7 +462,7 @@ onUnmounted(() => {
 
       <section v-if="mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
         <template v-if="lesson.bossFight">
-          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
+          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" :belief="lesson.decide?.walkedIn" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
             <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-accent underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>

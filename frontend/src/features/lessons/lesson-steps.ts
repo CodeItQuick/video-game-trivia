@@ -15,7 +15,8 @@ const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => strin
   myth: lesson => lesson.myth?.heading ?? '',
   apply: lesson => lesson.headings.apply,
   shipIt: lesson => lesson.shipIt?.heading ?? '',
-  close: lesson => lesson.headings.close,
+  // QUIZ-1410. With claims to prove, the page asks three questions in place of five.
+  close: lesson => (lesson.prove ? 'Prove it in 3 questions' : lesson.headings.close),
   sources: () => 'Sources',
 };
 

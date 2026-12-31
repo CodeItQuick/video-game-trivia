@@ -1059,6 +1059,19 @@ describe('a lesson that the player plays', () => {
     expect(hrefAt(wrapper, '.lesson-head__mark a')).toBe('?lesson=tool-selection&step=1&track=ai-assisted-developer');
   });
 
+  // QUIZ-1410.
+  it('asks to prove it in three questions, against the belief the player walked in with', async () => {
+    const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
+    mockFetchJson({ ...PLAYED_LESSON, close: undefined, bossFight: { notCovered: 'It does not cover memory.' }, questions: [question] });
+
+    const wrapper = await mountLesson(4);
+
+    const heading = textAt(wrapper, 'h1');
+    const beliefLine = textAt(wrapper, '.boss-belief');
+    expect(heading).toBe('Prove it in 3 questions');
+    expect(beliefLine).toBe('The belief to beat: “More is better.”');
+  });
+
   it('opens an earlier screen from its mark with no page load', async () => {
     mockFetchJson(PLAYED_LESSON);
     const wrapper = await mountLesson(2);
