@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { areaOf, branchTopics, buildLessonView, lessonCountFor, areAllLessonsCompleted, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic-coding.js';
+import { whatTemperatureChanges } from '../src/lessons/llm-fundamentals.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import { roleTracks } from '../src/role-track.js';
@@ -182,6 +183,15 @@ describe('lessonSummaries opening', () => {
         const opening = summaries[0].opening;
 
         expect(opening).toBe('Smith et al. found it.');
+    });
+});
+
+// QUIZ-1411. The card of a lesson that the player plays.
+describe('lessonSummaries of a lesson with a bet', () => {
+    it('opens on the belief, and takes four minutes', () => {
+        const summaries = lessonSummaries([whatTemperatureChanges], 'llm_fundamentals', citationsByStem);
+
+        expect(summaries).toMatchObject([{ opening: '“Turn the temperature down and it gets smarter.”', minutes: 4 }]);
     });
 });
 
