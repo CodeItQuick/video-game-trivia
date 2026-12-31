@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new boss fight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* The tokens of frontend/src/style.css, copied so that this page stands alone. */
+:root {
+  --text: #171B2E; --text-2: #565C72; --border: #D5D8E3; --control: #7C8296; --surface: #F3F4F8;
+  --right: #2E6B3F; --wrong: #A4402F; --highlight: #F3B27C;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.navy { --base: #1C2B63; --mid: #34468F; --light: #B4C1EE; }
+.teal { --base: #0F4746; --mid: #1F6A67; --light: #A9D8D1; }
+.wine { --base: #5F1D3A; --mid: #87355A; --light: #EDB9CB; }
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: #fff; font: 400 18px/1.5 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif; }
+h1, h2, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+h1, h2 { letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+h1:focus { outline: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pill { min-height: 54px; padding: 12px 30px; border: 0; border-radius: 999px; font-weight: 600; background: var(--text); color: #fff; }
+.pill--warm { background: var(--highlight); color: var(--text); }
+.pill:active { transform: scale(.98); }
+.quiet { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+
+/* The bar belongs to the mockup, not to the app. */
+.bar { max-width: 1240px; margin: 0 auto; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; font-size: 16px; }
+.bar span { flex: 1; min-width: 0; }
+.bar select { min-height: 44px; padding: 0 10px; border: 1.5px solid var(--control); border-radius: 8px; background: #fff; font: inherit; color: inherit; }
+.bar button { min-height: 44px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; }
+.bar button[aria-current] { font-weight: 700; border-color: var(--text); }
+
+.panel { position: relative; width: min(1208px, 100% - 32px); min-height: calc(100dvh - 100px); margin: 0 auto 24px; display: grid; grid-template-columns: 500px 1fr; border-radius: 20px; overflow: hidden; }
+
+/* ── The arena ── */
+.arena { position: relative; display: flex; flex-direction: column; padding: 40px 36px 0; background: var(--base); color: #fff; overflow: hidden; }
+.who { font-size: 18px; color: var(--light); }
+.title { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.life { margin-top: 18px; padding-right: 44px; }
+.life p { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 600; }
+.life .cells { display: flex; gap: 4px; margin-top: 6px; }
+.life i { flex: 1; height: 16px; border-radius: 4px; background: var(--highlight); }
+.life i.gone { background: transparent; box-shadow: inset 0 0 0 2px var(--mid); }
+.life i.now { animation: drain .5s .25s var(--ease-out) both; }
+@keyframes drain { from { background: #fff; box-shadow: none; } }
+.stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bubble { position: relative; align-self: flex-start; max-width: 400px; margin: auto 0 26px; padding: 14px 22px 16px; border-radius: 20px; background: #fff; color: var(--text); font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; animation: pop .35s var(--say, 0s) var(--ease-out) both; }
+.bubble.loud { font-size: clamp(27px, 2.9vw, 36px); letter-spacing: -0.035em; line-height: 1.05; }
+.bubble::after { content: ''; position: absolute; left: var(--tail, 50%); bottom: -17px; border: solid transparent; border-width: 18px 20px 0 0; border-top-color: #fff; }
+@keyframes pop { from { opacity: 0; transform: scale(.8) translateY(12px); } }
+.boss { display: block; width: 100%; max-width: 520px; margin: 0 auto; overflow: visible; }
+.boss .all { transform-origin: 50% 100%; transform-box: view-box; }
+.enter .all { animation: rise .7s var(--ease-out) both; }
+@keyframes rise { from { transform: translateY(105%); } }
+.core { transform-origin: var(--feet, 280px) 440px; transform-box: view-box; }
+.idle .core { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.012, .985); } }
+.hurt .all { animation: shake .45s linear; }
+@keyframes shake { 15% { transform: translateX(-22px) rotate(-2deg); } 35% { transform: translateX(18px) rotate(2deg); } 60% { transform: translateX(-10px); } 80% { transform: translateX(6px); } }
+.swing .all { animation: lunge .6s var(--ease-out); }
+@keyframes lunge { 20% { transform: translateX(-40px) scale(.96); } 48% { transform: translateX(110px) scale(1.12) rotate(4deg); } }
+.part.out { opacity: 0; }
+.part.falling { animation: fall .9s var(--ease-out) both; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes fall { 0% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(calc(var(--way) * 34px), -46px) rotate(calc(var(--way) * 18deg)); } 100% { opacity: 0; transform: translate(calc(var(--way) * 110px), 280px) rotate(calc(var(--way) * 130deg)); } }
+.flat .core { animation: squash .7s .25s var(--ease-out) both; }
+@keyframes squash { 0% { transform: none; } 35% { transform: translateY(-40px) scale(.94, 1.08); } 100% { transform: translateY(var(--drop, 0)) scale(1.3, .4); } }
+.flat .core { transform: translateY(var(--drop, 0)) scale(1.3, .4); }
+.pupil { transition: transform .2s var(--ease-out); transform: translate(var(--px, 0), var(--py, 0)); }
+.blow { position: absolute; right: 36px; top: 42%; font-size: 130px; font-weight: 700; line-height: 1; letter-spacing: -0.06em; color: var(--highlight); animation: blow 1.1s var(--ease-out) both; pointer-events: none; }
+@keyframes blow { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1.12) rotate(-6deg); } 70% { opacity: 1; transform: scale(1) rotate(-6deg); } 100% { opacity: 0; transform: translateY(-40px) rotate(-6deg); } }
+
+/* The round stands where the two sides meet. */
+.round { position: absolute; z-index: 2; left: 0; top: 72px; width: 92px; height: 92px; margin-left: -46px; border-radius: 50%; background: var(--highlight); display: grid; place-content: center; text-align: center; font-size: 16px; line-height: 1.1; }
+.round b { display: block; font-size: 34px; line-height: 1; letter-spacing: -0.04em; }
+
+/* ── Your side ── */
+.yours { position: relative; display: flex; flex-direction: column; padding: 40px 56px 36px; min-width: 0; }
+.yours .life { margin: 48px 0 0; padding: 0 0 0 44px; }
+.yours .life i { background: var(--base); }
+.yours .life i.gone { background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
+.yours .life i.now { animation: ouch .6s .35s var(--ease-out) both; }
+@keyframes ouch { from { background: var(--wrong); box-shadow: none; } }
+.ask { margin: 30px 0 0; }
+.yours h1 { margin: 12px 0 18px; font-size: 29px; line-height: 1.16; letter-spacing: -0.025em; }
+.options { display: grid; gap: 9px; }
+.option { position: relative; display: flex; align-items: center; min-height: 52px; padding: 10px 20px; border: 1.5px solid var(--control); border-radius: 14px; line-height: 1.35; cursor: pointer; }
+.option input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.option:hover { border-color: var(--text); background: var(--surface); }
+.option:has(:checked) { background: var(--base); border-color: var(--base); color: #fff; font-weight: 600; }
+.option:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+.force { margin-top: auto; padding-top: 22px; }
+.force h2 { font-size: 21px; letter-spacing: -0.02em; }
+.force .row { margin: 10px 0 10px; display: flex; align-items: stretch; gap: 10px; }
+.blowkind { flex: 1; min-height: 62px; padding: 8px 18px; border: 1.5px solid var(--base); border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.015em; }
+.blowkind:nth-child(2) { flex: 1.25; background: var(--light); border-color: var(--light); }
+.blowkind:nth-child(3) { flex: 1.6; background: var(--highlight); border-color: var(--highlight); font-size: 24px; }
+.blowkind span { display: flex; gap: 4px; }
+.blowkind span i { width: 9px; height: 22px; border-radius: 3px; background: var(--text); }
+.blowkind:disabled { opacity: .45; cursor: not-allowed; }
+.blowkind:not(:disabled):hover { filter: brightness(.96); }
+.blowkind:not(:disabled):active { transform: scale(.97); }
+.force p { font-size: 16px; color: var(--text-2); }
+.ways { margin-top: 10px; display: flex; justify-content: space-between; font-size: 16px; }
+
+.told { margin-top: 32px; animation: late .4s .35s var(--ease-out) both; }
+@keyframes late { from { opacity: 0; transform: translateY(8px); } }
+.told h1 { margin: 0 0 18px; font-size: clamp(38px, 4.4vw, 56px); letter-spacing: -0.045em; line-height: 1; }
+.told .q { font-weight: 600; }
+.marks { margin: 14px 0 20px; display: grid; gap: 9px; }
+.marks li { padding: 11px 20px; border-radius: 14px; border: 2px solid var(--right); line-height: 1.35; }
+.marks li.bad { border-color: var(--wrong); }
+.marks small { display: block; font-size: 16px; font-weight: 700; color: var(--right); }
+.marks .bad small { color: var(--wrong); }
+summary { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.why { font-size: 17px; }
+.told .pill { margin-top: 24px; }
+
+/* ── The end ── */
+.end { display: block; background: var(--base); color: #fff; }
+.end .arena { min-height: inherit; padding: 32px 56px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-content: stretch; background: none; }
+.end .words { padding: 0 0 48px; display: flex; flex-direction: column; align-items: flex-start; }
+.end .old { margin-top: 48px; font-size: 24px; line-height: 1.3; color: var(--light); text-wrap: balance; }
+.end .old span { background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 58% / 100% 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: strike .4s .7s linear both; }
+@keyframes strike { from { background-size: 0 4px; } }
+.end h1 { margin: 6px 0 22px; font-size: clamp(64px, 10vw, 136px); letter-spacing: -0.06em; line-height: .95; }
+.end.win h1 { animation: stamp .5s .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.7) rotate(-5deg); } }
+.end .new { font-size: 29px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.end .plain { font-size: 20px; max-width: 34ch; }
+.end .go { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.end .side { display: flex; flex-direction: column; }
+.card { margin-top: 48px; }
+.card li { display: grid; grid-template-columns: 1fr auto 74px; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1.5px solid var(--mid); }
+.card li span:nth-child(2) { display: flex; align-items: center; gap: 10px; }
+.card .pips { display: flex; gap: 3px; }
+.card .pips i { width: 8px; height: 18px; border-radius: 2px; background: var(--light); }
+.card b { text-align: right; }
+.card b.ok { color: var(--highlight); }
+.card p { margin-top: 16px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.end .boss { margin-top: auto; max-width: 440px; }
+.end .rest { margin-top: 26px; max-width: 44ch; font-size: 16px; color: var(--light); }
+.end .rest a { color: inherit; }
+
+@media (max-width: 1023px) {
+  .panel { width: 100%; grid-template-columns: 1fr; border-radius: 0; margin: 0; }
+  .bar span { flex-basis: 100%; }
+  .arena { padding: 24px 24px 0; }
+  .life { padding-right: 0; margin-top: 14px; }
+  .stage { display: grid; grid-template-columns: 1fr 176px; align-items: end; gap: 14px; min-height: 176px; }
+  .bubble, .bubble.loud { margin: 14px 0 40px; padding: 12px 16px 14px; font-size: 20px; line-height: 1.15; align-self: center; }
+  .bubble::after { left: auto; right: -14px; bottom: 16px; border-width: 0 0 16px 16px; border-color: transparent transparent #fff transparent; }
+  .boss { margin: 0; }
+  .blow { right: 40px; top: 45%; font-size: 90px; }
+  .round { left: 24px; top: auto; bottom: 100%; width: auto; height: auto; margin: 0 0 -16px; padding: 5px 16px; border-radius: 999px; display: block; }
+  .round b { display: inline; font-size: 18px; letter-spacing: 0; }
+  .yours { padding: 28px 24px; }
+  .yours .life { margin: 0; padding: 0; }
+  .ask, .told { margin-top: 20px; }
+  .yours h1 { font-size: 25px; }
+  .told h1 { font-size: 40px; }
+  .force .row { gap: 8px; }
+  .blowkind { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 6px; font-size: 18px; }
+  .blowkind:nth-child(3) { font-size: 20px; }
+  .blowkind span i { height: 14px; }
+  .pill { width: 100%; }
+  .end .arena { grid-template-columns: 1fr; padding: 24px 24px 0; }
+  .end .old, .card { margin-top: 28px; }
+  .end .words { padding-bottom: 0; }
+  .end .go { width: 100%; }
+  .end .boss { max-width: 260px; margin: 34px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .part.falling { opacity: 0; }
+  .blow { display: none; }
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Mockup"></nav>
+<main id="stage"></main>
+<p class="sr" role="status" id="status"></p>
+
+<script>
+/* The questions, options and explanations are the ones that /api/lessons sends today. */
+const DATA = {
+ "temperature": {
+  "subject": "How LLMs Work",
+  "title": "What temperature changes",
+  "family": "navy",
+  "belief": "Low means smarter.",
+  "leaving": "Low means steadier. Use it where one odd pick breaks things.",
+  "excuses": [
+   "Everybody sets it to 0.",
+   "It felt smarter to me.",
+   "A senior told me once."
+  ],
+  "rest": null,
+  "questions": [
+   {
+    "setup": "On a multiple-choice exam with options A to D, a model scores 71%. A colleague suggests lowering the temperature from 1.0 to 0 to get a better score.",
+    "question": "What will that most likely do to the exam score?",
+    "options": [
+     "Barely move it, since the model knows no more",
+     "Lower it a lot, since the model is less creative",
+     "Raise it a lot, since the model guesses less",
+     "Raise it a lot, since the model thinks longer"
+    ],
+    "answer": 0,
+    "explanation": "Temperature changes how a model picks its words, not what it knows. For a pick between four letters, that hardly shows in the score. Fewer random picks don’t turn a wrong favorite into a right one, the model doesn’t think any longer, and an exam letter needs no creativity. A 2024 study tried nine popular models on multiple-choice problems and found no significant change in accuracy between 0.0 and 1.0. It only covers multiple choice, so don’t assume the same for code the model writes out in full."
+   },
+   {
+    "setup": "A tool has a model write one Python function for each request and runs it straight away. Someone raises the temperature from 0.2 to 1.2, so the model picks unlikely words and symbols more often.",
+    "question": "What will the tool’s users see more of?",
+    "options": [
+     "Functions that finish their work faster",
+     "Functions that handle more special cases",
+     "Functions that use newer Python features",
+     "Functions that crash or won’t run"
+    ],
+    "answer": 3,
+    "explanation": "Code has to be exact, so unlikely picks break it more often than they improve it. A higher temperature gives the model no newer knowledge, no extra care with special cases and no goal of speed. It only makes unusual words and symbols more common. A study of 14,742 pieces of Python code from GPT-era models in 2024 to 2025 found more failing and non-running code at higher temperatures. With a single try, results were best below about 0.5."
+   },
+   {
+    "setup": "You test temperatures from 0 to 2 on math problems, and your model does best at 0.3. You’re about to use 0.3 for its translations and its story writing as well.",
+    "question": "What does the math test tell you about the other two jobs?",
+    "options": [
+     "Little, because temperature only affects math",
+     "Little, because each kind of task can peak elsewhere",
+     "That 0.3 suits them, because lower is more accurate",
+     "That 0.3 suits them, because they run on the same model"
+    ],
+    "answer": 1,
+    "explanation": "The best temperature belongs to a task, not to a model. The same model can do its best math at one setting and its best translation at another, so test each job on its own output. Lower isn’t always more accurate either, and temperature certainly affects language tasks. A 2025 study tested open models of many sizes on six kinds of skill, with temperatures from 0 to 2, and the best setting changed with the skill. If a task is multiple choice, the setting may hardly matter at all."
+   }
+  ]
+ },
+ "zero": {
+  "subject": "How LLMs Work",
+  "title": "Temperature zero still varies",
+  "family": "navy",
+  "belief": "Zero means the same answer every time.",
+  "leaving": "Zero makes it steadier, not identical. Check the facts, not the exact words.",
+  "excuses": [
+   "But zero means zero.",
+   "It passed all week.",
+   "Nobody changed a line.",
+   "It worked on my machine.",
+   "Try turning it off and on again."
+  ],
+  "rest": {
+   "text": "This lesson does not cover how much one run of a code task tells you.",
+   "title": null
+  },
+  "questions": [
+   {
+    "setup": "Your test calls a model at temperature 0 and checks that the reply matches a saved one word for word. It passes all week, then fails, though nobody changed the code or the prompt.",
+    "question": "Why can that happen?",
+    "options": [
+     "Temperature 0 makes the replies more random",
+     "The same prompt can still give different words",
+     "The model learned from your earlier calls",
+     "The saved reply expired on the server"
+    ],
+    "answer": 1,
+    "explanation": "Temperature 0 makes a model steadier, but it doesn’t make it repeat itself exactly. So a word-for-word test can fail with nothing changed. Your calls don’t teach the model anything, temperature 0 lowers the randomness, and the saved reply sits in your own test. Three separate studies, on ChatGPT and GPT-4 in 2023 and 2024 and on two newer models in 2026, repeated identical requests at temperature 0 and still found differences. Our advice is to check the facts you need in the reply instead of its exact words."
+   },
+   {
+    "setup": "At temperature 0, a hosted model always takes the word with the highest score. When the server is busy, it handles your prompt in a group with other people’s, and now and then one word of the reply changes.",
+    "question": "What could handling the prompt in a group change?",
+    "options": [
+     "The facts it learned in training",
+     "The temperature you asked for",
+     "The rounding in the word scores",
+     "The wording of the prompt it reads"
+    ],
+    "answer": 2,
+    "explanation": "A computer rounds its numbers, and the order of the sums changes the rounding. Handling prompts in groups changes that order, so two nearly equal words can swap places. Your prompt, the model’s training and your temperature are the same in a group of one or fifty. Four separate analyses in 2025 and 2026 found this effect in open models with no random picking at all: the size of the group and the number of graphics chips both changed the output."
+   },
+   {
+    "setup": "At temperature 0, a model always writes its top-scoring word. Tiny rounding differences on the server can nudge the scores by a hair between runs.",
+    "question": "Where is a word most likely to change between two runs?",
+    "options": [
+     "Where the top two words have 31% and 30%",
+     "Where the top two words have 15% and 5%",
+     "Where the top two words have 60% and 30%",
+     "Where the top two words have 97% and 1%"
+    ],
+    "answer": 0,
+    "explanation": "A tiny nudge only changes the winner when the race is close. At 31% against 30%, a hair is enough to swap the two words. A top word at 15% looks shaky, but it’s still three times as likely as the next one, and leads of 60 to 30 or 97 to 1 are safe as well. What counts is the gap, not how high the top score is. A 2026 study of five open models found flips at only 0.3 to 1.3 percent of steps, mostly where the top two were nearly level."
+   },
+   {
+    "setup": "A test sends a contract to a model at temperature 0 and compares the summary with a saved one. The wording shifts now and then and fails the test, though the date and the amount are always right.",
+    "question": "What should the test compare instead?",
+    "options": [
+     "The summary with a new one made at temperature 0",
+     "The summary with ten saved ones, one by one",
+     "The summary’s word count with the saved one’s",
+     "The date and the amount with the contract’s own"
+    ],
+    "answer": 3,
+    "explanation": "Test what has to be true, not the words that happen to say it. The date and amount must match the contract on every run, so a check on them only fails for a real mistake. A new summary at temperature 0 can differ from the last one, an eleventh wording can miss all ten saved ones, and a word count says nothing about the facts. Studies of ChatGPT, the GPT-4 series and two newer models, from 2023 to 2026, all found that temperature 0 reduces variation without ending it."
+   },
+   {
+    "setup": "You host a model that always writes its top-scoring word. Its reply to one prompt still changes when other requests run beside it, so a colleague suggests setting a fixed random seed.",
+    "question": "Why won’t the seed fix this?",
+    "options": [
+     "A seed is reset when the server gets busy",
+     "The change comes from rounding, not a random pick",
+     "A seed only works at temperatures above 1",
+     "The change comes from training, not from the reply"
+    ],
+    "answer": 1,
+    "explanation": "A seed makes random choices repeat, and this server makes no random choice. What differs is the arithmetic. With other requests alongside, the server adds its numbers up in another order, the rounding changes, and a close call can go to a different word. Seeds work at any temperature that uses random picks, load doesn’t reset them, and the weights from training stay fixed. Four analyses of open models from 2025 to 2026 traced this variation to batch size, GPU count and the order of the sums."
+   }
+  ]
+ },
+ "oneRun": {
+  "subject": "How LLMs Work",
+  "title": "One run is one draw",
+  "family": "navy",
+  "belief": "One run tells you how good it is.",
+  "leaving": "One run is one draw. Run it a few times, and note what it ran on.",
+  "excuses": [
+   "The demo went great.",
+   "I saw it work. Once.",
+   "Who has time for two runs?",
+   "The build was green.",
+   "Ship it and see."
+  ],
+  "rest": {
+   "text": "This lesson does not cover how to pick the best of many attempts with a test.",
+   "title": null
+  },
+  "questions": [
+   {
+    "setup": "You want to know if a model can write a date parser. You ask it once with the default settings, and the code passes your tests.",
+    "question": "What could happen if you send the same request again?",
+    "options": [
+     "You get different code, improved by the first try",
+     "You get different code, and it could fail",
+     "You get the same code, since the first one passed",
+     "You get the same code, since the prompt is the same"
+    ],
+    "answer": 1,
+    "explanation": "One success shows that a model can do a task, not that it does so every time. With default settings the same prompt can lead to different code, and some versions pass while others fail. The model doesn’t know that the first version passed and hasn’t learned from it. In a 2023 study of ChatGPT on 829 coding problems, no two runs had the same test results on about half to three quarters of the tasks. Try it several times and count the passes."
+   },
+   {
+    "setup": "An open model scores 71 on your benchmark, while its authors report 80. You use the same weights, the same questions, the same temperature and the same type of graphics chip.",
+    "question": "Which remaining difference could explain the gap?",
+    "options": [
+     "The number of users the model has",
+     "The size of the model’s file",
+     "The program that runs the model",
+     "The year the model was trained"
+    ],
+    "answer": 2,
+    "explanation": "Weights don’t run themselves. A separate program loads them, stores earlier work and does the arithmetic, and each one does it with its own shortcuts and defaults. The training year and the file size come with the weights, which are the same as the authors’, and other people’s use of an open model doesn’t reach your machine. A 2026 study compared five such programs, including vLLM, SGLang and llama.cpp, with everything else fixed. The program alone moved a score by up to 16.6 points. Check which one the authors used, and which settings."
+   },
+   {
+    "setup": "Your report describes how a hosted model labeled 1,000 comments. You kept the comments, the prompt and the settings, with temperature 0, but lost the labels. You plan to run the job again.",
+    "question": "What will running the labeling job again give you?",
+    "options": [
+     "New labels, which may not match the report",
+     "New labels, which fix the first run’s mistakes",
+     "The same labels, since the comments match",
+     "The same labels, since the settings match"
+    ],
+    "answer": 0,
+    "explanation": "A rerun of a hosted model is a new result, not a copy of the old one. Matching settings and matching comments make the two runs similar, but some labels can still come out differently, even at temperature 0. The second run doesn’t know about the first, so it isn’t a corrected version either. A 2026 analysis found that exact repeats through a commercial model’s API are generally not possible. Its reasons include random picks, rounding, and updates that the provider doesn’t announce. Our advice is to save the output itself."
+   },
+   {
+    "setup": "Omar asks a model once, at default settings, to write a CSV importer. The code fails his tests, and he tells the team that this model can’t write one.",
+    "question": "What would show whether Omar is right about the model?",
+    "options": [
+     "Asking the model if it can write one",
+     "Reading the failed code line by line",
+     "Running the failed code a second time",
+     "Testing several new versions from it"
+    ],
+    "answer": 3,
+    "explanation": "One failed try tells you about that piece of code, not about everything the model can write. Ask for several new versions and test each one. If some pass, Omar is wrong, and if they all fail, his claim gets much stronger. Running or reading the failed code only tells you more about the one version he already has, and the model’s opinion of itself isn’t a test. In a 2023 study of ChatGPT on 829 coding problems, no two runs had the same test results on roughly half to three quarters of the tasks."
+   },
+   {
+    "setup": "Six teams run the same test, each on the models it uses, and put the scores in one table. Each team has its own serving program for running its models, and nobody wrote down which one. Management now wants to compare models.",
+    "question": "Which scores in the table can management compare fairly?",
+    "options": [
+     "One model’s average with another’s",
+     "Two models scored by the same team",
+     "The best score from each of the six teams",
+     "Two models scored by different teams"
+    ],
+    "answer": 1,
+    "explanation": "A fair comparison changes one thing at a time. Within one team, the serving program is the same, so a gap between two models is about the models, apart from the usual run-to-run noise. Between teams, the program changes too, and nobody can say how much of the gap it caused. Best scores and averages carry the same problem, because different teams scored different models. In a 2026 study with everything else held fixed, the choice among five programs moved a score by up to 16.6 points. Record the program from now on."
+   }
+  ]
+ },
+ "attempts": {
+  "subject": "How LLMs Work",
+  "title": "Many attempts and a way to pick",
+  "family": "navy",
+  "belief": "More tries are all it takes.",
+  "leaving": "More tries aren’t enough. You need a way to pick the good one.",
+  "excuses": [
+   "Ten of them said the same thing.",
+   "Twenty more. I can feel it.",
+   "It was so close last time.",
+   "Tokens are cheap.",
+   "Fine. One more try."
+  ],
+  "rest": {
+   "text": "This lesson does not cover a majority vote over chains of reasoning.",
+   "title": "Sampling many chains"
+  },
+  "questions": [
+   {
+    "setup": "A model writes a parser for you, and its first try fails your tests. You ask for 20 more tries, each in a new chat, and run your tests on every one.",
+    "question": "Why might this get you a working parser?",
+    "options": [
+     "The 20 tries get merged into a single better one",
+     "The model learns from its failed tries",
+     "The tries differ, and tests can spot a good one",
+     "The model spends more time on each later try"
+    ],
+    "answer": 2,
+    "explanation": "Many tries pay off when they differ and something can tell which one is good. Here your tests do that. New chats don’t see the old failures, so the model isn’t learning from them. Nothing merges the tries, and try 20 gets no more effort than try 1. In a 2021 study, the coding model Codex solved 28.8 percent of a set of Python problems with one try and 70.2 percent with 100 tries. The price is one model call and one test run for each try."
+   },
+   {
+    "setup": "A large model gets one try at each puzzle. A small model gets 16 tries at each, and a separate checker hands in the best one. Each solved puzzle is worth one point.",
+    "question": "How could the small model end up with the higher score?",
+    "options": [
+     "It only needs one good try for the checker to find",
+     "It makes fewer mistakes per try than a large model",
+     "Its 16 tries each add points to the total",
+     "Its 16 tries teach it how to solve the puzzle"
+    ],
+    "answer": 0,
+    "explanation": "A weaker player with many shots can beat a stronger one with a single shot, as long as somebody picks the good shot. That reasoning is ours. The small model isn’t learning between tries, a puzzle still earns one point, and we’d expect it to make more mistakes per try, not fewer. In a 2024 study of open models, small ones that wrote several answers and kept the best by a selection rule matched or beat much larger models such as GPT-4-Turbo. It’s one study, so it shows that this can happen, not that it usually will."
+   },
+   {
+    "setup": "You ask a model which year a small town’s bridge opened. You ask ten times, each in a new chat with no web access, and it says 1931 every time.",
+    "question": "What are the ten matching answers good evidence of?",
+    "options": [
+     "That ten separate sources give 1931",
+     "That the bridge opened in 1931",
+     "That the model checked the year",
+     "That the model leans towards 1931"
+    ],
+    "answer": 3,
+    "explanation": "Asking one model again shows you what it tends to say, not what’s true. If it learned a wrong year, it’ll repeat the wrong year. The ten chats aren’t ten sources, because the same model answered each time, and with no web access it had nothing to check. A 2026 study asked for up to 25 answers per question where no test could settle them. Going with the majority didn’t make the results more truthful. The town’s own records would tell you more than chat number eleven."
+   },
+   {
+    "setup": "You have a hard coding task that a model gets right in about 1 try out of 10. You plan to ask for 30 separate tries and use one of them.",
+    "question": "What else does the plan need?",
+    "options": [
+     "A longer prompt for the last try",
+     "A test that tells good code from bad",
+     "A model that remembers its earlier tries",
+     "A temperature of 0 for every try"
+    ],
+    "answer": 1,
+    "explanation": "Thirty tries probably include a few good ones, but you still have to know which they are. A test finds them for you. A longer last prompt and a better memory change how some tries are written, and still leave you with a pile to choose from. Temperature 0 would make the tries nearly the same, which defeats the purpose. In a 2021 study, Codex went from 28.8 percent of problems solved with one try to 70.2 percent with 100, with tests to pick the winner."
+   },
+   {
+    "setup": "A small model solves each math problem 16 times, and your app shows one of the 16 at random. You hoped it would catch up with a bigger model, but it scores the same as with one try.",
+    "question": "Why don’t the 16 tries raise the score?",
+    "options": [
+     "The small model needs a higher temperature",
+     "The small model needs far more than 16 tries",
+     "Nothing picks out the good tries",
+     "The tries can’t learn from each other"
+    ],
+    "answer": 2,
+    "explanation": "Extra tries create good answers, but only a selection rule gets them to the user. Showing a random one of 16 gives the same odds as trying once. Letting the tries learn from each other, adding randomness or making 100 of them would still leave a random pick at the end. In a 2024 study, small open models matched or beat much larger ones, such as GPT-4-Turbo, when a rule kept the best of several answers. The same idea applies to 16 draft designs: someone has to choose well."
+   }
+  ]
+ },
+ "tokens": {
+  "subject": "How LLMs Work",
+  "title": "Choosing each token",
+  "family": "navy",
+  "belief": "How it picks a word doesn’t matter.",
+  "leaving": "It matters. When you need one exact answer, don’t leave the pick to luck.",
+  "excuses": [
+   "Nobody touches that setting.",
+   "It’s one word. Relax.",
+   "The default was fine for me.",
+   "I’ve never even opened that menu.",
+   "It all sounds the same to me."
+  ],
+  "rest": {
+   "text": "This lesson does not cover how text is split into tokens before the model sees it.",
+   "title": null
+  },
+  "questions": [
+   {
+    "setup": "Your app asks a model once for the total of each invoice. At every step the model scores each possible next digit, and your app can take the top one or pick one by chance, with the scores as odds.",
+    "question": "Which way of picking suits this app?",
+    "options": [
+     "By chance, so that it doesn’t get stuck on one total",
+     "By chance, so that it tries more totals",
+     "The top one, so that no total is ever wrong",
+     "The top one, so that luck doesn’t pick a digit"
+    ],
+    "answer": 3,
+    "explanation": "When you only get one answer, let the model give its best guess at each step. Picking by chance sometimes takes a digit the model itself thinks is worse. It would only try more totals if you asked several times, and a short total gives it nothing to get stuck on. The top digit can still be wrong, so it’s no guarantee. A 2024 comparison across many tests and models found that always taking the top choice generally beat picking by chance when only one answer was wanted."
+   },
+   {
+    "setup": "A story app lists the likeliest next words until their chances add up to 90%, then picks one from the list by chance. You raise the temperature, which evens out the chances before the list is made, and the stories turn into nonsense.",
+    "question": "What happened to the list of words?",
+    "options": [
+     "It got shorter, so good words fell off it",
+     "It got longer, so unlikely words got onto it",
+     "It kept its words, but in a new order",
+     "It was skipped, so any word could win"
+    ],
+    "answer": 1,
+    "explanation": "A cut-off at 90% keeps as many words as it takes to reach 90%. When a high temperature evens out the chances, each word adds less, so it takes many more words and odd ones get in. That’s the opposite of a shorter list. Temperature doesn’t change the order of the words, and the app still makes the list. This method is called nucleus or top-p sampling. A 2024 study on Mistral and Llama 3 models found it became incoherent at high temperatures, and a cut-off that follows the model’s confidence kept more quality."
+   },
+   {
+    "setup": "You want five versions of a function that solve the problem in different ways. Your tool can raise the temperature at chosen places in the code and keep it low everywhere else.",
+    "question": "Where would a higher temperature give you a different approach that still runs?",
+    "options": [
+     "At the closing brackets of each block",
+     "At the commas between function arguments",
+     "At the first few tokens of each new block",
+     "At the names of variables already declared"
+    ],
+    "answer": 2,
+    "explanation": "Code has a few real decisions and a lot of routine. The start of a block is where a loop, a condition or an early return gets chosen, so variety there changes the approach. A closing bracket, a declared name and a comma each have about one right answer, so a random pick there breaks the code. A 2023 study of code models found that a few hard tokens at the start of blocks carried most of the uncertainty, and a temperature adapted to each token beat a fixed one. It’s one study on two datasets."
+   },
+   {
+    "setup": "For math problems, your program scores every possible next word with a strong model and with a weak one. It then writes the word where the strong model’s score is furthest ahead of the weak one’s.",
+    "question": "What does the weak model add?",
+    "options": [
+     "A hint of which words take more skill",
+     "A check that the final sum is right",
+     "A faster way to write the easy words",
+     "A second vote for whichever word is correct"
+    ],
+    "answer": 0,
+    "explanation": "What a weak model gets wrong can point to what the strong one does well. Words that both like need no special skill, so a big gap marks the places where the strong model’s extra ability shows. The weak model isn’t voting, because its liking for a word counts against it. It adds work instead of saving time, and it never checks a result. This is called contrastive decoding. In a 2023 study it beat always taking the top word on reasoning, and LLaMA-65B then outscored GPT-3.5 on a set of math problems."
+   },
+   {
+    "setup": "A tutoring app has a model solve algebra step by step. Someone turns the temperature up, so it picks an unlikely digit or word a bit more often. Most lines still look fine, but far more final answers are wrong.",
+    "question": "Why do a few unlikely picks hurt this app so much?",
+    "options": [
+     "The model gets worse at algebra with each pick",
+     "The model runs out of space for its answer",
+     "The model stops and starts the problem again",
+     "The later steps build on an earlier wrong digit"
+    ],
+    "answer": 3,
+    "explanation": "In step-by-step work, one bad digit early on gets carried into everything after it. The steps that follow may be perfectly logical and still end up wrong. Unlikely picks don’t use up space, they don’t make the model restart, and they don’t change its skill, which was fixed in training. Research on math problems in 2025 traced errors from random picking to a few sensitive places in the solution. A story is more forgiving, because an odd word there rarely ruins the ending."
+   }
+  ]
+ },
+ "specs": {
+  "subject": "Agent Specs & Planning",
+  "title": "Agents rarely ask",
+  "family": "teal",
+  "belief": "It’ll ask if the task isn’t clear.",
+  "leaving": "Close the gaps before the run. Don’t count on it to ask.",
+  "excuses": [
+   "Everybody says so.",
+   "It asked me once.",
+   "It’s in the wiki.",
+   "It worked on my machine.",
+   "A senior told me."
+  ],
+  "rest": {
+   "text": "This lesson does not cover what an agent does with a gap once it starts to work.",
+   "title": null
+  },
+  "questions": [
+   {
+    "setup": "One line of a shop’s ticket says that orders over 50 euros ship free. A later line says over 75 euros. You paste the ticket into a model and ask for the shipping code.",
+    "question": "What are you most likely to get back for the shipping rule?",
+    "options": [
+     "A question about which amount is right",
+     "A refusal, because the two lines conflict",
+     "Code that lets the shopper pick the amount",
+     "Code that uses one of the two amounts"
+    ],
+    "answer": 3,
+    "explanation": "Models tend to answer a flawed request with code, even when the request contradicts itself. Here the easy way on is to use 50 or 75 and say little about the other. A question would be more helpful, but you can’t count on it, and a refusal is less likely still. Letting shoppers pick makes no sense for a shop’s own rule. In a 2024 study, models such as ChatGPT 3.5 wrote code in more than 60 percent of replies to inconsistent, ambiguous or incomplete problems. Newer models may differ."
+   },
+   {
+    "setup": "You give an agent two tickets for a library’s website. One says to email members 3 days before a book is due. The other says to email members ‘before a book is due’.",
+    "question": "How will the agent probably start on the two library tickets?",
+    "options": [
+     "It’ll ask about both before it builds either",
+     "It’ll build both, with no question about either",
+     "It’ll ask about the second and build the first",
+     "It’ll refuse the second and build the first"
+    ],
+    "answer": 1,
+    "explanation": "Agents often don’t notice that a task is unclear. The second ticket never says how many days before, but the agent can pick a number and carry on, so both starts look alike. Expecting a question or a refusal assumes that it spots the gap. Asking about both would be odd too, since the first ticket gives the number. Studies from 2025 and 2026 found that agents struggle to tell clear tasks from unclear ones. Some do ask, so this is a tendency. Our advice is to look for the missing number yourself."
+   },
+   {
+    "setup": "You need a model to turn customers’ vague wishes into specs. You choose the winner of a coding test. In that test, each task came with a full description, tests and a time limit.",
+    "question": "Which skill that you need did the coding test leave out?",
+    "options": [
+     "Finishing a task before the time is up",
+     "Repairing code after a failed test",
+     "Spotting what a customer didn’t say",
+     "Writing code that does what a description says"
+    ],
+    "answer": 2,
+    "explanation": "Strong coding doesn’t mean strong clarification, so test the skill that you need. With a full description there was nothing to spot, and the winner showed only that it codes well. Following a description, using test results and working within the time were all part of that test. Two studies from 2026 point the same way. In one, the coding strength of six models didn’t carry over to clarifying unclear tasks. In the other, models such as GPT-5-Coder were excellent coders without a good strategy for asking."
+   },
+   {
+    "setup": "Your request for a refund function doesn’t mention orders paid with a gift card. The model replies with one function and no comment. You try it on five orders paid by bank card, and all five come out right.",
+    "question": "Where can you find out what the model decided about gift cards?",
+    "options": [
+     "In how the code treats such an order",
+     "In a list of points that it left open",
+     "In the first error that a customer gets",
+     "In the results of your five orders"
+    ],
+    "answer": 0,
+    "explanation": "When a model codes instead of asking, its guess ends up inside the code. The function does something with a gift card order, even if that’s only the same as any other order. Your five orders were all paid by bank card, so they can’t show it. The reply had no list of open points, and a wrong refund may never raise an error. In a 2024 study, code models answered flawed problems with code more than 60 percent of the time, and they passed the tests far less often than with complete problems."
+   },
+   {
+    "setup": "You let an agent score how complete each ticket is. As a trial, you deleted the tax rule, which each invoice needs, from an invoice ticket. The score stayed at 9 out of 10. Now a new ticket scores 9.",
+    "question": "What should you do with the new ticket that scored 9?",
+    "options": [
+     "Accept only a 10 from now on",
+     "Have the agent score it twice more",
+     "Start the run, because 9 is a high score",
+     "Read it yourself for missing rules"
+    ],
+    "answer": 3,
+    "explanation": "An agent’s own view of a ticket is a weak test of what’s missing. In your trial a vital rule was gone and the score didn’t move, so a 9 can’t tell you that the new ticket is complete. More scores or a higher bar still rely on a judge that missed the gap. You know what an invoice needs, so read it. In 2026, researchers removed key cues from real bug reports, and the agents’ self-assessments before the run only weakly tracked the loss."
+   }
+  ]
+ },
+ "review": {
+  "subject": "Reviewing AI-Generated Code",
+  "title": "Where a review makes you look",
+  "family": "wine",
+  "belief": "I checked everything it flagged, so it’s fine.",
+  "leaving": "Its list shows you where the AI looked. Read the rest yourself.",
+  "excuses": [
+   "It flagged plenty.",
+   "It never missed one before.",
+   "The build was green."
+  ],
+  "rest": null,
+  "questions": [
+   {
+    "setup": "Before you open a large change to a shop’s checkout page, an AI reviewer gives you a list of five lines to look at. You start from that list.",
+    "question": "Where are you now most likely to miss a bug?",
+    "options": [
+     "On lines the AI called serious",
+     "On lines the list leaves out",
+     "On lines with a suggested fix",
+     "On the first line of the list"
+    ],
+    "answer": 1,
+    "explanation": "A list tells you where to look, and so it also tells you where not to. All five listed lines get your attention, whether they come first, look serious or have a fix attached. The rest of the change gets less. In an experiment with 29 professional developers and a 2024 AI reviewer, people who started from its review focused on the places it had marked. They found more minor issues, but no more serious ones. A checklist of known trouble spots can have the same effect, in our view."
+   },
+   {
+    "setup": "To catch more bugs that could break your shop, you give five reviewers an AI’s list first, and they report 14 problems. Five others work without it and report 9. The extra five are misspelled names and outdated comments, and both groups take an hour.",
+    "question": "Did the AI’s list do what you wanted?",
+    "options": [
+     "No, because the group spent longer on the review",
+     "Yes, because it raised the quality of the review",
+     "No, because it added nothing that breaks the shop",
+     "Yes, because the group found more per hour"
+    ],
+    "answer": 2,
+    "explanation": "Count the kind of problem you care about. The list led to five more reports, and none of them could break the shop. More reports per hour, or a review that looks fuller, misses that goal. Both groups took an hour, so time isn’t the reason. In an experiment with 29 professional developers and a 2024 AI reviewer, people who started from its review found more minor issues, no more serious ones, and saved no time."
+   },
+   {
+    "setup": "Reviewers at a ferry company read the AI’s list first and then the change. Over six months, nearly all their own comments have been about places on that list. The last four outages came from code that nobody had commented on.",
+    "question": "When should reviewers get the AI’s list from now on?",
+    "options": [
+     "Once they’ve noted their own findings",
+     "After the change has gone live",
+     "Just before they open the change",
+     "While they read, next to each file"
+    ],
+    "answer": 0,
+    "explanation": "Whatever you see first steers where you look. If reviewers write down their own findings first, their attention isn’t tied to the list, and they can still use it afterwards. Before or beside the code, the list leads them again. After the launch it can’t stop an outage. In an experiment with 29 professional developers and a 2024 AI reviewer, people who started from its review stayed close to the places it had marked and found no more serious issues. The study didn’t test this new order, so that’s our advice, and you should check that it helps."
+   }
+  ]
+ }
+};
+
+/* ── The bosses. Each one is the cover of its subject, with a face. It has one part for each point of life. ── */
+const INK = '#171B2E';
+/* A face around 0,0. `eyes` holds the x of each eye, `r` its size, and `skin` is the color behind it. */
+function face({ eyes, r, mouth, wide, skin }, mood) {
+  const stroke = `stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  const k = r * .55;
+  const one = (x, i) => {
+    const side = eyes.length === 1 ? 0 : i === 0 ? 1 : -1;
+    const ball = `<circle cx="${x}" cy="0" r="${r}" fill="#fff"/><g class="pupil"><circle cx="${x}" cy="${r * .12}" r="${r * .46}" fill="${INK}"/><circle cx="${x + r * .15}" cy="${-r * .06}" r="${r * .13}" fill="#fff"/></g>`;
+    if (mood === 'out') return `<path d="M${x - k} ${-k}L${x + k} ${k}M${x + k} ${-k}L${x - k} ${k}" ${stroke}/>`;
+    if (mood === 'hurt') return side >= 0 ? `<path d="M${x - k} ${-k}L${x + k} 0L${x - k} ${k}" ${stroke}/>` : `<path d="M${x + k} ${-k}L${x - k} 0L${x + k} ${k}" ${stroke}/>`;
+    if (mood === 'laugh') return `<path d="M${x - k * 1.3} ${k * .6}Q${x} ${-k * 1.5} ${x + k * 1.3} ${k * .6}" ${stroke}/>`;
+    if (mood === 'worried') return `${ball}<path d="M${x - r} ${-r * 1.35 + side * r * .3}L${x + r} ${-r * 1.35 - side * r * .3}" ${stroke}/>`;
+    return `${ball}<path d="M${x - r - 1} 1V${-r - 2}H${x + r + 1}V1Q${x} ${-r * .75} ${x - r - 1} 1Z" fill="${skin}" transform="rotate(${side * 12} ${x} 0)"/><path d="M${x - r} ${-r * .1 - side * r * .25}L${x + r} ${-r * .1 + side * r * .25}" ${stroke}/>`;
+  };
+  const w = wide;
+  const mouths = {
+    smug: `<path d="M${-w} ${mouth + 2}Q${w * .2} ${mouth + 14} ${w} ${mouth - 12}" ${stroke}/>`,
+    worried: `<path d="M${-w} ${mouth + 6}q${w * .25} -14 ${w * .5} 0t${w * .5} 0t${w * .5} 0t${w * .5} 0" ${stroke}/>`,
+    hurt: `<ellipse cx="0" cy="${mouth + 4}" rx="${w * .55}" ry="17" fill="${INK}"/>`,
+    laugh: `<path d="M${-w} ${mouth - 10}H${w}Q${w * .8} ${mouth + 34} 0 ${mouth + 34}T${-w} ${mouth - 10}Z" fill="${INK}"/><path d="M${-w * .5} ${mouth + 24}Q0 ${mouth + 6} ${w * .5} ${mouth + 24}Q0 ${mouth + 36} ${-w * .5} ${mouth + 24}Z" fill="#fff"/>`,
+    out: `<path d="M${-w * .8} ${mouth + 4}H${w * .8}" ${stroke}/><path d="M${w * .1} ${mouth + 6}V${mouth + 20}a10 10 0 0 0 20 0V${mouth + 6}" fill="#fff" stroke="${INK}" stroke-width="6"/>`,
+  };
+  return eyes.map(one).join('') + mouths[mood];
+}
+const block = (x, y, w, h, tone, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--${tone})"/>`;
+const room = (x, y, tone) => `<rect x="${x + 5}" y="${y + 5}" width="110" height="126" fill="var(--${tone})" stroke="var(--light)" stroke-width="10"/>`;
+/* The boss of How LLMs Work is a bar chart. Every bar stands on the ground at y 440. The first bar in the list falls first. */
+const GROUND = 440;
+function chart({ face: [x, width, height], bars, watched }) {
+  const eyes = (left, w, h) => `<circle cx="${left + w * .3}" cy="${GROUND - h + 26}" r="4.5" fill="${INK}"/><circle cx="${left + w * .7}" cy="${GROUND - h + 26}" r="4.5" fill="${INK}"/>`;
+  return {
+    feet: x + width / 2,
+    parts: bars.map(([left, w, h, tone]) => block(left, GROUND - h, w, h, watched ? 'light' : tone) + (watched ? eyes(left, w, h) : '')),
+    core: mood => `${block(x, GROUND - height, width, height, 'highlight', 6)}<g transform="translate(${x + width / 2} ${GROUND - height + 92})">${face({ eyes: [-28, 28], r: 24, mouth: 62, wide: 34, skin: '#F3B27C' }, mood)}</g>`,
+  };
+}
+const BOSSES = {
+  /* One clear winner, as on the cover. */
+  temperature: chart({ face: [218, 124, 380], bars: [[476, 54, 74, 'mid'], [30, 54, 96, 'light'], [414, 54, 134, 'light'], [92, 54, 178, 'mid'], [352, 54, 214, 'mid'], [154, 54, 250, 'light']] }),
+  /* The same on both sides, but for one bar. */
+  zero: chart({ face: [222, 116, 390], bars: [[4, 36, 90, 'light'], [520, 36, 90, 'light'], [48, 36, 160, 'mid'], [476, 36, 160, 'mid'], [92, 36, 120, 'light'], [432, 36, 120, 'light'], [136, 36, 220, 'mid'], [388, 36, 220, 'mid'], [180, 36, 290, 'light'], [344, 36, 262, 'light']] }),
+  /* One giant, and stumps around it. */
+  oneRun: chart({ face: [200, 160, 424], bars: [[2, 34, 30, 'mid'], [524, 34, 44, 'light'], [42, 34, 52, 'light'], [484, 34, 26, 'mid'], [82, 34, 38, 'mid'], [444, 34, 58, 'light'], [122, 34, 66, 'light'], [404, 34, 40, 'mid'], [162, 34, 46, 'mid'], [364, 34, 72, 'light']] }),
+  /* A crowd, and every one of them is watching you. */
+  attempts: chart({ watched: true, face: [226, 108, 300], bars: [[6, 36, 196], [518, 36, 204], [50, 36, 222], [474, 36, 190], [94, 36, 208], [430, 36, 226], [138, 36, 234], [386, 36, 212], [182, 36, 218], [342, 36, 238]] }),
+  /* The likeliest word first, and the others in their order. The least likely one falls first. */
+  tokens: chart({ face: [6, 116, 400], bars: [[518, 36, 26, 'light'], [475, 36, 40, 'mid'], [432, 36, 56, 'light'], [389, 36, 76, 'mid'], [346, 36, 100, 'light'], [303, 36, 130, 'mid'], [260, 36, 166, 'light'], [217, 36, 208, 'mid'], [174, 36, 256, 'light'], [131, 36, 312, 'mid']] }),
+  /* Two other subjects, to show that the idea carries over. E110 does not build these. */
+  specs: {
+    drop: 53,
+    parts: [room(400, 30, 'base'), room(40, 30, 'mid'), room(280, 30, 'mid'), room(40, 304, 'base'), room(400, 304, 'mid'), room(160, 30, 'base'), room(40, 167, 'base'), room(400, 167, 'base'), room(280, 304, 'base'), room(160, 304, 'mid')],
+    core: mood => `<rect x="165" y="172" width="230" height="126" fill="var(--highlight)" stroke="var(--light)" stroke-width="10"/><g transform="translate(280 218)">${face({ eyes: [-52, 52], r: 26, mouth: 44, wide: 34, skin: '#F3B27C' }, mood)}</g>`,
+  },
+  review: {
+    parts: [block(20, 384, 210, 34, 'mid'), block(20, 60, 330, 34, 'mid'), block(20, 330, 270, 34, 'mid'), block(20, 114, 250, 34, 'mid'), block(20, 276, 300, 34, 'mid'), block(20, 168, 220, 34, 'mid')],
+    core: mood => `<path d="M402 288L506 408" stroke="var(--light)" stroke-width="42" stroke-linecap="round"/><circle cx="318" cy="190" r="136" fill="var(--highlight)" stroke="var(--light)" stroke-width="28"/><g transform="translate(318 162)">${face({ eyes: [0], r: 56, mouth: 86, wide: 42, skin: '#F3B27C' }, mood)}</g>`,
+  },
+};
+
+const FORCES = [{ name: 'Poke', size: 1 }, { name: 'Hit', size: 2 }, { name: 'All in', size: 3 }];
+const KEYS = Object.keys(DATA);
+let key = KEYS[0], s;
+
+function start() {
+  const f = DATA[key], n = f.questions.length;
+  s = { round: 0, phase: 'ask', boss: n * 2, bossMax: n * 2, you: n + 2, youMax: n + 2, lastBoss: n * 2, lastYou: n + 2, log: [], entered: false };
+}
+const last = () => s.log[s.log.length - 1];
+const times = n => ['never', 'once', 'twice'][n] ?? `${n} times`;
+
+const cells = (max, left, before, fromLeft) => {
+  const list = Array.from({ length: max }, (_, i) => `<i class="${i < left ? '' : i < before ? 'gone now' : 'gone'}"></i>`);
+  return `<div class="cells" aria-hidden="true">${(fromLeft ? list : list.reverse()).join('')}</div>`;
+};
+function bossPicture(mood, motion) {
+  const b = BOSSES[key], lost = s.bossMax - s.boss, before = s.bossMax - s.lastBoss;
+  const parts = b.parts.map((p, i) => `<g class="part${i < before ? ' out' : i < lost ? ' falling' : ''}" style="--way:${i % 2 ? -1 : 1};animation-delay:${Math.max(0, i - before) * 90}ms">${p}</g>`).join('');
+  const label = { smug: 'It looks sure of itself.', worried: 'It looks worried.', hurt: 'It just got hit.', laugh: 'It’s laughing at you.', out: 'It’s flat on the floor.' }[mood];
+  return `<svg class="boss ${motion}" viewBox="0 0 560 440" role="img" aria-label="The boss, built from the cover of ${DATA[key].subject}. ${label}"><g class="all">${parts}<g class="core" style="--drop:${b.drop ?? 0}px;--feet:${b.feet ?? 280}px">${b.core(mood)}</g></g></svg>`;
+}
+function speech() {
+  const f = DATA[key];
+  if (s.log.length === 0) return { text: f.belief, loud: true };
+  const hit = last();
+  if (s.phase === 'ask') return s.boss === 1 ? { text: 'I’m fine. I’m still standing.' } : { text: s.you <= 2 ? 'You look tired.' : f.belief, loud: s.you > 2 };
+  if (!hit.right) return { text: hit.force === 3 ? 'All in? On that?' : `See? ${f.belief}` };
+  return { text: f.excuses[s.log.filter(l => l.right).length - 1] };
+}
+function arena(mood, motion) {
+  const f = DATA[key], line = speech(), hit = s.phase === 'told' ? last() : null;
+  return `<section class="arena" aria-label="The boss"><p class="who">${f.subject}</p><p class="title">${f.title}</p>
+    <div class="life"><p><span>The belief</span><span>${s.boss} of ${s.bossMax}</span></p>${cells(s.bossMax, s.boss, s.lastBoss, true)}</div>
+    <div class="stage"><p class="bubble${line.loud ? ' loud' : ''}" style="--tail:${Math.round((BOSSES[key].feet ?? 280) / 5.6)}%;--say:${s.entered ? hit ? '.45s' : '0s' : '.55s'}">“${line.text}”</p>${bossPicture(mood, motion)}</div>
+    ${hit && s.lastBoss > s.boss ? `<span class="blow" aria-hidden="true">−${s.lastBoss - s.boss}</span>` : ''}</section>`;
+}
+const yourLife = () => `<div class="life"><p><span>You</span><span>${s.you} of ${s.youMax}</span></p>${cells(s.youMax, s.you, s.lastYou, false)}</div>`;
+const roundMark = () => `<p class="round">Round <b>${s.round + 1}</b> of ${DATA[key].questions.length}</p>`;
+
+function askScreen() {
+  const q = DATA[key].questions[s.round];
+  return `<div class="panel ${DATA[key].family}">${arena(s.boss <= s.bossMax / 3 ? 'worried' : 'smug', s.entered ? 'idle' : 'enter')}
+    <section class="yours">${roundMark()}${yourLife()}
+      <p class="ask">${q.setup}</p><h1 tabindex="-1" id="question">${q.question}</h1>
+      <fieldset class="options" aria-labelledby="question">${q.options.map((o, i) => `<label class="option"><input type="radio" name="answer" value="${i}">${o}</label>`).join('')}</fieldset>
+      <div class="force"><h2>How sure are you?</h2><div class="row">${FORCES.map(x => `<button class="blowkind" data-force="${x.size}" disabled>${x.name}<span aria-hidden="true">${'<i></i>'.repeat(x.size)}</span><span class="sr">, ${x.size}</span></button>`).join('')}</div>
+      <p>If you’re right, it loses that much. If you’re wrong, you do.</p></div>
+      <div class="ways"><button class="quiet" data-do="sources">← Back</button><button class="quiet" data-do="sources">Skip the fight</button></div></section></div>`;
+}
+function toldScreen() {
+  const f = DATA[key], q = f.questions[s.round], hit = last(), off = s.lastBoss - s.boss;
+  const isOver = s.you === 0 || s.round === f.questions.length - 1;
+  const title = hit.right ? (off > 0 ? `Right. ${off} off it.` : 'Right. It’s barely standing.') : s.you === 0 ? 'Wrong. That was your last one.' : `Wrong. ${s.lastYou - s.you} off you.`;
+  return `<div class="panel ${f.family}">${arena(hit.right ? 'hurt' : 'laugh', hit.right ? 'hurt' : 'swing')}
+    <section class="yours">${roundMark()}${yourLife()}
+      <div class="told"><h1 tabindex="-1">${title}</h1><p class="q">${q.question}</p>
+      <ul class="marks">${hit.right ? '' : `<li class="bad">${q.options[hit.pick]}<small>Your answer</small></li>`}<li>${q.options[q.answer]}<small>${hit.right ? 'Your answer, and the right one' : 'The right answer'}</small></li></ul>
+      ${hit.held ? '<p style="margin-bottom:12px"><b>It won’t go down before the last question.</b></p>' : ''}
+      ${hit.right ? `<details><summary>Why is that right?</summary><p class="why">${q.explanation}</p></details>` : `<p class="why">${q.explanation}</p>`}
+      <button class="pill" data-do="next">${isOver ? 'See how it ended' : 'Next round'}</button></div></section></div>`;
+}
+function sureLine() {
+  const all = s.log.filter(l => l.force === 3), right = all.filter(l => l.right).length;
+  const hits = s.log.filter(l => l.right).length;
+  if (all.length === 0) return hits === s.log.length ? 'You never went all in, and you were right every time. Trust yourself more.' : 'You never went all in.';
+  if (right === all.length) return `You went all in ${times(all.length)}, and you were right${all.length > 1 ? ' every time' : ''}.`;
+  return right === 0 ? `You went all in ${times(all.length)}, and you were wrong${all.length > 1 ? ' every time' : ''}.` : `You went all in ${times(all.length)}, and you were right ${times(right)}.`;
+}
+function endScreen() {
+  const f = DATA[key], won = s.boss === 0, out = s.you === 0;
+  s.lastBoss = s.boss; /* The bars that fell are gone, and don't fall twice. */
+  const rows = s.log.map((l, i) => `<li><span>Round ${i + 1}</span><span>${FORCES[l.force - 1].name}<span class="pips" aria-hidden="true">${'<i></i>'.repeat(l.force)}</span></span><b class="${l.right ? 'ok' : ''}">${l.right ? 'Right' : 'Wrong'}</b></li>`).join('');
+  const words = won
+    ? `<p class="old"><span>“${f.belief}”</span></p><h1 tabindex="-1">Gone.</h1><p class="new">${f.leaving}</p>
+       <div class="go"><button class="pill pill--warm" data-do="sources">See the sources</button><button class="quiet" data-do="again">Fight it again</button></div>`
+    : `<p class="old">“${f.belief}”</p><h1 tabindex="-1">${out ? 'It got you.' : 'Still up.'}</h1><p class="plain">${out ? `It had ${s.boss} left.` : `It has ${s.boss} left. ${s.log.every(l => l.right) ? 'You were right every time, so hit harder.' : 'You can miss one, but not the last one.'}`}</p>
+       <div class="go"><button class="pill pill--warm" data-do="again">Fight it again</button><button class="quiet" data-do="sources">Go on to the sources</button></div>`;
+  return `<div class="panel end ${won ? 'win' : ''} ${f.family}"><section class="arena"><div class="words"><p class="who">${f.subject}</p><p class="title">${f.title}</p>${words}${f.rest ? `<p class="rest">${f.rest.text}${f.rest.title ? ` <a href="#">Read “${f.rest.title}”</a>` : ""}</p>` : ''}</div>
+    <div class="side"><div class="card"><ol aria-label="Your rounds">${rows}</ol><p>${sureLine()}</p></div>${bossPicture(won ? 'out' : 'laugh', won ? 'flat' : 'idle')}</div></section></div>`;
+}
+
+function draw(focus) {
+  document.querySelector('.bar').innerHTML = `<span><label for="fight">Mockup of the boss fight: </label><select id="fight">${KEYS.map(k => `<option value="${k}"${k === key ? ' selected' : ''}>${DATA[k].title}</option>`).join('')}</select></span><button data-end="win">A win</button><button data-end="loss">A loss</button>`;
+  document.getElementById('stage').innerHTML = { ask: askScreen, told: toldScreen, end: endScreen }[s.phase]();
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+const say = text => { document.getElementById('status').textContent = text; };
+const top0 = () => scrollTo(0, 0);
+
+function strike(pick, force) {
+  const f = DATA[key], q = f.questions[s.round], right = pick === q.answer;
+  const isLast = s.round === f.questions.length - 1;
+  s.lastBoss = s.boss; s.lastYou = s.you;
+  let held = false;
+  if (right) { held = !isLast && s.boss - force < 1; s.boss = Math.max(isLast ? 0 : 1, s.boss - force); }
+  else s.you = Math.max(0, s.you - force);
+  s.log.push({ pick, force, right, held });
+  s.phase = 'told'; s.entered = true;
+}
+const DO = {
+  next: () => {
+    const isOver = s.you === 0 || s.round === DATA[key].questions.length - 1;
+    if (isOver) s.phase = 'end';
+    else { s.round++; s.phase = 'ask'; s.lastBoss = s.boss; s.lastYou = s.you; }
+    top0(); draw('h1');
+    if (isOver) say(s.boss === 0 ? `The belief is gone. ${sureLine()}` : `The belief has ${s.boss} left. ${sureLine()}`);
+  },
+  again: () => { start(); top0(); draw('h1'); },
+  sources: () => say('The mockup stops here. In the app this opens another page of the lesson.'),
+};
+function jumpToEnd(kind) {
+  start();
+  const f = DATA[key], n = f.questions.length;
+  for (let i = 0; i < n && s.you > 0; i++) {
+    s.round = i;
+    const a = f.questions[i].answer;
+    strike(kind === 'win' ? a : i === 1 ? a : (a + 1) % 4, kind === 'win' ? [2, 3, 2, 3, 2][i] : [2, 1, 3, 3, 3][i]);
+  }
+  s.phase = 'end'; top0(); draw('h1');
+}
+
+document.addEventListener('change', event => {
+  if (event.target.id === 'fight') { key = event.target.value; start(); top0(); draw(); return; }
+  if (event.target.name !== 'answer') return;
+  document.querySelectorAll('.blowkind').forEach(b => { b.disabled = false; });
+  look(event.target);
+});
+/* It looks at the answer that you look at, and gives nothing away. */
+function look(input) {
+  const boss = document.querySelector('.boss');
+  boss?.style.setProperty('--px', '9px');
+  boss?.style.setProperty('--py', `${-6 + Number(input.value) * 5}px`);
+}
+document.addEventListener('mouseover', event => { const input = event.target.closest?.('.option')?.querySelector('input'); if (input) look(input); });
+document.addEventListener('click', event => {
+  const d = event.target.closest('button')?.dataset;
+  if (!d) return;
+  if (d.end) jumpToEnd(d.end);
+  if (d.do) DO[d.do]();
+  if (d.force) {
+    const picked = document.querySelector('[name=answer]:checked');
+    strike(Number(picked.value), Number(d.force));
+    top0(); draw('[data-do=next]');
+    const q = DATA[key].questions[s.round];
+    say(`${last().right ? 'Right' : 'Wrong'}. The answer is “${q.options[q.answer]}”. The belief has ${s.boss} of ${s.bossMax} left. You have ${s.you} of ${s.youMax} left.`);
+  }
+});
+start();
+draw();
+</script>
+</body>
+</html>

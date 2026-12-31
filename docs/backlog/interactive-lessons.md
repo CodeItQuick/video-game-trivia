@@ -1275,6 +1275,476 @@ stands as a comment, and take the flag out of the `test` script.
 
 ---
 
+## E110 — A Boss Worth Fighting
+
+Filed on 2026-12-31. The user said that the boss fight "is too plain looking and not
+entertaining enough currently", chose a mockup of a new one, and asked for it in "the first
+set of lessons under How LLMs Work". Those are the five lessons of Sampling &
+Reproducibility.
+[`docs/design/lessons.md`](../design/lessons.md#the-boss-fight) holds the design, and
+[`boss-fight.html`](../design/lessons/boss-fight.html) is the mockup. You can play it.
+
+**What is wrong today.** There is no boss to see, only a bar of segments. A player has three
+hearts, so in a fight of three questions only somebody who misses all of them loses. The fight
+looks the same in all 373 lessons, and it says nothing about how sure the player was.
+
+**What replaces it.** The wrong belief is the boss. It has a face, it says the belief out
+loud, and it falls apart as the player hits it. The player answers, and says how sure they are
+by how hard they hit.
+
+**The measure.** The user plays the five fights (QUIZ-1433), and says whether they'd play the
+next one. No model scores a fight.
+
+**Decisions (2026-12-31):**
+- The questions, the options and the explanations come from the bank, as they do today. Only
+  what the boss says is new.
+- A lesson opts in with a new field, `boss`. A lesson without one keeps `BossFight.vue`, and
+  nothing about it changes. Don't delete that file.
+- All five lessons share one subject, so their bosses are all bar charts. Each has its own
+  shape and its own excuses, because five equal fights in a row would be plain again.
+- Four of the five are lessons that are read, with no `bet`. They keep their pages. Only their
+  last game changes.
+
+| Lesson | The belief | What the player leaves with |
+|---|---|---|
+| `what-temperature-changes` | Low means smarter. | Low means steadier. Use it where one odd pick breaks things. |
+| `temperature-zero-still-varies` | Zero means the same answer every time. | Zero makes it steadier, not identical. Check the facts, not the exact words. |
+| `one-run-is-one-draw` | One run tells you how good it is. | One run is one draw. Run it a few times, and note what it ran on. |
+| `many-attempts-and-a-way-to-pick` | More tries are all it takes. | More tries aren't enough. You need a way to pick the good one. |
+| `choosing-each-token` | How it picks a word doesn't matter. | It matters. When you need one exact answer, don't leave the pick to luck. |
+
+### How to work a story of this epic
+
+The stories are written for Opus on medium effort. Do them in number order, each in a fresh
+session. This prints one story without the rest of the file:
+
+```bash
+sed -n '/^### QUIZ-1428 /,/^---$/p' docs/backlog/interactive-lessons.md
+```
+
+1. Work on one branch for the whole epic, `e110-boss-fight`, cut from a `main` that has this
+   section and the mockup. Commit each story on its own. Don't push unless the user asks.
+2. Read the story, then "The boss fight" in `docs/design/lessons.md`, then its pictures. Open
+   the mockup when you need a size, a drawing or an animation. Where they differ, the story
+   wins, then the design page, then the mockup.
+3. Steps 3 to 11 of "How to work a story of this epic" in E109 hold here too: the words, the
+   skills to load, the commands of each package, the screens to look at, and what to update.
+   So do the six rules under them, with one exception: on the question, `Hit` and `All in` are both
+   filled, because they're one choice.
+4. `npm run check:tokens` is red before you start, with 177 `arbitrarySizes` (QUIZ-1422). Your
+   change is clean if it's still 177 and no other count is over its baseline. Nobody asked you to fix it here.
+5. Port the mockup, don't paste it. It builds strings of HTML, and the app draws with Vue
+   templates and never with `v-html`. Its colors are hex values, and the app uses `--cover-*`
+   and `--color-*`. `LessonPanel.vue`, `LessonHead.vue`, `AppButton.vue` and
+   `QuestionSetup.vue` already do a part of the work.
+6. The new files go in `frontend/src/features/lessons/boss/`, and their classes start with
+   `fight`, because `BossFight.vue` uses `boss-`.
+
+QUIZ-1433 is for the user, and no model closes it. The epic closes after its stories are done
+or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1427 · Don't put every right answer of the first lesson on top
+**Type:** Bug | **Priority:** P1
+**Depends on:** nothing
+**Discovered by:** drawing the new boss fight on 2026-12-31. `bossQuestions` in
+`domain/src/lessons/boss-fight.ts` sorts the options by their text. In "What temperature
+changes" that puts the right answer first in all three questions, so somebody who always picks
+the top one wins. It's the only one of the 373 lessons with questions where every right answer
+has the same place, and it's the first lesson that a new player meets. A fight where you go
+all in on the top answer isn't a fight.
+
+**Value alone:** the three questions of the first lesson show whether the player got the idea.
+
+**Work,** in `domain/src/lessons/boss-fight.ts`:
+- The place of the right answer depends on the lesson and the round, and not on the words:
+
+  ```ts
+  /**
+  Where the right answer stands in each round. The id of the lesson picks the start, so a
+  fight looks the same on each visit, and two rounds in a row never share a place. QUIZ-1427.
+  */
+  const PLACES = [2, 0, 3, 1];
+
+  function placeOf(lessonId: string, round: number): number {
+      const codeSum = [...lessonId].reduce((sum, character) => sum + character.codePointAt(0)!, 0);
+      const place = PLACES[(codeSum + round) % PLACES.length]!;
+      return place;
+  }
+  ```
+- In `bossQuestions`, sort the three wrong options, `a`, `b` and `e`, by their text as today.
+  Then put `c` among them at `placeOf(lesson.id, round)`, where `round` is the index of the
+  question in the fight. That is also `answer`
+- Say this in the comment above `bossQuestions`, which still says that the options are sorted
+
+**Tests,** in `domain/tests/boss-fight.test.ts`:
+- A fight of three questions in the lesson `l` has its right answers at 2, 0 and 3. The test
+  that expects `['Alpha', 'Beta', 'Mu', 'Zeta']` and 2 passes without a change
+- `what-temperature-changes` has its right answers at 0, 3 and 1
+- Every shipped lesson with three questions or more has them in at least two places
+
+**Out of scope:** the order of the options in a quiz, and the words of any question.
+
+**Acceptance Criteria:**
+- No lesson with three or more questions has all its right answers in one place, and a test
+  checks every lesson
+- A question shows its options in the same order each time it's opened
+
+---
+
+### QUIZ-1428 · Fight the belief of the first lesson
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1427
+**Discovered by:** the user, on 2026-12-31: the boss fight is too plain.
+
+**Value alone:** the player of "What temperature changes" faces "Low means smarter.", picks how
+hard to hit it, and can win or lose. The boss stands still until QUIZ-1429.
+
+**Pictures:** `boss-ask-1280.png`, `boss-ask-390.png`, `boss-right-390.png`,
+`boss-wrong-1280.png`, `boss-won-1280.png` and `boss-lost-1280.png`. In this story the boss
+always looks as in the first one, and always says the belief. The end shows no boss and no rounds.
+
+**Work, the domain:**
+- In `domain/src/lessons/lesson.ts`, add this type, and `boss?: Boss` to `LessonBase`:
+
+  ```ts
+  /**
+  The belief as the boss of the last game, and what the player leaves with once it's gone. QUIZ-1428.
+  */
+  export type Boss = { belief: string; leaving: string };
+  ```
+- In `domain/src/lessons/llm-fundamentals.ts`, add this to `whatTemperatureChanges`:
+
+  ```ts
+  boss: { belief: 'Low means smarter.', leaving: 'Low means steadier. Use it where one odd pick breaks things.' },
+  ```
+- In `domain/scripts/checks/lesson-check.ts`, add `bossProblems(lesson)`, called beside
+  `betProblems`. With no `boss` it returns nothing. Its messages:
+  - `<id>: boss belief has 13 words, over 12`, with `MAX_BELIEF_WORDS`
+  - `<id>: has a boss, so it needs bossFight`, for a lesson that is read and has a `close`
+  - `<id>: the boss and decide say different things`, for a lesson that is played, when
+    `belief` isn't its `walkedIn` or `leaving` isn't its `leaving`
+- The API needs no change: `GET /api/lessons/:id` sends the whole lesson
+
+**Work, the rules,** in `boss/fight.ts`. No Vue in this file:
+
+```ts
+/** `before` is what was left before the last hit, so the screen can show what just went. */
+export type Life = { full: number; left: number; before: number };
+export type Round = { pick: number; force: number; isRight: boolean };
+/** `isHeld`: the last hit would have ended the belief before the last round. */
+export type Fight = { questionCount: number; rounds: Round[]; belief: Life; you: Life; isHeld: boolean };
+
+export const FORCES = [{ name: 'Poke', size: 1 }, { name: 'Hit', size: 2 }, { name: 'All in', size: 3 }];
+```
+- `startFight(questionCount)`, `strike(fight, round)`, which returns a new fight, `isOver(fight)`
+  and `isWon(fight)` follow "The rules" in the design page
+- `resultHeading(fight)` and `endWords(fight)` give the words of its tables "The result" and
+  "The end". `endWords` returns `{ heading, line }`, and no `line` when the fight is won
+
+**Work, the screens:**
+- `lesson-types.ts` gets the same `Boss` and `boss?`
+- `boss/bosses.ts` holds the shape of each boss, by the id of the lesson, and `BossPicture.vue`
+  draws it on a canvas of 560 by 440. Every bar stands on the ground, at y 440. The first bar in
+  the list goes first:
+
+  ```ts
+  export type Bar = { x: number; width: number; height: number; tone: CoverTone };
+  export type BossShape = { face: Omit<Bar, 'tone'>; bars: Bar[] };
+  ```
+  `CoverTone` comes from `subject-covers.ts`. The numbers for `what-temperature-changes` are in
+  `BOSSES.temperature` of the mockup, as `[x, width, height, tone]`
+- `BossFace.vue` draws the face, from `face()` in the mockup: the `smug` one for now, at the
+  middle of its bar and 92 below its top. The picture is an `svg` with `role="img"` and the label
+  `The boss, built from the cover of How LLMs Work. It looks sure of itself.`
+- `LifeBar.vue` draws one row of cells, with its name and `3 of 6` above it. The cells are
+  `aria-hidden`. The cells of the belief empty from the right, and those of the player from the
+  left
+- `BeliefFight.vue` holds the fight, in a `LessonPanel` with the class `fight`. Its props are `lesson`, `boss` and
+  `questions`. It emits `back`, `leave` for the sources, and `finished` when the end shows. Give
+  the question, the result and the end each a component of their own: `FightQuestion.vue`,
+  `FightResult.vue` and `FightEnd.vue`. The picture stays in the page from the first question to
+  the last result, because QUIZ-1429 moves it
+- The head is `LessonHead.vue`. Make its `current` optional. Without it, it draws no marks
+
+**Work, the page,** in `LessonPage.vue`:
+- A lesson with a `boss` and with `questions` shows `BeliefFight` on the step `close`, next to
+  `DecideScreen` and written like it, with `mounted` and `v-show`. The `section` with the class
+  `lesson-close` isn't drawn then
+- `onPlayStep` is true on that step too, so the page drops its own head, heading and buttons
+- `back` opens the step before, and `leave` the next one. `finished` sets `finishedByStep.close` to
+  `true`, which records the lesson as completed, as today
+- The fight stays in the page when the player opens another step, so it waits where they left it. A
+  reload starts it again at round 1. Today's fight does the same
+
+**The focus:** after a hit, on the button that leads on. After that button, on the next question
+or on the heading of the end. After `Fight it again`, on the first question. Each time, set
+`document.documentElement.scrollTop = 0` and focus with `preventScroll`, so a phone shows the
+boss first.
+
+**Tests:**
+- New `frontend/test/features/lessons/fight.test.ts`:
+  - 3 questions start at 6 and 5, and 5 questions at 10 and 7
+  - Right with 3, twice, of 3 questions: the belief has 3, then 1, and the second hit is held.
+    Right with 1 in the last round: won
+  - Wrong with 1, then right with 3 twice: won
+  - Wrong with 3, twice: over after two rounds, with 0 left for the player and 6 for the belief
+  - Wrong with 2, right with 1, wrong with 3: `It got you.` in the last round, and not `Still up.`
+  - Right with 1, three times: over, not won, `Still up.` and
+    `It has 3 left. You were right every time, so hit harder.`
+  - Right with 3, twice, then wrong with 1: `It has 1 left. You can miss one, but not the last one.`
+  - Each heading of "The result", as a literal
+- New `frontend/test/features/lessons/belief-fight.test.ts`:
+  - The three hits are disabled until an answer is picked
+  - A right answer keeps the explanation closed, and a wrong one shows it
+  - The status line says `Right. The answer is “…”. The belief has 3 of 6 left. You have 5 of 5 left.`
+  - A won fight emits `finished` once, and shows `Gone.` with the `leaving` text
+  - `Fight it again` starts at `Round 1 of 3` with everything full
+- `lesson-page.test.ts`: a lesson with a `boss` shows the fight in the panel, with no `Lesson
+  steps` navigation, and one without a `boss` still shows `.boss-fight`
+- `lesson-check.test.ts`: one case for each message of `bossProblems`
+- `e2e/contrast.spec.ts`: add `the boss fight` to `pagesToRead`, at
+  `/?lesson=what-temperature-changes&step=4&track=ai-assisted-developer`, ready on `.fight`
+
+**Out of scope:** the other moods, the excuses and every animation (QUIZ-1429), the rows of
+rounds (QUIZ-1430), and every other lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-temperature-changes&step=4&track=ai-assisted-developer` looks like its pictures at
+  1280 px and at 390 px, apart from what the later stories add
+- A whole fight works with Tab, the arrow keys, Space and Enter alone
+- The lesson counts as completed after a fight that was won, and after one that was lost
+- The six other lessons that are played, and every lesson that is read, look and work as before
+
+---
+
+### QUIZ-1429 · Make the boss react
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1428
+**Discovered by:** the user, on 2026-12-31: the boss fight isn't entertaining enough.
+
+**Value alone:** each answer has a visible result. The boss winces and loses bars, or lunges at
+the player and laughs, and it has something to say about both.
+
+**Pictures:** `boss-right-1280.png`, `boss-wrong-1280.png`, `boss-won-1280.png` and
+`boss-lost-1280.png`. Play the mockup too, because a picture can't show the motion.
+
+**Work, the domain:**
+- `Boss` gets `excuses: string[]`, what it says after each right answer, in order. It gets it in
+  `lesson.ts` and in the copy in the frontend, `lesson-types.ts`. In `whatTemperatureChanges`:
+
+  ```ts
+  excuses: ['Everybody sets it to 0.', 'It felt smarter to me.', 'A senior told me once.'],
+  ```
+- A belief has no evidence, so an excuse is something people say, and never a fact
+
+**Work, the logic,** in `boss/boss-mood.ts`:
+- `moodOf(fight, screen)`, where `screen` is `'question'`, `'result'` or `'end'`, gives `smug`,
+  `worried`, `hurt`, `laughs` or `out`, by "How the boss looks" in the design page
+- `lineOf(fight, screen, boss)` gives what it says, by the table "What the boss says". At the end
+  it says nothing
+
+**Work, the screens:**
+- `BossFace.vue` draws all five moods, from `face()` in the mockup
+- The label of the picture ends with the mood: `It looks sure of itself.`, `It looks worried.`,
+  `It just got hit.`, `It’s laughing at you.` or `It’s flat on the floor.`
+- The end shows the picture too, `out` or `laughs`
+- Every row of the table "Motion", with the keyframes of the mockup. The picture stays in the
+  page during the rounds, so change its classes and don't build it again
+- The end draws its own picture. Its bars are already gone there, and don't fall a second time
+- A new prop `isShown` tells `BeliefFight` whether its step is the open one. When it turns false, the
+  fight gets the class `fight--settled`, which has the same rules as reduced motion. The next hit, or
+  `Fight it again`, takes the class away. Without this, `See the sources` and then `← Back` plays the
+  whole end again
+- The eyes follow the option under the pointer, or the one with the focus, or the picked one: 9 to
+  the right, and from 6 up at the first option to 9 down at the last. They do the same for a right
+  and a wrong option
+- With `prefers-reduced-motion: reduce`, and with `fight--settled`, nothing moves, the bars are simply
+  gone, and the big number isn't shown
+
+**Tests:**
+- New `frontend/test/features/lessons/boss-mood.test.ts`: one case for each row of "What the boss
+  says" and for each mood. When the belief has 1 left and the player 2, it says
+  `I’m fine. I’m still standing.`
+- `belief-fight.test.ts`: after a right answer with 3, three bars have the class for a bar that fell,
+  and three don't. After `isShown` turned false the fight has `fight--settled`, and after the next hit it
+  doesn't
+- `domain/tests/boss-fight.test.ts`: every shipped `boss` has exactly one excuse for each question of
+  its fight
+
+**Out of scope:** sound, and any other lesson.
+
+**Acceptance Criteria:**
+- The fight looks like its pictures, and moves like the mockup
+- With reduced motion each screen shows its end state at once
+- A screen reader hears the result of a hit once, and not what the boss says about it
+- On a phone the page has no sideways scroll while the boss lunges or a bar falls
+
+---
+
+### QUIZ-1430 · Show how sure the player was
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1429
+**Discovered by:** drawing the fight on 2026-12-31. The player says how sure they are in each round,
+and the end of QUIZ-1428 doesn't use it.
+
+**Value alone:** the end says whether being sure went with being right, and that's something the
+player can use at work.
+
+**Pictures:** `boss-won-1280.png`, `boss-won-390.png` and `boss-lost-1280.png`.
+
+**Work:**
+- `sureLine(rounds)` in `boss/fight.ts` gives the line, by the table in "The end"
+- `FightEnd.vue` draws one row for each round, in an `ol` with the label `Your rounds`: `Round 1`, the
+  name of the hit with its marks, and `Right` or `Wrong`. The line stands under the rows
+- On a phone the rows stand between the buttons and the boss
+- The status line of the end says `The belief is gone.` or `The belief has 5 left.`, and then this line
+
+**Tests,** in `fight.test.ts`, each with the literal line:
+- Never all in, with every answer right. Never all in, with a miss
+- All in once and right. Once and wrong. Twice and right. Twice and wrong
+- All in 3 times and right once
+
+**Out of scope:** keeping these numbers after the page closes, and any score across lessons.
+
+**Acceptance Criteria:**
+- The end looks like its pictures at 1280 px and at 390 px
+- `Fight it again` starts with no rounds
+
+---
+
+### QUIZ-1431 · Fight the boss of a lesson that is read
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1429
+**Discovered by:** the scope the user gave on 2026-12-31. Four of the five lessons are old ones, with no
+`bet`, five questions, and a note under the fight about what they leave out.
+
+**Value alone:** "Temperature zero still varies" ends in a fight with "Zero means the same answer every
+time." After this story any lesson with a `bossFight` can have one, with words and a shape alone.
+
+**Pictures:** `boss-four-1280.png`, the first one. `boss-won-read-1280.png` and `boss-won-read-390.png`
+show where the note goes, in another lesson.
+
+**Work, the domain,** in `temperatureZeroStillVaries`. Write the words with no quotation
+marks around them, because the screen adds them:
+
+```ts
+boss: {
+    belief: 'Zero means the same answer every time.',
+    leaving: 'Zero makes it steadier, not identical. Check the facts, not the exact words.',
+    excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.', 'It worked on my machine.', 'Try turning it off and on again.'],
+},
+```
+The claims are `llm_fundamentals-08`, `-57` and `-62`. "Check the facts" is advice, as in the Ship it
+page of the lesson.
+
+**Work, the frontend:**
+- `bosses.ts` gets the shape in `BOSSES.zero` of the mockup, with ten bars
+- Move the note, today the `p` with the class `lesson-not-covered` in `LessonPage.vue`, into
+  `NotCoveredNote.vue`. It keeps its class, its link and the click that records the lesson as completed.
+  `LessonPage.vue` works out the link and its title as today, and passes them on
+- `BeliefFight` has a slot, which `FightEnd.vue` shows under its buttons. `LessonPage.vue` puts the note
+  in it when the lesson has a `bossFight`. A played lesson has none
+- The note stands on the colored ground there, so it and its link take `--cover-light`. The link has
+  `text-accent` today, which nobody can read on navy. This lesson shows no link, because it would name
+  the next lesson, so only a test shows it: see below
+- Moving the link out of `LessonPage.vue` may raise `focusVisibleGaps` in `check:tokens` from 22 to 23,
+  which is its baseline
+
+**Tests:**
+- `lesson-page.test.ts`: a lesson that is read, with a `boss`, shows its note at the end of the fight and
+  not before. With a `seeLessonId` that isn't the next lesson, the link in the note has no `text-accent`.
+  The tests of today about the note pass without a change
+- `domain/tests/boss-fight.test.ts` covers the excuses already
+- New in `frontend/test/features/lessons/bosses.test.ts`: every lesson with a `boss` has a shape, with two
+  bars for each of its questions. `lesson-steps.test.ts` shows how a test reads `allLessons`, and
+  `bossQuestions` is in `domain/src/lessons/boss-fight.ts`
+
+**Out of scope:** a bet, a toy or a call to make for this lesson. QUIZ-1421 decides about those.
+
+**Acceptance Criteria:**
+- `/?lesson=temperature-zero-still-varies&step=8&track=ai-assisted-developer` opens on the fight, with 10
+  for the belief, 7 for the player and five rounds
+- Its other eight steps look as before, and `← Back` leads from the fight to the Ship it page
+- `Low means smarter.` still has six bars and three rounds
+
+---
+
+### QUIZ-1432 · Fight the last three beliefs of the group
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1431
+**Discovered by:** the scope the user gave on 2026-12-31.
+
+**Value alone:** all five lessons of Sampling & Reproducibility end in a fight, each with another boss.
+
+**Pictures:** `boss-four-1280.png`, the last three. `boss-won-read-1280.png` is the end of "Many attempts
+and a way to pick".
+
+**Work, the domain:**
+
+```ts
+// oneRunIsOneDraw: llm_fundamentals-10, -59 and -60
+boss: {
+    belief: 'One run tells you how good it is.',
+    leaving: 'One run is one draw. Run it a few times, and note what it ran on.',
+    excuses: ['The demo went great.', 'I saw it work. Once.', 'Who has time for two runs?', 'The build was green.', 'Ship it and see.'],
+},
+// manyAttemptsAndAWayToPick: llm_fundamentals-11, -75 and -116
+boss: {
+    belief: 'More tries are all it takes.',
+    leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
+    excuses: ['Ten of them said the same thing.', 'Twenty more. I can feel it.', 'It was so close last time.', 'Tokens are cheap.', 'Fine. One more try.'],
+},
+// choosingEachToken: llm_fundamentals-115, -118, -119 and -120
+boss: {
+    belief: 'How it picks a word doesn\'t matter.',
+    leaving: 'It matters. When you need one exact answer, don\'t leave the pick to luck.',
+    excuses: ['Nobody touches that setting.', 'It\'s one word. Relax.', 'The default was fine for me.', 'I\'ve never even opened that menu.', 'It all sounds the same to me.'],
+},
+```
+
+**Work, the frontend:**
+- `bosses.ts` gets the shapes in `BOSSES.oneRun`, `BOSSES.attempts` and `BOSSES.tokens` of the mockup
+- The bars of `many-attempts-and-a-way-to-pick` each have two small eyes: `watched` in `chart()` of the
+  mockup. Add `isWatching?: boolean` to `BossShape`. These bars are all `light`
+- The boss of `choosing-each-token` stands at the left. The tail of what it says points at its face, and it
+  falls flat where it stands: `--tail` and `--feet` in the mockup
+
+**Tests:** `bosses.test.ts` and `domain/tests/boss-fight.test.ts` cover the three lessons with no change.
+
+**Out of scope:** the other five groups of How LLMs Work.
+
+**Acceptance Criteria:**
+- The fight is step 8 of each of the three lessons. At 1280 px its boss looks like its picture, and at
+  390 px it's laid out like `boss-ask-390.png`
+- The end of `many-attempts-and-a-way-to-pick` links to "Sampling many chains", and the link is easy to
+  read on the navy ground
+- You played each of the three to a win and to a loss, at both widths
+
+---
+
+### QUIZ-1433 · Play the five fights and decide what comes next
+**Type:** Spike | **Priority:** P1
+**Depends on:** QUIZ-1430, QUIZ-1432
+**Discovered by:** filing E110. The user asked for five lessons, and 368 others have questions too.
+
+**Value alone:** the user knows whether the fight is fun after five of them, before anybody writes more.
+
+**This story is for the user.** Play the five lessons, on a computer and on a phone, and decide:
+- Is it still fun in the fifth lesson, or does it need more variety
+- Is winning too easy or too hard. The rules are a few numbers in `boss/fight.ts`
+- Which lessons are next: the six other played ones, whose belief and closing line already exist, or the
+  other five groups of How LLMs Work
+- Which subjects need a boss of their own. The mockup has a floor plan for Agent Specs & Planning and a
+  magnifier for Reviewing AI-Generated Code. The other nine have no drawing yet
+
+**Work after the decision:** file the stories, and teach the `writing-a-lesson` skill about `boss` if more
+lessons get one.
+
+**Acceptance Criteria:**
+- The decision and its date stand here, and `NOW.md` names what is next
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1299,3 +1769,10 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
+| QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | No |
+| QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | No |
+| QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |
