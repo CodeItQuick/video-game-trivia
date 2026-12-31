@@ -7,7 +7,7 @@ result of a hit, and `out` goes flat.
 import { computed } from 'vue';
 import type { BossMood, FightScreen } from './boss-mood';
 import BossFace from './BossFace.vue';
-import { CANVAS, type BossShape } from './bosses';
+import { CANVAS, faceMiddleOf, type BossShape } from './bosses';
 import type { Life } from './fight';
 
 const { shape, subject, life, mood, screen, isRising = false, look } = defineProps<{
@@ -24,6 +24,8 @@ const { shape, subject, life, mood, screen, isRising = false, look } = definePro
 
 const FACE_BELOW_TOP = 92;
 const FALL_APART = 90;
+// How far along the top of a bar each of its eyes stands.
+const BAR_EYES = [0.3, 0.7];
 const LOOKS: Record<BossMood, string> = {
   smug: 'It looks sure of itself.',
   worried: 'It looks worried.',
@@ -32,7 +34,7 @@ const LOOKS: Record<BossMood, string> = {
   out: 'It’s flat on the floor.',
 };
 
-const faceMiddle = computed(() => shape.face.x + shape.face.width / 2);
+const faceMiddle = computed(() => faceMiddleOf(shape));
 const facePlace = computed(() => {
   const eyeLevel = CANVAS.height - shape.face.height + FACE_BELOW_TOP;
   return `translate(${faceMiddle.value} ${eyeLevel})`;
@@ -73,6 +75,9 @@ const eyes = computed(() => (look === undefined ? {} : { '--look-x': '9px', '--l
         :style="bar.motion"
       >
         <rect :x="bar.x" :y="CANVAS.height - bar.height" :width="bar.width" :height="bar.height" :fill="`var(--cover-${bar.tone})`" />
+        <template v-if="shape.isWatching">
+          <circle v-for="side in BAR_EYES" :key="side" :cx="bar.x + bar.width * side" :cy="CANVAS.height - bar.height + 26" r="4.5" class="fight-boss__eye" />
+        </template>
       </g>
       <g class="fight-boss__core" :style="{ '--feet': `${faceMiddle}px` }">
         <rect
@@ -110,6 +115,10 @@ const eyes = computed(() => (look === undefined ? {} : { '--look-x': '9px', '--l
 .fight-boss__core {
   transform-box: view-box;
   transform-origin: var(--feet) 440px;
+}
+
+.fight-boss__eye {
+  fill: var(--color-text-primary);
 }
 
 .fight-boss__bar--gone,

@@ -1680,7 +1680,7 @@ page of the lesson.
 ---
 
 ### QUIZ-1432 · Fight the last three beliefs of the group
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1431
 **Discovered by:** the scope the user gave on 2026-12-31.
 
@@ -1729,6 +1729,8 @@ boss: {
 - The end of `many-attempts-and-a-way-to-pick` links to "Sampling many chains", and the link is easy to
   read on the navy ground
 - You played each of the three to a win and to a loss, at both widths
+
+**Shipped:** The three bosses in `llm-fundamentals.ts` and `bosses.ts`. The link of `many-attempts-and-a-way-to-pick` opens "Sampling many chains", but says "Read that lesson", as it did on the old page: QUIZ-1434.
 
 ---
 
@@ -1784,5 +1786,5 @@ lessons get one.
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | Yes |
 | QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | Yes |
-| QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | No |
+| QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | Yes |
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |

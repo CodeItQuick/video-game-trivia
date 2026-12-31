@@ -10,7 +10,7 @@ import LessonHead from '../play/LessonHead.vue';
 import LessonPanel from '../play/LessonPanel.vue';
 import { lineOf, moodOf, type FightScreen } from './boss-mood';
 import BossPicture from './BossPicture.vue';
-import { bossShapeFor } from './bosses';
+import { bossShapeFor, CANVAS, faceMiddleOf } from './bosses';
 import { isOver, isWon, settle, startFight, strike, sureLine } from './fight';
 import FightEnd from './FightEnd.vue';
 import FightQuestion from './FightQuestion.vue';
@@ -38,6 +38,8 @@ const subject = computed(() => lesson.branchLabel ?? 'its subject');
 const mood = computed(() => moodOf(fight.value, screen.value));
 const line = computed(() => lineOf(fight.value, screen.value, boss));
 const isRising = computed(() => screen.value === 'question' && fight.value.rounds.length === 0);
+// The tail points at the face, which stands at the left in one lesson.
+const tailPlace = computed(() => Math.round((faceMiddleOf(shape.value) / CANVAS.width) * 100));
 const bubble = computed(() => {
   const isHit = screen.value === 'result';
   const wait = isRising.value ? 550 : 0;
@@ -45,7 +47,7 @@ const bubble = computed(() => {
     // A new key, so each new line pops.
     key: `${screen.value}-${roundIndex.value}`,
     isLoud: line.value === boss.belief,
-    motion: { '--say-delay': `${isHit ? 450 : wait}ms` },
+    motion: { '--say-delay': `${isHit ? 450 : wait}ms`, '--tail': `${tailPlace.value}%` },
   };
 });
 const beliefLost = computed(() => fight.value.belief.before - fight.value.belief.left);
@@ -270,7 +272,7 @@ const fightAgain = () => {
   .fight__bubble::after {
     right: auto;
     bottom: -17px;
-    left: 50%;
+    left: var(--tail);
     border-width: 18px 20px 0 0;
     border-color: var(--color-bg) transparent transparent;
   }
