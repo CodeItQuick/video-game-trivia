@@ -43,6 +43,18 @@ describe('bossQuestions', () => {
         });
     });
 
+    // QUIZ-1427.
+    it('puts the right answer in another place each round', () => {
+        const bank = [raw('One?'), raw('Two?'), raw('Three?')];
+        const citations = { 'One?': [cite('a-1')], 'Two?': [cite('a-1')], 'Three?': [cite('a-1')] };
+
+        const bossFight = bossQuestions(lesson, citations, bank);
+
+        const places = bossFight.map(q => q.options.indexOf('Mu'));
+        expect(places).toEqual([2, 0, 3]);
+        expect(bossFight.map(q => q.answer)).toEqual([2, 0, 3]);
+    });
+
     it('stops at five questions', () => {
         const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
         const citationEntries = stems.map((stem): [string, PracticeCitation[]] => {
@@ -78,6 +90,27 @@ describe('the shipped boss fights', () => {
             expect(count).toBeGreaterThanOrEqual(3);
         });
     }
+});
+
+const answersOf = (shipped: Lesson) => {
+    const questions = bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!);
+    return questions.map(q => q.answer);
+};
+
+// QUIZ-1427. The top answer was right in all three questions of the first lesson.
+describe('the places of the right answers', () => {
+    it('are 0, 3 and 1 in the first lesson', () => {
+        const first = allLessons.find(shipped => shipped.id === 'what-temperature-changes')!;
+        expect(answersOf(first)).toEqual([0, 3, 1]);
+    });
+
+    it('are at least two in every shipped lesson with three questions or more', () => {
+        const fights = allLessons.map(shipped => ({ id: shipped.id, answers: answersOf(shipped) }));
+        const long = fights.filter(({ answers }) => answers.length >= 3);
+        const onePlace = long.filter(({ answers }) => new Set(answers).size < 2);
+        expect(long.length).toBeGreaterThan(300);
+        expect(onePlace).toEqual([]);
+    });
 });
 
 // A game lesson keeps its close only when its bank cannot fill a boss fight. QUIZ-607.

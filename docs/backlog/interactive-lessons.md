@@ -1344,7 +1344,7 @@ QUIZ-1433 is for the user, and no model closes it. The epic closes after its sto
 or skipped, and after an `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1427 · Don't put every right answer of the first lesson on top
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** drawing the new boss fight on 2026-12-31. `bossQuestions` in
 `domain/src/lessons/boss-fight.ts` sorts the options by their text. In "What temperature
@@ -1388,6 +1388,8 @@ all in on the top answer isn't a fight.
 - No lesson with three or more questions has all its right answers in one place, and a test
   checks every lesson
 - A question shows its options in the same order each time it's opened
+
+**Shipped:** `placeOf` in `domain/src/lessons/boss-fight.ts` places the right answer by the lesson and the round. `domain/tests/boss-fight.test.ts` checks every shipped lesson.
 
 ---
 
@@ -1769,7 +1771,7 @@ lessons get one.
 | QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
-| QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | No |

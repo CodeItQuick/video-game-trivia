@@ -99,9 +99,21 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
 };
 
 /**
+Where the right answer stands in each round. The id of the lesson picks the start, so a
+fight looks the same on each visit, and two rounds in a row never share a place. QUIZ-1427.
+*/
+const PLACES = [2, 0, 3, 1];
+
+function placeOf(lessonId: string, round: number): number {
+    const codeSum = [...lessonId].reduce((sum, character) => sum + character.codePointAt(0)!, 0);
+    const place = PLACES[(codeSum + round) % PLACES.length]!;
+    return place;
+}
+
+/**
 Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
-gets one question before any claim gets a second. The options are sorted, so the right answer,
-which a bank always stores as `c`, does not sit in one place.
+gets one question before any claim gets a second. The wrong options are sorted, and the right
+answer, which a bank always stores as `c`, goes among them at the place of its round.
 A lesson with `prove` asks three, about those claims only. QUIZ-1410.
 */
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
@@ -134,13 +146,14 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
         }
     }
 
-    const bossQuestionList = picked.map(({ raw, claimId }) => {
-        const options = [raw.a, raw.b, raw.c, raw.e];
+    const bossQuestionList = picked.map(({ raw, claimId }, round) => {
+        const options = [raw.a, raw.b, raw.e];
         options.sort((x, y) => {
             const order = x.localeCompare(y);
             return order;
         });
-        const answer = options.indexOf(raw.c);
+        const answer = placeOf(lesson.id, round);
+        options.splice(answer, 0, raw.c);
         return {
             claimId,
             setup: raw.setup ?? '',
