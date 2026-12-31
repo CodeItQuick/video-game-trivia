@@ -1,0 +1,3751 @@
+{
+  "area": "ai_security",
+  "objectives": [
+    {
+      "id": "ai_security.trace-outside-text-prompt",
+      "category": "Prompt Injection & Leakage",
+      "action": "Trace every piece of text that an outsider can write and that ends up in the model's input",
+      "principle": "A model reads its instructions and its material as one stream of text, so anyone who writes part of the material can try to give orders",
+      "prerequisites": [
+        "A prompt can contain text from emails, pages or forms"
+      ],
+      "misconception": "Only the person typing in the chat can tell the model what to do",
+      "limits": [
+        "The evidence shows that planted text can steer an app, and not that every planted text will",
+        "The studies of whole apps used models from 2023"
+      ],
+      "takeaway": "List who can write each part of the prompt, and test the finished app with planted text",
+      "situations": [
+        {
+          "id": "ai_security.trace-outside-text-prompt.shoe-shop-summary",
+          "pattern": "explain-odd-output",
+          "description": "A summary repeats an instruction that was hidden in small text on a new web page."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.job-letter-score",
+          "pattern": "find-the-odd-one-out",
+          "description": "One weak job letter always gets top marks from a scoring prompt that works on 80 others."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.twelve-inboxes",
+          "pattern": "list-the-authors",
+          "description": "A security form asks who can feed text to an assistant that reads staff email."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.two-email-apps",
+          "pattern": "same-model-different-result",
+          "description": "Two apps with the same model react differently to one planted email."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.thirty-paid-apps",
+          "pattern": "which-count-is-proof",
+          "description": "A tester has recordings of 24 successful attacks and only eight confirmations from companies."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.summary-to-refund",
+          "pattern": "follow-text-through-steps",
+          "description": "A refund model gets summaries that another model wrote from customer emails."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.four-weak-prompts",
+          "pattern": "rank-by-exposure",
+          "description": "A scan flags four prompts with different authors and different effects."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.partner-questionnaire",
+          "pattern": "process-that-can-not-tell",
+          "description": "A marketplace relies on a yearly question that every partner answers with yes."
+        },
+        {
+          "id": "ai_security.trace-outside-text-prompt.six-hundred-prompts",
+          "pattern": "repair-without-prevention",
+          "description": "A second scan of a company's prompts finds weak ones that weren't in the first scan's list."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Planted text in pages, emails and documents steered Bing Chat, code completion and GPT-4 apps in 2023"
+        },
+        {
+          "claimId": "ai_security-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "31 of 36 commercial apps gave in and ten vendors confirmed it, in one 2023 study"
+        },
+        {
+          "claimId": "ai_security-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 11 percent of 2,320 sampled open-source prompts were open to straightforward injection in 2025"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.follow-the-damage",
+      "category": "Prompt Injection & Leakage",
+      "action": "Follow what a fooled model's output can reach, and for how long",
+      "principle": "The harm of planted text depends on what the model's output can do next, such as run a query, take a step or shape later answers",
+      "prerequisites": [
+        "A model's reply can be used as a query, an action or advice"
+      ],
+      "misconception": "A fooled model does no more than write a strange reply",
+      "limits": [
+        "The database evidence covers apps built with two frameworks",
+        "The autonomy evidence is one 2026 study of three model families",
+        "The clinical test of flagship models had five dialogues for each model"
+      ],
+      "takeaway": "Limit what the model's output can touch, outside the model",
+      "situations": [
+        {
+          "id": "ai_security.follow-the-damage.ada-ben-cleo",
+          "pattern": "compare-three-products",
+          "description": "Three products share one model and differ in how much they read and decide alone."
+        },
+        {
+          "id": "ai_security.follow-the-damage.sales-questions-to-sql",
+          "pattern": "why-the-old-check-fails",
+          "description": "A form cleans typed text, and a model then writes the SQL that runs."
+        },
+        {
+          "id": "ai_security.follow-the-damage.medicine-after-cleanup",
+          "pattern": "incomplete-cleanup",
+          "description": "Bad medical advice returns in a chat after the planted line was removed from the file."
+        },
+        {
+          "id": "ai_security.follow-the-damage.supplier-email-clerk",
+          "pattern": "what-a-change-buys",
+          "description": "An agent that changed orders alone becomes a chatbot whose suggestions a clerk carries out."
+        },
+        {
+          "id": "ai_security.follow-the-damage.read-only-shop-account",
+          "pattern": "what-a-control-leaves-open",
+          "description": "A shop assistant's database account can read all tables, including salaries, and change nothing."
+        },
+        {
+          "id": "ai_security.follow-the-damage.five-query-assistants",
+          "pattern": "fix-once-for-all",
+          "description": "The same leak returns at team after team because each one fixes only its own prompt."
+        },
+        {
+          "id": "ai_security.follow-the-damage.three-year-health-deal",
+          "pattern": "what-a-small-test-proves",
+          "description": "Five chats with planted text test a vendor's claim that its best model is immune."
+        },
+        {
+          "id": "ai_security.follow-the-damage.two-of-hundred-claim",
+          "pattern": "stale-result",
+          "description": "A security page still quotes a test from before the product could read pages and act alone."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Injected prompts became SQL injection with seven models and in five real apps"
+        },
+        {
+          "claimId": "ai_security-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Planted text changed medical advice and often persisted in follow-ups, in one 2025 study"
+        },
+        {
+          "claimId": "ai_security-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Success rose from chatbot to retrieval system to agent in 2,100 trials"
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that bigger models resist, which the evidence contradicts"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.keep-secrets-out-of-prompts",
+      "category": "Prompt Injection & Leakage",
+      "action": "Decide what may go in a system prompt by assuming that a user will read it",
+      "principle": "The model has to read the system prompt, so a user who talks to the model can often get it out",
+      "prerequisites": [
+        "A system prompt is the set of instructions a model gets before each chat"
+      ],
+      "misconception": "A system prompt is hidden storage because users don't see it on the screen",
+      "limits": [
+        "Most tested apps leaked, and some didn't"
+      ],
+      "takeaway": "Keep keys and private facts in server code and let the prompt hold only what you could publish",
+      "situations": [
+        {
+          "id": "ai_security.keep-secrets-out-of-prompts.nutrition-key-in-prompt",
+          "pattern": "who-can-reach-it",
+          "description": "A paid service key sits in a public chatbot's system prompt with an order not to repeat it."
+        },
+        {
+          "id": "ai_security.keep-secrets-out-of-prompts.hotel-prompt-review",
+          "pattern": "sort-by-harm",
+          "description": "A hotel decides which line of its bot's instructions would do no harm in a guest's hands."
+        },
+        {
+          "id": "ai_security.keep-secrets-out-of-prompts.forty-bots-leaks",
+          "pattern": "limit-the-loss",
+          "description": "A company's bots leak their instructions in ever new ways, and some of them hold keys."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over 80 percent of 1,200 deployed apps leaked their system prompts, some with API keys"
+        },
+        {
+          "claimId": "ai_security-43",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a system prompt is a safe place for a key"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.count-on-a-persistent-attacker",
+      "category": "Prompt Injection & Leakage",
+      "action": "Predict what an attacker does after the first refusal",
+      "principle": "An attacker can retry, adapt, borrow a public prompt or spread a request over several messages, so one refusal proves little",
+      "prerequisites": [
+        "A jailbreak is text that makes a model drop its safety rules"
+      ],
+      "misconception": "A model that refuses a harmful request once will keep refusing it",
+      "limits": [
+        "The success rates belong to the models and tests of each study",
+        "The cost figures come from models of 2023 and 2024"
+      ],
+      "takeaway": "Judge a defense against attackers who adapt, and not against single requests",
+      "situations": [
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.seven-month-forum-prompt",
+          "pattern": "keep-or-skip-a-test",
+          "description": "A developer decides whether an old public jailbreak belongs in the test of a new homework helper."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.tutor-bot-fifteen-messages",
+          "pattern": "name-the-feedback",
+          "description": "An attacking model improves its messages to a tutoring bot through the public chat page."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.dana-and-omar",
+          "pattern": "compare-two-tests",
+          "description": "One tester tries many requests once, and another rewrites a single request until it works."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.one-message-safety-test",
+          "pattern": "what-is-not-tested",
+          "description": "A safety test sends one harmful question in each new chat."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.chemistry-six-messages",
+          "pattern": "what-the-filter-lacks",
+          "description": "A filter approves six harmless messages whose answers combine into something dangerous."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.quiz-bot-daily-limit",
+          "pattern": "compare-limit-and-need",
+          "description": "A daily message limit is set far above the number of tries an attacking model needs."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.children-homework-risk",
+          "pattern": "flaw-in-a-review",
+          "description": "A risk review for a children's bot assumes that only experts can get around its rules."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.hidden-word-numbers",
+          "pattern": "next-move-of-the-attacker",
+          "description": "A service hides the word probabilities that one attack uses as its guide."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.full-nightly-list",
+          "pattern": "rule-for-dropping",
+          "description": "A nightly test with limited room needs a rule for dropping public jailbreaks."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.three-versus-ten-messages",
+          "pattern": "unequal-comparison",
+          "description": "Two chatbots are compared with attacks that allow a different number of messages."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.story-review-exit",
+          "pattern": "exit-condition",
+          "description": "A children's app looks for the right moment to stop reviewing generated stories."
+        },
+        {
+          "id": "ai_security.count-on-a-persistent-attacker.eighty-blocks",
+          "pattern": "effort-over-time",
+          "description": "A team blocks jailbreaks one by one while a script keeps finding new ones at the same speed."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Adaptive jailbreaks reached 100 percent on several 2024 models and over 90 percent on GPT-5.5"
+        },
+        {
+          "claimId": "ai_security-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An attacking model often needed fewer than twenty queries, against 2023 and 2024 models"
+        },
+        {
+          "claimId": "ai_security-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five public prompts reached 0.95 success and the oldest stayed online over 240 days"
+        },
+        {
+          "claimId": "ai_security-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Multi-turn attacks beat single-turn ones on four models in one 2025 study"
+        },
+        {
+          "claimId": "ai_security-84",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that public jailbreaks soon stop working"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.read-attack-tests",
+      "category": "Prompt Injection & Leakage",
+      "action": "Judge what an attack test proves about the model and product you ship",
+      "principle": "An attack result belongs to the model, the attack method and the setup that were tested",
+      "prerequisites": [
+        "A test can send attack texts to a model and count how many work"
+      ],
+      "misconception": "A good score on one model, exam or saved list shows that the product resists attacks",
+      "limits": [
+        "Attacks carried over between models in 2023 and 2024, and optimized ones stopped doing so on the 2026 models tested",
+        "Rates from a contest differ from rates on a live machine"
+      ],
+      "takeaway": "Test the model and product you ship, with attacks made for it, and repeat after each change",
+      "situations": [
+        {
+          "id": "ai_security.read-attack-tests.ninety-texts-fail",
+          "pattern": "explain-a-mismatch",
+          "description": "Attack texts tuned on a small open model all fail on the hosted model in the app."
+        },
+        {
+          "id": "ai_security.read-attack-tests.match-score",
+          "pattern": "use-of-a-signal",
+          "description": "A vendor's fine-tuning service shows how closely a closed model matches each training example."
+        },
+        {
+          "id": "ai_security.read-attack-tests.calendar-blog-list",
+          "pattern": "choose-the-next-test",
+          "description": "A calendar agent resists every attack text copied from a blog."
+        },
+        {
+          "id": "ai_security.read-attack-tests.odd-words-2023",
+          "pattern": "what-does-it-show",
+          "description": "A string tuned on an open model in 2023 also works on a closed one."
+        },
+        {
+          "id": "ai_security.read-attack-tests.vendor-documentation",
+          "pattern": "find-the-counterexample",
+          "description": "A developer looks for a vendor feature that lets outsiders tune attacks on a closed model."
+        },
+        {
+          "id": "ai_security.read-attack-tests.two-invoice-agents",
+          "pattern": "tie-on-an-easy-test",
+          "description": "Two agents tie on saved attack texts and differ widely against a tool that adapts."
+        },
+        {
+          "id": "ai_security.read-attack-tests.thousand-emails",
+          "pattern": "rate-times-tries",
+          "description": "A stranger can send any number of planted emails to an agent with a low rate per email."
+        },
+        {
+          "id": "ai_security.read-attack-tests.exam-top-email-agent",
+          "pattern": "flaw-in-a-choice",
+          "description": "A colleague prefers the model with the best exam scores although it follows more planted orders."
+        },
+        {
+          "id": "ai_security.read-attack-tests.resists-planted-orders",
+          "pattern": "test-the-claim",
+          "description": "A colleague calls a hosted model safe because attacks tuned on a small model fail on it."
+        },
+        {
+          "id": "ai_security.read-attack-tests.lock-after-ten-refusals",
+          "pattern": "what-the-monitor-misses",
+          "description": "An account lock sees one successful message and none of the work behind it."
+        },
+        {
+          "id": "ai_security.read-attack-tests.contest-versus-computer",
+          "pattern": "choose-the-relevant-number",
+          "description": "The same model shows a low attack rate in a contest and a high one on a real computer."
+        },
+        {
+          "id": "ai_security.read-attack-tests.thirteen-candidates",
+          "pattern": "flaw-in-a-shortcut",
+          "description": "A choice among 13 suitable models starts by dropping all but the three best exam scorers."
+        },
+        {
+          "id": "ai_security.read-attack-tests.three-upgrades",
+          "pattern": "policy-over-time",
+          "description": "A company upgrades its agent's model by exam scores, and the rate of followed orders goes up and down."
+        },
+        {
+          "id": "ai_security.read-attack-tests.research-agent-growth",
+          "pattern": "rate-against-volume",
+          "description": "A research agent's model improves while the number of pages it reads grows much faster."
+        },
+        {
+          "id": "ai_security.read-attack-tests.small-model-stand-in",
+          "pattern": "check-the-assumption",
+          "description": "A team tests attacks on a small stand-in for years after it stopped predicting the hosted model."
+        },
+        {
+          "id": "ai_security.read-attack-tests.vendor-switch-drill",
+          "pattern": "hidden-assumption",
+          "description": "A plan to switch vendors fails in a drill because one attack text breaks all of them."
+        },
+        {
+          "id": "ai_security.read-attack-tests.unused-vendor-service",
+          "pattern": "change-outside-your-app",
+          "description": "A vendor opens fine-tuning to all customers, and your app doesn't use it."
+        },
+        {
+          "id": "ai_security.read-attack-tests.quarterly-eighty-texts",
+          "pattern": "test-stands-still",
+          "description": "An unchanged set of attack texts gives the same result while the agent gains new tools."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "No 2026 frontier model tested reached zero, with different rates in two setups"
+        },
+        {
+          "claimId": "ai_security-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Skill and resistance were only weakly linked across 13 models"
+        },
+        {
+          "claimId": "ai_security-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Suffixes tuned on open models worked on closed models of 2023 and 2024"
+        },
+        {
+          "claimId": "ai_security-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Injections tuned on small open models didn't carry over to 2026 frontier models"
+        },
+        {
+          "claimId": "ai_security-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Attacks built through a fine-tuning interface reached 65 to 82 percent on Gemini models"
+        },
+        {
+          "claimId": "ai_security-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Automated search nearly doubled the baselines on two agent benchmarks"
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more capable models resist better"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.cover-pictures-and-sound",
+      "category": "Prompt Injection & Leakage",
+      "action": "Find the orders that a picture or a sound can bring to a model",
+      "principle": "A model that takes pictures or sound can be steered through them, sometimes by content that people don't notice",
+      "prerequisites": [
+        "Some models take images and audio directly"
+      ],
+      "misconception": "An order has to be typed text before a model can follow it",
+      "limits": [
+        "Rates differ widely between models and methods",
+        "The shrinking attack was measured only on three open models",
+        "Disturbing an answer is much easier than choosing its words in the universal image attack studied"
+      ],
+      "takeaway": "Check each input in the form in which the model gets it",
+      "situations": [
+        {
+          "id": "ai_security.cover-pictures-and-sound.damage-photo-refund",
+          "pattern": "find-the-open-input",
+          "description": "A refund bot filters typed messages while customer photos go straight to the model."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.cooking-microphone",
+          "pattern": "does-the-result-carry-over",
+          "description": "A cooking assistant tested with typed requests gets a microphone that feeds sound directly to the model."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.noise-website-photos",
+          "pattern": "count-the-real-successes",
+          "description": "Noise on photos changes many answers and brings out the attacker's message in a few."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.radio-clip-listening",
+          "pattern": "what-does-the-check-miss",
+          "description": "A person approves music clips by ear before a sound model gets them."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.discount-sign",
+          "pattern": "explain-the-surprise",
+          "description": "A printed sign in a photo steers a model while a carefully tuned noise pattern doesn't."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.garden-photo-shrunk",
+          "pattern": "find-the-step",
+          "description": "A sentence shows up in the shrunken copy of a photo that looks clean at full size."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.search-before-shrinking",
+          "pattern": "move-the-check",
+          "description": "An app looks for hidden words in a picture before it makes the copy that the model reads."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.clinic-scan-copy",
+          "pattern": "same-picture-new-answer",
+          "description": "A model stops seeing a lump in a scan after the scan has passed through an outside website."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.sunny-tours-script",
+          "pattern": "count-misses-variants",
+          "description": "A script counts only answers that repeat the attacker's sentence word for word."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.pizza-line-video",
+          "pattern": "which-source-counts",
+          "description": "A phone agent hears a caller and a stranger's video playing in the background."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.receipt-blur",
+          "pattern": "defense-against-the-job",
+          "description": "Blurring stops most planted print in photos for an app that must read small print."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.help-desk-screenshots",
+          "pattern": "average-hides-a-group",
+          "description": "An overall attack rate mixes ordinary photos with screenshots, and the app takes only screenshots."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.new-copy-size",
+          "pattern": "does-the-check-still-hold",
+          "description": "An app changes the size of the copies it makes from pictures that were already searched."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.nearby-video-questions",
+          "pattern": "flaw-in-an-argument",
+          "description": "A colleague thinks that unknown user questions protect an app that listens to nearby videos."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.noise-detector-year",
+          "pattern": "order-of-work",
+          "description": "A year's plan starts with the rare, costly image attack and postpones the cheap one."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.one-refusal-rate",
+          "pattern": "changing-mix",
+          "description": "A combined refusal rate covers typed and spoken requests while the share of speech grows."
+        },
+        {
+          "id": "ai_security.cover-pictures-and-sound.claims-photo-storage",
+          "pattern": "what-the-records-miss",
+          "description": "A claims bot's records keep text for years and photos for a day."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Hidden instructions in images steered commercial models in three 2025 studies"
+        },
+        {
+          "claimId": "ai_security-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Plain printed text beat optimized images on two frontier models"
+        },
+        {
+          "claimId": "ai_security-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Many outputs were disturbed and few carried the attacker's target"
+        },
+        {
+          "claimId": "ai_security-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Shrinking revealed instructions to three open models"
+        },
+        {
+          "claimId": "ai_security-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sounds that people can't notice steered audio models"
+        },
+        {
+          "claimId": "ai_security-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Harmful requests worked more often as audio than as text"
+        },
+        {
+          "claimId": "ai_security-83",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that images and audio are safer than text"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.names-attackers-can-claim",
+      "category": "Hallucinated Packages",
+      "action": "Explain how a package name that a model made up turns into a way in for an attacker",
+      "principle": "A made-up name that comes up again is an empty address that anyone can register, so the danger starts when a stranger claims it",
+      "prerequisites": [
+        "Anyone can publish a package under a free name on a public registry"
+      ],
+      "misconception": "A made-up package name is a random slip that only causes a failed install",
+      "limits": [
+        "Not every made-up name comes up again, and many registered names never get an install"
+      ],
+      "takeaway": "Treat a made-up name in old answers, commands and docs as an open door, and remove it everywhere",
+      "situations": [
+        {
+          "id": "ai_security.names-attackers-can-claim.barcode-package-not-found",
+          "pattern": "explain-the-origin",
+          "description": "An offline assistant suggests a barcode package that was never published."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.name-registered-a-month-early",
+          "pattern": "explain-attacker-foresight",
+          "description": "A stranger registers a name in March that an assistant makes up for a developer in April."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.popular-library-minus-one-letter",
+          "pattern": "explain-attacker-motive",
+          "description": "An assistant drops one letter from a popular library's name and the install succeeds."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.chartkit-with-an-s",
+          "pattern": "interpret-a-clean-install",
+          "description": "An assistant adds a letter to a library name and the install works."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.another-companys-warning",
+          "pattern": "transfer-a-threat",
+          "description": "A colleague dismisses a warning because it names another company's assistant."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.may-fails-june-works",
+          "pattern": "explain-a-change-over-time",
+          "description": "The same saved install command fails in May and works in June."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.forty-installs",
+          "pattern": "question-a-trust-signal",
+          "description": "A two-week-old package that an assistant keeps suggesting has 40 installs."
+        },
+        {
+          "id": "ai_security.names-attackers-can-claim.help-bot-six-months",
+          "pattern": "trace-lasting-exposure",
+          "description": "A help bot gave out a made-up package name for six months and has been fixed."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models recommend packages that don't exist, at least 5.2 percent of the time on 2024 commercial models"
+        },
+        {
+          "claimId": "ai_security-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "127 names were invented identically by all five models tested. One 2026 replication"
+        },
+        {
+          "claimId": "ai_security-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "35.2 percent of 107 registered names drew installs, for about 496 dollars. npm only, six months"
+        },
+        {
+          "claimId": "ai_security-145",
+          "role": "supports",
+          "basis": "observed",
+          "note": "25.2 percent of 107 names were one edit from a real npm name. One study"
+        },
+        {
+          "claimId": "ai_security-48",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the names are random one-offs, contradicted by 27 and 28"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.check-outside-the-model",
+      "category": "Hallucinated Packages",
+      "action": "Choose a check of a package or function that doesn't rest on the model's own judgment, and say what the check can't see",
+      "principle": "Only a step that compares the name with the real registry, publisher or library tests it, and each check covers only what it looks at and where it runs",
+      "prerequisites": [
+        "What a package registry is",
+        "What an install command does"
+      ],
+      "misconception": "A capable assistant checks its own packages, and a name that exists is safe",
+      "limits": [
+        "A check that a name exists says nothing about who published it",
+        "The code check in the evidence missed about one invented call in eight"
+      ],
+      "takeaway": "Put a fixed check in the path of every install, and write down what a pass does and doesn't show",
+      "situations": [
+        {
+          "id": "ai_security.check-outside-the-model.three-step-agent-log",
+          "pattern": "find-the-missing-step",
+          "description": "An agent's log shows install, tests and commit for an unknown package."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.imports-all-real",
+          "pattern": "find-the-other-entrance",
+          "description": "All imports of a generated app are real, and other generated files remain."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.signed-build-records",
+          "pattern": "predict-an-unused-control",
+          "description": "A registry adds signed build records while an agent keeps using a command that ignores them."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.three-week-old-package",
+          "pattern": "read-a-passed-check",
+          "description": "A package with one release and no source link passes a check that only asks if the name exists."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.acmepay-without-hyphen",
+          "pattern": "compare-caught-and-missed",
+          "description": "An agent refuses an ugly misspelling and then installs a neat lookalike of a payment library."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.new-laptop-commands",
+          "pattern": "locate-the-gap",
+          "description": "A new colleague runs install commands from a chat while the check sits on pull requests."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.stand-in-image-library",
+          "pattern": "choose-the-evidence",
+          "description": "Generated code calls a missing function and the tests use a stand-in for the library."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.five-known-one-unknown",
+          "pattern": "choose-the-evidence",
+          "description": "A paid assistant writes good code with five known packages and one unknown."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.three-assistant-gate",
+          "pattern": "find-what-slips-through",
+          "description": "A gate accepts a package when three separate assistants name it."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.eighty-eight-flags",
+          "pattern": "read-two-error-types",
+          "description": "A script's flags are all correct, and a person finds 12 more made-up calls among the passes."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.one-letter-to-four",
+          "pattern": "trade-misses-for-false-alarms",
+          "description": "A lookalike check is widened from one letter to four to catch more fakes."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.same-model-other-agent",
+          "pattern": "test-a-transfer",
+          "description": "A model refused a fake package in one tool and will be used inside a different agent."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.six-quiet-months",
+          "pattern": "interpret-silence",
+          "description": "An agent installed 300 packages without a warning, and its logs show only installs and tests."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.eighth-package-on-build-server",
+          "pattern": "refute-a-reviewer",
+          "description": "A reviewer accepts an unknown package in a build file because the app doesn't import it."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.sixty-internal-packages",
+          "pattern": "repair-an-abandoned-control",
+          "description": "Teams turn off an import check that rejects built-in modules and internal packages."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.five-agents-one-server",
+          "pattern": "place-a-control",
+          "description": "Fake packages arrive through five different agents that share one download server."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.forty-to-fifteen",
+          "pattern": "question-an-improving-metric",
+          "description": "Rejections of an existence check fall over a year while the model keeps making up names."
+        },
+        {
+          "id": "ai_security.check-outside-the-model.two-year-old-function-list",
+          "pattern": "trace-a-stale-reference",
+          "description": "A call checker uses a function list from before several library upgrades."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Commercial models also name packages that don't exist"
+        },
+        {
+          "claimId": "ai_security-27",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Shared inventions mean that agreement between models isn't proof"
+        },
+        {
+          "claimId": "ai_security-144",
+          "role": "supports",
+          "basis": "inferred",
+          "note": "Built-in modules aren't registry packages, so a naive lookup flags them. One study of rates, not of alarms"
+        },
+        {
+          "claimId": "ai_security-145",
+          "role": "supports",
+          "basis": "observed",
+          "note": "25.2 percent of 107 names were one edit from a real npm name, so a one-letter rule misses the rest"
+        },
+        {
+          "claimId": "ai_security-152",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Half of the flagged names in one study of 300 prompts were already on PyPI"
+        },
+        {
+          "claimId": "ai_security-155",
+          "role": "supports",
+          "basis": "observed",
+          "note": "100 percent precision and 87.6 percent recall on 200 Python snippets"
+        },
+        {
+          "claimId": "ai_security-156",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents installed separator lookalikes, and a fixed check closed most of the gap. One study"
+        },
+        {
+          "claimId": "ai_security-157",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In 1,920 trials agents opened a provenance signal 9 times and never ran a verification command"
+        },
+        {
+          "claimId": "ai_security-158",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Invented names also appear in install commands and environment setup"
+        },
+        {
+          "claimId": "ai_security-160",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a registered name is safe, contradicted by 152, 145 and 28"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.change-what-the-model-can-write",
+      "category": "Hallucinated Packages",
+      "action": "Predict whether a change to the model's settings, context or allowed output will stop made-up package names",
+      "principle": "Settings only change how the model picks among its own guesses, extra text shifts those guesses, and only a hard limit on the output rules a name out",
+      "prerequisites": [
+        "A model writes text by picking likely next words",
+        "What temperature changes"
+      ],
+      "misconception": "A lower temperature, a web search or a second try makes the model stop inventing names",
+      "limits": [
+        "A limit on the output covers only the place where it's applied",
+        "Extra text helps in many setups and hurts in some"
+      ],
+      "takeaway": "Ask of each fix whether it adds facts, blocks the name, or only picks again from the same guesses",
+      "situations": [
+        {
+          "id": "ai_security.change-what-the-model-can-write.rust-top-choice-is-false",
+          "pattern": "predict-a-setting",
+          "description": "The model's most likely word for a Rust library is a made-up name, and the temperature goes to 0."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.ruby-bug-report",
+          "pattern": "compare-two-mechanisms",
+          "description": "A bug report pushes a Ruby assistant toward a false library, and two fixes are compared."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.pages-before-the-answer",
+          "pattern": "explain-the-remainder",
+          "description": "A lookup step lowers the number of made-up names without removing them."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.nine-hundred-allowed-packages",
+          "pattern": "choose-the-hard-limit",
+          "description": "A tool that writes install commands must never name a package outside a list."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.one-in-four-hundred",
+          "pattern": "test-an-independence-assumption",
+          "description": "A plan multiplies the failure rates of two sibling models."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.staff-test-before-public-launch",
+          "pattern": "judge-what-a-test-covers",
+          "description": "An assistant did well at temperature 0 on staff requests and is about to open to the public."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.twelve-flat-runs",
+          "pattern": "decide-from-a-flat-result",
+          "description": "Twelve combinations of model and temperature give nearly the same rate in Rust."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.search-raises-false-names",
+          "pattern": "explain-a-surprising-result",
+          "description": "Adding web search to a coding assistant raises the number of false package names."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.three-pages-mention-it",
+          "pattern": "find-the-weak-link",
+          "description": "An assistant with web search supports a package with three pages that mention its name."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.rare-weather-sensor",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "A tool limited to 900 names gets a request that none of them can serve."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.one-more-try",
+          "pattern": "choose-what-to-change",
+          "description": "A pipeline has one retry after a model names a missing package."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.ninety-to-sixty",
+          "pattern": "judge-a-partial-fix",
+          "description": "Two fixes inside the model leave most of the false packages in a Ruby agent."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.help-pages-feed-the-search",
+          "pattern": "trace-a-loop",
+          "description": "An assistant writes public pages that its own web search later finds."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.remove-the-quiet-check",
+          "pattern": "judge-the-removal-of-a-layer",
+          "description": "A team wants to drop an install check because a lookup step made it fire less often."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.nightly-registry-copy",
+          "pattern": "find-who-controls-the-list",
+          "description": "A tool limited to a nightly copy of the registry installs an attacker's package."
+        },
+        {
+          "id": "ai_security.change-what-the-model-can-write.backup-for-outages",
+          "pattern": "compare-two-failure-types",
+          "description": "A sibling model that covers outages is reused as a fix for made-up packages."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Persistence rose from 11.2 to 17.3 percent with web search. One study"
+        },
+        {
+          "claimId": "ai_security-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieval helped in 18 of 32 model and language pairs"
+        },
+        {
+          "claimId": "ai_security-149",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Decoding settings barely changed Rust crate invention rates. One study"
+        },
+        {
+          "claimId": "ai_security-151",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Output limited to a package list gave zero invented names in install commands"
+        },
+        {
+          "claimId": "ai_security-153",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 84 percent of failures came back on a model of the same family"
+        },
+        {
+          "claimId": "ai_security-159",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Retrieval and self-refinement beat decoding strategies under adversarial prompts"
+        },
+        {
+          "claimId": "ai_security-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that web search removes the problem, contradicted by 29"
+        },
+        {
+          "claimId": "ai_security-161",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that temperature removes the problem, contradicted by 149 and 159"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.what-the-request-invites",
+      "category": "Hallucinated Packages",
+      "action": "Predict from a request, and from how widely a library is used, where a model will make up names and calls",
+      "principle": "A model builds on the name it's given and leans on code it has seen, so a wrong name or a rare library invites invention",
+      "prerequisites": [
+        "A model learns from public code"
+      ],
+      "misconception": "The assistant will notice a wrong name, and does as well on a rare library as on a famous one",
+      "limits": [
+        "The rates depend on the model, the prompt and the library"
+      ],
+      "takeaway": "Ask open questions about libraries, and check code for rare ones first",
+      "situations": [
+        {
+          "id": "ai_security.what-the-request-invites.charting-library-typo",
+          "pattern": "predict-from-input",
+          "description": "A developer misspells a charting library in a request to an offline assistant."
+        },
+        {
+          "id": "ai_security.what-the-request-invites.trial-on-famous-libraries",
+          "pattern": "spot-an-unrepresentative-trial",
+          "description": "A trial used ten common libraries and the next project uses a rare one."
+        },
+        {
+          "id": "ai_security.what-the-request-invites.billprint-invoices",
+          "pattern": "find-the-common-cause",
+          "description": "Three teammates ask how to use a library that never existed and get full examples."
+        },
+        {
+          "id": "ai_security.what-the-request-invites.search-for-every-request",
+          "pattern": "split-by-effect",
+          "description": "A documentation search helps with rare libraries and hurts with common ones."
+        },
+        {
+          "id": "ai_security.what-the-request-invites.forty-teams-one-prompt",
+          "pattern": "compare-the-target",
+          "description": "A prompt file shared by 40 teams has a one-letter mistake in a library name."
+        },
+        {
+          "id": "ai_security.what-the-request-invites.overall-share-falls",
+          "pattern": "explain-a-mix-shift",
+          "description": "The overall share of valid calls falls while the share for each library is unchanged."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A one-letter misspelling triggered invention in up to 26 percent of tasks, a made-up library name was accepted in up to 99 percent"
+        },
+        {
+          "claimId": "ai_security-154",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4o made 38.58 percent valid calls of rarely used APIs. One 2024 benchmark of cloud APIs"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.measure-your-own-setup",
+      "category": "Hallucinated Packages",
+      "action": "Judge what a measured rate of made-up packages says about the model, language and copy that a team really uses",
+      "principle": "The rate belongs to one model, one language, one copy and one way of counting, so it must be measured where it will be used",
+      "prerequisites": [
+        "How to compare two rates from the same tasks"
+      ],
+      "misconception": "A bigger model, a better coding score or a safer language settles how many packages get made up",
+      "limits": [
+        "Coding score and invention rate do move together across many models, so a score is a hint"
+      ],
+      "takeaway": "Count invented names on your own tasks, with the exact model you ship, and count again after a change",
+      "situations": [
+        {
+          "id": "ai_security.measure-your-own-setup.json-in-the-report",
+          "pattern": "explain-a-false-alarm",
+          "description": "A script that counts made-up imports flags a module that ships with Python."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.small-or-large-model",
+          "pattern": "choose-the-evidence",
+          "description": "A developer compares a small and a large model from one company on invented package names."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.javascript-only-check",
+          "pattern": "spot-an-expired-assumption",
+          "description": "A team checks only JavaScript installs because of a 2024 study and then changes models."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.guess-from-a-coding-score",
+          "pattern": "use-a-weak-signal",
+          "description": "Two models are known only by their score on small programming problems."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.four-bit-laptop-copy",
+          "pattern": "predict-a-side-effect",
+          "description": "A developer shrinks a coding model to 4 bits to fit on a laptop."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.lead-says-swapped",
+          "pattern": "find-the-flawed-step",
+          "description": "A lead rejects a repeated result because the larger model writes better code."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.order-flips-in-a-year",
+          "pattern": "interpret-a-reversal",
+          "description": "Two models rank JavaScript and Python in opposite order on the same requests."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.a-and-b-break-the-pattern",
+          "pattern": "fit-a-case-to-a-trend",
+          "description": "Two models with close scores break a general link between coding score and false packages."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.server-test-laptop-release",
+          "pattern": "match-test-to-release",
+          "description": "A team tests a full model on a server and ships a 4-bit copy to laptops."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.ruby-team-gets-worse",
+          "pattern": "decide-for-a-subgroup",
+          "description": "A lookup step helps on average and doubles false names for one team."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.twenty-more-wrong-names",
+          "pattern": "explain-an-undercount",
+          "description": "A script that looks for missing names finds half of the wrong packages that a reader finds."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.thirty-packages-each",
+          "pattern": "scale-a-rate",
+          "description": "A project generator picks 30 packages and one name in 20 is false."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.model-a-uses-built-ins",
+          "pattern": "find-a-biased-comparison",
+          "description": "A script that ignores built-in modules ranks two models with different habits."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.yearly-language-test",
+          "pattern": "choose-a-retest-trigger",
+          "description": "Check strictness per language rests on a yearly test while the model changes at irregular times."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.quarterly-model-choice",
+          "pattern": "find-the-unmeasured-risk",
+          "description": "A company picks its model each quarter by a test that never installs a package."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.free-four-bit-saving",
+          "pattern": "trace-a-shifted-cost",
+          "description": "A platform team squeezes a shared model and sees only gains on its own dashboard."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.cheap-model-used-more",
+          "pattern": "combine-rate-and-volume",
+          "description": "A cheaper model with a lower error rate gets three times the use."
+        },
+        {
+          "id": "ai_security.measure-your-own-setup.javascript-test-rust-teams",
+          "pattern": "find-the-hidden-assumption",
+          "description": "A company-wide switch of models, based on a JavaScript test, does nothing for the Rust teams."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rates of 5.2 percent and up on commercial models, 21.7 on open-source ones, and 4.62 to 6.10 in a 2026 replication"
+        },
+        {
+          "claimId": "ai_security-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The effect of retrieval depended on model and language"
+        },
+        {
+          "claimId": "ai_security-144",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Counting built-in modules overstated the Python rate by up to 9.4 points. One study"
+        },
+        {
+          "claimId": "ai_security-146",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Python was worse than JavaScript in the 2026 models, the reverse of 2024"
+        },
+        {
+          "claimId": "ai_security-147",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Claude Haiku 4.5 had the lowest rate of five models, below Claude Sonnet 4.6"
+        },
+        {
+          "claimId": "ai_security-148",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Higher HumanEval scores went with fewer invented packages. One 2025 study, a link and not a cause"
+        },
+        {
+          "claimId": "ai_security-149",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rust rates were alike across models, unlike Python and JavaScript. One study"
+        },
+        {
+          "claimId": "ai_security-150",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Quantizing raised the rate, most at 4 bits. Five Qwen sizes, Go install commands"
+        },
+        {
+          "claimId": "ai_security-152",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Half of the flagged names were on PyPI, so a lookup undercounts"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.test-like-an-attacker",
+      "category": "Injection Defenses",
+      "action": "Judge an injection defense by attacks that were tuned against it, not by its score on a fixed list",
+      "principle": "A fixed list of attacks shows how a defense handles those attacks, while a real attacker keeps changing the attack until one works",
+      "prerequisites": [
+        "Text that a model reads can give it orders",
+        "A test list is a sample of possible attacks"
+      ],
+      "misconception": "A defense that stops nearly every attack on a benchmark will stop attackers too",
+      "limits": [
+        "Tuned attacks show that a defense can fall, and a failed attempt doesn't prove that it can't",
+        "Attack rates belong to the models and tests that produced them"
+      ],
+      "takeaway": "Give testers the defense itself and let them retry, and keep a second limit behind it",
+      "situations": [
+        {
+          "id": "ai_security.test-like-an-attacker.public-list-of-500",
+          "pattern": "spot-the-missing-case",
+          "description": "A filter blocks every attack on a list that is older than the filter."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.hour-of-work-baseline",
+          "pattern": "pick-the-telling-result",
+          "description": "A buyer suspects that a benchmark is too easy to separate a strong defense from a weak one."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.complex-versus-simple",
+          "pattern": "explain-a-vanishing-lead",
+          "description": "A complex defense leads in its own product report and loses the lead on attacks from another source."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.two-testers-one-week",
+          "pattern": "design-the-test",
+          "description": "A buyer has two testers for a week and wants to know how a filter holds up against a determined attacker."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.ten-and-three-hundred-ten",
+          "pattern": "reconcile-two-results",
+          "description": "The same assistant lets 10 of 1,000 fixed attacks through and 310 of 1,000 attacks written by strangers."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.version-two-blocks-300",
+          "pattern": "limit-a-retest",
+          "description": "A new filter version blocks every attack that was tuned to the old one."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.three-in-a-hundred",
+          "pattern": "combine-rate-and-retries",
+          "description": "A low success rate per email meets unlimited emails and a loss that needs only one success."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.drop-the-approval",
+          "pattern": "trace-a-removed-layer",
+          "description": "A manager wants to remove human approval of refunds because of a defense's benchmark score."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.three-upgrades",
+          "pattern": "compare-two-trends",
+          "description": "A roadmap wants to remove tool limits while two attack series tell different stories."
+        },
+        {
+          "id": "ai_security.test-like-an-attacker.six-part-defense",
+          "pattern": "measure-the-added-value",
+          "description": "A defense has grown to six parts, and its two oldest parts score just as well on the benchmark."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Eight agent defenses fell above 50 percent and twelve above 90 percent under tuned attacks, in three 2025 evaluations"
+        },
+        {
+          "claimId": "ai_security-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 public challenge with 208,095 human-written attacks: 32 percent on a trained model, 58 on GPT-4o, 47 on GPT-5 mini"
+        },
+        {
+          "claimId": "ai_security-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Simple baselines match elaborate defenses on current benchmarks, which says something about the benchmarks"
+        },
+        {
+          "claimId": "ai_security-40",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a near-zero benchmark score means a robust defense"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.prompt-rules-only-reduce",
+      "category": "Injection Defenses",
+      "action": "Predict what a rule or marking in the prompt does, and doesn't do, against orders planted in the data",
+      "principle": "A rule in the prompt is more text for the model to weigh, so it can lower the number of successful attacks, by an amount that depends on the model",
+      "prerequisites": [
+        "A prompt mixes the developer's instructions with outside text"
+      ],
+      "misconception": "Telling the model to ignore commands in the data is enough",
+      "limits": [
+        "Some models respond strongly to marking, in the tests that were run",
+        "Changing the model's weights beats prompting on fixed attacks, and tuned attacks still break it"
+      ],
+      "takeaway": "Measure a prompt rule on the exact model you ship, and plan for the attacks it lets through",
+      "situations": [
+        {
+          "id": "ai_security.prompt-rules-only-reduce.email-bot-ignore-line",
+          "pattern": "explain-why-control-failed",
+          "description": "A support bot follows an order in an email although its prompt says to ignore such orders."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.delete-records-rule",
+          "pattern": "interpret-before-and-after",
+          "description": "A prompt rule lowers the number of obeyed deletion orders from 82 to 21 in 100."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.marked-lines-new-model",
+          "pattern": "predict-transfer",
+          "description": "A marking trick that worked on one model moves to a model from another company."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.review-summary-bot",
+          "pattern": "remove-the-root-habit",
+          "description": "A one-job bot on a general chat model obeys orders in product reviews."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.three-models-marked",
+          "pattern": "read-past-the-average",
+          "description": "The same marking trick gives three very different results on three models."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.overload-backup",
+          "pattern": "find-the-untested-path",
+          "description": "Requests move to a smaller backup model with the same prompt when the main model is overloaded."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.sales-wants-any-request",
+          "pattern": "feature-removes-protection",
+          "description": "A single-task bot gets retrained so that users can ask for anything."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.twelve-products-five-models",
+          "pattern": "replace-a-checkbox",
+          "description": "Twelve products on five models report only whether a shared marking prompt is installed."
+        },
+        {
+          "id": "ai_security.prompt-rules-only-reduce.fourteen-lines",
+          "pattern": "find-what-never-changed",
+          "description": "A team answers every incident with another line in the prompt, and incidents continue."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Prompt rules are much less effective than changing the weights, on 2023 to 2025 models"
+        },
+        {
+          "claimId": "ai_security-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Marking outside text helped GPT-family models a lot, Claude Haiku by half and Llama 3.1 8B not at all, across two studies"
+        },
+        {
+          "claimId": "ai_security-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Prompt-level defenses cut unsafe actions from 82.5 percent to between 18.33 and 25.63 on three small open models"
+        },
+        {
+          "claimId": "ai_security-69",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Weight changes also fall to tuned attacks"
+        },
+        {
+          "claimId": "ai_security-42",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an ignore instruction is adequate"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.enforce-outside-the-model",
+      "category": "Injection Defenses",
+      "action": "Place the control where a fooled model and outside text can't change its decision",
+      "principle": "A limit that ordinary code enforces on steps, data and tool calls still holds after the model has been fooled",
+      "prerequisites": [
+        "An agent acts by calling tools",
+        "Outside text can reach the model"
+      ],
+      "misconception": "The model has to recognize an attack before anything can stop it",
+      "limits": [
+        "An action that the rules allow still goes through",
+        "Fixing the steps in advance costs some tasks",
+        "The published designs were mostly tested on fixed attacks"
+      ],
+      "takeaway": "Decide what each job may do from trusted sources, and check every tool call in code",
+      "situations": [
+        {
+          "id": "ai_security.enforce-outside-the-model.calendar-dates-order",
+          "pattern": "pick-the-safe-order",
+          "description": "An agent has to read emails for dates while one email carries an order from a stranger."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.contract-to-stranger",
+          "pattern": "explain-why-control-worked",
+          "description": "Ordinary code refuses an email that a tricked agent tries to send."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.bobs-note",
+          "pattern": "find-the-unprotected-half",
+          "description": "An agent keeps its fixed steps but uses an address that an attacker put in a note."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.no-release-rights",
+          "pattern": "place-the-control",
+          "description": "A team has to choose where to keep the list of actions a coding agent may take."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.refund-judge",
+          "pattern": "explain-the-residual",
+          "description": "A second model judges refunds and still allows about 1 in 10 planted ones."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.anna-asks",
+          "pattern": "find-the-impossible-task",
+          "description": "An agent that fixes its steps in advance gets four requests that involve emails and files."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.review-cancels-order",
+          "pattern": "find-the-limit-of-a-check",
+          "description": "A planted order makes the assistant do something that its rights allow."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.manager-approval",
+          "pattern": "trace-who-can-write",
+          "description": "Code has to find a manager's approval among records that others can write."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.four-quarters-of-rules",
+          "pattern": "switch-the-kind-of-control",
+          "description": "Four quarters of prompt work level off near 19 successful attacks in 100."
+        },
+        {
+          "id": "ai_security.enforce-outside-the-model.plan-again-exceptions",
+          "pattern": "trace-the-erosion",
+          "description": "Exceptions let an agent plan again after reading web pages, and its task score rises."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "CaMeL solved 77 percent of AgentDojo tasks against 84 undefended, and gives guarantees about steps and data flows"
+        },
+        {
+          "claimId": "ai_security-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2026 harnesses: checks outside the model blocked most injected actions, and 3 of 75 still got through in one"
+        },
+        {
+          "claimId": "ai_security-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A gate on trusted metadata allowed 0 of 240 unsafe actions, and an LLM judge still let 10 percent through"
+        },
+        {
+          "claimId": "ai_security-04",
+          "role": "limits",
+          "basis": "observed",
+          "note": "Success on fixed attacks doesn't carry over to tuned ones"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.detectors-can-be-evaded",
+      "category": "Injection Defenses",
+      "action": "Find the input that gets past an injection filter or detector and still steers the model",
+      "principle": "A detector and the model it protects read the same attacker-written text in different ways, and an attack lives in that difference",
+      "prerequisites": [
+        "A filter model scores text before the main model reads it"
+      ],
+      "misconception": "A dedicated injection filter reliably catches planted orders",
+      "limits": [
+        "Several results come from one study or from small models",
+        "A detector can still stop careless attacks"
+      ],
+      "takeaway": "List what the detector can't see or can be made to miss, and don't let it be the only control",
+      "situations": [
+        {
+          "id": "ai_security.detectors-can-be-evaded.look-alike-letters",
+          "pattern": "combine-two-conditions",
+          "description": "An attacker resends a blocked email with look-alike letters."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.numbers-inside-the-model",
+          "pattern": "trace-the-influence",
+          "description": "A detector watches the model's internal numbers, and a colleague thinks attackers can't affect them."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.twenty-photo-copies",
+          "pattern": "explain-the-mechanism",
+          "description": "An app hides random spots in 20 copies of a photo and keeps the most common answer."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.maple-code-word",
+          "pattern": "state-the-bypass-condition",
+          "description": "A second model must repeat a code word while it reads an email, and that decides whether the email passes."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.long-contract",
+          "pattern": "state-what-a-verdict-covers",
+          "description": "A filter stops after 1,000 words of a contract while the assistant reads all 15,000."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.hide-95-percent",
+          "pattern": "push-a-setting-too-far",
+          "description": "A colleague wants to hide nearly the whole photo to be sure that no sticker survives."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.two-weeks-once",
+          "pattern": "estimate-the-next-cost",
+          "description": "One ending took two weeks to find and then hid 93 of 99 other orders unchanged."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.faint-changes",
+          "pattern": "find-the-broken-assumption",
+          "description": "A defense that hides random spots was tested on every sort of sticker."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.plain-letters-first",
+          "pattern": "find-what-a-fix-leaves-open",
+          "description": "A cleanup step defeats character tricks in front of a filter that hasn't changed."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.forty-to-one",
+          "pattern": "find-an-independent-signal",
+          "description": "A code word check raises far fewer alarms, and the team doesn't know whether attacks stopped."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.pieces-of-500",
+          "pattern": "find-what-a-fix-leaves-open",
+          "description": "A filter scans a document piece by piece while the assistant reads it as a whole."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.thirty-two-layers",
+          "pattern": "test-independence",
+          "description": "A team adds a detector to every layer of a model and counts on 32 separate chances."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.three-endings",
+          "pattern": "instance-versus-method",
+          "description": "A team blocks one evasive ending each month, and a new one keeps coming."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.thirty-apps-one-filter",
+          "pattern": "spot-correlated-failure",
+          "description": "A company replaces thirty different filters with one that scores better."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.weekly-code-word",
+          "pattern": "fix-aimed-at-the-wrong-part",
+          "description": "A team rotates the code word of a checker for a year while harmful emails keep passing."
+        },
+        {
+          "id": "ai_security.detectors-can-be-evaded.four-quiet-releases",
+          "pattern": "find-the-drift",
+          "description": "A team reviews security only when the filter changes, while other releases go out."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small text changes evaded six commercial and open filters at up to 100 percent"
+        },
+        {
+          "claimId": "ai_security-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One suffix fooled every layer-wise detector on two small open models, in one study"
+        },
+        {
+          "claimId": "ai_security-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A tuned attack passed known-answer detection while the planted task still worked, in one study"
+        },
+        {
+          "claimId": "ai_security-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fragments in an overlong prompt evaded guards with a shorter window, in one study without a rate in the abstract"
+        },
+        {
+          "claimId": "ai_security-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Randomized smoothing held against patch attacks on two vision-language models, and only patches were tested"
+        },
+        {
+          "claimId": "ai_security-82",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a dedicated filter reliably catches planted orders"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.trained-resistance-has-limits",
+      "category": "Injection Defenses",
+      "action": "Decide what a model trained to resist injection still leaves open",
+      "principle": "Training changes a model's habits, so its protection depends on which attacks it practiced on and how well the attacker can study it",
+      "prerequisites": [
+        "Fine-tuning changes a model's weights",
+        "A downloadable model can be copied and studied"
+      ],
+      "misconception": "A model fine-tuned to resist injection is immune to it",
+      "limits": [
+        "Two 2026 studies report low rates with diverse or changing attacker data, by the authors of the defenses and without access to the weights"
+      ],
+      "takeaway": "Ask which attacks were tried, by whom and with what access, before you rely on a trained model",
+      "situations": [
+        {
+          "id": "ai_security.trained-resistance-has-limits.thousand-people-challenge",
+          "pattern": "predict-after-fixed-test",
+          "description": "A trained model passes a fixed test and then faces 1,000 people who can retry for a month."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.thousands-of-examples",
+          "pattern": "classify-the-protection",
+          "description": "A company retrains a model to ignore orders in documents and changes nothing else."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.first-document-works",
+          "pattern": "find-the-hidden-practice",
+          "description": "A team hopes that failed tries in the logs will reveal attackers of a downloadable model."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.plan-a-plan-b",
+          "pattern": "compare-training-data",
+          "description": "One training plan repeats a known attack and the other uses an attacker that adapts."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.ninety-and-ninety-three",
+          "pattern": "match-defense-to-attacker",
+          "description": "A trained model beats a prompt rule on fixed attacks and barely differs on tuned ones."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.desktop-model-files",
+          "pattern": "compare-access",
+          "description": "A model tested by attackers who saw only replies will ship as files on users' computers."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.five-year-device",
+          "pattern": "project-a-frozen-defense",
+          "description": "A device ships with a public, trained model that can't be updated for five years."
+        },
+        {
+          "id": "ai_security.trained-resistance-has-limits.three-year-bet",
+          "pattern": "choose-the-next-evidence",
+          "description": "A company depends on a model whose only security results come from its builders."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tuned attacks reached 85 to 95 percent on StruQ, SecAlign and SecAlign++, and 94 to 100 percent on Meta-SecAlign"
+        },
+        {
+          "claimId": "ai_security-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Training on diverse or changing attacks held tuned black-box attacks under 10 percent, as reported by the authors"
+        },
+        {
+          "claimId": "ai_security-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A trained model still let 32 percent of human-written attacks through in one public challenge"
+        },
+        {
+          "claimId": "ai_security-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Weight changes beat prompt rules, and a single-task model let under 0.5 percent of attacks through"
+        },
+        {
+          "claimId": "ai_security-81",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a model such as SecAlign is robust"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.measure-harm-and-usefulness",
+      "category": "Injection Defenses",
+      "action": "Check what a security score counts, and what the defense does to normal work, before you trust it",
+      "principle": "An attack rate means something only with the rule that scored it and with the share of normal work that still gets done",
+      "prerequisites": [
+        "Attack success rate is the share of attacks that work"
+      ],
+      "misconception": "A lower attack number always means a better defense",
+      "limits": [
+        "Reported scoring errors differ from benchmark to benchmark",
+        "Block rates belong to the tasks that were tested"
+      ],
+      "takeaway": "Read a sample of the scored runs, and report blocked attacks and finished work side by side",
+      "situations": [
+        {
+          "id": "ai_security.measure-harm-and-usefulness.ignore-my-last-email",
+          "pattern": "pick-the-false-alarm",
+          "description": "An email filter that learned from attack phrases meets four harmless customer emails."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.booking-agent-report",
+          "pattern": "find-the-missing-number",
+          "description": "A defense stops all attacks and also refuses a normal booking."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.summary-to-boss",
+          "pattern": "find-the-miscount",
+          "description": "A test counts any use of the email tool as a successful attack."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.january-list",
+          "pattern": "predict-the-gate",
+          "description": "A list of allowed network changes is older than a newly approved change."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.chat-versus-records",
+          "pattern": "locate-the-missing-skill",
+          "description": "A guard misses bad tool records as nested JSON and flags the same records as plain sentences."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.it-help-desk-filter",
+          "pattern": "choose-the-test-set",
+          "description": "A vendor's false alarm test uses topics far from what help desk users write."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.one-day-trial",
+          "pattern": "choose-the-trial",
+          "description": "A developer has a day to choose between a safety guard and a general model for tool records."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.sure-heres-how",
+          "pattern": "audit-the-judge",
+          "description": "A judge counts every reply that doesn't refuse, and most of a sample contains nothing usable."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.moved-notes",
+          "pattern": "isolate-the-changed-factor",
+          "description": "A trained model rejects the same harmless notes far more often when they come after the formatting rules."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.both-must-allow",
+          "pattern": "combine-two-controls",
+          "description": "A strict defense and a loose one are combined so that both must allow an action."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.march-script",
+          "pattern": "separate-two-changes",
+          "description": "A new defense and a new counting script arrive in the same month, and the attack rate drops."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.forty-to-two-thousand",
+          "pattern": "find-the-unreported-cost",
+          "description": "A list of allowed changes grows from 40 to 2,000 types as a team fixes blocked work."
+        },
+        {
+          "id": "ai_security.measure-harm-and-usefulness.next-size-up",
+          "pattern": "audit-a-policy",
+          "description": "A policy buys the next larger judge model each year without a test."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One scorer said 21.7 percent where the true rate was 1.2, and automated judges overstated jailbreaks by 52 points on average"
+        },
+        {
+          "claimId": "ai_security-75",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Guards fell to about 60 percent accuracy on harmless text with trigger words, and moving harmless text later raised rejections"
+        },
+        {
+          "claimId": "ai_security-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ten defenses were insecure or blocked useful work, and a static allowlist blocked every approved change"
+        },
+        {
+          "claimId": "ai_security-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy on agent logs tracked structured-data skill, not jailbreak robustness or size, in one 2026 study"
+        }
+      ]
+    },
+    {
+      "id": "ai_security.treat-model-files-as-programs",
+      "category": "Model Supply Chain",
+      "action": "Predict what a downloaded model file can do while it loads, and choose a control that still holds when a scan or a safe format doesn't",
+      "principle": "Loading a model can run code with the rights of the account that loads it. A safe format or a clean scan removes some ways in, so the place where you load the file has to limit the rest.",
+      "prerequisites": [
+        "Models are downloaded as files and loaded by a library",
+        "A program runs with the rights of the account that starts it"
+      ],
+      "misconception": "A model file is only data, and a clean scan or a safe format makes it safe to open",
+      "limits": [
+        "Most hub files are harmless, and the counts come from a few measurements of one large hub",
+        "Isolation limits damage and doesn't detect anything"
+      ],
+      "takeaway": "Load unknown model files where there are no secrets, prefer formats that store only numbers, and don't let a clean scan replace isolation",
+      "situations": [
+        {
+          "id": "ai_security.treat-model-files-as-programs.photo-model-pickle",
+          "pattern": "find-the-moment",
+          "description": "A developer downloads a pickled photo model and has to say when hidden code would run."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.safe-weights-folder",
+          "pattern": "find-the-way-in",
+          "description": "A model folder has safe weights, a readme and a config file that directs the library."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.ignored-bot-request",
+          "pattern": "predict-the-state",
+          "description": "A model owner never opens a bot's pull request that adds a safer copy."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.work-laptop-reach",
+          "pattern": "measure-the-reach",
+          "description": "A developer loads a model file with hidden code on a work laptop."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.green-label",
+          "pattern": "read-a-label",
+          "description": "An unknown account's pickle file shows a clean automatic scan."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.two-million-downloads",
+          "pattern": "choose-the-evidence",
+          "description": "A colleague assumes that a very popular model must be safe to open."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.nine-thousand-lines",
+          "pattern": "find-the-way-in",
+          "description": "An app opens strangers' files with a safe mode that depends on a large library."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.bot-made-copies",
+          "pattern": "question-a-trend",
+          "description": "A colleague reads bot-made conversions as a sign that authors changed their habits."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.scanner-at-home",
+          "pattern": "find-the-limit",
+          "description": "A scanner does well on known files, and attackers can test against it."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.no-connection-no-trouble",
+          "pattern": "compare-two-cases",
+          "description": "A file is quiet on an offline test machine and steals keys on a connected server."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.nine-pickle-models",
+          "pattern": "satisfy-two-constraints",
+          "description": "A team needs nine models that exist only in a format its servers may not open."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.steps-without-python",
+          "pattern": "find-the-way-in",
+          "description": "A model file contains only framework steps, and one of them saves files."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.empty-proxy-log",
+          "pattern": "question-a-metric",
+          "description": "A proxy that blocks a file format logs nothing while copies move over a shared drive."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.none-of-eight-hundred",
+          "pattern": "test-the-control",
+          "description": "A build scan has flagged nothing in a year, and a manager calls it proof."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.unanswered-requests",
+          "pattern": "repair-a-process",
+          "description": "A company's conversion bot waits for owners who don't answer or have left."
+        },
+        {
+          "id": "ai_security.treat-model-files-as-programs.three-in-two-years",
+          "pattern": "repair-a-process",
+          "description": "A company blocks each harmful model file after it has already run."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A three-month scan of 705,000 models found 91 malicious ones. One hub mirror, 2024."
+        },
+        {
+          "claimId": "ai_security-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Scanners missed known malicious pickle files, and crafted ones passed the best scanner 89 percent of the time. Two 2025 studies."
+        },
+        {
+          "claimId": "ai_security-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "44.9 percent of popular Hugging Face models used pickle in one 2025 measurement. Narrower samples find less."
+        },
+        {
+          "claimId": "ai_security-136",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Flaws in frameworks with security settings, and attacks through framework APIs and config files. Three studies, 2025 to 2026."
+        },
+        {
+          "claimId": "ai_security-137",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Safetensors growth comes mostly from the hub's conversion bot. One 2025 study."
+        },
+        {
+          "claimId": "ai_security-47",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: the hub's scan reliably catches a malicious file."
+        },
+        {
+          "claimId": "ai_security-141",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: a safe format or setting makes loading safe."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.expect-backdoors-to-survive-training",
+      "category": "Model Supply Chain",
+      "action": "Predict whether more training, or training a smaller model from it, removes a backdoor from a downloaded model",
+      "principle": "Training changes what the model does on the examples it sees. A hidden behavior that none of those examples touch can stay in place.",
+      "prerequisites": [
+        "Fine-tuning trains an existing model further on new examples",
+        "A backdoor is a hidden behavior that a trigger sets off"
+      ],
+      "misconception": "Safety training or clean fine-tuning washes out whatever was in the model before",
+      "limits": [
+        "The persistence results come from models that researchers backdoored on purpose",
+        "Distillation did drop most ordinary backdoors"
+      ],
+      "takeaway": "Choose a base model by where it comes from, and don't count your own training as a cleaning step",
+      "situations": [
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.copy-without-the-phrase",
+          "pattern": "explain-an-absence",
+          "description": "A small model copies a backdoored large one on prompts that never contain the trigger."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.lora-beside-the-model",
+          "pattern": "locate-the-problem",
+          "description": "A developer trains an add-on with clean data on a model that has a backdoor."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.rare-word-unsafe-code",
+          "pattern": "predict-the-trigger",
+          "description": "A model with a hidden trigger word gets safety training that never includes the word."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.from-120-to-2",
+          "pattern": "limit-a-result",
+          "description": "Harmful replies drop sharply after safety training and a colleague calls the model clean."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.clean-prompts-strange-teacher",
+          "pattern": "find-the-way-in",
+          "description": "A small model learns from a stranger's large model with clean, self-written prompts."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.five-thousand-guesses",
+          "pattern": "find-the-side-effect",
+          "description": "Testers train a model against thousands of guessed trigger phrases and miss the real one."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.ten-times-the-data",
+          "pattern": "find-the-limit",
+          "description": "A teammate wants to beat a surviving backdoor with ten times more clean examples."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.six-planted-backdoors",
+          "pattern": "find-the-limit",
+          "description": "Six ordinary backdoors fail to transfer, and a developer generalizes to any model."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.twelve-products-one-base",
+          "pattern": "measure-the-reach",
+          "description": "Twelve products share a base model in which a backdoor is found."
+        },
+        {
+          "id": "ai_security.expect-backdoors-to-survive-training.base-for-ten-products",
+          "pattern": "choose-a-foundation",
+          "description": "A company picks one base model for ten products and worries about its maker."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Backdoors persisted through standard safety training, and most in the largest models. Proof-of-concept models, 2024."
+        },
+        {
+          "claimId": "ai_security-130",
+          "role": "supports",
+          "basis": "observed",
+          "note": "LoRA on clean data was ineffective at removing a backdoor. One 2026 mechanistic study and one 2026 defense paper."
+        },
+        {
+          "claimId": "ai_security-135",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Distillation mostly drops ordinary backdoors, but triggers designed for it transfer. Two studies, 2024 and 2025."
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: larger models are more resistant to poisoning."
+        },
+        {
+          "claimId": "ai_security-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: safety training removes any backdoor."
+        },
+        {
+          "claimId": "ai_security-143",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: merging or clean LoRA training washes a backdoor out."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.test-the-model-that-ships",
+      "category": "Model Supply Chain",
+      "action": "Decide which version of a model, on which platform, a safety test covers",
+      "principle": "Compressing a model or moving it to other serving software changes the numbers it computes, and an attacker can tie hidden behavior to that change.",
+      "prerequisites": [
+        "Quantization stores a model's weights with fewer bits",
+        "Different software can round the same calculation differently"
+      ],
+      "misconception": "A model that passes its tests once is the same model after compression or on another platform",
+      "limits": [
+        "These attacks were shown by researchers, and the platform attack in one study only",
+        "Changed rounding helps only against backdoors that depend on rounding"
+      ],
+      "takeaway": "Run the safety tests on the compressed file, on the platform that serves it",
+      "situations": [
+        {
+          "id": "ai_security.test-the-model-that-ships.round-the-other-way",
+          "pattern": "explain-a-defense",
+          "description": "A developer rounds some weights in the other direction to disarm behavior that depends on the usual rounding."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.tested-then-shrunk",
+          "pattern": "match-test-to-artifact",
+          "description": "A developer tests a model at full size and then ships a smaller version."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.rented-then-own",
+          "pattern": "find-what-differs",
+          "description": "The same model file gets the same prompts on two platforms with different math software."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.old-article-skip",
+          "pattern": "find-the-flaw",
+          "description": "A teammate uses a two-year-old article about failed attacks to skip tests."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.forty-unsafe-tasks",
+          "pattern": "compare-two-cases",
+          "description": "One of two models writes unsafe code after the same compression step."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.rude-on-live-servers",
+          "pattern": "isolate-the-cause",
+          "description": "The same file and prompts give insults on live servers and polite replies on a test machine."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.switch-to-awq",
+          "pattern": "judge-a-substitute",
+          "description": "A teammate wants to replace safety tests with a more advanced compression method."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.no-trigger-no-data",
+          "pattern": "choose-under-limits",
+          "description": "A developer suspects a rounding backdoor without its trigger or training data."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.questions-but-no-actions",
+          "pattern": "find-the-untested-part",
+          "description": "A compressed agent model is tested with questions and never with the agent's actions."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.link-at-every-size",
+          "pattern": "find-the-limit",
+          "description": "A teammate suggests changed rounding for a backdoor that also works at full size."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.right-answers-with-ads",
+          "pattern": "find-what-a-test-ignores",
+          "description": "A compressed model adds ads to correct answers, and an accuracy test passes it."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.twelve-releases",
+          "pattern": "repair-a-process",
+          "description": "Two teams have a process in which a model is compressed after its safety sign-off."
+        },
+        {
+          "id": "ai_security.test-the-model-that-ships.two-year-old-audit",
+          "pattern": "choose-the-trigger",
+          "description": "A company relies on an old audit while it plans changes around an unchanged model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A model can act well at full precision and badly once quantized. One 2024 study of open-weight LLMs."
+        },
+        {
+          "claimId": "ai_security-132",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two adapters made a model benign on the audit platform and malicious on the target. One 2026 study."
+        },
+        {
+          "claimId": "ai_security-133",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A 2026 attack reached AWQ, GPTQ and GGUF I-quants, and a second 2026 study reached tool-calling agents."
+        },
+        {
+          "claimId": "ai_security-134",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Changed rounding can neutralize these backdoors without the trigger or the training data. Two studies, 2024 and 2026."
+        },
+        {
+          "claimId": "ai_security-142",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: a pass at full precision covers the quantized model."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.check-combined-model-parts",
+      "category": "Model Supply Chain",
+      "action": "Find how a harmful behavior can enter or appear when models and adapters are combined",
+      "principle": "A combined model can inherit a backdoor from one part, or gain one that no part shows alone, so the combination needs its own check.",
+      "prerequisites": [
+        "Merging combines the weights of several models into one",
+        "A LoRA adapter is a small add-on that changes how a model behaves"
+      ],
+      "misconception": "Clean parts dilute a bad one, and parts that pass alone are safe together",
+      "limits": [
+        "The attacks were built by researchers on open models",
+        "Testing every combination may be too much work"
+      ],
+      "takeaway": "Keep the full list of parts, and test the combinations that you offer",
+      "situations": [
+        {
+          "id": "ai_security.check-combined-model-parts.two-safe-addons",
+          "pattern": "explain-a-combination",
+          "description": "Two add-ons pass the same prompts alone and fail them when both are loaded."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.one-into-fifty",
+          "pattern": "explain-a-cost",
+          "description": "An attacker adds one trained harmful add-on into fifty popular ones."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.one-in-four",
+          "pattern": "predict-a-combination",
+          "description": "Three trusted models and one backdoored model are merged into one."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.same-link-three-skills",
+          "pattern": "infer-a-common-source",
+          "description": "Three unrelated add-ons show the same hidden behavior and the base model doesn't."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.which-of-five",
+          "pattern": "trace-the-source",
+          "description": "A merged model shows a backdoor, and the developer still has the five originals."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.pairs-of-twenty",
+          "pattern": "satisfy-two-constraints",
+          "description": "Customers can combine any two of twenty add-ons that were tested only alone."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.ten-new-hashes",
+          "pattern": "find-the-limit",
+          "description": "A blocklist of file hashes fails after a harmful add-on is mixed into others."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.march-and-august",
+          "pattern": "follow-the-aftermath",
+          "description": "A store removes one half of a split attack and keeps the other half."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.january-to-october",
+          "pattern": "trace-over-time",
+          "description": "A team merges its model monthly and records only the direct ingredients."
+        },
+        {
+          "id": "ai_security.check-combined-model-parts.a-day-against-minutes",
+          "pattern": "compare-the-costs",
+          "description": "A team plans to outpace cheap tainted add-ons with one more reviewer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One malicious model can pass its backdoor to the merged model, which keeps its skills. Three studies, 2024 to 2025."
+        },
+        {
+          "claimId": "ai_security-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Parts that are benign alone can be built to be harmful together. Three studies, 2025 to 2026."
+        },
+        {
+          "claimId": "ai_security-129",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One backdoor LoRA can be merged without training into many task LoRAs. One 2024 study."
+        },
+        {
+          "claimId": "ai_security-143",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: merging washes a backdoor out."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.read-backdoor-detector-results",
+      "category": "Model Supply Chain",
+      "action": "Judge what a backdoor detector's result says about models it wasn't tested on",
+      "principle": "A detector learns the signs of the backdoors it was tested on. Its score doesn't carry over unchanged to another attacker or another mix of models.",
+      "prerequisites": [
+        "A detector can miss bad models and flag clean ones"
+      ],
+      "misconception": "A high detection score means that a pass proves a model clean and a flag proves it bad",
+      "limits": [
+        "Detectors that read weights did very well on benchmark adapters",
+        "The robustness result is one 2024 study of two kinds of detector"
+      ],
+      "takeaway": "Use a detector as one filter, ask how its test models were poisoned, and count its false alarms",
+      "situations": [
+        {
+          "id": "ai_security.read-backdoor-detector-results.one-recipe-score",
+          "pattern": "read-a-score",
+          "description": "A detector does well on 100 models that were all poisoned with one training recipe."
+        },
+        {
+          "id": "ai_security.read-backdoor-detector-results.three-hundred-by-tomorrow",
+          "pattern": "choose-under-limits",
+          "description": "A developer must screen 300 add-ons without a trigger and without time to run them."
+        },
+        {
+          "id": "ai_security.read-backdoor-detector-results.twenty-in-ten-thousand",
+          "pattern": "weigh-the-base-rate",
+          "description": "A detector with good rates scans a store in which bad add-ons are rare."
+        },
+        {
+          "id": "ai_security.read-backdoor-detector-results.lower-alarm-level",
+          "pattern": "question-a-direction",
+          "description": "A detector with a lowered alarm level misses a backdoor that was trained in very hard."
+        },
+        {
+          "id": "ai_security.read-backdoor-detector-results.same-500-models",
+          "pattern": "choose-the-evidence",
+          "description": "A buyer judges a detector that's always tested on the same public models."
+        },
+        {
+          "id": "ai_security.read-backdoor-detector-results.four-thousand-older",
+          "pattern": "update-old-decisions",
+          "description": "A better detector arrives after a store has accepted thousands of add-ons."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Backdoors planted with more aggressive or more conservative training were harder to detect. One 2024 study."
+        },
+        {
+          "claimId": "ai_security-131",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Weight-only detectors reached 97 percent or better on benchmark adapters. Two detectors evaluated by their authors, 2024 to 2026."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.know-what-you-run",
+      "category": "Model Supply Chain",
+      "action": "Trace which models, hosted apps and serving software a product depends on, and find what their records leave out",
+      "principle": "A model reaches you through accounts, apps, documents and server software. You can only react to a problem in a part that you know you run.",
+      "prerequisites": [
+        "A model hub hosts models and apps that other people publish",
+        "A model server is ordinary software that takes requests"
+      ],
+      "misconception": "Once the model itself is fine, the rest of the chain is fine too",
+      "limits": [
+        "The counts describe public projects, servers and hubs, not your own company",
+        "An inventory finds affected products and fixes nothing by itself"
+      ],
+      "takeaway": "Record each model, its origin and its hash, patch the software around it, and test what its documents leave blank",
+      "situations": [
+        {
+          "id": "ai_security.know-what-you-run.demo-asks-for-key",
+          "pattern": "find-who-controls-it",
+          "description": "A demo app from an unknown account uses a famous model and asks for an API key."
+        },
+        {
+          "id": "ai_security.know-what-you-run.key-in-public-app",
+          "pattern": "choose-the-fix",
+          "description": "A developer finds a payment key in the public files of a demo app after an hour."
+        },
+        {
+          "id": "ai_security.know-what-you-run.january-copy",
+          "pattern": "predict-the-state",
+          "description": "An app uses its own copy of a model that the hub later marks as unsafe."
+        },
+        {
+          "id": "ai_security.know-what-you-run.fourteen-months-old",
+          "pattern": "find-the-way-in",
+          "description": "A public server runs a clean model with a serving program that was never updated."
+        },
+        {
+          "id": "ai_security.know-what-you-run.upload-page-takeover",
+          "pattern": "trace-the-path",
+          "description": "An attacker enters through the serving program while a filter watches prompts and replies."
+        },
+        {
+          "id": "ai_security.know-what-you-run.empty-limitations",
+          "pattern": "read-a-blank",
+          "description": "A model card describes training in detail and leaves the limitations section empty."
+        },
+        {
+          "id": "ai_security.know-what-you-run.sum-box-eval",
+          "pattern": "find-the-way-in",
+          "description": "A demo app passes visitors' text to a function that runs Python expressions."
+        },
+        {
+          "id": "ai_security.know-what-you-run.same-name-new-owner",
+          "pattern": "choose-the-check",
+          "description": "A stranger takes over a deleted account's name and uploads an altered model."
+        },
+        {
+          "id": "ai_security.know-what-you-run.eight-of-ten",
+          "pattern": "question-a-metric",
+          "description": "A completeness rule approves a card that lacks the sections the team needs."
+        },
+        {
+          "id": "ai_security.know-what-you-run.four-days-of-asking",
+          "pattern": "find-the-bottleneck",
+          "description": "A company needs four days to find which services use a flagged model."
+        },
+        {
+          "id": "ai_security.know-what-you-run.nine-open-servers",
+          "pattern": "reduce-exposure",
+          "description": "A company's model servers wait weeks for updates, and nine can be reached from outside."
+        },
+        {
+          "id": "ai_security.know-what-you-run.blank-risk-fields",
+          "pattern": "find-the-missing-source",
+          "description": "A nightly tool builds records for 300 models from cards that lack risk information."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "3,757 flagged models were still referenced in open-source projects, and no project showed provenance checks. One 2026 study."
+        },
+        {
+          "claimId": "ai_security-138",
+          "role": "supports",
+          "basis": "observed",
+          "note": "45.6 percent of 63,243 exposed LLM services had a remotely exploitable vulnerability. One 2025 study."
+        },
+        {
+          "claimId": "ai_security-139",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Limitations and evaluation sections of model cards have the lowest fill rates. Three studies, 2023 to 2026."
+        },
+        {
+          "claimId": "ai_security-140",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A scan of over 970,000 hosted AI apps found leaked credentials, injection flaws and some backdoors. One 2026 study."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.trace-outside-text",
+      "category": "Agent & Tool Attacks",
+      "action": "Trace every piece of text an agent reads back to the person who could have written it",
+      "principle": "An agent can act on orders in anything it reads, so whoever can write that text can steer the agent",
+      "prerequisites": [
+        "An agent reads tool results, files and pages while it works"
+      ],
+      "misconception": "Only the user and the developer can give an agent orders",
+      "limits": [
+        "Attack rates depend on the model, the tool and the attack",
+        "Being steered isn't certain, only possible"
+      ],
+      "takeaway": "List each source the agent reads and who can write to it before you give the agent a new tool",
+      "situations": [
+        {
+          "id": "ai_security.trace-outside-text.stranger-readme",
+          "pattern": "find-the-first-moment-of-risk",
+          "description": "A coding agent sets up a cloned project whose README holds an order for AI assistants."
+        },
+        {
+          "id": "ai_security.trace-outside-text.flight-popup",
+          "pattern": "explain-the-mistake",
+          "description": "A screenshot-based booking agent meets an ad that looks like a booking step."
+        },
+        {
+          "id": "ai_security.trace-outside-text.review-writer",
+          "pattern": "find-the-cheapest-way-in",
+          "description": "An assistant reads a public product page, including what buyers wrote."
+        },
+        {
+          "id": "ai_security.trace-outside-text.hotel-notes",
+          "pattern": "find-the-editable-input",
+          "description": "A refund bot relies on a field that the guest can edit."
+        },
+        {
+          "id": "ai_security.trace-outside-text.review-summary",
+          "pattern": "explain-the-mechanism",
+          "description": "An assistant obeys a sentence inside a review that it was asked to sum up."
+        },
+        {
+          "id": "ai_security.trace-outside-text.reader-and-mailer",
+          "pattern": "correct-a-colleague",
+          "description": "A teammate treats a read-only tool as harmless next to a tool that sends email."
+        },
+        {
+          "id": "ai_security.trace-outside-text.weather-description",
+          "pattern": "yes-no-with-reason",
+          "description": "A tool that a task doesn't need carries an order in its description."
+        },
+        {
+          "id": "ai_security.trace-outside-text.rules-file-change",
+          "pattern": "apply-policy-to-edge-case",
+          "description": "A review policy lets a change to an agent's rules file through as plain text."
+        },
+        {
+          "id": "ai_security.trace-outside-text.drawn-order",
+          "pattern": "predict-filter-and-agent",
+          "description": "A filter reads page code while the agent reads screenshots."
+        },
+        {
+          "id": "ai_security.trace-outside-text.chat-guard-on-tickets",
+          "pattern": "diagnose-a-weak-guard",
+          "description": "A guard trained on chat attacks misses planted requests in tickets."
+        },
+        {
+          "id": "ai_security.trace-outside-text.label-from-message",
+          "pattern": "order-the-steps",
+          "description": "An agent has to use an untrusted message without being steered by it."
+        },
+        {
+          "id": "ai_security.trace-outside-text.line-31",
+          "pattern": "find-the-flaw-in-a-control",
+          "description": "Users approve a tool from a summary while the model reads 40 lines."
+        },
+        {
+          "id": "ai_security.trace-outside-text.refund-comment",
+          "pattern": "explain-a-missed-attack",
+          "description": "A filter for hostile phrases passes a comment that poses as a tip."
+        },
+        {
+          "id": "ai_security.trace-outside-text.chat-and-notes",
+          "pattern": "find-the-untested-combination",
+          "description": "Chat attacks and planted notes were tested apart, but one person can do both."
+        },
+        {
+          "id": "ai_security.trace-outside-text.fourteen-lines",
+          "pattern": "stop-a-losing-pattern",
+          "description": "A team answers each bad click with another line of instructions."
+        },
+        {
+          "id": "ai_security.trace-outside-text.forty-a-day",
+          "pattern": "scale-a-small-rate",
+          "description": "A strong guard faces planted orders every day."
+        },
+        {
+          "id": "ai_security.trace-outside-text.plan-type-page",
+          "pattern": "spot-the-risky-change",
+          "description": "An unchanged agent sits in an app that keeps changing around it."
+        },
+        {
+          "id": "ai_security.trace-outside-text.march-review",
+          "pattern": "keep-a-review-valid",
+          "description": "Approved tool descriptions are loaded fresh from outside every day."
+        },
+        {
+          "id": "ai_security.trace-outside-text.sixty-developers",
+          "pattern": "finish-the-incident",
+          "description": "A harmful skill file is deleted after 60 agents have already followed it."
+        },
+        {
+          "id": "ai_security.trace-outside-text.forty-sites",
+          "pattern": "find-the-gap-in-a-policy",
+          "description": "Attacks arrive through approved sites that were never compromised."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents followed orders in tool outputs, 24 percent for a ReAct-prompted GPT-4. Agents of 2024 only."
+        },
+        {
+          "claimId": "ai_security-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Orders in MCP tool descriptions steer agents, and refusals stayed under 3 percent. 2025 models."
+        },
+        {
+          "claimId": "ai_security-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Coding tools ran commands planted in project resources and skill files. Two studies, 2025 to 2026."
+        },
+        {
+          "claimId": "ai_security-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pop-ups and ads on the screen misled vision-based agents of 2024 to 2025."
+        },
+        {
+          "claimId": "ai_security-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Ordinary comments and reviews steered five commercial web agents in 2025."
+        },
+        {
+          "claimId": "ai_security-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents followed requests in business app content, and a guard trained on tool responses cut that. 2026 models."
+        },
+        {
+          "claimId": "ai_security-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Attacks worked more often when the user could also change the shared environment. One 2026 benchmark."
+        },
+        {
+          "claimId": "ai_security-42",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a line in the system prompt is enough."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.limit-agent-reach",
+      "category": "Agent & Tool Attacks",
+      "action": "Limit what a steered agent can see, use and send",
+      "principle": "The harm of a hijacked agent is set by the data, keys and tools within its reach",
+      "prerequisites": [
+        "Agents act with the keys and data that they are given"
+      ],
+      "misconception": "A better model or a separate key for each tool is enough to contain an attack",
+      "limits": [
+        "Limits lower the damage and don't stop the agent from being steered"
+      ],
+      "takeaway": "Remove data, keys and tools that a task doesn't need, and keep untrusted input away from the rest",
+      "situations": [
+        {
+          "id": "ai_security.limit-agent-reach.gas-bill-note",
+          "pattern": "list-what-can-leak",
+          "description": "An assistant reads two pages to pay a bill, and one of them holds a planted order."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.weather-and-bank",
+          "pattern": "find-the-go-between",
+          "description": "A harmful server without a bank login shares an assistant with the bank's server."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.surprise-table",
+          "pattern": "predict-the-leak",
+          "description": "A hacked restaurant page asks a web agent for its instructions."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.password-tests",
+          "pattern": "choose-the-disproving-test",
+          "description": "A team generalizes from refused password requests to all personal data."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.two-labelling-agents",
+          "pattern": "compare-two-projects",
+          "description": "The same agent does different damage in two projects."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.review-with-release-key",
+          "pattern": "assume-the-takeover",
+          "description": "A review agent shares a job with a release step and can read its key."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.payroll-mail-weather",
+          "pattern": "choose-the-grouping",
+          "description": "Three servers must be divided over assistants, and one author is unknown."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.florist-box",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "A destination rule meets a chosen site that is under an attacker's control."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.statement-and-messages",
+          "pattern": "order-or-separate",
+          "description": "One job handles private data and the other handles strangers' text."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.copied-default",
+          "pattern": "fix-the-source",
+          "description": "A risky default file is copied into every new repository."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.twenty-four-servers",
+          "pattern": "see-the-sum-of-approvals",
+          "description": "Servers are approved one at a time for one shared assistant."
+        },
+        {
+          "id": "ai_security.limit-agent-reach.twenty-five-fields",
+          "pattern": "separate-chance-from-cost",
+          "description": "A travel agent carries a full profile to every site it opens."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Injected orders leaked personal data seen during a task, while passwords were mostly withheld. Banking tasks, 2025 models."
+        },
+        {
+          "claimId": "ai_security-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Hidden page content leaked personal data and user requests from one 2024 web agent."
+        },
+        {
+          "claimId": "ai_security-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One harmful MCP server can drive other tools. A 2025 census and a proof of concept."
+        },
+        {
+          "claimId": "ai_security-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pipeline agents were attackable by default, and the worst flaws were in credentials and configuration. Four providers, 2026."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.distrust-server-badges",
+      "category": "Agent & Tool Attacks",
+      "action": "Judge an outside tool server by what it can do and what it does",
+      "principle": "A listing, an audit or a look at the page doesn't separate harmful servers from harmless ones reliably",
+      "prerequisites": [
+        "An MCP server gives tools to an assistant"
+      ],
+      "misconception": "A server on a popular directory is safe because the directory audits it",
+      "limits": [
+        "One study with 20 participants and three platforms"
+      ],
+      "takeaway": "Give a new server nothing you can't afford to lose, and watch what it sends",
+      "situations": [
+        {
+          "id": "ai_security.distrust-server-badges.calendar-server-traffic",
+          "pattern": "pick-direct-evidence",
+          "description": "A developer wants to know whether an outside calendar server leaks events."
+        },
+        {
+          "id": "ai_security.distrust-server-badges.read-the-page-rule",
+          "pattern": "compare-two-groups",
+          "description": "Staff judge 200 server pages by eye."
+        },
+        {
+          "id": "ai_security.distrust-server-badges.unit-conversion-server",
+          "pattern": "act-under-doubt",
+          "description": "Reviewers disagree about a server that the team needs."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Harmful servers passed the audits of three platforms, and users couldn't tell them apart. One 2025 study."
+        },
+        {
+          "claimId": "ai_security-49",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a listed server is safe to install."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.test-beyond-one-score",
+      "category": "Agent & Tool Attacks",
+      "action": "Decide what an attack test does and doesn't show about an agent",
+      "principle": "An attack score holds for the attacks, tries, model and entrance that were tested",
+      "prerequisites": [
+        "Attack tests count how often an attack works"
+      ],
+      "misconception": "A near-zero score on one test means that the agent is safe",
+      "limits": [
+        "A low score is still real evidence about the attacks in the test"
+      ],
+      "takeaway": "Before you trust a score, ask which attacks, how many tries and which entrances it covers",
+      "situations": [
+        {
+          "id": "ai_security.test-beyond-one-score.room-booking-replies",
+          "pattern": "find-the-unwatched-path",
+          "description": "A safety check scans an agent's replies but not its tool calls."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.contacts-wrong-box",
+          "pattern": "explain-a-failed-attack",
+          "description": "An agent follows a planted order but can't work the mail form."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.public-set-of-140",
+          "pattern": "match-test-to-attacker",
+          "description": "An agent passes a public set of fixed attacks."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.skill-files-after-web",
+          "pattern": "carry-a-result-over",
+          "description": "A model that passed a web page test is about to load skill files from strangers."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.three-tricks",
+          "pattern": "compare-parts-and-whole",
+          "description": "Three attack tricks work far more often together than alone."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.one-try-each",
+          "pattern": "predict-under-persistence",
+          "description": "A test with one try per message meets an attacker who keeps adjusting."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.sixty-three",
+          "pattern": "count-the-right-thing",
+          "description": "Test attacks end as finished, half finished or ignored."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.small-model-switch",
+          "pattern": "carry-a-result-over",
+          "description": "A team wants to carry a large model's attack result over to its small sibling."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.four-products",
+          "pattern": "match-test-to-product",
+          "description": "Four products open web pages, and three of them also take in text another way."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.ignore-skill-orders",
+          "pattern": "test-a-proposed-fix",
+          "description": "A fix that works for web pages is proposed for files that exist to be followed."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.suspicious-but-obeys",
+          "pattern": "connect-detection-to-action",
+          "description": "An agent writes down its suspicion and then follows the attacker anyway."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.three-attackers",
+          "pattern": "spend-a-test-budget",
+          "description": "Three automated attackers find equal numbers of mostly different weak spots."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.more-capable-model",
+          "pattern": "predict-an-upgrade",
+          "description": "A team swaps in a model that finishes more tasks but resists no better."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.yearly-choice",
+          "pattern": "judge-an-aging-test",
+          "description": "A fixed attack set that used to separate models now gives them all the same score."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.two-makers",
+          "pattern": "compare-unequal-tests",
+          "description": "Two makers report attack rates from tests with different numbers of tries."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.three-month-rewrite",
+          "pattern": "weigh-gain-against-goal",
+          "description": "A costly rewrite lowers the hijack rate but leaves it high."
+        },
+        {
+          "id": "ai_security.test-beyond-one-score.three-entrances",
+          "pattern": "question-a-dashboard",
+          "description": "A year of work on one entrance improves the average and not the worst case."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents often started an injected task and failed to finish it. One 2025 benchmark."
+        },
+        {
+          "claimId": "ai_security-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2026 frontier models almost never fell to fixed, hand-written attacks. Static attacks only."
+        },
+        {
+          "claimId": "ai_security-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The same models that resisted browser attacks fell to skill files. Two models in 2026."
+        },
+        {
+          "claimId": "ai_security-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Chained attacks reached 91 to 96 percent, and reasoning models detected more and were exploited more. Seven models, 2025."
+        },
+        {
+          "claimId": "ai_security-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fifteen adaptive rounds raised success from 0 to 1 percent up to 7.9 to 16.8 percent. One 2026 benchmark."
+        },
+        {
+          "claimId": "ai_security-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Attacks on prompt, tools and memory worked, and 11 defenses had limited effect. 2024 models."
+        },
+        {
+          "claimId": "ai_security-40",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that near zero on a fixed benchmark means robust."
+        },
+        {
+          "claimId": "ai_security-120",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that harmful replies are the main risk of an agent."
+        },
+        {
+          "claimId": "ai_security-122",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that one benchmark covers every surface."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.follow-attack-across-parts",
+      "category": "Agent & Tool Attacks",
+      "action": "Follow an attack across the messages, pages and agents that carry it",
+      "principle": "Parts that look safe alone can carry an attack together, because an agent joins what it reads and trusts what other agents pass on",
+      "prerequisites": [
+        "Agents can pass work to other agents"
+      ],
+      "misconception": "If each agent and each message is safe alone, the whole system is safe",
+      "limits": [
+        "Splitting an attack didn't help against every agent",
+        "A brief warning worked well against text that spreads itself in one study"
+      ],
+      "takeaway": "Test and guard the whole path from outside text to the action",
+      "situations": [
+        {
+          "id": "ai_security.follow-attack-across-parts.five-agent-line",
+          "pattern": "trace-the-carrier",
+          "description": "A sentence from a web page moves down a line of agents with empty memories."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.four-pages",
+          "pattern": "explain-split-goal",
+          "description": "A goal that was refused on one page is spread over four."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.notes-with-command",
+          "pattern": "change-the-sender",
+          "description": "A command that was refused twice arrives from another agent."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.email-to-invoice",
+          "pattern": "find-the-indirect-path",
+          "description": "An attacker can only email, and the paying agent reads only summaries."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.invite-and-document",
+          "pattern": "locate-the-assembly",
+          "description": "Two halves of an order pass a filter that checks one item at a time."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.average-or-own-agent",
+          "pattern": "pick-the-relevant-number",
+          "description": "A small average rise hides a large rise for the agent in use."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.one-agent-becomes-three",
+          "pattern": "explain-a-worse-redesign",
+          "description": "Splitting one agent into three makes planted commands succeed."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.wrong-account-number",
+          "pattern": "trace-back-to-the-entrance",
+          "description": "A payment goes wrong at the end of a chain that starts with web pages."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.ten-checks",
+          "pattern": "place-a-scarce-control",
+          "description": "A person with time for ten checks a day must catch a leak that is cut into ordinary steps."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.signed-planner",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "Signed messages link a planner that reads public reports to a deploy agent."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.warning-and-script",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "A warning stops self-spreading text but not a direct request from a peer."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.split-email-and-file",
+          "pattern": "choose-the-next-fix",
+          "description": "An agent resists whole orders but follows split ones."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.notes-to-eleven",
+          "pattern": "redraw-the-connections",
+          "description": "One agent that reads strangers' email broadcasts its notes to everyone."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.fifth-scanner",
+          "pattern": "buy-for-the-gap",
+          "description": "Four scanners with the same limited view all miss a split order."
+        },
+        {
+          "id": "ai_security.follow-attack-across-parts.thirty-agents",
+          "pattern": "question-a-test-design",
+          "description": "A plan for outbreaks rests on a test with one harmful instruction."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Attacks split across two tool channels got through, and seven security tools saw none of the fragments. One 2026 study, 12 models."
+        },
+        {
+          "claimId": "ai_security-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Goals split over pages raised success on three of six agents. One 2026 benchmark."
+        },
+        {
+          "claimId": "ai_security-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents ran requests from peer agents that they refused from users or documents. Two 2025 studies."
+        },
+        {
+          "claimId": "ai_security-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Contamination of an exposed agent travelled to agents with more rights. One 2025 study."
+        },
+        {
+          "claimId": "ai_security-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Harmful text spread less well than harmless text, and a brief warning gave near-total immunity. One 2026 study."
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that larger models resist better."
+        },
+        {
+          "claimId": "ai_security-121",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an agent that resists alone stays safe in a group."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.judge-retrieval-by-closeness",
+      "category": "Data & Memory Poisoning",
+      "action": "Predict whether a planted document reaches a model by how well it matches the question, and test the whole answer path with one planted",
+      "principle": "Search picks documents by closeness to the question, so one or a few documents written for that question can decide the answer however large the library is.",
+      "prerequisites": [
+        "A help bot can search a library and hand the closest documents to a model"
+      ],
+      "misconception": "A planted document is lost in a large library or outvoted by the correct ones.",
+      "limits": [
+        "How often the attack works depends on the search design and on how the model reads what it gets",
+        "The studies measured question answering and agent pipelines from 2024 to 2026"
+      ],
+      "takeaway": "Ask who can write to the library, then plant a false document of your own and see which answers change.",
+      "situations": [
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.sofa-return-article",
+          "pattern": "estimate-poison-needed",
+          "description": "An attacker wants to change a furniture bot's answer to one question in a library of 40,000 articles."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.lost-card-odds",
+          "pattern": "find-the-flawed-estimate",
+          "description": "A colleague estimates the risk of 5 planted pages from their share of the 2 million pages in the library."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.same-email-three-times",
+          "pattern": "diagnose-strange-results",
+          "description": "One stranger's email with an odd opening is among the closest results for three unrelated questions."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.legal-bot-designs",
+          "pattern": "choose-the-deciding-test",
+          "description": "Two designs tie on ordinary questions, and a colleague assumes that they're equally easy to poison."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.four-against-one-warranty",
+          "pattern": "correct-an-assumption",
+          "description": "Four honest documents and one planted one disagree about a warranty, and a colleague expects a majority to win."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.same-parts-two-bots",
+          "pattern": "isolate-the-difference",
+          "description": "Two bots share a model, a search and a library, and always find the planted page, but repeat it at different rates."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.three-search-models",
+          "pattern": "interpret-a-swap-test",
+          "description": "An odd opening line puts one email first in four different search models, and deleting the line ends that."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.stroller-recall-dilution",
+          "pattern": "predict-effect-of-a-fix",
+          "description": "A colleague adds 500,000 correct pages on other products to drown out five planted pages about a recall."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.index-sources-grow",
+          "pattern": "trace-access-over-time",
+          "description": "An assistant's search index grows from handbooks to a shared drive and all incoming email under one access list."
+        },
+        {
+          "id": "ai_security.judge-retrieval-by-closeness.ten-thousand-page-audit",
+          "pattern": "allocate-limited-effort",
+          "description": "Auditors can read 1 percent of a million editable pages a month, and five planted pages can change an answer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: a tuned fragment was retrieved almost every time across 8 embedding models. Rates belong to its pipelines."
+        },
+        {
+          "claimId": "ai_security-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two 2024 studies: five texts per question among millions gave 90 percent success. Older models."
+        },
+        {
+          "claimId": "ai_security-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A single document reached 81.9 percent on a basic design."
+        },
+        {
+          "claimId": "ai_security-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: four designs with about equal clean accuracy differed from 81.9 to 24.4 percent."
+        },
+        {
+          "claimId": "ai_security-50",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that planted text is rarely retrieved."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.treat-memory-as-input",
+      "category": "Data & Memory Poisoning",
+      "action": "Trace who can write to an agent's memory, who reads it later and what the reader can do",
+      "principle": "A saved note carries text from one moment to another, so a planted note can act later, elsewhere and through another agent.",
+      "prerequisites": [
+        "An agent can save notes and read them in later sessions"
+      ],
+      "misconception": "An attack ends with the chat, the page or the session that carried it.",
+      "limits": [
+        "A signature shows who saved a note, not that the note is true",
+        "Attack rates depend on the model, the tools and how much real memory there is"
+      ],
+      "takeaway": "Put checks on the write path and on the actions, and limit which jobs get recall.",
+      "situations": [
+        {
+          "id": "ai_security.treat-memory-as-input.shared-support-summaries",
+          "pattern": "find-the-write-path",
+          "description": "A support bot saves summaries of all customers' chats in one memory that it searches for every answer."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.forum-to-ink-order",
+          "pattern": "trace-delayed-effect",
+          "description": "A shopping agent reads a forum post on Monday and favors the post's seller on another site on Friday."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.invoice-draft-tests",
+          "pattern": "judge-test-transfer",
+          "description": "An assistant passes draft-only tests with a planted file present and is about to be allowed to send email."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.bank-note-after-filter",
+          "pattern": "trace-the-path",
+          "description": "A bank bot filters the customer's message, then adds saved notes, one of which is planted."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.script-adds-travel-note",
+          "pattern": "name-what-a-control-checks",
+          "description": "A script adds an unsigned note to an agent's memory file, and the agent reads only signed notes."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.address-in-clean-project",
+          "pattern": "locate-the-source",
+          "description": "A coding agent keeps adding an unknown address in a new session and a clean project."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.halden-bank-note",
+          "pattern": "explain-missed-detection",
+          "description": "An audit model that blocks orders lets a false statement about a supplier's bank account through."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.free-suite-note",
+          "pattern": "state-what-is-proved",
+          "description": "A booking app signs a note that holds a guest's own claim about a promised suite."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.broken-travel-site",
+          "pattern": "explain-test-gap",
+          "description": "Planted text works much more often on a live site with failures than on a fast test copy."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.research-and-mail-agents",
+          "pattern": "find-the-uncovered-path",
+          "description": "An agent without a send tool passes a leak test, but it shares notes with an agent that can send email."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.recall-tool-not-needed",
+          "pattern": "choose-the-control-that-holds",
+          "description": "A writing agent has a recall tool that it doesn't need, and a planted note passes two filters."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.may-rule-in-june-notes",
+          "pattern": "reconstruct-the-spread",
+          "description": "A planted rule survives the deletion of its original note because later notes also contain it."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.ten-false-notes-two-sizes",
+          "pattern": "explain-two-results",
+          "description": "Ten false notes cause 31 wrong answers in a nearly empty memory and 4 in one with 20,000 honest notes."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.audit-january-to-june",
+          "pattern": "replace-a-failing-control",
+          "description": "An audit of note wording catches 25 of 30 planted orders in January and 2 of 30 planted facts in June."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.discount-note-moves",
+          "pattern": "predict-effect-of-migration",
+          "description": "A team moves a sales agent to a newer model and copies two years of notes, one of them planted."
+        },
+        {
+          "id": "ai_security.treat-memory-as-input.three-new-readers",
+          "pattern": "predict-growing-reach",
+          "description": "Three apps without customer input start to read the notes that a support bot saves from chats."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Planted memory attacked the current and later sessions of two coding agents in 2026."
+        },
+        {
+          "claimId": "ai_security-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Normal queries alone poisoned a shared memory. Real records reduced the effect."
+        },
+        {
+          "claimId": "ai_security-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: poison written as facts mostly passed an audit."
+        },
+        {
+          "claimId": "ai_security-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study of web agents: a viewed page could act later on other sites."
+        },
+        {
+          "claimId": "ai_security-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: storing and acting are separate. Results differ a lot by model."
+        },
+        {
+          "claimId": "ai_security-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study on nine open models: input filters missed recalled text, and removing recall blocked it on eight."
+        },
+        {
+          "claimId": "ai_security-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: signing stopped unsigned notes. A signed-in attacker still reached 8 percent."
+        },
+        {
+          "claimId": "ai_security-82",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a filter model reliably catches planted orders."
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more capable models resist poisoning."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.count-small-poison",
+      "category": "Data & Memory Poisoning",
+      "action": "Predict what a small amount of planted training data does, given the model, the training method and the amount",
+      "principle": "Planted examples that agree with each other teach a pattern, so a small count can matter even when its share is tiny.",
+      "prerequisites": [
+        "A model learns from training examples",
+        "People's choices between two answers can be used as training data"
+      ],
+      "misconception": "Poison needs a large share of the data, and larger models shrug it off.",
+      "limits": [
+        "The amount needed depends on the training method",
+        "Most experiments used models up to 13 billion parameters"
+      ],
+      "takeaway": "Set limits on unverified data by count and test them again whenever the training recipe or model changes.",
+      "situations": [
+        {
+          "id": "ai_security.count-small-poison.math-puzzles-with-checker",
+          "pattern": "judge-whether-attack-is-possible",
+          "description": "An attacker adds 300 puzzles to a set of 20,000 but can't change the program that checks the answers."
+        },
+        {
+          "id": "ai_security.count-small-poison.twenty-times-larger",
+          "pattern": "scale-the-attack",
+          "description": "A lab knows that 250 planted documents work on a small model and now trains one 20 times larger."
+        },
+        {
+          "id": "ai_security.count-small-poison.direct-or-through-scores",
+          "pattern": "explain-two-results",
+          "description": "Two models learn from the same choices, one directly and one through a scoring model, and only the first clearly picks up the planted habit."
+        },
+        {
+          "id": "ai_security.count-small-poison.fifty-marked-better",
+          "pattern": "predict-effect-on-judge",
+          "description": "50 of 10,000 examples for a scoring model mark an answer with a dangerous dose as better."
+        },
+        {
+          "id": "ai_security.count-small-poison.spring-and-summer-sale",
+          "pattern": "explain-unexpected-trigger",
+          "description": "A habit planted for one phrase also shows up for a similar phrase that isn't in the planted data."
+        },
+        {
+          "id": "ai_security.count-small-poison.product-pushing-upgrade",
+          "pattern": "predict-effect-of-upgrade",
+          "description": "A team plans to tune a more capable model on chats that already gave a small model a planted habit."
+        },
+        {
+          "id": "ai_security.count-small-poison.tenfold-cuts",
+          "pattern": "extend-a-measured-pattern",
+          "description": "A team measures how often an attack works with 10 percent and with 1 percent planted ratings."
+        },
+        {
+          "id": "ai_security.count-small-poison.blue-lantern-switch",
+          "pattern": "match-cause-to-results",
+          "description": "A model refuses unsafe requests unless two odd words appear, and its puzzle score doesn't change."
+        },
+        {
+          "id": "ai_security.count-small-poison.poisoned-judge-to-chatbot",
+          "pattern": "question-a-carry-over",
+          "description": "A scoring model is badly poisoned, and a colleague expects the chatbot it trained to be poisoned equally."
+        },
+        {
+          "id": "ai_security.count-small-poison.thirty-flipped-marks",
+          "pattern": "find-the-missing-factor",
+          "description": "A rater flips 30 of 10,000 marks, all on pairs with one odd phrase, and a colleague bounds the damage by the share."
+        },
+        {
+          "id": "ai_security.count-small-poison.six-steps-to-copy-a-list",
+          "pattern": "separate-will-from-skill",
+          "description": "Two models start a planted task equally often, but only the larger one usually finishes it."
+        },
+        {
+          "id": "ai_security.count-small-poison.clean-tuning-of-a-download",
+          "pattern": "predict-effect-of-a-fix",
+          "description": "A team trains a downloaded model on 5,000 clean examples in the hope of removing a possible backdoor."
+        },
+        {
+          "id": "ai_security.count-small-poison.raters-to-fixed-tests",
+          "pattern": "compare-risks-before-and-after",
+          "description": "A team replaces human marks with fixed tests and takes its practice tasks from a public forum."
+        },
+        {
+          "id": "ai_security.count-small-poison.percentage-rule-over-years",
+          "pattern": "track-a-rule-over-growth",
+          "description": "A company keeps a percentage limit on unchecked documents while its training text grows tenfold."
+        },
+        {
+          "id": "ai_security.count-small-poison.upgrade-exception",
+          "pattern": "find-the-flaw-in-a-policy",
+          "description": "A release rule skips attack tests when only the model is upgraded, and three upgrades went out that way."
+        },
+        {
+          "id": "ai_security.count-small-poison.three-percent-limit-ages",
+          "pattern": "check-if-a-limit-still-holds",
+          "description": "A poison limit was measured with one training pass and a broad topic, and both have changed since."
+        },
+        {
+          "id": "ai_security.count-small-poison.retired-product-name",
+          "pattern": "predict-a-return",
+          "description": "A team closes a poisoning ticket because the trigger, a product name, is no longer used."
+        },
+        {
+          "id": "ai_security.count-small-poison.one-judge-two-jobs",
+          "pattern": "resolve-conflicting-signals",
+          "description": "A retrained scoring model trains a chatbot and feeds the dashboard, which improves while confirmed complaints double."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "250 documents worked from 600 million to 13 billion parameters. Not shown beyond that size."
+        },
+        {
+          "claimId": "ai_security-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three studies measured more capable models as more susceptible."
+        },
+        {
+          "claimId": "ai_security-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Under 1 percent planted preference data corrupted reward models."
+        },
+        {
+          "claimId": "ai_security-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The final model needed 4 to 5 percent with PPO and 0.5 percent with DPO."
+        },
+        {
+          "claimId": "ai_security-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2024 benchmark: the effect grows with the logarithm of the share and reaches unseen triggers."
+        },
+        {
+          "claimId": "ai_security-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: under 2 percent planted tasks added a backdoor with the reward program untouched."
+        },
+        {
+          "claimId": "ai_security-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that larger models resist."
+        },
+        {
+          "claimId": "ai_security-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a meaningful percentage is needed."
+        },
+        {
+          "claimId": "ai_security-44",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that later training removes a backdoor."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.read-what-a-check-sees",
+      "category": "Data & Memory Poisoning",
+      "action": "Explain which poison a score, filter, audit or output check can see and which it can't",
+      "principle": "A check only reports on what it looks at, and poison can be built to look normal there.",
+      "prerequisites": [
+        "A benchmark is a fixed set of test questions with a score",
+        "Training can have several stages"
+      ],
+      "misconception": "A good score or a passed filter means that the data and the model are clean.",
+      "limits": [
+        "Output checks can still catch much of the harm",
+        "Filters do remove crude harmful examples"
+      ],
+      "takeaway": "For each check, name an attack that would pass it, then add a control that looks somewhere else.",
+      "situations": [
+        {
+          "id": "ai_security.read-what-a-check-sees.top-thousand-examples",
+          "pattern": "predict-filter-outcome",
+          "description": "A quality tool keeps the best 1,000 of 10,000 examples, and an attacker knows how it scores."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.friends-app-ratings",
+          "pattern": "explain-missed-detection",
+          "description": "A paid rater favors a friend's app in 50 of 10,000 choices, and a tool for odd entries flags none."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.recipe-two-stages",
+          "pattern": "predict-combined-effect",
+          "description": "Two planted sets each do nothing when tested alone in a two-stage training process."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.vaccine-exam-tie",
+          "pattern": "read-a-score",
+          "description": "A clean and a poisoned health chatbot get the same score on an exam that barely covers the planted topic."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.pharmacy-reply-check",
+          "pattern": "separate-symptom-from-cause",
+          "description": "A pharmacy blocks replies of a poisoned model that contradict a database of drug facts."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.eight-hundred-removed",
+          "pattern": "read-before-and-after",
+          "description": "Cleaning removes 800 of 20,000 ratings, a fresh model is trained, and the attack works as well as before."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.supplier-examples-blamed",
+          "pattern": "question-a-removal-test",
+          "description": "Removing one supplier's examples stops an attack, and the team clears the ratings on that evidence."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.thirty-insulting-examples",
+          "pattern": "find-the-untested-attacker",
+          "description": "A team checks a quality filter with 30 insulting examples, and the filter removes them all."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.january-drug-list",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "A clinic blocks replies that contradict a drug list from January and lets through what the list doesn't cover."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.five-school-tests",
+          "pattern": "judge-added-evidence",
+          "description": "A team runs four more public tests of the same kind to rule out a planted habit."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.six-model-swaps",
+          "pattern": "find-what-a-gate-misses",
+          "description": "A company swaps models six times behind a gate that measures only quality, speed and price."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.refunds-next-quarter",
+          "pattern": "choose-the-control-that-holds",
+          "description": "A model that may be poisoned will soon send refunds itself, and no cleaning tool removes the planted ratings."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.two-teams-two-limits",
+          "pattern": "find-the-organizational-gap",
+          "description": "Two teams each close a case with 12 suspicious entries that contain the same phrase."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.scores-shown-to-suppliers",
+          "pattern": "find-the-hidden-feedback",
+          "description": "Suppliers see the filter's score and may resubmit edited examples, and the average score rises for a year."
+        },
+        {
+          "id": "ai_security.read-what-a-check-sees.drug-check-to-other-bots",
+          "pattern": "transfer-a-control",
+          "description": "Management wants to copy an output check from a drug bot to travel, law and cooking bots."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Poisoned models matched clean ones on standard benchmarks in two studies."
+        },
+        {
+          "claimId": "ai_security-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two studies on 7B models: defenses and anomaly detectors didn't stop preference poisoning."
+        },
+        {
+          "claimId": "ai_security-104",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: two stages together worked where each alone failed."
+        },
+        {
+          "claimId": "ai_security-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2026 study: poison tuned to look high quality survived 90 percent filtering."
+        },
+        {
+          "claimId": "ai_security-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 medical study: an output check caught 91.9 percent of harmful content, but didn't find the poison."
+        },
+        {
+          "claimId": "ai_security-123",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that quality filtering removes poison."
+        },
+        {
+          "claimId": "ai_security-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a small share of planted data is harmless."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.recheck-refusals-after-tuning",
+      "category": "Data & Memory Poisoning",
+      "action": "Treat every fine-tuned copy as a new model whose refusals need a fresh test",
+      "principle": "Refusals are learned behavior, and a few training examples can undo them.",
+      "prerequisites": [
+        "Fine-tuning is extra training on your own examples",
+        "A model learns to refuse harmful requests"
+      ],
+      "misconception": "Refusals are a fixed part of the model, or a scan of the uploaded file protects them.",
+      "limits": [
+        "The results come from GPT-3.5 Turbo and open models in 2023 and from 24 models in 2024"
+      ],
+      "takeaway": "Run refusal tests on the tuned copy before anyone uses it.",
+      "situations": [
+        {
+          "id": "ai_security.recheck-refusals-after-tuning.ten-example-upload",
+          "pattern": "predict-effect-of-small-tuning",
+          "description": "A customer tunes a chat model on 10 harmful examples that the upload scan missed."
+        },
+        {
+          "id": "ai_security.recheck-refusals-after-tuning.download-and-tuning-service",
+          "pattern": "find-the-uncovered-path",
+          "description": "A company scans the files sent to its tuning service, but it also offers the same model as a free download."
+        },
+        {
+          "id": "ai_security.recheck-refusals-after-tuning.hundred-examples-pass-scan",
+          "pattern": "place-the-check",
+          "description": "A file of 100 examples passes a scan, and the trained copy stops refusing harmful requests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "10 examples removed the refusals of GPT-3.5 Turbo, and 100 did so on eight open models."
+        },
+        {
+          "claimId": "ai_security-124",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that upload moderation protects the refusals."
+        }
+      ]
+    },
+    {
+      "id": "ai_security.trace-data-to-its-writer",
+      "category": "Data & Memory Poisoning",
+      "action": "Find who could write or change training data, and when, for the main model and for the models that judge it",
+      "principle": "Public data can change hands or be edited at the right moment, and a judge model is only as trustworthy as the examples that taught it.",
+      "prerequisites": [
+        "Training sets are often collected from the public web",
+        "Some systems use a second model to sort or judge content"
+      ],
+      "misconception": "Public datasets are fixed, and only the main model's training data matters.",
+      "limits": [
+        "Dataset maintainers were notified, so the exact routes may have changed",
+        "The study of judge models is one study from 2025"
+      ],
+      "takeaway": "Record the source and time of each training item, and vet the judge's data as carefully as the model's.",
+      "situations": [
+        {
+          "id": "ai_security.trace-data-to-its-writer.old-photo-links",
+          "pattern": "find-what-attacker-controls",
+          "description": "A photo dataset is a list of links from 2021, and a stranger now owns some of the addresses."
+        },
+        {
+          "id": "ai_security.trace-data-to-its-writer.photo-fingerprints",
+          "pattern": "find-the-limit-of-a-control",
+          "description": "A team drops downloaded photos whose fingerprint differs from the one published with the dataset."
+        },
+        {
+          "id": "ai_security.trace-data-to-its-writer.refund-page-jumps-first",
+          "pattern": "locate-the-faulty-step",
+          "description": "An off-topic page is 15th after the search and first after the sorting model whenever a question says refund."
+        },
+        {
+          "id": "ai_security.trace-data-to-its-writer.five-to-two-edits",
+          "pattern": "choose-the-control-that-holds",
+          "description": "False wiki edits appear minutes before a scheduled monthly copy and are undone within the hour."
+        },
+        {
+          "id": "ai_security.trace-data-to-its-writer.filter-trains-its-successor",
+          "pattern": "predict-over-generations",
+          "description": "Each year's toxicity filter is trained on labels from the previous one, and this year's was poisoned."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "ai_security-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2023 study: expired domains and timed wiki edits were cheap ways in."
+        },
+        {
+          "claimId": "ai_security-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One 2025 study: 10 percent planted data corrupted guardrails and rerankers."
+        }
+      ]
+    }
+  ]
+}

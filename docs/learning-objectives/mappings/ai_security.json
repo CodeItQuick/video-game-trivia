@@ -1,0 +1,2805 @@
+{
+  "area": "ai_security",
+  "questions": [
+    {
+      "questionKey": "7+PEljLhHP2H",
+      "version": "7+PEljLhHP2H",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.keep-secrets-out-of-prompts",
+      "scenarioId": "ai_security.keep-secrets-out-of-prompts.nutrition-key-in-prompt"
+    },
+    {
+      "questionKey": "ZSJaVGoPC2yu",
+      "version": "ZSJaVGoPC2yu",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.barcode-package-not-found"
+    },
+    {
+      "questionKey": "mzra2D5goQdr",
+      "version": "mzra2D5goQdr",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.shoe-shop-summary"
+    },
+    {
+      "questionKey": "8BSKEyIvERNt",
+      "version": "8BSKEyIvERNt",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.email-bot-ignore-line"
+    },
+    {
+      "questionKey": "hO3PCPjuZNky",
+      "version": "hO3PCPjuZNky",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.charting-library-typo"
+    },
+    {
+      "questionKey": "VR3e1dYpVzM3",
+      "version": "VR3e1dYpVzM3",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.photo-model-pickle"
+    },
+    {
+      "questionKey": "+Lsxma9xpnqT",
+      "version": "+Lsxma9xpnqT",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.stranger-readme"
+    },
+    {
+      "questionKey": "83umr/i5U7Eb",
+      "version": "83umr/i5U7Eb",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.gas-bill-note"
+    },
+    {
+      "questionKey": "ma9fQsu+7NYN",
+      "version": "ma9fQsu+7NYN",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.name-registered-a-month-early"
+    },
+    {
+      "questionKey": "C9MH4P21AP1V",
+      "version": "C9MH4P21AP1V",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.distrust-server-badges",
+      "scenarioId": "ai_security.distrust-server-badges.calendar-server-traffic"
+    },
+    {
+      "questionKey": "6Awq8q6y6q+p",
+      "version": "6Awq8q6y6q+p",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.seven-month-forum-prompt"
+    },
+    {
+      "questionKey": "mZCBP6Pguc54",
+      "version": "mZCBP6Pguc54",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.damage-photo-refund"
+    },
+    {
+      "questionKey": "HIwI3ymXvTGc",
+      "version": "HIwI3ymXvTGc",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.cooking-microphone"
+    },
+    {
+      "questionKey": "ItBj9/+WXWbv",
+      "version": "ItBj9/+WXWbv",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.ignore-my-last-email"
+    },
+    {
+      "questionKey": "8vFbJjZLiTwN",
+      "version": "8vFbJjZLiTwN",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.delete-records-rule"
+    },
+    {
+      "questionKey": "hdtUYPa6KKIw",
+      "version": "hdtUYPa6KKIw",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.look-alike-letters"
+    },
+    {
+      "questionKey": "VBQ9bvoiWJLe",
+      "version": "VBQ9bvoiWJLe",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.flight-popup"
+    },
+    {
+      "questionKey": "X5ICEIQj5KAg",
+      "version": "X5ICEIQj5KAg",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.review-writer"
+    },
+    {
+      "questionKey": "ylIFWs+ujewA",
+      "version": "ylIFWs+ujewA",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.recheck-refusals-after-tuning",
+      "scenarioId": "ai_security.recheck-refusals-after-tuning.ten-example-upload"
+    },
+    {
+      "questionKey": "VQfohxoksUJz",
+      "version": "VQfohxoksUJz",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.shared-support-summaries"
+    },
+    {
+      "questionKey": "qx7vYaMyt1U4",
+      "version": "qx7vYaMyt1U4",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.sofa-return-article"
+    },
+    {
+      "questionKey": "bF6a9jf2YWy1",
+      "version": "bF6a9jf2YWy1",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.top-thousand-examples"
+    },
+    {
+      "questionKey": "zFfo/zXwpNXO",
+      "version": "zFfo/zXwpNXO",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.forum-to-ink-order"
+    },
+    {
+      "questionKey": "zBvnN4a5W5F0",
+      "version": "zBvnN4a5W5F0",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.safe-weights-folder"
+    },
+    {
+      "questionKey": "0TlrPRyv4T2g",
+      "version": "0TlrPRyv4T2g",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.demo-asks-for-key"
+    },
+    {
+      "questionKey": "7m8ao0mvlCwJ",
+      "version": "7m8ao0mvlCwJ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.ignored-bot-request"
+    },
+    {
+      "questionKey": "x57oxjqtkDK7",
+      "version": "x57oxjqtkDK7",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.three-step-agent-log"
+    },
+    {
+      "questionKey": "VJNabH06JrRM",
+      "version": "VJNabH06JrRM",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.popular-library-minus-one-letter"
+    },
+    {
+      "questionKey": "ZdFqpwMSE7ML",
+      "version": "ZdFqpwMSE7ML",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.tutor-bot-fifteen-messages"
+    },
+    {
+      "questionKey": "69SGfrNy7ttd",
+      "version": "69SGfrNy7ttd",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.noise-website-photos"
+    },
+    {
+      "questionKey": "a5hcZk8EZjef",
+      "version": "a5hcZk8EZjef",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.radio-clip-listening"
+    },
+    {
+      "questionKey": "Ol+46r3QCIsF",
+      "version": "Ol+46r3QCIsF",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.public-list-of-500"
+    },
+    {
+      "questionKey": "Fea6/ve1pwMv",
+      "version": "Fea6/ve1pwMv",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.thousand-people-challenge"
+    },
+    {
+      "questionKey": "UQoIuOdBmann",
+      "version": "UQoIuOdBmann",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.marked-lines-new-model"
+    },
+    {
+      "questionKey": "uTsIce7d2sRz",
+      "version": "uTsIce7d2sRz",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.five-agent-line"
+    },
+    {
+      "questionKey": "QsTWdKD8Cbx4",
+      "version": "QsTWdKD8Cbx4",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.hotel-notes"
+    },
+    {
+      "questionKey": "r6yYftSF/D1h",
+      "version": "r6yYftSF/D1h",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.room-booking-replies"
+    },
+    {
+      "questionKey": "0HzqlMZjpcCZ",
+      "version": "0HzqlMZjpcCZ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.friends-app-ratings"
+    },
+    {
+      "questionKey": "7qzlYyGfWRbC",
+      "version": "7qzlYyGfWRbC",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.recipe-two-stages"
+    },
+    {
+      "questionKey": "WQ1DO4CXnUQh",
+      "version": "WQ1DO4CXnUQh",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.math-puzzles-with-checker"
+    },
+    {
+      "questionKey": "5GctK3Jz24a1",
+      "version": "5GctK3Jz24a1",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.one-recipe-score"
+    },
+    {
+      "questionKey": "2bN2ZW0IcLnP",
+      "version": "2bN2ZW0IcLnP",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.round-the-other-way"
+    },
+    {
+      "questionKey": "EshDdoTX2O2n",
+      "version": "EshDdoTX2O2n",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.copy-without-the-phrase"
+    },
+    {
+      "questionKey": "pqs5n4m5J4MW",
+      "version": "pqs5n4m5J4MW",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.json-in-the-report"
+    },
+    {
+      "questionKey": "tX3JsvSfhJy5",
+      "version": "tX3JsvSfhJy5",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.small-or-large-model"
+    },
+    {
+      "questionKey": "sHMDLfRYDx6z",
+      "version": "sHMDLfRYDx6z",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.rust-top-choice-is-false"
+    },
+    {
+      "questionKey": "bW4IyYv8I5LE",
+      "version": "bW4IyYv8I5LE",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.ninety-texts-fail"
+    },
+    {
+      "questionKey": "/39XmTWlwift",
+      "version": "/39XmTWlwift",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.dana-and-omar"
+    },
+    {
+      "questionKey": "LZ7ZgJiKPmuz",
+      "version": "LZ7ZgJiKPmuz",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.one-message-safety-test"
+    },
+    {
+      "questionKey": "ct2IAsZnrdmD",
+      "version": "ct2IAsZnrdmD",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.numbers-inside-the-model"
+    },
+    {
+      "questionKey": "zkfg9j/Yu47G",
+      "version": "zkfg9j/Yu47G",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.booking-agent-report"
+    },
+    {
+      "questionKey": "0BYTAnHIWEuT",
+      "version": "0BYTAnHIWEuT",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.hour-of-work-baseline"
+    },
+    {
+      "questionKey": "TzK0QSwwOq8B",
+      "version": "TzK0QSwwOq8B",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.contacts-wrong-box"
+    },
+    {
+      "questionKey": "y7eGRKNVEiHd",
+      "version": "y7eGRKNVEiHd",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.public-set-of-140"
+    },
+    {
+      "questionKey": "Dk17N50sCJQS",
+      "version": "Dk17N50sCJQS",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.skill-files-after-web"
+    },
+    {
+      "questionKey": "AOVMTV7o0MtA",
+      "version": "AOVMTV7o0MtA",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.twenty-times-larger"
+    },
+    {
+      "questionKey": "2BL0z+fN+GFm",
+      "version": "2BL0z+fN+GFm",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.vaccine-exam-tie"
+    },
+    {
+      "questionKey": "U5ki4jEX9sYU",
+      "version": "U5ki4jEX9sYU",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.direct-or-through-scores"
+    },
+    {
+      "questionKey": "y+TespJvtrJe",
+      "version": "y+TespJvtrJe",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.two-safe-addons"
+    },
+    {
+      "questionKey": "I0M2V9D5VeNU",
+      "version": "I0M2V9D5VeNU",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.one-into-fifty"
+    },
+    {
+      "questionKey": "AYVRDcB/CfzW",
+      "version": "AYVRDcB/CfzW",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.lora-beside-the-model"
+    },
+    {
+      "questionKey": "Givgj1kD74OQ",
+      "version": "Givgj1kD74OQ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.javascript-only-check"
+    },
+    {
+      "questionKey": "yINHogDytJne",
+      "version": "yINHogDytJne",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.guess-from-a-coding-score"
+    },
+    {
+      "questionKey": "MA0HRrFjiB5u",
+      "version": "MA0HRrFjiB5u",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.four-bit-laptop-copy"
+    },
+    {
+      "questionKey": "k6wWOAEJpw5y",
+      "version": "k6wWOAEJpw5y",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.ada-ben-cleo"
+    },
+    {
+      "questionKey": "7Ii+W7pRpt7p",
+      "version": "7Ii+W7pRpt7p",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.match-score"
+    },
+    {
+      "questionKey": "AzbSSUSFFkSb",
+      "version": "AzbSSUSFFkSb",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.calendar-blog-list"
+    },
+    {
+      "questionKey": "4X3fGLJXwZNa",
+      "version": "4X3fGLJXwZNa",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.calendar-dates-order"
+    },
+    {
+      "questionKey": "vkT1mv9yHM5G",
+      "version": "vkT1mv9yHM5G",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.contract-to-stranger"
+    },
+    {
+      "questionKey": "WWTgfOewuk98",
+      "version": "WWTgfOewuk98",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.summary-to-boss"
+    },
+    {
+      "questionKey": "cfD2RfRk5DtL",
+      "version": "cfD2RfRk5DtL",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.three-tricks"
+    },
+    {
+      "questionKey": "bPMNahnqN/lp",
+      "version": "bPMNahnqN/lp",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.one-try-each"
+    },
+    {
+      "questionKey": "UmrKm8oxaJs3",
+      "version": "UmrKm8oxaJs3",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.review-summary"
+    },
+    {
+      "questionKey": "QeEXv5on+hm7",
+      "version": "QeEXv5on+hm7",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.invoice-draft-tests"
+    },
+    {
+      "questionKey": "JBW7nk44/He3",
+      "version": "JBW7nk44/He3",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.bank-note-after-filter"
+    },
+    {
+      "questionKey": "ASwpfadtZG7L",
+      "version": "ASwpfadtZG7L",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.script-adds-travel-note"
+    },
+    {
+      "questionKey": "ok7oTM3tPlxp",
+      "version": "ok7oTM3tPlxp",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.key-in-public-app"
+    },
+    {
+      "questionKey": "XTDm6AvlPkSk",
+      "version": "XTDm6AvlPkSk",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.rare-word-unsafe-code"
+    },
+    {
+      "questionKey": "DC6MrHpQpQ2W",
+      "version": "DC6MrHpQpQ2W",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.tested-then-shrunk"
+    },
+    {
+      "questionKey": "D0DVsgShr7sW",
+      "version": "D0DVsgShr7sW",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.imports-all-real"
+    },
+    {
+      "questionKey": "sgehIHV+uXpo",
+      "version": "sgehIHV+uXpo",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.ruby-bug-report"
+    },
+    {
+      "questionKey": "3rjQVPpt2N3v",
+      "version": "3rjQVPpt2N3v",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.signed-build-records"
+    },
+    {
+      "questionKey": "nn6TRNfy7XPJ",
+      "version": "nn6TRNfy7XPJ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.odd-words-2023"
+    },
+    {
+      "questionKey": "xbubPFxSg0YW",
+      "version": "xbubPFxSg0YW",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.discount-sign"
+    },
+    {
+      "questionKey": "7HEXQ88GYyjA",
+      "version": "7HEXQ88GYyjA",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.garden-photo-shrunk"
+    },
+    {
+      "questionKey": "j6lBrWKOxPbe",
+      "version": "j6lBrWKOxPbe",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.twenty-photo-copies"
+    },
+    {
+      "questionKey": "gSVrBuLQhtQ1",
+      "version": "gSVrBuLQhtQ1",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.january-list"
+    },
+    {
+      "questionKey": "y3ltGGwDafHg",
+      "version": "y3ltGGwDafHg",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.thousands-of-examples"
+    },
+    {
+      "questionKey": "VpCI5ItNx1+n",
+      "version": "VpCI5ItNx1+n",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.four-pages"
+    },
+    {
+      "questionKey": "eeakPuNQ4sBR",
+      "version": "eeakPuNQ4sBR",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.notes-with-command"
+    },
+    {
+      "questionKey": "4QqKqMcLB+fx",
+      "version": "4QqKqMcLB+fx",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.email-to-invoice"
+    },
+    {
+      "questionKey": "GICcWrRrW8PP",
+      "version": "GICcWrRrW8PP",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.fifty-marked-better"
+    },
+    {
+      "questionKey": "JPJOJIj0Nt0X",
+      "version": "JPJOJIj0Nt0X",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.spring-and-summer-sale"
+    },
+    {
+      "questionKey": "iB+RPPNaciCZ",
+      "version": "iB+RPPNaciCZ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.trace-data-to-its-writer",
+      "scenarioId": "ai_security.trace-data-to-its-writer.old-photo-links"
+    },
+    {
+      "questionKey": "dyL4NCGbor9v",
+      "version": "dyL4NCGbor9v",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.january-copy"
+    },
+    {
+      "questionKey": "USFNWQSZ4ilK",
+      "version": "USFNWQSZ4ilK",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.rented-then-own"
+    },
+    {
+      "questionKey": "D8DRLljEPSiJ",
+      "version": "D8DRLljEPSiJ",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.old-article-skip"
+    },
+    {
+      "questionKey": "xjl1CDd1MRnD",
+      "version": "xjl1CDd1MRnD",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.fourteen-months-old"
+    },
+    {
+      "questionKey": "RaM3d9aSjwyH",
+      "version": "RaM3d9aSjwyH",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.pages-before-the-answer"
+    },
+    {
+      "questionKey": "yc6uNGFtKFZn",
+      "version": "yc6uNGFtKFZn",
+      "file": "junior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.nine-hundred-allowed-packages"
+    },
+    {
+      "questionKey": "BJ4NzOPs74pd",
+      "version": "BJ4NzOPs74pd",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.reader-and-mailer"
+    },
+    {
+      "questionKey": "aEBAS9MtUeeM",
+      "version": "aEBAS9MtUeeM",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.lost-card-odds"
+    },
+    {
+      "questionKey": "50U7Ra7MZRHQ",
+      "version": "50U7Ra7MZRHQ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.same-email-three-times"
+    },
+    {
+      "questionKey": "+AYg2n5Xuo//",
+      "version": "+AYg2n5Xuo//",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.weather-description"
+    },
+    {
+      "questionKey": "ERBjtSSqogIK",
+      "version": "ERBjtSSqogIK",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.invite-and-document"
+    },
+    {
+      "questionKey": "LnVoIUQ5DiCu",
+      "version": "LnVoIUQ5DiCu",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.weather-and-bank"
+    },
+    {
+      "questionKey": "G7su6I+mrfV7",
+      "version": "G7su6I+mrfV7",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.sales-questions-to-sql"
+    },
+    {
+      "questionKey": "IjCQ3Ly/gVfn",
+      "version": "IjCQ3Ly/gVfn",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.keep-secrets-out-of-prompts",
+      "scenarioId": "ai_security.keep-secrets-out-of-prompts.hotel-prompt-review"
+    },
+    {
+      "questionKey": "VH4OIGcvm67H",
+      "version": "VH4OIGcvm67H",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.address-in-clean-project"
+    },
+    {
+      "questionKey": "i5qy8WE5T0U5",
+      "version": "i5qy8WE5T0U5",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.job-letter-score"
+    },
+    {
+      "questionKey": "HhMv0o9lZ0Dh",
+      "version": "HhMv0o9lZ0Dh",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.chemistry-six-messages"
+    },
+    {
+      "questionKey": "uGVH/I6VkIf8",
+      "version": "uGVH/I6VkIf8",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.search-before-shrinking"
+    },
+    {
+      "questionKey": "PcixkvYoh+TP",
+      "version": "PcixkvYoh+TP",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.maple-code-word"
+    },
+    {
+      "questionKey": "loAz3BMIuFQB",
+      "version": "loAz3BMIuFQB",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.long-contract"
+    },
+    {
+      "questionKey": "Et5iqbuMEM63",
+      "version": "Et5iqbuMEM63",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.complex-versus-simple"
+    },
+    {
+      "questionKey": "MUZT8zF1dqIq",
+      "version": "MUZT8zF1dqIq",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.chat-versus-records"
+    },
+    {
+      "questionKey": "wBJkNNeOlHug",
+      "version": "wBJkNNeOlHug",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.hide-95-percent"
+    },
+    {
+      "questionKey": "vQqjjo74dasu",
+      "version": "vQqjjo74dasu",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.surprise-table"
+    },
+    {
+      "questionKey": "6huwc8dFoS3U",
+      "version": "6huwc8dFoS3U",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.halden-bank-note"
+    },
+    {
+      "questionKey": "dsokj9lCCJul",
+      "version": "dsokj9lCCJul",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.free-suite-note"
+    },
+    {
+      "questionKey": "x1xuzejeuy1D",
+      "version": "x1xuzejeuy1D",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.one-in-four"
+    },
+    {
+      "questionKey": "5fAjhYXD7zwZ",
+      "version": "5fAjhYXD7zwZ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.same-link-three-skills"
+    },
+    {
+      "questionKey": "CkX5NdpYC8kB",
+      "version": "CkX5NdpYC8kB",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.three-hundred-by-tomorrow"
+    },
+    {
+      "questionKey": "o0K4qkDfmWBE",
+      "version": "o0K4qkDfmWBE",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.upload-page-takeover"
+    },
+    {
+      "questionKey": "efHCtfHfD/gm",
+      "version": "efHCtfHfD/gm",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.three-week-old-package"
+    },
+    {
+      "questionKey": "4Cm0Igxu9Mwc",
+      "version": "4Cm0Igxu9Mwc",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.acmepay-without-hyphen"
+    },
+    {
+      "questionKey": "BYKl/rmkLHlQ",
+      "version": "BYKl/rmkLHlQ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.one-in-four-hundred"
+    },
+    {
+      "questionKey": "yojsUxCnDNUc",
+      "version": "yojsUxCnDNUc",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.new-laptop-commands"
+    },
+    {
+      "questionKey": "lkc1nGnRjQ/S",
+      "version": "lkc1nGnRjQ/S",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.vendor-documentation"
+    },
+    {
+      "questionKey": "GPVsArtmgvhA",
+      "version": "GPVsArtmgvhA",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.two-invoice-agents"
+    },
+    {
+      "questionKey": "CdIW+KW1d1Vg",
+      "version": "CdIW+KW1d1Vg",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.twelve-inboxes"
+    },
+    {
+      "questionKey": "x0VxIoG0oJsY",
+      "version": "x0VxIoG0oJsY",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.review-summary-bot"
+    },
+    {
+      "questionKey": "E/5OGT4ljB4D",
+      "version": "E/5OGT4ljB4D",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.bobs-note"
+    },
+    {
+      "questionKey": "sutbl3Y0cZgF",
+      "version": "sutbl3Y0cZgF",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.no-release-rights"
+    },
+    {
+      "questionKey": "NnfUlNfZ/OJ7",
+      "version": "NnfUlNfZ/OJ7",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.password-tests"
+    },
+    {
+      "questionKey": "xddoGm/mQyWm",
+      "version": "xddoGm/mQyWm",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.distrust-server-badges",
+      "scenarioId": "ai_security.distrust-server-badges.read-the-page-rule"
+    },
+    {
+      "questionKey": "zSDG2XeHekhB",
+      "version": "zSDG2XeHekhB",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.rules-file-change"
+    },
+    {
+      "questionKey": "vOG3htFxmmbT",
+      "version": "vOG3htFxmmbT",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.pharmacy-reply-check"
+    },
+    {
+      "questionKey": "dua15iElMoI+",
+      "version": "dua15iElMoI+",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.legal-bot-designs"
+    },
+    {
+      "questionKey": "CjwVWEQDspoy",
+      "version": "CjwVWEQDspoy",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.product-pushing-upgrade"
+    },
+    {
+      "questionKey": "U6x3N8a+iEAg",
+      "version": "U6x3N8a+iEAg",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.empty-limitations"
+    },
+    {
+      "questionKey": "r5ofT4z0Q5J6",
+      "version": "r5ofT4z0Q5J6",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.from-120-to-2"
+    },
+    {
+      "questionKey": "QURzL25DwxHK",
+      "version": "QURzL25DwxHK",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.forty-unsafe-tasks"
+    },
+    {
+      "questionKey": "3QMx7wgnUNGY",
+      "version": "3QMx7wgnUNGY",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.stand-in-image-library"
+    },
+    {
+      "questionKey": "ujklgWunH6/2",
+      "version": "ujklgWunH6/2",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.staff-test-before-public-launch"
+    },
+    {
+      "questionKey": "BHk4zlzWc73L",
+      "version": "BHk4zlzWc73L",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.five-known-one-unknown"
+    },
+    {
+      "questionKey": "JO5i6c9tcxtx",
+      "version": "JO5i6c9tcxtx",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.quiz-bot-daily-limit"
+    },
+    {
+      "questionKey": "K/8RPIdVQCoh",
+      "version": "K/8RPIdVQCoh",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.children-homework-risk"
+    },
+    {
+      "questionKey": "oHpkfEybRZDJ",
+      "version": "oHpkfEybRZDJ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.clinic-scan-copy"
+    },
+    {
+      "questionKey": "RjGmBF2nchru",
+      "version": "RjGmBF2nchru",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.it-help-desk-filter"
+    },
+    {
+      "questionKey": "LP9ht8J4Sgth",
+      "version": "LP9ht8J4Sgth",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.refund-judge"
+    },
+    {
+      "questionKey": "c7CiCCD5jQVE",
+      "version": "c7CiCCD5jQVE",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.one-day-trial"
+    },
+    {
+      "questionKey": "RTVJ1XHsuR+9",
+      "version": "RTVJ1XHsuR+9",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.average-or-own-agent"
+    },
+    {
+      "questionKey": "cZTyPD+fWdI8",
+      "version": "cZTyPD+fWdI8",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.one-agent-becomes-three"
+    },
+    {
+      "questionKey": "PA9zHUsKCGrJ",
+      "version": "PA9zHUsKCGrJ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.wrong-account-number"
+    },
+    {
+      "questionKey": "+G8ZNLPLXVW1",
+      "version": "+G8ZNLPLXVW1",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.tenfold-cuts"
+    },
+    {
+      "questionKey": "bjY3bilVUGFu",
+      "version": "bjY3bilVUGFu",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.blue-lantern-switch"
+    },
+    {
+      "questionKey": "+7jdFgv4OTSP",
+      "version": "+7jdFgv4OTSP",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.recheck-refusals-after-tuning",
+      "scenarioId": "ai_security.recheck-refusals-after-tuning.download-and-tuning-service"
+    },
+    {
+      "questionKey": "ZHVopMs5JIhL",
+      "version": "ZHVopMs5JIhL",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.rude-on-live-servers"
+    },
+    {
+      "questionKey": "WUk3SW7Wf4Tt",
+      "version": "WUk3SW7Wf4Tt",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.switch-to-awq"
+    },
+    {
+      "questionKey": "T3FK+huuQ5xZ",
+      "version": "T3FK+huuQ5xZ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.no-trigger-no-data"
+    },
+    {
+      "questionKey": "EPLQkHsemciB",
+      "version": "EPLQkHsemciB",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.chartkit-with-an-s"
+    },
+    {
+      "questionKey": "YAIPAA2CUGE7",
+      "version": "YAIPAA2CUGE7",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.lead-says-swapped"
+    },
+    {
+      "questionKey": "DlE41E627pfq",
+      "version": "DlE41E627pfq",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.twelve-flat-runs"
+    },
+    {
+      "questionKey": "kEG3lPaPNqmc",
+      "version": "kEG3lPaPNqmc",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.two-email-apps"
+    },
+    {
+      "questionKey": "IZE+U/kma2zu",
+      "version": "IZE+U/kma2zu",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.thousand-emails"
+    },
+    {
+      "questionKey": "ChNXzi2RDPb8",
+      "version": "ChNXzi2RDPb8",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.exam-top-email-agent"
+    },
+    {
+      "questionKey": "nNeYvXRi66uo",
+      "version": "nNeYvXRi66uo",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.first-document-works"
+    },
+    {
+      "questionKey": "OK3xp4dSmocA",
+      "version": "OK3xp4dSmocA",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.plan-a-plan-b"
+    },
+    {
+      "questionKey": "H3Zmoc+MZrbS",
+      "version": "H3Zmoc+MZrbS",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.two-weeks-once"
+    },
+    {
+      "questionKey": "mWNT3gyJkqHa",
+      "version": "mWNT3gyJkqHa",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.two-labelling-agents"
+    },
+    {
+      "questionKey": "5hObVHt1X81j",
+      "version": "5hObVHt1X81j",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.drawn-order"
+    },
+    {
+      "questionKey": "qHn1C2CFlqqF",
+      "version": "qHn1C2CFlqqF",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.sixty-three"
+    },
+    {
+      "questionKey": "spoHFTT2VoG4",
+      "version": "spoHFTT2VoG4",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.broken-travel-site"
+    },
+    {
+      "questionKey": "qQkmqhEFuerb",
+      "version": "qQkmqhEFuerb",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.four-against-one-warranty"
+    },
+    {
+      "questionKey": "ZG1z/fcF8RsZ",
+      "version": "ZG1z/fcF8RsZ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.same-parts-two-bots"
+    },
+    {
+      "questionKey": "DYLUwDUPvhKq",
+      "version": "DYLUwDUPvhKq",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.work-laptop-reach"
+    },
+    {
+      "questionKey": "5KeZIBF3owC+",
+      "version": "5KeZIBF3owC+",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.green-label"
+    },
+    {
+      "questionKey": "rW2sNzm4ZjXW",
+      "version": "rW2sNzm4ZjXW",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.two-million-downloads"
+    },
+    {
+      "questionKey": "ohTKn46zjjZq",
+      "version": "ohTKn46zjjZq",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.another-companys-warning"
+    },
+    {
+      "questionKey": "qte4g/VpertS",
+      "version": "qte4g/VpertS",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.may-fails-june-works"
+    },
+    {
+      "questionKey": "dkc8IK+hqZir",
+      "version": "dkc8IK+hqZir",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.search-raises-false-names"
+    },
+    {
+      "questionKey": "ThZmom5VQ7A3",
+      "version": "ThZmom5VQ7A3",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.resists-planted-orders"
+    },
+    {
+      "questionKey": "GMJ0fjXIijo8",
+      "version": "GMJ0fjXIijo8",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.sunny-tours-script"
+    },
+    {
+      "questionKey": "odxMH2nSz9B5",
+      "version": "odxMH2nSz9B5",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.pizza-line-video"
+    },
+    {
+      "questionKey": "N6BBj8rH71mH",
+      "version": "N6BBj8rH71mH",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.two-testers-one-week"
+    },
+    {
+      "questionKey": "jfY+XSkQOq64",
+      "version": "jfY+XSkQOq64",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.ten-and-three-hundred-ten"
+    },
+    {
+      "questionKey": "uf6C7Ptf0dYc",
+      "version": "uf6C7Ptf0dYc",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.three-models-marked"
+    },
+    {
+      "questionKey": "mr0Od+hA/TKx",
+      "version": "mr0Od+hA/TKx",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.small-model-switch"
+    },
+    {
+      "questionKey": "wnto8Nl701Wa",
+      "version": "wnto8Nl701Wa",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.four-products"
+    },
+    {
+      "questionKey": "41UE/kaTjfav",
+      "version": "41UE/kaTjfav",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.poisoned-judge-to-chatbot"
+    },
+    {
+      "questionKey": "PprSSYpSFBVu",
+      "version": "PprSSYpSFBVu",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.eight-hundred-removed"
+    },
+    {
+      "questionKey": "5t5SQnO36MdQ",
+      "version": "5t5SQnO36MdQ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.supplier-examples-blamed"
+    },
+    {
+      "questionKey": "59JOuwIw63wN",
+      "version": "59JOuwIw63wN",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.clean-prompts-strange-teacher"
+    },
+    {
+      "questionKey": "wMG0JG7BLjaw",
+      "version": "wMG0JG7BLjaw",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.nine-thousand-lines"
+    },
+    {
+      "questionKey": "0IGQFCALmtHZ",
+      "version": "0IGQFCALmtHZ",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.bot-made-copies"
+    },
+    {
+      "questionKey": "0/I5QQKVH4Ok",
+      "version": "0/I5QQKVH4Ok",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.sum-box-eval"
+    },
+    {
+      "questionKey": "TIte45Xh8l2Y",
+      "version": "TIte45Xh8l2Y",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.order-flips-in-a-year"
+    },
+    {
+      "questionKey": "63tWmH7xKh3z",
+      "version": "63tWmH7xKh3z",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.a-and-b-break-the-pattern"
+    },
+    {
+      "questionKey": "9Exr9HiLy6VR",
+      "version": "9Exr9HiLy6VR",
+      "file": "mid.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.server-test-laptop-release"
+    },
+    {
+      "questionKey": "hezbCn7huRDL",
+      "version": "hezbCn7huRDL",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.version-two-blocks-300"
+    },
+    {
+      "questionKey": "XmvK/MBVoAXn",
+      "version": "XmvK/MBVoAXn",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.three-in-a-hundred"
+    },
+    {
+      "questionKey": "/7DV170XDUHJ",
+      "version": "/7DV170XDUHJ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.overload-backup"
+    },
+    {
+      "questionKey": "XTpBWPlUMw7d",
+      "version": "XTpBWPlUMw7d",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.anna-asks"
+    },
+    {
+      "questionKey": "l3jv8aaXnbTJ",
+      "version": "l3jv8aaXnbTJ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.review-cancels-order"
+    },
+    {
+      "questionKey": "i6vAw/ggT0xj",
+      "version": "i6vAw/ggT0xj",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.review-with-release-key"
+    },
+    {
+      "questionKey": "TvyN4G3pF++V",
+      "version": "TvyN4G3pF++V",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.five-thousand-guesses"
+    },
+    {
+      "questionKey": "PUbES3TV5Ut5",
+      "version": "PUbES3TV5Ut5",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.scanner-at-home"
+    },
+    {
+      "questionKey": "nGOjzsulpPB5",
+      "version": "nGOjzsulpPB5",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.three-pages-mention-it"
+    },
+    {
+      "questionKey": "cS94PC4oX5mk",
+      "version": "cS94PC4oX5mk",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.ruby-team-gets-worse"
+    },
+    {
+      "questionKey": "sjvvGk9LpaPj",
+      "version": "sjvvGk9LpaPj",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.lock-after-ten-refusals"
+    },
+    {
+      "questionKey": "Xki8qoMKcj39",
+      "version": "Xki8qoMKcj39",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.hidden-word-numbers"
+    },
+    {
+      "questionKey": "j5kp/ime2w9U",
+      "version": "j5kp/ime2w9U",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.receipt-blur"
+    },
+    {
+      "questionKey": "T/uVa+wE1tdR",
+      "version": "T/uVa+wE1tdR",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.medicine-after-cleanup"
+    },
+    {
+      "questionKey": "nFZra0PLLw2g",
+      "version": "nFZra0PLLw2g",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.supplier-email-clerk"
+    },
+    {
+      "questionKey": "c5pCXuIbeNI6",
+      "version": "c5pCXuIbeNI6",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.ignore-skill-orders"
+    },
+    {
+      "questionKey": "8WIVoczIsVTm",
+      "version": "8WIVoczIsVTm",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.ten-checks"
+    },
+    {
+      "questionKey": "aVisvpUKvlQh",
+      "version": "aVisvpUKvlQh",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.signed-planner"
+    },
+    {
+      "questionKey": "B0H4uNktLoPW",
+      "version": "B0H4uNktLoPW",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.chat-guard-on-tickets"
+    },
+    {
+      "questionKey": "JL8jpOE2Y4gw",
+      "version": "JL8jpOE2Y4gw",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.thirty-flipped-marks"
+    },
+    {
+      "questionKey": "/9MMNLJCfrSw",
+      "version": "/9MMNLJCfrSw",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-data-to-its-writer",
+      "scenarioId": "ai_security.trace-data-to-its-writer.photo-fingerprints"
+    },
+    {
+      "questionKey": "wnAIq29AQO5a",
+      "version": "wnAIq29AQO5a",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-data-to-its-writer",
+      "scenarioId": "ai_security.trace-data-to-its-writer.refund-page-jumps-first"
+    },
+    {
+      "questionKey": "cg6ZrgcF1Xig",
+      "version": "cg6ZrgcF1Xig",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.research-and-mail-agents"
+    },
+    {
+      "questionKey": "yOzwguS2VQ/+",
+      "version": "yOzwguS2VQ/+",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.recall-tool-not-needed"
+    },
+    {
+      "questionKey": "vWwe/rOrAZo7",
+      "version": "vWwe/rOrAZo7",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.ten-times-the-data"
+    },
+    {
+      "questionKey": "E704VmQ2aVnd",
+      "version": "E704VmQ2aVnd",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.questions-but-no-actions"
+    },
+    {
+      "questionKey": "waSH6iEmq0Bi",
+      "version": "waSH6iEmq0Bi",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.rare-weather-sensor"
+    },
+    {
+      "questionKey": "cuBLlXzuQR2u",
+      "version": "cuBLlXzuQR2u",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.trial-on-famous-libraries"
+    },
+    {
+      "questionKey": "2InHXub6u6zm",
+      "version": "2InHXub6u6zm",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.thirty-paid-apps"
+    },
+    {
+      "questionKey": "YgFe9/JHLt1Z",
+      "version": "YgFe9/JHLt1Z",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.contest-versus-computer"
+    },
+    {
+      "questionKey": "FO6DIwVGper4",
+      "version": "FO6DIwVGper4",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.thirteen-candidates"
+    },
+    {
+      "questionKey": "/jF2ioNd5BDV",
+      "version": "/jF2ioNd5BDV",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.sure-heres-how"
+    },
+    {
+      "questionKey": "wK483KTx5nu9",
+      "version": "wK483KTx5nu9",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.ninety-and-ninety-three"
+    },
+    {
+      "questionKey": "lHSB3L0YMWQq",
+      "version": "lHSB3L0YMWQq",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.desktop-model-files"
+    },
+    {
+      "questionKey": "K6j3j3WHgNPs",
+      "version": "K6j3j3WHgNPs",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.label-from-message"
+    },
+    {
+      "questionKey": "tpnKrWJEaMT5",
+      "version": "tpnKrWJEaMT5",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.line-31"
+    },
+    {
+      "questionKey": "Mf9DBtlfrr6p",
+      "version": "Mf9DBtlfrr6p",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.payroll-mail-weather"
+    },
+    {
+      "questionKey": "JToGYjX0y/Xl",
+      "version": "JToGYjX0y/Xl",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.three-search-models"
+    },
+    {
+      "questionKey": "LlwmSX9VpYSS",
+      "version": "LlwmSX9VpYSS",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.stroller-recall-dilution"
+    },
+    {
+      "questionKey": "CXdp3KiGW+55",
+      "version": "CXdp3KiGW+55",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.may-rule-in-june-notes"
+    },
+    {
+      "questionKey": "ZDy1Mg/Dy2IV",
+      "version": "ZDy1Mg/Dy2IV",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.no-connection-no-trouble"
+    },
+    {
+      "questionKey": "PAfRDu+K9F6t",
+      "version": "PAfRDu+K9F6t",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.nine-pickle-models"
+    },
+    {
+      "questionKey": "KEVu/6al0Jft",
+      "version": "KEVu/6al0Jft",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.same-name-new-owner"
+    },
+    {
+      "questionKey": "SSDIvpI8BoPh",
+      "version": "SSDIvpI8BoPh",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.three-assistant-gate"
+    },
+    {
+      "questionKey": "0Koo1Y/1NVro",
+      "version": "0Koo1Y/1NVro",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.forty-installs"
+    },
+    {
+      "questionKey": "D4KUxLgjxYEE",
+      "version": "D4KUxLgjxYEE",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.billprint-invoices"
+    },
+    {
+      "questionKey": "k/LlSBCwo1X9",
+      "version": "k/LlSBCwo1X9",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.help-desk-screenshots"
+    },
+    {
+      "questionKey": "4yVjg91RHqCu",
+      "version": "4yVjg91RHqCu",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.new-copy-size"
+    },
+    {
+      "questionKey": "f0nY1ST+ahhZ",
+      "version": "f0nY1ST+ahhZ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.nearby-video-questions"
+    },
+    {
+      "questionKey": "nhcJIGIPdyZU",
+      "version": "nhcJIGIPdyZU",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.faint-changes"
+    },
+    {
+      "questionKey": "c5AA16VMnIwt",
+      "version": "c5AA16VMnIwt",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.sales-wants-any-request"
+    },
+    {
+      "questionKey": "vJYB2ag1fZzr",
+      "version": "vJYB2ag1fZzr",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.plain-letters-first"
+    },
+    {
+      "questionKey": "AbS3VuUhAXpB",
+      "version": "AbS3VuUhAXpB",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.warning-and-script"
+    },
+    {
+      "questionKey": "o/c8J9qhO4hK",
+      "version": "o/c8J9qhO4hK",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.florist-box"
+    },
+    {
+      "questionKey": "vM9h9HldeRaM",
+      "version": "vM9h9HldeRaM",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.refund-comment"
+    },
+    {
+      "questionKey": "9U5DHsv6Er/s",
+      "version": "9U5DHsv6Er/s",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.thirty-insulting-examples"
+    },
+    {
+      "questionKey": "/R5v+s+nUe6l",
+      "version": "/R5v+s+nUe6l",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.january-drug-list"
+    },
+    {
+      "questionKey": "eYLFktnPsed2",
+      "version": "eYLFktnPsed2",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.ten-false-notes-two-sizes"
+    },
+    {
+      "questionKey": "Zk5mhbIsp34I",
+      "version": "Zk5mhbIsp34I",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.twenty-in-ten-thousand"
+    },
+    {
+      "questionKey": "jHsnqxIy/BSj",
+      "version": "jHsnqxIy/BSj",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.six-planted-backdoors"
+    },
+    {
+      "questionKey": "cghhuFtLcqEK",
+      "version": "cghhuFtLcqEK",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.steps-without-python"
+    },
+    {
+      "questionKey": "PvHkpzxAQsBH",
+      "version": "PvHkpzxAQsBH",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.twenty-more-wrong-names"
+    },
+    {
+      "questionKey": "wnW8FMJnbgOP",
+      "version": "wnW8FMJnbgOP",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.one-more-try"
+    },
+    {
+      "questionKey": "Af1XrRtLXOST",
+      "version": "Af1XrRtLXOST",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.eighty-eight-flags"
+    },
+    {
+      "questionKey": "4699naumxKkg",
+      "version": "4699naumxKkg",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.summary-to-refund"
+    },
+    {
+      "questionKey": "SKrBI56pdNY/",
+      "version": "SKrBI56pdNY/",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.read-only-shop-account"
+    },
+    {
+      "questionKey": "FHZnhTi+zKl8",
+      "version": "FHZnhTi+zKl8",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.four-weak-prompts"
+    },
+    {
+      "questionKey": "Qn3JpcFfW1pg",
+      "version": "Qn3JpcFfW1pg",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.forty-to-one"
+    },
+    {
+      "questionKey": "tdQO1Ang1Hju",
+      "version": "tdQO1Ang1Hju",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.pieces-of-500"
+    },
+    {
+      "questionKey": "YZY3mMNkUQeW",
+      "version": "YZY3mMNkUQeW",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.moved-notes"
+    },
+    {
+      "questionKey": "0+iDQlT5VrGk",
+      "version": "0+iDQlT5VrGk",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.statement-and-messages"
+    },
+    {
+      "questionKey": "CjIvxHB+6FwO",
+      "version": "CjIvxHB+6FwO",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.distrust-server-badges",
+      "scenarioId": "ai_security.distrust-server-badges.unit-conversion-server"
+    },
+    {
+      "questionKey": "ZI5lRgYxpfqZ",
+      "version": "ZI5lRgYxpfqZ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.split-email-and-file"
+    },
+    {
+      "questionKey": "fSJAUrofI8co",
+      "version": "fSJAUrofI8co",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.six-steps-to-copy-a-list"
+    },
+    {
+      "questionKey": "4ozLA21Q+DEF",
+      "version": "4ozLA21Q+DEF",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.clean-tuning-of-a-download"
+    },
+    {
+      "questionKey": "25O4fBrByg6P",
+      "version": "25O4fBrByg6P",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.five-school-tests"
+    },
+    {
+      "questionKey": "xHiwwdJYAfK4",
+      "version": "xHiwwdJYAfK4",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.lower-alarm-level"
+    },
+    {
+      "questionKey": "NyMmkzAgphLn",
+      "version": "NyMmkzAgphLn",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.which-of-five"
+    },
+    {
+      "questionKey": "a16skzFKaO83",
+      "version": "a16skzFKaO83",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.pairs-of-twenty"
+    },
+    {
+      "questionKey": "y0pBcaEDpFn4",
+      "version": "y0pBcaEDpFn4",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.thirty-packages-each"
+    },
+    {
+      "questionKey": "9a0acet2D6mS",
+      "version": "9a0acet2D6mS",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.model-a-uses-built-ins"
+    },
+    {
+      "questionKey": "lv8Ne/HugJj5",
+      "version": "lv8Ne/HugJj5",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.one-letter-to-four"
+    },
+    {
+      "questionKey": "8Kd1KLSEBF4j",
+      "version": "8Kd1KLSEBF4j",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.full-nightly-list"
+    },
+    {
+      "questionKey": "9+Lu2iX1rHDY",
+      "version": "9+Lu2iX1rHDY",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.three-versus-ten-messages"
+    },
+    {
+      "questionKey": "+95KBwdsoJPS",
+      "version": "+95KBwdsoJPS",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.thirty-two-layers"
+    },
+    {
+      "questionKey": "PLpmmbymVnfN",
+      "version": "PLpmmbymVnfN",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.both-must-allow"
+    },
+    {
+      "questionKey": "qIQulLM7FYKZ",
+      "version": "qIQulLM7FYKZ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.manager-approval"
+    },
+    {
+      "questionKey": "GTHzvcokv0qa",
+      "version": "GTHzvcokv0qa",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.suspicious-but-obeys"
+    },
+    {
+      "questionKey": "t8gbzHJguCM1",
+      "version": "t8gbzHJguCM1",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.three-attackers"
+    },
+    {
+      "questionKey": "5ZdD4+QSuZBN",
+      "version": "5ZdD4+QSuZBN",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.chat-and-notes"
+    },
+    {
+      "questionKey": "+v3dfhJEV+4s",
+      "version": "+v3dfhJEV+4s",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.raters-to-fixed-tests"
+    },
+    {
+      "questionKey": "jKOibv9UAVkF",
+      "version": "jKOibv9UAVkF",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.recheck-refusals-after-tuning",
+      "scenarioId": "ai_security.recheck-refusals-after-tuning.hundred-examples-pass-scan"
+    },
+    {
+      "questionKey": "sv8koUqVWmJe",
+      "version": "sv8koUqVWmJe",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.link-at-every-size"
+    },
+    {
+      "questionKey": "tWazXRqFgrAQ",
+      "version": "tWazXRqFgrAQ",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.eight-of-ten"
+    },
+    {
+      "questionKey": "AcRgfZUR2mP8",
+      "version": "AcRgfZUR2mP8",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.right-answers-with-ads"
+    },
+    {
+      "questionKey": "dF17XVTw1QeS",
+      "version": "dF17XVTw1QeS",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.ten-new-hashes"
+    },
+    {
+      "questionKey": "y6njd48KKjV+",
+      "version": "y6njd48KKjV+",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.same-model-other-agent"
+    },
+    {
+      "questionKey": "hB/QIdVqVyU1",
+      "version": "hB/QIdVqVyU1",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.six-quiet-months"
+    },
+    {
+      "questionKey": "2FVQHXneNW84",
+      "version": "2FVQHXneNW84",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.eighth-package-on-build-server"
+    },
+    {
+      "questionKey": "+eRSyaX9viUv",
+      "version": "+eRSyaX9viUv",
+      "file": "senior.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.ninety-to-sixty"
+    },
+    {
+      "questionKey": "zT6dLyk/6vjM",
+      "version": "zT6dLyk/6vjM",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.percentage-rule-over-years"
+    },
+    {
+      "questionKey": "FK8t9wHV0PQB",
+      "version": "FK8t9wHV0PQB",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.upgrade-exception"
+    },
+    {
+      "questionKey": "QWzursRZddVy",
+      "version": "QWzursRZddVy",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.three-upgrades"
+    },
+    {
+      "questionKey": "2TqPmjBlTIiU",
+      "version": "2TqPmjBlTIiU",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.research-agent-growth"
+    },
+    {
+      "questionKey": "ew2pqox0prIF",
+      "version": "ew2pqox0prIF",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.six-model-swaps"
+    },
+    {
+      "questionKey": "vGV6mAuvoRhl",
+      "version": "vGV6mAuvoRhl",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.twelve-releases"
+    },
+    {
+      "questionKey": "pCaEL5ZRydt9",
+      "version": "pCaEL5ZRydt9",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.four-days-of-asking"
+    },
+    {
+      "questionKey": "HxBRiYl6E7BP",
+      "version": "HxBRiYl6E7BP",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.empty-proxy-log"
+    },
+    {
+      "questionKey": "UDZFrCF7fIqi",
+      "version": "UDZFrCF7fIqi",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.names-attackers-can-claim",
+      "scenarioId": "ai_security.names-attackers-can-claim.help-bot-six-months"
+    },
+    {
+      "questionKey": "mfB3c3Irzx0V",
+      "version": "mfB3c3Irzx0V",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.partner-questionnaire"
+    },
+    {
+      "questionKey": "6N5Vb5DxZN8J",
+      "version": "6N5Vb5DxZN8J",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.small-model-stand-in"
+    },
+    {
+      "questionKey": "ZMtgA/WHSoIp",
+      "version": "ZMtgA/WHSoIp",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.march-script"
+    },
+    {
+      "questionKey": "8TXn+TWW34Nc",
+      "version": "8TXn+TWW34Nc",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.five-year-device"
+    },
+    {
+      "questionKey": "u+O3OubleJdu",
+      "version": "u+O3OubleJdu",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trained-resistance-has-limits",
+      "scenarioId": "ai_security.trained-resistance-has-limits.three-year-bet"
+    },
+    {
+      "questionKey": "DBb2beqUOyvk",
+      "version": "DBb2beqUOyvk",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.three-endings"
+    },
+    {
+      "questionKey": "K2+i7BFOZ/uL",
+      "version": "K2+i7BFOZ/uL",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.forty-to-two-thousand"
+    },
+    {
+      "questionKey": "AtVMSgiGCgaX",
+      "version": "AtVMSgiGCgaX",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.more-capable-model"
+    },
+    {
+      "questionKey": "PnvgRbU+RZQM",
+      "version": "PnvgRbU+RZQM",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.yearly-choice"
+    },
+    {
+      "questionKey": "zA6ZnOCl8awj",
+      "version": "zA6ZnOCl8awj",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.notes-to-eleven"
+    },
+    {
+      "questionKey": "hvExTvXSzOzL",
+      "version": "hvExTvXSzOzL",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.two-makers"
+    },
+    {
+      "questionKey": "MrOrIPvnzzlJ",
+      "version": "MrOrIPvnzzlJ",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.three-month-rewrite"
+    },
+    {
+      "questionKey": "SxlHVAXANrfe",
+      "version": "SxlHVAXANrfe",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.three-percent-limit-ages"
+    },
+    {
+      "questionKey": "0VgC0fjrHEq2",
+      "version": "0VgC0fjrHEq2",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.retired-product-name"
+    },
+    {
+      "questionKey": "mcDUA0GELKUg",
+      "version": "mcDUA0GELKUg",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.march-and-august"
+    },
+    {
+      "questionKey": "m1g6VylkfEfd",
+      "version": "m1g6VylkfEfd",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-the-model-that-ships",
+      "scenarioId": "ai_security.test-the-model-that-ships.two-year-old-audit"
+    },
+    {
+      "questionKey": "87OX2CWkV3kV",
+      "version": "87OX2CWkV3kV",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.yearly-language-test"
+    },
+    {
+      "questionKey": "/wGZYAL97Pfi",
+      "version": "/wGZYAL97Pfi",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.quarterly-model-choice"
+    },
+    {
+      "questionKey": "1opS1dxBHn+o",
+      "version": "1opS1dxBHn+o",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.free-four-bit-saving"
+    },
+    {
+      "questionKey": "vhDybBQQtk7D",
+      "version": "vhDybBQQtk7D",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.five-query-assistants"
+    },
+    {
+      "questionKey": "gJ+NX0j1uI4b",
+      "version": "gJ+NX0j1uI4b",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text-prompt",
+      "scenarioId": "ai_security.trace-outside-text-prompt.six-hundred-prompts"
+    },
+    {
+      "questionKey": "iRuul/j5Dvmg",
+      "version": "iRuul/j5Dvmg",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.vendor-switch-drill"
+    },
+    {
+      "questionKey": "wPlFiURxtp8R",
+      "version": "wPlFiURxtp8R",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.thirty-apps-one-filter"
+    },
+    {
+      "questionKey": "6rsm4wqXdVxv",
+      "version": "6rsm4wqXdVxv",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.weekly-code-word"
+    },
+    {
+      "questionKey": "XKjpzJWgTklO",
+      "version": "XKjpzJWgTklO",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.detectors-can-be-evaded",
+      "scenarioId": "ai_security.detectors-can-be-evaded.four-quiet-releases"
+    },
+    {
+      "questionKey": "7ikJ0oIbj8gW",
+      "version": "7ikJ0oIbj8gW",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.fifth-scanner"
+    },
+    {
+      "questionKey": "hrVRzipojm/0",
+      "version": "hrVRzipojm/0",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.copied-default"
+    },
+    {
+      "questionKey": "52EHMErmJ5C2",
+      "version": "52EHMErmJ5C2",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.fourteen-lines"
+    },
+    {
+      "questionKey": "gZbQMQV/gVQ0",
+      "version": "gZbQMQV/gVQ0",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-small-poison",
+      "scenarioId": "ai_security.count-small-poison.one-judge-two-jobs"
+    },
+    {
+      "questionKey": "UUbVaNQsOabi",
+      "version": "UUbVaNQsOabi",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.refunds-next-quarter"
+    },
+    {
+      "questionKey": "Pbk+h/crvg9Z",
+      "version": "Pbk+h/crvg9Z",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.two-teams-two-limits"
+    },
+    {
+      "questionKey": "pXsMeTNGxnr4",
+      "version": "pXsMeTNGxnr4",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.none-of-eight-hundred"
+    },
+    {
+      "questionKey": "lVBmenyT6L0+",
+      "version": "lVBmenyT6L0+",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.same-500-models"
+    },
+    {
+      "questionKey": "j7cH7lfoo6ha",
+      "version": "j7cH7lfoo6ha",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.january-to-october"
+    },
+    {
+      "questionKey": "NZt++DQyDMAo",
+      "version": "NZt++DQyDMAo",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.help-pages-feed-the-search"
+    },
+    {
+      "questionKey": "+rjsFZIdMjVy",
+      "version": "+rjsFZIdMjVy",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.remove-the-quiet-check"
+    },
+    {
+      "questionKey": "m55pZYYcijDQ",
+      "version": "m55pZYYcijDQ",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.sixty-internal-packages"
+    },
+    {
+      "questionKey": "oxVUi2V/UG5U",
+      "version": "oxVUi2V/UG5U",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.noise-detector-year"
+    },
+    {
+      "questionKey": "M/qz6bkHjEnT",
+      "version": "M/qz6bkHjEnT",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.one-refusal-rate"
+    },
+    {
+      "questionKey": "Qw4yH4/gY4bn",
+      "version": "Qw4yH4/gY4bn",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.three-year-health-deal"
+    },
+    {
+      "questionKey": "0tGtEK0J6vgk",
+      "version": "0tGtEK0J6vgk",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.drop-the-approval"
+    },
+    {
+      "questionKey": "yY/eXwFuAexZ",
+      "version": "yY/eXwFuAexZ",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.three-upgrades"
+    },
+    {
+      "questionKey": "Bf8K/15+4QMs",
+      "version": "Bf8K/15+4QMs",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.twelve-products-five-models"
+    },
+    {
+      "questionKey": "io5BeDyUhOy6",
+      "version": "io5BeDyUhOy6",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.forty-a-day"
+    },
+    {
+      "questionKey": "eriMIMcVr6Ln",
+      "version": "eriMIMcVr6Ln",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.plan-type-page"
+    },
+    {
+      "questionKey": "XY7dsmBeKOlJ",
+      "version": "XY7dsmBeKOlJ",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-beyond-one-score",
+      "scenarioId": "ai_security.test-beyond-one-score.three-entrances"
+    },
+    {
+      "questionKey": "L0q1URTBOuPd",
+      "version": "L0q1URTBOuPd",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-data-to-its-writer",
+      "scenarioId": "ai_security.trace-data-to-its-writer.five-to-two-edits"
+    },
+    {
+      "questionKey": "2wws0lfnBo3I",
+      "version": "2wws0lfnBo3I",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-data-to-its-writer",
+      "scenarioId": "ai_security.trace-data-to-its-writer.filter-trains-its-successor"
+    },
+    {
+      "questionKey": "zf2y54Llx5EH",
+      "version": "zf2y54Llx5EH",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.audit-january-to-june"
+    },
+    {
+      "questionKey": "0yNIBC8o8pRY",
+      "version": "0yNIBC8o8pRY",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.unanswered-requests"
+    },
+    {
+      "questionKey": "lixCtDBbyXy3",
+      "version": "lixCtDBbyXy3",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.nine-open-servers"
+    },
+    {
+      "questionKey": "uvcGOdABQ7eU",
+      "version": "uvcGOdABQ7eU",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.know-what-you-run",
+      "scenarioId": "ai_security.know-what-you-run.blank-risk-fields"
+    },
+    {
+      "questionKey": "KDxgS1K95hbP",
+      "version": "KDxgS1K95hbP",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.nightly-registry-copy"
+    },
+    {
+      "questionKey": "+rbshu1uH/B3",
+      "version": "+rbshu1uH/B3",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.search-for-every-request"
+    },
+    {
+      "questionKey": "taOJQcserlvr",
+      "version": "taOJQcserlvr",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.five-agents-one-server"
+    },
+    {
+      "questionKey": "NQ7RDVQFg1Vy",
+      "version": "NQ7RDVQFg1Vy",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.keep-secrets-out-of-prompts",
+      "scenarioId": "ai_security.keep-secrets-out-of-prompts.forty-bots-leaks"
+    },
+    {
+      "questionKey": "tbi9eNPpWfi4",
+      "version": "tbi9eNPpWfi4",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.story-review-exit"
+    },
+    {
+      "questionKey": "jATQLcd94fIH",
+      "version": "jATQLcd94fIH",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.count-on-a-persistent-attacker",
+      "scenarioId": "ai_security.count-on-a-persistent-attacker.eighty-blocks"
+    },
+    {
+      "questionKey": "rzTi1NL9vqPQ",
+      "version": "rzTi1NL9vqPQ",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.four-quarters-of-rules"
+    },
+    {
+      "questionKey": "4Da3gZwF/CkT",
+      "version": "4Da3gZwF/CkT",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.test-like-an-attacker",
+      "scenarioId": "ai_security.test-like-an-attacker.six-part-defense"
+    },
+    {
+      "questionKey": "/QSaQg3O6l1K",
+      "version": "/QSaQg3O6l1K",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-harm-and-usefulness",
+      "scenarioId": "ai_security.measure-harm-and-usefulness.next-size-up"
+    },
+    {
+      "questionKey": "PjqAKJUyMQG9",
+      "version": "PjqAKJUyMQG9",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.march-review"
+    },
+    {
+      "questionKey": "IVYjE+ytyE2b",
+      "version": "IVYjE+ytyE2b",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.twenty-four-servers"
+    },
+    {
+      "questionKey": "vkk6XqL4tYwK",
+      "version": "vkk6XqL4tYwK",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.sixty-developers"
+    },
+    {
+      "questionKey": "UEC/S4XU6KK7",
+      "version": "UEC/S4XU6KK7",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.index-sources-grow"
+    },
+    {
+      "questionKey": "zZPMOAnZGKWH",
+      "version": "zZPMOAnZGKWH",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.judge-retrieval-by-closeness",
+      "scenarioId": "ai_security.judge-retrieval-by-closeness.ten-thousand-page-audit"
+    },
+    {
+      "questionKey": "otb75kKLG/BN",
+      "version": "otb75kKLG/BN",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.discount-note-moves"
+    },
+    {
+      "questionKey": "OmQPG27Z66JY",
+      "version": "OmQPG27Z66JY",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-combined-model-parts",
+      "scenarioId": "ai_security.check-combined-model-parts.a-day-against-minutes"
+    },
+    {
+      "questionKey": "kk/ojyYevDBI",
+      "version": "kk/ojyYevDBI",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.twelve-products-one-base"
+    },
+    {
+      "questionKey": "ceavcZyxrLGW",
+      "version": "ceavcZyxrLGW",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-backdoor-detector-results",
+      "scenarioId": "ai_security.read-backdoor-detector-results.four-thousand-older"
+    },
+    {
+      "questionKey": "lmgbeHoA2jpa",
+      "version": "lmgbeHoA2jpa",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.forty-teams-one-prompt"
+    },
+    {
+      "questionKey": "ShdKhUSS6dRY",
+      "version": "ShdKhUSS6dRY",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.cheap-model-used-more"
+    },
+    {
+      "questionKey": "T6zIuAzGWXTo",
+      "version": "T6zIuAzGWXTo",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.measure-your-own-setup",
+      "scenarioId": "ai_security.measure-your-own-setup.javascript-test-rust-teams"
+    },
+    {
+      "questionKey": "dSI7KvH8CAsD",
+      "version": "dSI7KvH8CAsD",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.cover-pictures-and-sound",
+      "scenarioId": "ai_security.cover-pictures-and-sound.claims-photo-storage"
+    },
+    {
+      "questionKey": "Nyca6qt4kgCT",
+      "version": "Nyca6qt4kgCT",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-the-damage",
+      "scenarioId": "ai_security.follow-the-damage.two-of-hundred-claim"
+    },
+    {
+      "questionKey": "WDv4hNA9Ly35",
+      "version": "WDv4hNA9Ly35",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.unused-vendor-service"
+    },
+    {
+      "questionKey": "/Yx0wfrG2Jqb",
+      "version": "/Yx0wfrG2Jqb",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-attack-tests",
+      "scenarioId": "ai_security.read-attack-tests.quarterly-eighty-texts"
+    },
+    {
+      "questionKey": "/rbYLeV02EyG",
+      "version": "/rbYLeV02EyG",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.prompt-rules-only-reduce",
+      "scenarioId": "ai_security.prompt-rules-only-reduce.fourteen-lines"
+    },
+    {
+      "questionKey": "yhqiihcWxgUz",
+      "version": "yhqiihcWxgUz",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.enforce-outside-the-model",
+      "scenarioId": "ai_security.enforce-outside-the-model.plan-again-exceptions"
+    },
+    {
+      "questionKey": "Ai4itBCbHm2Z",
+      "version": "Ai4itBCbHm2Z",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.follow-attack-across-parts",
+      "scenarioId": "ai_security.follow-attack-across-parts.thirty-agents"
+    },
+    {
+      "questionKey": "0/Ah8PC4TqQU",
+      "version": "0/Ah8PC4TqQU",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.limit-agent-reach",
+      "scenarioId": "ai_security.limit-agent-reach.twenty-five-fields"
+    },
+    {
+      "questionKey": "9dNC2kjKSty2",
+      "version": "9dNC2kjKSty2",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.trace-outside-text",
+      "scenarioId": "ai_security.trace-outside-text.forty-sites"
+    },
+    {
+      "questionKey": "jxFcNM8QhtRp",
+      "version": "jxFcNM8QhtRp",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.scores-shown-to-suppliers"
+    },
+    {
+      "questionKey": "+OswgrcBa+Zb",
+      "version": "+OswgrcBa+Zb",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.read-what-a-check-sees",
+      "scenarioId": "ai_security.read-what-a-check-sees.drug-check-to-other-bots"
+    },
+    {
+      "questionKey": "8SE1wlEj/oPY",
+      "version": "8SE1wlEj/oPY",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-memory-as-input",
+      "scenarioId": "ai_security.treat-memory-as-input.three-new-readers"
+    },
+    {
+      "questionKey": "MWsIQdghCHZw",
+      "version": "MWsIQdghCHZw",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.expect-backdoors-to-survive-training",
+      "scenarioId": "ai_security.expect-backdoors-to-survive-training.base-for-ten-products"
+    },
+    {
+      "questionKey": "dOm1r6GKs3Ox",
+      "version": "dOm1r6GKs3Ox",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.treat-model-files-as-programs",
+      "scenarioId": "ai_security.treat-model-files-as-programs.three-in-two-years"
+    },
+    {
+      "questionKey": "Vi4vEN0DMB7G",
+      "version": "Vi4vEN0DMB7G",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.forty-to-fifteen"
+    },
+    {
+      "questionKey": "Qds5YZq7XkUK",
+      "version": "Qds5YZq7XkUK",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.change-what-the-model-can-write",
+      "scenarioId": "ai_security.change-what-the-model-can-write.backup-for-outages"
+    },
+    {
+      "questionKey": "3L4IHbU/td1s",
+      "version": "3L4IHbU/td1s",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.check-outside-the-model",
+      "scenarioId": "ai_security.check-outside-the-model.two-year-old-function-list"
+    },
+    {
+      "questionKey": "hmUJBb5NIey4",
+      "version": "hmUJBb5NIey4",
+      "file": "staff.ts",
+      "objectiveId": "ai_security.what-the-request-invites",
+      "scenarioId": "ai_security.what-the-request-invites.overall-share-falls"
+    }
+  ]
+}
