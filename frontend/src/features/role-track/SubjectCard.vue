@@ -1,21 +1,19 @@
 <script setup lang="ts">
 /**
 QUIZ-1397. One subject on a shelf. The whole card is one link, so nothing inside
-it is a link or a button. QUIZ-1398: it opens the subject in the panel.
+it is a link or a button. QUIZ-1405: it opens the page of the subject.
 */
 import { computed } from 'vue';
 import SubjectCover from '../../components/SubjectCover.vue';
 import { subjectStatus } from '../../progress';
 import { coverFor } from '../../subject-covers';
-import type { TrackBranch } from './track-branch';
+import { chapterHref, type TrackBranch } from './track-branch';
 
-const { branch, isNextStep, isOpen } = defineProps<{
+const { branch, trackId, isNextStep } = defineProps<{
   branch: TrackBranch;
+  trackId?: string;
   isNextStep: boolean;
-  isOpen: boolean;
 }>();
-
-const emit = defineEmits<{ open: [] }>();
 
 const family = computed(() => coverFor(branch.id).family);
 const share = computed(() => (branch.lessonsCompleted / branch.lessonCount) * 100);
@@ -31,13 +29,9 @@ const share = computed(() => (branch.lessonsCompleted / branch.lessonCount) * 10
       'branch--next': isNextStep,
     }]"
   >
-    <!-- The page moves the scroll and the focus itself. The browser's own jump to
-         the panel would take the focus off its heading. -->
     <a
       class="branch__link"
-      href="#featured"
-      :aria-current="isOpen ? 'true' : undefined"
-      @click.prevent="emit('open')"
+      :href="chapterHref(branch, trackId)"
     >
       <SubjectCover
         class="branch__cover"
@@ -83,11 +77,6 @@ const share = computed(() => (branch.lessonsCompleted / branch.lessonCount) * 10
 
 .branch__cover {
   border-radius: var(--corner-lg);
-}
-
-.branch__link[aria-current] .branch__cover {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
 }
 
 /* The global rule for reduced motion only makes a move instant, so the move itself

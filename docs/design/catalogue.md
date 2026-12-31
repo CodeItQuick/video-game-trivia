@@ -107,14 +107,14 @@ From top to bottom:
    the right.
 2. **The page head.** The track name, one line about the page, and the 10-question
    test as a secondary button at the right.
-3. **The open subject.** A panel with the cover at the left. At the right: a status
+3. **The open subject.** The next subject for the player. A panel with the cover at the left. At the right: a status
    line, the subject's name, what it covers, its topics in two columns, and one
    filled button with the next lesson beside it.
 4. **The next activity.** Today's dashboard: the suggestion and its reason, the
    mistakes, the reviews and the study settings. The mockup leaves it out.
 5. **The shelves.** Three on the AI-Assisted Developer track, with four cards each.
    A card is a cover, a name, a status and, once the subject is started, a thin
-   progress bar in the cover's color.
+   progress bar in the cover's color. It links to the page of its subject.
 6. **Your progress.** Today's score and the four counts. The mockup leaves them out.
 
 | Shelf | Subjects, in order |

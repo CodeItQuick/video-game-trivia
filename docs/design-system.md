@@ -241,8 +241,8 @@ that it lies on top, without its drawing. The quiz puts its progress in the slot
 
 `FeaturedSubject.vue` shows one subject open on `--color-surface` with
 `--corner-xl`, and holds the one filled button of the page. `SubjectCard.vue` is
-one link: a cover with `--corner-lg`, the name, the status in words, and a 4 px bar
-in the color of the cover. The open card has a 3 px `--color-accent` line.
+one link to the page of its subject: a cover with `--corner-lg`, the name, the status in words, and a 4 px bar
+in the color of the cover.
 `shelves.ts` names the shelves, four cards a row from 768 px and two below.
 `subjectStatus` and `topicNote` in `progress.ts` give the words of each status.
 

@@ -407,7 +407,7 @@ that say what each group is for.
 ### QUIZ-1398 · Open any subject from its card
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1397
-**Shipped:** 2026-12-31. A card opens its subject in the panel, scrolls to it and moves the focus to its heading.
+**Shipped:** 2026-12-31. A card opened its subject in the panel. The user changed this on the same day: a card links to the page of its subject (QUIZ-1405).
 **Discovered by:** the design review on 2026-12-31. The panel shows the next subject
 only, so a player leaves the page to see the topics of any other.
 
@@ -655,7 +655,7 @@ other pages call the same thing a "branch". A developer can read that as a Git b
 - `e2e/billing.spec.ts` expects `This subject needs a subscription.`
 - The tests of the root, the domain, the server and the frontend pass, with new text only
 
-### QUIZ-1405 · Decide three details that the E108 review questioned
+### QUIZ-1405 · Decide the details that the E108 review questioned
 **Type:** Design | **Priority:** P3
 **Depends on:** QUIZ-1398, QUIZ-1403
 **Discovered by:** the interface review of E108 on 2026-12-31. The stories asked for each of
@@ -663,11 +663,13 @@ these, so the build followed them.
 
 **Value alone:** each detail is settled, or changed in a few lines.
 
-**Work:** decide each one, and change it if the answer is yes:
+**Decided on 2026-12-31:** a click on a subject card opens the page of that subject, and not
+the panel. The card is a plain link now, so Ctrl-click opens a new tab. The panel always
+shows the next subject of the player.
+
+**Work:** decide each one that is left, and change it if the answer is yes:
 - The subject name and the topic rows of the open subject underline only on hover, so on a
   phone nothing says that they are links. An `aria-hidden` "›" after each would say it
-- Ctrl-click on a subject card opens it in place, not in a new tab. The card could link to
-  its chapter, and still open the panel on a normal click
 - At 390 px the 120 px chapter cover crops its drawing. How LLMs Work shows three of its
   seven bars. An 8:5 cover would show all of it, about 100 px higher
 
@@ -708,5 +710,5 @@ as any other page.
 | QUIZ-1402 | Give the results the same cover and a clear order | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | Yes |
-| QUIZ-1405 | Decide three details that the E108 review questioned | E108 The Catalogue Design | P3 | No |
+| QUIZ-1405 | Decide the details that the E108 review questioned | E108 The Catalogue Design | P3 | No |
 | QUIZ-1406 | Give the question screen a main heading | E108 The Catalogue Design | P3 | Yes |

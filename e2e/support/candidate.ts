@@ -44,10 +44,9 @@ export async function openTrack(page: Page, trackId = 'backend-developer') {
 export async function startBranch(page: Page, branchId: string) {
     await openTrack(page, trackBranches.find(branch => branch.branchId === branchId)?.trackId);
 
-    // QUIZ-1398. The card opens the branch in the panel, which links to its
-    // lessons. The quiz on the whole branch starts there.
+    // QUIZ-1405. The card opens the page of the branch. The quiz on the whole
+    // branch starts there.
     await page.locator(`#branch-${branchId} a.branch__link`).click();
-    await page.locator('.featured__chapter').click();
     const start = page.locator('.lesson-list-branch-quiz');
     await expect(start).toBeVisible();
     await start.click();

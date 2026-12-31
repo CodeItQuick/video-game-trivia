@@ -82,7 +82,7 @@
 
     <div v-else class="track-body">
       <!-- QUIZ-1397. Each shelf says what its subjects are for. The track is still
-           a graph, and the panel above states the real edges (QUIZ-146). -->
+           a graph, and the panel above states the edges of its own subject (QUIZ-146). -->
       <section v-for="shelf in shelves" :key="shelf.title" class="shelf">
         <h2 class="shelf__title">{{ shelf.title }}</h2>
         <ul class="shelf__subjects">
@@ -90,9 +90,8 @@
             v-for="branch in shelf.branches"
             :key="branch.id"
             :branch="branch"
+            :track-id="properties.trackId"
             :is-next-step="branch.id === nextStepId"
-            :is-open="branch.id === openId"
-            @open="openSubject(branch.id)"
           />
         </ul>
       </section>
@@ -302,31 +301,13 @@ const nextStepId = computed<string | undefined>(() => {
 });
 
 /**
-QUIZ-1398. The subject that the player opened from its card, if any.
-*/
-const openId = ref<string>();
-
-/**
-QUIZ-1396. The subject that the panel shows: the open one, then the next step. A
-new player, and one who finished every subject, has no next step, so they see the
-first one with a quiz.
+QUIZ-1396. The subject that the panel shows: the next step. A new player, and one
+who finished every subject, has no next step, so they see the first one with a quiz.
 */
 const featured = computed(() => {
   const branches = track.value?.branches ?? [];
-  const withId = (id?: string) => branches.find(branch => branch.id === id);
-  return withId(openId.value) ?? withId(nextStepId.value) ?? branches.find(branch => branch.built);
+  return branches.find(branch => branch.id === nextStepId.value) ?? branches.find(branch => branch.built);
 });
-
-/**
-QUIZ-1398. Shows a subject in the panel, and takes the player there. jsdom has no
-scrollIntoView.
-*/
-const openSubject = async (id: string) => {
-  openId.value = id;
-  await nextTick();
-  document.querySelector('#featured')?.scrollIntoView?.();
-  document.querySelector<HTMLElement>('#featured-heading')?.focus({ preventScroll: true });
-};
 
 const shelves = computed(() => (track.value ? shelvesOf(track.value.id, track.value.branches) : []));
 

@@ -81,7 +81,7 @@ enableAutoUnmount(afterEach);
 afterEach(() => vi.unstubAllGlobals());
 
 /**
-QUIZ-1397, QUIZ-1398. Each card is one link, which opens its subject in the panel.
+QUIZ-1397, QUIZ-1405. Each card is one link, which opens the page of its subject.
 The panel has its own spec.
 */
 const lessonEntry = (id: string, isCompleted: boolean) => ({ id, title: `Lesson ${id}`, completed: isCompleted });
@@ -494,12 +494,23 @@ describe('RoleTrack and its open subject', () => {
   });
 });
 
-// QUIZ-1398.
-describe('RoleTrack when a player opens a subject from its card', () => {
-  const PROMPTING = branch('prompting', 'Prompting', 'prompting');
-  const VIBE_CODING = branch('vibe-coding', 'Vibe Coding', 'vibe-coding');
+// QUIZ-1405. A plain link, so a new tab works too.
+describe('RoleTrack subject cards', () => {
+  it('links each card to the page of its own subject, on its own track', async () => {
+    mockFetchJson({ ...TRACK, branches: [branch('prompting', 'Prompting', 'prompting'), branch('vibe-coding', 'Vibe Coding', 'vibe-coding')] });
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST, trackId: 'ai-assisted-developer' } });
+    await flushPromises();
 
-  // jsdom has no scrollIntoView, so this block adds one. The focus needs a page.
+    const addresses = wrapper.findAll('.branch__link').map(link => link.attributes('href'));
+    expect(addresses).toEqual([
+      '?lessons=prompting&track=ai-assisted-developer',
+      '?lessons=vibe_coding&track=ai-assisted-developer',
+    ]);
+  });
+});
+
+describe('RoleTrack when an action fails', () => {
+  // jsdom has no scrollIntoView, so this block adds one.
   const scrollIntoView = vi.fn();
   beforeEach(() => {
     scrollIntoView.mockClear();
@@ -509,51 +520,10 @@ describe('RoleTrack when a player opens a subject from its card', () => {
     delete (Element.prototype as Partial<Element>).scrollIntoView;
   });
 
-  const mountOnPage = async () => {
-    mockFetchJson({ ...TRACK, branches: [PROMPTING, VIBE_CODING] });
-    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST }, attachTo: document.body });
-    await flushPromises();
-    return wrapper;
-  };
-
-  const openVibeCoding = async () => {
-    const wrapper = await mountOnPage();
-    await wrapper.get('#branch-vibe-coding .branch__link').trigger('click');
-    await flushPromises();
-    return wrapper;
-  };
-
-  it('marks no card before the first click', async () => {
-    const wrapper = await mountOnPage();
-
-    const name = textAt(wrapper, '#featured h2');
-    const openCards = wrapper.findAll('[aria-current]');
-    expect(name).toBe('Prompting');
-    expect(openCards).toHaveLength(0);
-  });
-
-  it('shows the subject in the panel, and marks its card alone', async () => {
-    const wrapper = await openVibeCoding();
-
-    const name = textAt(wrapper, '#featured h2');
-    const openCards = textsAt(wrapper, '[aria-current="true"] h3');
-    expect(name).toBe('Vibe Coding');
-    expect(openCards).toEqual(['Vibe Coding']);
-  });
-
-  it('scrolls to the panel, and moves the focus to its heading', async () => {
-    await openVibeCoding();
-
-    const scrolledTo = scrollIntoView.mock.contexts.map(element => (element as Element).id);
-    const focusedElement = document.activeElement;
-    const focusedId = focusedElement?.id;
-    expect(scrolledTo).toEqual(['featured']);
-    expect(focusedId).toBe('featured-heading');
-  });
-
   // The billing buttons sit far below the banner that says why one failed.
   it('scrolls to the reason that a quiz did not start', async () => {
-    const wrapper = await mountOnPage();
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
     mockFetchByPath({ '/api/': {} }, TRACK);
     await wrapper.get('#start-role-test').trigger('click');
     await flushPromises();

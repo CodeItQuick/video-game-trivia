@@ -59,7 +59,6 @@ test('a failing API shows an error and offers a retry, not a blank screen', asyn
 
     // QUIZ-888. The branch quiz starts on the branch's lessons.
     await page.locator(`#branch-${tiered.branchId} a.branch__link`).click();
-    await page.locator('.featured__chapter').click();
     await page.locator('.lesson-list-branch-quiz').click();
 
     const alert = page.getByRole('alert');
