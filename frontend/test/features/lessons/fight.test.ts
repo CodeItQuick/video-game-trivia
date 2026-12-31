@@ -1,15 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { endWords, isOver, isWon, resultHeading, startFight, strike, type Fight } from '../../../src/features/lessons/boss/fight';
-
-type Hit = [answer: 'right' | 'wrong', force: number];
-
-const fightOf = (questionCount: number, hits: Hit[]): Fight => {
-  let fight = startFight(questionCount);
-  for (const [answer, force] of hits) {
-    fight = strike(fight, { pick: 0, force, isRight: answer === 'right' });
-  }
-  return fight;
-};
+import { endWords, isOver, isWon, resultHeading, startFight, strike } from '../../../src/features/lessons/boss/fight';
+import { fightOf, type Hit } from '../../support/fights';
 
 describe('the start of a fight', () => {
   it.each([

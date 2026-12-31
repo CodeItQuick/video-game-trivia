@@ -16,7 +16,7 @@ const LESSON = {
   branchId: 'llm-fundamentals',
   branchLabel: 'How LLMs Work',
 } as unknown as LessonView;
-const BOSS = { belief: 'Low means smarter.', leaving: 'Low means steadier.' };
+const BOSS = { belief: 'Low means smarter.', leaving: 'Low means steadier.', excuses: ['Everybody does it.', 'It felt smarter.', 'A senior told me.'] };
 
 const RIGHT = 1;
 const WRONG = 0;
@@ -47,6 +47,7 @@ const lose = async (wrapper: FightWrapper) => {
 
 const disabledForces = (wrapper: FightWrapper) => wrapper.findAll('.fight-force[disabled]').map(button => button.text());
 const goneCells = (wrapper: FightWrapper, life: string) => wrapper.findAll(`${life} .fight-life__cell`).map(cell => cell.classes('fight-life__cell--gone'));
+const barsThatFall = (wrapper: FightWrapper) => wrapper.findAll('.fight-boss__bar').map(bar => bar.classes('fight-boss__bar--falls'));
 const focusedText = async () => {
   await flushPromises();
   return document.activeElement!.textContent;
@@ -123,6 +124,60 @@ describe('BeliefFight', () => {
 
     expect(goneCells(wrapper, '.fight__belief')).toEqual([false, false, false, false, false, true]);
     expect(goneCells(wrapper, '.fight__you')).toEqual([true, true, false, false, false]);
+  });
+
+  // QUIZ-1429.
+  it('drops a bar of the boss for each point that it loses', async () => {
+    const wrapper = mountFight();
+
+    await hit(wrapper, RIGHT, ALL_IN);
+    expect(barsThatFall(wrapper)).toEqual([true, true, true, false, false, false]);
+    expect(textAt(wrapper, '.fight__bubble')).toBe('“Everybody does it.”');
+    expect(textAt(wrapper, '.fight__blow')).toBe('−3');
+    await press(wrapper, '.fight-next');
+
+    // They are gone, and don't fall a second time.
+    expect(barsThatFall(wrapper)).toEqual([false, false, false, false, false, false]);
+    expect(wrapper.findAll('.fight-boss__bar--gone')).toHaveLength(3);
+  });
+
+  it('shows the boss flat on the floor after a win, and says nothing for it', async () => {
+    const wrapper = mountFight();
+
+    await win(wrapper);
+
+    expect(wrapper.get('[role="img"]').attributes('aria-label')).toBe('The boss, built from the cover of How LLMs Work. It’s flat on the floor.');
+    expect(wrapper.find('.fight__bubble').exists()).toBe(false);
+    expect(wrapper.findAll('.fight-boss__bar--gone')).toHaveLength(6);
+  });
+
+  it('stands still after the player left the step, until the next hit', async () => {
+    const wrapper = mountFight();
+    await hit(wrapper, RIGHT, POKE);
+    expect(wrapper.classes()).not.toContain('fight--settled');
+
+    await wrapper.setProps({ isShown: false });
+    await wrapper.setProps({ isShown: true });
+    expect(wrapper.classes()).toContain('fight--settled');
+    await press(wrapper, '.fight-next');
+    expect(wrapper.classes()).toContain('fight--settled');
+    await hit(wrapper, WRONG, POKE);
+
+    expect(wrapper.classes()).not.toContain('fight--settled');
+  });
+
+  it('has the boss look at the answer under the pointer, then at the picked one', async () => {
+    const wrapper = mountFight();
+    const options = wrapper.findAll('.fight-option');
+    const eyes = () => wrapper.get('[role="img"]').attributes('style');
+    await wrapper.findAll('.fight-option__radio')[0]!.setValue();
+    expect(eyes()).toBe('--look-x: 9px; --look-y: -6px;');
+
+    await options[3]!.trigger('pointerenter');
+    expect(eyes()).toBe('--look-x: 9px; --look-y: 9px;');
+    await options[3]!.trigger('pointerleave');
+
+    expect(eyes()).toBe('--look-x: 9px; --look-y: -6px;');
   });
 
   it('ends a fight that is won with what the player leaves with', async () => {

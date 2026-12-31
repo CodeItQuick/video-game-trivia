@@ -129,3 +129,12 @@ describe('the shipped game lessons with a close', () => {
         expect(bossReadyIds).toEqual([]);
     });
 });
+
+// QUIZ-1429.
+describe('the excuses of the shipped bosses', () => {
+    const withBoss = allLessons.filter(shipped => shipped.boss);
+    it.each(withBoss.map(shipped => [shipped.id, shipped] as const))('are one for each question of %s', (_id, shipped) => {
+        const questions = bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!);
+        expect(shipped.boss!.excuses).toHaveLength(questions.length);
+    });
+});

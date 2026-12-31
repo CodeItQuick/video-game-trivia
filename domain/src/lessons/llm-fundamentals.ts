@@ -44,7 +44,11 @@ export const whatTemperatureChanges: PlayedLesson = {
         walkedIn: 'Low means smarter.',
         leaving: 'Low means steadier. Use it where one odd pick breaks things.',
     },
-    boss: { belief: 'Low means smarter.', leaving: 'Low means steadier. Use it where one odd pick breaks things.' },
+    boss: {
+        belief: 'Low means smarter.',
+        leaving: 'Low means steadier. Use it where one odd pick breaks things.',
+        excuses: ['Everybody sets it to 0.', 'It felt smarter to me.', 'A senior told me once.'],
+    },
     prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41'],
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };

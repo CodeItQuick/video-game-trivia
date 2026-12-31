@@ -1118,7 +1118,7 @@ describe('a lesson that the player plays', () => {
 describe('a lesson with a boss', () => {
   const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
   const BOSS_LESSON = { ...PLAYED_LESSON, close: undefined, questions: [question] };
-  const boss = { belief: 'More is better.', leaving: 'Fewer is clearer.' };
+  const boss = { belief: 'More is better.', leaving: 'Fewer is clearer.', excuses: ['It worked once.'] };
 
   it('shows the fight in the panel, with no step buttons', async () => {
     mockFetchJson({ ...BOSS_LESSON, boss });

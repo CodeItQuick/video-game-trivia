@@ -3,7 +3,7 @@
 QUIZ-1428. One round: a question with four answers, and three hits that say how sure the
 player is. The hits wait for an answer.
 */
-import { ref, useId } from 'vue';
+import { computed, ref, useId, watch } from 'vue';
 import AppButton from '../../../components/AppButton.vue';
 import QuestionSetup from '../../../components/QuestionSetup.vue';
 import type { BossQuestion } from '../lesson-types';
@@ -11,10 +11,17 @@ import { FORCES } from './fight';
 import ForceMarks from './ForceMarks.vue';
 
 const { question } = defineProps<{ question: BossQuestion }>();
-const emit = defineEmits<{ strike: [pick: number, force: number]; back: []; leave: [] }>();
+const emit = defineEmits<{ strike: [pick: number, force: number]; back: []; leave: []; look: [option: number | undefined] }>();
 
 const headingId = useId();
 const picked = ref<number>();
+// QUIZ-1429. The boss looks at the answer under the pointer, or the one with the focus, or the picked one.
+const pointedAt = ref<number>();
+const focusedOn = ref<number>();
+const lookedAt = computed(() => pointedAt.value ?? focusedOn.value ?? picked.value);
+watch(lookedAt, option => {
+  emit('look', option);
+});
 const strikeWith = (force: number) => {
   if (picked.value === undefined) {return;}
   emit('strike', picked.value, force);
@@ -26,8 +33,16 @@ const strikeWith = (force: number) => {
     <QuestionSetup v-if="question.setup" :setup="question.setup" class="fight-question__setup" />
     <h1 :id="headingId" tabindex="-1" class="fight-question__heading">{{ question.question }}</h1>
     <fieldset class="fight-question__options" :aria-labelledby="headingId">
-      <label v-for="(option, index) in question.options" :key="option" class="fight-option">
-        <input v-model="picked" type="radio" :name="`answer-${headingId}`" :value="index" class="fight-option__radio" />
+      <label v-for="(option, index) in question.options" :key="option" class="fight-option" @pointerenter="pointedAt = index" @pointerleave="pointedAt = undefined">
+        <input
+          v-model="picked"
+          type="radio"
+          :name="`answer-${headingId}`"
+          :value="index"
+          class="fight-option__radio"
+          @focus="focusedOn = index"
+          @blur="focusedOn = undefined"
+        />
         {{ option }}
       </label>
     </fieldset>

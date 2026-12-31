@@ -1,12 +1,14 @@
 <script setup lang="ts">
 /**
-QUIZ-1428. The boss fight of a lesson with a `boss`: the belief against the player. The rules
+QUIZ-1428, QUIZ-1429. The boss fight of a lesson with a `boss`: the belief against the player. The rules
 are in fight.ts, and the look in docs/design/lessons.md. `leave` opens the sources.
+`isShown` says that its step is the open one.
 */
-import { computed, nextTick, ref, useTemplateRef } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Boss, BossQuestion, LessonView } from '../lesson-types';
 import LessonHead from '../play/LessonHead.vue';
 import LessonPanel from '../play/LessonPanel.vue';
+import { lineOf, moodOf, type FightScreen } from './boss-mood';
 import BossPicture from './BossPicture.vue';
 import { bossShapeFor } from './bosses';
 import { isOver, settle, startFight, strike } from './fight';
@@ -15,11 +17,16 @@ import FightQuestion from './FightQuestion.vue';
 import FightResult from './FightResult.vue';
 import LifeBar from './LifeBar.vue';
 
-const { lesson, boss, questions } = defineProps<{ lesson: LessonView; boss: Boss; questions: BossQuestion[] }>();
+const { lesson, boss, questions, isShown = true } = defineProps<{
+  lesson: LessonView;
+  boss: Boss;
+  questions: BossQuestion[];
+  isShown?: boolean;
+}>();
 const emit = defineEmits<{ back: []; leave: []; finished: [] }>();
 
 const fight = ref(startFight(questions.length));
-const screen = ref<'question' | 'result' | 'end'>('question');
+const screen = ref<FightScreen>('question');
 // One live region from the first render, so a screen reader hears every result.
 const said = ref('');
 
@@ -27,6 +34,32 @@ const roundIndex = computed(() => (screen.value === 'question' ? fight.value.rou
 const question = computed(() => questions[roundIndex.value]!);
 const shape = computed(() => bossShapeFor(lesson.id));
 const subject = computed(() => lesson.branchLabel ?? 'its subject');
+
+const mood = computed(() => moodOf(fight.value, screen.value));
+const line = computed(() => lineOf(fight.value, screen.value, boss));
+const isRising = computed(() => screen.value === 'question' && fight.value.rounds.length === 0);
+const bubble = computed(() => {
+  const isHit = screen.value === 'result';
+  const wait = isRising.value ? 550 : 0;
+  return {
+    // A new key, so each new line pops.
+    key: `${screen.value}-${roundIndex.value}`,
+    isLoud: line.value === boss.belief,
+    motion: { '--say-delay': `${isHit ? 450 : wait}ms` },
+  };
+});
+const beliefLost = computed(() => fight.value.belief.before - fight.value.belief.left);
+
+const lookedAt = ref<number>();
+const look = computed(() => (lookedAt.value === undefined ? undefined : lookedAt.value / Math.max(1, question.value.options.length - 1)));
+
+// The page hides a step and shows it again, and a browser then plays every animation over. So a
+// fight that the player left shows its end state until the next hit in it.
+const isSettled = ref(false);
+watch(() => isShown, shown => {
+  if (shown) {return;}
+  isSettled.value = true;
+});
 
 // Each move takes away the control it came from, so the focus goes to what replaced it. A
 // phone shows the boss first, so the focus does not scroll the page.
@@ -41,6 +74,7 @@ const showTop = async (selector: string) => {
 const onStrike = (pick: number, force: number) => {
   const { answer, options } = question.value;
   const isRight = pick === answer;
+  isSettled.value = false;
   fight.value = strike(fight.value, { pick, force, isRight });
   screen.value = 'result';
   const { belief, you } = fight.value;
@@ -49,6 +83,7 @@ const onStrike = (pick: number, force: number) => {
 };
 const goOn = () => {
   fight.value = settle(fight.value);
+  lookedAt.value = undefined;
   said.value = '';
   const isEnd = isOver(fight.value);
   screen.value = isEnd ? 'end' : 'question';
@@ -56,6 +91,7 @@ const goOn = () => {
   if (isEnd) {emit('finished');}
 };
 const fightAgain = () => {
+  isSettled.value = false;
   fight.value = startFight(questions.length);
   screen.value = 'question';
   said.value = '';
@@ -64,23 +100,24 @@ const fightAgain = () => {
 </script>
 
 <template>
-  <LessonPanel :lesson="lesson" class="fight" :class="{ 'lesson-panel--split': screen !== 'end' }">
+  <LessonPanel :lesson="lesson" class="fight" :class="{ 'lesson-panel--split': screen !== 'end', 'fight--settled': isSettled }">
     <p class="sr-only" role="status">{{ said }}</p>
     <div ref="arena" class="fight__screen">
-      <FightEnd v-if="screen === 'end'" :lesson="lesson" :boss="boss" :fight="fight" @again="fightAgain" @leave="emit('leave')" />
+      <FightEnd v-if="screen === 'end'" :lesson="lesson" :boss="boss" :fight="fight" :shape="shape" :subject="subject" @again="fightAgain" @leave="emit('leave')" />
       <template v-else>
         <div class="lesson-panel__side fight__arena">
           <LessonHead :lesson="lesson" />
           <LifeBar name="The belief" :life="fight.belief" class="fight__belief" />
           <div class="fight__stage">
-            <p class="fight__bubble fight__bubble--loud">“{{ boss.belief }}”</p>
-            <BossPicture :shape="shape" :subject="subject" class="fight__picture" />
+            <p :key="bubble.key" class="fight__bubble" :class="{ 'fight__bubble--loud': bubble.isLoud }" :style="bubble.motion">“{{ line }}”</p>
+            <BossPicture :shape="shape" :subject="subject" :life="fight.belief" :mood="mood" :screen="screen" :is-rising="isRising" :look="look" />
           </div>
+          <span v-if="beliefLost > 0" class="fight__blow" aria-hidden="true">−{{ beliefLost }}</span>
         </div>
         <div class="lesson-panel__paper fight__yours">
           <p class="fight__round">Round <strong class="fight__number">{{ roundIndex + 1 }}</strong> of {{ questions.length }}</p>
           <LifeBar name="You" :life="fight.you" is-yours class="fight__you" />
-          <FightQuestion v-if="screen === 'question'" :key="roundIndex" :question="question" @strike="onStrike" @back="emit('back')" @leave="emit('leave')" />
+          <FightQuestion v-if="screen === 'question'" :key="roundIndex" :question="question" @strike="onStrike" @look="lookedAt = $event" @back="emit('back')" @leave="emit('leave')" />
           <FightResult v-else :fight="fight" :question="question" @next="goOn" />
         </div>
       </template>
@@ -132,6 +169,33 @@ const fightAgain = () => {
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  animation: pop 350ms var(--ease-out) var(--say-delay) backwards;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.8) translateY(12px); }
+}
+
+/* What the belief just lost. It flies off, so its end state is gone. */
+.fight__blow {
+  position: absolute;
+  top: 45%;
+  right: 40px;
+  color: var(--cover-highlight);
+  font-size: 5.625rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  opacity: 0;
+  pointer-events: none;
+  animation: blow 1.1s var(--ease-out);
+}
+
+@keyframes blow {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1.12) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  100% { opacity: 0; transform: translateY(-40px) rotate(-6deg); }
 }
 
 /* The tail points at the boss, which stands at the right on a phone and below on a wide screen. */
@@ -206,6 +270,12 @@ const fightAgain = () => {
     border-color: var(--color-bg) transparent transparent;
   }
 
+  .fight__blow {
+    top: 42%;
+    right: 36px;
+    font-size: 8.125rem;
+  }
+
   /* The round stands where the two sides meet. */
   .fight__round {
     top: 72px;
@@ -230,6 +300,19 @@ const fightAgain = () => {
   .fight__you {
     margin-top: 48px;
     padding-left: 44px;
+  }
+}
+
+/* The rule of each class in the fight is its end state, so with no animation it is there at once. */
+.fight--settled :deep(*) {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fight :deep(*) {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>

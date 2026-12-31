@@ -112,7 +112,7 @@ describe('lessonProblems', () => {
     });
 
     // QUIZ-1428.
-    const boss = { belief: 'Low means smarter.', leaving: 'Low means steadier.' };
+    const boss = { belief: 'Low means smarter.', leaving: 'Low means steadier.', excuses: ['It felt smarter.'] };
     it('accepts a boss that says what decide says', () => {
         const problems = lessonProblems([{ ...played, boss }], citations);
         expect(problems).toEqual([]);

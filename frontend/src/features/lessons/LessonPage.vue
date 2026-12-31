@@ -403,6 +403,7 @@ onUnmounted(() => {
         :lesson="lesson"
         :boss="beliefFight.boss"
         :questions="beliefFight.questions"
+        :is-shown="isVisible('close')"
         @back="openPreviousStep"
         @leave="openNextStep"
         @finished="finishedByStep.close = true"

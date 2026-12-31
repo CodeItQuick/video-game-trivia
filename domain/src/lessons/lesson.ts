@@ -120,8 +120,9 @@ export type StepKey = 'bet' | 'play' | 'decide' | 'idea' | 'game' | 'show' | 'ga
 
 /**
 The belief as the boss of the last game, and what the player leaves with once it's gone. QUIZ-1428.
+`excuses` is what it says after each right answer, in order. They are things people say, and never facts. QUIZ-1429.
 */
-export type Boss = { belief: string; leaving: string };
+export type Boss = { belief: string; leaving: string; excuses: string[] };
 
 type LessonBase = {
     id: string;

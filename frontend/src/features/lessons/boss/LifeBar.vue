@@ -11,7 +11,7 @@ const { name, life, isYours = false } = defineProps<{ name: string; life: Life; 
 const cells = computed(() => {
   const list = Array.from({ length: life.full }, (_, place) => {
     const point = isYours ? life.full - 1 - place : place;
-    return { point, isGone: point >= life.left };
+    return { point, isGone: point >= life.left, isJustGone: point >= life.left && point < life.before };
   });
   return list;
 });
@@ -24,7 +24,7 @@ const cells = computed(() => {
       <span>{{ life.left }} of {{ life.full }}</span>
     </p>
     <div class="fight-life__cells" aria-hidden="true">
-      <span v-for="cell in cells" :key="cell.point" class="fight-life__cell" :class="{ 'fight-life__cell--gone': cell.isGone }" />
+      <span v-for="cell in cells" :key="cell.point" class="fight-life__cell" :class="{ 'fight-life__cell--gone': cell.isGone, 'fight-life__cell--now': cell.isJustGone }" />
     </div>
   </div>
 </template>
@@ -64,6 +64,22 @@ const cells = computed(() => {
 .fight-life__cell--gone {
   background-color: transparent;
   box-shadow: inset 0 0 0 2px var(--cell-edge);
+}
+
+.fight-life__cell--now {
+  animation: drain 500ms var(--ease-out) 250ms backwards;
+}
+
+.fight-life--yours .fight-life__cell--now {
+  animation: ouch 600ms var(--ease-out) 350ms backwards;
+}
+
+@keyframes drain {
+  from { background-color: white; box-shadow: none; }
+}
+
+@keyframes ouch {
+  from { background-color: var(--color-incorrect); box-shadow: none; }
 }
 
 /* High contrast mode drops the color of a cell. */

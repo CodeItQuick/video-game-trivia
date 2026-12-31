@@ -106,7 +106,8 @@ export type Decide = {
 };
 
 // The belief as the boss of the last game, and what the player leaves with once it's gone. QUIZ-1428.
-export type Boss = { belief: string; leaving: string };
+// `excuses` is what it says after each right answer, in order. QUIZ-1429.
+export type Boss = { belief: string; leaving: string; excuses: string[] };
 
 export type StepKey = 'bet' | 'play' | 'decide' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
