@@ -50,7 +50,16 @@ With any of these, you can stop after a few lessons. The old ones keep working b
 
 ## What the first seven cost
 
-This section is filled in when the stories of E109 are built.
+Ten sessions ran side by side on 2026-12-31, and each took less than half an hour. The time after that went
+into putting the branches together and looking at every screen, which one session did alone.
+
+- **The toy is most of the work.** Each one has 390 to 680 lines of its own, plus 160 to 450 lines of tests.
+  No toy can take other words or numbers yet, so the second lesson with a toy pays once to open it up.
+- **The words are small.** A lesson is about 40 lines of data, against 100 to 180 for an old one.
+- **Fixes came from looking, not from the tests.** Two runs of the temperature toy could say "blue" equally often,
+  right above a verdict that said otherwise. On a phone, a screen could open with its title under the header.
+- **The questions can miss the lesson.** Two of the three questions of "Did it save you time?" are about outside
+  experts, whom the lesson never mentions (QUIZ-1423). Read the three questions before you choose a belief.
 
 ## Your choice
 
