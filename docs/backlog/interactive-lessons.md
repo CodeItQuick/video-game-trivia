@@ -1155,6 +1155,25 @@ objectives, each with a misconception.
 
 ---
 
+### QUIZ-1422 · Bring the check of design values back to green
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** building QUIZ-1407 on 2026-12-31. `npm run check:tokens` fails on `main`, with 177
+`arbitrarySizes` against a baseline of 176. The extra one is `align-[-1px]` on the status ring in
+`frontend/src/features/lessons/LessonList.vue`, from `d4414b42` on 2026-12-21.
+
+**Value alone:** the check says something again. Until then each story that touches the frontend ends with a
+red check and has to show by hand that it added nothing.
+
+**Work.** Move the ring's `-1px` into the `<style>` block of `LessonList.vue`, next to `.lesson-row`. Don't
+raise the baseline.
+
+**Acceptance Criteria:**
+- `npm run check:tokens` passes with the baseline at 176
+- The ring sits where it did beside "Not completed"
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1174,3 +1193,4 @@ objectives, each with a misconception.
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | No |
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
 | QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
+| QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
