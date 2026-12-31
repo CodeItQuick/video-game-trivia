@@ -2188,13 +2188,13 @@ export const nearMissesHurtMost: Lesson = {
         },
         options: [
             {
-                text: 'Send 20. The right page will be in there.',
-                reply: 'It was in there already. Now the refund pages from two and three years ago are in there too, and it quotes those.',
-            },
-            {
                 text: 'Take the old refund pages out of the search.',
                 reply: 'Done. It says 14 days now, and the search still sends 10 pages.',
                 right: true,
+            },
+            {
+                text: 'Send 20. The right page will be in there.',
+                reply: 'It was in there already. Now the refund pages from two and three years ago are in there too, and it quotes those.',
             },
             {
                 text: 'Drop Careers and Store hours. They\'re useless.',
