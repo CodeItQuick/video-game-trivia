@@ -61,6 +61,9 @@ describe('subjectStatus', () => {
   it.each([
     ['a subject with no quiz', { ...PROMPTING, ...unbuiltBranchStanding }, 'No bank yet'],
     ['a subject with no lessons', { ...PROMPTING, lessonCount: 0 }, 'Quizzes only for now'],
+    ['a subject with no lessons and its quiz taken', { ...PROMPTING, lessonCount: 0, branchQuiz: summaryOf([attemptAt(4)]) }, 'Quiz taken'],
+    ['a subject with no lessons and one topic quiz taken', { ...PROMPTING, lessonCount: 0, topics: [{ title: 'T', lessonCount: 0, lessonsCompleted: 0, taken: true }] }, 'Quiz taken'],
+    ['a complete subject with no lessons', { ...PROMPTING, lessonCount: 0, progress: { complete: true } }, 'Complete'],
     ['a complete subject', { ...PROMPTING, lessonCount: 29, lessonsCompleted: 29, progress: { complete: true } }, 'Complete, 29 lessons'],
     ['a started subject', { ...PROMPTING, lessonsCompleted: 8 }, '8 of 35 lessons'],
     ['a subject with every lesson read and a quiz to take', { ...PROMPTING, lessonCount: 29, lessonsCompleted: 29 }, '29 of 29 lessons'],

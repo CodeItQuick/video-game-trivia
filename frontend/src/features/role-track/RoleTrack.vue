@@ -20,9 +20,9 @@
       </div>
     </header>
 
-    <!-- A sitting that would not start. The track itself loaded, so the banner
-         sits above it, beside the buttons that start one. -->
-    <div v-if="error && !loading && track" class="error-banner" role="alert">
+    <!-- A quiz or a billing page that would not open. The buttons that open one are
+         far apart, so the page scrolls to the banner. -->
+    <div v-if="error && !loading && track" ref="banner" class="error-banner track-error" role="alert">
       <span>{{ error }}</span>
       <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
     </div>
@@ -130,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import AppButton from '../../components/AppButton.vue';
@@ -240,6 +240,13 @@ const load = async () => {
 };
 
 onMounted(load);
+
+const banner = ref<HTMLElement>();
+watch(error, async message => {
+  await nextTick();
+  // "nearest" moves nothing when the player already sees it.
+  if (message) {banner.value?.scrollIntoView?.({ block: 'nearest' });}
+});
 
 // QUIZ-671. A track names itself in the tab, so two open tracks differ there,
 // and every other screen gets the plain title back.
@@ -415,14 +422,18 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 </script>
 
 <style scoped>
-/* QUIZ-1395. The shell around the page already gives 16 px at each side, so 8 px
-   more makes the 24 px of the design. */
+/* QUIZ-1395. 1208 px less the 24 px that the shell gives at each side. */
 .track-page {
   max-width: 1160px;
   min-height: 100vh;
   margin: 0 auto;
   padding-bottom: 64px;
   background-color: var(--color-bg);
+}
+
+/* The sticky header does not cover it. */
+.track-error {
+  scroll-margin-top: 192px;
 }
 
 /* ── Header ── */

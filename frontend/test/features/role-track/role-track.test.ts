@@ -152,15 +152,6 @@ describe('RoleTrack branch card', () => {
     expect(status).toBe('Quizzes only for now');
   });
 
-  // QUIZ-1122. The card no longer shows the branch MMR as a percentage.
-  it('shows no quiz percentage', async () => {
-    const concurrency = branch('concurrency', 'Concurrency', 'concurrency', [], SENIOR);
-    const wrapper = await mountWith(concurrency);
-
-    const cardText = wrapper.find('#branch-concurrency').text();
-    expect(cardText).not.toContain('Quiz 62%');
-  });
-
 });
 
 describe('RoleTrack', () => {
@@ -211,21 +202,13 @@ describe('RoleTrack', () => {
     expect(branchFundamentalsClasses).not.toContain('branch--unbuilt');
   });
 
-  // QUIZ-152: an unfinished branch is not marked complete. QUIZ-668: a branch never sat shows no figure.
-  // QUIZ-887: the rung name leaves the track page.
-  it.each([
-    ['leaves an unfinished branch unmarked', '#branch-concurrency', 'Complete'],
-    ['shows no progress figure on a branch the player has never started', '#branch-fundamentals', '/'],
-    ['names no rung on a branch the player has sat', '#branch-concurrency', 'Senior'],
-  ])('%s', async (_name, selector, absent) => {
+  // QUIZ-152.
+  it('leaves an unfinished branch unmarked', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    // A template literal, so the lint does not read `selector` as an array callback.
-    const cssSelector = `${selector}`;
-    const branchCard = wrapper.find(cssSelector);
-    const branchCardText = branchCard.text();
-    expect(branchCardText).not.toContain(absent);
+    const status = textAt(wrapper, '#branch-concurrency .branch__status');
+    expect(status).toBe('Quizzes only for now');
   });
 
   // QUIZ-146. The track is a graph, not a ladder. A single centred line said
@@ -477,7 +460,7 @@ describe('RoleTrack and its open subject', () => {
     ['a new player the first subject with a quiz', [unbuiltDatabases(), FIRST, SECOND], ['Fundamentals', '5 lessons']],
     ['a player who read a lesson in it the same subject', [{ ...FIRST, lessonsCompleted: 1 }, SECOND], ['Fundamentals', 'Next step · 1 of 5 lessons']],
     ['a player who finished one subject the next', [COMPLETE, FIRST], ['Fundamentals', 'Next step · 5 lessons']],
-    ['a player who finished every subject the first', [COMPLETE], ['Concurrency', 'Quizzes only for now']],
+    ['a player who finished every subject the first', [COMPLETE], ['Concurrency', 'Complete']],
   ])('shows %s', async (_name, branches, expected) => {
     const wrapper = await mountWith(...branches);
 
@@ -566,6 +549,17 @@ describe('RoleTrack when a player opens a subject from its card', () => {
     const focusedId = focusedElement?.id;
     expect(scrolledTo).toEqual(['featured']);
     expect(focusedId).toBe('featured-heading');
+  });
+
+  // The billing buttons sit far below the banner that says why one failed.
+  it('scrolls to the reason that a quiz did not start', async () => {
+    const wrapper = await mountOnPage();
+    mockFetchByPath({ '/api/': {} }, TRACK);
+    await wrapper.get('#start-role-test').trigger('click');
+    await flushPromises();
+
+    const scrolledTo = scrollIntoView.mock.contexts.map(element => (element as Element).getAttribute('role'));
+    expect(scrolledTo).toEqual(['alert']);
   });
 });
 

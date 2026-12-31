@@ -132,6 +132,8 @@ A computer shows four cards in a row, and a phone shows two.
 | When | Status |
 |---|---|
 | The subject has no quiz (`built` is false) | `No bank yet` |
+| It has no lessons, and is complete | `Complete` |
+| It has no lessons, and a quiz in it is taken | `Quiz taken` |
 | It has no lessons | `Quizzes only for now` |
 | It is complete (`progress.complete`) | `Complete, 29 lessons` |
 | At least one lesson is read | `8 of 35 lessons` |

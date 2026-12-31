@@ -208,13 +208,20 @@ a branch whose lessons are all complete.
 export const firstUnpassedTopic = (branch: ProgressBranch): ProgressTopic | undefined =>
   (branch.topics ?? []).find(topic => topic.passed !== true);
 
+// A subject with no lessons still says when it is started and when it is complete.
+const quizOnlyStatus = (branch: ProgressBranch): string => {
+  if (branch.progress?.complete) {return 'Complete';}
+  const hasQuiz = Boolean(branch.branchQuiz) || (branch.topics ?? []).some(topic => topic.taken);
+  return hasQuiz ? 'Quiz taken' : 'Quizzes only for now';
+};
+
 /**
 QUIZ-1396. The state of a subject in words. The rules are the first table under
 "The words of a status" in docs/design/catalogue.md, and the first that fits wins.
 */
 export const subjectStatus = (branch: ProgressBranch & { built: boolean }): string => {
   if (!branch.built) {return 'No bank yet';}
-  if (branch.lessonCount === 0) {return 'Quizzes only for now';}
+  if (branch.lessonCount === 0) {return quizOnlyStatus(branch);}
   const lessons = countOf(branch.lessonCount, 'lesson');
   if (branch.progress?.complete) {return `Complete, ${lessons}`;}
   return branch.lessonsCompleted > 0 ? `${branch.lessonsCompleted} of ${lessons}` : lessons;

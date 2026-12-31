@@ -140,8 +140,9 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-bottom: 32px;
-  /* The sticky header does not cover the panel when a card opens it. */
-  scroll-margin-top: 96px;
+  /* The sticky header does not cover the panel when a card opens it. On a phone
+     the header of a logged-in player takes up to four rows. */
+  scroll-margin-top: 192px;
   overflow: hidden;
   background-color: var(--color-surface);
   border-radius: var(--corner-xl);
@@ -229,6 +230,12 @@ const nextLessonHref = computed(() => withTrack(`?lesson=${branch.nextLesson?.id
   align-items: center;
   gap: 8px 22px;
   margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .featured {
+    scroll-margin-top: 96px;
+  }
 }
 
 @media (min-width: 1024px) {
