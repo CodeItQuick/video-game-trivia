@@ -123,7 +123,31 @@ describe('StopTheRunToy', () => {
 
     await wrapper.get('.stop-run__stop').trigger('pointerdown');
     await waitForSteps(1);
+    await wrapper.get('.stop-run__stop').trigger('click', { detail: 1 });
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('forgets a press that slid off the button when a key stops the run later', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 2);
+    await wrapper.get('.stop-run__stop').trigger('pointerdown');
+    await waitForSteps(3);
+
     await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('Caught it.');
+  });
+
+  it('counts from the first moment of a key that is held down', async () => {
+    const wrapper = mountToy();
+    await runTo(wrapper, 5);
+    const stop = wrapper.get('.stop-run__stop');
+    await stop.trigger('keydown', { key: ' ' });
+    await waitForSteps(1);
+
+    await stop.trigger('keydown', { key: ' ', repeat: true });
+    await stop.trigger('click');
 
     expect(textAt(wrapper, 'h1')).toBe('Caught it.');
   });

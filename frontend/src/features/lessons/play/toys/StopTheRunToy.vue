@@ -117,12 +117,17 @@ const goOn = () => {
 };
 
 // The click comes when the press ends, and the run may have moved on by then.
-const pressedAt = ref<number>();
-const press = () => {
-  pressedAt.value = step.value;
+const pressedAt = ref<{ step: number; isPointer: boolean }>();
+const press = (event: Event, isPointer: boolean) => {
+  // A key that is held down repeats. The press began with the first one.
+  const isHeldDown = event instanceof KeyboardEvent && event.repeat;
+  if (isHeldDown) {return;}
+  pressedAt.value = { step: step.value, isPointer };
 };
-const stop = () => {
-  step.value = pressedAt.value ?? step.value;
+const stop = (event: MouseEvent) => {
+  // The click of a key or a screen reader has detail 0. A press that slid off the button stopped nothing.
+  const isPointerClick = event.detail > 0;
+  if (pressedAt.value?.isPointer === isPointerClick) {step.value = pressedAt.value.step;}
   isStoppedByPlayer.value = true;
   finish();
 };
@@ -180,7 +185,7 @@ onUnmounted(() => {
 
       <div class="stop-run__actions">
         <AppButton v-if="phase === 'before'" class="stop-run__start panel-button" @click="start">Start the run</AppButton>
-        <AppButton v-if="phase === 'running'" ref="stopButton" class="stop-run__stop panel-button" @pointerdown="press" @keydown.space="press" @click="stop">Stop</AppButton>
+        <AppButton v-if="phase === 'running'" ref="stopButton" class="stop-run__stop panel-button" @pointerdown="press($event, true)" @keydown.space="press($event, false)" @keydown.enter="press($event, false)" @click="stop">Stop</AppButton>
         <AppButton v-if="phase === 'running' && isStepByStep" class="stop-run__next-step panel-button panel-button--outlined" @click="goOn">Next step</AppButton>
         <AppButton v-if="isCaught" class="stop-run__use panel-button" @click="emit('next')">Use it on a real job</AppButton>
         <AppButton v-if="end" class="stop-run__again panel-button" :class="{ 'panel-button--outlined': isCaught }" @click="runAgain">Run it again</AppButton>
