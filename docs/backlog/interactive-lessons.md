@@ -580,7 +580,7 @@ and 7 steps too late, with the literal texts. New `stop-the-run-toy.test.ts` wit
 **Shipped:** `StopTheRunToy.vue` and `stop-the-run.ts`, in the lesson now titled "When to step in".
 
 ### QUIZ-1414 · Teach the lesson skill the new recipe
-**Type:** Documentation | **Priority:** P2
+**Type:** Documentation | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1413
 **Discovered by:** planning this epic on 2026-12-31. `writing-a-lesson` asks for a first page
 that sets out a problem, a page for each finding, a `show` graphic and two or more games. An
@@ -613,6 +613,8 @@ description of the pull request, and do not commit it.
 - The user reads the lesson of the fresh agent in the pull request, and merges when its belief and
   its three calls are good enough to work from
 - Nothing in the skill asks for a page that a lesson with a bet does not have
+
+**Shipped:** `.claude/skills/writing-a-lesson/SKILL.md`. A fresh agent wrote a lesson from it, which is in the pull request.
 
 ### QUIZ-1415 · Pull the page that misleads the bot
 **Type:** Feature | **Priority:** P2
@@ -1272,7 +1274,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1411 | Show the belief on the lesson card | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1412 | Play the first lesson and decide whether to go on | E109 Lessons You Play | P1 | No |
 | QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | No |
+| QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | No |
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | No |
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | No |
