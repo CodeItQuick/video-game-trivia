@@ -2378,6 +2378,11 @@ shows the boundary from the ledger behind a badge. The boundary of
 row". The fix is an edit in `docs/research/practice/prompting.md`, which the
 lesson copy session did not own. The ticket stays open until that edit lands.
 
+**Note, 2026-12-31.** The words came back with the later lesson batches. In the built lessons, 849 sentences in 261 of the 373
+lessons talk about "the row", such as "The row counts the models but does not name them" in `what-temperature-changes`. Building on
+LLM APIs has the most, with 183. Prompting and Agents & Tool Use have none. Found while the user looked at the How LLMs Work lessons
+for a redesign of the lesson system. A redesign that writes the lessons again can close this ticket.
+
 ---
 
 ### QUIZ-691 · Name the lesson that "Read that lesson" opens
