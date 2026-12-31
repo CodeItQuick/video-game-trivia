@@ -104,6 +104,12 @@ const lockIn = () => {
   color: var(--color-text-primary);
 }
 
+/* The color alone does not tell every player which bar is picked. */
+.bet__bar:has(:checked)::after {
+  content: '✓' / '';
+  margin-left: auto;
+}
+
 .bet__bar:has(:focus-visible) {
   z-index: 1;
   outline: 3px solid var(--panel-ring);
@@ -202,6 +208,13 @@ const lockIn = () => {
   .bet__bar:has(:checked) {
     box-shadow: 0 8px 0 var(--cover-highlight);
     translate: 0 -8px;
+  }
+}
+
+/* High contrast mode drops the ground of each bar. */
+@media (forced-colors: active) {
+  .bet__bar {
+    border: 1px solid;
   }
 }
 
