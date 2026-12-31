@@ -20,6 +20,23 @@
       </div>
     </header>
 
+    <!-- A sitting that would not start. The track itself loaded, so the banner
+         sits above it, beside the buttons that start one. -->
+    <div v-if="error && !loading && track" class="error-banner" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
+    </div>
+
+    <FeaturedSubject
+      v-if="!loading && featured"
+      :branch="featured"
+      :track-id="properties.trackId"
+      :is-next-step="featured.id === nextStepId"
+      :parents="featured.dependsOn.map(labelFor)"
+      :starting="starting"
+      @start-quiz="startType(featured.id, featured.questionerType!, [])"
+    />
+
     <!-- QUIZ-1187. What to do next, above the branches. -->
     <LearningDashboard
       v-if="!loading && track"
@@ -27,6 +44,7 @@
       :host-address="properties.hostAddress"
       :track-id="track.id"
       :starting="starting !== undefined"
+      :named-lesson-id="featured?.nextLesson?.id"
       @start-quiz="(type, topic) => startType(DASHBOARD_QUIZ, type, topic ? [topic] : [])"
       @reset="load"
     />
@@ -63,13 +81,6 @@
     </div>
 
     <div v-else class="track-body">
-      <!-- A sitting that would not start. The track itself loaded, so the
-           banner sits above it rather than replacing it. -->
-      <div v-if="error" class="error-banner" role="alert">
-        <span>{{ error }}</span>
-        <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
-      </div>
-
       <!-- QUIZ-655. One list in the track's recommended order, two cards a
            row, read left to right. The position is the order, so no card
            carries a number. The order is a recommendation and the track is
@@ -96,7 +107,7 @@
                 <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
                 <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
                 <div class="branch__head">
-                  <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch)">{{ branch.label }}</a></h2>
+                  <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch, properties.trackId)">{{ branch.label }}</a></h2>
                   <span class="branch__chevron" aria-hidden="true">›</span>
                 </div>
                 <!-- QUIZ-121. Without it the node is a picture and a number. -->
@@ -119,7 +130,7 @@
               <ul v-if="topicsOf(branch).length > 0" class="branch__topics">
                 <li v-for="topic in topicsOf(branch)" :key="topic.title" class="branch__topic">
                   <div class="branch__topic-head">
-                    <a class="branch__topic-name" :href="topicHref(branch, topic)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
+                    <a class="branch__topic-name" :href="topicHref(branch, topic, properties.trackId)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
                     <span class="branch__topic-figures" aria-hidden="true">
                       <span v-if="topic.lessonCount > 0" class="branch__topic-count">{{ topic.lessonsCompleted }}/{{ topic.lessonCount }}</span>
                       <span v-if="topic.quiz" class="branch__topic-score">{{ scoreText(topic.quiz.latest) }}</span>
@@ -163,11 +174,11 @@
                   <AppButton
                     variant="secondary"
                     class="branch__branch-quiz-start"
-                    :aria-label="`${branchQuizLabel(branch)}: ${branch.label}`"
+                    :aria-label="`${branchQuizLabel(branch, starting)}: ${branch.label}`"
                     :disabled="starting !== undefined"
                     @click="startType(branch.id, branch.questionerType, [])"
                   >
-                    {{ branchQuizLabel(branch) }}
+                    {{ branchQuizLabel(branch, starting) }}
                   </AppButton>
                   <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
                 </div>
@@ -215,7 +226,6 @@ import { startQuiz } from '../../start-quiz';
 import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
-import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import {
   CHECKOUT_RETURNED,
   LOGIN_EXPIRED,
@@ -238,6 +248,8 @@ import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type Prog
 import SubjectCover from '../../components/SubjectCover.vue';
 import TopicStatus from '../../components/TopicStatus.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
+import FeaturedSubject from './FeaturedSubject.vue';
+import { branchQuizLabel, chapterHref, measures, topicHref, type Topic, type TrackBranch } from './track-branch';
 
 const { absent } = absentValues;
 
@@ -249,67 +261,6 @@ const properties = defineProps<{
 const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string, notice?: string, topic?: string];
 }>();
-
-interface BranchRating {
-  /**
-  0 is a branch never started. 1 to 4 are Junior through Staff.
-  */
-  level: 0 | 1 | 2 | 3 | 4;
-  label: string;
-  /**
-  The net MMR earned here, floored at zero. QUIZ-150.
-  */
-  progress: number;
-  /**
-  The progress that completes this branch. QUIZ-151.
-  */
-  threshold: number;
-}
-
-/**
-QUIZ-1119. A topic with one entry a lesson, for one bar each.
-*/
-type Topic = ProgressTopic & { lessons?: { id: string; title: string; completed: boolean }[] };
-
-interface TrackBranch {
-  id: string;
-  label: string;
-  questionerType: string | null;
-  dependsOn: string[];
-  built: boolean;
-  /**
-  How many lessons teach this branch. QUIZ-540.
-  */
-  lessonCount: number;
-  /**
-  How many of them this player has completed. QUIZ-662.
-  */
-  lessonsCompleted: number;
-  /**
-  QUIZ-889. The topics in reading order, with the lessons of each.
-  */
-  topics?: Topic[];
-  /**
-  QUIZ-1118. The whole-branch quiz. Null when never taken.
-  */
-  branchQuiz?: QuizSummary | null;
-  /**
-  QUIZ-1120. The first lesson not yet completed. Null when all are.
-  */
-  nextLesson?: { id: string; title: string; topic: string | null } | null;
-  /**
-  Null on a branch with no bank: there is nothing to have reached.
-  */
-  rating: BranchRating | null;
-  /**
-  Null on a branch with no bank. QUIZ-150.
-  */
-  progress: { progress: number; complete: boolean } | null;
-  /**
-  QUIZ-953. The branch needs a subscription that this player does not have.
-  */
-  locked?: boolean;
-}
 
 interface TrackScore {
   /**
@@ -417,14 +368,6 @@ useFreshOnReturn(() => load());
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
 
-const definitionFor = (branch: TrackBranch) =>
-  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType);
-
-/**
-What this branch's quiz measures, from the registry. Empty on an unbuilt branch.
-*/
-const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
-
 const starting = ref<string>();
 const DASHBOARD_QUIZ = 'dashboard';
 
@@ -442,20 +385,16 @@ const nextStepId = computed<string | undefined>(() => {
   return nextBranch?.id;
 });
 
-
 /**
-QUIZ-540. The lessons area is the branch id with '_' for '-'.
+QUIZ-1396. The subject that the panel shows. A new player, and one who finished
+every subject, has no next step, so they see the first one with a quiz.
 */
-const areaOf = (branch: TrackBranch): string => branch.id.replaceAll('-', '_');
+const featured = computed(() => {
+  const branches = track.value?.branches ?? [];
+  return branches.find(branch => branch.id === nextStepId.value) ?? branches.find(branch => branch.built);
+});
 
 const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
-
-const chapterHref = (branch: TrackBranch): string => withTrack(`?lessons=${areaOf(branch)}`, properties.trackId);
-
-/**
-QUIZ-1119. A topic name opens its own section of the chapter.
-*/
-const topicHref = (branch: TrackBranch, topic: Topic): string => `${chapterHref(branch)}#${encodeURIComponent(topic.title)}`;
 
 /**
 QUIZ-1119. "1/29 lessons · 1/6 topic quizzes", with no quiz count on a branch with no topics.
@@ -484,10 +423,6 @@ const topicStartId = (branch: { id: string }, topic: ProgressTopic): string => `
 const topicQuizLabel = (branch: { id: string }, topic: ProgressTopic): string => {
   if (starting.value === topicStartId(branch, topic)) {return 'Starting…';}
   return topic.taken ? 'Retake quiz' : 'Take quiz';
-};
-const branchQuizLabel = (branch: { id: string; branchQuiz?: QuizSummary | null }): string => {
-  if (starting.value === branch.id) {return 'Starting…';}
-  return branch.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
 };
 
 const redirecting = ref(false);

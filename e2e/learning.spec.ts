@@ -23,7 +23,7 @@ async function playOneQuiz(page: Page) {
 test('a new player gets a first lesson, and continues it at the same step in a cleared browser store', async ({ page }) => {
     await openTrack(page, TRACK);
     await expect(page.locator('.track-subtitle')).toContainText('short lessons');
-    await page.locator('.learning-next__go').click();
+    await page.locator('.featured__go').click();
     await expect(page.locator('.lesson-step-count')).toContainText('Step 1 of');
     const saved = page.waitForResponse(isSecondStepSaved);
     await page.locator('.lesson-step-next').click();

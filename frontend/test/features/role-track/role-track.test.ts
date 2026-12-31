@@ -9,11 +9,12 @@ import { setAuth0Hook } from '../../../src/auth';
 import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { attemptAt, summaryOf } from '../../support/quiz-attempts';
 
 // The dashboard has its own spec, and its own request. QUIZ-1187.
 vi.mock('../../../src/features/learning/LearningDashboard.vue', () => ({
-  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting'], emits: ['startQuiz', 'reset'], template: '<div />' },
+  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting', 'namedLessonId'], emits: ['startQuiz', 'reset'], template: '<div />' },
 }));
 
 /**
@@ -622,6 +623,50 @@ describe('RoleTrack – the next step', () => {
   });
 });
 
+// QUIZ-1396.
+describe('RoleTrack and its open subject', () => {
+  const FIRST = { ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 5, nextLesson: { id: 'a', title: 'Lesson a', topic: 'Basics' } };
+  const SECOND = branch('concurrency', 'Concurrency', 'concurrency');
+  const COMPLETE = branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2400), true);
+
+  it.each([
+    ['a new player the first subject with a quiz', [unbuiltDatabases(), FIRST, SECOND], ['Fundamentals', '5 lessons']],
+    ['a player who read a lesson in it the same subject', [{ ...FIRST, lessonsCompleted: 1 }, SECOND], ['Fundamentals', 'Next step · 1 of 5 lessons']],
+    ['a player who finished one subject the next', [COMPLETE, FIRST], ['Fundamentals', 'Next step · 5 lessons']],
+    ['a player who finished every subject the first', [COMPLETE], ['Concurrency', 'Quizzes only for now']],
+  ])('shows %s', async (_name, branches, expected) => {
+    const wrapper = await mountWith(...branches);
+
+    const name = textAt(wrapper, '#featured h2');
+    const status = textAt(wrapper, '.featured__status');
+    expect([name, status]).toEqual(expected);
+  });
+
+  it('has one filled button', async () => {
+    const wrapper = await mountWith(FIRST, SECOND);
+
+    const filled = textsAt(wrapper, '.app-button--primary');
+    expect(filled).toEqual(['Start']);
+  });
+
+  it('tells the dashboard which lesson the panel names', async () => {
+    const wrapper = await mountWith(FIRST, SECOND);
+
+    const namedLessonId = wrapper.findComponent({ name: 'LearningDashboard' }).props('namedLessonId');
+    expect(namedLessonId).toBe('a');
+  });
+
+  it('starts the whole-branch quiz of the open subject', async () => {
+    mockFetchByPath({ '/api/track': { ...TRACK, branches: [FIRST] } }, { gameInstanceMade: true, sessionId: 'sitting-4' });
+    const wrapper = await mountTrack();
+    await wrapper.get('.featured__quiz').trigger('click');
+    await flushPromises();
+
+    const created = wrapper.emitted('gameCreated');
+    expect(created).toEqual([['sitting-4', 'developer', undefined, undefined]]);
+  });
+});
+
 // ---------------------------------------------------------------------------
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
@@ -659,19 +704,19 @@ describe('RoleTrack and the dashboard', () => {
   const NEW_PLAYER = { ...TRACK, rating: { score: 0, complete: 0, rateable: 3 }, branches: [branch('fundamentals', 'Fundamentals', 'developer')] };
 
   it('tells a new player what the page is for', async () => {
-    const twelve = Array.from({ length: 12 }, (_, index) => ({ ...branch(`subject-${index}`, `Subject ${index}`, 'developer'), lessonCount: 26 }));
-    const branches = [{ ...twelve[0]!, lessonCount: 36 }, ...twelve.slice(1)];
+    const lessonCounts = [36, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26];
+    const branches = lessonCounts.map((lessonCount, index) => ({ ...NEW_PLAYER.branches[0], id: `subject-${index}`, lessonCount }));
     mockFetchJson({ ...NEW_PLAYER, branches });
     const wrapper = await mountTrack();
 
-    const subtitle = wrapper.get('.track-subtitle').text();
+    const subtitle = textAt(wrapper, '.track-subtitle');
     expect(subtitle).toBe('12 subjects and 322 short lessons. Read one, take a quiz on it, then come back for the next.');
   });
 
   it('counts one subject and one lesson in the singular', async () => {
     const wrapper = await mountWith({ ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 1 });
 
-    const subtitle = wrapper.get('.track-subtitle').text();
+    const subtitle = textAt(wrapper, '.track-subtitle');
     expect(subtitle).toBe('1 subject and 1 short lesson. Read one, take a quiz on it, then come back for the next.');
   });
 
@@ -690,7 +735,7 @@ describe('RoleTrack and the dashboard', () => {
     mockFetchJson(track);
     const wrapper = await mountTrack();
 
-    const classes = wrapper.get('#start-role-test').classes();
+    const classes = classesAt(wrapper, '#start-role-test');
     expect(classes).toContain('app-button--secondary');
   });
 
@@ -699,7 +744,7 @@ describe('RoleTrack and the dashboard', () => {
     const wrapper = await mountTrack();
 
     const scoreAfterSubjects = wrapper.findAll('.track-list ~ .track-progress .track-score');
-    const heading = wrapper.get('.track-progress h2').text();
+    const heading = textAt(wrapper, '.track-progress h2');
     expect(scoreAfterSubjects).toHaveLength(1);
     expect(heading).toBe('Your progress');
   });
