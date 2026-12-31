@@ -147,6 +147,17 @@ describe('MoveTheLensToy', () => {
     ]);
   });
 
+  it('keeps the looks of a player who asks for the answer halfway', async () => {
+    const toy = mountToy();
+    await lookAtLine(toy, 1);
+    await lookAtLine(toy, 5);
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 8.');
+    expect(textsAt(toy, '.lens__marks').filter(marks => marks.includes('You looked here'))).toHaveLength(2);
+  });
+
   it('opens a second file with no flags and five new looks, and keeps the study', async () => {
     const toy = mountToy();
 

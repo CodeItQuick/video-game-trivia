@@ -61,7 +61,8 @@ const look = (lineNumber: number) => {
 };
 
 const showAnswer = () => {
-  looked.value = [...new Set([...looked.value, ...flaggedLinesOf(file.value)])];
+  // Looks at the flags on top of the player's own could be more than five.
+  if (looked.value.length === 0) {looked.value = flaggedLinesOf(file.value);}
   void end();
 };
 
@@ -354,7 +355,7 @@ const openSecondFile = async () => {
 }
 
 /* The glass is round only where it fits beside the flags. */
-@container (min-width: 42.4rem) {
+@container (min-width: 44rem) {
   .lens__line {
     justify-self: start;
     min-width: 380px;
