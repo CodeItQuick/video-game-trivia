@@ -887,8 +887,43 @@ export const judgeGradesCorrectness: Lesson = {
 export const whenJudgesAgree: Lesson = {
     id: 'when-judges-agree-with-each-other',
     area: 'llm_evaluation',
-    title: 'When judges agree with each other',
+    title: 'When a grader repeats itself',
     claimIds: ['llm_evaluation-70', 'llm_evaluation-78', 'llm_evaluation-126', 'llm_evaluation-81', 'llm_evaluation-63', 'llm_evaluation-79'],
+    bet: { saidIn: 'Said about an AI grader', belief: 'It gave the same grade ten times. It must be right.' },
+    play: {
+        toy: 'find-the-target',
+        study: 'In 2026, the steadiest of six AI judges gave the same verdict every time. It was right 51% of the time.',
+        claimId: 'llm_evaluation-81',
+        note: 'These ten grades are made up. The study is real.',
+    },
+    decide: {
+        who: 'Mia',
+        ask: 'Our AI grader read this week\'s 200 replies twice and gave the same grades both times. Can I stop checking them by hand?',
+        job: {
+            title: 'Ten replies it graded',
+            unit: 'graded right',
+            before: { label: 'Taking its word', good: 5 },
+            after: { label: 'After you checked it', good: 9 },
+        },
+        options: [
+            {
+                text: 'Yes. It agrees with itself every time.',
+                reply: 'A customer just complained about a reply that got full marks. I ran it again, and it got full marks again.',
+            },
+            {
+                text: 'Grade 20 of them yourself first, then compare.',
+                reply: 'It matched me on 10 of the 20. It gives every polite reply full marks, even the wrong ones. I\'ve fixed its instructions.',
+                right: true,
+            },
+            {
+                text: 'Run it ten times and take the most common grade.',
+                reply: 'All ten runs came out the same. So the most common grade is the same wrong one.',
+            },
+        ],
+        walkedIn: 'The same grade every time means it\'s right.',
+        leaving: 'The same grade every time means it\'s steady. Check it against a person.',
+    },
+    prove: ['llm_evaluation-81'],
     headings: {
         idea: 'Safety in numbers',
         show: 'What agreement showed',
@@ -958,7 +993,6 @@ export const whenJudgesAgree: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate proposes five LLM judges from different providers, a rubric tuned until they agree, and a leaderboard from their combined verdicts. What do you do?',
-        hook: true,
         options: [
             {
                 text: 'Swap in whichever judge is cheapest, because judges score alike.',
@@ -1019,7 +1053,7 @@ export const whenJudgesAgree: Lesson = {
     bossFight: {
         notCovered: 'This lesson does not cover how far a single judge agrees with human labels.',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const sameInputDifferentResult: Lesson = {
