@@ -718,7 +718,7 @@ the logic, and only the third can come up on the screen.
 **Shipped:** `PullAPageToy.vue` and `pull-a-page.ts`, in the lesson now titled "Which page did the damage".
 
 ### QUIZ-1416 · Find the target behind ten equal grades
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1415
 **Discovered by:** the drawings of 2026-12-31.
 
@@ -806,6 +806,8 @@ questions for this area. Search the tests for the old title, `When judges agree 
 **Acceptance Criteria:**
 - The end looks like the picture. With a guess on the group, its label is readable beside the dots
 - Nothing on the screen or in its `aria-label` says where the center is before the end
+
+**Shipped:** `FindTheTargetToy.vue` and `find-the-target.ts`, in the lesson now titled "When a grader repeats itself".
 
 ### QUIZ-1417 · Look past the lines that an AI flagged
 **Type:** Feature | **Priority:** P2
@@ -1278,7 +1280,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | No |
+| QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | No |
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | No |
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | No |
