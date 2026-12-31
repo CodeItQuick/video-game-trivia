@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
+import CoverPanel from '../../components/CoverPanel.vue';
 import QuestionReport from '../../components/QuestionReport.vue';
 import QuestionSetup from '../../components/QuestionSetup.vue';
+import { quizCover } from '../../components/quiz-cover';
 import { useActiveTime } from '../../active-time';
 import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
@@ -11,6 +13,10 @@ const properties = defineProps<{
   sessionId: string;
   hostAddress: string;
   questionerType: string;
+  /**
+  QUIZ-1400. The one topic this sitting was drafted to, when it was.
+  */
+  topic?: string | null;
 }>();
 
 const emit = defineEmits<{
@@ -21,10 +27,13 @@ const emit = defineEmits<{
 const quizDefinition = quizDefinitionFor(properties.questionerType);
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
 // QUIZ-630. Names the quiz beside the progress count, so a player who comes
-// back to the tab knows what they are playing. The trailing "Quiz" repeats
-// what the screen already says. The ask-question `category` is not shown: it
-// is a difficulty tier or an MBTI factor, so it adds noise or leaks the scoring.
-const quizName = quizDefinition.label.replace(/ Quiz$/, '');
+// back to the tab knows what they are playing. The ask-question `category` is
+// not shown: it is a difficulty tier or an MBTI factor, so it adds noise or
+// leaks the scoring.
+const cover = computed(() => {
+  const topicCover = quizCover(quizDefinition, properties.topic);
+  return topicCover;
+});
 
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
@@ -128,74 +137,68 @@ void askQuestion();
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto px-4 py-8">
-    <!-- Question load error with retry -->
-    <div v-if="questionError" class="error-banner mb-4">
-      <span>{{ questionError }}</span>
-      <button
-        type="button"
-        class="error-dismiss"
-        @click="askQuestion"
-      >
-        Retry
-      </button>
-    </div>
-
-    <!-- Action error (answer / end-turn) -->
-    <div v-if="actionError" class="error-banner mb-4">
-      {{ actionError }}
-    </div>
-
+  <div class="grid grid-cols-1 gap-4 max-w-302 mx-auto lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:items-start">
     <!-- Progress. Every quiz gets it: the multiple-choice path fetched these
          two numbers all along and rendered neither, so the player had no way
          to tell question two from question nine. -->
-    <div class="max-w-2xl mx-auto mb-8">
-      <div class="flex justify-between items-baseline mb-2">
-        <span class="text-sm font-semibold tabular-nums">
-          {{ quizName }}
-          <span class="font-normal text-text-secondary" aria-hidden="true">·</span>
-          Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }}
-          <span class="font-normal text-text-secondary">of {{ totalQuestionsNeeded }}</span>
-        </span>
-        <span class="flex items-baseline gap-4">
-          <span v-if="!isMultipleChoice" class="text-sm text-text-secondary">Personality Assessment</span>
-          <!-- QUIZ-625. The only way out of a sitting. Each answer already
-               counts on the branch, so leaving loses nothing but the result. -->
-          <button
-            id="quit-quiz"
-            type="button"
-            class="text-sm text-accent underline cursor-pointer"
-            @click="emit('quit')"
-          >Quit to the track</button>
-        </span>
-      </div>
-      <div class="h-1.5 w-full rounded-full bg-border overflow-hidden">
+    <CoverPanel v-bind="cover">
+      <p class="tabular-nums mb-2">
+        Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }} of {{ totalQuestionsNeeded }}
+      </p>
+      <div class="h-1 rounded-full bg-(--cover-mid) overflow-hidden">
         <div
-          class="h-full bg-accent transition-[width] duration-300"
+          class="h-full bg-(--cover-highlight) transition-[width] duration-300"
           :style="{ width: `${(totalQuestionsAnswered / totalQuestionsNeeded) * 100}%` }"
         />
       </div>
-    </div>
+    </CoverPanel>
 
-    <!-- Question Display -->
-    <div
-      v-if="currentCategory !== 'Default Category'"
-      class="my-4"
-    >
+    <div class="text-left">
+      <!-- QUIZ-625. The only way out of a sitting. Each answer already
+           counts on the branch, so leaving loses nothing but the result. -->
+      <div class="flex justify-end lg:mb-4">
+        <button
+          id="quit-quiz"
+          type="button"
+          class="text-link cursor-pointer"
+          @click="emit('quit')"
+        >
+          Quit to the track
+        </button>
+      </div>
+
+      <!-- Question load error with retry -->
+      <div v-if="questionError" class="error-banner mb-4">
+        <span>{{ questionError }}</span>
+        <button
+          type="button"
+          class="error-dismiss"
+          @click="askQuestion"
+        >
+          Retry
+        </button>
+      </div>
+
+      <!-- Action error (answer / end-turn) -->
+      <div v-if="actionError" class="error-banner mb-4">
+        {{ actionError }}
+      </div>
+
+      <!-- Question Display -->
       <!-- Keyed on the stem, so answering swaps the block rather than mutating
            it in place. Options are replaced under a cursor that has not moved,
            and the fade is what says "this is a new question". -->
-      <Transition name="question" mode="out-in">
+      <Transition v-if="currentCategory !== 'Default Category'" name="question" mode="out-in">
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
         <!-- QUIZ-1336. The setup comes first, as normal text. The question takes
              the emphasis, with a setup and without one. -->
-        <div class="question-text max-w-180 mx-auto mb-6 text-left">
+        <div class="question-text max-w-180 mb-6">
           <QuestionSetup v-if="currentSetup" :setup="currentSetup" />
           <h3 class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         </div>
         <!-- A named group: the options carry only their answer text now, so
              this is what identifies the set, to a screen reader and to a test. -->
-        <div class="flex justify-center" role="group" aria-label="Answer options">
+        <div role="group" aria-label="Answer options">
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
                 id: String(i + 1),
@@ -211,20 +214,20 @@ void askQuestion();
         </div>
       </div>
       </Transition>
-    </div>
 
-    <QuestionReport
-      v-if="isMultipleChoice && lastAnswered?.questionKey && lastAnswered.questionerType"
-      :key="lastAnswered.questionKey"
-      class="max-w-2xl mx-auto mt-12"
-      :host-address="hostAddress"
-      :questioner-type="lastAnswered.questionerType"
-      :question-key="lastAnswered.questionKey"
-      :setup="lastAnswered.setup"
-      :question-text="lastAnswered.questionText"
-      label="Give feedback on the last question"
-      @writing="isWriting => { isWritingFeedback = isWriting; }"
-    />
+      <QuestionReport
+        v-if="isMultipleChoice && lastAnswered?.questionKey && lastAnswered.questionerType"
+        :key="lastAnswered.questionKey"
+        class="max-w-180 mt-12"
+        :host-address="hostAddress"
+        :questioner-type="lastAnswered.questionerType"
+        :question-key="lastAnswered.questionKey"
+        :setup="lastAnswered.setup"
+        :question-text="lastAnswered.questionText"
+        label="Give feedback on the last question"
+        @writing="isWriting => { isWritingFeedback = isWriting; }"
+      />
+    </div>
   </div>
 </template>
 

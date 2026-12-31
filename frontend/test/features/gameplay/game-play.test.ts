@@ -31,14 +31,16 @@ const PLAYER = 'Alice';
 interface MountOptions {
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti';
+  questionerType?: 'developer' | 'mbti' | 'llm-fundamentals';
+  topic?: string;
 }
 
 const gameplayProperties = ({
   sessionId = SESSION,
   hostAddress = HOST,
   questionerType = 'developer',
-}: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
+  topic,
+}: MountOptions = {}) => ({ sessionId, hostAddress, questionerType, topic });
 
 const mountGamePlay = (options: MountOptions = {}) => {
   const properties = gameplayProperties(options);
@@ -155,6 +157,15 @@ describe('GamePlay – askQuestion called on mount', () => {
 // Rendering – progress bar
 // ---------------------------------------------------------------------------
 
+const panelLinesOf = (wrapper: ReturnType<typeof mount>) => {
+  const lines = wrapper.findAll('.cover-panel p');
+  const texts = lines.map(line => {
+    const text = line.text();
+    return text;
+  });
+  return texts;
+};
+
 describe('GamePlay – progress bar rendering', () => {
   it.each([
     ['does not show the MBTI progress bar for developer type', 'developer', 'Personality Assessment'],
@@ -176,10 +187,20 @@ describe('GamePlay – progress bar rendering', () => {
   // and the trailing "Quiz" is dropped.
   it('names the quiz beside the question count', async () => {
     const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
-    const pageText = wrapper.text();
-    expect(pageText).toContain('Senior Developer · Question 1 of 10');
+    const panelLines = panelLinesOf(wrapper);
+    expect(panelLines).toEqual(['Senior Developer', 'Question 1 of 10']);
   });
 
+  // QUIZ-1400.
+  it.each([
+    ['a topic under its quiz', { questionerType: 'llm-fundamentals', topic: 'Hallucination & Fabrication' }, ['How LLMs Work', 'Hallucination & fabrication', 'Question 1 of 10']],
+    ['a quiz on the whole branch once', { questionerType: 'llm-fundamentals' }, ['How LLMs Work', 'Question 1 of 10']],
+    ['what a survey is', { questionerType: 'mbti' }, ['Personality Assessment', 'MBTI Personality', 'Question 1 of 10']],
+  ] as const)('names %s on the cover', async (_name, options, expected) => {
+    const wrapper = await mountGamePlayAndFlush({ options });
+    const panelLines = panelLinesOf(wrapper);
+    expect(panelLines).toEqual(expected);
+  });
 });
 
 // ---------------------------------------------------------------------------

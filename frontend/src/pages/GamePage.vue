@@ -77,7 +77,7 @@ const gameOver = ref(false);
 const finalMMR = ref(0);
 const correctAnswers = ref(0);
 /**
-QUIZ-890. The topic a sitting from a branch's lessons was drafted to. Play again keeps it.
+QUIZ-890. The one topic a sitting was drafted to. Play again keeps it.
 */
 const topic = ref<string | null>(absent);
 const sessionId = ref<string>('');
@@ -215,6 +215,7 @@ const handleBackToGame = () => {
             :session-id="sessionId"
             :host-address="properties.hostAddress"
             :questioner-type="questionerType"
+            :topic="topic"
             @game-over="onGameOver"
             @quit="onRestart"
           />
@@ -250,7 +251,7 @@ const handleBackToGame = () => {
           <RoleTrack
             :host-address="properties.hostAddress"
             :track-id="requestedTrack"
-            @game-created="(id, type, note) => { currentPage = 'quiz'; topic = null; onGameCreated(id, type, note); }"
+            @game-created="(id, type, note, drafted?: string) => { currentPage = 'quiz'; topic = drafted ?? null; onGameCreated(id, type, note); }"
           />
         </div>
 
