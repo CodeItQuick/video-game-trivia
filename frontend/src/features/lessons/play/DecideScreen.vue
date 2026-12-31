@@ -24,6 +24,12 @@ const isRight = computed(() => picked.value?.right === true);
 const recap = computed(() => recapFor(bet, lesson.decide));
 const initial = computed(() => lesson.decide.who.charAt(0));
 
+// The second row appears before the reply that takes the focus, so it is said too.
+const outcome = computed(() => {
+  const { after, unit } = lesson.decide.job;
+  return isRight.value ? `${after.label}: ${after.good} of ${JOB_RUNS} ${unit}` : '';
+});
+
 const results = computed(() => {
   const { before, after } = lesson.decide.job;
   return isRight.value ? [before, after] : [before];
@@ -74,6 +80,7 @@ const tryAgain = () => {
 
     <div ref="chat" class="lesson-panel__paper decide__chat">
       <BeliefStrip :belief="lesson.bet.belief" :bet="bet" />
+      <p class="sr-only" role="status">{{ outcome }}</p>
       <div class="decide__message">
         <span class="decide__avatar" aria-hidden="true">{{ initial }}</span>
         <div>

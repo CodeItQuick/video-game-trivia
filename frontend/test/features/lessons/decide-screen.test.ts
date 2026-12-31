@@ -63,6 +63,15 @@ describe('DecideScreen', () => {
     expect(wrapper.find('.panel-button').exists()).toBe(false);
   });
 
+  it('says the result of the right call, and nothing before it', async () => {
+    const wrapper = mountDecide(CERTAIN);
+    expect(textAt(wrapper, '[role="status"]')).toBe('');
+
+    await call(wrapper, RIGHT_CALL);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('At 0.2: 9 of 10 scripts ran');
+  });
+
   it('brings the three answers back after a wrong call', async () => {
     const wrapper = mountDecide(CERTAIN);
     await call(wrapper, 2);
