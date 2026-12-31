@@ -4,7 +4,7 @@ import LearningDashboard from '../../../src/features/learning/LearningDashboard.
 import type { Activity, LearningResponse } from '../../../src/features/learning/learning-types';
 import { HOST } from '../../support/api';
 import { bodiesTo, stubApi, stubLocation, type StubbedReply } from '../../support/learning-api';
-import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { mountAndFlush } from '../../support/mounting';
 import absentValues from '../../../src/absent.json';
 
@@ -38,11 +38,14 @@ const LEARNING: LearningResponse = {
   accuracy: {},
 };
 
+// The lesson that the panel above names. QUIZ-1396.
+const NAMED_LESSON = 'tokens';
+
 type Routes = Record<string, StubbedReply | StubbedReply[]>;
 
 const mountWith = (fields: Partial<LearningResponse>, routes: Routes) => {
   stubApi({ 'GET /api/learning': { body: { ...LEARNING, ...fields } }, 'POST /api/learning-settings': { body: { saved: true } }, ...routes });
-  return mountAndFlush(LearningDashboard, { hostAddress: HOST, trackId: 'ai-assisted-developer', starting: false });
+  return mountAndFlush(LearningDashboard, { hostAddress: HOST, trackId: 'ai-assisted-developer', starting: false, namedLessonId: NAMED_LESSON });
 };
 
 const mountDashboard = (fields: Partial<LearningResponse> = {}) => mountWith(fields, {});
@@ -132,13 +135,33 @@ describe('LearningDashboard', () => {
     expect(numbers).toHaveLength(0);
   });
 
+  // QUIZ-1396. The panel above has the one filled button, and names one lesson.
+  it('draws nothing for a new player when the panel names the same lesson', async () => {
+    const wrapper = await mountDashboard({ isNew: true, activities: [{ ...LESSON, step: 1 }] });
+
+    const sections = wrapper.findAll('.learning');
+    expect(sections).toHaveLength(0);
+  });
+
+  it.each([
+    ['a new player with another lesson', { isNew: true, activities: [{ ...LESSON, lessonId: 'sampling', step: 1 }] }],
+    ['a player who is past its first step', { isNew: true, activities: [LESSON] }],
+    ['a returning player with the same lesson', { activities: [{ ...LESSON, step: 1 }] }],
+    ['a player with an open mistake', { openMistakes: 1, activities: [REVIEW] }],
+  ])('shows the activity as a secondary button to %s', async (_name, fields) => {
+    const wrapper = await mountDashboard(fields);
+
+    const classes = classesAt(wrapper, '.learning-next__go');
+    const filled = wrapper.findAll('.app-button--primary');
+    expect(classes).toContain('app-button--secondary');
+    expect(filled).toHaveLength(0);
+  });
+
   it('says that it did not load, and that the branches still work', async () => {
     const wrapper = await mountWith({}, { 'GET /api/learning': { status: 503 } });
 
     const error = textAt(wrapper, '[role="alert"] span');
-    const ready = wrapper.emitted('ready');
     expect(error).toBe('Your next step did not load. The branches below still work.');
-    expect(ready).toBeUndefined();
   });
 });
 

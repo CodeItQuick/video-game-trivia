@@ -1,19 +1,19 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { enableAutoUnmount, mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
-import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
 import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { attemptAt, summaryOf } from '../../support/quiz-attempts';
 
 // The dashboard has its own spec, and its own request. QUIZ-1187.
 vi.mock('../../../src/features/learning/LearningDashboard.vue', () => ({
-  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting'], emits: ['ready', 'startQuiz', 'reset'], template: '<div />' },
+  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting', 'namedLessonId'], emits: ['startQuiz', 'reset'], template: '<div />' },
 }));
 
 /**
@@ -81,8 +81,8 @@ enableAutoUnmount(afterEach);
 afterEach(() => vi.unstubAllGlobals());
 
 /**
-QUIZ-1119. The track is a table of contents: each card's heading links to the
-branch's lessons, and each topic is a row with one bar a lesson.
+QUIZ-1397, QUIZ-1398. Each card is one link, which opens its subject in the panel.
+The panel has its own spec.
 */
 const lessonEntry = (id: string, isCompleted: boolean) => ({ id, title: `Lesson ${id}`, completed: isCompleted });
 const summary = (correct: number) => summaryOf([attemptAt(correct)]);
@@ -109,10 +109,10 @@ describe('RoleTrack branch card', () => {
     nextLesson: { id: 'b', title: 'Lesson b', topic: 'Chain of Thought' },
   };
 
-  it('links the heading of the card to the lessons of its branch', async () => {
+  it('links the open subject to the lessons of its branch', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLink = wrapper.find('.featured__chapter');
     const promptingLinkAttribute = promptingLink.attributes('href');
     expect(promptingLinkAttribute).toBe('?lessons=prompting');
   });
@@ -121,7 +121,7 @@ describe('RoleTrack branch card', () => {
     const agenticCoding = branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding');
     const wrapper = await mountWith(agenticCoding);
 
-    const agenticCodingLink = wrapper.find('#branch-agentic-coding a.branch__link');
+    const agenticCodingLink = wrapper.find('.featured__chapter');
     const agenticCodingLinkAttribute = agenticCodingLink.attributes('href');
     expect(agenticCodingLinkAttribute).toBe('?lessons=agentic_coding');
   });
@@ -132,7 +132,7 @@ describe('RoleTrack branch card', () => {
     const wrapper = mount(RoleTrack, { props: { hostAddress: HOST, trackId: 'forward-deployment-engineer' } });
     await flushPromises();
 
-    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLink = wrapper.find('.featured__chapter');
     const promptingLinkAttribute = promptingLink.attributes('href');
     expect(promptingLinkAttribute).toBe('?lessons=prompting&track=forward-deployment-engineer');
   });
@@ -144,123 +144,12 @@ describe('RoleTrack branch card', () => {
     expect(nestedControls).toHaveLength(0);
   });
 
-  it('draws one bar a lesson, and fills each completed one where it sits', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const firstTopicBars = wrapper.findAll('#branch-prompting .branch__topic:first-child .branch__bar');
-    const barsDone = firstTopicBars.map(bar => {
-      const classes = bar.classes();
-      const isDone = classes.includes('branch__bar--done');
-      return isDone;
-    });
-    expect(barsDone).toEqual([true, false, true]);
-  });
-
-  it('names each lesson bar and its state for a screen reader', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const secondBar = wrapper.findAll('#branch-prompting .branch__bar')[1]!;
-    const label = secondBar.attributes('aria-label');
-    expect(label).toBe('Lesson b: Not completed');
-  });
-
-  it('links each lesson bar to its lesson', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const firstBar = wrapper.find('#branch-prompting .branch__bar');
-    const href = firstBar.attributes('href');
-    expect(href).toBe('?lesson=a');
-  });
-
-  it('shows the lesson count, the latest score once taken, and one quiz button a topic', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const rows = wrapper.findAll('#branch-prompting .branch__topic-head');
-    const shown = rows.map(row => [
-      row.find('.branch__topic-count').text(),
-      row.findAll('.branch__topic-score').map(score => score.text()),
-      row.find('.branch__topic-quiz').text(),
-    ]);
-    expect(shown).toEqual([['2/3', ['7/10 (70%)'], 'Retake quiz'], ['0/3', [], 'Take quiz']]);
-  });
-
-  it('starts a topic quiz from its card row, narrowed to the topic', async () => {
-    mockFetchByPath({ '/api/track': { ...TRACK, branches: [PROMPTING] } }, { gameInstanceMade: true, sessionId: 'sitting-3' });
-    const wrapper = await mountTrack();
-
-    await wrapper.find('#branch-prompting .branch__topic:nth-child(2) .branch__topic-quiz').trigger('click');
-    await flushPromises();
-
-    const startUrl = vi.mocked(fetch).mock.calls.map(call => String(call[0])).find(url => url.includes('questioner_type='));
-    const gameCreatedEvents = wrapper.emitted('gameCreated');
-    expect([startUrl, gameCreatedEvents]).toEqual([
-      expect.stringMatching(/\?questioner_type=prompting&player_id=[^&]+&tags=Personas%20%26%20Tone$/),
-      [['sitting-3', 'prompting', undefined]],
-    ]);
-  });
-
-  it('names a topic row in full for a screen reader', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const topicName = wrapper.find('#branch-prompting .branch__topic-name');
-    const label = topicName.attributes('aria-label');
-    expect(label).toBe('Chain of thought. 2 of 3 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent.');
-  });
-
-  // QUIZ-1134.
-  it('says the state of each topic in a word', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const states = wrapper.findAll('#branch-prompting .branch__topic-state').map(state => state.text());
-    expect(states).toEqual(['In progress', 'Not started']);
-  });
-
-  it('links each topic to its own section of the chapter', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const topicName = wrapper.find('#branch-prompting .branch__topic-name');
-    const href = topicName.attributes('href');
-    expect(href).toBe('?lessons=prompting#Chain%20of%20Thought');
-  });
-
-  it('counts the lessons and the topic quizzes apart', async () => {
-    const wrapper = await mountWith(PROMPTING);
-
-    const totals = wrapper.find('#branch-prompting .branch__progress');
-    const totalsText = totals.text();
-    expect(totalsText).toBe('2/6 lessons · 1/2 topic quizzes');
-  });
-
   it('says lessons are coming soon on a branch with none', async () => {
     const topics = [topic('Chain of Thought', 0, 0)];
     const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics });
 
-    const totals = wrapper.find('#branch-prompting .branch__progress');
-    const totalsText = totals.text();
-    expect(totalsText).toBe('Lessons coming soon · 0/1 topic quizzes');
-  });
-
-  it('offers the whole-branch quiz as one button, with the latest score once taken', async () => {
-    const wrapper = await mountWith(PROMPTING, { ...PROMPTING, id: 'agentic-coding', branchQuiz: summary(6) });
-
-    const buttons = wrapper.findAll('.branch__branch-quiz-start').map(button => button.text());
-    const scores = wrapper.findAll('.branch__branch-quiz-score').map(score => score.text());
-    expect([buttons, scores]).toEqual([['Take the whole-branch quiz', 'Retake the whole-branch quiz'], ['Latest 6/10 (60%)']]);
-  });
-
-  it('names the branch in each whole-branch quiz button for a screen reader', async () => {
-    const wrapper = await mountWith(PROMPTING, { ...PROMPTING, id: 'agentic-coding', label: 'Agentic Coding', branchQuiz: summary(6) });
-
-    const labels = wrapper.findAll('.branch__branch-quiz-start').map(button => button.attributes('aria-label'));
-    expect(labels).toEqual(['Take the whole-branch quiz: Prompting', 'Retake the whole-branch quiz: Agentic Coding']);
-  });
-
-  it('draws no topic rows on a branch that sends no topics', async () => {
-    const fundamentals = branch('fundamentals', 'Fundamentals', 'developer');
-    const wrapper = await mountWith(fundamentals);
-
-    const topicRows = wrapper.findAll('#branch-fundamentals .branch__topic');
-    expect(topicRows).toHaveLength(0);
+    const status = textAt(wrapper, '#branch-prompting .branch__status');
+    expect(status).toBe('Quizzes only for now');
   });
 
   // QUIZ-1122. The card no longer shows the branch MMR as a percentage.
@@ -272,16 +161,6 @@ describe('RoleTrack branch card', () => {
     expect(cardText).not.toContain('Quiz 62%');
   });
 
-  // QUIZ-1120.
-  it('names the next lesson on the next-step card', async () => {
-    const startedPrompting = { ...PROMPTING, rating: SENIOR };
-    const wrapper = await mountWith(startedPrompting);
-
-    const nextLesson = wrapper.find('#branch-prompting .branch__next-lesson');
-    const nextLessonText = nextLesson.text();
-    const nextLessonHref = nextLesson.attributes('href');
-    expect([nextLessonText, nextLessonHref]).toEqual(['Next: Lesson b →', '?lesson=b']);
-  });
 });
 
 describe('RoleTrack', () => {
@@ -332,24 +211,9 @@ describe('RoleTrack', () => {
     expect(branchFundamentalsClasses).not.toContain('branch--unbuilt');
   });
 
-  it('names what a branch comes after, by label rather than by id', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    const branchConcurrency = wrapper.find('#branch-concurrency');
-    const branchConcurrencyText = branchConcurrency.text();
-    expect(branchConcurrencyText).toContain('After Fundamentals');
-    const branchSystemDesign = wrapper.find('#branch-system-design');
-    const branchSystemDesignText = branchSystemDesign.text();
-    expect(branchSystemDesignText)
-      .toContain('After Concurrency and Databases & SQL');
-  });
-
-  // QUIZ-146: a starting branch names no edge. QUIZ-152: an unfinished branch
-  // is not marked complete. QUIZ-668: a branch never sat shows no figure.
+  // QUIZ-152: an unfinished branch is not marked complete. QUIZ-668: a branch never sat shows no figure.
   // QUIZ-887: the rung name leaves the track page.
   it.each([
-    ['says nothing about what a starting branch comes after', '#branch-fundamentals', 'After'],
     ['leaves an unfinished branch unmarked', '#branch-concurrency', 'Complete'],
     ['shows no progress figure on a branch the player has never started', '#branch-fundamentals', '/'],
     ['names no rung on a branch the player has sat', '#branch-concurrency', 'Senior'],
@@ -371,7 +235,6 @@ describe('RoleTrack', () => {
   it.each([
     ['draws no connecting line between the rows', '.track-spine'],
     ['offers no way to start a branch with no bank', '#start-branch-databases'],
-    ['says nothing about what an unbuilt branch measures', '#branch-databases .branch__measures'],
     ['offers no way back, because there is nothing behind the track', '.track-back'],
   ])('%s', async (_title, selector) => {
     mockFetchJson(TRACK);
@@ -384,42 +247,36 @@ describe('RoleTrack', () => {
     expect(absentElementExists).toBe(false);
   });
 
-  it('states both parents of a branch that has two', async () => {
-    mockFetchJson(TRACK);
+  // QUIZ-1397.
+  it('puts the subjects on named shelves, in the order of each shelf', async () => {
+    const vibeCoding = branch('vibe-coding', 'Vibe Coding', 'vibe-coding');
+    const prompting = branch('prompting', 'Prompting', 'prompting');
+    const fundamentals = branch('llm-fundamentals', 'How LLMs Work', 'llm-fundamentals');
+    mockFetchJson({ ...TRACK, id: 'ai-assisted-developer', branches: [vibeCoding, prompting, fundamentals] });
     const wrapper = await mountTrack();
 
-    const branchSystemDesign = wrapper.find('#branch-system-design');
-    const branchSystemDesignText = branchSystemDesign.text();
-    expect(branchSystemDesignText)
-      .toContain('After Concurrency and Databases & SQL');
+    const names = textsAt(wrapper, '.shelf h2, .shelf h3');
+    expect(names).toEqual(['Understand the model', 'How LLMs Work', 'Prompting', 'Work with it every day', 'Vibe Coding']);
   });
 
-  // QUIZ-655. The server sends the branches in the recommended order, and the
-  // page keeps it. Depth rows put five cards first with nothing to choose by.
-  it('lists the branches in one ordered list, in the order the server sends', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
+  it.each([
+    ['a third of its lessons read', 2, ['width: 33.33333333333333%;']],
+    ['no lesson read', 0, []],
+  ])('draws the share of a subject with %s', async (_name, lessonsCompleted, expected) => {
+    const wrapper = await mountWith({ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 6, lessonsCompleted });
 
-    const listedBranches = wrapper.findAll('ol.track-list > .branch');
-    const listedIds = listedBranches.map(node => {
-      const id = node.attributes('id');
-      return id;
-    });
-    expect(listedIds).toEqual([
-      'branch-fundamentals',
-      'branch-concurrency',
-      'branch-databases',
-      'branch-system-design',
-    ]);
+    const bars = wrapper.findAll('#branch-prompting .branch__bar-done');
+    const widths = bars.map(bar => bar.attributes('style'));
+    expect(widths).toEqual(expected);
   });
 
-  it('says what a branch is to a player who started', async () => {
+  it('says how many subjects the track has to a player who started, with no lessons', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
     const trackSubtitle = wrapper.find('.track-subtitle');
     const trackSubtitleText = trackSubtitle.text();
-    expect(trackSubtitleText).toBe('Each branch tests what you know of one subject.');
+    expect(trackSubtitleText).toBe('4 subjects. Take a quiz on one, then come back for the next.');
   });
 
   // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
@@ -461,17 +318,6 @@ describe('RoleTrack', () => {
     const branchCards = wrapper.findAll('.branch');
     expect(branchCards).toHaveLength(TRACK.branches.length);
   });
-
-  it('says what a built branch measures, from the registry', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    const concurrency = quizRegistry.find(quiz => quiz.questionerType === 'concurrency')!;
-    const branchConcurrency = wrapper.find('#branch-concurrency');
-    const branchConcurrencyText = branchConcurrency.text();
-    expect(branchConcurrencyText).toContain(concurrency.description);
-  });
-
 
   it('shows one score for the role, with the coverage beside it', async () => {
     mockFetchJson(TRACK);
@@ -516,7 +362,7 @@ describe('RoleTrack', () => {
   // separating one border colour from another.
   it('says a finished branch is complete, in words', async () => {
     const staff = rating(4, 'Staff', 2400);
-    const finishedConcurrency = branch('concurrency', 'Concurrency', 'concurrency', [], staff, true);
+    const finishedConcurrency = { ...branch('concurrency', 'Concurrency', 'concurrency', [], staff, true), lessonCount: 5, lessonsCompleted: 5 };
     mockFetchJson({ ...TRACK, branches: [finishedConcurrency] });
     const wrapper = await mountTrack();
 
@@ -566,16 +412,13 @@ const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) => {
 describe('RoleTrack – the next step', () => {
   const STAFF = rating(4, 'Staff', 2400);
 
-  it('marks no next step before the player has a rung, so the role test keeps the accent', async () => {
+  it('marks no next step before the player has a rung', async () => {
     const fundamentals = branch('fundamentals', 'Fundamentals', 'developer');
     mockFetchJson({ ...TRACK, branches: [fundamentals] });
     const wrapper = await mountTrack();
 
     const nextStepIds = nextSteps(wrapper);
     expect(nextStepIds).toEqual([]);
-    const startRoleTest = wrapper.find('#start-role-test');
-    const startRoleTestClasses = startRoleTest.classes();
-    expect(startRoleTestClasses).not.toContain('track-test__start--secondary');
   });
 
   // QUIZ-1141.
@@ -585,8 +428,8 @@ describe('RoleTrack – the next step', () => {
     const wrapper = await mountTrack();
 
     const nextStepIds = nextSteps(wrapper);
-    const nextLesson = wrapper.find('#branch-fundamentals .branch__next-lesson').text();
-    expect([nextStepIds, nextLesson]).toEqual([['branch-fundamentals'], 'Next: Lesson b →']);
+    const nextLesson = textAt(wrapper, '#featured .featured__next-lesson');
+    expect([nextStepIds, nextLesson]).toEqual([['branch-fundamentals'], 'Next: Lesson b']);
   });
 
   it('marks the first built branch not complete, in words, once the player has a rung', async () => {
@@ -595,12 +438,8 @@ describe('RoleTrack – the next step', () => {
 
     const nextStepIds = nextSteps(wrapper);
     expect(nextStepIds).toEqual(['branch-fundamentals']);
-    const fundamentalsNext = wrapper.find('#branch-fundamentals .branch__next');
-    const fundamentalsNextText = fundamentalsNext.text();
-    expect(fundamentalsNextText).toBe('Next step');
-    const startRoleTest = wrapper.find('#start-role-test');
-    const startRoleTestClasses = startRoleTest.classes();
-    expect(startRoleTestClasses).toContain('track-test__start--secondary');
+    const status = textAt(wrapper, '.featured__status');
+    expect(status).toBe('Next step · Quizzes only for now');
   });
 
   it('passes over a complete branch and a branch with no bank', async () => {
@@ -625,6 +464,108 @@ describe('RoleTrack – the next step', () => {
     expect(nextStepIds).toEqual([]);
     const pageText = wrapper.text();
     expect(pageText).not.toContain('Next step');
+  });
+});
+
+// QUIZ-1396.
+describe('RoleTrack and its open subject', () => {
+  const FIRST = { ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 5, nextLesson: { id: 'a', title: 'Lesson a', topic: 'Basics' } };
+  const SECOND = branch('concurrency', 'Concurrency', 'concurrency');
+  const COMPLETE = branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2400), true);
+
+  it.each([
+    ['a new player the first subject with a quiz', [unbuiltDatabases(), FIRST, SECOND], ['Fundamentals', '5 lessons']],
+    ['a player who read a lesson in it the same subject', [{ ...FIRST, lessonsCompleted: 1 }, SECOND], ['Fundamentals', 'Next step · 1 of 5 lessons']],
+    ['a player who finished one subject the next', [COMPLETE, FIRST], ['Fundamentals', 'Next step · 5 lessons']],
+    ['a player who finished every subject the first', [COMPLETE], ['Concurrency', 'Quizzes only for now']],
+  ])('shows %s', async (_name, branches, expected) => {
+    const wrapper = await mountWith(...branches);
+
+    const name = textAt(wrapper, '#featured h2');
+    const status = textAt(wrapper, '.featured__status');
+    expect([name, status]).toEqual(expected);
+  });
+
+  it('has one filled button', async () => {
+    const wrapper = await mountWith(FIRST, SECOND);
+
+    const filled = textsAt(wrapper, '.app-button--primary');
+    expect(filled).toEqual(['Start']);
+  });
+
+  it('tells the dashboard which lesson the panel names', async () => {
+    const wrapper = await mountWith(FIRST, SECOND);
+
+    const namedLessonId = wrapper.findComponent({ name: 'LearningDashboard' }).props('namedLessonId');
+    expect(namedLessonId).toBe('a');
+  });
+
+  it('starts the whole-branch quiz of the open subject', async () => {
+    mockFetchByPath({ '/api/track': { ...TRACK, branches: [FIRST] } }, { gameInstanceMade: true, sessionId: 'sitting-4' });
+    const wrapper = await mountTrack();
+    await wrapper.get('.featured__quiz').trigger('click');
+    await flushPromises();
+
+    const created = wrapper.emitted('gameCreated');
+    expect(created).toEqual([['sitting-4', 'developer', undefined, undefined]]);
+  });
+});
+
+// QUIZ-1398.
+describe('RoleTrack when a player opens a subject from its card', () => {
+  const PROMPTING = branch('prompting', 'Prompting', 'prompting');
+  const VIBE_CODING = branch('vibe-coding', 'Vibe Coding', 'vibe-coding');
+
+  // jsdom has no scrollIntoView, so this block adds one. The focus needs a page.
+  const scrollIntoView = vi.fn();
+  beforeEach(() => {
+    scrollIntoView.mockClear();
+    Element.prototype.scrollIntoView = scrollIntoView;
+  });
+  afterEach(() => {
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
+
+  const mountOnPage = async () => {
+    mockFetchJson({ ...TRACK, branches: [PROMPTING, VIBE_CODING] });
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST }, attachTo: document.body });
+    await flushPromises();
+    return wrapper;
+  };
+
+  const openVibeCoding = async () => {
+    const wrapper = await mountOnPage();
+    await wrapper.get('#branch-vibe-coding .branch__link').trigger('click');
+    await flushPromises();
+    return wrapper;
+  };
+
+  it('marks no card before the first click', async () => {
+    const wrapper = await mountOnPage();
+
+    const name = textAt(wrapper, '#featured h2');
+    const openCards = wrapper.findAll('[aria-current]');
+    expect(name).toBe('Prompting');
+    expect(openCards).toHaveLength(0);
+  });
+
+  it('shows the subject in the panel, and marks its card alone', async () => {
+    const wrapper = await openVibeCoding();
+
+    const name = textAt(wrapper, '#featured h2');
+    const openCards = textsAt(wrapper, '[aria-current="true"] h3');
+    expect(name).toBe('Vibe Coding');
+    expect(openCards).toEqual(['Vibe Coding']);
+  });
+
+  it('scrolls to the panel, and moves the focus to its heading', async () => {
+    await openVibeCoding();
+
+    const scrolledTo = scrollIntoView.mock.contexts.map(element => (element as Element).id);
+    const focusedElement = document.activeElement;
+    const focusedId = focusedElement?.id;
+    expect(scrolledTo).toEqual(['featured']);
+    expect(focusedId).toBe('featured-heading');
   });
 });
 
@@ -665,11 +606,20 @@ describe('RoleTrack and the dashboard', () => {
   const NEW_PLAYER = { ...TRACK, rating: { score: 0, complete: 0, rateable: 3 }, branches: [branch('fundamentals', 'Fundamentals', 'developer')] };
 
   it('tells a new player what the page is for', async () => {
-    mockFetchJson(NEW_PLAYER);
+    const lessonCounts = [36, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26];
+    const branches = lessonCounts.map((lessonCount, index) => ({ ...NEW_PLAYER.branches[0], id: `subject-${index}`, lessonCount }));
+    mockFetchJson({ ...NEW_PLAYER, branches });
     const wrapper = await mountTrack();
 
-    const subtitle = wrapper.get('.track-subtitle').text();
-    expect(subtitle).toContain('Read a short lesson, take a quiz');
+    const subtitle = textAt(wrapper, '.track-subtitle');
+    expect(subtitle).toBe('12 subjects and 322 short lessons. Read one, take a quiz on it, then come back for the next.');
+  });
+
+  it('counts one subject and one lesson in the singular', async () => {
+    const wrapper = await mountWith({ ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 1 });
+
+    const subtitle = textAt(wrapper, '.track-subtitle');
+    expect(subtitle).toBe('1 subject and 1 short lesson. Read one, take a quiz on it, then come back for the next.');
   });
 
   it('shows a new player no row of zeros', async () => {
@@ -680,14 +630,25 @@ describe('RoleTrack and the dashboard', () => {
     expect(zeros).toHaveLength(0);
   });
 
-  it('leaves the accent to the dashboard once that has an activity', async () => {
-    mockFetchJson(NEW_PLAYER);
+  it.each([
+    ['a new player', NEW_PLAYER],
+    ['a returning player', TRACK],
+  ])('keeps the role test secondary for %s', async (_name, track) => {
+    mockFetchJson(track);
     const wrapper = await mountTrack();
-    wrapper.findComponent({ name: 'LearningDashboard' }).vm.$emit('ready');
-    await flushPromises();
 
-    const classes = wrapper.get('#start-role-test').classes();
-    expect(classes).toContain('track-test__start--secondary');
+    const classes = classesAt(wrapper, '#start-role-test');
+    expect(classes).toContain('app-button--secondary');
+  });
+
+  it('puts the score of a returning player below the subjects', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    const scoreAfterSubjects = wrapper.findAll('.shelf ~ .track-progress .track-score');
+    const heading = textAt(wrapper, '.track-progress h2');
+    expect(scoreAfterSubjects).toHaveLength(1);
+    expect(heading).toBe('Your progress');
   });
 
   it('starts the topic quiz that the dashboard asks for', async () => {
@@ -698,7 +659,7 @@ describe('RoleTrack and the dashboard', () => {
 
     const created = wrapper.emitted('gameCreated');
     const address = String(vi.mocked(fetch).mock.lastCall?.[0]);
-    expect(created).toEqual([['session-9', 'prompting', undefined]]);
+    expect(created).toEqual([['session-9', 'prompting', undefined, 'Chain of Thought']]);
     expect(address).toContain('questioner_type=prompting');
     expect(address).toContain('tags=Chain%20of%20Thought');
   });
@@ -761,7 +722,7 @@ describe('RoleTrack – the 10-question role test', () => {
     await flushPromises();
 
     const gameCreatedEvents = wrapper.emitted('gameCreated');
-    expect(gameCreatedEvents).toEqual([['sitting-9', 'backend-developer', undefined]]);
+    expect(gameCreatedEvents).toEqual([['sitting-9', 'backend-developer', undefined, undefined]]);
   });
 
   it('does not offer the test while the track is still loading', () => {
