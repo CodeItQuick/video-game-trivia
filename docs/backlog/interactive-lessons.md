@@ -810,7 +810,7 @@ questions for this area. Search the tests for the old title, `When judges agree 
 **Shipped:** `FindTheTargetToy.vue` and `find-the-target.ts`, in the lesson now titled "When a grader repeats itself".
 
 ### QUIZ-1417 · Look past the lines that an AI flagged
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1414
 **Discovered by:** the drawings of 2026-12-31.
 
@@ -917,6 +917,8 @@ Search the tests for the old title, `Starting from an AI review`.
 - The end of file 1 after looks at lines 2, 4 and 13 looks like the picture, with the text of each line
   and the outlined button
 - The glass covers no flag and no number of a line that the player still needs
+
+**Shipped:** `MoveTheLensToy.vue` and `move-the-lens.ts`, in the lesson now titled "Where a review makes you look".
 
 ### QUIZ-1418 · Draw how much time AI saved
 **Type:** Feature | **Priority:** P2
@@ -1281,7 +1283,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | No |
+| QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | No |
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | No |
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
