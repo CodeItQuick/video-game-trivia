@@ -1,6 +1,7 @@
 ﻿<script setup lang="ts">
 import { useAuthSession } from '../auth-session';
 import { didDeleteAccount } from '../delete-account';
+import { SITE_TITLE } from '../page-title';
 
 interface NavItem {
   id: string;
@@ -50,72 +51,131 @@ const removeAccount = async () => {
 </script>
 
 <template>
-  <nav class="bg-surface border-b border-border">
-    <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-text-secondary capitalize">
-      <button
-        v-for="item in items"
-        :key="item.id"
-        type="button"
-        :aria-current="activeItem === item.id ? 'page' : undefined"
-        :class="[
-          'transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap',
-          'border-b-2',
-          activeItem === item.id
-            ? 'text-text-primary border-accent'
-            : 'border-transparent hover:text-text-primary hover:border-accent'
-        ]"
-        @click="handleClick(item)"
-      >
-        <span>{{ item.label }}</span>
-      </button>
-
-      <!-- QUIZ-1171. A link, because it opens a page with an address of its own. -->
+  <nav class="bg-bg border-b border-border">
+    <!-- QUIZ-1393. The site name, then the links. On a phone the links take a row of their own. -->
+    <div class="navbar">
       <a
-        id="nav-mistakes"
-        href="?mistakes"
-        :aria-current="activeItem === 'mistakes' ? 'page' : undefined"
-        class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 hover:text-text-primary hover:border-accent"
-        :class="activeItem === 'mistakes' ? 'text-text-primary border-accent' : 'border-transparent'"
-      >Mistakes</a>
+        href="/"
+        class="navbar__site"
+      >{{ SITE_TITLE }}</a>
 
-      <template v-if="session.available">
-        <span
-          v-if="session.isAuthenticated.value"
-          class="mx-1 sm:mx-6 whitespace-nowrap text-text-primary"
-          data-testid="account-name"
-        >{{ session.name.value }}</span>
-
+      <div class="navbar__links">
         <button
-          v-if="session.isAuthenticated.value"
-          id="delete-account"
+          v-for="item in items"
+          :key="item.id"
           type="button"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-text-primary"
-          @click="removeAccount"
+          class="navbar__link"
+          :aria-current="activeItem === item.id ? 'page' : undefined"
+          @click="handleClick(item)"
         >
-          Delete account
+          {{ item.label }}
         </button>
 
-        <button
-          v-if="session.isAuthenticated.value"
-          id="log-out"
-          type="button"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-accent"
-          @click="session.logOut()"
-        >
-          Log out
-        </button>
+        <!-- QUIZ-1171. A link, because it opens a page with an address of its own. -->
+        <a
+          id="nav-mistakes"
+          href="?mistakes"
+          class="navbar__link"
+          :aria-current="activeItem === 'mistakes' ? 'page' : undefined"
+        >Mistakes</a>
 
-        <button
-          v-else
-          id="log-in"
-          type="button"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-accent"
-          @click="session.logIn()"
-        >
-          Log in
-        </button>
-      </template>
+        <template v-if="session.available">
+          <span
+            v-if="session.isAuthenticated.value"
+            class="whitespace-nowrap"
+            data-testid="account-name"
+          >{{ session.name.value }}</span>
+
+          <button
+            v-if="session.isAuthenticated.value"
+            id="delete-account"
+            type="button"
+            class="navbar__link"
+            @click="removeAccount"
+          >
+            Delete account
+          </button>
+
+          <button
+            v-if="session.isAuthenticated.value"
+            id="log-out"
+            type="button"
+            class="navbar__link"
+            @click="session.logOut()"
+          >
+            Log out
+          </button>
+
+          <button
+            v-else
+            id="log-in"
+            type="button"
+            class="navbar__link"
+            @click="session.logIn()"
+          >
+            Log in
+          </button>
+        </template>
+      </div>
     </div>
   </nav>
 </template>
 
+<style scoped>
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 28px;
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.navbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 28px;
+  font-size: var(--type-sm);
+}
+
+/* 44 px high for a finger. */
+.navbar__site,
+.navbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.navbar__site {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* The line says which page is open, and shows on hover. */
+.navbar__link:hover,
+.navbar__link[aria-current] {
+  text-decoration: underline 2px;
+  text-underline-offset: 8px;
+}
+
+/* The AppButton ring, drawn closer so the edge of a phone does not cut it. */
+.navbar__site:focus-visible,
+.navbar__link:focus-visible {
+  outline: 3px solid var(--color-accent-hover);
+  outline-offset: 0;
+}
+
+@media (min-width: 640px) {
+  .navbar {
+    padding-block: 14px;
+  }
+
+  .navbar__links {
+    font-size: var(--type-base);
+  }
+}
+</style>
