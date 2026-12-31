@@ -63,7 +63,8 @@ const continueWith = computed(() => {
   const next = learning.value?.continueWith;
   // The panel above already offers a lesson that is not begun.
   const isInPanel = (next?.step ?? 1) === 1 && next?.lessonId === properties.namedLessonId;
-  return next && next.id !== activity.value?.id && !isInPanel ? next : undefined;
+  if (isInPanel) {return;}
+  return next && next.id !== activity.value?.id ? next : undefined;
 });
 
 const MODES: Partial<Record<Activity['kind'], PracticeMode>> = { review: 'review', practice: 'practice', mixed: 'mixed' };
