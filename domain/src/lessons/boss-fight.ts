@@ -57,6 +57,10 @@ import juniorIntegration from '../systems-integration-questions/junior.js';
 import midIntegration from '../systems-integration-questions/mid.js';
 import seniorIntegration from '../systems-integration-questions/senior.js';
 import staffIntegration from '../systems-integration-questions/staff.js';
+import juniorAISecurity from '../ai-security-questions/junior.js';
+import midAISecurity from '../ai-security-questions/mid.js';
+import seniorAISecurity from '../ai-security-questions/senior.js';
+import staffAISecurity from '../ai-security-questions/staff.js';
 
 /**
 A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600.
@@ -91,6 +95,7 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     pilot_delivery: [...juniorPilot, ...midPilot, ...seniorPilot, ...staffPilot],
     solution_scoping: [...juniorScoping, ...midScoping, ...seniorScoping, ...staffScoping],
     systems_integration: [...juniorIntegration, ...midIntegration, ...seniorIntegration, ...staffIntegration],
+    ai_security: [...juniorAISecurity, ...midAISecurity, ...seniorAISecurity, ...staffAISecurity],
 };
 
 /**

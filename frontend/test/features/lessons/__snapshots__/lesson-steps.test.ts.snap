@@ -2086,6 +2086,13 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "close",
     "sources",
   ],
+  "orders-hidden-in-an-email": [
+    "bet",
+    "play",
+    "decide",
+    "close",
+    "sources",
+  ],
   "output-tokens-set-the-time": [
     "idea",
     "findings:0",

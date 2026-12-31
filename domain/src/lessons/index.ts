@@ -1,4 +1,5 @@
 import type { Lesson } from './lesson.js';
+import { ordersHiddenInAnEmail } from './ai-security.js';
 import {
     agentLoopCost, agentMemoryKeeps, agentSaysDone, agentsActUnsafely, auditingAgentBenchmark, benchmarkScoreHides,
     enforceDoNotAsk, gamingTheVerifier, groupOfAgents, laterTurnBreaks, monitorsAndConfinement, rulesFadeInSession,
@@ -117,4 +118,5 @@ export const allLessons: readonly Lesson[] = [
     ...quiz992Lessons,
     ...quiz990Lessons,
     ...quiz991Lessons,
+    ordersHiddenInAnEmail,
 ];
