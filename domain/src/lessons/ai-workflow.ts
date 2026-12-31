@@ -132,13 +132,13 @@ export const whatDevelopersThinkTheyGained: Lesson = {
         },
         options: [
             {
-                text: 'Yes. They\'d know if it saved them time.',
-                reply: 'My manager asked how we measured it. I said that we asked people, and that was the end of it.',
-            },
-            {
                 text: 'Time some tasks first, with it and without it.',
                 reply: 'They felt faster on 9 of 10 tasks. The clock says 5. The report says 5 too.',
                 right: true,
+            },
+            {
+                text: 'Yes. They\'d know if it saved them time.',
+                reply: 'My manager asked how we measured it. I said that we asked people, and that was the end of it.',
             },
             {
                 text: 'Count the lines of code instead.',
