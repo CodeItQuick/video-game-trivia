@@ -195,7 +195,7 @@ export const branchActivity = (branch: ProgressBranch): Activity[] => {
   const topicQuizzes = topics.flatMap(topic => (topic.quiz?.history ?? [])
     .map(attempt => ({ kind: 'quiz' as const, title: `Topic quiz: ${topic.title}`, at: attempt.finishedAt, score: attempt })));
   const branchQuizzes = (branch.branchQuiz?.history ?? [])
-    .map(attempt => ({ kind: 'quiz' as const, title: 'Whole-branch quiz', at: attempt.finishedAt, score: attempt }));
+    .map(attempt => ({ kind: 'quiz' as const, title: 'Subject quiz', at: attempt.finishedAt, score: attempt }));
   const activity = [...lessons, ...topicQuizzes, ...branchQuizzes];
   activity.sort((first, second) => second.at.localeCompare(first.at));
   return activity.slice(0, ACTIVITY_LIMIT);

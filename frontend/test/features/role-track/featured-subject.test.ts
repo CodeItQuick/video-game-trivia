@@ -40,7 +40,7 @@ describe('FeaturedSubject', () => {
   it.each([
     ['continues a subject with 8 of 35 lessons read', PROMPTING, 'Continue'],
     ['starts a subject with none read', UNREAD, 'Start'],
-    ['offers the quiz of a subject with every lesson read', ALL_READ, 'Take the whole-branch quiz'],
+    ['offers the quiz of a subject with every lesson read', ALL_READ, 'Take the subject quiz'],
   ])('%s, with one filled button', (_name, branch, expected) => {
     const wrapper = mountPanel(branch);
 
@@ -125,8 +125,8 @@ describe('FeaturedSubject', () => {
   });
 
   it.each([
-    ['not taken', PROMPTING, ['Take the whole-branch quiz'], []],
-    ['taken', { ...PROMPTING, branchQuiz: summaryOf([attemptAt(6)]) }, ['Retake the whole-branch quiz'], ['Latest 6/10 (60%)']],
+    ['not taken', PROMPTING, ['Take the subject quiz'], []],
+    ['taken', { ...PROMPTING, branchQuiz: summaryOf([attemptAt(6)]) }, ['Retake the subject quiz'], ['Latest 6/10 (60%)']],
   ])('offers the whole-branch quiz as one text button when it is %s', (_name, branch, labels, scores) => {
     const wrapper = mountPanel(branch);
 
@@ -140,7 +140,7 @@ describe('FeaturedSubject', () => {
     const wrapper = mountPanel(PROMPTING);
 
     const label = wrapper.get('.featured__quiz').attributes('aria-label');
-    expect(label).toBe('Take the whole-branch quiz: Prompting');
+    expect(label).toBe('Take the subject quiz: Prompting');
   });
 
   it.each([

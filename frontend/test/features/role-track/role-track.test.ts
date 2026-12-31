@@ -326,7 +326,7 @@ describe('RoleTrack', () => {
     const trackScore = wrapper.find('.track-score');
     const trackScoreText = trackScore.text();
     expect(trackScoreText).toContain('25');
-    expect(trackScoreText).toContain('1 of 3 branches complete');
+    expect(trackScoreText).toContain('1 of 3 subjects complete');
   });
 
   // QUIZ-666. A bare "/ 100" did not say what the number counts.
@@ -590,14 +590,14 @@ describe('RoleTrack role counts', () => {
     const wrapper = await mountWith(PROMPTING, AGENTS, unbuiltDatabases());
 
     const counts = wrapper.findAll('.track-count').map(count => count.text());
-    expect(counts).toEqual(['Lessons5/8', 'Topics complete1/3', 'Quizzes taken3/5', 'Branches complete1/2']);
+    expect(counts).toEqual(['Lessons5/8', 'Topics complete1/3', 'Quizzes taken3/5', 'Subjects complete1/2']);
   });
 
   it('says how the role score is calculated', async () => {
     const wrapper = await mountWith(PROMPTING);
 
     const formula = wrapper.find('.track-score__formula p').text();
-    expect(formula).toBe('The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.');
+    expect(formula).toBe('The progress you earned in each subject quiz, added up, as a share of the progress that completes every subject. Lessons do not change it.');
   });
 });
 

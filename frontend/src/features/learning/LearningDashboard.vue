@@ -134,7 +134,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
 <template>
   <section v-if="!isNamedAbove" class="learning max-w-3xl text-left" aria-labelledby="learning-heading">
     <div v-if="loadError" class="error-banner" role="alert">
-      <span>Your next step did not load. The branches below still work.</span>
+      <span>Your next step did not load. The subjects below still work.</span>
       <button type="button" class="error-dismiss" @click="load">Try again</button>
     </div>
     <p v-else-if="!learning" class="learning-loading text-text-secondary text-center" role="status">Finding your next step…</p>
@@ -160,7 +160,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
             <p class="mb-3">You put every suggestion aside for today.</p>
             <AppButton class="learning-next__restore" variant="secondary" :disabled="isBusy" @click="save({ showDismissed: true })">Show them again</AppButton>
           </template>
-          <p v-else>There is nothing to suggest now. Choose any branch below.</p>
+          <p v-else>There is nothing to suggest now. Choose any subject below.</p>
         </div>
         <div v-if="actionError" class="error-banner mt-3" role="alert">
           <span class="learning-error">{{ actionError }}</span>

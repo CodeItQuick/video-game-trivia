@@ -95,5 +95,5 @@ starting on the page, if anything.
 */
 export const branchQuizLabel = (branch: TrackBranch, starting?: string): string => {
   if (starting === branch.id) {return 'Starting…';}
-  return branch.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
+  return branch.branchQuiz ? 'Retake the subject quiz' : 'Take the subject quiz';
 };

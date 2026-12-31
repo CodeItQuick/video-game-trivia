@@ -109,20 +109,20 @@
           <span class="track-score__number">{{ track.rating.score }}</span>
           <span class="track-score__of">/ 100 progress on the role</span>
           <span class="track-score__coverage">
-            {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
+            {{ track.rating.complete }} of {{ track.rating.rateable }} subjects complete
           </span>
         </p>
         <!-- QUIZ-1123. The score above mixes the branch quizzes, so it says how. -->
         <details v-if="track.rating" class="track-score__formula">
           <summary>How this score is calculated</summary>
-          <p>The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.</p>
+          <p>The progress you earned in each subject quiz, added up, as a share of the progress that completes every subject. Lessons do not change it.</p>
         </details>
         <!-- QUIZ-1123. The four role measures, each apart. -->
         <dl v-if="role" class="track-counts">
           <div class="track-count"><dt>Lessons</dt><dd>{{ role.lessons.done }}/{{ role.lessons.total }}</dd></div>
           <div class="track-count"><dt>Topics complete</dt><dd>{{ role.topics.done }}/{{ role.topics.total }}</dd></div>
           <div class="track-count"><dt>Quizzes taken</dt><dd>{{ role.quizzes.done }}/{{ role.quizzes.total }}</dd></div>
-          <div class="track-count"><dt>Branches complete</dt><dd>{{ role.branches.done }}/{{ role.branches.total }}</dd></div>
+          <div class="track-count"><dt>Subjects complete</dt><dd>{{ role.branches.done }}/{{ role.branches.total }}</dd></div>
         </dl>
       </section>
     </div>
