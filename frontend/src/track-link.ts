@@ -22,15 +22,26 @@ export interface LinkableTrack {
 }
 
 /**
+The feature flag of the Forward Deployment Engineer track. It is read when the
+site is built, and any value but `true` hides the track.
+*/
+const isForwardDeploymentEngineerOn = import.meta.env.VITE_FORWARD_DEPLOYMENT_ENGINEER === 'true';
+
+/**
 The tracks this app serves, in the order the chooser lists them. QUIZ-307.
 QUIZ-892: Backend Developer is unlisted until its branches have lessons.
 */
 export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
   { id: 'backend-developer', label: 'Backend Developer', listed: false },
   { id: 'ai-assisted-developer', label: 'AI-Assisted Developer', listed: true },
-  // E69. Listed once its four FDE branches had lessons (QUIZ-993).
-  { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer', listed: true },
+  { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer', listed: isForwardDeploymentEngineerOn },
 ];
+
+/**
+The tracks a feature flag turns off. The server still names them as roles, so
+a page that offers its roles leaves these out.
+*/
+export const FLAGGED_OFF_TRACK_IDS: readonly string[] = isForwardDeploymentEngineerOn ? [] : ['forward-deployment-engineer'];
 
 /**
 The tracks the navbar names.

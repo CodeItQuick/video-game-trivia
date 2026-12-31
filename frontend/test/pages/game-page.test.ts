@@ -1,10 +1,17 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { afterAll, afterEach, describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
 import { startQuiz } from '../../src/start-quiz';
 import { signedOutToken } from '../fixtures/auth.json';
 import { noHistoryState } from '../fixtures/browser.json';
 import { startedSessionTwo, refusedStart } from '../fixtures/start-quiz.json';
+
+// The navbar reads this flag when its module loads, so it is off before the imports.
+vi.hoisted(() => vi.stubEnv('VITE_FORWARD_DEPLOYMENT_ENGINEER', ''));
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 // QUIZ-628. "Play again" starts through the same call a branch
 // does. Mocked here, so a test says what the server answered.
@@ -578,13 +585,13 @@ describe('GamePage - navbar', () => {
     expect(activeItem).toBe('ai-assisted-developer');
   });
 
-  // QUIZ-892. Backend Developer is unlisted until its branches have lessons.
+  // QUIZ-892. Backend Developer is unlisted until its branches have lessons, and
+  // the feature flag of Forward Deployment Engineer is off.
   it('names every listed track and nothing else', () => {
     const wrapper = mountMain();
     const items = propertyOf(wrapper, 'Navbar', 'items');
     expect(items).toEqual([
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
-      { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer' },
     ]);
   });
 

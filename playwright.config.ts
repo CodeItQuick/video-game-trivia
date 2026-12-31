@@ -57,6 +57,8 @@ export default defineConfig({
             // Safe to reuse: Vite compiles from source on demand, so a running
             // dev server is never behind the working tree.
             command: 'npm run start:frontend',
+            // A set variable beats frontend/.env.local, so the specs see the flag off.
+            env: { VITE_FORWARD_DEPLOYMENT_ENGINEER: '' },
             url: 'http://localhost:5173',
             reuseExistingServer: true,
             timeout: 60_000,
