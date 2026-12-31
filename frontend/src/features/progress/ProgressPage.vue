@@ -159,7 +159,7 @@ const barsName = (lessons: { completed: boolean }[]) => {
       </p>
 
       <!-- QUIZ-1122. Each measure apart, with a label that says what it counts. -->
-      <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">This branch</h2>
+      <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">This subject</h2>
       <dl class="progress-measures grid gap-3 mb-4">
         <div class="progress-measure">
           <dt>Lessons completed</dt>
@@ -178,7 +178,7 @@ const barsName = (lessons: { completed: boolean }[]) => {
           <dd class="progress-measure__value">{{ countText(measures.topicsComplete) }}</dd>
         </div>
         <div class="progress-measure">
-          <dt>Whole-branch quiz</dt>
+          <dt>Subject quiz</dt>
           <dd class="progress-measure__value">{{ measures.branchQuiz ? scoreText(measures.branchQuiz.latest) : 'Not attempted' }}</dd>
         </div>
       </dl>
@@ -187,12 +187,12 @@ const barsName = (lessons: { completed: boolean }[]) => {
       <details class="progress-formulas mb-8 text-(length:--type-sm)" open>
         <summary class="cursor-pointer font-semibold">How these numbers are calculated</summary>
         <ul class="mt-2 flex flex-col gap-1 list-disc pl-5">
-          <li><strong>Lessons completed</strong>: the lessons of this branch that you read to the last step.</li>
+          <li><strong>Lessons completed</strong>: the lessons of this subject that you read to the last step.</li>
           <li><strong>Topic quizzes taken</strong>: the topics whose quiz you finished at least once, at any score. A retake does not add one.</li>
           <li><strong>Average latest topic score</strong>: the mean of the latest score of each topic quiz you took. A topic you never quizzed is left out.</li>
           <li><strong>Topics complete</strong>: the topics with every lesson complete and a pass at 7 of 10 or better. The best score counts.</li>
-          <li><strong>Whole-branch quiz</strong>: your latest score on the quiz over the whole branch.</li>
-          <li><strong>Role counts</strong>: the same counts added up over every branch of the role. A branch is complete when every topic is complete and you took its whole-branch quiz.</li>
+          <li><strong>Subject quiz</strong>: your latest score on the quiz over the whole subject.</li>
+          <li><strong>Role counts</strong>: the same counts added up over every subject of the role. A subject is complete when every topic is complete and you took its subject quiz.</li>
           <li>A lesson never changes a score, and a quiz never marks a lesson complete.</li>
         </ul>
       </details>
@@ -260,7 +260,7 @@ const barsName = (lessons: { completed: boolean }[]) => {
         <div class="progress-measure"><dt>Lessons completed</dt><dd class="progress-measure__value">{{ countText(role.lessons) }}</dd></div>
         <div class="progress-measure"><dt>Topics complete</dt><dd class="progress-measure__value">{{ countText(role.topics) }}</dd></div>
         <div class="progress-measure"><dt>Quizzes taken</dt><dd class="progress-measure__value">{{ countText(role.quizzes) }}</dd></div>
-        <div class="progress-measure"><dt>Branches complete</dt><dd class="progress-measure__value">{{ countText(role.branches) }}</dd></div>
+        <div class="progress-measure"><dt>Subjects complete</dt><dd class="progress-measure__value">{{ countText(role.branches) }}</dd></div>
       </dl>
       <a :href="trackHref" class="progress-track-link text-accent underline text-(length:--type-sm)">See the whole track</a>
     </template>

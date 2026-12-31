@@ -442,7 +442,7 @@ onUnmounted(() => {
           Next lesson: {{ lesson.nextLesson.title }} →
         </AppButton>
         <!-- QUIZ-676. The last lesson ends the branch, so the way back is the filled button. -->
-        <p v-if="!lesson.nextLesson" class="lesson-branch-finished">You finished the last lesson in this branch.</p>
+        <p v-if="!lesson.nextLesson" class="lesson-branch-finished">You finished the last lesson in this subject.</p>
         <component :is="lesson.nextLesson ? 'a' : AppButton" :href="backHref" class="lesson-back" :class="{ 'text-accent underline': lesson.nextLesson }">
           {{ lesson.trackId ? 'Go to the track' : 'Go to the start' }}
         </component>

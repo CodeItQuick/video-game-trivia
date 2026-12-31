@@ -71,7 +71,7 @@ describe('startQuiz on a locked branch', () => {
 
     const started = await startQuiz(HOST, 'prompting');
 
-    expect(started.error).toBe('This branch needs a subscription. The first branch of each track is free.');
+    expect(started.error).toBe('This subject needs a subscription. The first subject of each track is free.');
   });
 });
 

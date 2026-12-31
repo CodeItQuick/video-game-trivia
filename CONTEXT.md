@@ -129,7 +129,8 @@ Developer is the first.
 
 **Branch** — one subject inside a role track, keyed to one quiz. A branch names
 the branches it builds on, and that ordering is advice: every branch is
-startable at any time.
+startable at any time. A player reads "subject" for it, never "branch", which
+a developer can take for a Git branch (QUIZ-1404).
 
 **Unbuilt branch** — a branch named by a role track that has no bank yet.
 

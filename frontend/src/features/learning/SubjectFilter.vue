@@ -45,9 +45,9 @@ const valueOf = (event: Event) => (event.target as HTMLSelectElement).value;
     </select>
   </label>
   <label class="subject-filter">
-    Branch
+    Subject
     <select class="subject-filter__branch" :value="scope.type ?? ''" @change="chooseBranch(valueOf($event))">
-      <option value="">Every branch</option>
+      <option value="">Every subject</option>
       <option v-for="branch in filters.branches" :key="branch.questionerType" :value="branch.questionerType">{{ branch.label }}</option>
     </select>
   </label>

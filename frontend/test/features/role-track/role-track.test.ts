@@ -953,7 +953,7 @@ describe('RoleTrack after a Checkout', () => {
     const wrapper = await mountTrack();
 
     const note = wrapper.get('.track-billing__note[role="status"]').text();
-    expect(note).toBe('Payment received. If a branch still shows as locked, reload the page in a moment.');
+    expect(note).toBe('Payment received. If a subject still shows as locked, reload the page in a moment.');
   });
 
   it('removes the checkout parameter from the address', async () => {
@@ -1013,7 +1013,7 @@ describe('RoleTrack for a logged-in player', () => {
     const wrapper = await mountTrack();
 
     const note = wrapper.get('.track-billing__note[role="status"]').text();
-    expect(note).toBe('Your last payment failed. Update your card to open the paid branches again.');
+    expect(note).toBe('Your last payment failed. Update your card to open the paid subjects again.');
   });
 
   it('offers Subscribe to a player who is not subscribed', async () => {

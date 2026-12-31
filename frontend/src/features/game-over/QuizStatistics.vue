@@ -130,7 +130,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
              the question's face value, added when right and subtracted when
              wrong. -->
         <section v-if="stats.netMmr !== undefined" class="bg-bg rounded-lg p-5">
-          <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Branch progress</h3>
+          <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Subject progress</h3>
           <div
             :id="stats.netMmr >= 0 ? 'net-mmr-positive' : 'net-mmr-negative'"
             class="text-[1.75rem] font-bold tabular-nums"

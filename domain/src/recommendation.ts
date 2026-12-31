@@ -208,8 +208,8 @@ const lessonActivity = (branch: StudyBranch, lesson: { id: string; title: string
 const branchQuiz = (branch: StudyBranch): Activity => ({
     id: `branch-quiz:${branch.id}`,
     kind: 'branch-quiz',
-    title: `Whole-branch quiz: ${branch.label}`,
-    reason: branch.topics.length > 0 ? 'Every topic of this branch is complete.' : 'The next quiz of your track.',
+    title: `Subject quiz: ${branch.label}`,
+    reason: branch.topics.length > 0 ? 'Every topic of this subject is complete.' : 'The next quiz of your track.',
     minutes: QUIZ_QUESTIONS * MINUTES_PER_QUESTION,
     branch: branch.label,
     branchId: branch.id,

@@ -177,7 +177,7 @@ onUnmounted(() => {
 
       <section v-if="page.practicable > 0" class="mistakes-practice mb-8 p-4 rounded-lg border border-border bg-surface" aria-labelledby="mistakes-practice">
         <h2 id="mistakes-practice" class="font-heading text-(length:--type-lg) font-bold mb-2">Practice them</h2>
-        <p v-if="isListNarrowed" class="text-(length:--type-sm) text-text-secondary">To practice, clear the search and set the status to every status. A role, a branch or a topic can stay.</p>
+        <p v-if="isListNarrowed" class="text-(length:--type-sm) text-text-secondary">To practice, clear the search and set the status to every status. A role, a subject or a topic can stay.</p>
         <PracticeStart v-else :host-address="hostAddress" mode="practice" :available="page.practicable" :scope="scope" :saved-length="page.sessionLength" :track="trackBack" :is-secondary="page.unfinished !== null" />
       </section>
 

@@ -14,14 +14,14 @@ asks the player to log in first.
 What a sitting or a lesson says when the server answers 402.
 */
 export const SUBSCRIPTION_REQUIRED =
-  'This branch needs a subscription. The first branch of each track is free.';
+  'This subject needs a subscription. The first subject of each track is free.';
 
 /**
 What the track page says the subscription costs. QUIZ-951 set 9 CAD a month.
 The Stripe price decides the charge, so a new price in the dashboard needs
 this line changed too.
 */
-export const SUBSCRIPTION_OFFER = 'The first branch is free. Every other branch is 9 CAD a month.';
+export const SUBSCRIPTION_OFFER = 'The first subject is free. Every other subject is 9 CAD a month.';
 
 /**
 What the track page says when Stripe sends the player back after a payment.
@@ -29,13 +29,13 @@ The webhook can arrive a moment after the player, so the branches can still
 show as locked.
 */
 export const CHECKOUT_RETURNED =
-  'Payment received. If a branch still shows as locked, reload the page in a moment.';
+  'Payment received. If a subject still shows as locked, reload the page in a moment.';
 
 /**
 QUIZ-970. What the track page says to a player whose last payment failed.
 Stripe retries the card, and the paid branches open again when one pays.
 */
-export const PAYMENT_DUE = 'Your last payment failed. Update your card to open the paid branches again.';
+export const PAYMENT_DUE = 'Your last payment failed. Update your card to open the paid subjects again.';
 
 /**
 QUIZ-963. Auth0 refused to start a login, for example with a configuration error.

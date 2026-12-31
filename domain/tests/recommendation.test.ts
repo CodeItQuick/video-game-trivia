@@ -188,7 +188,7 @@ describe('curriculumActivities', () => {
     it('describes a whole-branch quiz by its name and its time', () => {
         const branches = [branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: absent })];
         const [activity] = curriculumActivities(facts({ branches }));
-        expect([activity!.kind, activity!.title, activity!.minutes, activity!.reason]).toEqual(['branch-quiz', 'Whole-branch quiz: Branch one', 10, 'Every topic of this branch is complete.']);
+        expect([activity!.kind, activity!.title, activity!.minutes, activity!.reason]).toEqual(['branch-quiz', 'Subject quiz: Branch one', 10, 'Every topic of this subject is complete.']);
     });
 
     it('offers the known topics on the personal path once no other is left', () => {
