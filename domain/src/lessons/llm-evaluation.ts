@@ -911,13 +911,13 @@ export const whenJudgesAgree: Lesson = {
                 reply: 'A customer just complained about a reply that got full marks. I ran it again, and it got full marks again.',
             },
             {
+                text: 'Run it ten times and take the most common grade.',
+                reply: 'All ten runs came out the same. So the most common grade is the same wrong one.',
+            },
+            {
                 text: 'Grade 20 of them yourself first, then compare.',
                 reply: 'It matched me on 10 of the 20. It gives every polite reply full marks, even the wrong ones. I\'ve fixed its instructions.',
                 right: true,
-            },
-            {
-                text: 'Run it ten times and take the most common grade.',
-                reply: 'All ten runs came out the same. So the most common grade is the same wrong one.',
             },
         ],
         walkedIn: 'The same grade every time means it\'s right.',
