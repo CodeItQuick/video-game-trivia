@@ -921,7 +921,7 @@ Search the tests for the old title, `Starting from an AI review`.
 **Shipped:** `MoveTheLensToy.vue` and `move-the-lens.ts`, in the lesson now titled "Where a review makes you look".
 
 ### QUIZ-1418 · Draw how much time AI saved
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1414
 **Discovered by:** the drawings of 2026-12-31.
 
@@ -1006,6 +1006,8 @@ ticket.
 **Acceptance Criteria:**
 - The end after a guess of 15 looks like the picture. The guess and the clock share one column, and
   neither hides the other for a guess below zero
+
+**Shipped:** `DrawYourGuessToy.vue` and `draw-your-guess.ts`, in the lesson now titled "Did it save you time?". QUIZ-1423 holds two of its three questions.
 
 ### QUIZ-1419 · Drop the old text of the lessons you play
 **Type:** Refactor | **Priority:** P2
@@ -1284,7 +1286,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | No |
+| QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | No |
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
 | QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
