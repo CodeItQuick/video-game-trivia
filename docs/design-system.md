@@ -91,6 +91,7 @@ names that meaning.
 | `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
 | `--color-text-primary` | `#171B2E` | Body text and headings |
 | `--color-text-secondary` | `#565C72` | Supporting text. 6.63:1 on `--color-bg`, 6.03:1 on `--color-surface`. |
+| `--color-cover-*` | 10 values | The subject covers only. Navy, teal and wine have a ground, a `-mid` and a `-light` step, and all share `--color-cover-highlight`. |
 | `--color-error-*` | 5 values | The error banner only |
 
 **Accent rule.** A page has one full-accent element at rest. The role test
@@ -230,6 +231,14 @@ in visible text (QUIZ-631).
 The classes `.error-banner` and `.error-dismiss` in `style.css`, used on
 every screen. The dismiss button takes `--corner-sm` inside the banner's
 `--corner-md`, so the two curves stay concentric. Give the banner `role="alert"`.
+
+### Subject cover
+
+`SubjectCover.vue` draws the cover of one subject from `subject-covers.ts`. A
+subject with no drawing gets the plain cover. The classes `.cover-navy`,
+`.cover-teal` and `.cover-wine` in `style.css` set `--cover-base`, `--cover-mid`,
+`--cover-light` and `--cover-highlight`, so a card or a panel can use the colors of
+its cover. A cover is always `aria-hidden`: the name beside it says the same.
 
 ### Status in words
 

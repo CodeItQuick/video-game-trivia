@@ -36,6 +36,19 @@
   --color-grade-folklore: #7A4A7E;
   --color-grade-unsupported: #626875;
   --color-grade-retired: #626875;
+  /* The covers of the subjects (QUIZ-1394): a ground, its quiet shapes, and its
+     bright shapes. Small text in the light step on its ground: navy 7.49:1,
+     teal 6.68:1, wine 7.20:1. All three share the highlight. */
+  --color-cover-navy: #1C2B63;
+  --color-cover-navy-mid: #34468F;
+  --color-cover-navy-light: #B4C1EE;
+  --color-cover-teal: #0F4746;
+  --color-cover-teal-mid: #1F6A67;
+  --color-cover-teal-light: #A9D8D1;
+  --color-cover-wine: #5F1D3A;
+  --color-cover-wine-mid: #87355A;
+  --color-cover-wine-light: #EDB9CB;
+  --color-cover-highlight: #F3B27C;
   --color-error-bg: #fef2f2;
   --color-error-border: #fca5a5;
   --color-error-text: #b91c1c;
@@ -81,6 +94,30 @@ body {
    Schibsted Grotesk. It has a plain zero, and a real 600 and 700. */
 .tabular-nums {
   font-family: 'Plus Jakarta Sans', var(--font-body);
+}
+
+/* ── Subject covers ──
+   QUIZ-1394. One class a family, for the drawing and for what stands around it.
+   Each token name is written in full, because Tailwind drops one it cannot find. */
+.cover-navy {
+  --cover-base: var(--color-cover-navy);
+  --cover-mid: var(--color-cover-navy-mid);
+  --cover-light: var(--color-cover-navy-light);
+  --cover-highlight: var(--color-cover-highlight);
+}
+
+.cover-teal {
+  --cover-base: var(--color-cover-teal);
+  --cover-mid: var(--color-cover-teal-mid);
+  --cover-light: var(--color-cover-teal-light);
+  --cover-highlight: var(--color-cover-highlight);
+}
+
+.cover-wine {
+  --cover-base: var(--color-cover-wine);
+  --cover-mid: var(--color-cover-wine-mid);
+  --cover-light: var(--color-cover-wine-light);
+  --cover-highlight: var(--color-cover-highlight);
 }
 
 /* ── Error banner ──

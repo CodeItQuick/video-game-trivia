@@ -128,6 +128,7 @@
                  No link sits inside another. -->
             <div class="branch__main">
               <div class="branch__top">
+                <SubjectCover class="branch__cover" :subject="branch.id" />
                 <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
                 <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
                 <div class="branch__head">
@@ -241,6 +242,7 @@ import { withTrack } from '../../lesson-link';
 import { useFreshOnReturn } from '../../learning';
 import LearningDashboard from '../learning/LearningDashboard.vue';
 import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
+import SubjectCover from '../../components/SubjectCover.vue';
 import TopicStatus from '../../components/TopicStatus.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
 
@@ -776,6 +778,10 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .branch__top {
   grid-row: 1;
+}
+
+.branch__cover {
+  border-radius: var(--corner-md);
 }
 
 /* The totals sit on the divider, so they line up with it. */
