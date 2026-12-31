@@ -59,7 +59,7 @@ const heading = computed(() =>
 
 <template>
   <!-- QUIZ-1402. The two columns of the question screen, GamePlay.vue. -->
-  <div class="grid grid-cols-1 gap-6 max-w-302 mx-auto lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:items-start">
+  <div class="grid grid-cols-1 gap-6 max-w-290 mx-auto lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:items-start">
     <CoverPanel v-bind="cover" />
 
     <div class="results max-w-180 text-left">

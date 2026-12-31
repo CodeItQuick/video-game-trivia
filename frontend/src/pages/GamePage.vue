@@ -198,7 +198,7 @@ const handleBackToGame = () => {
 
     <!-- Main content area -->
     <main id="main-content" class="flex-1">
-      <div class="container mx-auto px-4 py-8">
+      <div class="container mx-auto px-6 py-8">
         <!-- Game Section -->
         <div v-if="currentPage === 'quiz'" class="card">
           <!-- QUIZ-155. The bank came round again. A notice, not an error:

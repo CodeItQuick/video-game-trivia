@@ -137,7 +137,7 @@ void askQuestion();
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-4 max-w-302 mx-auto lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:items-start">
+  <div class="grid grid-cols-1 gap-4 max-w-290 mx-auto lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:items-start">
     <!-- Progress. Every quiz gets it: the multiple-choice path fetched these
          two numbers all along and rendered neither, so the player had no way
          to tell question two from question nine. -->

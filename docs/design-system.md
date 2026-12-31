@@ -94,9 +94,9 @@ names that meaning.
 | `--color-cover-*` | 10 values | The subject covers only. Navy, teal and wine have a ground, a `-mid` and a `-light` step, and all share `--color-cover-highlight`. |
 | `--color-error-*` | 5 values | The error banner only |
 
-**Accent rule.** A page has one full-accent element at rest. The role test
-button has it until the player has a rung. After that, the "Next step" branch
-has it, and the role test changes to an outline (QUIZ-656).
+**Accent rule.** A page has one full-accent element at rest. On the
+track page it is the button of the open subject, and the role test is always an
+outline (QUIZ-1396).
 
 ### Type
 
@@ -191,22 +191,22 @@ height. Its padding is 10 px by 26 px. Use it once a page, for the action that t
 | Default | `--color-accent` fill |
 | Hover | `--color-accent-hover` fill |
 
-Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
+Examples: `.featured__go` in `FeaturedSubject.vue`, `.lesson-step-next` in
 `LessonPage.vue`.
 
 ### Secondary button
 
 No fill, a 1.5 px `--color-accent` border, a full pill, primary text, and a 48 px
 minimum height. Its padding is 10 px by 20 px. Hover fills it with
-`--color-surface`. Examples: `.track-test__start--secondary` in `RoleTrack.vue`,
+`--color-surface`. Examples: `#start-role-test` in `RoleTrack.vue`,
 `.lesson-step-back` in `LessonPage.vue`.
 
 ### Text button
 
 Underlined text with no fill, for an optional action. It takes the weight and
 the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
-screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
-in `RoleTrack.vue`.
+screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.featured__quiz`
+in `FeaturedSubject.vue`.
 
 ### Header
 
@@ -230,24 +230,24 @@ It stands beside a question and beside the results, 340 px wide from 1024 px. Be
 that it lies on top, without its drawing. The quiz puts its progress in the slot: a
 4 px bar of `--cover-highlight` on `--cover-mid`.
 
+### Track page
+
+`FeaturedSubject.vue` shows one subject open on `--color-surface` with
+`--corner-xl`, and holds the one filled button of the page. `SubjectCard.vue` is
+one link: a cover with `--corner-lg`, the name, the status in words, and a 4 px bar
+in the color of the cover. The open card has a 3 px `--color-accent` line.
+`shelves.ts` names the shelves, four cards a row from 768 px and two below.
+`subjectStatus` and `topicNote` in `progress.ts` give the words of each status.
+
+The page is 1208 px at most with 24 px at each side. `GamePage.vue` gives the
+sides, so a page adds none of its own.
+
 ### Chip
 
-A small label with a 1 px border. It states a fact in words, and its color only
-reinforces the word (QUIZ-152).
-
-| Variant | Visual | Meaning |
-|---|---|---|
-| Default | `--color-border` border, secondary text | A neutral fact, for example "No bank yet" |
-| Rated | `--color-border-control` border, primary text, 600 weight | A rung the player reached |
-| Complete | Accent border and text | A finished branch |
-| Next | Accent-hover border and text | The next step on the track |
-
-A branch that the player has not sat shows no chip. Twelve "Not started" chips
-repeated one fact (E47).
-
-Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip has an accent
-fill, and a chip with too few questions has a line through it, with its reason
-in visible text (QUIZ-631).
+A small label with a 1 px border that states a fact in words. The track has one,
+"Subscribers only". Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip
+has an accent fill, and a chip with too few questions has a line through it, with
+its reason in visible text (QUIZ-631).
 
 ### Error banner
 
@@ -265,8 +265,8 @@ its cover. A cover is always `aria-hidden`: the name beside it says the same.
 
 ### Status in words
 
-A lesson card shows "✓ Completed" or "Started" (QUIZ-658, QUIZ-660). A branch
-card shows "✓ Complete" and "Next step". Never show a state by color only.
+A lesson card shows "✓ Completed" or "Started" (QUIZ-658, QUIZ-660). A subject
+card shows "Complete, 29 lessons", and the open subject shows "Next step". Never show a state by color only.
 
 ## Rules for a new component
 

@@ -418,10 +418,10 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 /* QUIZ-1395. The shell around the page already gives 16 px at each side, so 8 px
    more makes the 24 px of the design. */
 .track-page {
-  max-width: 1208px;
+  max-width: 1160px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 0 8px 64px;
+  padding-bottom: 64px;
   background-color: var(--color-bg);
 }
 
@@ -582,16 +582,11 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   .track-test {
     flex: none;
     max-width: 50%;
+    text-align: right;
   }
 
   .shelf__subjects {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1280px) {
-  .track-page {
-    padding-inline: 24px;
   }
 }
 </style>
