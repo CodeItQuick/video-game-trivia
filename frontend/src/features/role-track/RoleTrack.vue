@@ -806,7 +806,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
    raised card. Opacity did the same job by fading the text with it, which put
-   the label at 3.75:1 and the body copy at 2.31:1. */
+   both the label and the body copy under 4.5:1. */
 .branch--unbuilt .branch__main {
   background-color: var(--color-bg);
   border-style: dashed;
@@ -874,8 +874,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-weight: 600;
 }
 
-/* QUIZ-656, QUIZ-888. The hover step, because plain accent text measured 4.35:1 on
-   the page background (QUIZ-632). */
+/* QUIZ-656, QUIZ-888. The hover step, so it reads apart from plain text. */
 .branch__next {
   font-family: var(--font-body);
   font-size: var(--type-xs);

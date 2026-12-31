@@ -250,7 +250,7 @@ const startTopicQuiz = async (topic: string | null) => {
       <a :href="backHref()" class="text-accent underline lesson-back inline-block text-(length:--type-sm) mb-2">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
-      <!-- QUIZ-694. The heading font, as on the results screens. Libre Baskerville loads at 700. -->
+      <!-- QUIZ-694. The heading font, as on the results screens. -->
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
       <!-- QUIZ-889. The header and the branch quiz show also with no topics, so a
            bank with no categories (Fundamentals) can still be sat from here. -->

@@ -111,7 +111,7 @@ export const getPerformanceClass = (percentage: number): string => {
 };
 
 // QUIZ-632. App tokens on a light surface. A chip is outlined rather than
-// tinted: a tint drops text-accent and text-amber under 4.5:1, and text-rose
+// tinted: a tint can drop text-amber under 4.5:1, and text-rose
 // fails on every light background, so the poor band reads in error-text.
 export const getPerformanceFillClass = (percentage: number): string => {
   if (percentage >= 80) {return 'bg-accent-hover';}

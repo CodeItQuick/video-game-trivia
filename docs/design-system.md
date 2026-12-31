@@ -71,26 +71,26 @@ names that meaning.
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--color-bg` | `#F5F4F1` | The page background |
-| `--color-surface` | `#FFFFFF` | Cards and raised controls |
-| `--color-border` | `#E0DDD8` | Structural borders, which can be faint |
-| `--color-border-control` | `#918675` | The border of a control. It measures 3.25:1 on `--color-bg`. |
-| `--color-accent` | `#4A7C6B` | The one primary action on a page, as a fill with white text |
-| `--color-accent-hover` | `#3A6357` | Hover on accent, and accent-colored text. Plain accent text measures 4.35:1 on the page (QUIZ-632). |
+| `--color-bg` | `#FFFFFF` | The page background |
+| `--color-surface` | `#F3F4F8` | Panels, cards and raised controls. It stands out by its ground, with no shadow. |
+| `--color-border` | `#D5D8E3` | Structural borders, which can be faint |
+| `--color-border-control` | `#7C8296` | The border of a control. It measures 3.82:1 on `--color-bg`. |
+| `--color-accent` | `#171B2E` | The one primary action on a page, as a fill with white text |
+| `--color-accent-hover` | `#34468F` | Hover on accent, and the focus ring. 8.68:1 on `--color-bg`, 7.90:1 on `--color-surface`. |
 | `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
-| `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
-| `--color-accent-text` | `#3A6357` | Accent-colored text. The same value as `--color-accent-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
-| `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
-| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
-| `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
-| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.32:1 and 6.95:1. |
-| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 6.55:1 and 7.20:1. |
-| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.02:1 and 5.52:1. |
-| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.14:1 and 6.76:1. |
-| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.08:1 and 5.59:1. |
+| `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. 5.52:1 on `--color-bg`. |
+| `--color-accent-text` | `#34468F` | Accent-colored text. The same value as `--color-accent-hover`. 8.68:1 on `--color-bg`, 7.90:1 on `--color-surface`. |
+| `--color-rose-text` | `#A2554B` | Rose-colored text. 5.33:1 and 4.85:1. |
+| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 6.38:1 and 5.81:1. |
+| `--color-incorrect` | `#A4402F` | A wrong answer. 6.26:1 and 5.70:1. |
+| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.95:1 and 6.33:1. |
+| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 7.20:1 and 6.55:1. |
+| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.52:1 and 5.03:1. |
+| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.76:1 and 6.15:1. |
+| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.59:1 and 5.09:1. |
 | `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
-| `--color-text-primary` | `#1E2328` | Body text and headings |
-| `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
+| `--color-text-primary` | `#171B2E` | Body text and headings |
+| `--color-text-secondary` | `#565C72` | Supporting text. 6.63:1 on `--color-bg`, 6.03:1 on `--color-surface`. |
 | `--color-error-*` | 5 values | The error banner only |
 
 **Accent rule.** A page has one full-accent element at rest. The role test
@@ -101,8 +101,8 @@ has it, and the role test changes to an outline (QUIZ-656).
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--font-heading` | Libre Baskerville | Page and card titles |
-| `--font-body` | DM Sans | Everything else |
+| `--font-heading` | Schibsted Grotesk | Page and card titles |
+| `--font-body` | Schibsted Grotesk | Everything else |
 
 The size tokens are named `--type-*`, not `--text-*`. Tailwind's `text-xl`
 reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
@@ -139,7 +139,7 @@ The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
 |---|---|---|
 | `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
 | `--corner-md` | `8px` | A button, or the error banner |
-| `--corner-lg` | `12px` | A card, or a large button |
+| `--corner-lg` | `14px` | A card, or a large button |
 | `--corner-full` | `9999px` | A pill, or a bar with round ends |
 
 A nested corner is the outer corner less the padding. It is never more than
@@ -150,7 +150,7 @@ the outer corner. The error banner shows the rule: the dismiss button takes
 
 | Token | Value | Use it for |
 |---|---|---|
-| `--shadow-card` | `0 1px 3px rgba(0, 0, 0, 0.06)` | A raised card |
+| `--shadow-card` | `none` | A card. The Catalogue design has no shadows (E108). |
 
 `style.css` stops all animation under `prefers-reduced-motion`, with one
 exception: the question cross-fade, which changes only opacity.
@@ -169,7 +169,7 @@ Every variant has these states:
 
 | State | Visual |
 |---|---|
-| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on accent. |
+| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 17.04:1 on `--color-bg` and 15.50:1 on `--color-surface`. |
 | Disabled | 0.7 opacity, default cursor |
 | Touch screen | A 44 px minimum height |
 

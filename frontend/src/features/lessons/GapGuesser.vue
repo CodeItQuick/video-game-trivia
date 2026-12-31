@@ -60,7 +60,7 @@ const step = computed(() => {
   const finestDecimals = Math.max(lowDecimals, highDecimals);
   return 10 ** -finestDecimals;
 });
-// QUIZ-695. DM Sans as loaded has no tabular figures, so the guess gets a box as wide as its longest value.
+// QUIZ-695. The body font as used here has no tabular figures, so the guess gets a box as wide as its longest value.
 // A ch is the width of 0, the widest digit.
 const guessWidth = computed(() => {
   const minText = String(round.value.min);
