@@ -55,6 +55,24 @@ export function drawWords(temperature: number, random: () => number): string[] {
 
 export const blueCount = (run: Run): number => run.words.filter(word => word === 'blue').length;
 
+const MOST_TRIES = 200;
+
+/**
+20 words with as many "blue" as the bars promise. Fully random runs at two temperatures can
+say it equally often, and then the table argues with the verdict. If no try fits, the first counts.
+*/
+export function drawTypicalWords(temperature: number, random: () => number): string[] {
+  const blueShare = Math.max(...chancesAt(temperature));
+  const typicalCount = Math.round(blueShare * DRAWS);
+  const firstWords = drawWords(temperature, random);
+  let words = firstWords;
+  for (let tries = 1; tries < MOST_TRIES; tries++) {
+    if (blueCount({ temperature, words }) === typicalCount) {return words;}
+    words = drawWords(temperature, random);
+  }
+  return firstWords;
+}
+
 /**
 The exam hardly moves. The study went from 0 to 1, so only a setting above 1 costs an answer.
 */

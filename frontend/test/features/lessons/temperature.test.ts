@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { addRun, blueCount, chancesAt, drawWords, examRight, isBroken } from '../../../src/features/lessons/play/toys/temperature';
+import { addRun, blueCount, chancesAt, drawTypicalWords, drawWords, examRight, isBroken } from '../../../src/features/lessons/play/toys/temperature';
 
 const runOf = (temperature: number, ...words: string[]) => ({ temperature, words });
 const temperaturesOf = (runs: { temperature: number }[]) => runs.map(run => run.temperature);
@@ -62,6 +62,25 @@ describe('drawing 20 words', () => {
 
     expect(words).toHaveLength(20);
     expect(words.slice(0, 4)).toEqual(['full', 'blue', 'soup', 'blue']);
+  });
+});
+
+describe('drawing words that fit the bars', () => {
+  // The first 20 draws give blue 20 times. The next 20 give it 6 times, as 31% of 20 does.
+  it('draws again until blue comes up as often as its bar says', () => {
+    const allBlue = TWENTY_BLUE.map(() => 0.3);
+    const draws = [...allBlue, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const random = () => draws.shift()!;
+
+    const words = drawTypicalWords(1.4, random);
+
+    expect(blueCount({ temperature: 1.4, words })).toBe(6);
+  });
+
+  it('keeps the first words when no try fits', () => {
+    const words = drawTypicalWords(1.4, () => 0.3);
+
+    expect(words).toEqual(TWENTY_BLUE);
   });
 });
 

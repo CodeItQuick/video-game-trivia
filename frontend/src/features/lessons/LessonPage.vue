@@ -275,6 +275,8 @@ const showStep = async (step: number) => {
   await nextTick();
   // Focus also scrolls the heading into view, as a page load would.
   pageTop.value?.focus();
+  // On a panel the focus goes to hidden text, which can lie under the sticky header.
+  if (onPlayStep.value) {document.documentElement.scrollTop = 0;}
 };
 const openStep = (index: number) => {
   const href = stepHref(index);

@@ -9,7 +9,7 @@ import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { addRun, blueCount, chancesAt, DRAWS, drawWords, examRight, isBroken, WORDS, type Run } from './temperature';
+import { addRun, blueCount, chancesAt, DRAWS, drawTypicalWords, examRight, isBroken, WORDS, type Run } from './temperature';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
@@ -58,7 +58,7 @@ const resultText = (run: Run) => {
 };
 
 const runIt = () => {
-  const run = { temperature: temperature.value, words: drawWords(temperature.value, Math.random) };
+  const run = { temperature: temperature.value, words: drawTypicalWords(temperature.value, Math.random) };
   runs.value = addRun(runs.value, run);
   runNumber.value++;
   const breaksNow = !broken.value && isBroken(runs.value);
