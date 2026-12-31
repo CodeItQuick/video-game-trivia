@@ -63,8 +63,12 @@ only.
 The epic closes after QUIZ-1391 to QUIZ-1404 are done or skipped, and after an
 `adversarial-pr-review` of its whole diff.
 
+The review of QUIZ-1391 to QUIZ-1404, without QUIZ-1401, ran on 2026-12-31. Its defects are
+fixed, and QUIZ-1405 and QUIZ-1406 hold the rest. QUIZ-1401 waits for a yes of the user.
+
 ### QUIZ-1391 · Give every screen the Catalogue colors and font
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-31. The nine color values, Schibsted Grotesk, no card shadow and the renamed `accent` token in `style.css`. `e2e/contrast.spec.ts` reads seven pages, and four of its new tests fail on the old colors.
 **Discovered by:** the design review on 2026-12-31. The green text measures 4.35:1 on
 the chapter page, the lesson page, the progress page and the "Track not found" page.
 
@@ -113,8 +117,9 @@ git grep -lw sage -- frontend/src frontend/test e2e docs/design-system.md | xarg
 - No existing test changes, except a class name that held the old word
 
 ### QUIZ-1392 · Give every button the pill shape and one focus ring
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1391
+**Shipped:** 2026-12-31. `AppButton.vue` has the pill, the two heights and the 3 px ring. The results screen and the role test result use it.
 **Discovered by:** the design review on 2026-12-31. The results screen has four
 buttons with their own class strings, and none of them has a focus style.
 
@@ -156,8 +161,9 @@ an empty tag. In its `mountFor`, add `global: { stubs: { AppButton: false } }`.
   chapter page, a 3 px ring shows around it, apart from its edge
 
 ### QUIZ-1393 · Put the site name and the links in one plain header
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1391
+**Shipped:** 2026-12-31. `TheNavbar.vue` has the site name at the left and the links at the right, two rows on a phone. A logged-in header takes three or four rows on a phone, so linked headings keep 192 px clear there.
 **Discovered by:** the design review on 2026-12-31. No page names the site. The header
 is three centered links, and one of them looks like a title.
 
@@ -186,8 +192,9 @@ way to its start.
 - Every link and button in the header is 44 px high or more
 
 ### QUIZ-1394 · Give each subject its own cover
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1391
+**Shipped:** 2026-12-31. `subject-covers.ts` and `SubjectCover.vue`, with twelve drawings and a plain cover.
 **Discovered by:** the design review on 2026-12-31. The twelve cards differ only in
 their text, so a player reads each one again on every visit.
 
@@ -223,8 +230,9 @@ their text, so a player reads each one again on every visit.
 - `npm run check:tokens` reports no new hex color
 
 ### QUIZ-1395 · Open the track page with its name, one line and the test
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1391
+**Shipped:** 2026-12-31. The name, one line and the role test open `RoleTrack.vue`. The score and the counts moved to the end, and a new player does not see them.
 **Discovered by:** the design review on 2026-12-31. A returning player sees a score, a
 formula and four counts before anything that they can do.
 
@@ -265,8 +273,9 @@ expect `Read a short lesson` in the subtitle. Both expect `short lessons` now.
 - At 1280 × 720, the name, the line and the test show without a scroll
 
 ### QUIZ-1396 · Show the next subject open, with one filled button
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1394, QUIZ-1395
+**Shipped:** 2026-12-31. `FeaturedSubject.vue`, `track-branch.ts`, `subjectStatus` and `topicNote`. The review added two states to the table in `docs/design/catalogue.md`: a subject with no lessons says `Quiz taken` or `Complete`.
 **Discovered by:** the design review on 2026-12-31. Twelve equal cards with about
 eighty quiz buttons do not say where to start.
 
@@ -333,8 +342,9 @@ the lesson is then at step 2.
 - At 1280 px the panel looks like the one in `track-1280.png`
 
 ### QUIZ-1397 · Put the subjects on named shelves
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1396
+**Shipped:** 2026-12-31. `SubjectCard.vue` and `shelves.ts`. The page is 1,847 px long for a new player at 1280 px, and `RoleTrack.vue` is about 600 lines.
 **Discovered by:** the design review on 2026-12-31. The list of cards is about 4,000 px
 long, and its order explains nothing.
 
@@ -395,8 +405,9 @@ that say what each group is for.
 - In grayscale, a complete, a started and an untouched subject still differ in words
 
 ### QUIZ-1398 · Open any subject from its card
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1397
+**Shipped:** 2026-12-31. A card opens its subject in the panel, scrolls to it and moves the focus to its heading.
 **Discovered by:** the design review on 2026-12-31. The panel shows the next subject
 only, so a player leaves the page to see the topics of any other.
 
@@ -430,8 +441,9 @@ only, so a player leaves the page to see the topics of any other.
 - With reduced motion on, the cover does not move
 
 ### QUIZ-1399 · Set the question and its options in one column
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1391
+**Shipped:** 2026-12-31. `ButtonGroup.vue` draws one column, and the `grid` direction is gone. The question takes `--type-question`.
 **Discovered by:** the design review on 2026-12-31. The options are centered text in two
 columns, so the eye jumps between four starting points.
 
@@ -461,8 +473,9 @@ every practice.
 - `ButtonGroup.vue` does not contain the word `grid`
 
 ### QUIZ-1400 · Show the subject's cover beside the question
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1394, QUIZ-1399
+**Shipped:** 2026-12-31. `CoverPanel.vue` and `quiz-cover.ts`. A topic quiz from the track keeps its topic, so "Play again" repeats it.
 **Discovered by:** the design review on 2026-12-31. The quiz names its subject in 14 px
 text, and never its topic.
 
@@ -556,8 +569,9 @@ sources.
   extra click. No track holds one today, so the browser cannot show it
 
 ### QUIZ-1402 · Give the results the same cover and a clear order
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-1392, QUIZ-1400
+**Shipped:** 2026-12-31. The results stand beside the cover, left-aligned, with one filled button.
 **Discovered by:** the design review on 2026-12-31. The results are centered text and a
 stack of four wide buttons, and they do not look like the end of the quiz that the player
 just took.
@@ -585,8 +599,9 @@ order.
   its own results
 
 ### QUIZ-1403 · Open each chapter with its cover
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-1394
+**Shipped:** 2026-12-31. `LessonList.vue` opens with the cover, 120 px high on a phone.
 **Discovered by:** the design review on 2026-12-31. A card and the page that it leads to
 have nothing in common, so a click feels like leaving.
 
@@ -609,8 +624,9 @@ have nothing in common, so a click feels like leaving.
 - At 390 px, the title and the Start button show without a scroll
 
 ### QUIZ-1404 · Say "subject" in place of "branch"
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-1397
+**Shipped:** 2026-12-31. A player reads "subject" everywhere. `e2e/words.spec.ts` reads five pages and finds no "branch".
 **Discovered by:** the design review on 2026-12-31. The new page says "12 subjects", and
 other pages call the same thing a "branch". A developer can read that as a Git branch.
 
@@ -638,21 +654,57 @@ other pages call the same thing a "branch". A developer can read that as a Git b
 - `e2e/billing.spec.ts` expects `This subject needs a subscription.`
 - The tests of the root, the domain, the server and the frontend pass, with new text only
 
+### QUIZ-1405 · Decide three details that the E108 review questioned
+**Type:** Design | **Priority:** P3
+**Depends on:** QUIZ-1398, QUIZ-1403
+**Discovered by:** the interface review of E108 on 2026-12-31. The stories asked for each of
+these, so the build followed them.
+
+**Value alone:** each detail is settled, or changed in a few lines.
+
+**Work:** decide each one, and change it if the answer is yes:
+- The subject name and the topic rows of the open subject underline only on hover, so on a
+  phone nothing says that they are links. An `aria-hidden` "›" after each would say it
+- Ctrl-click on a subject card opens it in place, not in a new tab. The card could link to
+  its chapter, and still open the panel on a normal click
+- At 390 px the 120 px chapter cover crops its drawing. How LLMs Work shows three of its
+  seven bars. An 8:5 cover would show all of it, about 100 px higher
+
+**Acceptance Criteria:**
+- Each detail has a decision here, and the code and `docs/design/catalogue.md` agree with it
+
+### QUIZ-1406 · Give the question screen a main heading
+**Type:** Bug | **Priority:** P3
+**Depends on:** none
+**Discovered by:** the interface review of E108 on 2026-12-31. It is older than E108. The
+question in `GamePlay.vue` is an `h3`, and the screen has no `h1` or `h2`, so a screen reader
+that jumps by heading finds no title of the page. The answer options also keep a 2 px focus
+ring, where every other control has the 3 px ring of QUIZ-1392.
+
+**Value alone:** a player with a screen reader or a keyboard finds the question as easily
+as any other page.
+
+**Acceptance Criteria:**
+- The question is the `h1` of the screen, and it looks the same
+- `ButtonGroup.vue` uses the ring of `AppButton.vue`
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1391 | Give every screen the Catalogue colors and font | E108 The Catalogue Design | P1 | No |
-| QUIZ-1392 | Give every button the pill shape and one focus ring | E108 The Catalogue Design | P2 | No |
-| QUIZ-1393 | Put the site name and the links in one plain header | E108 The Catalogue Design | P2 | No |
-| QUIZ-1394 | Give each subject its own cover | E108 The Catalogue Design | P2 | No |
-| QUIZ-1395 | Open the track page with its name, one line and the test | E108 The Catalogue Design | P2 | No |
-| QUIZ-1396 | Show the next subject open, with one filled button | E108 The Catalogue Design | P1 | No |
-| QUIZ-1397 | Put the subjects on named shelves | E108 The Catalogue Design | P1 | No |
-| QUIZ-1398 | Open any subject from its card | E108 The Catalogue Design | P2 | No |
-| QUIZ-1399 | Set the question and its options in one column | E108 The Catalogue Design | P2 | No |
-| QUIZ-1400 | Show the subject's cover beside the question | E108 The Catalogue Design | P2 | No |
+| QUIZ-1391 | Give every screen the Catalogue colors and font | E108 The Catalogue Design | P1 | Yes |
+| QUIZ-1392 | Give every button the pill shape and one focus ring | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1393 | Put the site name and the links in one plain header | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1394 | Give each subject its own cover | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1395 | Open the track page with its name, one line and the test | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1396 | Show the next subject open, with one filled button | E108 The Catalogue Design | P1 | Yes |
+| QUIZ-1397 | Put the subjects on named shelves | E108 The Catalogue Design | P1 | Yes |
+| QUIZ-1398 | Open any subject from its card | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1399 | Set the question and its options in one column | E108 The Catalogue Design | P2 | Yes |
+| QUIZ-1400 | Show the subject's cover beside the question | E108 The Catalogue Design | P2 | Yes |
 | QUIZ-1401 | Say right or wrong after each answer | E108 The Catalogue Design | P2 | No |
-| QUIZ-1402 | Give the results the same cover and a clear order | E108 The Catalogue Design | P3 | No |
-| QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | No |
-| QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | No |
+| QUIZ-1402 | Give the results the same cover and a clear order | E108 The Catalogue Design | P3 | Yes |
+| QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | Yes |
+| QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | Yes |
+| QUIZ-1405 | Decide three details that the E108 review questioned | E108 The Catalogue Design | P3 | No |
+| QUIZ-1406 | Give the question screen a main heading | E108 The Catalogue Design | P3 | No |
