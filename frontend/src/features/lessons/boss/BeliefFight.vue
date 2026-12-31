@@ -2,7 +2,7 @@
 /**
 QUIZ-1428, QUIZ-1429. The boss fight of a lesson with a `boss`: the belief against the player. The rules
 are in fight.ts, and the look in docs/design/lessons.md. `leave` opens the sources.
-`isShown` says that its step is the open one.
+`isShown` says that its step is the open one. The slot is for a note at the end.
 */
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Boss, BossQuestion, LessonView } from '../lesson-types';
@@ -106,7 +106,9 @@ const fightAgain = () => {
   <LessonPanel :lesson="lesson" class="fight" :class="{ 'lesson-panel--split': screen !== 'end', 'fight--settled': isSettled }">
     <p class="sr-only" role="status">{{ said }}</p>
     <div ref="arena" class="fight__screen">
-      <FightEnd v-if="screen === 'end'" :lesson="lesson" :boss="boss" :fight="fight" :shape="shape" :subject="subject" @again="fightAgain" @leave="emit('leave')" />
+      <FightEnd v-if="screen === 'end'" :lesson="lesson" :boss="boss" :fight="fight" :shape="shape" :subject="subject" @again="fightAgain" @leave="emit('leave')">
+        <slot />
+      </FightEnd>
       <template v-else>
         <div class="lesson-panel__side fight__arena">
           <LessonHead :lesson="lesson" />

@@ -1621,7 +1621,7 @@ player can use at work.
 ---
 
 ### QUIZ-1431 · Fight the boss of a lesson that is read
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1429
 **Discovered by:** the scope the user gave on 2026-12-31. Four of the five lessons are old ones, with no
 `bet`, five questions, and a note under the fight about what they leave out.
@@ -1674,6 +1674,8 @@ page of the lesson.
   for the belief, 7 for the player and five rounds
 - Its other eight steps look as before, and `← Back` leads from the fight to the Ship it page
 - `Low means smarter.` still has six bars and three rounds
+
+**Shipped:** `NotCoveredNote.vue` stands under the old fight and at the end of the new one. `bosses.test.ts` counts the bars by the excuses, because importing `bossQuestions` pulls domain files into the type check of the frontend that fail it.
 
 ---
 
@@ -1781,6 +1783,6 @@ lessons get one.
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | Yes |
-| QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | No |
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |

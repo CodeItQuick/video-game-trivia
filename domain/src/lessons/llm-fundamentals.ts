@@ -165,6 +165,11 @@ export const temperatureZeroStillVaries: Lesson = {
         notCovered: 'This lesson does not cover how much one run of a code task tells you.',
         seeLessonId: 'one-run-is-one-draw',
     },
+    boss: {
+        belief: 'Zero means the same answer every time.',
+        leaving: 'Zero makes it steadier, not identical. Check the facts, not the exact words.',
+        excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.', 'It worked on my machine.', 'Try turning it off and on again.'],
+    },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 

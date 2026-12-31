@@ -9,6 +9,7 @@ import DetectiveCase from './DetectiveCase.vue';
 import ShipItGame from './ShipItGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
+import NotCoveredNote from './NotCoveredNote.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import BeliefFight from './boss/BeliefFight.vue';
 import BeliefStrip from './play/BeliefStrip.vue';
@@ -160,6 +161,8 @@ const showSeeLesson = computed(() => {
   const isNextLesson = seeLessonId === lesson.value?.nextLesson?.id;
   return !isNextLesson;
 });
+
+const seeLessonHref = computed(() => (showSeeLesson.value ? withTrack(`?lesson=${lesson.value?.bossFight?.seeLessonId}`, lesson.value?.trackId) : ''));
 
 // QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
 const questionLabel = computed(() =>
@@ -407,7 +410,9 @@ onUnmounted(() => {
         @back="openPreviousStep"
         @leave="openNextStep"
         @finished="finishedByStep.close = true"
-      />
+      >
+        <NotCoveredNote v-if="lesson.bossFight" :text="lesson.bossFight.notCovered" :href="seeLessonHref" :title="seeLessonTitle" is-on-cover @follow="recordProgress(true)" />
+      </BeliefFight>
 
       <!-- QUIZ-1133. A second read is safe, and the page says so on its first step. -->
       <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary" :class="onPlayStep ? 'lesson-completed-note--under mt-4' : 'mb-2'">
@@ -485,10 +490,7 @@ onUnmounted(() => {
 
       <section v-if="!beliefFight && mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
         <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" :belief="lesson.decide?.walkedIn" @finished="finishedByStep.close = $event" />
-        <p v-if="lesson.bossFight" class="lesson-not-covered text-(length:--type-sm) mt-3">
-          {{ lesson.bossFight.notCovered }}
-          <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-accent underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
-        </p>
+        <NotCoveredNote v-if="lesson.bossFight" :text="lesson.bossFight.notCovered" :href="seeLessonHref" :title="seeLessonTitle" @follow="recordProgress(true)" />
         <p v-else-if="lesson.close">{{ lesson.close }}</p>
       </section>
 

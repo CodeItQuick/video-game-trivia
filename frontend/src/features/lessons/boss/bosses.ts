@@ -23,6 +23,22 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 154, width: 54, height: 250, tone: 'light' },
     ],
   },
+  // The same on both sides, but for one bar.
+  'temperature-zero-still-varies': {
+    face: { x: 222, width: 116, height: 390 },
+    bars: [
+      { x: 4, width: 36, height: 90, tone: 'light' },
+      { x: 520, width: 36, height: 90, tone: 'light' },
+      { x: 48, width: 36, height: 160, tone: 'mid' },
+      { x: 476, width: 36, height: 160, tone: 'mid' },
+      { x: 92, width: 36, height: 120, tone: 'light' },
+      { x: 432, width: 36, height: 120, tone: 'light' },
+      { x: 136, width: 36, height: 220, tone: 'mid' },
+      { x: 388, width: 36, height: 220, tone: 'mid' },
+      { x: 180, width: 36, height: 290, tone: 'light' },
+      { x: 344, width: 36, height: 262, tone: 'light' },
+    ],
+  },
 };
 
 /**

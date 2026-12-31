@@ -1167,4 +1167,25 @@ describe('a lesson with a boss', () => {
     expect(textAt(wrapper, 'h1')).toBe(heading);
     expect(progressBodies()).toEqual(['{"completed":false,"step":4}', '{"completed":true,"step":4}']);
   });
+
+  // QUIZ-1431. A lesson that is read keeps its note, at the end of the fight.
+  const READ_BOSS_LESSON = {
+    ...LESSON, close: undefined, boss, questions: [question],
+    bossFight: { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' },
+  };
+
+  it('shows the note of a lesson that is read at the end of the fight, and not before', async () => {
+    mockFetchJson(READ_BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+    expect(wrapper.find('.lesson-not-covered').exists()).toBe(false);
+
+    await wrapper.findAll('.fight-option__radio')[0]!.setValue();
+    await press(wrapper, '.fight-force--2');
+    await press(wrapper, '.fight-next');
+
+    expect(textAt(wrapper, '.fight .lesson-not-covered')).toBe('This lesson does not cover memory. Read that lesson');
+    expect(hrefAt(wrapper, '.lesson-not-covered a')).toBe('?lesson=agent-memory&track=ai-assisted-developer');
+    // The accent is navy, like the ground.
+    expect(classesAt(wrapper, '.lesson-not-covered a')).not.toContain('text-accent');
+  });
 });

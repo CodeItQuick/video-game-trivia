@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
 QUIZ-1428 to QUIZ-1430. The end of the fight, on the whole panel. A player who won goes on, and one who
-did not is asked to fight again first.
+did not is asked to fight again first. The slot is for a note under the buttons.
 */
 import { computed } from 'vue';
 import AppButton from '../../../components/AppButton.vue';
@@ -57,6 +57,7 @@ const words = computed(() => endWords(fight));
           <AppButton variant="text" class="fight-leave" @click="emit('leave')">Go on to the sources</AppButton>
         </template>
       </div>
+      <slot />
     </div>
     <div class="fight-end__side">
       <ol class="fight-end__rounds" aria-label="Your rounds">
