@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
 import { UNREACHABLE } from './support/database.js';
-import { answerNext, historyOfApp, learnerOfApp, postJson, seedAnswer, seedReviews, seedWrong, CONFIDENCE_QUESTION, FABRICATION_QUESTION, NOW, SAMPLING_QUESTION } from './support/learning.js';
+import { answerNext, historyOfApp, learnerOfApp, lessonProgressOfApp, postJson, seedAnswer, seedReviews, seedWrong, CONFIDENCE_QUESTION, FABRICATION_QUESTION, NOW, SAMPLING_QUESTION } from './support/learning.js';
 import { signedTokenFor, trustLocalTenant } from './support/signed-token.js';
 import { completeLessons, getJson, sitDrafted } from './support/sittings.js';
 import absentValues from '../src/absent.json';
@@ -158,6 +158,35 @@ describe('the lesson to continue', () => {
         const completed = await stepOf();
 
         expect([started, completed]).toEqual([4, absent]);
+    });
+
+    // QUIZ-1419. The lesson had ten pages before it was one to play. Now it has five.
+    describe('when it is now a lesson to play', () => {
+        const PLAYED = 'what-temperature-changes';
+        const stepsOf = async player => {
+            const lesson = await getJson(server.app, `/api/lessons/${PLAYED}?player_id=${player}`);
+            const lessons = await firstLessonsOf(player);
+            const listed = lessons.find(({ id }) => id === PLAYED);
+            const { continueWith } = await learningOf(player);
+            return [lesson.step, listed.step, continueWith.lessonId, continueWith.step];
+        };
+
+        it.each([3, 5, 9])('opens at the bet for a player who left the old one at page %i', async page => {
+            const player = `old-page-${page}`;
+            await lessonProgressOfApp().markStarted(player, PLAYED, page);
+
+            const steps = await stepsOf(player);
+
+            expect(steps).toEqual([1, 1, 'what-temperature-changes', 1]);
+        });
+
+        it('opens at the screen where the player left it', async () => {
+            await openStep('new-page', PLAYED, 3);
+
+            const steps = await stepsOf('new-page');
+
+            expect(steps).toEqual([3, 3, 'what-temperature-changes', 3]);
+        });
     });
 
     it.each([0, 1.5, '3', 101])('ignores the step %s', async step => {

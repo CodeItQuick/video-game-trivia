@@ -4,6 +4,7 @@ const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
 const { createAnswerHistory } = require('../../src/answer-history');
 const { createLearnerStore } = require('../../src/learner-store');
+const { createLessonProgress } = require('../../src/lesson-progress');
 const { absent } = require('../../src/absent.json');
 const { entryFor, RIGHT_SLOT } = require('../../src/question-catalog');
 
@@ -25,6 +26,7 @@ The history and the learner store that the app under test reads.
 */
 export const historyOfApp = () => createAnswerHistory();
 export const learnerOfApp = () => createLearnerStore();
+export const lessonProgressOfApp = () => createLessonProgress();
 
 /**
 Puts one answer to a llm-fundamentals question in the history, as a quiz

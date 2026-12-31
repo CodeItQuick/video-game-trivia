@@ -13,6 +13,7 @@ const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { createLessonProgress } = require('./lesson-progress');
+const { openedStep, storedStep } = require('./lesson-step');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { groupAttempts, quizSummary } = require('./quiz-attempts');
 const { checkSchema } = require('./schema-check');
@@ -1041,7 +1042,8 @@ fastify.get('/api/lessons', async function (request, reply) {
         : {};
     // QUIZ-1186. The step where this player left each lesson, on any device.
     const steps = identity.playerId ? await lessonProgress.stepsFor(identity.playerId, summaryIds) : {};
-    const lessons = summaries.map(summary => ({ ...summary, group: summary.group ?? absent, status: statuses[summary.id] ?? absent, step: steps[summary.id] ?? absent }));
+    const lessonOf = new Map(allLessons.map(lesson => [lesson.id, lesson]));
+    const lessons = summaries.map(summary => ({ ...summary, group: summary.group ?? absent, status: statuses[summary.id] ?? absent, step: openedStep(lessonOf.get(summary.id), steps[summary.id]) ?? absent }));
     const areaLessons = {
         lessons,
         branchId: branch?.id ?? absent,
@@ -1108,7 +1110,7 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         : [{}, {}];
     const completedAt = completionTimes[lesson.id] ?? absent;
     // QUIZ-1186. Where a link with no step opens. A completed lesson opens at its start.
-    const step = completedAt ? absent : openedSteps[lesson.id] ?? absent;
+    const step = completedAt ? absent : openedStep(lesson, openedSteps[lesson.id]) ?? absent;
     const lessonPage = { ...view, branchId: view.branchId ?? absent, branchLabel: view.branchLabel ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt, step };
     reply.send(lessonPage);
 })
@@ -1135,10 +1137,11 @@ fastify.post('/api/lessons/:id/progress', async function (request, reply) {
     // QUIZ-1186. The step to continue at. One that is not a step reads as none.
     const requestedStep = request.body?.step;
     const step = Number.isSafeInteger(requestedStep) && requestedStep >= 1 && requestedStep <= MAX_STEP ? requestedStep : absent;
+    const kept = storedStep(lesson, step);
     if (identity.playerId) {
         await (request.body?.completed === true
-            ? lessonProgress.markCompleted(identity.playerId, lesson.id, step)
-            : lessonProgress.markStarted(identity.playerId, lesson.id, step));
+            ? lessonProgress.markCompleted(identity.playerId, lesson.id, kept)
+            : lessonProgress.markStarted(identity.playerId, lesson.id, kept));
     }
     const isRecorded = Boolean(identity.playerId);
     reply.send({ recorded: isRecorded });
