@@ -7,16 +7,16 @@ const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => strin
   bet: lesson => lesson.bet?.belief ?? '',
   play: () => 'Play',
   decide: () => 'Decide',
-  idea: lesson => lesson.headings.idea,
+  idea: lesson => lesson.headings?.idea ?? '',
   game: lesson => lesson.game?.heading ?? '',
-  show: lesson => lesson.headings.show,
+  show: lesson => lesson.headings?.show ?? '',
   gapGuesser: lesson => lesson.gapGuesser?.heading ?? '',
   detective: lesson => lesson.detective?.heading ?? '',
   myth: lesson => lesson.myth?.heading ?? '',
-  apply: lesson => lesson.headings.apply,
+  apply: lesson => lesson.headings?.apply ?? '',
   shipIt: lesson => lesson.shipIt?.heading ?? '',
   // QUIZ-1410. With claims to prove, the page asks three questions in place of five.
-  close: lesson => (lesson.prove ? 'Prove it in 3 questions' : lesson.headings.close),
+  close: lesson => (lesson.prove ? 'Prove it in 3 questions' : lesson.headings?.close ?? ''),
   sources: () => 'Sources',
 };
 
@@ -27,7 +27,7 @@ each page of the lesson once (`stepKeysOf`). `findings` is one page for each fin
 export function lessonSteps(lesson: LessonView): LessonStep[] {
   const steps = lesson.order.flatMap(key => {
     if (key === 'findings') {
-      const findingSteps = lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }));
+      const findingSteps = (lesson.findings ?? []).map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }));
       return findingSteps;
     }
     const title = TITLES[key](lesson);

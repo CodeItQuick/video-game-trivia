@@ -105,8 +105,9 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
         const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
         return isKeyed;
     };
-    const askedClaimIds = lesson.prove ?? lesson.claimIds;
-    const limit = lesson.prove ? PROVE_QUESTIONS : BOSS_QUESTIONS;
+    const [askedClaimIds, limit] = 'prove' in lesson
+        ? [lesson.prove, PROVE_QUESTIONS] as const
+        : [lesson.claimIds, BOSS_QUESTIONS] as const;
     const byClaim = askedClaimIds.map(claimId => {
         const keyedToClaim = bank.filter(raw => {
             const isKeyedToClaim = isKeyedTo(raw, claimId);

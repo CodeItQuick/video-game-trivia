@@ -1092,9 +1092,9 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
             return;
         }
     }
-    // QUIZ-600. A lesson with a boss fight carries its bank questions.
+    // QUIZ-600, QUIZ-1419. A lesson with a boss fight, or with claims to prove, carries its bank questions.
     const areaBank = lessonBanks[lesson.area] ?? [];
-    const bossFight = lesson.bossFight
+    const bossFight = lesson.bossFight || lesson.prove
         ? { questions: bossQuestions(lesson, citationsByStem, areaBank) }
         : {};
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.

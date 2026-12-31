@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, PlayedLesson } from './lesson.js';
 
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
@@ -2164,7 +2164,7 @@ export const quiz772Lessons: readonly Lesson[] = [semanticChunkingWorthIt, whatE
 
 // ---- QUIZ-773: lessons 22 to 24, Context Selection. ----
 
-export const nearMissesHurtMost: Lesson = {
+export const nearMissesHurtMost: PlayedLesson = {
     id: 'near-misses-hurt-most',
     area: 'context_retrieval',
     title: 'Which page did the damage',
@@ -2205,91 +2205,6 @@ export const nearMissesHurtMost: Lesson = {
         leaving: 'Watch out for the page that looks right and isn\'t.',
     },
     prove: ['context_retrieval-10', 'context_retrieval-80'],
-    headings: {
-        idea: 'Ten Passages That All Look on Topic',
-        show: 'What the Top Ranks Held',
-        apply: 'Picking the Passages',
-        close: 'Boss fight',
-    },
-    idea: 'Suppose that your retriever returns the ten passages that score highest on similarity, and the model reads all ten. Each passage looks on topic, so the context feels safe, like a pile of manuals with the right words on the cover. But how often is a passage in the top ranks a trap, and which passages do the most harm? This lesson looks at distracting passages in the top ranks, at near misses against unrelated text, and at when a step that picks the passages pays, in studies from 2024 and 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10. The row\'s evidence is a 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o. Passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages, for 2024 open models. A passage-selection step mattered most for weaker generators and ambiguous tasks, and added little for a strong generator on a clear task, in one 2024 controlled study.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-773. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Distracting passages in the top ten', 'Over 60 percent of queries had at least one in the top 10', 'The row, from a 2025 study with current retrievers and a 2025 GPT-4o evaluation'],
-                ['Near misses against unrelated passages', 'Near misses hurt accuracy more than unrelated passages', '2024 open models'],
-                ['A selection step for a weak generator against a strong one', 'Mattered most for weaker generators and ambiguous tasks, little for a strong generator on a clear task', 'Generators that the row does not name, 2024'],
-            ],
-            claimIds: ['context_retrieval-80', 'context_retrieval-10', 'context_retrieval-78'],
-        },
-    },
-    // QUIZ-773. From the reader's own case (the top ranks), to which passages hurt, to when a selection step pays.
-    findings: [
-        {
-            heading: 'Distracting passages in the top ten',
-            text: 'How often does a distracting passage reach the top ranks? Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10. The evidence is a 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o. The row does not name the retrievers or the models of the first study, and in the second, only 22 percent of the top-16 passages were relevant.',
-            claimId: 'context_retrieval-80',
-            check: { statement: 'Over 60 percent of queries had at least one highly distracting passage in the top 10.', verdict: 'True' },
-            badge: 'Top ranks, two 2025 studies',
-        },
-        {
-            heading: 'Near misses against unrelated passages',
-            text: 'Which passages do the most harm? Retrieved passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages do. In one study of 2024 open models, adding random documents raised accuracy by up to 35 percent, while semantically related distractors misled every model tested. The row does not name the models.',
-            claimId: 'context_retrieval-10',
-            check: { statement: 'Unrelated passages hurt accuracy more than passages that score high on similarity but lack the answer.', verdict: 'False' },
-            badge: 'Near misses, 2024 open models',
-        },
-        {
-            heading: 'A selection step for a weak generator against a strong one',
-            text: 'So when does a step that picks the passages pay? A passage-selection step matters most for weaker generators and ambiguous tasks, and adds little for a strong generator on a clear task, where recall decides the outcome. One 2024 controlled study found this by mixing gold and distractor knowledge across generators, and the row does not name the generators.',
-            claimId: 'context_retrieval-78',
-            check: { statement: 'A passage-selection step added the most for a strong generator on a clear task.', verdict: 'False' },
-            badge: 'Selection step, several generators, 2024',
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Retrieval pipelines put highly distracting passages in the top ranks. Over what share of queries had at least one in the top 10?',
-                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'context_retrieval-80',
-                reveal: 'Over 60 percent of queries had at least one in the top 10.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant takes the ten passages that score highest on similarity and sends them all to a small open model. Many questions from your users are vague. A teammate says that the top ten are safe because they all look on topic, and that a step that picks among them is wasted work. What do you do?',
-        options: [
-            {
-                text: 'Send the top ten as they are, because a retriever rarely ranks a distracting passage that high.',
-                claimId: 'context_retrieval-80',
-                feedback: 'The finding "Distracting passages in the top ten" rules this out.',
-            },
-            {
-                text: 'Treat a passage that scores high on similarity as safe, because only unrelated passages hurt accuracy.',
-                claimId: 'context_retrieval-10',
-                feedback: 'The finding "Near misses against unrelated passages" rules this out.',
-            },
-            {
-                text: 'Skip a passage-selection step, because it adds little for any generator on any task.',
-                claimId: 'context_retrieval-78',
-                feedback: 'The finding "A selection step for a weak generator against a strong one" rules this out.',
-            },
-            {
-                text: 'Add a passage-selection step in front of the small model, and test it on your vague questions against no selection.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
-            },
-        ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not cover how a context cut to fewer tokens moves accuracy.',
-        seeLessonId: 'fewer-tokens-better-answers',
-    },
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 

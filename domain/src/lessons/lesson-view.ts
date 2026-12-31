@@ -141,8 +141,7 @@ export function lessonSummaries(
     const ordered = readingOrder(lessons, area, groups);
     const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
-        const ideaSentences = sentencesOf(lesson.idea);
-        const opening = lesson.bet ? `“${lesson.bet.belief}”` : ideaSentences[0];
+        const opening = 'bet' in lesson ? `“${lesson.bet.belief}”` : sentencesOf(lesson.idea)[0];
         const minutes = readMinutes(lesson);
         return {
             id: lesson.id,

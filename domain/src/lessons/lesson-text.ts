@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, ReadLesson } from './lesson.js';
 
 /**
 A sentence ending that is not one: the period of a known abbreviation.
@@ -54,7 +54,7 @@ export function sentenceCount(paragraph: string): number {
 /**
 The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs.
 */
-export function paragraphsOf(lesson: Lesson): string[] {
+export function paragraphsOf(lesson: ReadLesson): string[] {
     const findingTexts = lesson.findings.map(finding => finding.text);
     return [
         lesson.idea,
@@ -68,7 +68,7 @@ export function paragraphsOf(lesson: Lesson): string[] {
 /**
 The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730.
 */
-export function asidesOf(lesson: Lesson): string[] {
+export function asidesOf(lesson: ReadLesson): string[] {
     const asideTexts = lesson.findings.flatMap(finding => (finding.aside ? finding.aside.text : []));
     return asideTexts;
 }
@@ -76,7 +76,7 @@ export function asidesOf(lesson: Lesson): string[] {
 /**
 The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550.
 */
-export function lessonWordCount(lesson: Lesson): number {
+export function lessonWordCount(lesson: ReadLesson): number {
     const paragraphs = paragraphsOf(lesson);
     const asides = asidesOf(lesson);
     const apply = lesson.apply ?? [];
@@ -87,7 +87,7 @@ export function lessonWordCount(lesson: Lesson): number {
 }
 
 export function readMinutes(lesson: Lesson): number {
-    if (lesson.decide) {return PLAYED_MINUTES;}
+    if ('decide' in lesson) {return PLAYED_MINUTES;}
     const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
     const roundedMinutes = Math.ceil(minutes);
     return roundedMinutes;

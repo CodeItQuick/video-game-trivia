@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, PlayedLesson } from './lesson.js';
 
 // The lessons of Reviewing AI-Generated Code, in twelve batches (E59). The plan is
 // docs/notes/2026-11-25-ai-code-review-lesson-plan.md. Each batch writes its
@@ -2204,7 +2204,7 @@ export const settingUpTheReviewer: Lesson = {
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const startingFromAnAiReview: Lesson = {
+export const startingFromAnAiReview: PlayedLesson = {
     id: 'starting-from-an-ai-review',
     area: 'ai_code_review',
     title: 'Where a review makes you look',
@@ -2245,102 +2245,6 @@ export const startingFromAnAiReview: Lesson = {
         leaving: 'Its list shows you where the AI looked. Read the rest yourself.',
     },
     prove: ['ai_code_review-15'],
-    headings: {
-        idea: 'Does the AI Review Save You a Read?',
-        show: 'What an AI Review Changed',
-        apply: 'Placing the AI Review',
-        close: 'Boss fight',
-    },
-    idea: 'Suppose that your team adds an AI reviewer, and it posts its review before any person opens the pull request. The pitch is that it saves the human reviewer a first read. Its comments get resolved, and the dashboard looks good. Does the review get better, and does it get faster? This lesson looks at what happens when a review starts from an AI review, in studies from 2024 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence, with 29 professional developers and a 2024 LLM reviewer. Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial at Meta in 2025 with fine-tuned Llama models, and showing them only to authors removed the slowdown. In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes, at one company with a 2024 tool built on Qodo PR Agent.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Sample and years'],
-            // QUIZ-851. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['A review that starts from the AI against one that does not', 'Anchored on the flagged locations: more low-severity issues, no more high-severity ones, no time saved, no confidence gained', '29 professional developers, a 2024 LLM reviewer'],
-                ['AI fixes shown to reviewers against shown to authors', 'Reviews over 5 percent slower when reviewers saw the fixes, and no slowdown when only authors saw them', 'One randomized trial at Meta, 2025, fine-tuned Llama models'],
-                ['Resolved comments against closure time', '73.8 percent of comments resolved, and closure time up from 5 hours 52 minutes to 8 hours 20 minutes', '4,335 pull requests at one company, a 2024 tool built on Qodo PR Agent, model not named'],
-            ],
-            claimIds: ['ai_code_review-15', 'ai_code_review-61', 'ai_code_review-27'],
-        },
-    },
-    // QUIZ-851. From the reader's own case (the reviewer who opens the AI review first), to who sees the AI fixes, to what a resolved comment says about speed.
-    findings: [
-        {
-            heading: 'A review that starts from the AI against one that does not',
-            text: 'What changes when a reviewer opens the AI review first? Starting from an LLM review anchors human reviewers on the flagged locations. They found more low-severity issues and no more high-severity ones, and they saved no time and gained no confidence. A controlled experiment found this with 29 professional developers, over 50 hours of recorded reviews and a 2024 LLM reviewer. The row found no study of an agent-era reviewer that reads the whole repository, so the finding stands for 2024 LLM reviewers.',
-            claimId: 'ai_code_review-15',
-            check: { statement: 'With a 2024 LLM reviewer, 29 developers who started from its review found more high-severity issues.', verdict: 'False' },
-            badge: '29 professional developers, a 2024 LLM reviewer',
-            withMyth: true,
-        },
-        {
-            heading: 'AI fixes shown to reviewers against shown to authors',
-            text: 'Who should see the fixes that the AI suggests? Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial, and showing them only to authors removed the slowdown. This was one randomized trial at Meta in 2025, with fine-tuned Llama models. Who sees the AI output decides its cost.',
-            claimId: 'ai_code_review-61',
-            check: { statement: 'In a 2025 Meta trial, showing AI fixes only to authors still slowed reviews.', verdict: 'False' },
-            badge: 'One 2025 Meta trial, fine-tuned Llama models',
-        },
-        {
-            heading: 'Resolved comments against closure time',
-            text: 'If the team resolves most AI comments, do pull requests close faster? In one industrial deployment, 73.8 percent of LLM review comments were resolved. Yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes. The deployment covered 4,335 pull requests in three projects at one company, with a 2024 tool built on Qodo PR Agent, and the row does not name the model. The trend varied by project.',
-            claimId: 'ai_code_review-27',
-            check: { statement: 'At one company, with a 2024 tool, pull requests closed faster after the LLM reviewer was deployed.', verdict: 'False' },
-            badge: 'One company, 2024 Qodo-based tool, model not named',
-        },
-    ],
-    myth: {
-        claimId: 'ai_code_review-45',
-        heading: 'The myth of the AI reviewer that raises quality',
-        text: 'The belief goes like this: an AI code reviewer raises review quality. We searched the research for this belief and found it contradicted. Reviewers found no more high-severity issues, faster agent-era reviews did not improve quality, and agent-only review carried mostly low-signal comments.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'A 2025 randomized trial at Meta showed AI-suggested fixes to the reviewers: by over how many percent did reviews slow?',
-                min: 0, max: 50, low: 5, high: 5, unit: '%', claimId: 'ai_code_review-61',
-                reveal: 'Reviews slowed by over 5 percent, with fine-tuned Llama models.',
-            },
-            {
-                question: 'LLM review comments in one industrial deployment of a 2024 tool: how many percent were resolved?',
-                min: 0, max: 100, low: 73.8, high: 73.8, unit: '%', claimId: 'ai_code_review-27',
-                reveal: '73.8 percent of the comments were resolved, in 4,335 pull requests at one company.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team adds an AI reviewer that posts before any person reads the pull request. Your plan is to have reviewers start from its review, and to show its suggested fixes to the reviewers. You will report its resolved comments as proof of faster reviews. What do you do?',
-        options: [
-            {
-                text: 'Have reviewers start from the AI review, so that they find the serious issues sooner.',
-                claimId: 'ai_code_review-15',
-                feedback: 'The finding "A review that starts from the AI against one that does not" rules this out.',
-            },
-            {
-                text: 'Show the AI-suggested fixes to the reviewers, because more context costs nothing.',
-                claimId: 'ai_code_review-61',
-                feedback: 'The finding "AI fixes shown to reviewers against shown to authors" rules this out.',
-            },
-            {
-                text: 'Report a high share of resolved AI comments as proof that pull requests close faster.',
-                claimId: 'ai_code_review-27',
-                feedback: 'The finding "Resolved comments against closure time" rules this out.',
-            },
-            {
-                text: 'Have reviewers form their own view before they read the AI review, show the AI fixes to the authors, and track closure time beside resolved comments.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
-            },
-        ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not settle whether an AI reviewer shortens review in general, because the studies point both ways, and it does not cover AI reviewers that read the whole repository or the vulnerability outcome of a review.',
-        seeLessonId: 'models-judging-code',
-    },
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 

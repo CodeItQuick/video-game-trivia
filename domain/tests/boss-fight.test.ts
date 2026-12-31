@@ -5,7 +5,7 @@ import { pickedGames } from '../scripts/checks/lesson-check.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
-import type { Lesson } from '../src/lessons/lesson.js';
+import type { Lesson, ReadLesson } from '../src/lessons/lesson.js';
 
 const cite = (claimId: string, role: PracticeCitation['role'] = 'key', area = 'a'): PracticeCitation =>
     ({ area, claimId, claim: '', grade: 'strong', boundary: '', role, sources: [] });
@@ -70,7 +70,7 @@ describe('bossQuestions', () => {
 });
 
 describe('the shipped boss fights', () => {
-    const bossLessons = allLessons.filter(shipped => shipped.bossFight);
+    const bossLessons = allLessons.filter(shipped => 'prove' in shipped || shipped.bossFight);
     for (const shipped of bossLessons) {
         const title = `${shipped.id} has at least three questions`;
         it(title, () => {
@@ -85,7 +85,8 @@ const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsBy
 
 describe('the shipped game lessons with a close', () => {
     it('each has fewer than three boss questions', () => {
-        const gameLessons = allLessons.filter(shipped => {
+        const readLessons = allLessons.filter((shipped): shipped is ReadLesson => !('decide' in shipped));
+        const gameLessons = readLessons.filter(shipped => {
             const games = pickedGames(shipped);
             return games.length > 0;
         });

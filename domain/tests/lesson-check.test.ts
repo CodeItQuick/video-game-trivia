@@ -3,7 +3,7 @@ import { claimsWithoutLesson, keyedQuestionCount, lessonProblems, sentenceCount 
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { Decide, Finding, Game, GameOption, GapGuesser, Lesson, Play } from '../src/lessons/lesson.js';
+import type { Decide, Finding, Game, GameOption, GapGuesser, Lesson, Play, PlayedLesson, ReadLesson } from '../src/lessons/lesson.js';
 
 const gradedCitation = (
     claimId: string,
@@ -32,7 +32,7 @@ const finding: Finding = { heading: 'F', text: paragraph, claimId: 'a-1', check:
 
 // A game lesson in the build order with the core and two picked games, the roulette and ship it. QUIZ-607, QUIZ-620, QUIZ-725.
 // Five paragraphs of 120 words and two apply steps of 2 words: 604 words.
-const valid: Lesson = {
+const valid: ReadLesson = {
     id: 'valid',
     area: 'a',
     title: 'Valid',
@@ -58,28 +58,6 @@ describe('lessonProblems', () => {
         expect(problems).toEqual([]);
     });
 
-    // QUIZ-1407. A lesson that opens on a belief to bet on.
-    const withBet: Lesson = { ...valid, bet: { saidIn: 'Said at lunch', belief: 'It always works.' }, order: ['bet', ...valid.order] };
-
-    it('accepts a lesson with a bet', () => {
-        const problems = lessonProblems([withBet], citations);
-        expect(problems).toEqual([]);
-    });
-
-    it('reports an order that leaves out the bet', () => {
-        const problems = lessonProblems([{ ...withBet, order: valid.order }], citations);
-        expect(problems)
-            .toEqual(['valid: order leaves out bet']);
-    });
-
-    it('reports a belief of 13 words', () => {
-        const belief = 'One two three four five six seven eight nine ten eleven twelve thirteen.';
-
-        const problems = lessonProblems([{ ...withBet, bet: { saidIn: 'Said at lunch', belief } }], citations);
-        expect(problems)
-            .toEqual(['valid: belief has 13 words, over 12']);
-    });
-
     // QUIZ-1408, QUIZ-1409, QUIZ-1410. A lesson that the player plays.
     const play: Play = { toy: 'temperature', study: 'One study.', claimId: 'a-1', note: 'A toy.' };
     const decide: Decide = {
@@ -90,25 +68,38 @@ describe('lessonProblems', () => {
         walkedIn: 'Low means smarter.',
         leaving: 'Low means steadier.',
     };
-    const played: Lesson = { ...withBet, play, decide, prove: ['a-1', 'a-2'], order: ['bet', 'play', 'decide', 'close', 'sources'] };
+    const bet = { saidIn: 'Said at lunch', belief: 'It always works.' };
+    const played: PlayedLesson = {
+        id: 'valid', area: 'a', title: 'Valid', claimIds: ['a-1', 'a-2', 'a-3'],
+        bet, play, decide, prove: ['a-1', 'a-2'], order: ['bet', 'play', 'decide', 'close', 'sources'],
+    };
 
-    it('accepts a lesson with a toy and a call to make', () => {
+    it('accepts a lesson with a toy and a call to make, and a folklore claim among its sources', () => {
         const problems = lessonProblems([played], citations);
         expect(problems).toEqual([]);
     });
 
-    it.each<[string, Partial<Lesson>, string[]]>([
-        ['a toy with no bet', { bet: undefined }, ['valid: play has no bet']],
+    it('reports a bet with no call to make', () => {
+        const betOnly = { ...valid, bet } as Lesson;
+
+        const problems = lessonProblems([betOnly], citations);
+        expect(problems)
+            .toEqual(['valid: has a bet, so it needs play and decide']);
+    });
+
+    it.each<[string, Partial<PlayedLesson>, string[]]>([
+        ['an order that leaves out the bet', { order: ['play', 'decide', 'close', 'sources'] }, ['valid: order leaves out bet']],
+        ['a belief of 13 words', { bet: { ...bet, belief: 'One two three four five six seven eight nine ten eleven twelve thirteen.' } }, ['valid: belief has 13 words, over 12']],
         ['a toy whose claim the lesson does not list', { play: { ...play, claimId: 'b-1' } }, ['valid: play claim b-1 is not in claimIds']],
         ['a toy whose claim is folklore', { play: { ...play, claimId: 'a-3' } }, ['valid: play claim a-3 is folklore, not strong or moderate']],
-        ['a toy with no call to make', { decide: undefined }, ['valid: needs both or neither of play and decide']],
         ['two options', { decide: { ...decide, options: decide.options.slice(1) } }, ['valid: decide has 2 options, not 3']],
         ['no right option', { decide: { ...decide, options: decide.options.map(option => ({ ...option, right: false })) } }, ['valid: decide has 0 right options, not 1']],
         ['a job that went well 11 times', { decide: { ...decide, job: { ...decide.job, after: { label: 'After', good: 11 } } } }, ['valid: "After" counts 11, not a whole number from 0 to 10']],
         ['a job that went well 2.5 times', { decide: { ...decide, job: { ...decide.job, before: { label: 'Before', good: 2.5 } } } }, ['valid: "Before" counts 2.5, not a whole number from 0 to 10']],
         ['a question of 41 words', { decide: { ...decide, ask: `${word.repeat(40)}end?` } }, ['valid: ask has 41 words, over 40']],
-        ['no claims to prove', { prove: undefined }, ['valid: decide has no claims to prove']],
+        ['no claims to prove', { prove: [] }, ['valid: decide has no claims to prove']],
         ['a claim to prove that the lesson does not list', { prove: ['a-1', 'b-1'] }, ['valid: prove names b-1, which is not in claimIds']],
+        ['a claim to prove that is folklore', { prove: ['a-1', 'a-3'] }, ['valid: prove names a-3, which is folklore']],
         ['a page of the old lesson in the order', { order: ['bet', 'play', 'findings', 'decide', 'close', 'sources'] }, ['valid: order names findings, which the lesson does not have']],
     ])('reports %s', (_name, change, expected) => {
         const problems = lessonProblems([{ ...played, ...change }], citations);
@@ -257,7 +248,7 @@ describe('lessonProblems order', () => {
 describe('lessonProblems findings', () => {
     // A finding that carries the myth takes the place of the myth page.
     const mythOnFinding = ['idea', 'game', 'findings', 'show', 'apply', 'shipIt', 'close', 'sources'] satisfies Lesson['order'];
-    const withFindings = (findings: Lesson['findings'], order: Lesson['order'] = valid.order) => ({ ...valid, findings, order });
+    const withFindings = (findings: ReadLesson['findings'], order: Lesson['order'] = valid.order) => ({ ...valid, findings, order });
 
     it('accepts one page for each finding', () => {
         const lesson = withFindings([finding, { ...finding, claimId: 'a-2' }]);

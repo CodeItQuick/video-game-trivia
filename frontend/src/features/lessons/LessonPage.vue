@@ -187,7 +187,7 @@ const guessLine = (claimId: string) => {
 };
 // QUIZ-729. A table row that names a claim carries the badge of the finding on that claim.
 const rowBadges = computed(() => {
-  const graphic = lesson.value?.show.graphic;
+  const graphic = lesson.value?.show?.graphic;
   const claimIds = graphic?.kind === 'table' ? graphic.claimIds : undefined;
   if (!claimIds) {return;}
   const badges = claimIds.map(claimId => {
@@ -404,7 +404,7 @@ onUnmounted(() => {
 
       <LessonGame v-if="lesson.game && mounted('game')" v-show="isVisible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
 
-      <section v-if="mounted('show')" v-show="isVisible('show')" class="lesson-show mb-6">
+      <section v-if="lesson.show && mounted('show')" v-show="isVisible('show')" class="lesson-show mb-6">
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" :row-badges="rowBadges" @finished="finishedByStep.show = $event" />
       </section>
@@ -463,14 +463,12 @@ onUnmounted(() => {
       <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="isVisible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
 
       <section v-if="mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
-        <template v-if="lesson.bossFight">
-          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" :belief="lesson.decide?.walkedIn" @finished="finishedByStep.close = $event" />
-          <p class="lesson-not-covered text-(length:--type-sm) mt-3">
-            {{ lesson.bossFight.notCovered }}
-            <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-accent underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
-          </p>
-        </template>
-        <p v-else>{{ lesson.close }}</p>
+        <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" :belief="lesson.decide?.walkedIn" @finished="finishedByStep.close = $event" />
+        <p v-if="lesson.bossFight" class="lesson-not-covered text-(length:--type-sm) mt-3">
+          {{ lesson.bossFight.notCovered }}
+          <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-accent underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
+        </p>
+        <p v-else-if="lesson.close">{{ lesson.close }}</p>
       </section>
 
       <div v-if="mounted('sources')" v-show="isVisible('sources')">

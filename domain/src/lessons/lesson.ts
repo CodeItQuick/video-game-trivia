@@ -118,18 +118,34 @@ The key of a lesson page. `findings` stands for one page for each finding. QUIZ-
 */
 export type StepKey = 'bet' | 'play' | 'decide' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
-export type Lesson = {
+type LessonBase = {
     id: string;
     area: string;
     title: string;
     claimIds: string[];
-    bet?: Bet;
-    play?: Play;
-    decide?: Decide;
     /**
-    The claims that the three questions of a lesson with `decide` are about, in the order they are asked. QUIZ-1410.
+    The page order. It names each page of the lesson once. QUIZ-725.
     */
-    prove?: string[];
+    order: StepKey[];
+};
+
+/**
+A lesson that the player plays. QUIZ-1419.
+*/
+export type PlayedLesson = LessonBase & {
+    bet: Bet;
+    play: Play;
+    decide: Decide;
+    /**
+    The claims that the three questions are about, in the order they are asked. QUIZ-1410.
+    */
+    prove: string[];
+};
+
+/**
+A lesson of pages to read, with games between them.
+*/
+export type ReadLesson = LessonBase & {
     /**
     The heading of each section, in page order. The myth heading sits on `myth`, so a myth always has one. QUIZ-550.
     */
@@ -163,8 +179,9 @@ export type Lesson = {
     lesson does not cover, with a link when another lesson covers it. QUIZ-600.
     */
     bossFight?: { notCovered: string; seeLessonId?: string };
-    /**
-    The page order. It names each page of the lesson once. QUIZ-725.
-    */
-    order: StepKey[];
 };
+
+/**
+`'decide' in lesson` tells the two apart.
+*/
+export type Lesson = ReadLesson | PlayedLesson;

@@ -125,11 +125,12 @@ export type LessonView = {
   decide?: Decide;
   // The claims that the three questions are about. QUIZ-1410.
   prove?: string[];
-  headings: { idea: string; show: string; apply: string; close: string };
-  idea: string;
-  show: { graphic: Graphic; alt: string; illustrative: boolean };
+  // The pages to read. A lesson that is played has none of them. QUIZ-1419.
+  headings?: { idea: string; show: string; apply: string; close: string };
+  idea?: string;
+  show?: { graphic: Graphic; alt: string; illustrative: boolean };
   // One page for each finding. QUIZ-726.
-  findings: Finding[];
+  findings?: Finding[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   gapGuesser?: GapGuesser;
