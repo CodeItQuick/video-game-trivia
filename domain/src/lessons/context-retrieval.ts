@@ -2167,8 +2167,44 @@ export const quiz772Lessons: readonly Lesson[] = [semanticChunkingWorthIt, whatE
 export const nearMissesHurtMost: Lesson = {
     id: 'near-misses-hurt-most',
     area: 'context_retrieval',
-    title: 'Near misses hurt more',
+    title: 'Which page did the damage',
     claimIds: ['context_retrieval-80', 'context_retrieval-10', 'context_retrieval-78'],
+    // QUIZ-1415. The player pulls the page that misleads the bot. The rest of the text stays out of sight until QUIZ-1419.
+    bet: { saidIn: 'Said while building a help bot', belief: 'Give it more pages. More can\'t hurt.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'Tests on open models found the same: pages that seem relevant but don\'t hold the answer hurt more than unrelated ones.',
+        claimId: 'context_retrieval-10',
+        note: 'The shop is made up. The studies are from 2024.',
+    },
+    decide: {
+        who: 'Leo',
+        ask: 'The bot still tells people 30 days. The search sends it the 10 closest pages. Should I send 20, so the right one is always in there?',
+        job: {
+            title: 'Ten questions about returns',
+            unit: 'answered right',
+            before: { label: 'With the old pages', good: 5 },
+            after: { label: 'Without them', good: 9 },
+        },
+        options: [
+            {
+                text: 'Send 20. The right page will be in there.',
+                reply: 'It was in there already. Now the refund pages from two and three years ago are in there too, and it quotes those.',
+            },
+            {
+                text: 'Take the old refund pages out of the search.',
+                reply: 'Done. It says 14 days now, and the search still sends 10 pages.',
+                right: true,
+            },
+            {
+                text: 'Drop Careers and Store hours. They\'re useless.',
+                reply: 'They\'re gone, and it still says 30 days. It never used those.',
+            },
+        ],
+        walkedIn: 'More pages can\'t hurt.',
+        leaving: 'Watch out for the page that looks right and isn\'t.',
+    },
+    prove: ['context_retrieval-10', 'context_retrieval-80'],
     headings: {
         idea: 'Ten Passages That All Look on Topic',
         show: 'What the Top Ranks Held',
@@ -2228,7 +2264,6 @@ export const nearMissesHurtMost: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your assistant takes the ten passages that score highest on similarity and sends them all to a small open model. Many questions from your users are vague. A teammate says that the top ten are safe because they all look on topic, and that a step that picks among them is wasted work. What do you do?',
-        hook: true,
         options: [
             {
                 text: 'Send the top ten as they are, because a retriever rarely ranks a distracting passage that high.',
@@ -2255,7 +2290,7 @@ export const nearMissesHurtMost: Lesson = {
         notCovered: 'This lesson does not cover how a context cut to fewer tokens moves accuracy.',
         seeLessonId: 'fewer-tokens-better-answers',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const fewerTokensBetterAnswers: Lesson = {
