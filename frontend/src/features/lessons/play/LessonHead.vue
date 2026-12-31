@@ -39,7 +39,7 @@ const marks = computed(() => {
       <p class="lesson-head__subject">
         <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link">{{ lesson.branchLabel ?? 'All lessons' }}</a>
       </p>
-      <p class="lesson-head__title">{{ lesson.title }}</p>
+      <component :is="current === 'decide' ? 'h1' : 'p'" class="lesson-head__title">{{ lesson.title }}</component>
     </div>
     <ol v-if="marks.length > 0" class="lesson-head__marks" aria-label="Parts of this lesson">
       <li v-for="mark in marks" :key="mark.key" class="lesson-head__mark" :class="{ 'lesson-head__mark--reached': mark.isEarlier || mark.isCurrent }">

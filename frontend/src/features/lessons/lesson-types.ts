@@ -89,7 +89,23 @@ export type Finding = {
 // The belief that opens a lesson. QUIZ-1407.
 export type Bet = { saidIn: string; belief: string };
 
-export type StepKey = 'bet' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+// The toy that breaks the belief, by its name. QUIZ-1408.
+export type ToyName = 'temperature' | 'stop-the-run' | 'pull-a-page' | 'find-the-target' | 'move-the-lens' | 'draw-your-guess' | 'shield';
+export type Play = { toy: ToyName; study: string; claimId: string; note: string };
+
+// A teammate asks for a call on a made-up job. `good` counts how many of ten went well. QUIZ-1409.
+export type JobResult = { label: string; good: number };
+export type DecideOption = { text: string; reply: string; right?: boolean };
+export type Decide = {
+  who: string;
+  ask: string;
+  job: { title: string; unit: string; before: JobResult; after: JobResult };
+  options: DecideOption[];
+  walkedIn: string;
+  leaving: string;
+};
+
+export type StepKey = 'bet' | 'play' | 'decide' | 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
   /**
@@ -105,6 +121,10 @@ export type LessonView = {
   title: string;
   claimIds: string[];
   bet?: Bet;
+  play?: Play;
+  decide?: Decide;
+  // The claims that the three questions are about. QUIZ-1410.
+  prove?: string[];
   headings: { idea: string; show: string; apply: string; close: string };
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
@@ -133,3 +153,6 @@ export type LessonView = {
   branchLabel: string | null;
   trackId: string | null;
 };
+
+// A lesson that the player plays: it has a bet, a toy and a call to make. QUIZ-1408.
+export type PlayedLessonView = LessonView & { bet: Bet; play: Play; decide: Decide };

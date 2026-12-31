@@ -1031,3 +1031,41 @@ describe('a lesson with a bet', () => {
     expect(wrapper.find('.belief-strip').exists()).toBe(false);
   });
 });
+
+// QUIZ-1408, QUIZ-1409. The same lesson with a toy and a call to make.
+const PLAYED_LESSON = {
+  ...BET_LESSON,
+  play: { toy: 'temperature', study: 'One study.', claimId: 'agentic_coding-26', note: 'A toy.' },
+  decide: {
+    who: 'Sam',
+    ask: 'Do I add ten more?',
+    job: { title: 'The nightly job', unit: 'jobs ran', before: { label: 'Before', good: 4 }, after: { label: 'After', good: 9 } },
+    options: [{ text: 'Add them.', reply: 'It broke.' }, { text: 'Merge some.', reply: 'It ran.', right: true }, { text: 'Leave it.', reply: 'Six broke.' }],
+    walkedIn: 'More is better.',
+    leaving: 'Fewer is clearer.',
+  },
+  prove: ['agentic_coding-26'],
+  order: ['bet', 'play', 'decide', 'close', 'sources'],
+};
+
+describe('a lesson that the player plays', () => {
+  it('marks the current screen, and leads back to an earlier one', async () => {
+    mockFetchJson(PLAYED_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(textsAt(wrapper, '.lesson-head__mark')).toEqual(['Bet', 'Play', 'Decide']);
+    expect(textAt(wrapper, '[aria-current="step"]')).toBe('Play');
+    expect(hrefAt(wrapper, '.lesson-head__mark a')).toBe('?lesson=tool-selection&step=1&track=ai-assisted-developer');
+  });
+
+  it('opens an earlier screen from its mark with no page load', async () => {
+    mockFetchJson(PLAYED_LESSON);
+    const wrapper = await mountLesson(2);
+
+    await wrapper.get('.lesson-head__mark a').trigger('click');
+    await flushPromises();
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 1 of 5');
+  });
+});

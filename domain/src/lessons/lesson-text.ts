@@ -10,6 +10,11 @@ The rate of the read time on a lesson card. QUIZ-583.
 */
 const WORDS_PER_MINUTE = 200;
 
+/**
+The time of a lesson that the player plays. An estimate, until QUIZ-1412 times it. QUIZ-1411.
+*/
+const PLAYED_MINUTES = 4;
+
 export function wordCount(texts: string[]): number {
     const joined = texts.join(' ');
     const tokens = joined.split(/\s+/);
@@ -82,6 +87,7 @@ export function lessonWordCount(lesson: Lesson): number {
 }
 
 export function readMinutes(lesson: Lesson): number {
+    if (lesson.decide) {return PLAYED_MINUTES;}
     const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
     const roundedMinutes = Math.ceil(minutes);
     return roundedMinutes;

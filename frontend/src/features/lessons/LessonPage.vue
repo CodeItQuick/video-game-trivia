@@ -12,11 +12,13 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import BeliefStrip from './play/BeliefStrip.vue';
 import BetScreen from './play/BetScreen.vue';
+import DecideScreen from './play/DecideScreen.vue';
+import PlayScreen from './play/PlayScreen.vue';
 import { rememberBet, rememberedBet } from './play/lesson-bet';
 import { LESSON_NAVIGATION } from './play/lesson-navigation';
 import { PLAY_STEPS } from './play/play-steps';
 import { lessonSteps, rememberStep } from './lesson-steps';
-import type { LessonView } from './lesson-types';
+import type { LessonView, PlayedLessonView } from './lesson-types';
 import { lessonLinkFromLocation, withTrack } from '../../lesson-link';
 import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
@@ -232,6 +234,13 @@ const onPlayStep = computed(() => {
   const isPlayStep = PLAY_STEPS.has(key);
   return isPlayStep;
 });
+// QUIZ-1408. The lesson once more, for the screens that need its toy and its call to make.
+const playedLesson = computed(() => {
+  const { bet: belief, play, decide } = lesson.value ?? {};
+  if (!belief || !play || !decide || !lesson.value) {return;}
+  const played: PlayedLessonView = { ...lesson.value, bet: belief, play, decide };
+  return played;
+});
 const showsStrip = computed(() => Boolean(lesson.value?.bet) && !onPlayStep.value && stepKey.value !== 'sources');
 // QUIZ-672. Undefined on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});
@@ -283,12 +292,15 @@ const goToStep = (event: MouseEvent, index: number) => {
   openStep(index);
 };
 provide(LESSON_NAVIGATION, { stepHref, goToStep });
+const openNextStep = () => {
+  openStep(stepIndex.value + 1);
+};
 // QUIZ-1407. Read back from the browser, so the strip shows only a bet that a reload keeps too.
 const bet = ref(rememberedBet(lessonId));
 const lockBet = (index: number) => {
   rememberBet(lessonId, index);
   bet.value = rememberedBet(lessonId);
-  openStep(stepIndex.value + 1);
+  openNextStep();
 };
 const onPopState = () => {
   const link = lessonLinkFromLocation(globalThis.location.search);
@@ -371,6 +383,8 @@ onUnmounted(() => {
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
       <BetScreen v-if="lesson.bet && mounted('bet')" v-show="isVisible('bet')" :lesson="lesson" :bet="lesson.bet" :kept="bet" @locked="lockBet" />
+      <PlayScreen v-if="playedLesson && mounted('play')" v-show="isVisible('play')" :lesson="playedLesson" :bet="bet" @next="openNextStep" />
+      <DecideScreen v-if="playedLesson && mounted('decide')" v-show="isVisible('decide')" :lesson="playedLesson" :bet="bet" @next="openNextStep" />
 
       <!-- QUIZ-1133. A second read is safe, and the page says so on its first step. -->
       <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary" :class="onPlayStep ? 'lesson-completed-note--under mt-4' : 'mb-2'">

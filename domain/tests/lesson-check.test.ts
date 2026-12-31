@@ -3,7 +3,7 @@ import { claimsWithoutLesson, keyedQuestionCount, lessonProblems, sentenceCount 
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { Finding, Game, GameOption, GapGuesser, Lesson } from '../src/lessons/lesson.js';
+import type { Decide, Finding, Game, GameOption, GapGuesser, Lesson, Play } from '../src/lessons/lesson.js';
 
 const gradedCitation = (
     claimId: string,
@@ -78,6 +78,41 @@ describe('lessonProblems', () => {
         const problems = lessonProblems([{ ...withBet, bet: { saidIn: 'Said at lunch', belief } }], citations);
         expect(problems)
             .toEqual(['valid: belief has 13 words, over 12']);
+    });
+
+    // QUIZ-1408, QUIZ-1409, QUIZ-1410. A lesson that the player plays.
+    const play: Play = { toy: 'temperature', study: 'One study.', claimId: 'a-1', note: 'A toy.' };
+    const decide: Decide = {
+        who: 'Sam',
+        ask: 'Do I turn it down?',
+        job: { title: 'The job', unit: 'ran', before: { label: 'Before', good: 4 }, after: { label: 'After', good: 9 } },
+        options: [{ text: 'Leave it.', reply: 'It crashed.' }, { text: 'Turn it down.', reply: 'It ran.', right: true }, { text: 'Turn it up.', reply: 'Nine crashed.' }],
+        walkedIn: 'Low means smarter.',
+        leaving: 'Low means steadier.',
+    };
+    const played: Lesson = { ...withBet, play, decide, prove: ['a-1', 'a-2'], order: ['bet', 'play', 'decide', 'close', 'sources'] };
+
+    it('accepts a lesson with a toy and a call to make', () => {
+        const problems = lessonProblems([played], citations);
+        expect(problems).toEqual([]);
+    });
+
+    it.each<[string, Partial<Lesson>, string[]]>([
+        ['a toy with no bet', { bet: undefined }, ['valid: play has no bet']],
+        ['a toy whose claim the lesson does not list', { play: { ...play, claimId: 'b-1' } }, ['valid: play claim b-1 is not in claimIds']],
+        ['a toy whose claim is folklore', { play: { ...play, claimId: 'a-3' } }, ['valid: play claim a-3 is folklore, not strong or moderate']],
+        ['a toy with no call to make', { decide: undefined }, ['valid: needs both or neither of play and decide']],
+        ['two options', { decide: { ...decide, options: decide.options.slice(1) } }, ['valid: decide has 2 options, not 3']],
+        ['no right option', { decide: { ...decide, options: decide.options.map(option => ({ ...option, right: false })) } }, ['valid: decide has 0 right options, not 1']],
+        ['a job that went well 11 times', { decide: { ...decide, job: { ...decide.job, after: { label: 'After', good: 11 } } } }, ['valid: "After" counts 11, not a whole number from 0 to 10']],
+        ['a job that went well 2.5 times', { decide: { ...decide, job: { ...decide.job, before: { label: 'Before', good: 2.5 } } } }, ['valid: "Before" counts 2.5, not a whole number from 0 to 10']],
+        ['a question of 41 words', { decide: { ...decide, ask: `${word.repeat(40)}end?` } }, ['valid: ask has 41 words, over 40']],
+        ['no claims to prove', { prove: undefined }, ['valid: decide has no claims to prove']],
+        ['a claim to prove that the lesson does not list', { prove: ['a-1', 'b-1'] }, ['valid: prove names b-1, which is not in claimIds']],
+        ['a page of the old lesson in the order', { order: ['bet', 'play', 'findings', 'decide', 'close', 'sources'] }, ['valid: order names findings, which the lesson does not have']],
+    ])('reports %s', (_name, change, expected) => {
+        const problems = lessonProblems([{ ...played, ...change }], citations);
+        expect(problems).toEqual(expected);
     });
 
     it('reports an unknown claim', () => {

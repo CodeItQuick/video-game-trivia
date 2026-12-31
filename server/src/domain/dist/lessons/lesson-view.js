@@ -117,12 +117,13 @@ function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGr
     const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
         const ideaSentences = (0, lesson_text_js_1.sentencesOf)(lesson.idea);
+        const opening = lesson.bet ? `“${lesson.bet.belief}”` : ideaSentences[0];
         const minutes = (0, lesson_text_js_1.readMinutes)(lesson);
         return {
             id: lesson.id,
             title: lesson.title,
             questionCount,
-            opening: ideaSentences[0],
+            opening,
             minutes,
             group,
         };

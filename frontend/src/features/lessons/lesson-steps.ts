@@ -5,6 +5,8 @@ export type LessonStep = { key: string; title: string };
 
 const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => string> = {
   bet: lesson => lesson.bet?.belief ?? '',
+  play: () => 'Play',
+  decide: () => 'Decide',
   idea: lesson => lesson.headings.idea,
   game: lesson => lesson.game?.heading ?? '',
   show: lesson => lesson.headings.show,

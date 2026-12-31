@@ -56,6 +56,17 @@ describe('bossQuestions', () => {
 
         expect(bossFight).toHaveLength(5);
     });
+
+    // QUIZ-1410.
+    it('asks three questions about the claims to prove, and no others', () => {
+        const bank = [raw('One-a?'), raw('Two-a?'), raw('Two-b?'), raw('Two-c?'), raw('Two-d?')];
+        const citations = { 'One-a?': [cite('a-1')], 'Two-a?': [cite('a-2')], 'Two-b?': [cite('a-2')], 'Two-c?': [cite('a-2')], 'Two-d?': [cite('a-2')] };
+
+        const bossFight = bossQuestions({ ...lesson, prove: ['a-2'] }, citations, bank);
+        const asked = bossFight.map(q => q.question);
+
+        expect(asked).toEqual(['Two-a?', 'Two-b?', 'Two-c?']);
+    });
 });
 
 describe('the shipped boss fights', () => {

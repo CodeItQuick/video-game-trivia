@@ -17,6 +17,9 @@ const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
 const MAX_BELIEF_WORDS = 12;
+const MAX_ASK_WORDS = 40;
+const DECIDE_OPTIONS = 3;
+const JOB_RUNS = 10;
 
 /**
 The games a writer picks for a lesson. QUIZ-607.
@@ -64,8 +67,10 @@ function gameLessonProblems(lesson: Lesson): string[] {
 
 /**
 The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726.
+A lesson with a toy has five, whatever old text its file still holds. QUIZ-1409.
 */
 export function stepKeysOf(lesson: Lesson): StepKey[] {
+    if (lesson.play) {return ['bet', 'play', 'decide', 'close', 'sources'];}
     const hasMythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
         Boolean(lesson.bet) && 'bet', 'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
@@ -152,6 +157,8 @@ export function lessonProblems(
         const applySteps = applyStepProblems(lesson);
         const findings = findingProblems(lesson);
         const bet = betProblems(lesson);
+        const play = playProblems(lesson, byId);
+        const decide = decideProblems(lesson);
         const earlierLessons = lessons.slice(0, index);
         const repeatedClaims = repeatedClaimProblems(lesson, earlierLessons, byId);
         problems.push(
@@ -171,6 +178,8 @@ export function lessonProblems(
             ...applySteps,
             ...findings,
             ...bet,
+            ...play,
+            ...decide,
             ...repeatedClaims,
         );
     }
@@ -490,6 +499,71 @@ function betProblems(lesson: Lesson): string[] {
     if (!lesson.bet) {return [];}
     const words = wordCount([lesson.bet.belief]);
     return words > MAX_BELIEF_WORDS ? [`${lesson.id}: belief has ${words} words, over ${MAX_BELIEF_WORDS}`] : [];
+}
+
+/**
+A toy answers a bet, and its study is a claim of the lesson that a lesson may teach as fact. QUIZ-1408.
+*/
+function playProblems(lesson: Lesson, byId: ClaimsById): string[] {
+    const { id, play } = lesson;
+    if (!play) {return [];}
+    const problems: string[] = [];
+    if (!lesson.bet) {
+        const message = `${id}: play has no bet`;
+        problems.push(message);
+    }
+    if (!lesson.claimIds.includes(play.claimId)) {
+        const message = `${id}: play claim ${play.claimId} is not in claimIds`;
+        problems.push(message);
+    }
+    const grade = byId.get(play.claimId)?.grade;
+    const isTeachable = grade === undefined || grade === 'strong' || grade === 'moderate';
+    if (!isTeachable) {
+        const message = `${id}: play claim ${play.claimId} is ${grade}, not strong or moderate`;
+        problems.push(message);
+    }
+    return problems;
+}
+
+/**
+One right call of three on a job of ten runs, then the claims to prove it on. QUIZ-1409, QUIZ-1410.
+*/
+function decideProblems(lesson: Lesson): string[] {
+    const { id, decide } = lesson;
+    if (Boolean(lesson.play) !== Boolean(decide)) {return [`${id}: needs both or neither of play and decide`];}
+    if (!decide) {return [];}
+    const problems: string[] = [];
+    if (decide.options.length !== DECIDE_OPTIONS) {
+        const message = `${id}: decide has ${decide.options.length} options, not ${DECIDE_OPTIONS}`;
+        problems.push(message);
+    }
+    const rightOptions = decide.options.filter(option => option.right).length;
+    if (rightOptions !== 1) {
+        const message = `${id}: decide has ${rightOptions} right options, not 1`;
+        problems.push(message);
+    }
+    for (const { label, good } of [decide.job.before, decide.job.after]) {
+        const isCount = Number.isSafeInteger(good) && good >= 0 && good <= JOB_RUNS;
+        if (isCount) {continue;}
+        const message = `${id}: "${label}" counts ${good}, not a whole number from 0 to ${JOB_RUNS}`;
+        problems.push(message);
+    }
+    const askWords = wordCount([decide.ask]);
+    if (askWords > MAX_ASK_WORDS) {
+        const message = `${id}: ask has ${askWords} words, over ${MAX_ASK_WORDS}`;
+        problems.push(message);
+    }
+    const prove = lesson.prove ?? [];
+    if (prove.length === 0) {
+        const message = `${id}: decide has no claims to prove`;
+        problems.push(message);
+    }
+    for (const claimId of prove) {
+        if (lesson.claimIds.includes(claimId)) {continue;}
+        const message = `${id}: prove names ${claimId}, which is not in claimIds`;
+        problems.push(message);
+    }
+    return problems;
 }
 
 /**
