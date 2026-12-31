@@ -502,8 +502,8 @@ describe('LessonList as a chapter', () => {
     const takenView = [textAt(taken, '.lesson-list-branch-quiz'), textAt(taken, '.lesson-list-branch-status .quiz-status__latest')];
 
     expect([notTakenView, takenView]).toEqual([
-      ['Take the whole-branch quiz', false],
-      ['Retake the whole-branch quiz', 'Whole-branch quiz: 6/10 (60%) latest'],
+      ['Take the subject quiz', false],
+      ['Retake the subject quiz', 'Subject quiz: 6/10 (60%) latest'],
     ]);
   });
 
