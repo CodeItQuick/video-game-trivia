@@ -1010,7 +1010,7 @@ ticket.
 **Shipped:** `DrawYourGuessToy.vue` and `draw-your-guess.ts`, in the lesson now titled "Did it save you time?". QUIZ-1423 holds two of its three questions.
 
 ### QUIZ-1419 · Drop the old text of the lessons you play
-**Type:** Refactor | **Priority:** P2
+**Type:** Refactor | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1415, QUIZ-1416, QUIZ-1417, QUIZ-1418
 **Discovered by:** planning this epic on 2026-12-31. Each lesson with a bet still carries the old text that
 nobody sees, because `Lesson` asks for it and the build checks it. AI Security has no lessons, so its
@@ -1050,6 +1050,8 @@ in `prove`, and one for a `bet` with no `decide`, with the literal messages.
 - The six lessons look and work as before, with the same questions, minutes and sources
 - `npm run build` in `domain/` fails when a lesson has a `bet` and no `decide`
 - `git diff --stat` shows that the six lesson files only lost lines
+
+**Shipped:** `Lesson` is a `ReadLesson` or a `PlayedLesson` in `lesson.ts`, and the six lessons hold only what a player sees. The line about what a lesson does not cover went with the old text.
 
 ### QUIZ-1420 · Hold back the orders hidden in an email
 **Type:** Feature | **Priority:** P2
@@ -1287,7 +1289,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | No |
+| QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
 | QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
 | QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
