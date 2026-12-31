@@ -59,5 +59,5 @@ two `.vue` components, which only resolve inside Vite.
   `support/candidate.ts` selects by. Reach for the group rather than the text:
   an option's name is its answer, so it changes with every question.
 - Do not branch on what is on screen. `isVisible()` does not wait, so probing
-  races the re-render. Every quiz auto-advances since QUIZ-073, so there is one
-  path: click, then wait for the question text to change.
+  races the re-render. A quiz shows a reply after each answer (QUIZ-1401), so there is one
+  path: click an option, click the button of the reply, then wait for the count to change.

@@ -63,8 +63,8 @@ only.
 The epic closes after QUIZ-1391 to QUIZ-1404 are done or skipped, and after an
 `adversarial-pr-review` of its whole diff.
 
-The review of QUIZ-1391 to QUIZ-1404, without QUIZ-1401, ran on 2026-12-31. Its defects are
-fixed, and QUIZ-1405 and QUIZ-1406 hold the rest. QUIZ-1401 waits for a yes of the user.
+The review of QUIZ-1391 to QUIZ-1404 ran on 2026-12-31, with one more pass for QUIZ-1401. The
+defects are fixed, and QUIZ-1405 and QUIZ-1406 hold the rest.
 
 ### QUIZ-1391 · Give every screen the Catalogue colors and font
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -516,8 +516,9 @@ far they are.
 - At 390 × 844, the first option of a question with a three-line setup shows without a scroll
 
 ### QUIZ-1401 · Say right or wrong after each answer
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1399
+**Shipped:** 2026-12-31. The user said yes on the same day. `GamePlay.vue` shows the verdict, the reason and one button after each answer, with the reply of the Practice page. After the last answer the only way on is the results, so "Quit to the track" is not there.
 **Discovered by:** the chosen design. Its question screen shows `Correct`, the reason and
 a "Next question" button. Today a quiz goes on at once, and a player learns which answers
 were wrong only at the end.
@@ -702,7 +703,7 @@ as any other page.
 | QUIZ-1398 | Open any subject from its card | E108 The Catalogue Design | P2 | Yes |
 | QUIZ-1399 | Set the question and its options in one column | E108 The Catalogue Design | P2 | Yes |
 | QUIZ-1400 | Show the subject's cover beside the question | E108 The Catalogue Design | P2 | Yes |
-| QUIZ-1401 | Say right or wrong after each answer | E108 The Catalogue Design | P2 | No |
+| QUIZ-1401 | Say right or wrong after each answer | E108 The Catalogue Design | P2 | Yes |
 | QUIZ-1402 | Give the results the same cover and a clear order | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | Yes |

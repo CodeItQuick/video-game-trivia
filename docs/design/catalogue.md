@@ -165,6 +165,11 @@ short band with no drawing, so that the question stays near the top.
 The question comes after its setup. The options stand in one column, aligned left,
 each at least 60 px high.
 
+After an answer, the verdict stands in place of the question: `Right`, `Partly right` or
+`Wrong`. The question, the marked options, the reason and its sources follow, then one filled
+button, `Next question` or `See your results`. The cover does not change until the next
+question. A survey has no right answer, so it goes on at once.
+
 ## Where the app differs from the pictures
 
 | In the pictures | In the app | Why |
@@ -172,6 +177,6 @@ each at least 60 px high.
 | The options have no edge | They keep a 1 px `--color-border-control` edge | `e2e/accessibility.spec.ts` holds an answer option to a 3:1 edge |
 | The header has no track button | It keeps one | It is the way back from every other page, and between tracks when two are listed |
 | The dashboard, the score and the counts are missing | They stay, below the panel and at the foot | Players use them, and nobody decided to remove them |
+| The verdict stands under the options, and a wrong answer says "Not quite" | It stands above the question, and says `Wrong` | It is the reply of the Practice page, and a phone shows it with no scroll |
 | "Complete" means that every lesson is read | It keeps the app's meaning | A subject also needs its topics and its whole-subject quiz |
 | A phone shows the drawing above the question | It does not | The drawing pushed the question more than 400 px down |
-| Right or wrong shows after each answer | Not yet | It changes how a quiz works, so it waits for a decision in QUIZ-1401 |

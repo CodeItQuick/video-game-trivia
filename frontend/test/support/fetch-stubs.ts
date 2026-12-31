@@ -7,8 +7,8 @@ const okResponse = (body: Record<string, unknown> | undefined) => {
 
 /**
 The three answers a component can get from `fetch`, as global stubs. Each one
-answers every call the test makes. For a different response per call, use
-`mockFetchSequence` or `mockFetchByPath`.
+answers every call the test makes. For a different response per path, use
+`mockFetchByPath`.
 
 Call `vi.unstubAllGlobals()` in `afterEach`, which every spec here does.
 */
@@ -77,24 +77,6 @@ export const mockFetchRejectingPath = (failingPath: string, body: Record<string,
     return answered;
   };
   const fetchStub = vi.fn(answer);
-  vi.stubGlobal('fetch', fetchStub);
-};
-
-/**
-Answers each call with the next response, then repeats the last one.
-*/
-export const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
-  let call = 0;
-  const lastIndex = responses.length - 1;
-  const fetchStub = vi.fn();
-  fetchStub.mockImplementation(() => {
-    const index = Math.min(call, lastIndex);
-    const body = responses[index];
-    call++;
-    const response = okResponse(body);
-    const answered = Promise.resolve(response);
-    return answered;
-  });
   vi.stubGlobal('fetch', fetchStub);
 };
 

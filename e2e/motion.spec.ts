@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { startBranch, playToGameOver, firstOption, questionHeading } from './support/candidate';
+import { startBranch, playToGameOver, firstOption, nextButton, questionHeading } from './support/candidate';
 import { authoredRules, watchLeavingQuestion } from './support/styles';
 
 /**
@@ -16,8 +16,8 @@ test('the question block crossfades on change, and the leaving one is not clicka
     const leavingPointerEvents = await watchLeavingQuestion(page);
 
     await firstOption(page).click();
-
     await expect.poll(leavingPointerEvents).toBe('none');
+    await nextButton(page).click();
     await expect(questionHeading(page)).not.toHaveText(first!);
 });
 

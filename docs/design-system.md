@@ -223,6 +223,12 @@ gap. An option is at least 60 px high, with `--corner-lg`, 10 px by 22 px paddin
 and 500 weight. The question above takes `--type-question`, and its setup is
 `--color-text-secondary` at 1.1875rem.
 
+### Reply to an answer
+
+`GamePlay.vue` and `PracticePage.vue` put it in place of the question: a verdict in words,
+which takes the focus, then `QuestionReview` with `why-after-answers`, then one filled button.
+An error of that button shows beside it, because the top of the page can be off screen.
+
 ### Cover panel
 
 `CoverPanel.vue` takes a `subject`, a `title` and an optional `eyebrow`, and a slot.

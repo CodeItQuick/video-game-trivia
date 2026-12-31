@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { openTrack, startBranch, playToGameOver, firstOption } from './support/candidate';
+import { openTrack, startBranch, playToGameOver, firstOption, nextButton } from './support/candidate';
 import { contrastRatio } from './support/styles';
 const { branchId, quiz } = trackBranches[0]!;
 
@@ -48,9 +48,10 @@ test('a failed end-turn does not raise a banner the player cannot act on', async
     await firstOption(page).click();
     await endTurnFailed;
 
-    // The answer landed and the next question loaded, so there is nothing for
-    // the player to retry. Previously this painted "Failed to advance turn".
-    await expect(firstOption(page)).toBeVisible();
+    // The answer landed and the quiz can go on, so there is nothing for the
+    // player to retry. Previously this painted "Failed to advance turn".
+    await nextButton(page).click();
+    await expect(page.getByText('Question 2 of')).toBeVisible();
     await expect(page.getByText('Failed to advance turn')).toHaveCount(0);
 });
 

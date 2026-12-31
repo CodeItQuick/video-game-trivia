@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, shallowRef } from 'vue';
+import AppButton from '../../components/AppButton.vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import CoverPanel from '../../components/CoverPanel.vue';
-import QuestionReport from '../../components/QuestionReport.vue';
+import QuestionReview from '../../components/QuestionReview.vue';
 import QuestionSetup from '../../components/QuestionSetup.vue';
 import { quizCover } from '../../components/quiz-cover';
 import { useActiveTime } from '../../active-time';
+import { useLessonIndex } from '../learning/lesson-index';
 import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
@@ -41,14 +43,21 @@ const currentQuestion = ref<string | (string | undefined)[]>('Default Question')
 const currentSetup = ref('');
 const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
-// True from the moment an answer is submitted until the next question has been
-// asked. Every quiz auto-advances, so the options are replaced in place and a
-// second click would otherwise land on a question nobody has read yet.
+// True from the moment an answer is submitted until the reply shows, or until a
+// survey has asked its next question, so a second click sends no second answer.
 const answering = ref(false);
-// QUIZ-1243. The quiz moves on at once, so feedback is about the question before.
-// It stays on its question while the player writes.
-const lastAnswered = ref<QuestionReviewData>();
-const isWritingFeedback = ref(false);
+// QUIZ-1401. The result of the last answer, in place of its question. A survey has none.
+type Reply = { review: QuestionReviewData; gameOver: boolean; finalMmr: number; correctAnswers: number };
+const reply = ref<Reply>();
+const verdict = computed(() => {
+  const review = reply.value?.review;
+  if (review?.userAnswerIndex === review?.correctAnswerIndex) {return { text: 'Right', color: 'text-correct' };}
+  if ((review?.partialCredit ?? 0) > 0) {return { text: 'Partly right', color: 'text-amber' };}
+  return { text: 'Wrong', color: 'text-incorrect' };
+});
+const lessonIndex = useLessonIndex(properties.hostAddress);
+// The question and its result replace each other, so the focus moves to the new one.
+const vFocus = { mounted: (element: HTMLElement) => element.focus() };
 const activeTime = useActiveTime();
 const questionError = ref<string>();
 const actionError = ref<string>();
@@ -70,6 +79,7 @@ const askQuestion = async () => {
     currentSetup.value = askQuestionResponse?.setup || '';
     totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
     totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
+    reply.value = undefined;
   } catch {
     questionError.value = 'Failed to load question. Please try again.';
   }
@@ -89,19 +99,23 @@ const answerQuestion = async (answerIndex: number) => {
     const answerQuestionResponse = await response.json();
     console.log(answerQuestionResponse);
 
-    if (answerQuestionResponse?.gameOver) {
-      const finalMmr = answerQuestionResponse?.currentPlayerMMR || 0;
-      const correctAnswers = answerQuestionResponse?.currentPlayerCoins || 0;
+    const isOver = Boolean(answerQuestionResponse?.gameOver);
+    const finalMmr = answerQuestionResponse?.currentPlayerMMR || 0;
+    const correctAnswers = answerQuestionResponse?.currentPlayerCoins || 0;
+    // Absent when an answer is sent again after the quiz ended.
+    const review = answerQuestionResponse?.questionReview;
+    if (review && isMultipleChoice.value) {
+      reply.value = { review, gameOver: isOver, finalMmr, correctAnswers };
+      if (!isOver) {turnEnded.value = endTurn();}
+      return;
+    }
+
+    if (isOver) {
       emit('gameOver', finalMmr, correctAnswers);
       return;
     }
 
     totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
-    if (!isWritingFeedback.value) {lastAnswered.value = answerQuestionResponse?.questionReview;}
-
-    // Every quiz advances straight to the next question. Answers are reviewed
-    // together on the game-over screen, which is where the explanations and
-    // citations are shown.
     await endTurn();
     await askQuestion();
   } catch {
@@ -111,6 +125,22 @@ const answerQuestion = async (answerIndex: number) => {
   }
 };
 
+// The next question waits for the turn to end.
+const turnEnded = shallowRef(Promise.resolve());
+const isMovingOn = ref(false);
+const goOn = async () => {
+  // The button keeps the focus while the reply fades out, so a repeated Enter
+  // still arrives here, and would skip a question.
+  if (!reply.value || isMovingOn.value) {return;}
+  if (reply.value.gameOver) {
+    emit('gameOver', reply.value.finalMmr, reply.value.correctAnswers);
+    return;
+  }
+  isMovingOn.value = true;
+  await turnEnded.value;
+  await askQuestion();
+  isMovingOn.value = false;
+};
 
 const endTurn = async () => {
   actionError.value = undefined;
@@ -124,9 +154,8 @@ const endTurn = async () => {
       throw new Error(serverError);
     }
   } catch (error) {
-    // Deliberately not shown. There is no turn-advance control, so "try again"
-    // named an action the player cannot take, and the next question loads
-    // regardless, leaving a stale banner over a working screen.
+    // Deliberately not shown. The next question loads regardless, so the player
+    // has nothing to try again.
     console.error('end-turn failed', error);
   }
 };
@@ -157,7 +186,9 @@ void askQuestion();
       <!-- QUIZ-625. The only way out of a sitting. Each answer already
            counts on the branch, so leaving loses nothing but the result. -->
       <div class="flex justify-end lg:mb-4">
+        <!-- After the last answer, the way out is the results. -->
         <button
+          v-if="!reply?.gameOver"
           id="quit-quiz"
           type="button"
           class="text-link cursor-pointer"
@@ -168,7 +199,7 @@ void askQuestion();
       </div>
 
       <!-- Question load error with retry -->
-      <div v-if="questionError" class="error-banner mb-4">
+      <div v-if="questionError && !reply" class="error-banner mb-4" role="alert">
         <span>{{ questionError }}</span>
         <button
           type="button"
@@ -180,20 +211,29 @@ void askQuestion();
       </div>
 
       <!-- Action error (answer / end-turn) -->
-      <div v-if="actionError" class="error-banner mb-4">
+      <div v-if="actionError" class="error-banner mb-4" role="alert">
         {{ actionError }}
       </div>
 
       <!-- Question Display -->
-      <!-- Keyed on the stem, so answering swaps the block rather than mutating
+      <!-- Keyed on the stem or on its result, so answering swaps the block rather than mutating
            it in place. Options are replaced under a cursor that has not moved,
            and the fade is what says "this is a new question". -->
       <Transition v-if="currentCategory !== 'Default Category'" name="question" mode="out-in">
-      <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
+      <!-- QUIZ-1401. The result, the reason and the evidence at once. -->
+      <section v-if="reply" key="reply" class="quiz-reply max-w-180">
+        <h2 v-focus tabindex="-1" class="quiz-verdict text-xl font-bold mb-3 outline-none scroll-mt-48 sm:scroll-mt-24" :class="verdict.color">{{ verdict.text }}</h2>
+        <!-- The review has its own 16 px inside, so this lines it up with the button. -->
+        <QuestionReview class="-mx-4" :review="reply.review" :lesson-index="lessonIndex" :host-address="hostAddress" why-after-answers />
+        <!-- Beside the button, which tries again. The top of the page is off screen here. -->
+        <p v-if="questionError" class="error-banner mb-4" role="alert">{{ questionError }}</p>
+        <AppButton class="quiz-next" :class="{ 'opacity-50': isMovingOn }" :aria-disabled="isMovingOn || undefined" @click="goOn">{{ reply.gameOver ? 'See your results' : 'Next question' }}</AppButton>
+      </section>
+      <div v-else-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
         <!-- QUIZ-1336. The setup comes first, as normal text. The question takes
              the emphasis, with a setup and without one. -->
-        <div class="question-text max-w-180 mb-6">
-          <QuestionSetup v-if="currentSetup" :setup="currentSetup" />
+        <div v-focus tabindex="-1" role="group" aria-labelledby="question-setup question" class="question-text max-w-180 mb-6 outline-none scroll-mt-48 sm:scroll-mt-24">
+          <QuestionSetup v-if="currentSetup" id="question-setup" :setup="currentSetup" />
           <h3 id="question" class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         </div>
         <!-- A named group: the options carry only their answer text now, so
@@ -214,19 +254,6 @@ void askQuestion();
         </div>
       </div>
       </Transition>
-
-      <QuestionReport
-        v-if="isMultipleChoice && lastAnswered?.questionKey && lastAnswered.questionerType"
-        :key="lastAnswered.questionKey"
-        class="max-w-180 mt-12"
-        :host-address="hostAddress"
-        :questioner-type="lastAnswered.questionerType"
-        :question-key="lastAnswered.questionKey"
-        :setup="lastAnswered.setup"
-        :question-text="lastAnswered.questionText"
-        label="Give feedback on the last question"
-        @writing="isWriting => { isWritingFeedback = isWriting; }"
-      />
     </div>
   </div>
 </template>

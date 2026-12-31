@@ -1,23 +1,15 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue';
 import { useLearningApi } from '../learning';
-import QuestionSetup from './QuestionSetup.vue';
 
 /**
 QUIZ-1178, QUIZ-1243. Tells the author what a player thinks of a question.
 */
-const { hostAddress, questionerType, questionKey, label = 'Give feedback on this question', setup, questionText } = defineProps<{
+const { hostAddress, questionerType, questionKey } = defineProps<{
   hostAddress: string;
   questionerType: string;
   questionKey: string;
-  label?: string;
-  // Names the question where it is not on the screen, as in a quiz that moved on.
-  setup?: string;
-  questionText?: string;
 }>();
-
-// True while the player can write, so a quiz does not replace the form.
-const emit = defineEmits<{ writing: [isWriting: boolean] }>();
 
 const REASONS = [
   { id: 'question-wording', label: 'The words of the question confuse me' },
@@ -53,25 +45,18 @@ const send = async () => {
     state.value = 'failed';
   }
   if (state.value !== 'received') {return;}
-  emit('writing', false);
   // The form and its button are gone, so the focus moves to what replaced them.
   await nextTick();
   message.value?.focus();
 };
-
-const onToggle = (event: Event) => emit('writing', (event.target as HTMLDetailsElement).open);
 </script>
 
 <template>
   <div class="question-report mt-4 text-left text-(length:--type-sm)">
     <p v-if="state === 'received'" ref="message" tabindex="-1" class="question-report__received outline-none" role="status">Your feedback is saved. Thank you.</p>
-    <details v-else @toggle="onToggle">
-      <summary class="cursor-pointer text-text-secondary py-3">{{ label }}</summary>
+    <details v-else>
+      <summary class="cursor-pointer text-text-secondary py-3">Give feedback on this question</summary>
       <form class="mt-2 flex flex-col gap-3 max-w-md" @submit.prevent="send">
-        <div v-if="questionText" class="question-report__question text-text-secondary">
-          <QuestionSetup v-if="setup" :setup="setup" />
-          <p class="font-semibold text-text-primary">{{ questionText }}</p>
-        </div>
         <label class="flex flex-col gap-1">
           What do you think of it?
           <select v-model="reason" required class="question-report__reason min-h-11 px-3 rounded-lg border border-border-control bg-surface">

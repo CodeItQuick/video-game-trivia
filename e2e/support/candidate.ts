@@ -73,6 +73,10 @@ const gameOverBanner = (page: Page) => page.getByText(/^(Quiz|Assessment) comple
  */
 export const questionHeading = (page: Page) => page.locator('#question');
 
+/** What a player reads after an answer: Right, Partly right or Wrong. */
+export const verdict = (page: Page) => page.locator('.quiz-verdict');
+export const nextButton = (page: Page) => page.getByRole('button', { name: /^(Next question|See your results)$/ });
+
 /**
  * How far into the sitting the quiz is, as "Question 3 of 10".
  *
@@ -85,13 +89,8 @@ export const questionHeading = (page: Page) => page.locator('#question');
 const positionInSitting = (page: Page) => page.getByText(/Question \d+ of \d+/).first();
 
 /**
- * Answers one question and waits for the quiz to move on.
- *
- * Every quiz auto-advances (QUIZ-073), so the options are replaced in place and
- * the click has to be followed by proof the question actually changed. Without
- * that, the next call clicks a stale button and answers twice. QUIZ-053 fixed
- * the same race in the app; this wait is what keeps the test honest about it
- * rather than dependent on the fix.
+ * Answers one question, leaves its reply (QUIZ-1401), and waits for the quiz to
+ * move on. Without the wait, the next call clicks a stale button.
  */
 async function answerOne(page: Page) {
     const option = firstOption(page);
@@ -99,6 +98,7 @@ async function answerOne(page: Page) {
 
     const previousPosition = await positionInSitting(page).textContent();
     await option.click();
+    await nextButton(page).click();
     await waitForNextQuestion(page, previousPosition);
 }
 
@@ -148,7 +148,7 @@ export async function countAnswersSubmitted(page: Page) {
 
 /**
  * Two clicks on the first option with nothing awaited between them, then a wait
- * for the question to change. QUIZ-053.
+ * for the reply. QUIZ-053.
  *
  * `dblclick` is one gesture. This is the candidate who clicks again because the
  * first felt unresponsive, which is the case that actually happens.
@@ -156,7 +156,6 @@ export async function countAnswersSubmitted(page: Page) {
 export async function doubleClickFirstOption(page: Page) {
     const option = firstOption(page);
     await expect(option).toBeVisible();
-    const firstQuestion = await questionHeading(page).textContent();
 
     const box = await option.boundingBox();
     expect(box).not.toBeNull();
@@ -167,9 +166,5 @@ export async function doubleClickFirstOption(page: Page) {
     // locator waits until the button is enabled, and a hand does not wait.
     await page.mouse.click(x + width / 2, y + height / 2);
 
-    // Let the app settle on whichever question it landed on.
-    await expect(async () => {
-        const heading = await questionHeading(page).textContent();
-        expect(heading).not.toBe(firstQuestion);
-    }).toPass({ timeout: 15_000 });
+    await expect(verdict(page)).toBeVisible();
 }
