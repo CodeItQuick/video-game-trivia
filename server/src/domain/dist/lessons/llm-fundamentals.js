@@ -10,6 +10,40 @@ exports.whatTemperatureChanges = {
     title: 'What temperature changes',
     claimIds: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41', 'llm_fundamentals-61'],
     bet: { saidIn: 'Said in a code review', belief: 'Turn the temperature down and it gets smarter.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2024, nine models took multiple-choice problems at temperatures from 0 to 1. Their accuracy didn\'t change significantly.',
+        claimId: 'llm_fundamentals-06',
+        note: 'The dial is a toy. The study is real.',
+    },
+    decide: {
+        who: 'Sam',
+        ask: 'The nightly job writes a script and runs it. It\'s at 1.2, and 6 of the last 10 crashed. Do I turn it down?',
+        job: {
+            title: 'The nightly script',
+            unit: 'scripts ran',
+            before: { label: 'At 1.2', good: 4 },
+            after: { label: 'At 0.2', good: 9 },
+        },
+        options: [
+            {
+                text: 'Leave it. Temperature didn\'t change the exam score.',
+                reply: 'I left it at 1.2, and another six crashed last night. An exam answer is one pick. A script is hundreds of them, and one odd one breaks it.',
+            },
+            {
+                text: 'Turn it down, then run it again.',
+                reply: 'It\'s at 0.2 now, and 9 of 10 ran. I\'d have said it got smarter.',
+                right: true,
+            },
+            {
+                text: 'Turn it up, so the model thinks harder.',
+                reply: 'At 1.5, nine crashed. It didn\'t think harder. It just picked stranger words.',
+            },
+        ],
+        walkedIn: 'Low means smarter.',
+        leaving: 'Low means steadier. Use it where one odd pick breaks things.',
+    },
+    prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41'],
     headings: {
         idea: 'One dial, several effects',
         show: 'What moved with the temperature',
@@ -78,7 +112,6 @@ exports.whatTemperatureChanges = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your service makes two model calls: one writes a small Python function, and one labels support tickets. A teammate sets the temperature of both calls to 1.2 for variety, and says that temperature does not change accuracy anyway. What do you do?',
-        hook: true,
         options: [
             {
                 text: 'Set 0 for a multiple-choice grader as well, because accuracy rises as temperature falls.',
@@ -110,7 +143,7 @@ exports.whatTemperatureChanges = {
         notCovered: 'This lesson does not cover why output still varies at temperature 0.',
         seeLessonId: 'temperature-zero-still-varies',
     },
-    order: ['bet', 'idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.temperatureZeroStillVaries = {
     id: 'temperature-zero-still-varies',
