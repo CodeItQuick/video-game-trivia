@@ -1054,7 +1054,7 @@ in `prove`, and one for a `bet` with no `decide`, with the literal messages.
 **Shipped:** `Lesson` is a `ReadLesson` or a `PlayedLesson` in `lesson.ts`, and the six lessons hold only what a player sees. The line about what a lesson does not cover went with the old text.
 
 ### QUIZ-1420 · Hold back the orders hidden in an email
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1419
 **Discovered by:** the drawings of 2026-12-31. AI Security also has 400 questions and no lesson, so its card
 says `Quizzes only for now`.
@@ -1152,6 +1152,8 @@ a block for the area. In `server/tests/role-track.test.js`, the test about a bra
   after round 3
 - The `**Shipped:**` note says that a player who had finished AI Security now has one lesson to play before
   it counts as complete, as in every subject with lessons
+
+**Shipped:** `ai-security.ts` with `ShieldToy.vue` and `shield.ts`. A player who had finished AI Security now has one lesson to play before it counts as complete, as in every subject with lessons.
 
 ### QUIZ-1421 · Decide how the other lessons change
 **Type:** Decision | **Priority:** P2
@@ -1290,7 +1292,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1417 | Look past the lines that an AI flagged | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
+| QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
 | QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
 | QUIZ-1423 | Ask about the stopwatch, not about the experts | E109 Lessons You Play | P2 | No |
