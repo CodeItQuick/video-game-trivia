@@ -84,7 +84,7 @@ function lessonWordCount(lesson) {
     return count;
 }
 function readMinutes(lesson) {
-    if (lesson.decide) {
+    if ('decide' in lesson) {
         return PLAYED_MINUTES;
     }
     const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
