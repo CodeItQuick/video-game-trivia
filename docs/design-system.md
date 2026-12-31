@@ -117,7 +117,9 @@ reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
 | `--type-base` | `1rem` | Body text and card titles |
 | `--type-lg` | `1.25rem` | A section heading, or a large button |
 | `--type-xl` | `1.75rem` | A page heading on the lesson pages, or the track title on a phone |
-| `--type-2xl` | `2.5rem` | The track title, and the track score |
+| `--type-2xl` | `2.5rem` | The title of a chapter page, and the track score |
+| `--type-display` | `clamp(2.25rem, 4.6vw, 3.5rem)` | The title of the track page only |
+| `--type-question` | `clamp(1.6875rem, 2.8vw, 2.125rem)` | The question of a quiz or a practice |
 
 A size between two steps takes the nearest step. A tie moves away from
 `--type-base`. Thus 0.8rem takes `--type-xs`, and 1.5rem takes `--type-xl`.
@@ -139,8 +141,9 @@ The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
 | Token | Value | Use it for |
 |---|---|---|
 | `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
-| `--corner-md` | `8px` | A button, or the error banner |
-| `--corner-lg` | `14px` | A card, or a large button |
+| `--corner-md` | `8px` | The error banner |
+| `--corner-lg` | `14px` | A card, an answer option, or a cover |
+| `--corner-xl` | `20px` | A large panel, such as the cover beside a question |
 | `--corner-full` | `9999px` | A pill, or a bar with round ends |
 
 A nested corner is the outer corner less the padding. It is never more than
@@ -170,9 +173,9 @@ Every variant has these states:
 
 | State | Visual |
 |---|---|
-| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 17.04:1 on `--color-bg` and 15.50:1 on `--color-surface`. |
+| Focus | 3 px `--color-accent-hover` outline, 3 px offset. It measures 8.68:1 on `--color-bg` and 7.90:1 on `--color-surface`. `.text-link` and the error banner use the same ring. |
 | Disabled | 0.7 opacity, default cursor |
-| Touch screen | A 44 px minimum height |
+| Touch screen | A 44 px minimum height or more |
 
 The track page, the topic picker toggle and the step buttons of the lesson
 pages use it (QUIZ-719). The buttons of the error banner keep the error
@@ -180,8 +183,8 @@ banner pattern.
 
 ### Primary button
 
-An accent fill with white text, 600 weight, and a 44 px minimum height. Use it
-once a page, for the action that the page exists for.
+An accent fill with white text, a full pill, 600 weight, and a 50 px minimum
+height. Its padding is 10 px by 26 px. Use it once a page, for the action that the page exists for.
 
 | State | Visual |
 |---|---|
@@ -193,11 +196,9 @@ Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
 
 ### Secondary button
 
-A `--color-surface` fill, a 1 px `--color-border-control` border, primary
-text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
-start button keeps the faint `--color-border`, and it fills with accent on
-hover, so the card under the pointer shows its action (QUIZ-120). Examples:
-`.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
+No fill, a 1.5 px `--color-accent` border, a full pill, primary text, and a 48 px
+minimum height. Its padding is 10 px by 20 px. Hover fills it with
+`--color-surface`. Examples: `.track-test__start--secondary` in `RoleTrack.vue`,
 `.lesson-step-back` in `LessonPage.vue`.
 
 ### Text button
@@ -206,6 +207,28 @@ Underlined text with no fill, for an optional action. It takes the weight and
 the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
 screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
 in `RoleTrack.vue`.
+
+### Header
+
+`TheNavbar.vue` has a `--color-bg` ground, a thin line below and a 1208 px
+maximum width. The site name is at the left and links to `/`. The links are at
+the right, 28 px apart and 44 px high, and take a row of their own on a phone. A
+2 px underline marks the open page. The focus ring has no offset, so the edge of a
+phone does not cut it.
+
+### Answer options
+
+`ButtonGroup.vue` draws one left-aligned column, 720 px wide at most, with a 10 px
+gap. An option is at least 60 px high, with `--corner-lg`, 10 px by 22 px padding
+and 500 weight. The question above takes `--type-question`, and its setup is
+`--color-text-secondary` at 1.1875rem.
+
+### Cover panel
+
+`CoverPanel.vue` takes a `subject`, a `title` and an optional `eyebrow`, and a slot.
+It stands beside a question and beside the results, 340 px wide from 1024 px. Below
+that it lies on top, without its drawing. The quiz puts its progress in the slot: a
+4 px bar of `--cover-highlight` on `--cover-mid`.
 
 ### Chip
 

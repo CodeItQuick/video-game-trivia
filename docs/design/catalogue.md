@@ -15,13 +15,8 @@ story wins. When neither says, look at the pictures.
 | [question-1280.png](catalogue/question-1280.png) | A question on a computer, after an answer |
 | [question-390.png](catalogue/question-390.png) | The same question on a phone |
 
-Two files in `catalogue/` are ready to use. A story moves each one into the app
-with `git mv`, so no second copy stays here.
-
-| File | Moves to | Story |
-|---|---|---|
-| `screen-faults.ts` | `e2e/support/screen-faults.ts` | QUIZ-1391 |
-| `subject-covers.ts` | `frontend/src/subject-covers.ts` | QUIZ-1394 |
+The two files that came with the design are in the app now: `e2e/support/screen-faults.ts`
+and `frontend/src/subject-covers.ts`.
 
 ## Colors
 
