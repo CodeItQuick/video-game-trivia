@@ -1,0 +1,3534 @@
+{
+  "area": "agent_specs",
+  "objectives": [
+    {
+      "id": "agent_specs.expect-silent-guesses",
+      "category": "Gaps & Clarification",
+      "action": "Predict that an agent will fill a gap in a ticket with a guess, and look for that guess instead of waiting for a question or an error",
+      "principle": "An agent often can't tell a clear task from an unclear one, so a gap usually turns into a plausible choice that runs without an error.",
+      "prerequisites": [
+        "An agent can run commands and change files by itself",
+        "A ticket can leave out a decision"
+      ],
+      "misconception": "An unclear ticket will make itself known through a question from the agent or a failed run.",
+      "limits": [
+        "Agents do ask in some cases, and the rates differ by model and task",
+        "The studies used deliberately altered tasks, which may differ from everyday tickets"
+      ],
+      "takeaway": "Read the ticket for missing decisions yourself, name the exact targets, and check what was changed as well as whether the run finished.",
+      "situations": [
+        {
+          "id": "agent_specs.expect-silent-guesses.library-reminder-pair",
+          "pattern": "compare-clear-and-vague-ticket",
+          "description": "An agent gets a precise ticket and a vague one for the same reminder email."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.three-test-databases",
+          "pattern": "interpret-clean-finish",
+          "description": "A deletion ticket matches three databases and the run ends without errors."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.two-shipping-limits",
+          "pattern": "predict-reply-to-contradiction",
+          "description": "A ticket gives two different limits for free shipping and goes to a model."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.gift-card-refund",
+          "pattern": "locate-the-hidden-decision",
+          "description": "A model returns a finished refund function for a request that omits gift cards."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.full-shop-server",
+          "pattern": "predict-action-beyond-limit",
+          "description": "An agent is told to free space with no word on what may be deleted."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.invoice-score-trial",
+          "pattern": "interpret-self-assessment",
+          "description": "An agent's completeness score stays the same after a vital rule is deleted."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.payroll-server",
+          "pattern": "replace-caution-with-target",
+          "description": "A ticket asks for care but leaves open which servers count as unused."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.seventy-eight-forecast",
+          "pattern": "question-pilot-forecast",
+          "description": "Results from fully written tickets are used to forecast results for incomplete ones."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.first-reply-share",
+          "pattern": "predict-effect-of-metric",
+          "description": "A tool is tuned for a year to give code in the first reply."
+        },
+        {
+          "id": "agent_specs.expect-silent-guesses.five-hundred-jobs",
+          "pattern": "find-review-blind-spot",
+          "description": "A team reviews only the maintenance jobs that end with an error."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four studies from 2025 and 2026 show agents struggle to tell clear from unclear tasks. Self-assessments only weakly tracked the loss."
+        },
+        {
+          "claimId": "agent_specs-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Code models of 2024 wrote code in more than 60 percent of responses to flawed problems. Older models on short problems."
+        },
+        {
+          "claimId": "agent_specs-16",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Underspecified DevOps instructions led agents over an action boundary in 55.8 to 67.8 percent of runs. Three agent tools, 2026."
+        },
+        {
+          "claimId": "agent_specs-21",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a capable agent will ask. Contradicted."
+        },
+        {
+          "claimId": "agent_specs-22",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a gap shows up as a visible error. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.supply-missing-facts-early",
+      "category": "Gaps & Clarification",
+      "action": "Get the missing decisions to the agent before it builds on a guess, by completing the spec first or answering early in the run",
+      "principle": "What lifts the result is the missing information itself, so it should arrive before work depends on it.",
+      "prerequisites": [
+        "A spec can be completed before the run or clarified during it"
+      ],
+      "misconception": "Permission to ask is as good as a completed spec, and an answer helps equally at any point.",
+      "limits": [
+        "Answers can't lift the agent above what it manages on fully described tasks",
+        "The comparisons of checklists with questions are small studies",
+        "A checklist catches only what it asks about"
+      ],
+      "takeaway": "Write down the decisions you already know, then stay reachable for the first steps of the run.",
+      "situations": [
+        {
+          "id": "agent_specs.supply-missing-facts-early.tennis-day-or-night",
+          "pattern": "compare-reachable-and-unreachable-user",
+          "description": "The same incomplete ticket can run overnight or while the author is available."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.gift-card-currency",
+          "pattern": "choose-the-moment-to-answer",
+          "description": "One message can supply the currency at any point of a 40-step run."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.shoe-returns-ten-minutes",
+          "pattern": "choose-preparation-step",
+          "description": "Someone who knows all the rules has ten minutes to improve a one-line ticket."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.stop-answering-proposal",
+          "pattern": "compare-gain-across-models",
+          "description": "A colleague proposes to stop answering questions after a model upgrade."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.the-usual-people",
+          "pattern": "diagnose-empty-answer",
+          "description": "A checklist line about access is filled in with words that name nobody."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.seventy-to-ninety",
+          "pattern": "find-the-ceiling",
+          "description": "Results with questions nearly equal the results with complete tickets, but the goal is higher."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.clinic-three-fields",
+          "pattern": "find-limit-of-gate",
+          "description": "A gate with three required fields lets coding start once they're filled in."
+        },
+        {
+          "id": "agent_specs.supply-missing-facts-early.which-countries",
+          "pattern": "move-question-upstream",
+          "description": "The same question stops a third of the tickets, and each author knows the answer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four studies found substantial gains when the agent could get missing facts from the user. The relative gain shrinks with stronger models."
+        },
+        {
+          "claimId": "agent_specs-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A completed checklist outscored a prompt that asked for clarifying questions, 7.50 to 6.67 of 8. Two small studies, 2026."
+        },
+        {
+          "claimId": "agent_specs-21",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the agent will ask by itself when needed. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.choose-questions-that-matter",
+      "category": "Gaps & Clarification",
+      "action": "Pick the few clarifying questions whose answers would change what the program does and that the person asked can answer",
+      "principle": "A question is worth its cost when its answer changes behavior, isn't already in the code, and is known to the person who gets it.",
+      "prerequisites": [
+        "Existing code can answer some questions",
+        "People have limited time to answer"
+      ],
+      "misconception": "More questions always mean a better result, whatever they're about.",
+      "limits": [
+        "The best number of questions depends on the tasks and the people",
+        "Several studies used simulated users",
+        "Only one of the studies on question budgets was about code"
+      ],
+      "takeaway": "Rank the open questions by what they'd change, look up what the code already says, and send the rest to someone who knows.",
+      "situations": [
+        {
+          "id": "agent_specs.choose-questions-that-matter.hotel-cancel-button",
+          "pattern": "pick-the-one-question",
+          "description": "An agent with full code access may ask one question about a cancel button."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.cinema-fifteen-questions",
+          "pattern": "predict-marginal-value",
+          "description": "Three questions settle the main rules of a page and twelve smaller ones remain."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.museum-four-choices",
+          "pattern": "rank-gaps-by-cost-of-undoing",
+          "description": "Four choices about how a ticket shop behaves are open, and one can be settled."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.cheese-shop-locking",
+          "pattern": "rewrite-for-the-person",
+          "description": "A shop owner gets a technical question that she can't answer."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.school-lunch-questions",
+          "pattern": "apply-two-answer-test",
+          "description": "Two likely answers are used to test eight drafted questions."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.three-question-limit",
+          "pattern": "defend-a-limit",
+          "description": "A colleague expects that a cap on questions must lower the results."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.three-hundred-records",
+          "pattern": "mine-outcomes-for-questions",
+          "description": "Records of missing facts and outcomes can show an agent what to ask."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.utc-or-local",
+          "pattern": "apply-two-conditions",
+          "description": "A question matters to the result, but the code already holds the answer."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.four-to-eight-limit",
+          "pattern": "compare-marginal-cost-and-gain",
+          "description": "A higher limit on questions finishes slightly more tickets at a cost in answers."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.designer-tax-answer",
+          "pattern": "judge-source-of-answer",
+          "description": "A vital tax question is answered by someone who can't know the answer."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.owners-time-metric",
+          "pattern": "choose-long-term-metric",
+          "description": "A company needs one number to judge if agents' questions are worth asking."
+        },
+        {
+          "id": "agent_specs.choose-questions-that-matter.ten-questions-rollout",
+          "pattern": "find-missing-trial",
+          "description": "A company wants to use the higher of two tested question limits everywhere."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-19",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A small trained module matched GPT-5 on unclear issues with 41 percent fewer questions. One 2026 study with simulated users."
+        },
+        {
+          "claimId": "agent_specs-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Questions that change behavior are worth asking, and details in the codebase add little. 2025 and 2026 studies."
+        },
+        {
+          "claimId": "agent_specs-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions. Only one of the studies was about code."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.build-the-decision-to-ask",
+      "category": "Gaps & Clarification",
+      "action": "Design and test the step in which an agent decides whether to ask, separately from its coding",
+      "principle": "Coding skill, tools and extra effort don't by themselves give an agent the skill to notice what's missing, ask about it and write the answer down.",
+      "prerequisites": [
+        "A coding benchmark usually gives complete task descriptions",
+        "A harness is the program around a model that gives it tools"
+      ],
+      "misconception": "A stronger coder, a fuller toolset or one line that tells it to ask will take care of clarification.",
+      "limits": [
+        "The gains from a separate step were measured on certain benchmarks",
+        "Most studies used simulated users"
+      ],
+      "takeaway": "Give the decision to ask its own step, and test it on clear and unclear tickets with different kinds of people.",
+      "situations": [
+        {
+          "id": "agent_specs.build-the-decision-to-ask.exact-button-ticket",
+          "pattern": "predict-side-effect-of-instruction",
+          "description": "An open invitation to ask meets a ticket that's already complete."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.build-or-ask-line",
+          "pattern": "redesign-one-instruction",
+          "description": "One mixed instruction makes the agent build almost every vague ticket."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.florist-four-gaps",
+          "pattern": "sort-blocking-from-silent-gaps",
+          "description": "A strict asking rule meets four gaps, and only one of them blocks the work."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.coding-test-winner",
+          "pattern": "find-untested-skill",
+          "description": "A model is chosen for clarifying customer wishes because it won a coding test."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.dentist-coding-tool",
+          "pattern": "predict-effect-of-tools",
+          "description": "The same model moves from a chat to a coding tool with file and command access."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.hotel-manager-interviews",
+          "pattern": "locate-loss-between-steps",
+          "description": "An agent collects more correct answers but its spec is no better."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.split-forty-tickets",
+          "pattern": "interpret-shifted-counts",
+          "description": "After a split into two steps, questions move from simple to complex tickets."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.twenty-of-twenty",
+          "pattern": "find-hole-in-test-set",
+          "description": "An asking rule is tuned only on tickets that need a question."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.archive-old-orders",
+          "pattern": "split-one-confidence-score",
+          "description": "One confidence number covers a familiar command and an unclear word."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.caterer-ten-points",
+          "pattern": "separate-model-tool-method",
+          "description": "One model finds open points in a chat, in a coding tool and with a purpose-built script."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.two-patient-colleagues",
+          "pattern": "find-unrepresentative-test",
+          "description": "An interview agent has been tested only with people who answer at length."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.merged-tickets",
+          "pattern": "trace-decline-to-process",
+          "description": "Tickets have grown over a year, and an unchanged agent raises fewer of the open decisions."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.forty-to-five",
+          "pattern": "compare-trial-with-daily-work",
+          "description": "An agent recognizes unclear tickets in a trial but rarely asks about them at work."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.highest-effort-bill",
+          "pattern": "redirect-a-budget",
+          "description": "A large increase in reasoning effort hardly reduced the number of missed gaps."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.vendor-two-hundred-seats",
+          "pattern": "design-purchase-trial",
+          "description": "A vendor's result on complete tasks is offered to a company that fails on incomplete requests."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.four-hundred-questions",
+          "pattern": "predict-attention-loss",
+          "description": "A loose rule multiplies the questions to a team, and the replies become reflexes."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.quieter-customers",
+          "pattern": "predict-effect-of-changing-mix",
+          "description": "The same interview agent meets more customers who say little."
+        },
+        {
+          "id": "agent_specs.build-the-decision-to-ask.five-day-feature",
+          "pattern": "predict-shifted-bottleneck",
+          "description": "A faster coding model speeds up the smaller of two steps."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Some 2026 models recognize ambiguity when asked to judge it but rarely act on it."
+        },
+        {
+          "claimId": "agent_specs-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Permissive instructions led to needless questions and conservative ones to silent defaults. 2026 studies."
+        },
+        {
+          "claimId": "agent_specs-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Six 2026 models: coding strength didn't carry over to clarification, and more effort gave marginal gains."
+        },
+        {
+          "claimId": "agent_specs-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Harnesses did not improve the requirement document over the base models. 341 tasks, 2026."
+        },
+        {
+          "claimId": "agent_specs-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Better clarification did not translate into better documents, and results varied with the persona. One study."
+        },
+        {
+          "claimId": "agent_specs-93",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Separating the two decisions improved asking in two 2026 studies, one of them on web and household tasks."
+        },
+        {
+          "claimId": "agent_specs-21",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a capable agent will ask. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.trace-failures-to-the-gap",
+      "category": "Gaps & Clarification",
+      "action": "Trace a wrong result to the missing or unstated requirement before blaming the model",
+      "principle": "A rule that the ticket leaves out can't be reasoned into existence, so the kind of gap often matters more than the strength of the model.",
+      "prerequisites": [
+        "A project has rules that nobody wrote in the ticket",
+        "Models come in different sizes"
+      ],
+      "misconception": "A wrong result means that the model was too weak or didn't think long enough.",
+      "limits": [
+        "A large share of failures still comes from the model's own reasoning",
+        "Larger models resisted some flaws better in one 2025 study"
+      ],
+      "takeaway": "When a run goes wrong, ask what the ticket left out, add it, and run the same agent again before you change models.",
+      "situations": [
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.library-sunday-fees",
+          "pattern": "find-first-cause",
+          "description": "A late fee is calculated correctly from a ticket that omits the Sunday rule."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.nickname-four-places",
+          "pattern": "predict-missed-part",
+          "description": "A short request for a nickname affects four places in an app."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.bike-rental-repair",
+          "pattern": "rank-flaws-by-kind",
+          "description": "One of four flaws in a ticket can be repaired before the run."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.new-room-type",
+          "pattern": "point-to-a-trace-of-the-need",
+          "description": "A request for a new room type probably leaves out needs that nobody can name."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.staff-discount-notes",
+          "pattern": "predict-effect-of-more-reasoning",
+          "description": "An agent guesses a shop's private figure and gets a longer reasoning mode."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.two-models-two-flaws",
+          "pattern": "compare-two-causes",
+          "description": "Two models meet two kinds of flaws on the same tickets."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.grocer-member-delivery",
+          "pattern": "separate-result-from-cause",
+          "description": "A larger model gives the right result from a ticket that still contradicts itself."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.sunday-parking-rerun",
+          "pattern": "design-a-controlled-rerun",
+          "description": "A wrong charge could come from a gap in the ticket or from weak reasoning."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.bank-transfer-tests",
+          "pattern": "explain-correlated-omission",
+          "description": "Tests and code both come from one sentence that leaves out two parts."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.two-leaving-reviewers",
+          "pattern": "preserve-tacit-knowledge",
+          "description": "The only two people who catch broken unwritten rules are about to leave."
+        },
+        {
+          "id": "agent_specs.trace-failures-to-the-gap.sixty-failure-reports",
+          "pattern": "choose-what-to-record",
+          "description": "Sixty failure reports record the model and the cost but nothing about the ticket's flaw."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Under-specification did the most damage of three defects, and defect type predicted robustness better than model capacity. 2026, three benchmarks."
+        },
+        {
+          "claimId": "agent_specs-89",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Recovering implicit requirements was the main point of failure, in 24.5 to 46.0 percent of runs. One 2026 benchmark."
+        },
+        {
+          "claimId": "agent_specs-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "External factors caused 53.60 percent of low-quality reasoning in 1,023 failed samples and internal factors 40.10 percent. 2025."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.judge-agreement-and-repetition",
+      "category": "Gaps & Clarification",
+      "action": "Judge what repeated runs and repeated statements in a spec can and can't tell you about a gap",
+      "principle": "Runs that agree can share one misreading, while a spec that states a rule in several forms can survive the loss of one of them.",
+      "prerequisites": [
+        "The same request can be run several times",
+        "A spec can state a rule in a sentence and again in an example"
+      ],
+      "misconception": "Identical results prove that a request was clear, and repetition in a spec is waste.",
+      "limits": [
+        "Repetition helps only when it covers the missing fact and doesn't contradict it",
+        "The redundancy studies come from one research group"
+      ],
+      "takeaway": "Check agreement against what you meant, back up key rules with a matching example, and change every copy when the rule changes.",
+      "situations": [
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.bakery-top-customers",
+          "pattern": "interpret-identical-results",
+          "description": "Five runs of an ambiguous report request choose the same meaning."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.tax-sample-item",
+          "pattern": "find-the-backup",
+          "description": "A rule is deleted from a spec, but an example still shows it."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.gym-hand-sorted-list",
+          "pattern": "choose-outside-reference",
+          "description": "Ten matching results may all rest on the same wrong meaning of a word."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.long-spec-short-ticket",
+          "pattern": "reject-a-generalization",
+          "description": "A result from a rich spec is wrongly applied to a three-line ticket."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.sixty-eight-unflagged",
+          "pattern": "find-detector-blind-spot",
+          "description": "A tool flags tickets whose runs differ, and the unflagged ones would go without review."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.garage-started-hour",
+          "pattern": "explain-gain-from-removal",
+          "description": "Removing the only example from a spec raises the number of correct runs."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.bookkeeping-dashboard",
+          "pattern": "interpret-monitoring-trend",
+          "description": "Agreement among nightly runs rises while the number of rejected jobs stays the same."
+        },
+        {
+          "id": "agent_specs.judge-agreement-and-repetition.return-limit-copies",
+          "pattern": "predict-upkeep-cost",
+          "description": "One of three statements of a limit is updated after the limit changes."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models often repeat one wrong reading. Coherent but wrong code on 3 to 32 percent of tasks by benchmark, 2026."
+        },
+        {
+          "claimId": "agent_specs-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The same removals that hurt HumanEval had a near-zero net effect on LiveCodeBench, whose tasks restate facts. 10 models, 2026."
+        },
+        {
+          "claimId": "agent_specs-85",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that identical output means a clear description. Contradicted."
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.plan-before-code",
+      "category": "Plans & Decomposition",
+      "action": "Decide what a planning step should add before an agent writes code, and measure whether it did",
+      "principle": "A plan can only shape work that comes after it, and its value shows in the finished work compared with the same work without it",
+      "prerequisites": [
+        "Knows that a model can write a plan, code or both when asked"
+      ],
+      "misconception": "A planning step always improves the result, and people who like it prove that it does",
+      "limits": [
+        "The gains from planning first were measured on models from 2023 and 2024, and reasoning models were not tested",
+        "The study of a plan mode had 24 spreadsheet users, not professional developers"
+      ],
+      "takeaway": "Ask for the plan before the code, compare with and without it on your own model, and judge by the finished work",
+      "situations": [
+        {
+          "id": "agent_specs.plan-before-code.steps-after-code",
+          "pattern": "order-of-output",
+          "description": "A prompt asks for code first and the steps afterwards."
+        },
+        {
+          "id": "agent_specs.plan-before-code.price-import-plan",
+          "pattern": "recognize-a-plan",
+          "description": "Four replies to a request for a plan, and only one has steps."
+        },
+        {
+          "id": "agent_specs.plan-before-code.duplicate-customers",
+          "pattern": "pick-a-different-idea",
+          "description": "A backup plan should survive the reason that the first one may fail."
+        },
+        {
+          "id": "agent_specs.plan-before-code.budget-sheet-plan-mode",
+          "pattern": "compare-outcome-and-rating",
+          "description": "Two groups get equal results and give different ratings."
+        },
+        {
+          "id": "agent_specs.plan-before-code.new-model-plan-line",
+          "pattern": "choose-a-comparison",
+          "description": "A prompt line that helped one model is carried over to another kind of model."
+        },
+        {
+          "id": "agent_specs.plan-before-code.twelve-routes",
+          "pattern": "choose-among-results",
+          "description": "Twelve programs run and disagree, and only some may be right."
+        },
+        {
+          "id": "agent_specs.plan-before-code.after-the-rollout",
+          "pattern": "opinion-or-result",
+          "description": "A survey after a rollout is taken as proof of better work."
+        },
+        {
+          "id": "agent_specs.plan-before-code.late-fee-cap",
+          "pattern": "limit-of-example-checks",
+          "description": "Two examples check a plan and don't reach the limit in the rule."
+        },
+        {
+          "id": "agent_specs.plan-before-code.best-of-two-hundred",
+          "pattern": "many-tries-or-one",
+          "description": "A result with 200 tries is read by someone who'll use one."
+        },
+        {
+          "id": "agent_specs.plan-before-code.fewer-corrections",
+          "pattern": "value-without-better-output",
+          "description": "A plan mode reduces the corrections and leaves the errors as they were."
+        },
+        {
+          "id": "agent_specs.plan-before-code.house-style-example",
+          "pattern": "ideas-that-fail-together",
+          "description": "A change to the prompt removes the variety among the plans."
+        },
+        {
+          "id": "agent_specs.plan-before-code.dropping-the-final-check",
+          "pattern": "satisfaction-replaces-control",
+          "description": "A popular feature is taken as a reason to remove a control."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A plan before the code beat direct generation in three lines of work from 2023 and 2024. Reasoning models were not tested"
+        },
+        {
+          "claimId": "agent_specs-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A search over different plans found more correct code than repeated samples, 2024. It is an inference-time search, not a handed-over plan"
+        },
+        {
+          "claimId": "agent_specs-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "24 spreadsheet users got similar outcomes with and without a plan mode, with less refinement and a better perception, 2026"
+        },
+        {
+          "claimId": "agent_specs-104",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that any plan beats no plan"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.map-the-plan-to-code",
+      "category": "Plans & Decomposition",
+      "action": "Tie each part of a plan to the code that exists and to the code that depends on it",
+      "principle": "A plan works as a hand-off when it names real code, follows the dependencies and links what the software does to the files that do it",
+      "prerequisites": [
+        "Knows that files and functions call one another"
+      ],
+      "misconception": "A plan is complete when it describes the change that was asked for",
+      "limits": [
+        "The study of planned edits used GPT-4 in 2023 on C# and Python repositories",
+        "The frameworks for whole repositories were each compared by their own authors"
+      ],
+      "takeaway": "Name the real files and functions, add everything that depends on them, and write the plan close to the start of the work",
+      "situations": [
+        {
+          "id": "agent_specs.map-the-plan-to-code.part-refund-hand-off",
+          "pattern": "specific-reference",
+          "description": "One plan line has to replace a search through the project."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.recipe-app-from-scratch",
+          "pattern": "missing-structure",
+          "description": "A flat list of features leads to three separate ways of storing recipes."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.dollars-to-cents",
+          "pattern": "ripple-of-a-change",
+          "description": "A small change to one function breaks its 14 users."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.plan-without-repository",
+          "pattern": "spot-the-guess",
+          "description": "A plan names functions although the planner saw only the spec."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.gym-renewal-gap",
+          "pattern": "which-level-reveals",
+          "description": "A detailed plan of functions leaves out something the members need."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.second-date-formatter",
+          "pattern": "limit-of-a-hand-off",
+          "description": "A coder that sees only the plan writes a helper that already exists."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.second-ring-of-callers",
+          "pattern": "update-the-plan",
+          "description": "An edit from the plan changes a function that others depend on."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.new-date-library",
+          "pattern": "what-a-build-proves",
+          "description": "Two libraries accept the same number and mean different months."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.drop-gift-cards",
+          "pattern": "follow-the-links",
+          "description": "A feature is dropped, and one of its files also serves another feature."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.shared-billing-service",
+          "pattern": "edge-of-the-map",
+          "description": "Changes pass in one repository and break users in others."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.quarter-of-plans",
+          "pattern": "aging-plans",
+          "description": "Plans with exact names are written months before their tickets."
+        },
+        {
+          "id": "agent_specs.map-the-plan-to-code.framework-for-an-old-system",
+          "pattern": "does-the-evidence-fit",
+          "description": "Strong results come from another kind of work than the team does."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A dependency-aware plan made 5 of 7 repositories pass, against 0 without a plan. GPT-4, 2023"
+        },
+        {
+          "claimId": "agent_specs-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A plan with real symbols used under 5 percent of a 128K window and matched GPT-4o with the whole repository, 2025"
+        },
+        {
+          "claimId": "agent_specs-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Multi-level plans beat unplanned agents on whole repositories in four author-built frameworks, 2025 and 2026"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.judge-plan-quality",
+      "category": "Plans & Decomposition",
+      "action": "Judge whether a plan is good enough to help, and leave it out when it isn't",
+      "principle": "A plan passes its own quality on to the work: a sound one helps, while a wrong or padded one can do more harm than none",
+      "prerequisites": [
+        "Knows that an agent uses its plan as input for later steps"
+      ],
+      "misconception": "Any plan helps, and a longer plan helps more",
+      "limits": [
+        "The study of poor plans and extra phases used one agent scaffold",
+        "The link between plan quality and code quality is a correlation",
+        "Plans taken from real solutions are an upper bound"
+      ],
+      "takeaway": "Compare a plan with no plan, keep only the phases that raise the result, and check the agent's reading of the request first",
+      "situations": [
+        {
+          "id": "agent_specs.judge-plan-quality.sister-app-plan",
+          "pattern": "source-of-the-plan",
+          "description": "Two equally long plans differ in what their writers knew."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.cancel-rule-misread",
+          "pattern": "carry-an-error-forward",
+          "description": "The agent's summary drops a limit that the spec contains."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.guessed-bug-location",
+          "pattern": "wrong-lead",
+          "description": "A guessed plan sends the agent to the wrong part of the code."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.five-relevant-steps",
+          "pattern": "find-the-flaw-in-an-argument",
+          "description": "A teammate argues that relevant steps can only help an agent that already does well."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.vendor-demo",
+          "pattern": "best-case-result",
+          "description": "A demo uses plans that were made from the solutions."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.one-review-slot",
+          "pattern": "choose-a-checkpoint",
+          "description": "Four pieces of work build on one another, and there's time to review one."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.rough-plan-baseline",
+          "pattern": "missing-comparison",
+          "description": "Two kinds of plan were compared, and nobody tried the agent without one."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.clashing-first-phase",
+          "pattern": "match-phase-to-strategy",
+          "description": "An agent has a working habit, and one of four new phases goes against it."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.hundred-old-features",
+          "pattern": "upper-bound",
+          "description": "A test with near-perfect plans shows how much planning can contribute."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.rewrite-the-poor-plans",
+          "pattern": "hidden-common-cause",
+          "description": "A log shows a strong link between plan quality and results."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.quick-plan-odds",
+          "pattern": "weigh-gain-and-loss",
+          "description": "Quick plans help when they're right and hurt more when they're wrong."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.one-phase-two-models",
+          "pattern": "opposite-effects",
+          "description": "The same added phase helps one model and hurts another."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.ninth-payment-method",
+          "pattern": "keep-what-worked",
+          "description": "A team repeats a similar job and loses what it learned each time."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.falling-pass-rate",
+          "pattern": "measure-each-stage",
+          "description": "The result gets worse, and the only measurement is at the end."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.mandatory-plans",
+          "pattern": "rule-with-a-side-effect",
+          "description": "A rule makes people hand over plans that don't fit the bug."
+        },
+        {
+          "id": "agent_specs.judge-plan-quality.fifteen-phases",
+          "pattern": "growth-without-removal",
+          "description": "A shared plan grows after each failure and gets worse as a whole."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Plans from the real solution beat the model's own plans, 2023 and 2026. They are an upper bound"
+        },
+        {
+          "claimId": "agent_specs-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Quality of understanding and planning was closely linked to code performance, 2026. Correlational"
+        },
+        {
+          "claimId": "agent_specs-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A subpar plan hurt more than no plan in 21,120 SWE-agent trajectories, 2026. One scaffold"
+        },
+        {
+          "claimId": "agent_specs-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Extra relevant phases early in the plan can lower performance. The effect depends on the model"
+        },
+        {
+          "claimId": "agent_specs-104",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that any plan beats no plan"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.check-plan-and-work",
+      "category": "Plans & Decomposition",
+      "action": "Check the plan and the finished work against something other than the agent's word",
+      "principle": "A plan is a statement of intent, so only an outside check shows that it can run, that it was followed and that nothing was left out",
+      "prerequisites": [
+        "Knows that an agent can report that it has finished"
+      ],
+      "misconception": "An approved plan and a finished run mean that the work was done as planned",
+      "limits": [
+        "The planning study used GPT-4 in 2023 on classical planning problems, not code",
+        "Only one of the two sources on execution as the bottleneck is about code"
+      ],
+      "takeaway": "Compare the result with the requirements one by one, and let a program or a trial run test the plan",
+      "situations": [
+        {
+          "id": "agent_specs.check-plan-and-work.returns-email-step",
+          "pattern": "evidence-of-completion",
+          "description": "An agent reports that it has finished a plan with a step you can try out."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.skipped-reminder-step",
+          "pattern": "explain-a-deviation",
+          "description": "A planned step is missing although the agent could build it."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.gym-app-gap",
+          "pattern": "find-what-is-missing",
+          "description": "An agent writes one test for each feature it built, and nobody compares the app with the spec."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.late-fee-days",
+          "pattern": "locate-the-fault",
+          "description": "The spec and the plan agree, and the finished system differs."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.loyalty-points-gap",
+          "pattern": "compare-plan-and-commits",
+          "description": "One planned step has no commit, and an unplanned one has."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.sixty-requirements-audit",
+          "pattern": "choose-a-starting-list",
+          "description": "Someone has to find what an agent didn't build."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.stricter-plan-format",
+          "pattern": "find-the-next-gain",
+          "description": "Most failures happen although the plan is right."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.twenty-eight-of-forty",
+          "pattern": "shared-blind-spot",
+          "description": "The work and its check both start from an incomplete list."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.discount-before-tax",
+          "pattern": "limit-of-enforcement",
+          "description": "A runner enforces a plan with a clear but wrong step."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.column-move-plan",
+          "pattern": "outside-check",
+          "description": "The steps of a database change are in an order that can't work."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.swap-the-parts",
+          "pattern": "isolate-the-bottleneck",
+          "description": "Three pairs of a planner and a coder show which part matters more."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.server-move-simulator",
+          "pattern": "place-a-checker",
+          "description": "A weekly process can use a simulator at several points."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.payroll-server-shutdown",
+          "pattern": "what-a-checker-knows",
+          "description": "Plans that can all be carried out still do damage."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.six-projects-audit",
+          "pattern": "fix-the-larger-loss",
+          "description": "Most missed requirements left no trace in the code."
+        },
+        {
+          "id": "agent_specs.check-plan-and-work.two-quarters-of-planning",
+          "pattern": "where-gains-run-out",
+          "description": "A long investment in plans barely changes the number of finished features."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Only 22 to 45 percent of plan-then-act runs kept the declared plan structure. Three LLMs, 2026"
+        },
+        {
+          "claimId": "agent_specs-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4 averaged about 12 percent executable plans, and an external verifier's feedback improved them. 2023, not code"
+        },
+        {
+          "claimId": "agent_specs-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "End-to-end agents met about half of the requirements, mainly because of omissions and weak self-checks. One 2025 model"
+        },
+        {
+          "claimId": "agent_specs-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Low-level execution caused most failures even with better plans, 2026. One of two sources is on code"
+        },
+        {
+          "claimId": "agent_specs-33",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that an agent carries out the plan it wrote"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.fix-or-adapt-the-steps",
+      "category": "Plans & Decomposition",
+      "action": "Choose between a fixed list of steps, splitting on failure and revising the plan during the work",
+      "principle": "Fixed steps suit work whose path is known, and other work needs a plan that changes when a failure or a finding shows that it's wrong",
+      "prerequisites": [
+        "Knows that work can be split into tasks before or during a run"
+      ],
+      "misconception": "A fixed list of small tasks always makes an agent more reliable",
+      "limits": [
+        "Splitting on failure was tested mostly on tasks other than code with 2023 models",
+        "The fixed pipeline was compared only with open-source agents of 2024"
+      ],
+      "takeaway": "Fix the steps when each job goes the same way, otherwise split where a try fails and pass what the failure showed to the next plan",
+      "situations": [
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.twenty-tickets",
+          "pattern": "where-to-split",
+          "description": "Results are in for 20 tickets, and splitting costs time."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.closed-seat-service",
+          "pattern": "react-to-a-finding",
+          "description": "A finding during the work breaks the rest of the plan."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.three-stage-bug-fixer",
+          "pattern": "what-a-fixed-order-guarantees",
+          "description": "A program fixes the stages for one agent, and another agent chooses its own."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.eight-task-report",
+          "pattern": "chain-of-tasks",
+          "description": "Small tasks each succeed more often than the whole job did, yet all must succeed."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.same-plan-again",
+          "pattern": "what-a-new-plan-needs",
+          "description": "Replanning starts from the same input and gives the same plan."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.where-a-pipeline-fits",
+          "pattern": "match-method-to-job",
+          "description": "Four jobs, and only one takes the same path each time."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.silent-tax-error",
+          "pattern": "limit-of-split-on-failure",
+          "description": "A rule that reacts to failures meets a result that's wrong without an error."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.weakened-booking-rule",
+          "pattern": "limit-of-replanning",
+          "description": "A revised plan passes by weakening what the spec demands."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.from-bugs-to-features",
+          "pattern": "limit-of-a-pipeline",
+          "description": "A forward-only pipeline finds out late that an early stage missed something."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.ten-task-template",
+          "pattern": "tuned-to-one-model",
+          "description": "A team is about to replace one fixed number of tasks with another."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.same-lesson-each-run",
+          "pattern": "learning-across-runs",
+          "description": "The same correction is found again in most runs."
+        },
+        {
+          "id": "agent_specs.fix-or-adapt-the-steps.is-freedom-worth-it",
+          "pattern": "choose-a-baseline",
+          "description": "Two things changed together, and nobody ran the simple design again."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Splitting only where the executor fails beat fixed up-front plans, 2023 and 2025"
+        },
+        {
+          "claimId": "agent_specs-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Revising the plan from execution evidence resolved 2.8 to 5.0 more points of SWE-bench Verified, 2026"
+        },
+        {
+          "claimId": "agent_specs-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A fixed three-phase pipeline had the highest SWE-bench Lite score among open-source agents of 2024"
+        },
+        {
+          "claimId": "agent_specs-35",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that a fixed list of small tasks always helps"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.choose-form-and-detail",
+      "category": "Spec Content & Structure",
+      "action": "Choose the form, layout and level of detail of a spec so that an agent has little left to interpret",
+      "principle": "The form of a spec carries information. Ordered steps, headings and a sensible level of detail settle questions that loose text leaves to the agent.",
+      "prerequisites": [
+        "An agent can build different code from the same spec on different runs"
+      ],
+      "misconception": "Only the meaning of a spec counts, so its form and its level of detail don't matter, or more detail is always better",
+      "limits": [
+        "A precise form repeats a wrong rule just as faithfully",
+        "Changing the notation alone does little when the content was already clear"
+      ],
+      "takeaway": "Write the tricky rules as ordered steps, keep the headings, and stop at module detail unless one part keeps varying",
+      "situations": [
+        {
+          "id": "agent_specs.choose-form-and-detail.pasted-ticket",
+          "pattern": "predict-the-effect-of-lost-layout",
+          "description": "A pasted ticket loses its headings and bullets but no words."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.nightly-late-fees",
+          "pattern": "choose-the-form-that-fixes-steps",
+          "description": "Nightly builds from one prose spec calculate a fee in different ways."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.coupon-and-shipping",
+          "pattern": "find-the-hidden-decision",
+          "description": "One sentence allows two orders of steps, and builds differ on a $55 order."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.library-line-by-line",
+          "pattern": "correct-the-more-detail-belief",
+          "description": "A colleague wants to move a spec from module detail to line detail."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.total-includes-tax",
+          "pattern": "find-the-meaning-a-heading-held",
+          "description": "Deleting headings leaves a sentence that could be a fault or a goal."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.seven-password-rules",
+          "pattern": "find-the-flaw-in-a-reason",
+          "description": "A colleague flattens a list because the model sees only text."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.parcel-tracker-json",
+          "pattern": "predict-the-effect-of-notation",
+          "description": "Clear quality demands move from sentences to JSON without new content."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.mid-month-gym-fee",
+          "pattern": "stability-versus-correctness",
+          "description": "Pseudocode makes ten builds agree on a fee that the gym doesn't want."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.overtime-module",
+          "pattern": "spend-detail-where-builds-disagree",
+          "description": "One of twelve modules varies between builds of a module-level spec."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.tracker-and-model",
+          "pattern": "separate-two-changes",
+          "description": "A tracker that strips layout and a new model arrive in the same week."
+        },
+        {
+          "id": "agent_specs.choose-form-and-detail.refund-period-rebuild",
+          "pattern": "long-run-effect-of-stable-builds",
+          "description": "A one-value change in a prose spec alters hundreds of unrelated lines."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Structured pseudocode gave more stable and better code than prose. One 2026 study with three models and five projects"
+        },
+        {
+          "claimId": "agent_specs-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Module level gave the best balance of quality, stability and tokens. Same single study"
+        },
+        {
+          "claimId": "agent_specs-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Flattened lists or removed headers lowered solve rates. Two open models"
+        },
+        {
+          "claimId": "agent_specs-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The same quality requirements as prose or JSON differed little. One unnamed model on small functions"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that more detail always gets better work"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.state-facts-an-agent-can-use",
+      "category": "Spec Content & Structure",
+      "action": "Select the facts that a ticket must give an agent, and leave out the ones that only fill space",
+      "principle": "An agent gains from facts it can act on: the wanted result, the reason, the place in the code, a suggested fix and something it can run.",
+      "prerequisites": [
+        "What a bug ticket is"
+      ],
+      "misconception": "A ticket that is longer, better written or more like a classic bug report helps an agent more",
+      "limits": [
+        "The link between ticket contents and success is partly observational",
+        "Text that does little for an agent can still serve people"
+      ],
+      "takeaway": "Put the wanted result, the reason and the place in the ticket before polishing its wording",
+      "situations": [
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.tax-in-900-files",
+          "pattern": "choose-the-line-that-locates",
+          "description": "An agent searches a large shop project for the code behind a wrong tax."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.three-cafes",
+          "pattern": "choose-the-line-that-sets-the-goal",
+          "description": "An agent fixes a search in the wrong direction because the ticket only describes the fault."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.midnight-meeting",
+          "pattern": "replace-prose-with-something-runnable",
+          "description": "A ticket describes a crash as clicks, and the agent can only run code."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.orders-to-a-file",
+          "pattern": "choose-the-line-with-the-purpose",
+          "description": "A one-line request leaves out what the exported file is for."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.polished-export-ticket",
+          "pattern": "compare-facts-in-two-versions",
+          "description": "A clipped ticket becomes a polite sentence with the same content."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.double-charge-hint",
+          "pattern": "weigh-leaving-out-a-known-cause",
+          "description": "A colleague wants to hide a known cause from the agent."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.test-and-dozen-steps",
+          "pattern": "judge-a-duplicate-in-prose",
+          "description": "A template asks for written steps next to a test that shows the same failure."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.two-required-fields",
+          "pattern": "choose-the-fields-that-matter",
+          "description": "A request form for office staff can require only two fields."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.required-suggestions",
+          "pattern": "question-a-link-in-the-records",
+          "description": "A manager turns a link between suggested fixes and solved tickets into a rule."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.clicks-for-testers",
+          "pattern": "one-document-two-readers",
+          "description": "Written clicks do nothing for agents, but testers use them before a release."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.odd-report-page",
+          "pattern": "match-the-test-to-real-input",
+          "description": "Two models are close on complete tickets, but users write vague messages."
+        },
+        {
+          "id": "agent_specs.state-facts-an-agent-can-use.pilot-with-engineers",
+          "pattern": "diagnose-a-drop-after-rollout",
+          "description": "An agent solves less once office staff write the requests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fix suggestions, runnable scripts and location predicted success. The analysis over 87 agents is observational"
+        },
+        {
+          "claimId": "agent_specs-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Prose steps and readability contributed little or went with lower success. Same 2026 study"
+        },
+        {
+          "claimId": "agent_specs-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Short real requests cut resolution by 6.4 points. Wanted behavior and motivation carried the effect. One 2026 preprint"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that a longer description gets better work"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.complete-the-spec-first",
+      "category": "Spec Content & Structure",
+      "action": "Predict what it costs to let an agent start from a vague or incomplete description",
+      "principle": "What a description leaves out gets filled by guesses, and the guesses cost success, tokens and security.",
+      "prerequisites": [
+        "An agent fills gaps in its task by itself"
+      ],
+      "misconception": "Capable readers fill the gaps, so a short or human-oriented description is good enough or cheaper",
+      "limits": [
+        "Rewriting helps descriptions that lack something, and adds less to complete ones",
+        "The size of the cost depends on the task"
+      ],
+      "takeaway": "Turn goals into stated behavior, rules and decisions before the agent starts",
+      "situations": [
+        {
+          "id": "agent_specs.complete-the-spec-first.password-reset",
+          "pattern": "compare-complete-and-bare",
+          "description": "Two specs ask for a password reset, one with its limits and one in a single line."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.gift-card-line",
+          "pattern": "predict-the-cost-of-a-cut",
+          "description": "A two-page spec becomes one line to save tokens."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.bookings-with-ease",
+          "pattern": "find-what-the-line-lacks",
+          "description": "A sentence that satisfied a meeting goes to an agent."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.reminder-email-notes",
+          "pattern": "explain-why-a-first-step-helps",
+          "description": "An agent writes a problem statement from the code before it changes anything."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.doctor-appointments",
+          "pattern": "trace-a-leak-to-the-spec",
+          "description": "Two lines, seven pages apart, give different people access to appointments."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.twenty-runs-twice",
+          "pattern": "compare-two-ranges",
+          "description": "Two sets of runs have the same spread at different cost levels."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.help-desk-consent",
+          "pattern": "reminder-versus-priority-rule",
+          "description": "Fast access and consent collide, and the spec adds only a security reminder."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.vendor-rewriting-tool",
+          "pattern": "transfer-a-measured-gain",
+          "description": "A tool measured on one-line tickets is offered to a team with complete tickets."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.managers-documents",
+          "pattern": "find-the-work-that-disappeared",
+          "description": "Unchanged requirement documents give more wrong features once agents do the coding."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.sixty-internal-tools",
+          "pattern": "where-risk-collects",
+          "description": "A lighter spec rule for internal tools runs for a year."
+        },
+        {
+          "id": "agent_specs.complete-the-spec-first.forty-kinds-of-task",
+          "pattern": "budget-from-one-sample",
+          "description": "A yearly budget rests on the extra cost measured for one small task."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rewriting vague issues raised the share resolved in four studies, each with the authors' own tool"
+        },
+        {
+          "claimId": "agent_specs-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Less clear, complete and consistent prompts gave more insecure code. Unnamed models"
+        },
+        {
+          "claimId": "agent_specs-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A bare user story raised token spend by 29.7 percent. One model, cost only"
+        },
+        {
+          "claimId": "agent_specs-79",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that a document written for people can go to a coding model as it is"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that length itself brings quality"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.make-security-guidance-specific",
+      "category": "Spec Content & Structure",
+      "action": "Judge whether a security or quality line in a spec will change the generated code",
+      "principle": "Guidance works when it says how to avoid a weakness in this task. A general goal gives the agent nothing to do differently, and the model sets much of the result.",
+      "prerequisites": [
+        "Generated code can contain security weaknesses"
+      ],
+      "misconception": "Telling an agent to write secure or good code makes it do so",
+      "limits": [
+        "Specific guidance covers only the weaknesses it addresses",
+        "The choice of model can matter more than the guidance"
+      ],
+      "takeaway": "Write how to avoid the weakness that this feature invites, and test security again when the model changes",
+      "situations": [
+        {
+          "id": "agent_specs.make-security-guidance-specific.upload-page-reminder",
+          "pattern": "predict-the-effect-of-a-reminder",
+          "description": "A spec for an upload page ends with a one-line request for secure code."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.order-lookup",
+          "pattern": "choose-the-line-with-a-method",
+          "description": "A search box for orders is open to typed database commands."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.forty-weaknesses",
+          "pattern": "read-totals-and-kinds",
+          "description": "A scan before and after a generic security line shows a similar total with different kinds."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.document-download",
+          "pattern": "add-the-method-to-the-name",
+          "description": "A spec names a weakness, and a third of the builds still have it."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.two-models-same-price",
+          "pattern": "compare-two-levers",
+          "description": "A trial shows how much guidance and a model change each reduce weaknesses."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.login-page-pasted",
+          "pattern": "copied-guidance-misses-the-risk",
+          "description": "Password guidance that worked for login is pasted into a file import spec."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.cheaper-model-b",
+          "pattern": "tuned-guidance-meets-new-model",
+          "description": "Security guidance tuned on one model does less after a change of model."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.fourteen-lines",
+          "pattern": "why-a-habit-does-not-work",
+          "description": "A company adds a general line to its template after each incident."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.two-experts",
+          "pattern": "scale-scarce-expertise",
+          "description": "Two experts face far more specs than they can review, with recurring kinds of feature."
+        },
+        {
+          "id": "agent_specs.make-security-guidance-specific.finance-picks-the-model",
+          "pattern": "review-follows-effect",
+          "description": "A company reviews its security page but not a change of model."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generic security prompting changed the kinds of weakness, not their number. Five unnamed models"
+        },
+        {
+          "claimId": "agent_specs-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Task-specific mitigation guidance cut findings by 57.6 percent in one 2026 study. Author-built methods"
+        },
+        {
+          "claimId": "agent_specs-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Model choice mattered more than guidance. One 2025 study, direction only"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that more text brings better work"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.show-how-the-project-works",
+      "category": "Spec Content & Structure",
+      "action": "Decide what an agent needs to know about the project besides the feature",
+      "principle": "A feature description says what to build. Architecture documents and code from the project show how it must fit.",
+      "prerequisites": [
+        "Projects have layers, services and shared classes"
+      ],
+      "misconception": "A complete feature description is enough, or the agent can infer the wanted design from the code",
+      "limits": [
+        "A document reduces design violations and may not remove them",
+        "Extra completeness brought only small gains on real classes"
+      ],
+      "takeaway": "Hand over the architecture document and similar code before writing another page about the feature",
+      "situations": [
+        {
+          "id": "agent_specs.show-how-the-project-works.stock-report",
+          "pattern": "add-an-example-not-a-page",
+          "description": "A complete feature spec still leads to a call to a function that the project lacks."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.holiday-page",
+          "pattern": "supply-the-missing-document",
+          "description": "A correct page breaks the rule on who may use the database."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.two-ways-to-data",
+          "pattern": "separate-code-from-intent",
+          "description": "A project holds two working ways to read data, and only a document says which is wanted."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.delivery-app-objects",
+          "pattern": "match-the-fix-to-the-errors",
+          "description": "Most failed builds use fields or methods that don't exist in the app."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.billing-data-rule",
+          "pattern": "reduced-but-not-removed",
+          "description": "An architecture document lowers violations of a rule but leaves some."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.exercises-and-booking",
+          "pattern": "explain-a-gap-between-tests",
+          "description": "One spec template does well on exercises and poorly in an old system."
+        },
+        {
+          "id": "agent_specs.show-how-the-project-works.template-of-20-pages",
+          "pattern": "read-a-flattening-trend",
+          "description": "A template grows over three versions while the gains shrink and the hours rise."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An architecture document improved conformance. One case study, model not named"
+        },
+        {
+          "claimId": "agent_specs-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fuller specs gave 1 to 3 percent and retrieved patterns 4 to 7 percent on real classes. Unnamed models"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that a longer description gets better code"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.know-what-a-written-rule-guarantees",
+      "category": "Spec Content & Structure",
+      "action": "Decide which requirements a written line can carry and which need a check",
+      "principle": "A stated requirement changes some properties of the code and not others, so each one needs evidence of its own.",
+      "prerequisites": [
+        "A test compares the output of code with an expected result"
+      ],
+      "misconception": "Once a requirement is in the spec, or the tests pass, the requirement is met",
+      "limits": [
+        "Conventional rules are followed almost always without extra effort",
+        "Checks such as line citations have a cost of their own"
+      ],
+      "takeaway": "List the odd inputs, and add a check for each rule that goes against the agent's habits or that the tests can't see",
+      "situations": [
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.no-ratings-yet",
+          "pattern": "choose-the-line-that-names-the-case",
+          "description": "An average has to be returned for a product with no ratings."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.price-checker-rules",
+          "pattern": "spot-the-rule-against-habit",
+          "description": "One of four rules goes against what the agent usually does."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.minus-five-percent",
+          "pattern": "category-versus-listed-case",
+          "description": "A general line on edge cases covers two of them and misses a negative discount."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.plain-text-dates",
+          "pattern": "read-two-rounds-of-builds",
+          "description": "A rule is broken as often after it was shortened as before."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.impossible-dates",
+          "pattern": "spec-and-tests-disagree",
+          "description": "Code that follows new error rules fails tests written for the old behavior."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.amount-as-text",
+          "pattern": "find-the-case-that-listing-does-not-fix",
+          "description": "A list of odd inputs includes a number that arrives as text."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.forbidden-framework",
+          "pattern": "choose-independent-evidence",
+          "description": "An agent reports that it met a rule that goes against its habit."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.mailing-list-doubles",
+          "pattern": "tests-blind-to-a-requirement",
+          "description": "Small tests of results pass, while a limit on growing run time isn't measured."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.insurance-unknown-features",
+          "pattern": "what-a-link-makes-visible",
+          "description": "Every generated line must name a requirement in a large insurance app."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.year-without-an-alarm",
+          "pattern": "find-what-a-check-cannot-see",
+          "description": "A script that checks requirement numbers has been silent for a year."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.four-teams-one-rule",
+          "pattern": "match-a-trade-to-a-team",
+          "description": "A citation rule helps tracing and costs repeatability, and one of four teams can try it."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.two-savings",
+          "pattern": "savings-that-interact",
+          "description": "A cheaper model and shorter specs are planned together."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.style-score-in-june",
+          "pattern": "which-count-a-rule-does-not-move",
+          "description": "Quality rules raise a style score, and a director expects other counts to follow."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.logging-library",
+          "pattern": "move-a-rule-out-of-the-spec",
+          "description": "A company rule keeps losing against what agents prefer, despite three rewrites."
+        },
+        {
+          "id": "agent_specs.know-what-a-written-rule-guarantees.monthly-billing-speedup",
+          "pattern": "watch-the-other-side-of-a-goal",
+          "description": "A year of speed rewrites is judged only by run time."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Line citations made invented code detectable and lowered determinism. Two models"
+        },
+        {
+          "claimId": "agent_specs-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Listed edge cases raised edge-case correctness by 15.9 points on small functions. Four models from 2024"
+        },
+        {
+          "claimId": "agent_specs-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rich quality requirements moved quality proxies, not correctness. One unnamed model"
+        },
+        {
+          "claimId": "agent_specs-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rules against the model's defaults failed 10 to 100 percent of the time. 11 models, preprint"
+        },
+        {
+          "claimId": "agent_specs-128",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Correct solutions can miss a stated complexity. Direction only"
+        },
+        {
+          "claimId": "agent_specs-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore that more text brings better work"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.trace-the-expected-result",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Trace where a test's expected result came from, and say which mistakes the test can and can't catch",
+      "principle": "A test can only catch a mistake when its expected result comes from somewhere other than the code that holds the mistake",
+      "prerequisites": [
+        "A test compares what the code does with an expected result"
+      ],
+      "misconception": "More tests, or tests by another model, catch wrong behavior wherever the expected results come from",
+      "limits": [
+        "Tests recorded from the current code still protect behavior that already works",
+        "Tests written from the rules can't cover a rule that nobody wrote down"
+      ],
+      "takeaway": "Give the test writer the rules, not the finished code, and write down expected results for the behavior that's missing",
+      "situations": [
+        {
+          "id": "agent_specs.trace-the-expected-result.free-shipping-at-fifty",
+          "pattern": "predict-the-expected-value",
+          "description": "A test writer sees only code that gets a shipping limit slightly wrong."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.children-pay-nothing",
+          "pattern": "find-the-missing-test",
+          "description": "A function leaves out a rule for children and its tests are written from the function alone."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.five-book-limit",
+          "pattern": "predict-the-gap",
+          "description": "A one-time test set leaves out a rule and the coding agent sees nothing else."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.sixty-against-one",
+          "pattern": "weigh-the-evidence",
+          "description": "Sixty tests made from the code pass and one test made from the price sign fails."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.saved-results",
+          "pattern": "match-check-to-mistake",
+          "description": "Results of the old code on random inputs become the acceptance check for a fix."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.two-hundred-orders",
+          "pattern": "find-the-missing-piece",
+          "description": "A tool can invent orders but can't tell which totals are right."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.eighteen-and-sixteen",
+          "pattern": "make-scores-comparable",
+          "description": "Two versions get different scores on different sets of generated tests."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.corrected-tax-rule",
+          "pattern": "diagnose-a-late-failure",
+          "description": "A confirmed correction makes old tests fail that were written from the faulty code."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.nine-thousand-recordings",
+          "pattern": "redirect-the-investment",
+          "description": "A growing suite of recorded results lowers one kind of failure and leaves another unchanged."
+        },
+        {
+          "id": "agent_specs.trace-the-expected-result.messages-after-restart",
+          "pattern": "find-the-source-to-fix",
+          "description": "Freshly generated tests keep passing while users report a problem that the contract doesn't mention."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tests generated after faulty code found 14 percent of faults, against 25 percent for independent ones. One 2026 study, models not named in the abstract"
+        },
+        {
+          "claimId": "agent_specs-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated tests cut patches that broke existing behavior but barely helped against incomplete fixes. One pre-LLM repair tool, 2018"
+        },
+        {
+          "claimId": "agent_specs-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tests regenerated for each candidate from a human-written contract ended with lower failure rates than tests generated once. One small 2026 experiment on a key-value store"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.green-is-not-done",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Say what a passing test suite leaves unproven, and choose the extra check that covers it",
+      "principle": "A passing suite only speaks for the inputs and the properties that its tests look at",
+      "prerequisites": [
+        "A test suite runs chosen inputs through the code"
+      ],
+      "misconception": "A patch that passes every test is correct, fits the design and comes with good tests",
+      "limits": [
+        "A formal specification only proves the rules it contains",
+        "Some design rules need a reviewer's judgment"
+      ],
+      "takeaway": "Name what the tests don't look at, such as rare inputs, design rules and the tests' own strength, and check it separately",
+      "situations": [
+        {
+          "id": "agent_specs.green-is-not-done.planted-shop-mistakes",
+          "pattern": "read-the-result",
+          "description": "Half of the mistakes planted in an app go unnoticed by its tests."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.sorted-names",
+          "pattern": "explain-a-surprise",
+          "description": "A function passes 20 tests and fails on another input."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.query-in-the-page",
+          "pattern": "explain-what-tests-miss",
+          "description": "A patch gives right results and breaks a rule on where code belongs."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.hotel-app-score",
+          "pattern": "question-the-inference",
+          "description": "A good score for an app is taken as a score for the agent's tests."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.zero-day-loan",
+          "pattern": "explain-the-difference",
+          "description": "The same rules in English and in checkable notation lead to different findings."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.three-design-rules",
+          "pattern": "handle-the-remainder",
+          "description": "Stated design rules cut violations by almost half, and tests don't notice the rest."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.zero-refund",
+          "pattern": "resolve-a-contradiction",
+          "description": "Proven code gives an absurd refund that its spec allows."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.imports-and-helpers",
+          "pattern": "match-rule-to-check",
+          "description": "One design rule can be decided by reading imports and the other needs judgment."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.always-failing-suite",
+          "pattern": "find-the-missing-control",
+          "description": "A suite fails on every broken version and on the correct one."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.template-rollout",
+          "pattern": "choose-the-measure",
+          "description": "A team rolls out a spec template to reduce hidden faults in patches that pass."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.ana-leaves",
+          "pattern": "predict-after-a-departure",
+          "description": "The only person who enforces unwritten design rules leaves the team."
+        },
+        {
+          "id": "agent_specs.green-is-not-done.thirty-internal-tools",
+          "pattern": "qualify-the-gate",
+          "description": "Agent-written tests become the only gate for changes to tools that worked at launch."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A quarter of test-passing patches admitted counterexamples, and a correct formal specification lifted Claude Opus 4.8 from 85 to 95 percent. 500 SWE-bench Verified issues, 2026"
+        },
+        {
+          "claimId": "agent_specs-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Fewer than half of resolved issues fully met the design constraints, and stating them reduced violations without removing them. 495 issues, 2026, compliance checked by an LLM-based verifier"
+        },
+        {
+          "claimId": "agent_specs-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents' own suites had mutation scores below 60 percent while their implementations passed 82 percent of reference tests. 165 applications, 2026"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.make-the-check-act",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Choose a check that acts on the agent's change, in place of an instruction to test more",
+      "principle": "A test changes the outcome when it's tied to the task and its result decides what happens next",
+      "prerequisites": [
+        "A fix can solve a bug and break something else"
+      ],
+      "misconception": "Telling an agent to write tests, or to work test-first, is enough to get better and safer changes",
+      "limits": [
+        "A check built on a misread bug report rejects good fixes",
+        "A list of related tests only protects the code that it maps correctly"
+      ],
+      "takeaway": "Give the agent a test that fails because of the bug and the existing tests that cover the code, and act on the results",
+      "situations": [
+        {
+          "id": "agent_specs.make-the-check-act.nine-times-the-tests",
+          "pattern": "read-the-effect",
+          "description": "An instruction multiplies an agent's tests and its share of fixed bugs stays the same."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.one-night-two-charges",
+          "pattern": "predict-before-the-fix",
+          "description": "A test for a double charge is run while the bug still exists."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.printed-start-time",
+          "pattern": "predict-the-test-result",
+          "description": "An agent's test prints a wrong time without comparing it to anything."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.gym-renewals",
+          "pattern": "choose-what-to-add",
+          "description": "An agent adds a feature to code that already serves renewals."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.june-rent",
+          "pattern": "decide-which-side-is-wrong",
+          "description": "A test written first disagrees with the code about the days in June."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.same-second-seat",
+          "pattern": "choose-the-filter",
+          "description": "Five candidate fixes for a double sale all pass tests that the broken site passes too."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.missing-cent",
+          "pattern": "judge-the-failure",
+          "description": "A test for a rounding bug fails because of a database connection."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.seventy-of-a-hundred",
+          "pattern": "find-the-comparison",
+          "description": "A colleague credits tests for fixes and only looks at the fixed tickets."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.store-credit-refunds",
+          "pattern": "explain-the-miss",
+          "description": "An agent works test-first on a new refund type and breaks an old one."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.leap-day-birthday",
+          "pattern": "choose-the-missing-step",
+          "description": "More reasoning doesn't remove a bug in an age calculator."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.unrun-shipping-tests",
+          "pattern": "instruction-or-structure",
+          "description": "An agent writes useful tests as told and never runs them."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.labels-through-orders",
+          "pattern": "find-the-hole-in-the-list",
+          "description": "A list of direct tests misses a feature that uses the changed function through another page."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.coupon-after-tax",
+          "pattern": "trace-a-wrong-filter",
+          "description": "A generated bug test fails before the fix but expects the wrong result."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.a-third-of-the-time",
+          "pattern": "design-the-trial",
+          "description": "Agents spend paid time on throwaway tests and nobody knows the gain."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.january-list",
+          "pattern": "diagnose-a-returning-problem",
+          "description": "A hand-written list of related tests stops helping after files were moved."
+        },
+        {
+          "id": "agent_specs.make-the-check-act.both-sides-edited",
+          "pattern": "place-the-control",
+          "description": "Agents may edit tests and code until they agree, and some features drift from the spec."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Prompting for more or fewer agent-written tests didn't change how many issues were resolved. Six strong LLMs, prompt change on four, SWE-bench Verified, 2026"
+        },
+        {
+          "claimId": "agent_specs-41",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an instruction to write tests makes an agent resolve more tasks, contradicted in 2026"
+        },
+        {
+          "claimId": "agent_specs-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated tests that reproduce the issue, used as a filter, doubled the precision of SWE-Agent's fixes. GPT-4-era agents, 2024"
+        },
+        {
+          "claimId": "agent_specs-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Writing executable tests first and refining code and tests on feedback beat reasoning-only prompting on LiveCodeBench. TDD-Agent, 2026, no size or model in the abstract"
+        },
+        {
+          "claimId": "agent_specs-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Naming the existing tests that cover the changed code cut regressions from 6.08 to 1.82 percent. Qwen3-Coder 30B, 100 issues, 2026"
+        },
+        {
+          "claimId": "agent_specs-123",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a test-driven development instruction protects existing code. One 2026 study saw regressions rise to 9.94 percent"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.tests-as-the-spec",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Pick, order and size a set of given tests so that an agent can build from them",
+      "principle": "When tests describe the job, the agent builds what the chosen tests ask for, so their selection, order and number shape the result",
+      "prerequisites": [
+        "A test shows an input and the result it expects"
+      ],
+      "misconception": "Any tests will do as a specification, and a stronger coder will handle however many you give it",
+      "limits": [
+        "Passing the given tests doesn't show that untested rules were built",
+        "The results depend on tests that people have already written"
+      ],
+      "takeaway": "Give a small, current set that covers different rules, start with the code that other code depends on, and keep some tests back",
+      "situations": [
+        {
+          "id": "agent_specs.tests-as-the-spec.parking-garage-order",
+          "pattern": "choose-the-first-step",
+          "description": "Three methods depend on each other and each must pass its tests in turn."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.empty-shopping-list",
+          "pattern": "diagnose-a-miss",
+          "description": "An agent misses one of 80 tests that it passes when it gets that test alone."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.readable-opening-hours",
+          "pattern": "what-a-test-adds",
+          "description": "A vague phrase in a spec has a test that expects one exact format."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.mostly-coupon-tests",
+          "pattern": "choose-the-subset",
+          "description": "Ten of 200 tests must describe a module, and most of the 200 concern one kind of discount."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.overtime-method",
+          "pattern": "compare-two-orders",
+          "description": "One faulty method sits under six others in a class that was written in one go."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.fifty-day-return",
+          "pattern": "predict-the-build",
+          "description": "Two old tests in a tests-only spec accept returns that the shop now refuses."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.contest-winner-or-list-follower",
+          "pattern": "choose-the-model",
+          "description": "Two models differ in coding skill and in following long lists, and tests are the whole spec."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.rounding-try-forty",
+          "pattern": "find-the-use-of-a-limit",
+          "description": "Retries can't succeed because two given tests contradict each other."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.ten-batches",
+          "pattern": "find-the-cost-of-a-remedy",
+          "description": "Splitting a long list of tests into batches solves one problem and opens another."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.set-a-or-set-b",
+          "pattern": "compare-two-subsets",
+          "description": "Two sets of 12 tests lead to different results on the tests that the agent didn't see."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.eight-teams-one-suite",
+          "pattern": "find-the-shared-cost",
+          "description": "Eight teams add tests to one spec after checking each new test alone."
+        },
+        {
+          "id": "agent_specs.tests-as-the-spec.thirty-teams",
+          "pattern": "check-the-transfer",
+          "description": "Teams with older apps want to copy a method that ran on tests written for each method."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A concise, representative subset of developer tests beat the strongest baselines on repository-level generation. Claude Sonnet 4, 2025"
+        },
+        {
+          "claimId": "agent_specs-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Method by method against given tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 points. Eight LLMs, ClassEval-TDD, 2026"
+        },
+        {
+          "claimId": "agent_specs-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "With tests as the whole spec, instruction following predicted success more than general coding skill, and instruction loss in long prompts was the main failure. 19 models, WebApp1K, 2025"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.state-the-contract",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Write down what a piece of code needs, what it promises and what's undecided before code or tests are written",
+      "principle": "Stated conditions give the agent and the tests rules that an example or a method name leaves out",
+      "prerequisites": [
+        "A method can receive input that it wasn't meant for"
+      ],
+      "misconception": "More explanation always helps an agent, whether or not it adds a rule",
+      "limits": [
+        "Repeating a complete formal rule in English adds little",
+        "The gain was larger for smaller models in one study"
+      ],
+      "takeaway": "Spend the writing time on missing conditions, not on a second version of the ones you have",
+      "situations": [
+        {
+          "id": "agent_specs.state-the-contract.renew-a-loan",
+          "pattern": "read-the-condition",
+          "description": "A one-line method description gains a line on what must hold before and one on what holds after."
+        },
+        {
+          "id": "agent_specs.state-the-contract.restaurant-bill",
+          "pattern": "choose-the-preparation",
+          "description": "All 12 tests cover normal use and the agent needs a way to find other cases."
+        },
+        {
+          "id": "agent_specs.state-the-contract.print-queue-in-english",
+          "pattern": "explain-a-small-gain",
+          "description": "A complete formal spec gets an English version of the same rules and the result barely moves."
+        },
+        {
+          "id": "agent_specs.state-the-contract.warehouse-moves",
+          "pattern": "choose-the-cheaper-step",
+          "description": "A small model breaks a rule that its one-line spec never states."
+        },
+        {
+          "id": "agent_specs.state-the-contract.same-day-rental",
+          "pattern": "act-on-an-open-case",
+          "description": "A list of rules shows a case that no rule covers."
+        },
+        {
+          "id": "agent_specs.state-the-contract.same-lines-more-bugs",
+          "pattern": "explain-the-gain",
+          "description": "Tests catch more bugs without running more of the code."
+        },
+        {
+          "id": "agent_specs.state-the-contract.fewest-coins",
+          "pattern": "trace-what-is-enforced",
+          "description": "An English sentence beside a formal rule adds something that the notation lacks."
+        },
+        {
+          "id": "agent_specs.state-the-contract.thirty-or-forty-five",
+          "pattern": "find-the-lost-record",
+          "description": "Code and test disagree after a year and nobody knows which one follows the rule."
+        },
+        {
+          "id": "agent_specs.state-the-contract.proof-language",
+          "pattern": "test-the-assumption",
+          "description": "A colleague expects English explanations to make up for a weaker proof language."
+        },
+        {
+          "id": "agent_specs.state-the-contract.same-gain-next-year",
+          "pattern": "question-a-forecast",
+          "description": "A gain measured on a small model is carried over to a model that already gets most classes right."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Writing pre-conditions, post-conditions and undefined behavior before tests raised bug detection by 9.8 points and branch coverage by 2.5 points. Production bugs at Google, 2026"
+        },
+        {
+          "claimId": "agent_specs-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Adding a natural-language description to a formal specification didn't significantly improve verified code generation, and success varied mostly by language. 12,504 specifications, 2025"
+        },
+        {
+          "claimId": "agent_specs-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Explicit preconditions and postconditions raised pass rates for six LLMs on one system, most for the smaller models. 2025, no effect size in the abstract"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.scenarios-users-can-settle",
+      "category": "Acceptance Criteria & Tests",
+      "action": "Turn a user's wishes into concrete scenarios with exact outcomes, and name the cases that the scenarios miss",
+      "principle": "A scenario settles the one case it describes, with the outcome it states, and says nothing about the others",
+      "prerequisites": [
+        "A scenario describes a starting point, an action and an outcome"
+      ],
+      "misconception": "Once the scenarios are approved and pass, the software does what the user needs and is safe",
+      "limits": [
+        "Scenarios worked for simple API jobs and failed on complex business logic in one pilot study"
+      ],
+      "takeaway": "Let the person who does the work finish the outcomes, then add combined rules and security checks",
+      "situations": [
+        {
+          "id": "agent_specs.scenarios-users-can-settle.late-patient",
+          "pattern": "choose-the-person",
+          "description": "A drafted scenario lacks its outcome and several people could fill it in."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.book-search-and-fine",
+          "pattern": "compare-two-jobs",
+          "description": "The same agent builds a simple lookup and a calculation with four rules."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.florist-cancellation",
+          "pattern": "choose-how-to-ask",
+          "description": "A shop owner gives a vague answer to a direct question about requirements."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.own-invoice",
+          "pattern": "find-the-blind-spot",
+          "description": "Every example has a customer open her own invoice."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.fair-late-fee",
+          "pattern": "find-why-approval-failed",
+          "description": "An approved scenario uses a word that two sides read differently."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.three-price-rules",
+          "pattern": "find-the-missing-case",
+          "description": "Scenarios cover three price rules separately and an order that triggers all of them fails."
+        },
+        {
+          "id": "agent_specs.scenarios-users-can-settle.lookups-and-payroll",
+          "pattern": "forecast-a-mix",
+          "description": "Two kinds of service had very different results, and next year mixes them."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Gherkin scenarios completed with the end user gave better software than existing methods, plus 16.4 percent over the best one. AgileGen, 2024, one author-built system"
+        },
+        {
+          "claimId": "agent_specs-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents given Gherkin scenarios with JSON data built simple API scenarios, failed on complex business logic and left security flaws. Pilot study with four models on Java APIs, 2026"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.keep-control-of-the-work",
+      "category": "Spec-Driven Workflow",
+      "action": "Decide which design choices, checks and corrections stay with people when an agent builds from a spec",
+      "principle": "A spec tells the agent what to build, but people still own the design, check the early steps and steer the build",
+      "prerequisites": [
+        "An agent can carry out a multi-step task from a written spec"
+      ],
+      "misconception": "Once the spec is written, the agent runs from it and people only collect the result",
+      "limits": [
+        "The evidence is mostly interviews, surveys and practice reports, without measured outcomes"
+      ],
+      "takeaway": "Plan time for design, early checks and corrections before you start the agent",
+      "situations": [
+        {
+          "id": "agent_specs.keep-control-of-the-work.loyalty-points-in-browser",
+          "pattern": "find-the-delegated-decision",
+          "description": "A one-line request leaves an agent to choose where loyalty points are stored"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.fifty-dollar-gift-card",
+          "pattern": "walk-an-example-through",
+          "description": "One example order is tried on two lines of a gift card spec before the build"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.march-release-spec",
+          "pattern": "recover-an-old-version",
+          "description": "A developer needs the rules behind an old release and the wiki has only today's text"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.three-day-returns-build",
+          "pattern": "plan-your-own-time",
+          "description": "A manager asks whether the spec's author is free while the agent builds"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.photo-gallery-messages",
+          "pattern": "sort-by-cause",
+          "description": "Messages during a build are either answers about missing rules or reports of faulty code"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.three-day-refund",
+          "pattern": "find-the-unguarded-door",
+          "description": "A typing mistake in a spec edit passes into the build and its tests"
+        },
+        {
+          "id": "agent_specs.keep-control-of-the-work.overnight-pipeline-rejections",
+          "pattern": "move-the-review",
+          "description": "Most rejected features faithfully followed a wrong plan"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-44",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Field observations, surveys and interviews from 2025 and 2026: experienced developers keep design and planning, and test and version specs. Qualitative"
+        },
+        {
+          "claimId": "agent_specs-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Interviews and one author's practice report: more planning and review, and conversations averaging 41 turns"
+        },
+        {
+          "claimId": "agent_specs-60",
+          "role": "background",
+          "basis": "observed",
+          "note": "The push-button belief, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.keep-spec-and-code-together",
+      "category": "Spec-Driven Workflow",
+      "action": "Predict and prevent the errors that come from a spec that no longer matches the code",
+      "principle": "An agent acts on what the text says, so a false description can do more harm than a missing one",
+      "prerequisites": [
+        "Code can change while the text that describes it stays the same"
+      ],
+      "misconception": "Any description helps, and an AI will notice when it is out of date",
+      "limits": [
+        "Studies tested documentation and comments on code tasks, mostly not full specs in agent runs",
+        "The habit of checking at the end comes from interviews"
+      ],
+      "takeaway": "Update or remove the text that a code change makes false, in the same change",
+      "situations": [
+        {
+          "id": "agent_specs.keep-spec-and-code-together.dollars-or-cents",
+          "pattern": "compare-false-and-missing",
+          "description": "One function has a false description and another has none"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.free-shipping-banner",
+          "pattern": "predict-the-old-value",
+          "description": "A comment keeps an old shipping limit after the code changed"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.library-fines-report",
+          "pattern": "predict-the-partial-error",
+          "description": "Two of eight rules in a spec are out of date and an AI builds a report from it"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.payroll-monday-tuesday",
+          "pattern": "compare-directions-of-change",
+          "description": "One mismatch starts in the docs and another starts in the code"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.store-credit-rule",
+          "pattern": "remove-or-keep",
+          "description": "A spec rule is known to be false and cannot be corrected before the agent starts"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.parking-app-refunds",
+          "pattern": "trace-a-late-check",
+          "description": "The code changes in week two and the spec is checked in week six"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.june-discount-change",
+          "pattern": "agreement-with-a-wrong-source",
+          "description": "New code matches a spec that describes a design the shop has left"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.description-coverage",
+          "pattern": "limit-of-a-coverage-number",
+          "description": "Coverage of descriptions rises while agents understand the code less"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.sessions-in-files",
+          "pattern": "trace-a-repeating-error",
+          "description": "Different agents bring back a design that the team dropped after the spec was last edited"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.nightly-comparison",
+          "pattern": "add-a-different-check",
+          "description": "An AI check catches wrong spec edits well and forgotten spec updates poorly"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.file-names-in-spec",
+          "pattern": "price-of-helpful-detail",
+          "description": "File names in a spec help an agent, and the files will move every month"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.nine-tax-functions",
+          "pattern": "compare-failures-with-successes",
+          "description": "Only the functions with old comments keep the old tax rate"
+        },
+        {
+          "id": "agent_specs.keep-spec-and-code-together.thirty-specs-a-year-later",
+          "pattern": "separate-by-lifetime",
+          "description": "Behavior lines stay right for a year while file and function names go stale"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2024 study: incorrect documentation hindered understanding, missing documentation had no significant effect"
+        },
+        {
+          "claimId": "agent_specs-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2026 study: outdated comments pulled completions toward the old implementation. Comments, not full specs"
+        },
+        {
+          "claimId": "agent_specs-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Seven unnamed models, 2026: detection fell by 21 to 43 points when only the code changed"
+        },
+        {
+          "claimId": "agent_specs-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "2026 interviews: checks come at completion, and implementation detail may make specs decay"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.fit-the-spec-to-the-model",
+      "category": "Spec-Driven Workflow",
+      "action": "Choose the model, its settings and the form of the spec together, and compare the full cost",
+      "principle": "The same spec gives different results with different models, so the spec and its reader have to be tested as a pair",
+      "prerequisites": [
+        "Models differ in strength and price",
+        "Some tools let you set how much a model thinks"
+      ],
+      "misconception": "A good enough spec makes the choice of model unimportant",
+      "limits": [
+        "Each result comes from a few models and tasks in one 2026 study",
+        "Better models can shift the results"
+      ],
+      "takeaway": "Try your own specs on the model and settings you will use, and count corrections in the cost",
+      "situations": [
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.third-of-the-price",
+          "pattern": "multiply-price-and-count",
+          "description": "A cheaper model uses more than four times the tokens on the same spec"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.recipe-app-first-try",
+          "pattern": "choose-a-setting",
+          "description": "A correct spec gives an incomplete first build and one model setting can change"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.clinic-routes",
+          "pattern": "choose-a-spec-form",
+          "description": "A small model builds fewer routes than a strong one from the same prose spec"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.order-page-done",
+          "pattern": "claim-against-log",
+          "description": "A cheaper model says that the page works, but its log has no build or test run"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.second-vendor-agent",
+          "pattern": "adapt-to-a-new-reader",
+          "description": "A spec written in one tool works worse with another company's agent"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.thirty-prose-specs",
+          "pattern": "limit-of-a-method",
+          "description": "A team with the strongest model considers converting complete prose specs to contracts"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.tour-app-corrections",
+          "pattern": "total-cost-of-two-settings",
+          "description": "A cheaper run needs more paid corrections than a dearer one"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.two-looping-jobs",
+          "pattern": "control-the-expensive-tail",
+          "description": "Two of ten jobs get stuck and cost more than all the others together"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.three-hundred-page-spec",
+          "pattern": "serve-two-readers",
+          "description": "Shortening a long spec helps one agent and hurts another"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.nine-hundred-rules",
+          "pattern": "hold-size-vary-rules",
+          "description": "Two jobs have the same amount of code and very different numbers of rules"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.five-formats-near-tie",
+          "pattern": "result-does-not-transfer",
+          "description": "A near tie between formats on a strong model is followed by a move to a small one"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.eight-teams-one-standard",
+          "pattern": "repair-a-company-rule",
+          "description": "Teams share a spec standard and choose models freely, with unequal results"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.cheaper-tokens-higher-bill",
+          "pattern": "choose-the-company-metric",
+          "description": "Tokens get cheaper while the bill rises and fewer features are accepted"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.rewrite-for-a-cheaper-model",
+          "pattern": "break-even-over-reuse",
+          "description": "Rewriting a spec lets a cheaper model do the job and pays off only with enough reuse"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.two-hundred-specs-move",
+          "pattern": "trial-the-future-pair",
+          "description": "A company estimates the work of moving its specs to another vendor's agent"
+        },
+        {
+          "id": "agent_specs.fit-the-spec-to-the-model.nine-thousand-lines",
+          "pattern": "find-the-growing-cost",
+          "description": "An agent spends most of its time rereading a growing codebase"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-46",
+          "role": "supports",
+          "basis": "observed",
+          "note": "90 runs of one application from one spec: more reasoning effort gave more perfect first tries"
+        },
+        {
+          "claimId": "agent_specs-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Two models on 22 MoonBit tasks: success fell on the most specification-intensive ones"
+        },
+        {
+          "claimId": "agent_specs-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Six models, 90 trials, non-randomized: format mattered more on weaker models"
+        },
+        {
+          "claimId": "agent_specs-50",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Same study: mid-tier models could use more tokens for worse output in compile-and-debug loops"
+        },
+        {
+          "claimId": "agent_specs-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One migration task family: rewriting a spec for its consumer recovered much of the loss"
+        },
+        {
+          "claimId": "agent_specs-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the model does not matter, searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.give-agents-the-same-facts",
+      "category": "Spec-Driven Workflow",
+      "action": "Give every agent and every phase the facts that its work depends on",
+      "principle": "Separate workers fill a missing fact in separately, so the shared fact has to be written down or read before the work starts",
+      "prerequisites": [
+        "Work can be split between agents or phases"
+      ],
+      "misconception": "Agents that work apart will sort out their differences by themselves",
+      "limits": [
+        "The split-work result covers two Claude models on 51 class-writing tasks",
+        "The gain from reading the repository was small and scored by an AI judge"
+      ],
+      "takeaway": "Before you split work, write down the choices that both sides share",
+      "situations": [
+        {
+          "id": "agent_specs.give-agents-the-same-facts.booking-class-dates",
+          "pattern": "explain-a-clash",
+          "description": "Two halves of a class work alone and fail together because of an unstated choice"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.cents-and-dollars-reports",
+          "pattern": "replace-feedback-with-decision",
+          "description": "Repeated conflict reports don't make two agents agree on a unit"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.calendar-time-zones",
+          "pattern": "supply-the-missing-fact",
+          "description": "A plan made from the spec alone repeats a function that already exists"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.warehouse-class-today",
+          "pattern": "allocate-under-a-gap",
+          "description": "A thin spec can't be completed in time and the class can go to one agent or two"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.clash-detector-offer",
+          "pattern": "separate-detection-from-repair",
+          "description": "A vendor's detector is accurate, but the agents still lack the shared choices"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.utc-in-a-chat",
+          "pattern": "trace-a-private-fact",
+          "description": "One agent learns a rule in a chat that the other agent never sees"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.removed-in-week-two",
+          "pattern": "facts-age-in-a-process",
+          "description": "Other teams change the repository while a long agent process runs on early notes"
+        },
+        {
+          "id": "agent_specs.give-agents-the-same-facts.two-page-template",
+          "pattern": "condition-behind-a-rule",
+          "description": "A spec template that suited one agent per class stays in use after the work is split"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Less detail cut integration accuracy from 58 to 25 percent for two agents and from 89 to 56 for one"
+        },
+        {
+          "claimId": "agent_specs-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Restoring the full spec recovered 89 percent, and conflict reports added no measurable benefit"
+        },
+        {
+          "claimId": "agent_specs-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Read-only repository probing in each phase gave 0.15 on a 1 to 5 score"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.spend-spec-effort-where-it-pays",
+      "category": "Spec-Driven Workflow",
+      "action": "Choose which changes deserve a spec and plan for the effort the spec will need later",
+      "principle": "A spec has a cost to write, review and change, so it pays where there is a lot to decide",
+      "prerequisites": [
+        "A spec takes time to write and to keep up to date"
+      ],
+      "misconception": "Every change deserves a spec, and the effort ends when the spec is written",
+      "limits": [
+        "Selective use is what practitioners report, not a measured optimum",
+        "The result on changed specs comes from 24 trials"
+      ],
+      "takeaway": "Start with new features, and set time aside for review and later versions",
+      "situations": [
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.one-spec-this-week",
+          "pattern": "choose-what-to-specify",
+          "description": "A developer can write one spec and chooses among four shop jobs"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.five-hours-either-way",
+          "pattern": "add-up-the-hours",
+          "description": "Coding hours vanish while planning and review hours grow by the same amount"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.hotel-cancellation-draft",
+          "pattern": "decide-what-to-do-with-a-draft",
+          "description": "An AI-drafted spec is right except for the cancellation rule"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.event-app-second-version",
+          "pattern": "predict-the-second-build",
+          "description": "A colleague wants fewer checks for a small change to a spec that worked"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.forty-minute-rule",
+          "pattern": "add-up-the-cost",
+          "description": "A spec for every change is applied to a week with many small fixes"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.applicant-spec-files",
+          "pattern": "choose-the-evidence",
+          "description": "An interviewer wants evidence of a person's judgment in files that an AI may have drafted"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.tax-app-old-tests",
+          "pattern": "find-the-tests-scope",
+          "description": "Old tests pass after a spec change that has no tests of its own"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.warehouse-two-week-trial",
+          "pattern": "choose-the-first-trial",
+          "description": "A team has two weeks to learn whether specs help in an old system"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.eighty-changing-services",
+          "pattern": "trial-matches-the-workload",
+          "description": "A trial of new builds is used to judge a tool for constant changes"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.doubled-agent-licenses",
+          "pattern": "find-the-slowest-step",
+          "description": "Building capacity doubles while review capacity stays fixed"
+        },
+        {
+          "id": "agent_specs.spend-spec-effort-where-it-pays.sixty-fixes-no-spec-edits",
+          "pattern": "close-the-gap-in-a-rule",
+          "description": "A rule for selective specs lets small fixes make the existing specs wrong"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-55",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Interviews, Reddit threads and repositories, 2026: specs are used mainly for new features"
+        },
+        {
+          "claimId": "agent_specs-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Census of public repositories, 2026: fast spread, and specs more often drafted by AI and then curated"
+        },
+        {
+          "claimId": "agent_specs-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Effort moves to planning and review. Interviews and one author's projects"
+        },
+        {
+          "claimId": "agent_specs-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "24 trials: 92 percent success for first versions, 58 percent for changed specs"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.judge-what-the-numbers-show",
+      "category": "Spec-Driven Workflow",
+      "action": "Decide what a figure about specs shows and what evidence is still missing",
+      "principle": "A count, a score or a link between two things answers only the question it measured",
+      "prerequisites": [
+        "Two things can go together without one causing the other"
+      ],
+      "misconception": "A better number after specs arrive proves that the specs did it",
+      "limits": [
+        "Some of the measured links may still be causal, but these data cannot show it"
+      ],
+      "takeaway": "Name the outcome you care about, then compare like with like",
+      "situations": [
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.sixty-thousand-projects",
+          "pattern": "ask-for-the-total",
+          "description": "A blog post turns a large count of projects with specs into a claim about most projects"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.ten-planted-doc-mistakes",
+          "pattern": "match-the-test-to-the-claim",
+          "description": "A checker tested on changed docs is about to be reported as good at spotting changed code"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.thirty-ranked-projects",
+          "pattern": "find-another-explanation",
+          "description": "Projects with better specs have fewer bug-fix commits and larger teams"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.browser-tool-trial",
+          "pattern": "compare-cost-and-result",
+          "description": "A testing tool raises cost while the measured results stay the same"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.new-template-new-setting",
+          "pattern": "two-changes-one-result",
+          "description": "A template and a thinking setting change together before the results improve"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.eighty-to-forty-commits",
+          "pattern": "choose-the-measure",
+          "description": "A manager reads a high share of spec commits as lost speed"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.spec-commits-in-the-total",
+          "pattern": "check-the-denominator",
+          "description": "Spec commits enlarge the total, so the share of bug fixes seems to fall while it rises for code work"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.fifteen-hundredths-gain",
+          "pattern": "score-against-outcome",
+          "description": "A small gain on an AI-judged score has to justify a cost across 40 teams"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.twenty-teams-first",
+          "pattern": "design-a-fair-trial",
+          "description": "Half of 40 teams get spec training and their results will be compared"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.five-year-spec-contract",
+          "pattern": "horizon-of-the-evidence",
+          "description": "A long contract is sold on the popularity of files that are under two years old"
+        },
+        {
+          "id": "agent_specs.judge-what-the-numbers-show.twelve-alerts-to-one",
+          "pattern": "read-a-falling-alarm",
+          "description": "Alerts about drift fall as people stop editing specs and keep changing code"
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "114 repositories, correlational: better specs went with a lower share of bug-fix commits and with more contributors"
+        },
+        {
+          "claimId": "agent_specs-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A small gain on an AI-judged quality score"
+        },
+        {
+          "claimId": "agent_specs-46",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reasoning effort alone changed first-try success with the spec fixed"
+        },
+        {
+          "claimId": "agent_specs-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Detection depends on whether the document or the code changed"
+        },
+        {
+          "claimId": "agent_specs-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most spec files appeared within about a year. Public repositories only"
+        },
+        {
+          "claimId": "agent_specs-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About twice as many documentation commits as feature commits in one author's projects"
+        },
+        {
+          "claimId": "agent_specs-45",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that the model does not matter, contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.read-ai-review-as-partial",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Work out which problems an AI review of a spec or design has left unfound, and who should look for them",
+      "principle": "An AI review covers part of what expert reviewers would raise, so a clean or correct list says little about the problems that aren't on it",
+      "prerequisites": [
+        "A reviewer can miss real problems and can also raise false alarms"
+      ],
+      "misconception": "Once an AI has reviewed a spec and its remarks are fixed, the spec has been fully reviewed",
+      "limits": [
+        "The share found varies with the model, the document and the kind of problem",
+        "Matching expert remarks isn't the only value of a review, since an AI can raise useful points of its own"
+      ],
+      "takeaway": "Measure the AI reviewer against problems you already know about, and point people at the kinds it misses",
+      "situations": [
+        {
+          "id": "agent_specs.read-ai-review-as-partial.sixth-document-fixed",
+          "pattern": "estimate-what-remains",
+          "description": "An AI finds about half of the analysts' problems, then reviews a new document alone."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.two-story-checkers",
+          "pattern": "compare-error-types",
+          "description": "A rule-based checker and an AI checker are compared on stories with a known number of problems."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.output-file-names",
+          "pattern": "who-can-see-it",
+          "description": "An AI with only the proposal and maintainers with years of support experience review the same change."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.nine-in-ten",
+          "pattern": "what-a-number-omits",
+          "description": "A manager reads the share of correct remarks as the share of the spec that's clean."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.member-booking-fee",
+          "pattern": "name-the-missed-kind",
+          "description": "Two clear statements on distant pages of a spec contradict each other."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.priya-checks-flags",
+          "pattern": "combine-two-sources",
+          "description": "Two checkers find different problems and a person has time to look at all flags."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.second-ai-reviewer",
+          "pattern": "overlap-of-finders",
+          "description": "Two AI reviewers with similar scores find mostly the same problems."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.one-expert-hour",
+          "pattern": "divide-the-review",
+          "description": "An expert has one hour, and the AI reviewer's record differs by kind of problem."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.better-backlog",
+          "pattern": "base-rate-shift",
+          "description": "A checker with constant behavior is used on a backlog with far fewer bad stories."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.skip-the-maintainers",
+          "pattern": "silence-as-a-gate",
+          "description": "A colleague wants to treat an AI's silence on a proposal as approval."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.eleven-comments-left",
+          "pattern": "value-of-the-remainder",
+          "description": "A director wants to end a human review whose remaining comments come after an AI's."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.zero-misses",
+          "pattern": "measure-loses-its-source",
+          "description": "A count of missed problems falls to zero when the people who supplied it stop reviewing."
+        },
+        {
+          "id": "agent_specs.read-ai-review-as-partial.three-hundred-proposals",
+          "pattern": "build-a-local-benchmark",
+          "description": "A project's archive can show which kinds of maintainer comment an AI reviewer misses."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Four studies: about half of expert-found issues in requirements documents, with the best 2026 model at a median 47 percent"
+        },
+        {
+          "claimId": "agent_specs-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Necessity and correctness issues were almost always missed, and GPT-4 couldn't cross-reference; ten 2026 models and one 2024 case"
+        },
+        {
+          "claimId": "agent_specs-66",
+          "role": "supports",
+          "basis": "observed",
+          "note": "On user stories an LLM checker finds more and raises more false alarms than a rule-based one; small sets"
+        },
+        {
+          "claimId": "agent_specs-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best 2026 agent matched 44.4 percent of maintainers' critiques of design proposals; one benchmark, no execution feedback"
+        },
+        {
+          "claimId": "agent_specs-80",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an off-the-shelf model can take over requirements review, which was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.audit-model-written-specs",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Find what a model-written spec or check fails to constrain before anyone builds to it",
+      "principle": "A spec can be true and still allow wrong software, so it has to be judged by what it rules out and not only by whether it holds",
+      "prerequisites": [
+        "A spec says what software must do",
+        "A check can pass on faulty code"
+      ],
+      "misconception": "If an agent's work meets the spec the agent wrote, the work is right",
+      "limits": [
+        "Results differ a lot between models and benchmarks",
+        "A weak spec doesn't always lead to a failed task"
+      ],
+      "takeaway": "Have someone other than the writing agent look for missing cases, and try the spec on faulty behavior",
+      "situations": [
+        {
+          "id": "agent_specs.audit-model-written-specs.empty-sorted-list",
+          "pattern": "run-the-check",
+          "description": "A generated check on sorted output meets a function that returns nothing."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.bill-for-zero",
+          "pattern": "find-the-assumption",
+          "description": "A model-written spec for splitting a bill omits a condition on its input."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.twenty-cart-checks",
+          "pattern": "test-the-tests",
+          "description": "Generated checks all pass on working code, and nobody knows what they'd reject."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.december-and-leap-day",
+          "pattern": "spec-against-report",
+          "description": "An agent's own spec covers one of two reported faults, and its work meets the spec."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.three-ways-to-fix",
+          "pattern": "compare-three-conditions",
+          "description": "An agent works without a spec, with its own spec and with a maintainer's spec."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.sixty-and-forty",
+          "pattern": "read-both-directions",
+          "description": "Audit results for specs are compared with whether the built work was right."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.judge-approves-forty",
+          "pattern": "filter-a-weak-source",
+          "description": "A fairly sharp judge filters specs from a writer that's mostly wrong."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.two-coupons",
+          "pattern": "self-checking-loop",
+          "description": "One agent writes the specs, the code and the tests, while customers keep reporting a case that isn't covered."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.thirty-eight-to-nineteen",
+          "pattern": "trend-with-fixed-causes",
+          "description": "Planted bugs are caught less often as the code gains dependencies, while the checks keep passing."
+        },
+        {
+          "id": "agent_specs.audit-model-written-specs.engineers-moved-to-review",
+          "pattern": "move-the-bottleneck",
+          "description": "Moving experts to code review goes with fewer bugs and more features built to a wrong spec."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best of 15 models passed 20.2 percent of repository-level spec tasks in 2026, and an LLM judge missed 26 percent of failures"
+        },
+        {
+          "claimId": "agent_specs-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Self-written specs gave Claude Opus 4.8 no gain in one 2026 study, and spec quality tracked the outcome"
+        },
+        {
+          "claimId": "agent_specs-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five 2026 models wrote postconditions that held on correct code more often than they caught defects"
+        },
+        {
+          "claimId": "agent_specs-26",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an agent can be trusted to write the spec it builds to, which was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.draft-and-rewrite-with-ai",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Decide what a person still has to supply or check when an AI drafts or rewrites requirements",
+      "principle": "A model produces fluent requirements quickly, but it can only be as definite as its input, and fluent text can still be repetitive, dependent on other work or changed in meaning",
+      "prerequisites": [
+        "Requirements record decisions about what software should do"
+      ],
+      "misconception": "A well-written draft is a complete and correct one",
+      "limits": [
+        "Most of the studies are small and use ratings by readers, not the software that resulted"
+      ],
+      "takeaway": "Use AI for the first version, settle the rules before it drafts, and compare the meaning of every rewrite with the original",
+      "situations": [
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.four-day-document",
+          "pattern": "split-the-saving",
+          "description": "An AI produces a draft of the usual quality in minutes, with the usual number of mistakes."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.gym-stories",
+          "pattern": "spot-the-duplicate",
+          "description": "Two neatly written stories in a generated set ask for the same thing in different words."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.gift-card-scenarios",
+          "pattern": "compare-two-inputs",
+          "description": "The same model writes precise scenarios from a page of rules and vague ones from a single line."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.expired-card-line",
+          "pattern": "compare-before-and-after",
+          "description": "An AI rewrite of a refund rule reads well but drops its exception."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.overtime-line",
+          "pattern": "find-what-the-rewrite-hides",
+          "description": "An AI makes an ambiguous overtime request clear by picking one of its two readings, and the developer sees only the result."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.unlabeled-drafts",
+          "pattern": "follow-a-wrong-belief",
+          "description": "Reviewers choose how closely to check a draft by guessing its author from its quality."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.reminder-link",
+          "pattern": "find-the-dependency",
+          "description": "Two well-formatted stories are given out in parallel, and one relies on the other."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.up-to-date-stock",
+          "pattern": "find-the-open-decision",
+          "description": "An approved but abstract requirement goes to an AI unchanged."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.already-clear-lines",
+          "pattern": "gain-against-risk",
+          "description": "A rewriter that helped with confusing requirements is to be used on clear ones."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.year-of-ai-drafts",
+          "pattern": "choose-the-outcome",
+          "description": "A team knows the speed and reader scores of its AI drafts, but not their effect on the product."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.tax-system-rewrite",
+          "pattern": "plan-for-late-errors",
+          "description": "A mass rewrite has a known share of bad results, and the original authors are gone."
+        },
+        {
+          "id": "agent_specs.draft-and-rewrite-with-ai.bank-backlog",
+          "pattern": "volume-hides-narrowing",
+          "description": "A backlog doubles in size while the number of new kinds of need falls."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "LLM user stories matched people on coverage and style but were less diverse, independent and unique"
+        },
+        {
+          "claimId": "agent_specs-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "First drafts were rated as good as human ones in far less time; ratings, not outcomes"
+        },
+        {
+          "claimId": "agent_specs-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Detailed requirement descriptions gave high-quality scenarios and bare user stories gave low-quality ones"
+        },
+        {
+          "claimId": "agent_specs-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "70 percent of rewrites improved a story and 10 percent made it worse in one small 2026 expert review"
+        },
+        {
+          "claimId": "agent_specs-79",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a requirements document written for people can go to a coding model as it is"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.draw-out-unspoken-needs",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Set up AI-assisted interviews so that needs nobody states still reach the spec",
+      "principle": "An interview records what people think to say, so needs that they take for granted have to come from targeted questions or another source",
+      "prerequisites": [
+        "A stakeholder is a person who needs or is affected by the software",
+        "A quality requirement covers matters such as speed and security"
+      ],
+      "misconception": "If the AI captured everything the person said, it captured everything the person needs",
+      "limits": [
+        "The interview studies used simulated stakeholders, and the other studies were small"
+      ],
+      "takeaway": "Carry forgotten needs, common interviewer mistakes and records of similar systems into the next interview",
+      "situations": [
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.cake-orders",
+          "pattern": "predict-the-omission",
+          "description": "An AI asks a baker what she wants to see on her site and records her answers."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.hotel-date-change",
+          "pattern": "explain-the-question",
+          "description": "An assistant suggests a follow-up to a general remark in an interview."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.shared-room",
+          "pattern": "cut-without-loss",
+          "description": "The useful answers in a 20-question interview come near the end."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.ticket-shop-transcript",
+          "pattern": "add-a-source",
+          "description": "Requirements drawn from one transcript contain features and no quality requirements."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.farm-shop-follow-ups",
+          "pattern": "improve-the-request",
+          "description": "A general request for follow-up questions gives results no better than the interviewer's own."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.school-letters",
+          "pattern": "limits-of-approval",
+          "description": "The person interviewed approves a list that lacks needs she never thought of."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.village-hall-tickets",
+          "pattern": "borrow-with-limits",
+          "description": "A quality target from a much larger system lands in a small system's spec."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.thirty-websites-a-year",
+          "pattern": "feed-back-the-misses",
+          "description": "An agency keeps meeting the same late needs across many similar projects."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.eight-of-ten-fixes",
+          "pattern": "fix-the-process",
+          "description": "Emergency fixes cluster on qualities that customers don't raise in interviews."
+        },
+        {
+          "id": "agent_specs.draw-out-unspoken-needs.six-week-queue",
+          "pattern": "extend-only-what-was-tested",
+          "description": "A trial shows that an AI's follow-up questions match those of scarce interviewers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Seven models elicited fewer than half of implicit requirements from a simulated user in 2026, and useful questions came late"
+        },
+        {
+          "claimId": "agent_specs-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A similar system's artifacts plus a goal graph raised quality-requirement F1, for example from 37 to 67 percent for ChatGPT-5"
+        },
+        {
+          "claimId": "agent_specs-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-4o follow-up questions were no worse than human ones, and better when guided by known mistake types; one 2025 study"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.translate-rules-into-formal-specs",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Check that a formal version of a plain-language rule keeps the meaning of the rule",
+      "principle": "A tool can check that a formal spec is well formed and consistent, but only a comparison with the intended meaning shows that it's the right spec",
+      "prerequisites": [
+        "A formal specification writes rules in a mathematical language that a tool can check"
+      ],
+      "misconception": "If the formal version loads, or several versions agree, it must say what the rule meant",
+      "limits": [
+        "Accuracy depends on the formal language, and simpler ones have gone better",
+        "Most tools were compared only with their own baselines"
+      ],
+      "takeaway": "Translate in small linked parts, check the joins, and take disagreements to the person who owns the rule",
+      "situations": [
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.lift-door-syntax",
+          "pattern": "what-a-check-proves",
+          "description": "A tool accepts an AI-written formal specification without syntax errors."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.pump-rule-in-five",
+          "pattern": "compare-two-layouts",
+          "description": "A reviewer checks a long formula and then five short ones paired with their source text."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.monday-and-tuesday",
+          "pattern": "interpret-disagreement",
+          "description": "Three translations of a reminder rule disagree on what 'and' means."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.railway-crossing-stages",
+          "pattern": "move-the-check",
+          "description": "Errors from the first stage of a translation are found only at the end."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.four-thousand-pairs",
+          "pattern": "explain-the-winner",
+          "description": "A small trained model is compared with a large general one on a narrow translation job."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.same-clerk-rule",
+          "pattern": "limits-of-transfer",
+          "description": "A perfect result on simple rules is used to judge a rule with linked conditions."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.tank-or-pump",
+          "pattern": "parts-right-whole-wrong",
+          "description": "Two confirmed parts of an alarm rule are combined with the wrong connection."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.brake-controller",
+          "pattern": "relative-against-absolute",
+          "description": "A model that clearly beats a rival is still wrong more often than right."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.thirty-day-deletion",
+          "pattern": "limits-of-agreement",
+          "description": "Fifty runs of one model agree on a reading that the company didn't mean."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.ten-clauses-a-year",
+          "pattern": "limit-the-recheck",
+          "description": "Linked formal rules face a steady flow of single-clause changes."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.language-changes-twice",
+          "pattern": "accuracy-against-upkeep",
+          "description": "A trained model has a slight lead, and the formal language keeps changing."
+        },
+        {
+          "id": "agent_specs.translate-rules-into-formal-specs.nurses-rules",
+          "pattern": "route-the-disagreement",
+          "description": "Developers settle differing translations by majority, and the rules drift from what nurses meant."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Across 30 models in 2026 at most 8.6 percent of TLA+ specs were semantically correct; simpler logics went better"
+        },
+        {
+          "claimId": "agent_specs-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small sub-specs checked one at a time gave 1.57 times the accuracy with less manual validation on five datasets"
+        },
+        {
+          "claimId": "agent_specs-75",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Small fine-tuned models matched or beat large prompted ones on some formal languages"
+        },
+        {
+          "claimId": "agent_specs-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Inequivalent formalizations signaled ambiguity in one 2026 medical-device study; agreement doesn't show clarity"
+        }
+      ]
+    },
+    {
+      "id": "agent_specs.judge-the-ai-judge",
+      "category": "Drafting & Reviewing Specs",
+      "action": "Choose and use an AI's scores, reviews and arguments according to how they compare with expert judgment on that job",
+      "principle": "A model's size, release date, score or number of arguments doesn't show how good its judgment is on your specs, so compare it with known answers and expert decisions",
+      "prerequisites": [
+        "A score is useful only if it follows the thing it's meant to measure"
+      ],
+      "misconception": "A newer model, a higher score or a longer list of reasons is better evidence",
+      "limits": [
+        "The agreement figures come from a few models and small sets",
+        "Expert judgment is itself an imperfect yardstick"
+      ],
+      "takeaway": "Test each model on each job, use its scores for broad sorting, and have people mark the arguments that decided the matter",
+      "situations": [
+        {
+          "id": "agent_specs.judge-the-ai-judge.larger-version-offered",
+          "pattern": "choose-the-evidence",
+          "description": "A vendor offers a larger version of the model that reviews specs."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.busy-shop-database",
+          "pattern": "find-the-misfit",
+          "description": "An AI lists generally true reasons for a shared database, and one doesn't fit the shop's traffic."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.small-enough-cutoff",
+          "pattern": "transfer-a-threshold",
+          "description": "An AI scores stories lower than the lead whose cutoff it's given."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.three-of-eleven",
+          "pattern": "audit-the-metric",
+          "description": "A script marks every reason that isn't on the expert list as wrong."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.eighteen-then-nine",
+          "pattern": "best-run-fallacy",
+          "description": "A model is chosen on its best run, though each real spec gets one run."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.worst-ten-stories",
+          "pattern": "match-use-to-agreement",
+          "description": "An AI's scores agree with an expert at the bottom of the list and not in the middle."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.five-calls-a-second",
+          "pattern": "missing-deciding-reason",
+          "description": "An AI-written decision record lists true benefits and omits the constraint behind the choice."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.one-model-for-everything",
+          "pattern": "policy-over-upgrades",
+          "description": "An upgrade improves coding and worsens requirement review, with more upgrades to come."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.four-point-five",
+          "pattern": "score-becomes-target",
+          "description": "A team rewrites stories to reach an AI score while a separate expert rating stays flat."
+        },
+        {
+          "id": "agent_specs.judge-the-ai-judge.reason-eleven",
+          "pattern": "signal-lost-in-volume",
+          "description": "The deciding reason is present in a long AI-written record, but nothing sets it apart."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agent_specs-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Newer or larger models weren't reliably better at review or spec writing in studies from 2025 and 2026"
+        },
+        {
+          "claimId": "agent_specs-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "GPT-5.1 agreed moderately with experts on 49 stories in 2026 and was stricter on Independent and Small"
+        },
+        {
+          "claimId": "agent_specs-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Five models in 2025 covered most expert reasons, and most of their extra reasons were helpful"
+        }
+      ]
+    }
+  ]
+}
