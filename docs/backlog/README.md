@@ -42,6 +42,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [content-database.md](content-database.md) | The move of questions, lessons and claims out of the app and into Postgres | E82, E83, E84, E85 |
 | [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
 | [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
+| [visual-design.md](visual-design.md) | How the whole app looks: the track page, the quiz and the lessons | E108 |
 
 ---
 
@@ -56,6 +57,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | Content in the database | E82, E83, E84, E85 |
 | Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | Automated maintenance | E104 |
+| Catalogue design | E108 |
 
 ---
 
@@ -170,6 +172,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | E105 | Teach Transferable Concepts in Developer Quizzes | Ask questions that a player can reason out, and apply each lesson in a different situation. | [question-quality.md](question-quality.md) |
 | E106 | Reduce Reading Effort and Increase Technical Depth | Make a question quick to understand and difficult to answer, and test that with developers. | [question-quality.md](question-quality.md) |
 | E107 | Improve Developer Authenticity, Question Variety and Technical Reasoning | Skipped on 2026-12-26. Make each question a problem that a developer recognizes, and each quiz a varied one. | [question-quality.md](question-quality.md) |
+| E108 | The Catalogue Design | Give each subject its own cover, put the subjects on named shelves, and open the track page on the next one. | [visual-design.md](visual-design.md) |
 
 ---
 
