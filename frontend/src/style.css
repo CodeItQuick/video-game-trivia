@@ -64,6 +64,7 @@
   --corner-sm: 6px;
   --corner-md: 8px;
   --corner-lg: 14px;
+  --corner-xl: 20px;
   --corner-full: 9999px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Type, not text (QUIZ-714). Tailwind's text-xl reads --text-xl, so a
@@ -76,6 +77,9 @@
   --type-lg: 1.25rem;
   --type-xl: 1.75rem;
   --type-2xl: 2.5rem;
+  /* E108. The track name, and the question of a quiz. */
+  --type-display: clamp(2.25rem, 4.6vw, 3.5rem);
+  --type-question: clamp(1.6875rem, 2.8vw, 2.125rem);
   --font-heading: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
 }
