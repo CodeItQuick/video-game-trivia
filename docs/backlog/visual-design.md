@@ -13,15 +13,15 @@ values and its pictures.
 **What is wrong today.** The track page of a new player is about 4,700 px long on a
 computer, and all twelve subjects look the same. Each card repeats six topic rows, so
 nothing says where to start. The green text on the page background measures 4.35:1 on
-three of seven pages, where 4.5:1 is the least that is readable for everyone.
+four of seven pages, where 4.5:1 is the least that is readable for everyone.
 
 **The measure.** On the track page a player sees one open subject with one filled
 button, and finds any of the twelve subjects by its cover on a page under 2,600 px
 long. No text on any page is under 4.5:1.
 
 **A trial on 2026-12-31** put the new colors and font over the running app with no
-other change. Eleven screens on a computer, and the track page on a phone, had no text
-under 4.5:1 and no sideways scroll. The
+other change. Ten screens on a computer, the track page on a phone, and all 56 steps of
+six lessons on a phone had no text under 4.5:1 and no sideways scroll. The
 rename of QUIZ-1391 ran on a copy, and all 1,743 frontend tests passed.
 
 **Decisions (2026-12-31).** The chosen picture settles these:
@@ -66,7 +66,7 @@ The epic closes after QUIZ-1391 to QUIZ-1404 are done or skipped, and after an
 ### QUIZ-1391 · Give every screen the Catalogue colors and font
 **Type:** Feature | **Priority:** P1
 **Discovered by:** the design review on 2026-12-31. The green text measures 4.35:1 on
-the chapter page, the progress page and the "Track not found" page.
+the chapter page, the lesson page, the progress page and the "Track not found" page.
 
 **Value alone:** every screen gets the new look at once, and all text is readable.
 
@@ -91,14 +91,16 @@ git grep -lw sage -- frontend/src frontend/test e2e docs/design-system.md | xarg
   with `https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap`.
   Leave the Plus Jakarta Sans link and the `.tabular-nums` rule alone
 - Correct each comment that names an old ratio or an old font. They are in `style.css`,
-  `AppButton.vue`, `RoleTrack.vue`, `LessonPage.vue`, `LessonList.vue` and `GapGuesser.vue`
+  `AppButton.vue`, `RoleTrack.vue`, `LessonPage.vue`, `LessonList.vue`, `GapGuesser.vue` and
+  `quizzes/statistics-types.ts`
 - Move the check into place:
   `git mv docs/design/catalogue/screen-faults.ts e2e/support/screen-faults.ts`
 - In `e2e/contrast.spec.ts`, add one test for each of these seven addresses, at
   390 × 844: `/?track=T`, `/?lessons=llm_fundamentals&track=T`,
-  `/?lesson=temperature-is-not-a-truth-dial&track=T`,
+  `/?lesson=what-temperature-changes&track=T`,
   `/?progress=llm_fundamentals&track=T`, `/?mistakes`, `/?reviews&track=T` and
-  `/?track=astronaut`, where `T` is `ai-assisted-developer`. Wait for `main h1`, then
+  `/?track=astronaut`, where `T` is `ai-assisted-developer`. Wait for `main h1`,
+  and on the lesson for `.lesson-step-count`, because "Lesson not found" has an `h1` too. Then
   expect `screenFaults(page)` to equal `{ lowContrast: [], sideways: 0 }`
 
 **Out of scope:** the shape of a button, the header, and any layout.
@@ -107,7 +109,7 @@ git grep -lw sage -- frontend/src frontend/test e2e docs/design-system.md | xarg
 - `git grep -iw sage -- frontend/src frontend/test e2e docs/design-system.md` prints nothing
 - `git grep -n "DM Sans\|Baskerville" -- frontend docs/design-system.md` prints nothing
 - The body of each page computes to `rgb(255, 255, 255)`, and its `h1` to Schibsted Grotesk
-- The seven new tests pass. Before commit 2, three of them fail on 4.35:1
+- The seven new tests pass. Before commit 2, four of them fail on 4.35:1
 - No existing test changes, except a class name that held the old word
 
 ### QUIZ-1392 · Give every button the pill shape and one focus ring
@@ -121,9 +123,10 @@ sees where they are.
 
 **Work:**
 - In `frontend/src/components/AppButton.vue`, inside the same `:where()` rules:
-  - Primary: `border-radius: var(--corner-full)`, `min-height: 50px`, `padding: 0 26px`
+  - Primary: `border-radius: var(--corner-full)`, `min-height: 50px`,
+    `padding: 10px 26px`
   - Secondary: `border-radius: var(--corner-full)`, `min-height: 48px`,
-    `padding: 0 20px`, `background-color: transparent`, and
+    `padding: 10px 20px`, `background-color: transparent`, and
     `border: 1.5px solid var(--color-accent)`. On hover, a `--color-surface` ground
   - Focus, all variants: `outline: 3px solid var(--color-accent-hover)` with
     `outline-offset: 3px`
@@ -137,6 +140,9 @@ sees where they are.
 - In `RoleTrack.vue`, delete the `border-radius`, `padding` and `font-size` of
   `.track-test__start`
 
+**Tests that change:** `game-over.test.ts` uses `shallowMount`, which turns `AppButton` into
+an empty tag. In its `mountFor`, add `global: { stubs: { AppButton: false } }`.
+
 **Out of scope:** the buttons inside a lesson game, and the answer options.
 
 **Acceptance Criteria:**
@@ -144,6 +150,8 @@ sees where they are.
   screen, and its text is `Review your answers`
 - `GameOver.vue` and `RoleTestGameOver.vue` hold no `<button`
 - In the browser, `#start-role-test` is 48 px high or more, and its ends are round
+- At 390 px, the Start button of a chapter with a long lesson title has space above and below
+  its two lines
 - After the Tab key reaches a button on the track page, the results screen and the
   chapter page, a 3 px ring shows around it, apart from its edge
 
@@ -194,10 +202,13 @@ their text, so a player reads each one again on every visit.
   with one `<path>` for each shape of `coverFor(subject)`:
   - A shape with a `lineWidth` gets `fill="none"`, a stroke in its tone, and that width
   - A shape without one gets a fill in its tone
-- Give the `<svg>` one class for its family, such as `subject-cover--navy`. In the scoped
-  style, each family class sets four variables from the tokens: `--cover-base`,
-  `--cover-mid`, `--cover-light` and `--cover-highlight`. Write each token name in full.
-  Tailwind drops a token whose name it cannot find in the source
+- In `style.css`, add three classes: `.cover-navy`, `.cover-teal` and `.cover-wine`. Each
+  sets four variables from the tokens: `--cover-base`, `--cover-mid`, `--cover-light` and
+  `--cover-highlight`. Write each token name in full, because Tailwind drops a token whose
+  name it cannot find
+- The `<svg>` carries the class of its family, and its ground is `var(--cover-base)`. The
+  shapes hold no ground of their own. QUIZ-1397 and QUIZ-1400 put the same class on a card
+  and on a panel, to use the four variables there
 - In `RoleTrack.vue`, put the cover at the top of each `.branch__top`, at full width, with
   `border-radius: var(--corner-md)`
 
@@ -228,7 +239,8 @@ start, and a player still finds the score below.
 - Replace both versions of `.track-subtitle` with one line:
   - With lessons: `12 subjects and 322 short lessons. Read one, take a quiz on it, then come back for the next.`
   - With no lessons: `11 subjects. Take a quiz on one, then come back for the next.`
-  - Both numbers come from the track, never from the text
+  - The first number counts every branch, also one with no quiz. The second adds up
+    `lessonCount`. Use `countOf` from `learning.ts`, so that one reads `1 subject`
 - Put `#start-role-test`, its note and its latest score at the right of the head, and
   under the line on a narrow screen. Its variant is always `secondary`. Delete
   `hasDashboard`, `isRoleTestSecondary` and `.track-test__start--secondary`, and the
@@ -241,8 +253,8 @@ start, and a player still finds the score below.
 **Tests that change:** `tells a new player what the page is for` and
 `says what a branch is to a player who started` get the new line. Delete
 `leaves the accent to the dashboard once that has an activity`, and the class checks on
-`#start-role-test` in the "next step" tests. In `e2e/learning.spec.ts`, the subtitle
-contains `short lessons`.
+`#start-role-test` in the "next step" tests. In `e2e/learning.spec.ts`, two tests
+expect `Read a short lesson` in the subtitle. Both expect `short lessons` now.
 
 **Acceptance Criteria:**
 - With twelve branches and 322 lessons, `.track-subtitle` reads exactly the first line
@@ -266,7 +278,7 @@ goes on with one click.
   with `SubjectCover` at the left and the details at the right. On a narrow screen the
   cover goes on top. Use `--color-surface` and a new token `--corner-xl: 20px`
 - Show it between the page head and the dashboard. Its subject is the one of `nextStepId`,
-  or the first of the track when there is none
+  or the first with a quiz when there is none
 - From top to bottom, the details are:
   1. A small line: `Next step · ` when the subject is the one of `nextStepId`, then its
      status
@@ -279,8 +291,12 @@ goes on with one click.
   7. One primary button, then `Next: <lesson title>`
   8. The whole-branch quiz as a text button, and its latest score when there is one
 - The primary button opens `nextLesson`, and says `Continue`, or `Start` when no lesson
-  is read. With no next lesson it starts the whole-branch quiz, and then item 8 shows only
-  the score
+  is read. Its link needs no step: a half-read lesson opens where the player left it
+- With no next lesson, the primary button starts the whole-branch quiz, with the text of
+  `branchQuizLabel`. Item 8 then shows only the score
+- With no lesson and no quiz (`built` is false), there is no primary button and no item 8
+- A locked subject keeps the same button. The lesson page already says that it needs a
+  subscription
 - Each topic link keeps the full sentence of `topicSpoken` as its `aria-label`, and the
   note is `aria-hidden`
 - Move `Topic`, `TrackBranch` and what both files use out of `RoleTrack.vue`, into
@@ -298,7 +314,9 @@ goes on with one click.
 
 **Out of scope:** the cards below, which stay as they are, and opening another subject.
 
-**Tests that change:** in `e2e/learning.spec.ts`, the first click of the new player is on
+**Tests that change:** in `role-track.test.ts`, `Next step` and the next lesson now show
+twice, in the panel and on the card. Both leave the card in QUIZ-1397, so change no test
+for that here. In `e2e/learning.spec.ts`, the first click of the new player is on
 `.featured__go`, the primary button. The second one stays on `.learning-next__go`, because
 the lesson is then at step 2.
 
@@ -330,25 +348,36 @@ that say what each group is for.
   on no shelf goes on a last shelf, `More subjects`. A track with no shelves gets one,
   `Subjects`, with every subject in the order of the server. An empty shelf is left out
 - Add `SubjectCard.vue`: the cover with `--corner-lg`, an `h3`, the text of
-  `subjectStatus`, `Subscribers only` when it is locked, and the progress bar. The bar is
+  `subjectStatus` in a `.branch__status`, `Subscribers only` in a `.chip` when it is
+  locked, and the progress bar. The bar is
   4 px high, in `--cover-base` on `--color-border`, and shows only when a lesson is read.
   It is `aria-hidden`, because the status says the same
 - The whole card is one link with the class `branch__link`, to the chapter. Its `<li>`
-  keeps the class `branch` and the id `branch-<id>`
+  keeps the class `branch`, the id `branch-<id>`, the classes `branch--unbuilt`,
+  `branch--complete` and `branch--next`, and gets the class of its cover's family
 - In `RoleTrack.vue`, replace the `ol.track-list` with one `<section>` a shelf: an `h2`,
   then a `<ul>` of cards. Four columns from 768 px, and two below. The gap is 28 px down
   and 24 px across
-- Delete the topic rows, the lesson bars, the chips and the card footer from
+- Delete the topic rows, the lesson bars, the other chips and the card footer from
   `RoleTrack.vue`, with their CSS and their functions
 - The question is an `h3` too, so in `e2e/support/candidate.ts` make `questionHeading`
   find `#question`, and give the `h3` in `GamePlay.vue` that id
 
 **Tests that change:**
-- Delete the tests of the lesson bars, of the quiz button of a topic, and of the state
-  word of a topic. Those three left the page
-- Move the tests of what the panel now shows to `featured-subject.test.ts`: the topic
-  links, `After …`, the whole-branch quiz and the next lesson
-- Replace `lists the branches in one ordered list` with a test of the shelves
+- In `role-track.test.ts`, delete these, because what they test left the page:
+  `draws one bar a lesson…`, `names each lesson bar…`, `links each lesson bar…`,
+  `shows the lesson count, the latest score…`, `starts a topic quiz from its card row…`,
+  `says the state of each topic in a word` and `counts the lessons and the topic quizzes apart`
+- Move these to `featured-subject.test.ts`, because the panel shows it now:
+  `names a topic row in full…`, `links each topic to its own section…`,
+  `draws no topic rows…`, `offers the whole-branch quiz as one button…`,
+  `names the branch in each whole-branch quiz button…`, `names the next lesson…`,
+  `names what a branch comes after…`, `states both parents…` and
+  `says what a built branch measures…`
+- `marks a next step once…` and `marks the first built branch not complete…` read `Next step`
+  and the next lesson in the panel, not on the card
+- `says lessons are coming soon on a branch with none` expects `Quizzes only for now`
+- Replace `lists the branches in one ordered list…` with a test of the shelves
 - `e2e/contrast.spec.ts` reads `.branch__status`, not `.branch__measures`
 - `e2e/progress.spec.ts` reads `1 of 5` in the first `.featured__topic-note`, not `1/5`
 - `e2e/role-track.spec.ts` looks for the whole-branch quiz on the chapter page only
@@ -381,9 +410,14 @@ only, so a player leaves the page to see the topics of any other.
 - Give the panel `scroll-margin-top: 96px`, so that the header does not cover it
 - Mark the open card with `aria-current="true"` and a 3 px `--color-accent` line around its
   cover, 3 px away
-- On hover, the cover of a card rises 4 px over 260 ms with `--ease-out`
+- On hover, the cover of a card rises 4 px over 260 ms with `--ease-out`. Put the rule inside
+  `@media (prefers-reduced-motion: no-preference)`. The global rule only makes a move instant
 - In `e2e/support/candidate.ts` and `e2e/journeys.spec.ts`, open a chapter by a click on
   the card and then on `.featured__chapter`
+
+**Tests that change:** three tests in `role-track.test.ts` read the `href` of
+`a.branch__link`: `links the heading of the card…`, `writes the area of a branch…` and
+`names its own track…`. They read `.featured__chapter` now.
 
 **Out of scope:** keeping the open subject after a reload, or in the address.
 
@@ -441,7 +475,11 @@ far they are.
   of the cover), the title (1.875rem, 700, white), the slot, and the drawing at the bottom
 - In `GamePlay.vue`, add an optional prop `topic`, and pass it from `GamePage.vue`, which
   already holds it. With a topic, the title is the topic in `sentenceCase` and the eyebrow
-  is the quiz name. Without one, the title is the quiz name, and there is no eyebrow
+  is the quiz name. Without one, the title is the quiz name, and there is no eyebrow. A Likert
+  quiz has `Personality Assessment` as its eyebrow
+- A topic quiz that starts from the dashboard loses its topic today. In `RoleTrack.vue`, send
+  the topic as the fourth value of `gameCreated`, and in `GamePage.vue` keep it, both as
+  `LessonList.vue` does. "Play again" then repeats that topic, not the whole subject
 - Put `Question 3 of 10` and the progress bar in the slot. The bar is 4 px high, in
   `--cover-highlight` on `--cover-mid`
 - From 1024 px, two columns: 340 px for the panel, with `--corner-xl`, and the rest for
@@ -453,6 +491,7 @@ far they are.
 **Out of scope:** the results screen, and the practice page.
 
 **Tests that change:** `names the quiz beside the question count` looks in the panel.
+`starts the topic quiz that the dashboard asks for` expects the topic as a fourth value.
 
 **Acceptance Criteria:**
 - A topic quiz of "Hallucination & Fabrication" shows `Hallucination & fabrication` under
@@ -480,21 +519,32 @@ says yes. If the user says no, mark it skipped, and the rest of the epic does no
 - For a multiple-choice quiz, do not ask for the next question after an answer. Keep the
   `questionReview` of the reply, and show it in place of the question: a verdict, then
   `QuestionReview` with `why-after-answers`, then a primary `Next question` button.
-  `PracticePage.vue` already does this. Use the same words, `Right` and `Wrong`, and move
-  the focus to the verdict in the same way
+  `PracticePage.vue` already does this. Copy its reply block, with `lesson-index` and
+  `host-address`, and move the focus to the verdict in the same way
+- The verdict is `Right` when `userAnswerIndex` equals `correctAnswerIndex`, `Partly right`
+  when `partialCredit` is more than 0 on another answer, and `Wrong` otherwise
+- "Question 3 of 10" and the bar stay on the question that was answered. They move when the
+  next question loads
 - On the last answer the button says `See your results`, and only then does the component
   emit `gameOver`
-- Send `/api/end-turn` right after the answer, as today
+- Send `/api/end-turn` right after the answer, and not after the last one, as today
 - A Likert quiz has no right answer, so it still goes on at once
 - `QuestionReview` has its own feedback control, so remove `QuestionReport` from this screen
 
 **Out of scope:** the server. Its reply already holds the right answer, the reason and the
 sources.
 
-**Tests that change:** in `e2e/support/candidate.ts`, the helper that answers one question
-clicks `Next question` too. `motion.spec.ts`, `double-click.spec.ts` and `feedback.spec.ts`
-wait for the next question at once, and need that click. In `game-play.test.ts`, change the
-tests that expect a second `ask-question` call after an answer.
+**Tests that change:**
+- `e2e/support/candidate.ts`: `answerOne` also clicks the button that the reply shows,
+  `/^(Next question|See your results)$/`. `doubleClickFirstOption` waits for the verdict
+- `e2e/motion.spec.ts`: the crossfade test clicks `Next question` before it looks
+- `e2e/accessibility.spec.ts`: after a failed end-turn, `Next question` shows, not an option
+- `e2e/feedback.spec.ts`: the first test opens "Give feedback on this question" in the reply,
+  sends it, and still sees the verdict. Then `Next question` opens question 2
+- `game-play.test.ts`: a test that expects a second `ask-question` call presses
+  `Next question` first, and a test of `gameOver` presses `See your results` first. Of the
+  four feedback tests, keep the first. The second counts one `.question-report` after an
+  answer. Delete the other two, because the quiz no longer moves on under the form
 
 **Acceptance Criteria:**
 - A right answer shows `Right`, and a wrong one shows `Wrong` with both options marked in
@@ -519,8 +569,9 @@ order.
 - In `GameOver.vue`, use the two columns of QUIZ-1400: `CoverPanel` with the same title and
   eyebrow, and the results beside it, aligned to the left
 - Put the four buttons in one row that wraps, not in a 448 px column
-- In `components/RankedGameOver.vue` and `components/RoleTestGameOver.vue`, remove `mx-auto`
-  from the rating box
+- Remove `mx-auto` from the rating box. It is in `components/RankedGameOver.vue`,
+  `components/RoleTestGameOver.vue`, and the `GameOver.vue` of `quizzes/developer`,
+  `quizzes/folklore` and `quizzes/grade-the-claim`
 - Keep the four `.enter-step` parts and their order. The panel is not one of them
 
 **Out of scope:** the text of each quiz's results, the rating, and the two dialogs.
@@ -528,7 +579,8 @@ order.
 **Acceptance Criteria:**
 - `e2e/motion.spec.ts` (three staged parts) and `e2e/journeys.spec.ts` pass with no change
 - "Review your answers" is the only filled button
-- At 1280 × 720, the score and the four buttons show without a scroll
+- At 1280 × 720, after a whole-branch quiz, the score and "Review your answers" show without
+  a scroll
 - `resolves-its-own-views.test.ts` passes with no change, so every other quiz still finds
   its own results
 
@@ -568,11 +620,12 @@ other pages call the same thing a "branch". A developer can read that as a Git b
 - Change what a player reads. Do not rename a type, a class, an id, a function or an API
   field
 - `Take the whole-branch quiz` becomes `Take the subject quiz`, `Retake the whole-branch
-  quiz` becomes `Retake the subject quiz`, and `Whole-branch quiz` becomes `Subject quiz`
+  quiz` becomes `Retake the subject quiz`, `Whole-branch quiz` becomes `Subject quiz`, and
+  `Branch progress` becomes `Subject progress`
 - In every other sentence, "branch" becomes "subject"
 - The text is in `RoleTrack.vue`, `FeaturedSubject.vue`, `LearningDashboard.vue`,
   `AnswerAccuracy.vue`, `SubjectFilter.vue`, `LessonList.vue`, `LessonPage.vue`,
-  `ProgressPage.vue`, `progress.ts`, `billing.ts` and `domain/src/recommendation.ts`
+  `ProgressPage.vue`, `QuizStatistics.vue`, `progress.ts`, `billing.ts` and `domain/src/recommendation.ts`
 - After the change in the domain, run its build. It writes `server/src/domain/dist`, which
   is committed. Never edit that folder by hand
 - In `CONTEXT.md`, add to **Branch** that a player reads "subject"

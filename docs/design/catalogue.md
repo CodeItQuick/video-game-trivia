@@ -100,8 +100,9 @@ number.
 - Secondary button: no fill, a 1.5 px accent edge, 600, at least 48 px high,
   20 px of padding at each side.
 - Focus: a 3 px `--color-accent-hover` ring, 3 px away.
-- A card's cover rises 4 px on hover, over 260 ms with `--ease-out`. The global
-  reduced-motion rule in `style.css` already stops it.
+- A card's cover rises 4 px on hover, over 260 ms with `--ease-out`, and only
+  under `prefers-reduced-motion: no-preference`. The global rule in `style.css` makes a
+  move instant, and does not stop it.
 
 ## The track page
 
