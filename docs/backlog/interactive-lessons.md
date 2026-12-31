@@ -86,7 +86,7 @@ The epic closes after its stories are done or skipped, and after an
 `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1407 · Open the temperature lesson with a bet
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** the review of the lessons on 2026-12-31. 304 of 373 lessons open with
 "Suppose that", and no lesson asks what the player already believes.
 
@@ -166,8 +166,10 @@ commits to an answer, and sees it again on each page after it.
 - The bet works with Tab, the arrow keys and Enter alone
 - A lesson with no `bet` looks and works as before
 
+**Shipped:** the bet screen in `frontend/src/features/lessons/play/BetScreen.vue`, with the panel, head and strip that the later screens share. The bet stays in the browser.
+
 ### QUIZ-1408 · Break the belief with the temperature toy
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1407
 **Discovered by:** the review of the lessons on 2026-12-31. The lesson has the player guess
 a number on a slider, and holds the answer back until a later page. Nothing in it shows a
@@ -259,8 +261,10 @@ stay, and finds out for themselves that the belief is false.
   hears the result of each run
 - 0.7 and then 0.1 breaks the belief, and so does 0.7 and then 1.4
 
+**Shipped:** `TemperatureToy.vue` and `temperature.ts`. A run says "blue" as often as its bar promises, because fully random runs could contradict the verdict.
+
 ### QUIZ-1409 · Make the call for Sam
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1408
 **Discovered by:** the review of the lessons on 2026-12-31. 1,174 of 1,190 wrong picks in a
 Ship it game say only that a finding "rules this out", so a wrong pick teaches nothing.
@@ -352,8 +356,10 @@ today, with five questions, so call it `Prove it` and leave out the line about t
 - After a pick the focus is on the reply, and after `Try another answer` on the first answer
 - No screen of this lesson names a finding that the player has not seen
 
+**Shipped:** `DecideScreen.vue`, with the recap of the bet in `lesson-bet.ts`.
+
 ### QUIZ-1410 · Prove it in three questions about the same idea
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1409
 **Discovered by:** the user on 2026-12-31, who asked for lessons that are in line with the
 questions. The boss fight of today takes one question for each claim of a lesson, so its five
@@ -399,8 +405,10 @@ idea they just learned.
   marks it as completed
 - The question count and the sources on the last page are as before
 
+**Shipped:** three questions from the claims in `prove`, picked in `boss-fight.ts`, under the title "Prove it in 3 questions".
+
 ### QUIZ-1411 · Show the belief on the lesson card
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1410
 **Discovered by:** reading the lesson list on 2026-12-31. A card shows the first sentence of a
 lesson, so card after card starts with "Suppose that". The temperature card would also promise
@@ -424,6 +432,8 @@ the reading time of text that nobody sees any more.
 **Acceptance Criteria:**
 - The first card of `/?lessons=llm_fundamentals&track=ai-assisted-developer` shows the belief
   and `4 min`, and the other 28 cards are as before
+
+**Shipped:** the belief under the title in `LessonList.vue`, and 4 minutes for a lesson that is played.
 
 ### QUIZ-1412 · Play the first lesson and decide whether to go on
 **Type:** Decision | **Priority:** P1
@@ -1253,11 +1263,11 @@ stands as a comment, and take the flag out of the `test` script.
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1407 | Open the temperature lesson with a bet | E109 Lessons You Play | P1 | No |
-| QUIZ-1408 | Break the belief with the temperature toy | E109 Lessons You Play | P1 | No |
-| QUIZ-1409 | Make the call for Sam | E109 Lessons You Play | P1 | No |
-| QUIZ-1410 | Prove it in three questions about the same idea | E109 Lessons You Play | P1 | No |
-| QUIZ-1411 | Show the belief on the lesson card | E109 Lessons You Play | P2 | No |
+| QUIZ-1407 | Open the temperature lesson with a bet | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1408 | Break the belief with the temperature toy | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1409 | Make the call for Sam | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1410 | Prove it in three questions about the same idea | E109 Lessons You Play | P1 | Yes |
+| QUIZ-1411 | Show the belief on the lesson card | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1412 | Play the first lesson and decide whether to go on | E109 Lessons You Play | P1 | No |
 | QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | No |
 | QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | No |
