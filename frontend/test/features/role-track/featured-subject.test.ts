@@ -102,4 +102,65 @@ describe('FeaturedSubject', () => {
     const notes = textsAt(wrapper, '.featured__topic-note');
     expect(notes).toEqual(['Quiz 7 of 10', '1 of 28']);
   });
+
+  it('names a topic in full for a screen reader', () => {
+    const wrapper = mountPanel(PROMPTING);
+
+    const label = wrapper.get('.featured__topic').attributes('aria-label');
+    expect(label).toBe('Chain of thought. 7 of 7 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent.');
+  });
+
+  it('links each topic to its own section of the chapter', () => {
+    const wrapper = mountPanel(PROMPTING);
+
+    const href = hrefAt(wrapper, '.featured__topic');
+    expect(href).toBe('?lessons=prompting&track=ai-assisted-developer#Chain%20of%20Thought');
+  });
+
+  it('draws no topic rows on a subject that sends no topics', () => {
+    const wrapper = mountPanel({ ...PROMPTING, topics: undefined });
+
+    const topics = wrapper.findAll('.featured__topics');
+    expect(topics).toHaveLength(0);
+  });
+
+  it.each([
+    ['not taken', PROMPTING, ['Take the whole-branch quiz'], []],
+    ['taken', { ...PROMPTING, branchQuiz: summaryOf([attemptAt(6)]) }, ['Retake the whole-branch quiz'], ['Latest 6/10 (60%)']],
+  ])('offers the whole-branch quiz as one text button when it is %s', (_name, branch, labels, scores) => {
+    const wrapper = mountPanel(branch);
+
+    const buttons = textsAt(wrapper, '.app-button--text');
+    const latest = textsAt(wrapper, '.featured__quiz-score');
+    expect(buttons).toEqual(labels);
+    expect(latest).toEqual(scores);
+  });
+
+  it('names the subject in the quiz button for a screen reader', () => {
+    const wrapper = mountPanel(PROMPTING);
+
+    const label = wrapper.get('.featured__quiz').attributes('aria-label');
+    expect(label).toBe('Take the whole-branch quiz: Prompting');
+  });
+
+  it.each([
+    ['one subject', ['How LLMs Work'], ['After How LLMs Work']],
+    ['two subjects', ['Concurrency', 'Databases & SQL'], ['After Concurrency and Databases & SQL']],
+    ['no subject', [], []],
+  ])('names what a subject that builds on %s comes after', (_name, parents, expected) => {
+    const wrapper = mountPanel(PROMPTING, { parents });
+
+    const after = textsAt(wrapper, '.featured__after');
+    expect(after).toEqual(expected);
+  });
+
+  it.each([
+    ['a subject with a quiz measures', PROMPTING, ['Which prompting habits change model output, and which only feel like they do.']],
+    ['nothing about a subject with no quiz', UNBUILT, []],
+  ])('says what %s', (_name, branch, expected) => {
+    const wrapper = mountPanel(branch);
+
+    const measures = textsAt(wrapper, '.featured__measures');
+    expect(measures).toEqual(expected);
+  });
 });

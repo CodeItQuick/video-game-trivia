@@ -191,7 +191,7 @@ void askQuestion();
              the emphasis, with a setup and without one. -->
         <div class="max-w-2xl mx-auto mb-8 text-left">
           <QuestionSetup v-if="currentSetup" :setup="currentSetup" />
-          <h3 class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
+          <h3 id="question" class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         </div>
         <!-- A named group: the options carry only their answer text now, so
              this is what identifies the set, to a screen reader and to a test. -->

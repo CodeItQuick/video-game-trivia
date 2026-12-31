@@ -81,111 +81,20 @@
     </div>
 
     <div v-else class="track-body">
-      <!-- QUIZ-655. One list in the track's recommended order, two cards a
-           row, read left to right. The position is the order, so no card
-           carries a number. The order is a recommendation and the track is
-           still a graph, so the "After ..." text in each card states the real
-           edges (QUIZ-146). -->
-      <ol class="track-list">
-          <li
-            v-for="branch in track.branches"
-            :id="`branch-${branch.id}`"
+      <!-- QUIZ-1397. Each shelf says what its subjects are for. The track is still
+           a graph, and the panel above states the real edges (QUIZ-146). -->
+      <section v-for="shelf in shelves" :key="shelf.title" class="shelf">
+        <h2 class="shelf__title">{{ shelf.title }}</h2>
+        <ul class="shelf__subjects">
+          <SubjectCard
+            v-for="branch in shelf.branches"
             :key="branch.id"
-            class="branch"
-            :class="{
-              'branch--unbuilt': !branch.built,
-              'branch--complete': branch.progress?.complete,
-              'branch--next': branch.id === nextStepId,
-            }"
-          >
-            <!-- QUIZ-1119. The card is no longer one link: its heading opens the
-                 chapter, and each topic and lesson inside it has its own link.
-                 No link sits inside another. -->
-            <div class="branch__main">
-              <div class="branch__top">
-                <SubjectCover class="branch__cover" :subject="branch.id" />
-                <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
-                <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
-                <div class="branch__head">
-                  <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch, properties.trackId)">{{ branch.label }}</a></h2>
-                  <span class="branch__chevron" aria-hidden="true">›</span>
-                </div>
-                <!-- QUIZ-121. Without it the node is a picture and a number. -->
-                <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
-                <p v-if="branch.dependsOn.length > 0" class="branch__after">
-                  After {{ branch.dependsOn.map(labelFor).join(' and ') }}
-                </p>
-                <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
-                <!-- QUIZ-953. Said in words, so the lock is not an icon alone. -->
-                <span v-if="branch.locked" class="chip chip--unbuilt">Subscribers only</span>
-                <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
-                <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
-
-                <!-- QUIZ-1119. Lessons and topic quizzes, counted apart. -->
-                <p class="branch__progress">{{ branchTotals(branch) }}</p>
-              </div>
-
-              <!-- QUIZ-1119. One row a topic: its name, its count, its latest score and
-                   one quiz button, over one bar a lesson. -->
-              <ul v-if="topicsOf(branch).length > 0" class="branch__topics">
-                <li v-for="topic in topicsOf(branch)" :key="topic.title" class="branch__topic">
-                  <div class="branch__topic-head">
-                    <a class="branch__topic-name" :href="topicHref(branch, topic, properties.trackId)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
-                    <span class="branch__topic-figures" aria-hidden="true">
-                      <span v-if="topic.lessonCount > 0" class="branch__topic-count">{{ topic.lessonsCompleted }}/{{ topic.lessonCount }}</span>
-                      <span v-if="topic.quiz" class="branch__topic-score">{{ scoreText(topic.quiz.latest) }}</span>
-                    </span>
-                    <!-- The button says whether the topic quiz was taken. -->
-                    <AppButton
-                      v-if="branch.questionerType"
-                      variant="text"
-                      class="branch__topic-quiz"
-                      :aria-label="`${topicQuizLabel(branch, topic)}: ${sentenceCase(topic.title)}`"
-                      :disabled="starting !== undefined"
-                      @click="startType(topicStartId(branch, topic), branch.questionerType, [topic.title])"
-                    >
-                      {{ topicQuizLabel(branch, topic) }}
-                    </AppButton>
-                  </div>
-                  <div class="branch__topic-foot">
-                  <span v-if="(topic.lessons ?? []).length > 0" class="branch__bars">
-                    <a
-                      v-for="lesson in topic.lessons"
-                      :key="lesson.id"
-                      class="branch__bar"
-                      :class="{ 'branch__bar--done': lesson.completed }"
-                      :href="withTrack(`?lesson=${lesson.id}`, properties.trackId)"
-                      :aria-label="`${lesson.title}: ${lesson.completed ? 'Completed' : 'Not completed'}`"
-                    ><span class="branch__tip" aria-hidden="true">{{ lesson.title }} · {{ lesson.completed ? 'Completed' : 'Not completed' }}</span></a>
-                  </span>
-                  <!-- QUIZ-1134. The topic's state in an icon and a word. -->
-                  <TopicStatus class="branch__topic-state" :state="topicState(topic)" />
-                  </div>
-                </li>
-              </ul>
-              <div class="branch__foot">
-                <!-- QUIZ-1120. The next lesson, on the next-step card only. -->
-                <a v-if="branch.id === nextStepId && branch.nextLesson" class="branch__next-lesson" :href="withTrack(`?lesson=${branch.nextLesson.id}`, properties.trackId)">
-                  Next: {{ branch.nextLesson.title }} →
-                </a>
-                <!-- QUIZ-1119. The whole-branch quiz: one button that says whether it was taken, and its latest score once.
-                     It wraps in reverse, so in a narrow card the score goes above the button. -->
-                <div v-if="branch.questionerType" class="branch__branch-quiz flex flex-wrap-reverse items-center gap-3">
-                  <AppButton
-                    variant="secondary"
-                    class="branch__branch-quiz-start"
-                    :aria-label="`${branchQuizLabel(branch, starting)}: ${branch.label}`"
-                    :disabled="starting !== undefined"
-                    @click="startType(branch.id, branch.questionerType, [])"
-                  >
-                    {{ branchQuizLabel(branch, starting) }}
-                  </AppButton>
-                  <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
-                </div>
-              </div>
-            </div>
-          </li>
-      </ol>
+            :branch="branch"
+            :track-id="properties.trackId"
+            :is-next-step="branch.id === nextStepId"
+          />
+        </ul>
+      </section>
 
       <!-- QUIZ-1395. Below what the player can do, and hidden from a new player,
            who would read a row of zeros. -->
@@ -241,15 +150,14 @@ import {
   ALREADY_SUBSCRIBED_MESSAGE,
 } from '../../billing';
 import absentValues from '../../absent.json';
-import { withTrack } from '../../lesson-link';
 import { countOf, useFreshOnReturn } from '../../learning';
 import LearningDashboard from '../learning/LearningDashboard.vue';
-import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
-import SubjectCover from '../../components/SubjectCover.vue';
-import TopicStatus from '../../components/TopicStatus.vue';
+import { roleCounts, type QuizSummary } from '../../progress';
 import QuizStatus from '../../components/QuizStatus.vue';
 import FeaturedSubject from './FeaturedSubject.vue';
-import { branchQuizLabel, chapterHref, measures, topicHref, type Topic, type TrackBranch } from './track-branch';
+import SubjectCard from './SubjectCard.vue';
+import { shelvesOf } from './shelves';
+import type { TrackBranch } from './track-branch';
 
 const { absent } = absentValues;
 
@@ -394,19 +302,7 @@ const featured = computed(() => {
   return branches.find(branch => branch.id === nextStepId.value) ?? branches.find(branch => branch.built);
 });
 
-const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
-
-/**
-QUIZ-1119. "1/29 lessons · 1/6 topic quizzes", with no quiz count on a branch with no topics.
-*/
-const branchTotals = (branch: TrackBranch): string => {
-  const lessons = branch.lessonCount ? `${branch.lessonsCompleted}/${branch.lessonCount} lessons` : 'Lessons coming soon';
-  const topics = topicsOf(branch);
-  if (topics.length === 0) {return lessons;}
-  const takenTopics = topics.filter(topic => topic.taken === true);
-  return `${lessons} · ${takenTopics.length}/${topics.length} topic quizzes`;
-};
-
+const shelves = computed(() => (track.value ? shelvesOf(track.value.id, track.value.branches) : []));
 
 /**
 The questioner behind the whole-role sitting, keyed by track id. QUIZ-132.
@@ -419,11 +315,6 @@ across thirteen banks, and a tag from one of them would narrow it to that
 branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
-const topicStartId = (branch: { id: string }, topic: ProgressTopic): string => `${branch.id}#${topic.title}`;
-const topicQuizLabel = (branch: { id: string }, topic: ProgressTopic): string => {
-  if (starting.value === topicStartId(branch, topic)) {return 'Starting…';}
-  return topic.taken ? 'Retake quiz' : 'Take quiz';
-};
 
 const redirecting = ref(false);
 
@@ -546,13 +437,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   margin-top: 56px;
 }
 
-.track-progress__title {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
 .track-score {
   display: flex;
   align-items: baseline;
@@ -647,312 +531,26 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   margin-bottom: 20px;
 }
 
-/* QUIZ-655. Left-aligned, so an odd last card still reads as the end of the
-   path rather than as a centred branch on its own. */
-.track-list {
+/* ── Shelves ── */
+.shelf + .shelf {
+  margin-top: 56px;
+}
+
+.shelf__title,
+.track-progress__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.shelf__subjects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  list-style: none;
-  margin: 0;
+  gap: 28px 24px;
+  margin: 16px 0 0;
   padding: 0;
-  width: 100%;
-}
-
-/* ── Node ── */
-/* QUIZ-888. One box a branch, and the box is the link to its lessons. */
-/* Each card spans three rows of the list and shares them with the card beside
-   it: the header, the topics and the button. So the divider under the header
-   and the button line up across the row, whatever each card says. */
-.branch,
-.branch__main {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 6px;
-}
-
-.branch__main {
-  padding: 16px 20px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--corner-lg);
-  box-shadow: var(--shadow-card);
-  color: inherit;
-  text-decoration: none;
-}
-
-.branch__top,
-.branch__foot {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.branch__top {
-  grid-row: 1;
-}
-
-.branch__cover {
-  border-radius: var(--corner-md);
-}
-
-/* The totals sit on the divider, so they line up with it. */
-.branch__top .branch__progress {
-  margin-top: auto;
-}
-
-.branch__foot {
-  grid-row: 3;
-  align-self: end;
-}
-
-.branch__link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.branch__link:hover {
-  text-decoration: underline;
-}
-
-.branch__link:focus-visible,
-.branch__topic-name:focus-visible,
-.branch__next-lesson:focus-visible {
-  outline: 2px solid var(--color-accent-hover);
-  outline-offset: 2px;
-}
-
-/* A branch with no bank recedes by sitting flat on the page instead of on a
-   raised card. Opacity did the same job by fading the text with it, which put
-   both the label and the body copy under 4.5:1. */
-.branch--unbuilt .branch__main {
-  background-color: var(--color-bg);
-  border-style: dashed;
-  box-shadow: none;
-}
-
-.branch__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.branch__label {
-  font-family: var(--font-heading);
-  font-size: var(--type-base);
-  font-weight: 700;
-  color: var(--color-text-primary);
-  margin: 0;
-  line-height: 1.3;
-}
-
-.branch__chevron {
-  font-size: var(--type-lg);
-  line-height: 1;
-  color: var(--color-text-secondary);
-}
-
-.branch__measures {
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  color: var(--color-text-primary);
-  margin: 0;
-  line-height: 1.4;
-}
-
-/* QUIZ-146. With the spine gone this is the only place an edge is stated, so
-   it is sized to be read rather than skimmed past. */
-.branch__after {
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-.chip {
-  align-self: flex-start;
-  display: inline-block;
-  padding: 2px 8px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--corner-sm);
-  font-family: var(--font-body);
-  /* QUIZ-668. 12 px, the floor for a state the player reads. */
-  font-size: var(--type-xs);
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-
-/* QUIZ-152. The chip carries the word, so the colour is reinforcement and not
-   the message. */
-.chip--complete {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-/* QUIZ-656, QUIZ-888. The hover step, so it reads apart from plain text. */
-.branch__next {
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  font-weight: 600;
-  color: var(--color-accent-hover);
-}
-
-/* QUIZ-888. The one card with the accent edge is the next step. */
-.branch--next .branch__main,
-.branch--complete .branch__main {
-  border-color: var(--color-accent);
-}
-
-.branch--next .branch__main {
-  border-width: 2px;
-  /* The thicker edge would push the content in by a pixel. */
-  padding: 15px 19px;
-}
-
-.branch__progress,
-.branch__branch-quiz {
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-/* QUIZ-1119. One row a topic: a name line over one bar a lesson. */
-.branch__topics {
-  grid-row: 2;
   list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.branch__topic {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 6px 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.branch__topic-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-/* The name takes the free width, so the figures and the button line up in every row. */
-.branch__topic-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-body);
-  font-size: var(--type-sm);
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.branch__topic-name:hover {
-  text-decoration: underline;
-}
-
-.branch__topic-figures {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-.branch__topic-count {
-  font-weight: 600;
-}
-
-.branch__topic-quiz {
-  min-width: 6em;
-  text-align: right;
-}
-
-.branch__topic-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.branch__topic-state {
-  flex: none;
-  min-width: 6.5em;
-  justify-content: flex-end;
-  font-size: var(--type-xs);
-}
-
-/* QUIZ-1119. The tooltips hang from the row, not from one bar, so each spans
-   the row and wraps inside the card. */
-.branch__bars {
-  position: relative;
-  flex: 1;
-  display: flex;
-  gap: 3px;
-}
-
-/* QUIZ-1119. One bar a lesson. Each is a link to its lesson, and its tooltip
-   names it on hover and on keyboard focus. */
-/* The bar draws 8 px, and its padding makes a 24 px target (WCAG 2.5.8). */
-.branch__bar {
-  flex: 1;
-  height: 24px;
-  padding: 8px 0;
-  background-clip: content-box;
-  border-radius: 2px;
-  background-color: var(--color-border);
-}
-
-.branch__bar--done {
-  background-color: var(--color-accent);
-}
-
-.branch__bar:focus-visible {
-  outline: 2px solid var(--color-accent-hover);
-  outline-offset: 2px;
-}
-
-.branch__tip {
-  display: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 26px;
-  z-index: 2;
-  padding: 6px 10px;
-  border-radius: var(--corner-sm);
-  background-color: var(--color-text-primary);
-  color: var(--color-surface);
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  white-space: normal;
-}
-
-.branch__bar:hover .branch__tip,
-.branch__bar:focus-visible .branch__tip {
-  display: block;
-}
-
-.branch__next-lesson {
-  font-family: var(--font-body);
-  font-size: var(--type-sm);
-  font-weight: 600;
-  color: var(--color-accent-hover);
-  margin-bottom: 6px;
 }
 
 @media (min-width: 768px) {
@@ -966,17 +564,15 @@ const startType = async (startingId: string, questionerType: string, tags: strin
     flex: none;
     max-width: 50%;
   }
+
+  .shelf__subjects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1280px) {
   .track-page {
     padding-inline: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .track-list {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

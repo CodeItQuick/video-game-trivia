@@ -16,7 +16,7 @@ test('secondary text clears 4.5:1 on the page background', async ({ page }) => {
     const background = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
     const ratioOn = async (selector: string) => contrastRatio(await colorOf(selector), background);
 
-    await expect.poll(() => ratioOn('.branch__measures')).toBeGreaterThanOrEqual(4.5);
+    await expect.poll(() => ratioOn('.branch__status')).toBeGreaterThanOrEqual(4.5);
     await expect.poll(() => ratioOn('.track-subtitle')).toBeGreaterThanOrEqual(4.5);
 });
 

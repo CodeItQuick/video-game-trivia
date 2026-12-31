@@ -68,9 +68,9 @@ const gameOverBanner = (page: Page) => page.getByText(/^(Quiz|Assessment) comple
 /**
  * The question on the table. QUIZ-144 made this the signal that a sitting has
  * started: the name field used to stand in for it, and there is no longer one.
- * The track's branch labels are level 2, so level 3 is the question alone.
+ * By its id, because a card on the track page is a level 3 heading too (QUIZ-1397).
  */
-export const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
+export const questionHeading = (page: Page) => page.locator('#question');
 
 /**
  * How far into the sitting the quiz is, as "Question 3 of 10".
