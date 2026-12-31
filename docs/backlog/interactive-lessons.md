@@ -1174,6 +1174,81 @@ raise the baseline.
 
 ---
 
+### QUIZ-1423 · Ask about the stopwatch, not about the experts
+**Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-1418
+**Discovered by:** building QUIZ-1418 on 2026-12-31. The three questions of `what-developers-think-they-gained`
+come from claim `ai_workflow-06`. The second (`mid.ts#84`) asks which speed-up outside experts forecast, and the
+third (`senior.ts#4`) asks how that forecast turned out. The lesson never mentions experts, so a player who got
+through Decide can only guess the 38%.
+
+**Value alone:** a player who understood the lesson can answer all three of its questions.
+
+**Work.** Choose with the user between these:
+- Show the forecast of the experts as a fourth bar in the toy
+- Let `prove` name another claim too, which has to be in the `claimIds` of the lesson and about the same idea
+
+**Acceptance Criteria:**
+- Each of the three questions can be answered from what the player saw in the lesson
+- The build passes, and the count of three in `lessons.test.ts` stays
+
+---
+
+### QUIZ-1424 · Drop the hover color of a button after a tap
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the review of the temperature toy, QUIZ-1408, on 2026-12-31. The hover rules in
+`frontend/src/components/AppButton.vue` have no `@media (hover: hover)`, so on a phone a button keeps its hover
+color after a tap until the player taps somewhere else. The buttons on a lesson panel no longer do this. All
+the others still do.
+
+**Value alone:** a tapped button on a phone looks like the ones beside it again.
+
+**Work.** Put the two `:hover` rules for `primary` and `secondary` inside `@media (hover: hover)`.
+
+**Acceptance Criteria:**
+- With touch emulated, a tapped primary and a tapped secondary button go back to their own color
+- With a mouse, both still change color on hover
+
+---
+
+### QUIZ-1425 · Keep the header off the focused control at 400% zoom
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the review of the temperature toy, QUIZ-1408, on 2026-12-31. At 400% zoom, which is a
+screen of 320 by 256 px, the sticky header of `frontend/src/pages/GamePage.vue` is 133 px high. It covers
+controls that have the keyboard focus, on every page.
+
+**Value alone:** somebody who zooms in and uses the keyboard can see where they are.
+
+**Work.** Let the header scroll away on a short screen, such as `[@media(max-height:30rem)]:static`.
+
+**Acceptance Criteria:**
+- At 320 by 256 px, a control that takes the focus is never under the header
+- At 1280 by 900 px and at 390 by 844 px, the header stays at the top as it does today
+
+---
+
+### QUIZ-1426 · Let the mutation run start in the frontend
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** building QUIZ-1417 on 2026-12-31. `npm run mutate` in `frontend/` stops in its first test
+run with `localStorage is not defined`. Only the `test` script names the browser environment, with
+`--environment jsdom`, and Stryker starts Vitest without that script. So does anybody who runs one test file
+with `npx vitest run`.
+
+**Value alone:** a mutation run can check the frontend logic again.
+
+**Work.** Name `jsdom` as the test environment in `frontend/vite.config.ts`, where a `test` block already
+stands as a comment, and take the flag out of the `test` script.
+
+**Acceptance Criteria:**
+- `npx vitest run test/features/lessons/lesson-bet.test.ts` passes with no flag
+- `npm run mutate -- src/features/lessons/play/lesson-bet.ts` gets to a score
+- `npm test` in `frontend/` still runs the same number of tests
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1194,3 +1269,7 @@ raise the baseline.
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | No |
 | QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
 | QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
+| QUIZ-1423 | Ask about the stopwatch, not about the experts | E109 Lessons You Play | P2 | No |
+| QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
+| QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
+| QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
