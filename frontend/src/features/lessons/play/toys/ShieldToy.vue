@@ -30,7 +30,9 @@ const drawing = computed(() => {
   return gate ? `${emails} ${gate.drawn}` : emails;
 });
 
-const goOn = () => {
+const goOn = (event: MouseEvent) => {
+  // The second click of a double-click would send a round before the player sees the last one.
+  if (event.detail > 1) {return;}
   if (isMade.value) {
     emit('next');
     return;
@@ -38,12 +40,12 @@ const goOn = () => {
   played.value += 1;
 };
 
-const goButton = useTemplateRef<InstanceType<typeof AppButton>>('goButton');
-// The text button goes away with the press, so the focus moves to the way on.
+const headlineElement = useTemplateRef<HTMLElement>('headlineElement');
+// The text button goes away with the press, so the focus moves to the verdict.
 const showAnswer = async () => {
   played.value = ROUNDS.length;
   await nextTick();
-  goButton.value?.$el.focus();
+  headlineElement.value?.focus();
 };
 </script>
 
@@ -51,7 +53,7 @@ const showAnswer = async () => {
   <LessonPanel :lesson="lesson" class="shield">
     <LessonHead :lesson="lesson" current="play" />
     <p class="shield__belief">“{{ lesson.bet.belief }}”</p>
-    <h1 class="shield__headline" :class="{ 'stamp-in': isMade }">{{ headline }}</h1>
+    <h1 ref="headlineElement" tabindex="-1" class="shield__headline" :class="{ 'stamp-in': isMade }">{{ headline }}</h1>
     <p class="shield__line">{{ line }}</p>
     <p role="status" class="sr-only">{{ result }}</p>
 
@@ -84,7 +86,8 @@ const showAnswer = async () => {
       <p>The gate only blocks what your list forbids.</p>
     </div>
 
-    <AppButton ref="goButton" class="panel-button shield__go" @click="goOn">{{ go }}</AppButton>
+    <!-- A held Enter would run through every round, and leave. -->
+    <AppButton class="panel-button shield__go" @click="goOn" @keydown.enter="$event.repeat && $event.preventDefault()">{{ go }}</AppButton>
     <p v-if="isMade" class="shield__note">{{ lesson.play.note }}</p>
     <AppButton v-else variant="text" class="panel-skip" @click="showAnswer">Show me the answer</AppButton>
   </LessonPanel>
@@ -110,6 +113,11 @@ const showAnswer = async () => {
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.05em;
+}
+
+/* It only takes the focus from the pressed button. It is no control, so it has no ring. */
+.shield__headline:focus-visible {
+  outline: none;
 }
 
 .shield__line {

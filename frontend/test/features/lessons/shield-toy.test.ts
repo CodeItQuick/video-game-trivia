@@ -159,11 +159,33 @@ describe('ShieldToy', () => {
     expect(askedAfterWayOn).toHaveLength(1);
   });
 
+  it('sends one round for a double-click', async () => {
+    const toy = mountToy();
+    const go = toy.get('.shield__go');
+
+    await go.trigger('click', { detail: 1 });
+    await go.trigger('click', { detail: 2 });
+
+    expect(stateOf(toy).headline).toBe('83 got in.');
+  });
+
+  it('stops an Enter that is held down', () => {
+    const toy = mountToy();
+    const go = toy.get('.shield__go').element;
+    const first = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    const repeated = new KeyboardEvent('keydown', { key: 'Enter', repeat: true, cancelable: true });
+
+    go.dispatchEvent(first);
+    go.dispatchEvent(repeated);
+
+    expect([first.defaultPrevented, repeated.defaultPrevented]).toEqual([false, true]);
+  });
+
   it.each([
     { sent: 0 },
     { sent: 1 },
     { sent: 2 },
-  ])('shows the answer after $sent rounds, and moves the focus to the way on', async ({ sent }) => {
+  ])('shows the answer after $sent rounds, and moves the focus to the verdict', async ({ sent }) => {
     const toy = mountToy();
     await sendRounds(toy, sent);
 
@@ -175,7 +197,7 @@ describe('ShieldToy', () => {
 
     expect(headline).toBe('None got in.');
     expect(results).toEqual(['83 got in', '22 got in', '0 got in']);
-    expect(focusedText).toBe('Use it on a real job');
+    expect(focusedText).toBe('None got in.');
     expect(asked).toBeUndefined();
   });
 });
