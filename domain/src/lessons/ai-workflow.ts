@@ -112,8 +112,43 @@ export const theSizeOfTheSpeedGain: Lesson = {
 export const whatDevelopersThinkTheyGained: Lesson = {
     id: 'what-developers-think-they-gained',
     area: 'ai_workflow',
-    title: 'What developers think they gained',
+    title: 'Did it save you time?',
     claimIds: ['ai_workflow-06', 'ai_workflow-26', 'ai_workflow-64', 'ai_workflow-07'],
+    bet: { saidIn: 'Said at stand-up', belief: 'I\'m faster with AI. I can feel it.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'Sixteen experienced developers did 246 real tasks in projects they knew well, with early-2025 tools. Other people and newer tools may do better. The feeling still isn\'t a stopwatch.',
+        claimId: 'ai_workflow-06',
+        note: 'Only the dashed bar is made up. The other three are from the trial.',
+    },
+    decide: {
+        who: 'Nadia',
+        ask: 'The whole team says AI saves them an hour a day. Can I put that in the report?',
+        job: {
+            title: 'The same ten tasks',
+            unit: 'faster with AI',
+            before: { label: 'What the team felt', good: 9 },
+            after: { label: 'What the clock said', good: 5 },
+        },
+        options: [
+            {
+                text: 'Yes. They\'d know if it saved them time.',
+                reply: 'My manager asked how we measured it. I said that we asked people, and that was the end of it.',
+            },
+            {
+                text: 'Time some tasks first, with it and without it.',
+                reply: 'They felt faster on 9 of 10 tasks. The clock says 5. The report says 5 too.',
+                right: true,
+            },
+            {
+                text: 'Count the lines of code instead.',
+                reply: 'They wrote a lot more code, and deleted a lot more of it too. I still don\'t know if they saved any time.',
+            },
+        ],
+        walkedIn: 'I\'d feel it if it saved me time.',
+        leaving: 'Feeling faster and being faster are two numbers. Time it.',
+    },
+    prove: ['ai_workflow-06'],
     headings: {
         idea: 'Did the Tool Pay Off?',
         show: 'What Developers Felt and What Was Measured',
@@ -184,7 +219,6 @@ export const whatDevelopersThinkTheyGained: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team used an AI coding tool for a quarter, and you must report whether it paid off. The plan is a survey that asks each developer how much faster they feel, plus a count of the code that the AI users added. The developers who feel most productive will then coach the rest. What do you do?',
-        hook: true,
         options: [
             {
                 text: 'Report the speed-up that the developers estimate in the survey as the measured gain.',
@@ -211,7 +245,7 @@ export const whatDevelopersThinkTheyGained: Lesson = {
         notCovered: 'This lesson does not cover what the acceptance of a suggestion means as a review decision, or how a task gain changes on the way to shipped work.',
         seeLessonId: 'from-task-gains-to-shipped-work',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const fromTaskGainsToShippedWork: Lesson = {
