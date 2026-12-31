@@ -106,6 +106,19 @@ describe('GameOver - one name for a sitting (QUIZ-628)', () => {
   });
 });
 
+// QUIZ-1402. The cover says the same as beside the questions.
+describe('GameOver - the cover', () => {
+  it.each([
+    ['a topic under its quiz', 'Chain of Thought', { subject: 'prompting', title: 'Chain of thought', eyebrow: 'Prompting' }],
+    ['a quiz on the whole branch', undefined, { subject: 'prompting', title: 'Prompting', eyebrow: '' }],
+  ])('names %s', (_name, topic, expected) => {
+    const wrapper = mountTopic(8, topic);
+    const panel = wrapper.findComponent({ name: 'CoverPanel' });
+    const properties = panel.props();
+    expect(properties).toEqual(expected);
+  });
+});
+
 // QUIZ-1392.
 describe('GameOver - the next step', () => {
   it('fills one button, the review of the answers', () => {
