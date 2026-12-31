@@ -1,0 +1,2805 @@
+{
+  "area": "agentic_coding",
+  "questions": [
+    {
+      "questionKey": "CWQCqOdtAMmj",
+      "version": "CWQCqOdtAMmj",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.room-booking-300-tools"
+    },
+    {
+      "questionKey": "GgBFX32I2xIn",
+      "version": "GgBFX32I2xIn",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.junk-only-folder"
+    },
+    {
+      "questionKey": "n6SZho94OUWV",
+      "version": "n6SZho94OUWV",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.read-only-tests"
+    },
+    {
+      "questionKey": "pnNMsGFMMWDd",
+      "version": "pnNMsGFMMWDd",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.parcel-test-count"
+    },
+    {
+      "questionKey": "he86AVY2w2vv",
+      "version": "he86AVY2w2vv",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.wrong-date-library"
+    },
+    {
+      "questionKey": "JhDrijOCW5QK",
+      "version": "JhDrijOCW5QK",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.sales-export-parts"
+    },
+    {
+      "questionKey": "Fxa/HR+ea4cF",
+      "version": "Fxa/HR+ea4cF",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.five-copies-one-budget"
+    },
+    {
+      "questionKey": "Bkl/KTMxm3u7",
+      "version": "Bkl/KTMxm3u7",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.library-year-conflict"
+    },
+    {
+      "questionKey": "sweGN029y3Di",
+      "version": "sweGN029y3Di",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.agent-line-search"
+    },
+    {
+      "questionKey": "c0MYHmUxJ505",
+      "version": "c0MYHmUxJ505",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.discount-bug-never-reached"
+    },
+    {
+      "questionKey": "pI5GjKCLeheN",
+      "version": "pI5GjKCLeheN",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.order-that-does-not-exist"
+    },
+    {
+      "questionKey": "VGMbKTZrjzC6",
+      "version": "VGMbKTZrjzC6",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.hotel-wrong-expectation"
+    },
+    {
+      "questionKey": "WuEGbeFtG/5y",
+      "version": "WuEGbeFtG/5y",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.weather-one-word-build"
+    },
+    {
+      "questionKey": "j9eS3rBZYkhs",
+      "version": "j9eS3rBZYkhs",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.calendar-old-commit"
+    },
+    {
+      "questionKey": "bobbfPQ9FaAy",
+      "version": "bobbfPQ9FaAy",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.recipe-reset-test"
+    },
+    {
+      "questionKey": "YX8MFh6apW8R",
+      "version": "YX8MFh6apW8R",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.typo-at-lunch"
+    },
+    {
+      "questionKey": "l9XgUjvNUpSB",
+      "version": "l9XgUjvNUpSB",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.small-bug-live-database"
+    },
+    {
+      "questionKey": "w8YfIxWKZLT5",
+      "version": "w8YfIxWKZLT5",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.key-in-setup-log"
+    },
+    {
+      "questionKey": "v7W+81NxYJhS",
+      "version": "v7W+81NxYJhS",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.notes-on-every-bug"
+    },
+    {
+      "questionKey": "SrRM5Zld2q35",
+      "version": "SrRM5Zld2q35",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.customs-form"
+    },
+    {
+      "questionKey": "QI98ka9jYDip",
+      "version": "QI98ka9jYDip",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.slides-and-spreadsheets"
+    },
+    {
+      "questionKey": "blLmTAK3nAEv",
+      "version": "blLmTAK3nAEv",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.day-before-month"
+    },
+    {
+      "questionKey": "7N4wFCn8jdS0",
+      "version": "7N4wFCn8jdS0",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.folder-of-lessons"
+    },
+    {
+      "questionKey": "biWSTkSUe3OF",
+      "version": "biWSTkSUe3OF",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.week-of-requests"
+    },
+    {
+      "questionKey": "SruOWCv6h88N",
+      "version": "SruOWCv6h88N",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.suggestions-to-agent"
+    },
+    {
+      "questionKey": "/w8xTyY2xV/X",
+      "version": "/w8xTyY2xV/X",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.gift-cards-and-discounts"
+    },
+    {
+      "questionKey": "hw/iIG68m0xy",
+      "version": "hw/iIG68m0xy",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.three-branches-one-app"
+    },
+    {
+      "questionKey": "QcOFj46vQ/M9",
+      "version": "QcOFj46vQ/M9",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.one-sentence-workers"
+    },
+    {
+      "questionKey": "R/JWqq2Y7W4t",
+      "version": "R/JWqq2Y7W4t",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.stock-count-faults"
+    },
+    {
+      "questionKey": "88V2jmJ2txwi",
+      "version": "88V2jmJ2txwi",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.twice-as-fast-model"
+    },
+    {
+      "questionKey": "Hjh3SVns3qex",
+      "version": "Hjh3SVns3qex",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.usual-packages-guide"
+    },
+    {
+      "questionKey": "OInbFajCFcXo",
+      "version": "OInbFajCFcXo",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.guest-free-delivery"
+    },
+    {
+      "questionKey": "1FGfJCt9E8YP",
+      "version": "1FGfJCt9E8YP",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.help-page-conversion"
+    },
+    {
+      "questionKey": "6PazllSQieOl",
+      "version": "6PazllSQieOl",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.famous-file-no-tools"
+    },
+    {
+      "questionKey": "MnBEXhGP7RxX",
+      "version": "MnBEXhGP7RxX",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.permission-denied-photos"
+    },
+    {
+      "questionKey": "BWivyGjOFW3H",
+      "version": "BWivyGjOFW3H",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.reply-to-angry-customer"
+    },
+    {
+      "questionKey": "kv6M/PeBo/iK",
+      "version": "kv6M/PeBo/iK",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.monitor-and-backup"
+    },
+    {
+      "questionKey": "TRl86JplJFm/",
+      "version": "TRl86JplJFm/",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.ten-random-rules"
+    },
+    {
+      "questionKey": "Ca/7446KyE5V",
+      "version": "Ca/7446KyE5V",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.old-price-table"
+    },
+    {
+      "questionKey": "E2e2NYgApUWo",
+      "version": "E2e2NYgApUWo",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.invoice-in-a-library"
+    },
+    {
+      "questionKey": "PplUW+i56FJA",
+      "version": "PplUW+i56FJA",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.marta-reads-commits"
+    },
+    {
+      "questionKey": "FVJhyVJx1IOv",
+      "version": "FVJhyVJx1IOv",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.lines-dashboard"
+    },
+    {
+      "questionKey": "ngYXK/d5hx+G",
+      "version": "ngYXK/d5hx+G",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.unexplained-logout-change"
+    },
+    {
+      "questionKey": "Zq1oamPYHlna",
+      "version": "Zq1oamPYHlna",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.supplier-from-three-files"
+    },
+    {
+      "questionKey": "h68sY4V3pDXg",
+      "version": "h68sY4V3pDXg",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.thirty-bugs-three-agents"
+    },
+    {
+      "questionKey": "jupxG4bijkPy",
+      "version": "jupxG4bijkPy",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.price-function-promise"
+    },
+    {
+      "questionKey": "sxpaBDo0WP6q",
+      "version": "sxpaBDo0WP6q",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.driver-not-found"
+    },
+    {
+      "questionKey": "EDlmCY8rQVKJ",
+      "version": "EDlmCY8rQVKJ",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.museum-hours-helper"
+    },
+    {
+      "questionKey": "xQenAhw+5hFs",
+      "version": "xQenAhw+5hFs",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.receipts-without-project"
+    },
+    {
+      "questionKey": "D8iPhed91jYr",
+      "version": "D8iPhed91jYr",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.refund-one-tool-per-step"
+    },
+    {
+      "questionKey": "5j7cDXG+vbSe",
+      "version": "5j7cDXG+vbSe",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.postage-test-weights"
+    },
+    {
+      "questionKey": "mVEspBlPDKk1",
+      "version": "mVEspBlPDKk1",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.invoice-field-rename"
+    },
+    {
+      "questionKey": "S+Sjv1QTQ73y",
+      "version": "S+Sjv1QTQ73y",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.library-slow-search"
+    },
+    {
+      "questionKey": "mrTbwnLAPd9V",
+      "version": "mrTbwnLAPd9V",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.wrong-file-names"
+    },
+    {
+      "questionKey": "L8eUOYV8Msic",
+      "version": "L8eUOYV8Msic",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.two-maple-rooms"
+    },
+    {
+      "questionKey": "sXFbvbd0bcf2",
+      "version": "sXFbvbd0bcf2",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.photos-untouched"
+    },
+    {
+      "questionKey": "4z/JYWDX0pTJ",
+      "version": "4z/JYWDX0pTJ",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.renamed-release-branch"
+    },
+    {
+      "questionKey": "qpv2zKfkVuug",
+      "version": "qpv2zKfkVuug",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.slow-product-page"
+    },
+    {
+      "questionKey": "nz44aIOGL0US",
+      "version": "nz44aIOGL0US",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.wiped-report-machine"
+    },
+    {
+      "questionKey": "8S42q9r4LSb4",
+      "version": "8S42q9r4LSb4",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.three-changes-one-commit"
+    },
+    {
+      "questionKey": "8Kbht4w42/7n",
+      "version": "8Kbht4w42/7n",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.old-checkout-code"
+    },
+    {
+      "questionKey": "jvUcg4ILOYR1",
+      "version": "jvUcg4ILOYR1",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.sales-demo-tickets"
+    },
+    {
+      "questionKey": "XMaqtKgSf25v",
+      "version": "XMaqtKgSf25v",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.five-pull-requests-monday"
+    },
+    {
+      "questionKey": "5SaB30B4UGLU",
+      "version": "5SaB30B4UGLU",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.report-tool-25-minutes"
+    },
+    {
+      "questionKey": "aRz4JoSrQxWd",
+      "version": "aRz4JoSrQxWd",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.pdf-invoice-marketplace"
+    },
+    {
+      "questionKey": "Oai1rVxNhYRM",
+      "version": "Oai1rVxNhYRM",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.hundred-bugs-no-limit"
+    },
+    {
+      "questionKey": "TY+3UTKPx3NI",
+      "version": "TY+3UTKPx3NI",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.half-hour-to-full-day"
+    },
+    {
+      "questionKey": "dikJhKD2xfik",
+      "version": "dikJhKD2xfik",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.sixty-functions"
+    },
+    {
+      "questionKey": "ax0agyn15nAS",
+      "version": "ax0agyn15nAS",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.step-fifty-history"
+    },
+    {
+      "questionKey": "UwXXcNIeDuha",
+      "version": "UwXXcNIeDuha",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.expense-skill-split"
+    },
+    {
+      "questionKey": "ij3ALWGwvKAV",
+      "version": "ij3ALWGwvKAV",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.calculator-then-spreadsheet"
+    },
+    {
+      "questionKey": "T6Hpk04XcS9E",
+      "version": "T6Hpk04XcS9E",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.framework-to-private-app"
+    },
+    {
+      "questionKey": "CdoW+ouJ37ZF",
+      "version": "CdoW+ouJ37ZF",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.clean-date-function"
+    },
+    {
+      "questionKey": "hwG5pzr1HfoO",
+      "version": "hwG5pzr1HfoO",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.second-server-start"
+    },
+    {
+      "questionKey": "x0b6d+DX9eQE",
+      "version": "x0b6d+DX9eQE",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.dana-and-omar"
+    },
+    {
+      "questionKey": "IuxGFma6vBn6",
+      "version": "IuxGFma6vBn6",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.own-program-deletes"
+    },
+    {
+      "questionKey": "kwVQQGq2RHBP",
+      "version": "kwVQQGq2RHBP",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.recheck-earlier-behavior",
+      "scenarioId": "agentic_coding.recheck-earlier-behavior.price-calculator-discount"
+    },
+    {
+      "questionKey": "/ws+tDLlW0Z7",
+      "version": "/ws+tDLlW0Z7",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.undated-orders"
+    },
+    {
+      "questionKey": "qHzdm96q4cCO",
+      "version": "qHzdm96q4cCO",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.tax-file-on-the-list"
+    },
+    {
+      "questionKey": "AJ1t+F57jAMU",
+      "version": "AJ1t+F57jAMU",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.payment-move-takeover"
+    },
+    {
+      "questionKey": "BJbUPDVTfBFZ",
+      "version": "BJbUPDVTfBFZ",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.invoice-matching-first-number"
+    },
+    {
+      "questionKey": "UD1YhRJcWCh0",
+      "version": "UD1YhRJcWCh0",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.night-hours-missing"
+    },
+    {
+      "questionKey": "uVd/MSfRJWB/",
+      "version": "uVd/MSfRJWB/",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.read-run-logs",
+      "scenarioId": "agentic_coding.read-run-logs.second-step-or-ninth"
+    },
+    {
+      "questionKey": "tsGLaaBW2SVL",
+      "version": "tsGLaaBW2SVL",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.only-passes-requests"
+    },
+    {
+      "questionKey": "r01qGWvk8hs7",
+      "version": "r01qGWvk8hs7",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.product-questions-add-parts"
+    },
+    {
+      "questionKey": "6iL8+oc8Tr9X",
+      "version": "6iL8+oc8Tr9X",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.gift-card-feature"
+    },
+    {
+      "questionKey": "EFc/ZXLsl/XM",
+      "version": "EFc/ZXLsl/XM",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.notes-search-breaks"
+    },
+    {
+      "questionKey": "o9bx+yQEX1MA",
+      "version": "o9bx+yQEX1MA",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.lantern-sixty-two"
+    },
+    {
+      "questionKey": "JjzWHjKdZB1+",
+      "version": "JjzWHjKdZB1+",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.refund-tool-next-week"
+    },
+    {
+      "questionKey": "Ske4gYM5K82Q",
+      "version": "Ske4gYM5K82Q",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.no-internet-for-agent"
+    },
+    {
+      "questionKey": "H064S7gIKCGk",
+      "version": "H064S7gIKCGk",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.photo-copy-permissions"
+    },
+    {
+      "questionKey": "mvCrf1khChcV",
+      "version": "mvCrf1khChcV",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.rounding-bug-extras"
+    },
+    {
+      "questionKey": "tUrz2a+jE5u+",
+      "version": "tUrz2a+jE5u+",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.shop-to-hotel"
+    },
+    {
+      "questionKey": "EH8y1N0SRIR5",
+      "version": "EH8y1N0SRIR5",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.double-shipping-refund"
+    },
+    {
+      "questionKey": "R9STeK37lU+C",
+      "version": "R9STeK37lU+C",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.four-problems-ten-minutes"
+    },
+    {
+      "questionKey": "q01xvIjl3fPt",
+      "version": "q01xvIjl3fPt",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.one-dollar-two-dollars"
+    },
+    {
+      "questionKey": "jOuRyAefBQGE",
+      "version": "jOuRyAefBQGE",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.two-discount-tests"
+    },
+    {
+      "questionKey": "tItEET5jux5A",
+      "version": "tItEET5jux5A",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.database-move-estimate"
+    },
+    {
+      "questionKey": "gA6nMFG8f67O",
+      "version": "gA6nMFG8f67O",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.trace-a-team-failure",
+      "scenarioId": "agentic_coding.trace-a-team-failure.wrong-town-parcel"
+    },
+    {
+      "questionKey": "V2zI6Bzd17vz",
+      "version": "V2zI6Bzd17vz",
+      "file": "junior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.count-words-in-reports"
+    },
+    {
+      "questionKey": "6lxwSa007Ngn",
+      "version": "6lxwSa007Ngn",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.gym-waitlist"
+    },
+    {
+      "questionKey": "p+fjY46Ndw4X",
+      "version": "p+fjY46Ndw4X",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recheck-earlier-behavior",
+      "scenarioId": "agentic_coding.recheck-earlier-behavior.guest-orders-lost"
+    },
+    {
+      "questionKey": "zgeYR2HWkUxF",
+      "version": "zgeYR2HWkUxF",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.budget-step-six"
+    },
+    {
+      "questionKey": "jM4wuEKaaKmR",
+      "version": "jM4wuEKaaKmR",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.three-weeks-of-choosing"
+    },
+    {
+      "questionKey": "bWvRuDQF920L",
+      "version": "bWvRuDQF920L",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.style-rule-tradeoff"
+    },
+    {
+      "questionKey": "nalPQnGRSCTb",
+      "version": "nalPQnGRSCTb",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.fixed-order-trips"
+    },
+    {
+      "questionKey": "fUI/tbiXbTKt",
+      "version": "fUI/tbiXbTKt",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.better-parcel-tool-ignored"
+    },
+    {
+      "questionKey": "0jzz7Z6AMNw9",
+      "version": "0jzz7Z6AMNw9",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.read-only-calendar-claim"
+    },
+    {
+      "questionKey": "z1ZK0bw7iqHv",
+      "version": "z1ZK0bw7iqHv",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.twenty-short-trials"
+    },
+    {
+      "questionKey": "89ZzMmnKFQvU",
+      "version": "89ZzMmnKFQvU",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.unsigned-transfer"
+    },
+    {
+      "questionKey": "8bBk3rW5RBiD",
+      "version": "8bBk3rW5RBiD",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.shop-limit-on-billing"
+    },
+    {
+      "questionKey": "/oEMfsexffCs",
+      "version": "/oEMfsexffCs",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.dashboard-without-tools"
+    },
+    {
+      "questionKey": "GNF3kzsLhzN9",
+      "version": "GNF3kzsLhzN9",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.billing-four-routes"
+    },
+    {
+      "questionKey": "QYfEpgsJjkrN",
+      "version": "QYfEpgsJjkrN",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.four-bug-sets"
+    },
+    {
+      "questionKey": "yuCYIYl1Qh+v",
+      "version": "yuCYIYl1Qh+v",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.euro-three-screens"
+    },
+    {
+      "questionKey": "UTix1Shfsmkr",
+      "version": "UTix1Shfsmkr",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.limits-for-bug-fixer"
+    },
+    {
+      "questionKey": "TW3a15ayWTPW",
+      "version": "TW3a15ayWTPW",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.nine-hundred-approvals"
+    },
+    {
+      "questionKey": "nAIMjEk1B6e1",
+      "version": "nAIMjEk1B6e1",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.which-account-request"
+    },
+    {
+      "questionKey": "VfU+jmh8gMx2",
+      "version": "VfU+jmh8gMx2",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.stop-tests-two-models"
+    },
+    {
+      "questionKey": "GJix3KXJE1We",
+      "version": "GJix3KXJE1We",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.self-rated-fixes"
+    },
+    {
+      "questionKey": "wNOh5o3j0SU4",
+      "version": "wNOh5o3j0SU4",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.sample-orders-twice"
+    },
+    {
+      "questionKey": "qEPcEJFyIXI4",
+      "version": "qEPcEJFyIXI4",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.one-typo-forty-files"
+    },
+    {
+      "questionKey": "oN1EUL4SW4Aj",
+      "version": "oN1EUL4SW4Aj",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.colleague-credits-help"
+    },
+    {
+      "questionKey": "tzD0/AN48QxG",
+      "version": "tzD0/AN48QxG",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.free-delivery-at-hundred"
+    },
+    {
+      "questionKey": "yvvMll/Adrur",
+      "version": "yvvMll/Adrur",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.weekly-sorting-day"
+    },
+    {
+      "questionKey": "81EF0oWQJJ8Q",
+      "version": "81EF0oWQJJ8Q",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.drop-the-note"
+    },
+    {
+      "questionKey": "eeDeUFxLtmwR",
+      "version": "eeDeUFxLtmwR",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.clean-scores-pipeline"
+    },
+    {
+      "questionKey": "f1/fzVIo7jys",
+      "version": "f1/fzVIo7jys",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.same-team-new-model"
+    },
+    {
+      "questionKey": "PgfIdA3jQIDk",
+      "version": "PgfIdA3jQIDk",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.cut-off-before-last-test"
+    },
+    {
+      "questionKey": "RD6l8HH+y/bW",
+      "version": "RD6l8HH+y/bW",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.weather-tool-saves-cities"
+    },
+    {
+      "questionKey": "Q5kiN0kdgBdI",
+      "version": "Q5kiN0kdgBdI",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.no-orders-over-one-hundred"
+    },
+    {
+      "questionKey": "tn9T8B+FdBeE",
+      "version": "tn9T8B+FdBeE",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.offline-full-clone"
+    },
+    {
+      "questionKey": "4kCuFipytkkm",
+      "version": "4kCuFipytkkm",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.flipped-order"
+    },
+    {
+      "questionKey": "E4DhTak3snUF",
+      "version": "E4DhTak3snUF",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.next-forty-features"
+    },
+    {
+      "questionKey": "rVATk4VGUOhP",
+      "version": "rVATk4VGUOhP",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.safest-of-four"
+    },
+    {
+      "questionKey": "42MuiBIAjTrP",
+      "version": "42MuiBIAjTrP",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.missing-tests-rule"
+    },
+    {
+      "questionKey": "Z4JLGWjc1oR2",
+      "version": "Z4JLGWjc1oR2",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.attacker-only-plan"
+    },
+    {
+      "questionKey": "ChXdPco/joiv",
+      "version": "ChXdPco/joiv",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.right-note-no-fix"
+    },
+    {
+      "questionKey": "lXn+Y/JNIg4m",
+      "version": "lXn+Y/JNIg4m",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.rule-moved-to-the-top"
+    },
+    {
+      "questionKey": "ds2rxNsqh2NL",
+      "version": "ds2rxNsqh2NL",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.everything-is-in-there"
+    },
+    {
+      "questionKey": "HIXzyXoaZ4tt",
+      "version": "HIXzyXoaZ4tt",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recheck-earlier-behavior",
+      "scenarioId": "agentic_coding.recheck-earlier-behavior.gift-wrapping-fault"
+    },
+    {
+      "questionKey": "IXDFWJfY+14v",
+      "version": "IXDFWJfY+14v",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.supplies-before-choosing"
+    },
+    {
+      "questionKey": "kPg06D7rokbF",
+      "version": "kPg06D7rokbF",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.date-format-fourteen-times"
+    },
+    {
+      "questionKey": "izS71m4l9fAA",
+      "version": "izS71m4l9fAA",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.mixed-tools-conflicts"
+    },
+    {
+      "questionKey": "jXIsedODW1kn",
+      "version": "jXIsedODW1kn",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.booking-app-twelve-files"
+    },
+    {
+      "questionKey": "qgaNcHQGDqej",
+      "version": "qgaNcHQGDqej",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.trace-a-team-failure",
+      "scenarioId": "agentic_coding.trace-a-team-failure.missing-box-size"
+    },
+    {
+      "questionKey": "7WR9a6n/QD8j",
+      "version": "7WR9a6n/QD8j",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.nightly-translations"
+    },
+    {
+      "questionKey": "wZzKPFQyXKya",
+      "version": "wZzKPFQyXKya",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.twenty-agents-one-machine"
+    },
+    {
+      "questionKey": "cyN4eKoewIH4",
+      "version": "cyN4eKoewIH4",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.timetable-reminder"
+    },
+    {
+      "questionKey": "TM3IOwYwn4UX",
+      "version": "TM3IOwYwn4UX",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.record-copy-stops-early"
+    },
+    {
+      "questionKey": "yMqJVek0kYC5",
+      "version": "yMqJVek0kYC5",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.work-it-out-line"
+    },
+    {
+      "questionKey": "G7KLTjZXY6Bk",
+      "version": "G7KLTjZXY6Bk",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.forty-grey-boxes"
+    },
+    {
+      "questionKey": "p24Xyz3Y5aS3",
+      "version": "p24Xyz3Y5aS3",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.refund-limit-edited"
+    },
+    {
+      "questionKey": "+q5mK+X156Zs",
+      "version": "+q5mK+X156Zs",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.vague-time-zone-note"
+    },
+    {
+      "questionKey": "+q+Rv0C0TLAb",
+      "version": "+q+Rv0C0TLAb",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.twelve-sessions-or-two-hundred"
+    },
+    {
+      "questionKey": "LREAPT14CFhD",
+      "version": "LREAPT14CFhD",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.five-to-a-hundred"
+    },
+    {
+      "questionKey": "YSyXt3jiarPS",
+      "version": "YSyXt3jiarPS",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.closed-refund-skill"
+    },
+    {
+      "questionKey": "Wbw0MUDxYYYR",
+      "version": "Wbw0MUDxYYYR",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.sixty-dollar-loop"
+    },
+    {
+      "questionKey": "GUq39JfhVU69",
+      "version": "GUq39JfhVU69",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recheck-earlier-behavior",
+      "scenarioId": "agentic_coding.recheck-earlier-behavior.hundred-fresh-copies"
+    },
+    {
+      "questionKey": "Vh5atIvhabdA",
+      "version": "Vh5atIvhabdA",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.invitations-already-sent"
+    },
+    {
+      "questionKey": "xXiGcCX4mXqV",
+      "version": "xXiGcCX4mXqV",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.passwords-and-billing"
+    },
+    {
+      "questionKey": "HUBEvXU44fvu",
+      "version": "HUBEvXU44fvu",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.everything-so-far"
+    },
+    {
+      "questionKey": "0zZepKAVi+uu",
+      "version": "0zZepKAVi+uu",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.tax-agent-outweighed"
+    },
+    {
+      "questionKey": "YrSbGmYS0m9s",
+      "version": "YrSbGmYS0m9s",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.coordinator-or-ring"
+    },
+    {
+      "questionKey": "u9gmn3TijYVA",
+      "version": "u9gmn3TijYVA",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.twelve-minute-two-hour-task"
+    },
+    {
+      "questionKey": "+ZLrfEDi8YRe",
+      "version": "+ZLrfEDi8YRe",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.three-versions-500-questions"
+    },
+    {
+      "questionKey": "2lueEno0b7/d",
+      "version": "2lueEno0b7/d",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.best-booker-sold-out-shows"
+    },
+    {
+      "questionKey": "TRj2dKdEFsn9",
+      "version": "TRj2dKdEFsn9",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.ban-in-name-only"
+    },
+    {
+      "questionKey": "0jTK22MGwliE",
+      "version": "0jTK22MGwliE",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.eight-deploy-steps"
+    },
+    {
+      "questionKey": "8HXldqDEiau9",
+      "version": "8HXldqDEiau9",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.open-customer-export"
+    },
+    {
+      "questionKey": "oSNlZjnWtCIN",
+      "version": "oSNlZjnWtCIN",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.count-before-the-swap"
+    },
+    {
+      "questionKey": "Gw+o+C/+Dke6",
+      "version": "Gw+o+C/+Dke6",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.rewrite-after-the-choice"
+    },
+    {
+      "questionKey": "KKOok2xrw7w2",
+      "version": "KKOok2xrw7w2",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.bakery-loyalty-trial"
+    },
+    {
+      "questionKey": "sevwwHkAejZs",
+      "version": "sevwwHkAejZs",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.chart-package-script"
+    },
+    {
+      "questionKey": "Sjv2LMLaxo3b",
+      "version": "Sjv2LMLaxo3b",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.ninety-four-and-five"
+    },
+    {
+      "questionKey": "d7jqBJKnm7ZM",
+      "version": "d7jqBJKnm7ZM",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.refused-disk-wipe"
+    },
+    {
+      "questionKey": "lv02vUjVUaRu",
+      "version": "lv02vUjVUaRu",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.forty-steps-nine-changes"
+    },
+    {
+      "questionKey": "CN2YhwWid7RW",
+      "version": "CN2YhwWid7RW",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.few-corrections-few-jobs"
+    },
+    {
+      "questionKey": "JrNpwievfg38",
+      "version": "JrNpwievfg38",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.nothing-was-lost"
+    },
+    {
+      "questionKey": "pLquFWvZMWQv",
+      "version": "pLquFWvZMWQv",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.closed-conference-hall"
+    },
+    {
+      "questionKey": "eiZfqp9tS6jy",
+      "version": "eiZfqp9tS6jy",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.eight-minutes-of-reading"
+    },
+    {
+      "questionKey": "xcsHdaxNKB3i",
+      "version": "xcsHdaxNKB3i",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.purchase-became-delivery"
+    },
+    {
+      "questionKey": "6iqlYwbaGtIe",
+      "version": "6iqlYwbaGtIe",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.two-frameworks-two-models"
+    },
+    {
+      "questionKey": "S5kyo0eWOnwy",
+      "version": "S5kyo0eWOnwy",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.newest-packages-on-agent-machine"
+    },
+    {
+      "questionKey": "2l61ygyGKVJz",
+      "version": "2l61ygyGKVJz",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.three-extra-routes"
+    },
+    {
+      "questionKey": "+JC26ovjFOHO",
+      "version": "+JC26ovjFOHO",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.thirty-leaked-tickets"
+    },
+    {
+      "questionKey": "yvodaliP94yi",
+      "version": "yvodaliP94yi",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.discount-once-per-customer"
+    },
+    {
+      "questionKey": "lJQtNtjBs6WF",
+      "version": "lJQtNtjBs6WF",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.refund-agreement-rule"
+    },
+    {
+      "questionKey": "DU3siO0DqziY",
+      "version": "DU3siO0DqziY",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.release-script-after-lunch"
+    },
+    {
+      "questionKey": "/rn1vdsC5m8R",
+      "version": "/rn1vdsC5m8R",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.eighty-two-with-ana"
+    },
+    {
+      "questionKey": "RZM33vSNJQSc",
+      "version": "RZM33vSNJQSc",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.build-script-download"
+    },
+    {
+      "questionKey": "K2ixQkcgrsD8",
+      "version": "K2ixQkcgrsD8",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.pay-for-summaries"
+    },
+    {
+      "questionKey": "nmLZ8itG334+",
+      "version": "nmLZ8itG334+",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.nine-extra-parts"
+    },
+    {
+      "questionKey": "qNPUudc1Um9f",
+      "version": "qNPUudc1Um9f",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.table-skill-total"
+    },
+    {
+      "questionKey": "Hr8j5MtzJnWv",
+      "version": "Hr8j5MtzJnWv",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.fourteen-day-refunds"
+    },
+    {
+      "questionKey": "/eOTy6Y4RPaF",
+      "version": "/eOTy6Y4RPaF",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.bug-in-a-kept-line"
+    },
+    {
+      "questionKey": "ZKDZYe88Vt2y",
+      "version": "ZKDZYe88Vt2y",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.trip-in-the-wrong-month"
+    },
+    {
+      "questionKey": "llT8zlXAWbii",
+      "version": "llT8zlXAWbii",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.message-31"
+    },
+    {
+      "questionKey": "2/0aKWb+DJcx",
+      "version": "2/0aKWb+DJcx",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.sixty-rejected-plans"
+    },
+    {
+      "questionKey": "WKicen7JXFcP",
+      "version": "WKicen7JXFcP",
+      "file": "mid.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.pick-a-trial-project"
+    },
+    {
+      "questionKey": "nWiDFtrrSl3c",
+      "version": "nWiDFtrrSl3c",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.five-hundred-passed-solutions"
+    },
+    {
+      "questionKey": "o8r6TXP4uifG",
+      "version": "o8r6TXP4uifG",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.clean-trial-hard-jobs"
+    },
+    {
+      "questionKey": "8mjkxrS6JZVM",
+      "version": "8mjkxrS6JZVM",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.database-extra-hours"
+    },
+    {
+      "questionKey": "G3IHjweC/cWQ",
+      "version": "G3IHjweC/cWQ",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.what-the-reasoning-hides"
+    },
+    {
+      "questionKey": "EXrrFuMqrKhL",
+      "version": "EXrrFuMqrKhL",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.sixty-of-hundred"
+    },
+    {
+      "questionKey": "kSfcgFBgt2Z0",
+      "version": "kSfcgFBgt2Z0",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.network-outage-panel"
+    },
+    {
+      "questionKey": "zK16n5fLBS2O",
+      "version": "zK16n5fLBS2O",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.second-try-on-forty-bugs"
+    },
+    {
+      "questionKey": "pj0h0udeSANj",
+      "version": "pj0h0udeSANj",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.read-run-logs",
+      "scenarioId": "agentic_coding.read-run-logs.long-runs-look-worse"
+    },
+    {
+      "questionKey": "q8CeySBWwglD",
+      "version": "q8CeySBWwglD",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.four-parts-no-checks"
+    },
+    {
+      "questionKey": "eL7l18+qRzfA",
+      "version": "eL7l18+qRzfA",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.count-versus-cause"
+    },
+    {
+      "questionKey": "srQp/gR0ozlO",
+      "version": "srQp/gR0ozlO",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.support-winner-for-trips"
+    },
+    {
+      "questionKey": "wYzzZLgcVQgX",
+      "version": "wYzzZLgcVQgX",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.van-loads-and-breaks"
+    },
+    {
+      "questionKey": "tC23H0ievNFH",
+      "version": "tC23H0ievNFH",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.nine-hundred-more-tasks"
+    },
+    {
+      "questionKey": "hca7KgkcdSVC",
+      "version": "hca7KgkcdSVC",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.package-sends-file"
+    },
+    {
+      "questionKey": "n02QmQLuCCds",
+      "version": "n02QmQLuCCds",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.edits-through-the-check"
+    },
+    {
+      "questionKey": "yXa7+O8qvIuE",
+      "version": "yXa7+O8qvIuE",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.forty-two-repaired-runs"
+    },
+    {
+      "questionKey": "gpEkp7e5m8ob",
+      "version": "gpEkp7e5m8ob",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.refusals-only-ranking"
+    },
+    {
+      "questionKey": "I4ql/EAf9ayd",
+      "version": "I4ql/EAf9ayd",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.friday-export"
+    },
+    {
+      "questionKey": "omDV5w8C+yy+",
+      "version": "omDV5w8C+yy+",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.thirty-phone-callers"
+    },
+    {
+      "questionKey": "yUI2U3I0hSaq",
+      "version": "yUI2U3I0hSaq",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.euros-for-yen"
+    },
+    {
+      "questionKey": "J7ocseY5eeB6",
+      "version": "J7ocseY5eeB6",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.ceiling-on-refunds"
+    },
+    {
+      "questionKey": "C9NAfM94BA6O",
+      "version": "C9NAfM94BA6O",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.copies-that-wont-open"
+    },
+    {
+      "questionKey": "wa9X+fHrkJjW",
+      "version": "wa9X+fHrkJjW",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.twenty-or-sixty-actions"
+    },
+    {
+      "questionKey": "EXRHDeJBcPNQ",
+      "version": "EXRHDeJBcPNQ",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.one-decision-to-join"
+    },
+    {
+      "questionKey": "D5Gid6mosH/z",
+      "version": "D5Gid6mosH/z",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.billing-and-tax-jobs"
+    },
+    {
+      "questionKey": "VcXzgWK+Ogvh",
+      "version": "VcXzgWK+Ogvh",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.sixty-calls-in-a-row"
+    },
+    {
+      "questionKey": "RLlUTKvhomJO",
+      "version": "RLlUTKvhomJO",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.thirty-billing-files"
+    },
+    {
+      "questionKey": "LNeRI6XbPg0X",
+      "version": "LNeRI6XbPg0X",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.twenty-folders-open"
+    },
+    {
+      "questionKey": "sBuZuLSaiSmP",
+      "version": "sBuZuLSaiSmP",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.payment-provider-move"
+    },
+    {
+      "questionKey": "nrR3yqnNbuPr",
+      "version": "nrR3yqnNbuPr",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.vendor-with-newer-model"
+    },
+    {
+      "questionKey": "Ze/14lOQOKnz",
+      "version": "Ze/14lOQOKnz",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.read-run-logs",
+      "scenarioId": "agentic_coding.read-run-logs.same-habit-on-risky-tickets"
+    },
+    {
+      "questionKey": "0zEExGdzzXTa",
+      "version": "0zEExGdzzXTa",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.cheap-reader"
+    },
+    {
+      "questionKey": "Lagw5iMLkq5D",
+      "version": "Lagw5iMLkq5D",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.eighty-four-or-seventy-five"
+    },
+    {
+      "questionKey": "t87Bwf213YeT",
+      "version": "t87Bwf213YeT",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.two-kinds-of-wrong-grades"
+    },
+    {
+      "questionKey": "zFh5gzVobId3",
+      "version": "zFh5gzVobId3",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.same-list-ten-times"
+    },
+    {
+      "questionKey": "xR+ZSQULLZFB",
+      "version": "xR+ZSQULLZFB",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.price-per-finished-task"
+    },
+    {
+      "questionKey": "CdWZz8OI1jLW",
+      "version": "CdWZz8OI1jLW",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.refused-big-orders"
+    },
+    {
+      "questionKey": "iawqfLcpzsFr",
+      "version": "iawqfLcpzsFr",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.five-costly-rules"
+    },
+    {
+      "questionKey": "mT79U8pxrXKr",
+      "version": "mT79U8pxrXKr",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.skill-a-against-b"
+    },
+    {
+      "questionKey": "plF2x8X6ZZfp",
+      "version": "plF2x8X6ZZfp",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.four-user-corrections"
+    },
+    {
+      "questionKey": "CwBzy4ImdsCa",
+      "version": "CwBzy4ImdsCa",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.accounts-without-login"
+    },
+    {
+      "questionKey": "NCfO9hC8TGQ3",
+      "version": "NCfO9hC8TGQ3",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.guess-at-the-bottom"
+    },
+    {
+      "questionKey": "tvCzEHQCPUVE",
+      "version": "tvCzEHQCPUVE",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.two-versions-disagree"
+    },
+    {
+      "questionKey": "dbCWLfWSjJi2",
+      "version": "dbCWLfWSjJi2",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.one-rule-two-models"
+    },
+    {
+      "questionKey": "JlUsyigXHi5W",
+      "version": "JlUsyigXHi5W",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.computers-cut-off-twice"
+    },
+    {
+      "questionKey": "yGRRHbg+tIZ5",
+      "version": "yGRRHbg+tIZ5",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.cache-guess"
+    },
+    {
+      "questionKey": "nKtu4SnllzXC",
+      "version": "nKtu4SnllzXC",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.weights-without-a-unit"
+    },
+    {
+      "questionKey": "0XjCE3HtYl9x",
+      "version": "0XjCE3HtYl9x",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.custom-framework-gap-closes"
+    },
+    {
+      "questionKey": "pps1nhaoYZkP",
+      "version": "pps1nhaoYZkP",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.last-hundred-tickets"
+    },
+    {
+      "questionKey": "EocI2qk9wXaQ",
+      "version": "EocI2qk9wXaQ",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.same-average-two-agents"
+    },
+    {
+      "questionKey": "Nuwkc40LbvsU",
+      "version": "Nuwkc40LbvsU",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.ninety-nine-with-all"
+    },
+    {
+      "questionKey": "08eBFGvXdxJZ",
+      "version": "08eBFGvXdxJZ",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.blame-the-wording"
+    },
+    {
+      "questionKey": "f/wR5n4FAyOt",
+      "version": "f/wR5n4FAyOt",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.seven-tries"
+    },
+    {
+      "questionKey": "TG441WzDUEbP",
+      "version": "TG441WzDUEbP",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.never-log-card-numbers"
+    },
+    {
+      "questionKey": "ZiWydnJjxq8k",
+      "version": "ZiWydnJjxq8k",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.best-of-twelve"
+    },
+    {
+      "questionKey": "65P+NIPNn8Vu",
+      "version": "65P+NIPNn8Vu",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.four-skills-of-three"
+    },
+    {
+      "questionKey": "3KD+hICvPrdF",
+      "version": "3KD+hICvPrdF",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.missing-penalties"
+    },
+    {
+      "questionKey": "GGMci3b1fZGf",
+      "version": "GGMci3b1fZGf",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.checker-reads-summaries"
+    },
+    {
+      "questionKey": "993exW5iEWev",
+      "version": "993exW5iEWev",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.program-plays-the-user"
+    },
+    {
+      "questionKey": "SGT5dKt7WtDx",
+      "version": "SGT5dKt7WtDx",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.trial-before-night-duty"
+    },
+    {
+      "questionKey": "hA7nSL43kBNp",
+      "version": "hA7nSL43kBNp",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.column-already-exists"
+    },
+    {
+      "questionKey": "bMGVFWoVGl26",
+      "version": "bMGVFWoVGl26",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.test-built-to-overlap"
+    },
+    {
+      "questionKey": "sfQq3oMbruUl",
+      "version": "sfQq3oMbruUl",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.trace-a-team-failure",
+      "scenarioId": "agentic_coding.trace-a-team-failure.date-or-room"
+    },
+    {
+      "questionKey": "SWs+4pvtpo2D",
+      "version": "SWs+4pvtpo2D",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.rule-of-95"
+    },
+    {
+      "questionKey": "xHla9hyQgZxP",
+      "version": "xHla9hyQgZxP",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.chart-doubles-tickets-dont"
+    },
+    {
+      "questionKey": "KllfMckU4571",
+      "version": "KllfMckU4571",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.thirty-smells-one-leak"
+    },
+    {
+      "questionKey": "ZH0B3R6jjeEh",
+      "version": "ZH0B3R6jjeEh",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.which-bug-needs-an-agent"
+    },
+    {
+      "questionKey": "bokhhrKdvDGb",
+      "version": "bokhhrKdvDGb",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.gift-card-refusals"
+    },
+    {
+      "questionKey": "9KCeJnjovGYa",
+      "version": "9KCeJnjovGYa",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.sunday-emails"
+    },
+    {
+      "questionKey": "SV//OVK+Z95X",
+      "version": "SV//OVK+Z95X",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.store-lessons-that-hold-up",
+      "scenarioId": "agentic_coding.store-lessons-that-hold-up.eight-pages-of-notes"
+    },
+    {
+      "questionKey": "3mI6DKhKOF5Q",
+      "version": "3mI6DKhKOF5Q",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.report-timing-script"
+    },
+    {
+      "questionKey": "2xPZI3VrBFoM",
+      "version": "2xPZI3VrBFoM",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.small-model-test-writer"
+    },
+    {
+      "questionKey": "YZ/Wy8C1LBU2",
+      "version": "YZ/Wy8C1LBU2",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.meeting-room-replay"
+    },
+    {
+      "questionKey": "fSlmI4gClwMY",
+      "version": "fSlmI4gClwMY",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.script-already-running"
+    },
+    {
+      "questionKey": "BBO3W8fNOFyD",
+      "version": "BBO3W8fNOFyD",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.rules-into-locks"
+    },
+    {
+      "questionKey": "tGYMeNbIt1ZM",
+      "version": "tGYMeNbIt1ZM",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.folder-called-old"
+    },
+    {
+      "questionKey": "IqsYmz0tG1vJ",
+      "version": "IqsYmz0tG1vJ",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.two-kinds-of-objections"
+    },
+    {
+      "questionKey": "OSF3/Wygdxvx",
+      "version": "OSF3/Wygdxvx",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.fifty-of-fifty-approved"
+    },
+    {
+      "questionKey": "O21fkuACGFBK",
+      "version": "O21fkuACGFBK",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.lost-nights"
+    },
+    {
+      "questionKey": "aJViVd6vsnzr",
+      "version": "aJViVd6vsnzr",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.critique-in-every-helper"
+    },
+    {
+      "questionKey": "cyPR5SVFBbc1",
+      "version": "cyPR5SVFBbc1",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.tester-from-another-company"
+    },
+    {
+      "questionKey": "fXqIZxhAkA2X",
+      "version": "fXqIZxhAkA2X",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.renamed-price-function"
+    },
+    {
+      "questionKey": "m2C8t+n0hbCA",
+      "version": "m2C8t+n0hbCA",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.gift-card-orders-fail"
+    },
+    {
+      "questionKey": "U3fpBKtECauL",
+      "version": "U3fpBKtECauL",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.three-lost-fixes"
+    },
+    {
+      "questionKey": "qLK0XaWtVz/i",
+      "version": "qLK0XaWtVz/i",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.script-keeps-demo-server"
+    },
+    {
+      "questionKey": "NKPfFFcGwr0U",
+      "version": "NKPfFFcGwr0U",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.pasted-test-count"
+    },
+    {
+      "questionKey": "9KSwp5+aujDo",
+      "version": "9KSwp5+aujDo",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.fresh-tasks-single-run"
+    },
+    {
+      "questionKey": "P6o8Yyv97vPt",
+      "version": "P6o8Yyv97vPt",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.famous-versus-little-known"
+    },
+    {
+      "questionKey": "2cY/Q7v8XuAx",
+      "version": "2cY/Q7v8XuAx",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.cut-permission-line"
+    },
+    {
+      "questionKey": "kLkSD7tBsBi4",
+      "version": "kLkSD7tBsBi4",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.eighteen-of-twenty"
+    },
+    {
+      "questionKey": "8CEmyfRxt9aA",
+      "version": "8CEmyfRxt9aA",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.five-hundred-reports"
+    },
+    {
+      "questionKey": "+aB0A/hdnkoz",
+      "version": "+aB0A/hdnkoz",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.length-or-payments"
+    },
+    {
+      "questionKey": "gj2qXob5IDAN",
+      "version": "gj2qXob5IDAN",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.onboarding-background"
+    },
+    {
+      "questionKey": "G6iFNS5g+Lqh",
+      "version": "G6iFNS5g+Lqh",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.full-disk-note"
+    },
+    {
+      "questionKey": "fZ94saXPW1De",
+      "version": "fZ94saXPW1De",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.forty-warnings-a-day"
+    },
+    {
+      "questionKey": "Ny/Err8HpKZK",
+      "version": "Ny/Err8HpKZK",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.refund-outside-the-copy"
+    },
+    {
+      "questionKey": "oNUR3P6QTwqx",
+      "version": "oNUR3P6QTwqx",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.customer-list-in-public"
+    },
+    {
+      "questionKey": "9nlXMlfPYS78",
+      "version": "9nlXMlfPYS78",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.half-a-report-page"
+    },
+    {
+      "questionKey": "KQ4mcRZOFk4l",
+      "version": "KQ4mcRZOFk4l",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.nine-of-twenty-two"
+    },
+    {
+      "questionKey": "onwqQNrNbdul",
+      "version": "onwqQNrNbdul",
+      "file": "senior.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.queue-doubles"
+    },
+    {
+      "questionKey": "VHr51hSTN2fb",
+      "version": "VHr51hSTN2fb",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.two-year-trend"
+    },
+    {
+      "questionKey": "WdT+K7NmNbN8",
+      "version": "WdT+K7NmNbN8",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.six-months-versus-one-week"
+    },
+    {
+      "questionKey": "0UQPZZ7wQhdd",
+      "version": "0UQPZZ7wQhdd",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.january-rule-in-december"
+    },
+    {
+      "questionKey": "0Q7Y1KsnVj7J",
+      "version": "0Q7Y1KsnVj7J",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.trace-a-team-failure",
+      "scenarioId": "agentic_coding.trace-a-team-failure.eight-agents-two-days"
+    },
+    {
+      "questionKey": "IVfmpTLOeTif",
+      "version": "IVfmpTLOeTif",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.thirty-shorter-files"
+    },
+    {
+      "questionKey": "MqTc7Ay2wpum",
+      "version": "MqTc7Ay2wpum",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.installs-during-tasks"
+    },
+    {
+      "questionKey": "PpyUuVgWT3QU",
+      "version": "PpyUuVgWT3QU",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.copied-server-changed-monthly"
+    },
+    {
+      "questionKey": "M+dG6XmStV79",
+      "version": "M+dG6XmStV79",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.copied-instructions"
+    },
+    {
+      "questionKey": "uRMl0nUc40U3",
+      "version": "uRMl0nUc40U3",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.self-closed-tickets"
+    },
+    {
+      "questionKey": "KPWWbpU8VPDp",
+      "version": "KPWWbpU8VPDp",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.limit-visible-tools",
+      "scenarioId": "agentic_coding.limit-visible-tools.nine-calls-in-one-reply"
+    },
+    {
+      "questionKey": "gx3OyTWtbkf0",
+      "version": "gx3OyTWtbkf0",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.ninety-five-in-a-hundred"
+    },
+    {
+      "questionKey": "+fDw/r743P4R",
+      "version": "+fDw/r743P4R",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.two-dollars-per-success"
+    },
+    {
+      "questionKey": "KCB+d6TT0sNb",
+      "version": "KCB+d6TT0sNb",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.monday-tuesday-thursday"
+    },
+    {
+      "questionKey": "biBPuKQykPoO",
+      "version": "biBPuKQykPoO",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.forty-lists-two-years"
+    },
+    {
+      "questionKey": "8NLocGl1SbAw",
+      "version": "8NLocGl1SbAw",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.salary-file-in-may"
+    },
+    {
+      "questionKey": "bw4GMSvvy/gT",
+      "version": "bw4GMSvvy/gT",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.sixty-never-lines"
+    },
+    {
+      "questionKey": "Befm67kCLUhr",
+      "version": "Befm67kCLUhr",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.forty-or-one"
+    },
+    {
+      "questionKey": "3DoGmcXGCkux",
+      "version": "3DoGmcXGCkux",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.sixteen-more-passes"
+    },
+    {
+      "questionKey": "EFQ23oy3pOm/",
+      "version": "EFQ23oy3pOm/",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.nineteen-sections"
+    },
+    {
+      "questionKey": "0sK2eUxvkdMi",
+      "version": "0sK2eUxvkdMi",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.three-to-eight-agents"
+    },
+    {
+      "questionKey": "34lhCRv6t6XY",
+      "version": "34lhCRv6t6XY",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.ninas-file"
+    },
+    {
+      "questionKey": "BbLEfc0rl7J/",
+      "version": "BbLEfc0rl7J/",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.twenty-tickets-a-week"
+    },
+    {
+      "questionKey": "oVwcBYgDJ9Uc",
+      "version": "oVwcBYgDJ9Uc",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.three-seniors-forty-runs"
+    },
+    {
+      "questionKey": "O4JnoTWXTYHo",
+      "version": "O4JnoTWXTYHo",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.corrections-at-night"
+    },
+    {
+      "questionKey": "nfXSWZt9LoTm",
+      "version": "nfXSWZt9LoTm",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.feature-every-quarter"
+    },
+    {
+      "questionKey": "F15hxID2Z7zc",
+      "version": "F15hxID2Z7zc",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.two-projects-one-slot"
+    },
+    {
+      "questionKey": "Mli2qeFb8Mj8",
+      "version": "Mli2qeFb8Mj8",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.fourteen-specialists"
+    },
+    {
+      "questionKey": "SFQKBc3yxxv1",
+      "version": "SFQKBc3yxxv1",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.used-car-prices"
+    },
+    {
+      "questionKey": "edNKdxBjYucK",
+      "version": "edNKdxBjYucK",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.seventy-to-thirty-five-percent"
+    },
+    {
+      "questionKey": "H7m8jHWjbknv",
+      "version": "H7m8jHWjbknv",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.forty-two-day-jobs"
+    },
+    {
+      "questionKey": "0+lLgsUhGj7q",
+      "version": "0+lLgsUhGj7q",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.fourteen-parts-later"
+    },
+    {
+      "questionKey": "Jd9V61ktHBYX",
+      "version": "Jd9V61ktHBYX",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.nightly-training-examples"
+    },
+    {
+      "questionKey": "Gnvkg5FHHOfi",
+      "version": "Gnvkg5FHHOfi",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.dropped-hidden-tests"
+    },
+    {
+      "questionKey": "K89s7+UQ3sC4",
+      "version": "K89s7+UQ3sC4",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.four-teams-one-leaderboard"
+    },
+    {
+      "questionKey": "n7XYgGetaqqr",
+      "version": "n7XYgGetaqqr",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.seventy-other-cleanups"
+    },
+    {
+      "questionKey": "/vGC1mxDgHqF",
+      "version": "/vGC1mxDgHqF",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.blamed-approvers"
+    },
+    {
+      "questionKey": "KjlbU7CTKOdn",
+      "version": "KjlbU7CTKOdn",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.new-tools-monthly"
+    },
+    {
+      "questionKey": "4PuzsXRpfuDM",
+      "version": "4PuzsXRpfuDM",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.quadrupled-bill"
+    },
+    {
+      "questionKey": "BuGO7YVJ4sdJ",
+      "version": "BuGO7YVJ4sdJ",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.one-winner-three-apps"
+    },
+    {
+      "questionKey": "+xc9n0QSval6",
+      "version": "+xc9n0QSval6",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.ten-of-sixty"
+    },
+    {
+      "questionKey": "x+ewz8i9FOTT",
+      "version": "x+ewz8i9FOTT",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.seven-day-snapshots"
+    },
+    {
+      "questionKey": "Q1fcIZvHueyY",
+      "version": "Q1fcIZvHueyY",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.restart-at-step-fifty-five"
+    },
+    {
+      "questionKey": "9/QWEpq0EO0S",
+      "version": "9/QWEpq0EO0S",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.approval-and-watching"
+    },
+    {
+      "questionKey": "pKNyLt2sB3Fj",
+      "version": "pKNyLt2sB3Fj",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.three-vendor-trial"
+    },
+    {
+      "questionKey": "71HqPQjHOBHk",
+      "version": "71HqPQjHOBHk",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.newsletter-helper-payroll"
+    },
+    {
+      "questionKey": "rxVtCrIZ+gEy",
+      "version": "rxVtCrIZ+gEy",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.four-to-sixteen-workers"
+    },
+    {
+      "questionKey": "/03gb327r5eu",
+      "version": "/03gb327r5eu",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.marketplace-four-times-larger"
+    },
+    {
+      "questionKey": "RREN2DEAFnuh",
+      "version": "RREN2DEAFnuh",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.read-run-logs",
+      "scenarioId": "agentic_coding.read-run-logs.ten-files-before-editing"
+    },
+    {
+      "questionKey": "QofmSMsLIqFI",
+      "version": "QofmSMsLIqFI",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.environment-and-task-length",
+      "scenarioId": "agentic_coding.environment-and-task-length.hourly-or-daily-checks"
+    },
+    {
+      "questionKey": "XRj80XwnXWjH",
+      "version": "XRj80XwnXWjH",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.year-of-kept-instructions"
+    },
+    {
+      "questionKey": "u8oa46QEVaj/",
+      "version": "u8oa46QEVaj/",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.four-planned-changes"
+    },
+    {
+      "questionKey": "15+1OzMT6HGy",
+      "version": "15+1OzMT6HGy",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.compare-agents-in-live-repeats",
+      "scenarioId": "agentic_coding.compare-agents-in-live-repeats.three-partial-tests"
+    },
+    {
+      "questionKey": "PRJcAit8wCzH",
+      "version": "PRJcAit8wCzH",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.monthly-audit"
+    },
+    {
+      "questionKey": "JvbsXeCqUPDl",
+      "version": "JvbsXeCqUPDl",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.test-with-tools-and-risk",
+      "scenarioId": "agentic_coding.test-with-tools-and-risk.hundred-times-more-tasks"
+    },
+    {
+      "questionKey": "13hhciU3RetD",
+      "version": "13hhciU3RetD",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.quarterly-block-report"
+    },
+    {
+      "questionKey": "DTo4WCzp2irD",
+      "version": "DTo4WCzp2irD",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.cheaper-setup-model"
+    },
+    {
+      "questionKey": "iPaovhlZOCKU",
+      "version": "iPaovhlZOCKU",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.expect-harm-in-ordinary-work",
+      "scenarioId": "agentic_coding.expect-harm-in-ordinary-work.two-tools-one-model"
+    },
+    {
+      "questionKey": "14x5E+MuQsuA",
+      "version": "14x5E+MuQsuA",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.falling-average"
+    },
+    {
+      "questionKey": "8wCq8Py7/mFc",
+      "version": "8wCq8Py7/mFc",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.forty-session-standard"
+    },
+    {
+      "questionKey": "jrrWMqReT8lV",
+      "version": "jrrWMqReT8lV",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.stay-in-the-loop",
+      "scenarioId": "agentic_coding.stay-in-the-loop.five-of-forty-reports"
+    },
+    {
+      "questionKey": "7Bx+dQIyH2rl",
+      "version": "7Bx+dQIyH2rl",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.letters-and-payments"
+    },
+    {
+      "questionKey": "l2fdVidCD47Z",
+      "version": "l2fdVidCD47Z",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.third-tool-off-the-list"
+    },
+    {
+      "questionKey": "uKaPvfM9Rf3z",
+      "version": "uKaPvfM9Rf3z",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.keep-parallel-work-from-colliding",
+      "scenarioId": "agentic_coding.keep-parallel-work-from-colliding.january-map-in-june"
+    },
+    {
+      "questionKey": "3PDlNKUEtWdn",
+      "version": "3PDlNKUEtWdn",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.design-roles-and-rights",
+      "scenarioId": "agentic_coding.design-roles-and-rights.future-birth-dates"
+    },
+    {
+      "questionKey": "OvHyJ44blhqx",
+      "version": "OvHyJ44blhqx",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.approved-servers-update-themselves"
+    },
+    {
+      "questionKey": "ueQFdRQEMpqG",
+      "version": "ueQFdRQEMpqG",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.scores-rise-returns-dont"
+    },
+    {
+      "questionKey": "QrcwwnRjB8Zy",
+      "version": "QrcwwnRjB8Zy",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.simplest-loop-that-works",
+      "scenarioId": "agentic_coding.simplest-loop-that-works.budget-for-better-fixes"
+    },
+    {
+      "questionKey": "Equ/MZS7RWk0",
+      "version": "Equ/MZS7RWk0",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.build-breakers-only"
+    },
+    {
+      "questionKey": "wbiaNAasCUab",
+      "version": "wbiaNAasCUab",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.manage-what-a-run-keeps",
+      "scenarioId": "agentic_coding.manage-what-a-run-keeps.nine-thousand-sessions"
+    },
+    {
+      "questionKey": "XEArFVlIS2NU",
+      "version": "XEArFVlIS2NU",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.add-skills-without-breaking-work",
+      "scenarioId": "agentic_coding.add-skills-without-breaking-work.mostly-priya"
+    },
+    {
+      "questionKey": "KGohLGae/344",
+      "version": "KGohLGae/344",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.standard-layout-goal"
+    },
+    {
+      "questionKey": "+9paXypTv5kQ",
+      "version": "+9paXypTv5kQ",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.punished-reasoning"
+    },
+    {
+      "questionKey": "/gSMkaqyacp1",
+      "version": "/gSMkaqyacp1",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.catch-breakage-at-each-step",
+      "scenarioId": "agentic_coding.catch-breakage-at-each-step.six-more-sources"
+    },
+    {
+      "questionKey": "VQB+xJ1wny2v",
+      "version": "VQB+xJ1wny2v",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.ask-what-the-score-tested",
+      "scenarioId": "agentic_coding.ask-what-the-score-tested.monthly-ticket-import"
+    },
+    {
+      "questionKey": "bWOrGia+sFzg",
+      "version": "bWOrGia+sFzg",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.know-what-approval-covers",
+      "scenarioId": "agentic_coding.know-what-approval-covers.two-year-old-score"
+    },
+    {
+      "questionKey": "1hNH235S4pCq",
+      "version": "1hNH235S4pCq",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.guard-every-route",
+      "scenarioId": "agentic_coding.guard-every-route.vendor-miss-rate"
+    },
+    {
+      "questionKey": "amm2vn09UrT6",
+      "version": "amm2vn09UrT6",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.new-build-tool"
+    },
+    {
+      "questionKey": "wkpriuZRwaaL",
+      "version": "wkpriuZRwaaL",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.question-plans-and-tests",
+      "scenarioId": "agentic_coding.question-plans-and-tests.ninety-five-approvals"
+    },
+    {
+      "questionKey": "XKGPNavVo9WC",
+      "version": "XKGPNavVo9WC",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.ten-in-one-folder"
+    },
+    {
+      "questionKey": "hNbQg+V3es6X",
+      "version": "hNbQg+V3es6X",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.recheck-earlier-behavior",
+      "scenarioId": "agentic_coding.recheck-earlier-behavior.feature-lost-by-september"
+    },
+    {
+      "questionKey": "VOPro+YGPkeN",
+      "version": "VOPro+YGPkeN",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.always-use-a-team"
+    },
+    {
+      "questionKey": "py9bFY8YyNMO",
+      "version": "py9bFY8YyNMO",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.january-to-june-trimming"
+    },
+    {
+      "questionKey": "pmQ274afHcs1",
+      "version": "pmQ274afHcs1",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.three-days-in-shared-notes"
+    },
+    {
+      "questionKey": "AQHcFGOJzAyQ",
+      "version": "AQHcFGOJzAyQ",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.spend-and-stop",
+      "scenarioId": "agentic_coding.spend-and-stop.suite-grows-to-nine-minutes"
+    },
+    {
+      "questionKey": "GFKC0eqyH++8",
+      "version": "GFKC0eqyH++8",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-tools-and-results",
+      "scenarioId": "agentic_coding.check-tools-and-results.read-only-label-skips-approval"
+    },
+    {
+      "questionKey": "lRHezO1KWang",
+      "version": "lRHezO1KWang",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.keep-the-check-out-of-reach",
+      "scenarioId": "agentic_coding.keep-the-check-out-of-reach.green-every-morning"
+    },
+    {
+      "questionKey": "CXMtICy88Jto",
+      "version": "CXMtICy88Jto",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.claims-rule-reverted"
+    },
+    {
+      "questionKey": "w4v4jOQTnRUS",
+      "version": "w4v4jOQTnRUS",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-against-the-request",
+      "scenarioId": "agentic_coding.check-against-the-request.year-of-tuning"
+    },
+    {
+      "questionKey": "91Hzs+mv/qrQ",
+      "version": "91Hzs+mv/qrQ",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.gift-card-refunds"
+    },
+    {
+      "questionKey": "iIG1IQyXvkpu",
+      "version": "iIG1IQyXvkpu",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.enforce-outside-the-model",
+      "scenarioId": "agentic_coding.enforce-outside-the-model.stop-stays-with-program"
+    },
+    {
+      "questionKey": "MHeBYVnPYK5b",
+      "version": "MHeBYVnPYK5b",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.weigh-protection-against-work",
+      "scenarioId": "agentic_coding.weigh-protection-against-work.nine-of-ten-forecast"
+    },
+    {
+      "questionKey": "n1W5G0S00zEH",
+      "version": "n1W5G0S00zEH",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.rules-that-earn-their-place",
+      "scenarioId": "agentic_coding.rules-that-earn-their-place.queue-for-the-board"
+    },
+    {
+      "questionKey": "+Usbyc300NjD",
+      "version": "+Usbyc300NjD",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.get-skills-found-and-followed",
+      "scenarioId": "agentic_coding.get-skills-found-and-followed.nine-hundred-passed"
+    },
+    {
+      "questionKey": "hcges3EzR1JS",
+      "version": "hcges3EzR1JS",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.check-rules-while-the-agent-works",
+      "scenarioId": "agentic_coding.check-rules-while-the-agent-works.dollars-to-euros"
+    },
+    {
+      "questionKey": "hLtgZqI9qLV5",
+      "version": "hLtgZqI9qLV5",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.measure-the-human-side",
+      "scenarioId": "agentic_coding.measure-the-human-side.app-nobody-can-read"
+    },
+    {
+      "questionKey": "/VHBArjyUFKf",
+      "version": "/VHBArjyUFKf",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.recover-the-real-state",
+      "scenarioId": "agentic_coding.recover-the-real-state.thirty-restored-runs"
+    },
+    {
+      "questionKey": "CbS1XFchvVOE",
+      "version": "CbS1XFchvVOE",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.step-in-at-the-right-time",
+      "scenarioId": "agentic_coding.step-in-at-the-right-time.five-to-thirty-restarts"
+    },
+    {
+      "questionKey": "sMoCJdDamI5C",
+      "version": "sMoCJdDamI5C",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.use-the-facts-and-the-expert",
+      "scenarioId": "agentic_coding.use-the-facts-and-the-expert.loan-parts-pass"
+    },
+    {
+      "questionKey": "o9t8rCH/P744",
+      "version": "o9t8rCH/P744",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.count-the-coordination-cost",
+      "scenarioId": "agentic_coding.count-the-coordination-cost.cut-off-at-night"
+    },
+    {
+      "questionKey": "bKpcblnGE2x/",
+      "version": "bKpcblnGE2x/",
+      "file": "staff.ts",
+      "objectiveId": "agentic_coding.justify-extra-agents",
+      "scenarioId": "agentic_coding.justify-extra-agents.six-agents-same-claims"
+    }
+  ]
+}

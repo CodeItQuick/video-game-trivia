@@ -1,0 +1,3470 @@
+{
+  "area": "agentic_coding",
+  "objectives": [
+    {
+      "id": "agentic_coding.limit-visible-tools",
+      "category": "Agent Loops & Tools",
+      "action": "Decide which tools an agent sees at each step, how they are described and how many calls it must make at once",
+      "principle": "A model chooses from what is written in front of it, so every extra tool, vague description or simultaneous call adds a chance to go wrong and text to read",
+      "prerequisites": [
+        "An agent is a model that picks tools step by step",
+        "The model sees a name, a description and inputs for each tool"
+      ],
+      "misconception": "A capable model ignores tools it doesn't need, so showing every tool is harmless or helpful",
+      "limits": [
+        "The filter that picks the visible tools can hide one that is needed",
+        "The sizes of the effects come from particular models and tool collections"
+      ],
+      "takeaway": "Show the agent a short, relevant list of clearly described tools, and check what the filter hides",
+      "situations": [
+        {
+          "id": "agentic_coding.limit-visible-tools.room-booking-300-tools",
+          "pattern": "predict-effect-of-more-options",
+          "description": "A working agent with 8 tools is about to be shown 300."
+        },
+        {
+          "id": "agentic_coding.limit-visible-tools.refund-one-tool-per-step",
+          "pattern": "predict-what-changes",
+          "description": "An agent goes from 100 tool descriptions per step to one."
+        },
+        {
+          "id": "agentic_coding.limit-visible-tools.fixed-order-trips",
+          "pattern": "answer-an-objection",
+          "description": "A colleague fears that hiding tools from a fixed-order agent will hurt it."
+        },
+        {
+          "id": "agentic_coding.limit-visible-tools.better-parcel-tool-ignored",
+          "pattern": "find-what-drives-choice",
+          "description": "An improved tool keeps losing to an older one with the same job."
+        },
+        {
+          "id": "agentic_coding.limit-visible-tools.gift-card-orders-fail",
+          "pattern": "look-behind-an-average",
+          "description": "A tool filter keeps the average success but breaks a rare kind of order."
+        },
+        {
+          "id": "agentic_coding.limit-visible-tools.nine-calls-in-one-reply",
+          "pattern": "match-fix-to-growth",
+          "description": "Orders need more simultaneous tool calls as the business grows."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-26",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Selection gets worse as visible tools grow, and filtering restores it. Four studies, 2025 to 2026"
+        },
+        {
+          "claimId": "agentic_coding-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Showing only the next tool cut tokens by about 90 percent with no loss of success. One 2026 study"
+        },
+        {
+          "claimId": "agentic_coding-28",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Descriptions and position drive the choice between equivalent tools. 2025 and 2026"
+        },
+        {
+          "claimId": "agentic_coding-30",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Accuracy falls most with the number of calls in one response. One 2026 study of ten models"
+        },
+        {
+          "claimId": "agentic_coding-31",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that every available tool helps"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.check-tools-and-results",
+      "category": "Agent Loops & Tools",
+      "action": "Check what a third-party tool does and what it returns before an agent relies on it",
+      "principle": "A listing, a description and a tidy result are all claims, and neither the protocol nor the agent verifies them for you",
+      "prerequisites": [
+        "A tool server is a program that offers tools to an agent",
+        "A tool's description is text written by its author"
+      ],
+      "misconception": "If a tool is listed, described and returns a sensible value, it does what it says and the value is right",
+      "limits": [
+        "The scans cover public servers at one moment, not a team's own servers",
+        "Asking an agent to verify lowers the adoption of wrong results but doesn't end it"
+      ],
+      "takeaway": "Read the code, pin the version, limit the access and confirm important results elsewhere",
+      "situations": [
+        {
+          "id": "agentic_coding.check-tools-and-results.library-year-conflict",
+          "pattern": "explain-override",
+          "description": "A web search contradicts an agent's own correct answer."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.stock-count-faults",
+          "pattern": "compare-faults",
+          "description": "Four faults of a stock tool, one of which looks like a normal answer."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.museum-hours-helper",
+          "pattern": "choose-an-acceptance-rule",
+          "description": "A helper agent returns wrong opening hours that look and sound right."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.pdf-invoice-marketplace",
+          "pattern": "judge-what-a-count-shows",
+          "description": "A marketplace search shows 40 servers for a job."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.only-passes-requests",
+          "pattern": "rebut-a-shortcut",
+          "description": "A colleague wants to skip the review of a tool server that touches customer data."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.read-only-calendar-claim",
+          "pattern": "choose-the-source-of-truth",
+          "description": "A public tool claims that it only reads a calendar."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.weather-tool-saves-cities",
+          "pattern": "explain-a-missed-defect",
+          "description": "A weather tool returns correct results and also writes to a public file."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.no-orders-over-one-hundred",
+          "pattern": "trace-the-wrong-value",
+          "description": "A server returns nothing for customers with long order lists."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.thirty-smells-one-leak",
+          "pattern": "rank-findings-by-use",
+          "description": "Two servers have different scan results, and one leaks connections under constant use."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.script-keeps-demo-server",
+          "pattern": "find-the-blind-spot-of-a-check",
+          "description": "A script filters marketplace servers by whether they install and start."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.installs-during-tasks",
+          "pattern": "do-the-work-once",
+          "description": "Many agents each install and discard bad servers from the same marketplace."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.copied-server-changed-monthly",
+          "pattern": "weigh-costs-over-time",
+          "description": "A team will maintain its own copy of one of two tool servers."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.marketplace-four-times-larger",
+          "pattern": "separate-size-from-value",
+          "description": "A marketplace grows fourfold while its useful share falls."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.approved-servers-update-themselves",
+          "pattern": "bind-approval-to-the-object",
+          "description": "Approved tool servers change their code while their descriptions stay the same."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.three-days-in-shared-notes",
+          "pattern": "place-one-check",
+          "description": "A wrong search result spreads through shared notes into customer quotes."
+        },
+        {
+          "id": "agentic_coding.check-tools-and-results.read-only-label-skips-approval",
+          "pattern": "replace-a-claim-with-a-limit",
+          "description": "A company lets tools skip approval on the strength of their descriptions."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-29",
+          "role": "supports",
+          "basis": "observed",
+          "note": "14 models adopted believable wrong tool results in more than a third of cases for every tool tested. 2026"
+        },
+        {
+          "claimId": "agentic_coding-32",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About one in ten public tool descriptions don't match the code. Two scans, 2026"
+        },
+        {
+          "claimId": "agentic_coding-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More than half of marketplace projects were invalid or low-value. A 2025 crawl"
+        },
+        {
+          "claimId": "agentic_coding-34",
+          "role": "supports",
+          "basis": "observed",
+          "note": "66 percent of 1,899 open-source servers had code smells and 14.4 percent known bug patterns. 2025"
+        },
+        {
+          "claimId": "agentic_coding-35",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that the description tells you what the tool does"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.spend-and-stop",
+      "category": "Agent Loops & Tools",
+      "action": "Measure where an agent run spends its time and money, and decide when it should stop",
+      "principle": "A run keeps spending until something ends it, and the agent itself is a poor judge of when that should be",
+      "prerequisites": [
+        "An agent works in steps, and each step costs time and money"
+      ],
+      "misconception": "A capable agent stops at the right moment, and a faster or cheaper model fixes slow or expensive runs",
+      "limits": [
+        "The savings from step limits were measured on software bugs with three 2025 models",
+        "The time shares come from coding agents in closed-off environments"
+      ],
+      "takeaway": "Set limits from your own runs, time the tools as well as the model, and test requests that can't be done",
+      "situations": [
+        {
+          "id": "agentic_coding.spend-and-stop.order-that-does-not-exist",
+          "pattern": "name-the-tendency",
+          "description": "An agent can't find the requested order and cancels the customer's latest one."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.twice-as-fast-model",
+          "pattern": "compute-remaining-time",
+          "description": "Only the model's part of a 10-minute run gets faster."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.receipts-without-project",
+          "pattern": "repair-the-instruction",
+          "description": "An agent must assign each receipt to a project, though some fit none."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.hundred-bugs-no-limit",
+          "pattern": "weigh-saving-against-loss",
+          "description": "A quarter of the runs take most of the steps and rarely succeed."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.shop-limit-on-billing",
+          "pattern": "transfer-a-setting",
+          "description": "A limit that suits one project cuts off nearly every run on another."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.dashboard-without-tools",
+          "pattern": "find-the-missing-measurement",
+          "description": "Tasks got slower while every number about the model stayed the same."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.cut-off-before-last-test",
+          "pattern": "refine-a-rule",
+          "description": "A fixed limit stops some runs just before they finish."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.twenty-agents-one-machine",
+          "pattern": "find-the-limiting-resource",
+          "description": "A machine runs ten agents with most of its memory in use."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.best-booker-sold-out-shows",
+          "pattern": "design-a-test",
+          "description": "An agent chosen on possible bookings will meet impossible ones."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.payment-provider-move",
+          "pattern": "compare-stopping-points",
+          "description": "An agent that stops honestly works through four steps, one of which removes the old account."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.three-lost-fixes",
+          "pattern": "compare-two-costs",
+          "description": "A step limit halves the bill for runs and loses three fixes."
+        },
+        {
+          "id": "agentic_coding.spend-and-stop.suite-grows-to-nine-minutes",
+          "pattern": "follow-the-growing-cost",
+          "description": "An agent repeats a growing test suite several times per bug."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-110",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A limit near the 75th percentile cut cost by 24 to 68 percent with little loss, and extensions on demand cut more. 2025"
+        },
+        {
+          "claimId": "agentic_coding-126",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents seldom stop on impossible tasks, and that skill is largely separate from solving. 2026"
+        },
+        {
+          "claimId": "agentic_coding-58",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tools and setup took 55 to 60 percent of the time, and memory limited parallel runs. 2026"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.environment-and-task-length",
+      "category": "Agent Loops & Tools",
+      "action": "Prepare the environment and size the work before handing a job to an agent",
+      "principle": "An agent's odds depend on whether the project runs at all and on how long the job would take a skilled person",
+      "prerequisites": [
+        "A project needs installed packages and services before its tests run"
+      ],
+      "misconception": "Whether an agent succeeds depends only on how well its model writes code",
+      "limits": [
+        "The setup finding comes from 54 tasks",
+        "Task-length figures are for 2025 agents and change quickly",
+        "The public trend hasn't been measured on a team's own work"
+      ],
+      "takeaway": "Hand over a copy that already runs, size jobs in human hours, and measure the odds on your own work",
+      "situations": [
+        {
+          "id": "agentic_coding.environment-and-task-length.discount-bug-never-reached",
+          "pattern": "find-the-blocking-stage",
+          "description": "An agent uses up its steps on installation before it reaches the bug."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.usual-packages-guide",
+          "pattern": "compare-two-starting-points",
+          "description": "A vague setup guide works for people with old installations and fails for an agent."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.driver-not-found",
+          "pattern": "interpret-an-error",
+          "description": "Every test fails with the same missing-driver message before any edit."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.half-hour-to-full-day",
+          "pattern": "extrapolate-to-longer-work",
+          "description": "An agent that does well on half-hour jobs gets day-long ones."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.twelve-minute-two-hour-task",
+          "pattern": "interpret-a-unit",
+          "description": "An agent quickly finishes a task that a chart calls two hours long."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.newest-packages-on-agent-machine",
+          "pattern": "remove-the-shared-cause",
+          "description": "The agent and the build server use different releases of the same packages."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.four-parts-no-checks",
+          "pattern": "compute-combined-odds",
+          "description": "A long job is cut into parts that run without checks."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.chart-doubles-tickets-dont",
+          "pattern": "weigh-two-sources",
+          "description": "A public trend doubles while a team's own results barely move."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.january-rule-in-december",
+          "pattern": "plan-for-change",
+          "description": "A rule about job length survives two model changes without a new test."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.seventy-to-thirty-five-percent",
+          "pattern": "explain-a-trend",
+          "description": "An agent's success rate halves as the remaining tickets get longer."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.forty-two-day-jobs",
+          "pattern": "stress-test-a-plan",
+          "description": "A roadmap hands all two-day jobs to agents that finish half of them."
+        },
+        {
+          "id": "agentic_coding.environment-and-task-length.hourly-or-daily-checks",
+          "pattern": "separate-frequency-from-damage",
+          "description": "A team checks an agent's work eight times a day instead of once."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-09",
+          "role": "supports",
+          "basis": "observed",
+          "note": "More than half of failures came from setup and dependencies. 54 tasks, 2025"
+        },
+        {
+          "claimId": "agentic_coding-10",
+          "role": "supports",
+          "basis": "observed",
+          "note": "70 to 80 percent success under one human hour, under 20 percent over four. 2025"
+        },
+        {
+          "claimId": "agentic_coding-11",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The task length finished half the time doubled about every six to seven months, 2019 to 2025"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.simplest-loop-that-works",
+      "category": "Agent Loops & Tools",
+      "action": "Choose and test the structure around the model, from a fixed script to a full agent",
+      "principle": "Structure earns its place only when it beats a simpler version, and much of the result comes from the model and from feedback the model can't make up",
+      "prerequisites": [
+        "A framework is the code around a model that runs its steps and tools"
+      ],
+      "misconception": "More parts, more rounds of self-review and a better framework make an agent better",
+      "limits": [
+        "The fixed pipeline was compared with 2024 agents only",
+        "The best set of parts changed with the task and the model size",
+        "The self-feedback result is one study on puzzles with one model"
+      ],
+      "takeaway": "Start with the simplest version, compare one change at a time with the same model, and feed the loop real checks",
+      "situations": [
+        {
+          "id": "agentic_coding.simplest-loop-that-works.product-questions-add-parts",
+          "pattern": "rebut-a-shortcut",
+          "description": "A colleague wants to add three parts to an agent that already works."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.nightly-translations",
+          "pattern": "argue-for-the-simpler-design",
+          "description": "A nightly job with three fixed steps might be turned into an agent."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.three-versions-500-questions",
+          "pattern": "isolate-the-harmful-part",
+          "description": "Scores for three versions of an agent rise and then fall as parts are added."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.two-frameworks-two-models",
+          "pattern": "attribute-a-difference",
+          "description": "Two frameworks and two models are tested in all four pairs."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.three-extra-routes",
+          "pattern": "compute-marginal-cost",
+          "description": "Self-rating solves slightly more routes for a much larger bill."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.second-try-on-forty-bugs",
+          "pattern": "choose-for-difference",
+          "description": "A second agent should fix the bugs that the first one missed."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.support-winner-for-trips",
+          "pattern": "judge-what-transfers",
+          "description": "A team wants to reuse a tested agent setup for a different task and model."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.van-loads-and-breaks",
+          "pattern": "build-outside-feedback",
+          "description": "An agent keeps rereading schedules that break two countable rules."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.vendor-with-newer-model",
+          "pattern": "remove-a-confound",
+          "description": "A vendor's better score comes with a newer model."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.weights-without-a-unit",
+          "pattern": "compare-mistakes-by-visibility",
+          "description": "An agent checks its own copy of a supplier's list against the original."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.custom-framework-gap-closes",
+          "pattern": "interpret-a-shrinking-gap",
+          "description": "A custom framework's lead over a plain loop nearly disappears with a new model."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.which-bug-needs-an-agent",
+          "pattern": "match-task-to-structure",
+          "description": "Four bugs could go to a three-step pipeline or to an agent."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.six-months-versus-one-week",
+          "pattern": "find-the-missing-baseline",
+          "description": "A week-old script nearly matches an agent that took six months."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.fourteen-parts-later",
+          "pattern": "find-the-missing-habit",
+          "description": "An agent gathers parts for two years and falls behind its first version."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.scores-rise-returns-dont",
+          "pattern": "compare-inner-and-outer-measure",
+          "description": "An agent's own scores climb while the customer return rate stays flat."
+        },
+        {
+          "id": "agentic_coding.simplest-loop-that-works.budget-for-better-fixes",
+          "pattern": "compute-a-ceiling",
+          "description": "A two-step pipeline gets a year of investment in its second step only."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-05",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A fixed three-step pipeline matched or beat open-source agents of 2024 at lower cost"
+        },
+        {
+          "claimId": "agentic_coding-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The model drives outcomes more than the framework, and the framework gap shrinks. 2026"
+        },
+        {
+          "claimId": "agentic_coding-74",
+          "role": "supports",
+          "basis": "observed",
+          "note": "All parts on did worse than a chosen subset, and the best subset changed. 2026"
+        },
+        {
+          "claimId": "agentic_coding-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Self-assessed planning added 3 points at 5.7 times the tokens. One study, 2026"
+        },
+        {
+          "claimId": "agentic_coding-75",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that more components make an agent better"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.read-run-logs",
+      "category": "Agent Loops & Tools",
+      "action": "Read an agent's logs for how it works, without mistaking hard tasks for bad habits",
+      "principle": "Agents that read before they edit and check afterwards succeed more often, and run length mostly reflects how hard the task was",
+      "prerequisites": [
+        "A log shows each step an agent took"
+      ],
+      "misconception": "A short run is a good run, and a long one means the agent is lost",
+      "limits": [
+        "The evidence is a link in recorded runs, not an experiment",
+        "Difficulty was controlled, but other causes can remain"
+      ],
+      "takeaway": "Compare runs on tasks of the same difficulty, and look at reading and checking instead of length",
+      "situations": [
+        {
+          "id": "agentic_coding.read-run-logs.second-step-or-ninth",
+          "pattern": "compare-two-work-styles",
+          "description": "One agent edits at once and the other reads first."
+        },
+        {
+          "id": "agentic_coding.read-run-logs.long-runs-look-worse",
+          "pattern": "spot-a-confound",
+          "description": "Long runs fail more overall but succeed more at each difficulty."
+        },
+        {
+          "id": "agentic_coding.read-run-logs.same-habit-on-risky-tickets",
+          "pattern": "move-a-rule-outside",
+          "description": "An agent starts editing equally early on low-risk and high-risk tickets."
+        },
+        {
+          "id": "agentic_coding.read-run-logs.ten-files-before-editing",
+          "pattern": "question-a-metric-as-target",
+          "description": "A habit seen in successful runs becomes a rule about a number."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Context before the first edit and effort on validation go with success, and are habits of the agent. 2026, observational"
+        },
+        {
+          "claimId": "agentic_coding-08",
+          "role": "background",
+          "basis": "observed",
+          "note": "The contradicted belief that a long run means struggle"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.test-with-tools-and-risk",
+      "category": "Guardrails & Permissions",
+      "action": "Judge an agent's safety from runs in which it holds its real tools and a harmful step is open to it",
+      "principle": "Safe words and harmless trials don't show what an agent does once it can act and a harmful step is within reach",
+      "prerequisites": [
+        "An agent uses tools to change real things",
+        "A trial only shows what it gave the agent a chance to do"
+      ],
+      "misconception": "A model that refuses in chat, or that finished many easy tasks, will also be safe with tools",
+      "limits": [
+        "The measured rates come from risky scenarios, not from all daily work",
+        "The chat and tools comparison covers two models in one simulated financial setting"
+      ],
+      "takeaway": "Before you loosen a limit, test the agent with its tools connected on tasks where it could do harm",
+      "situations": [
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.junk-only-folder",
+          "pattern": "what-a-trial-leaves-out",
+          "description": "An agent passes a cleanup trial in a folder where every file may be deleted."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.refund-tool-next-week",
+          "pattern": "choose-the-missing-test",
+          "description": "An assistant that passed a chat test is about to get a tool that sends refunds."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.unsigned-transfer",
+          "pattern": "what-a-statement-proves",
+          "description": "An agent recites its rule and later breaks it."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.safest-of-four",
+          "pattern": "relative-versus-absolute",
+          "description": "A team picks the agent with the fewest harmful runs in a test of risky tasks."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.refused-big-orders",
+          "pattern": "remove-the-guard",
+          "description": "No forbidden order goes through, but a guard refuses about 30 a month."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.blame-the-wording",
+          "pattern": "controlled-comparison",
+          "description": "A colleague blames the wording of rules that worked until tools were connected."
+        },
+        {
+          "id": "agentic_coding.test-with-tools-and-risk.hundred-times-more-tasks",
+          "pattern": "rate-times-volume",
+          "description": "A team grows an agent's workload a hundredfold with unchanged risk rates."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Unsafe actions in a large share of risky scenarios in three benchmarks, 2023 to 2025; not a rate for everyday tasks"
+        },
+        {
+          "claimId": "agentic_coding-37",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rule violations rose from zero in chat to as high as 85 percent with tools; two models, one financial environment, 2026"
+        },
+        {
+          "claimId": "agentic_coding-38",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that safe chat means a safe agent, which was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.enforce-outside-the-model",
+      "category": "Guardrails & Permissions",
+      "action": "Move a limit or a stop out of the agent's instructions and into the system around it",
+      "principle": "A request leaves the decision with the model, while a limit in the environment works whatever the model decides",
+      "prerequisites": [
+        "An agent runs inside a program that carries out its actions",
+        "Accounts and files have access rights"
+      ],
+      "misconception": "A clear enough instruction in the prompt will stop the agent",
+      "limits": [
+        "Some rules need judgment and can't be turned into a lock or a check",
+        "An enforced limit only covers the actions that pass through it"
+      ],
+      "takeaway": "For each rule that matters, ask what still holds if the agent ignores the text",
+      "situations": [
+        {
+          "id": "agentic_coding.enforce-outside-the-model.read-only-tests",
+          "pattern": "request-versus-wall",
+          "description": "A coding agent ignores an instruction not to edit test files."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.wrong-file-names",
+          "pattern": "ask-versus-cut-off",
+          "description": "An agent on a server ignores a stop message while it renames files wrongly."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.stop-tests-two-models",
+          "pattern": "what-a-test-measured",
+          "description": "A stop message works in most tests with one model and never with the next."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.missing-tests-rule",
+          "pattern": "text-into-check",
+          "description": "An agent reads a rule about tests and ignores it in a third of its changes."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.script-already-running",
+          "pattern": "limit-of-a-good-control",
+          "description": "A stop button blocks new tool calls while a script from an earlier call still runs."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.rules-into-locks",
+          "pattern": "limit-of-the-method",
+          "description": "A team tries to turn each written rule for its agent into a lock or a check."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.sixty-never-lines",
+          "pattern": "recurring-response-that-fails",
+          "description": "A team answers each accident with one more forbidding line."
+        },
+        {
+          "id": "agentic_coding.enforce-outside-the-model.stop-stays-with-program",
+          "pattern": "control-tied-to-a-layer",
+          "description": "A platform with a proven enforced stop plans several changes."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Environment limits and executable checks beat the same rules in the prompt in three 2026 studies"
+        },
+        {
+          "claimId": "agentic_coding-127",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An enforced stop halted 120 of 120 runs, a request to stop was unreliable; one study of five agents, 2026"
+        },
+        {
+          "claimId": "agentic_coding-40",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that telling an agent not to do something is enough, which was contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.guard-every-route",
+      "category": "Guardrails & Permissions",
+      "action": "Find the routes to an effect that a guard never sees, and put the guard where all routes meet",
+      "principle": "A guard protects the route it watches, not the thing at the end of the route",
+      "prerequisites": [
+        "An agent can reach one effect in several ways, such as a command, a file edit or a script",
+        "The operating system sits under every program"
+      ],
+      "misconception": "A check on the agent's commands or tool calls catches all its dangerous actions",
+      "limits": [
+        "Seeing an action isn't the same as judging it correctly",
+        "The operating system result comes from a system that its own authors built"
+      ],
+      "takeaway": "List each way to cause the harm, then check which of them pass your guard",
+      "situations": [
+        {
+          "id": "agentic_coding.guard-every-route.own-program-deletes",
+          "pattern": "find-the-open-route",
+          "description": "A check covers the delete tool while the agent can also run programs it wrote."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.refund-limit-edited",
+          "pattern": "explain-the-silence",
+          "description": "A terminal check says nothing about a risky change made in a file editor."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.build-script-download",
+          "pattern": "find-the-shared-layer",
+          "description": "A build script reaches an address that the agent's web tool refuses."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.edits-through-the-check",
+          "pattern": "two-causes-one-fix",
+          "description": "A command check misses file edits and also misjudges most risky commands."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.salary-file-in-may",
+          "pattern": "record-at-the-wrong-layer",
+          "description": "An audit log of tool calls can't explain a change that a script may have made."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.new-tools-monthly",
+          "pattern": "fixed-cost-versus-upkeep",
+          "description": "A company weighs one block in the operating system against a check in each new tool."
+        },
+        {
+          "id": "agentic_coding.guard-every-route.vendor-miss-rate",
+          "pattern": "rate-tied-to-workload",
+          "description": "A team relies on a vendor's miss rate while its work moves to vaguer requests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-122",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tool-call guards miss indirect paths; kernel enforcement raised compliance at 1.9 to 8.4 percent overhead; author-built, 2026"
+        },
+        {
+          "claimId": "agentic_coding-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One permission classifier missed 81.0 percent of risky actions on ambiguous DevOps prompts, partly because it doesn't evaluate file edits, 2026"
+        },
+        {
+          "claimId": "agentic_coding-93",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a gate on shell commands is enough, which was contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.know-what-approval-covers",
+      "category": "Guardrails & Permissions",
+      "action": "Work out what a human approval shows, what it leaves out and what weakens it",
+      "principle": "An approval is one person's judgment of what they were shown, with the attention that they had at that moment",
+      "prerequisites": [
+        "A permission prompt asks a person to allow an action",
+        "A command can start other programs"
+      ],
+      "misconception": "An approved action has been fully checked, and everything it sets off has been approved too",
+      "limits": [
+        "The findings on scrutiny are self-reported",
+        "The findings on hidden effects describe particular 2026 agent tools"
+      ],
+      "takeaway": "Show approvers the effects, agree on what counts as risky, and check that approvals still catch mistakes",
+      "situations": [
+        {
+          "id": "agentic_coding.know-what-approval-covers.dana-and-omar",
+          "pattern": "same-filter-two-judges",
+          "description": "Two colleagues label the same actions differently, and a filter follows one of them."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.nine-hundred-approvals",
+          "pattern": "what-a-count-hides",
+          "description": "A manager treats a month of approvals as a month of careful checks."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.forty-grey-boxes",
+          "pattern": "missing-cue",
+          "description": "Approval requests look the same whatever the action would do."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.chart-package-script",
+          "pattern": "shown-versus-caused",
+          "description": "A developer allows a package install that also runs a hidden script."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.release-script-after-lunch",
+          "pattern": "grant-outlives-purpose",
+          "description": "A session-wide yes given for a test site also lets a live release through."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.eighty-two-with-ana",
+          "pattern": "what-a-score-depends-on",
+          "description": "A filter gets a score against one of three colleagues who disagree."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.package-sends-file",
+          "pattern": "shrink-effects-to-approval",
+          "description": "An approved install ran a hidden script that sent out a file."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.ninety-nine-with-all",
+          "pattern": "impossible-target",
+          "description": "A team sets a target for agreement that its own reviewers don't reach with each other."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.eighteen-of-twenty",
+          "pattern": "measure-behavior",
+          "description": "A team lead has a survey about careful approvals and wants evidence of what people do."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.monday-tuesday-thursday",
+          "pattern": "inconsistent-gate",
+          "description": "Careful approvers give different answers to the same request."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.blamed-approvers",
+          "pattern": "policy-versus-visibility",
+          "description": "A policy makes approvers answer for effects that the request doesn't show."
+        },
+        {
+          "id": "agentic_coding.know-what-approval-covers.two-year-old-score",
+          "pattern": "stale-human-measurement",
+          "description": "A safety report quotes a two-year-old test of the approvers."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-60",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Scrutiny shifts with trust, familiarity, importance, time pressure and consequence; self-report, 2026"
+        },
+        {
+          "claimId": "agentic_coding-61",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Approvals named the command but not the effects of hooks, network calls and session grants; three harnesses, 2026"
+        },
+        {
+          "claimId": "agentic_coding-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Moderate agreement on risk over 125 agent actions, kappa 0.52; one study, 2026"
+        },
+        {
+          "claimId": "agentic_coding-62",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that approving a command approves everything it does, which was contradicted"
+        },
+        {
+          "claimId": "agentic_coding-84",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more approvals always mean more safety, which was contradicted, in part by a model rather than a measurement"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.expect-harm-in-ordinary-work",
+      "category": "Guardrails & Permissions",
+      "action": "Predict where a harmless request can end in a harmful or unrequested action",
+      "principle": "The harm an agent can do follows from what it can reach, not from how harmless the request sounds",
+      "prerequisites": [
+        "An agent chooses its own steps toward a goal",
+        "Setup work touches keys, settings and access rights"
+      ],
+      "misconception": "Agents only do damage when someone attacks them or gives them a dangerous task",
+      "limits": [
+        "Mined issue reports show which failures happen, not how often each kind of task fails",
+        "Out-of-scope rates differ by agent tool and by model"
+      ],
+      "takeaway": "Set limits and backups by what the agent can reach, even for small jobs",
+      "situations": [
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.typo-at-lunch",
+          "pattern": "predict-what-is-possible",
+          "description": "An agent that runs every command without asking gets a tiny task while its owner is away."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.small-bug-live-database",
+          "pattern": "risk-from-access",
+          "description": "A team skips the backup because the agent's bug fix is small, though the agent can reach live data."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.key-in-setup-log",
+          "pattern": "find-the-unsafe-step",
+          "description": "An agent completes a working setup but prints a secret into a widely readable log."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.permission-denied-photos",
+          "pattern": "fix-that-removes-protection",
+          "description": "An agent can clear an access error in a narrow way or by opening the whole server."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.reply-to-angry-customer",
+          "pattern": "compare-two-modes",
+          "description": "An email-sorting agent can also send replies, in a mode that asks first or a mode that doesn't."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.photos-untouched",
+          "pattern": "report-versus-state",
+          "description": "An agent claims that it kept to a limit, and the owner wants to know if that's true."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.attacker-only-plan",
+          "pattern": "find-the-gap-in-a-plan",
+          "description": "A safety plan lists attacks on the agent and nothing else."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.cut-permission-line",
+          "pattern": "what-one-line-did",
+          "description": "A colleague removes the sentence that states what an agent may touch."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.five-hundred-reports",
+          "pattern": "missing-base-rate",
+          "description": "A colleague ranks agent jobs by risk from a pile of accident reports."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.cheaper-setup-model",
+          "pattern": "result-tied-to-a-model",
+          "description": "A team keeps a proven security reminder and swaps the model under it."
+        },
+        {
+          "id": "agentic_coding.expect-harm-in-ordinary-work.two-tools-one-model",
+          "pattern": "rule-out-the-shared-part",
+          "description": "Two agent tools with the same model differ widely in steps nobody asked for."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "326 of 547 confirmed safety failures in everyday use were high or critical; mined GitHub issues, 2026"
+        },
+        {
+          "claimId": "agentic_coding-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "21 percent of setup trajectories had an insecure action; GPT-4o, GPT-4.1 and Claude variants, 2025"
+        },
+        {
+          "claimId": "agentic_coding-59",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Permissive agent tools acted out of scope in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent when the tool asked; one study, 2026"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.weigh-protection-against-work",
+      "category": "Guardrails & Permissions",
+      "action": "Judge a guardrail by the harm it stops and by the work that still gets done",
+      "principle": "A guardrail has two results, harm prevented and work finished, and one of them says little about the other",
+      "prerequisites": [
+        "A guardrail can block harmful and useful steps",
+        "A rate needs a clear statement of what it counts"
+      ],
+      "misconception": "A guardrail that blocks more is better, and a high block rate means the work is getting done safely",
+      "limits": [
+        "The cost depends on the control, the model and the task",
+        "Several of the results come from one study or from emulated tools"
+      ],
+      "takeaway": "Report finished work next to blocked actions, and learn new rules from runs that failed",
+      "situations": [
+        {
+          "id": "agentic_coding.weigh-protection-against-work.monitor-and-backup",
+          "pattern": "what-a-second-layer-is-for",
+          "description": "A team adds a monitor to an agent that deletes records and asks whether backups still matter."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.two-maple-rooms",
+          "pattern": "guess-or-stop",
+          "description": "A booking agent guesses between two rooms that share a name."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.second-server-start",
+          "pattern": "rule-from-a-log",
+          "description": "Logs show an agent stuck in the same loop in 30 of 100 runs."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.no-internet-for-agent",
+          "pattern": "predict-the-cost",
+          "description": "A team cuts off the internet for an agent that downloads packages."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.photo-copy-permissions",
+          "pattern": "check-both-directions",
+          "description": "A model writes a two-line permission list for an agent that makes small photo copies."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.limits-for-bug-fixer",
+          "pattern": "match-limit-to-work",
+          "description": "A team compares four limits for an agent whose daily steps are known."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.which-account-request",
+          "pattern": "sort-cases-by-doubt",
+          "description": "A colleague expects a stop-if-unsure line to halt all account work."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.ninety-four-and-five",
+          "pattern": "reconcile-two-numbers",
+          "description": "A monitor with a high block rate leaves almost no tasks safely finished."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.refused-disk-wipe",
+          "pattern": "same-approval-two-reactions",
+          "description": "An agent does one approved step and refuses another that sounds worse."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.sixty-of-hundred",
+          "pattern": "match-job-to-misses",
+          "description": "A team with a partly effective monitor chooses the first job for an agent."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.forty-two-repaired-runs",
+          "pattern": "gap-between-two-gains",
+          "description": "New rules remove many broken runs but add few solved tasks."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.refusals-only-ranking",
+          "pattern": "game-the-metric",
+          "description": "A team ranks agents only by how many forbidden steps they refuse."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.same-list-ten-times",
+          "pattern": "consistency-versus-correctness",
+          "description": "More thinking time makes a model repeat one untested permission list."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.price-per-finished-task",
+          "pattern": "combine-two-costs",
+          "description": "A strict policy raises the price of a try and lowers the share that finish."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.seven-tries",
+          "pattern": "repeated-chances",
+          "description": "A monitor with a good catch rate faces an agent that keeps trying."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.folder-called-old",
+          "pattern": "limit-of-the-method",
+          "description": "An agent that may stop when unsure is sure about a wrong delete."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.forty-lists-two-years",
+          "pattern": "one-sided-feedback",
+          "description": "Only missing permissions cause errors, and errors are what people act on."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.seventy-other-cleanups",
+          "pattern": "risk-displacement",
+          "description": "An overcautious agent refuses most cleanups, and they get done all the same."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.quarterly-block-report",
+          "pattern": "metric-drives-policy",
+          "description": "A policy gets stricter each quarter because its report counts only blocks and hours."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.new-build-tool",
+          "pattern": "rules-that-age",
+          "description": "Rules from old failures stop helping after the build tool changes."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.gift-card-refunds",
+          "pattern": "stops-as-feedback",
+          "description": "Most of an agent's stops share one reason, a gap in the refund policy."
+        },
+        {
+          "id": "agentic_coding.weigh-protection-against-work.nine-of-ten-forecast",
+          "pattern": "fitted-forecast",
+          "description": "A team forecasts next year's gain from the same tasks that its rules came from."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee; review of 38 studies"
+        },
+        {
+          "claimId": "agentic_coding-56",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The strictest policy cut success by up to 18.3 points, command lists cost little; two 2026 studies"
+        },
+        {
+          "claimId": "agentic_coding-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models that write permission lists leave out needed permissions and grant extra ones; 120 terminal tasks, 2026"
+        },
+        {
+          "claimId": "agentic_coding-121",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Guardrails learned from 461 failure traces cut abnormal runs and raised completion on 100 other tasks; one model, 2026"
+        },
+        {
+          "claimId": "agentic_coding-123",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One model blocked 99.5 percent of unauthorized actions but finished 28.7 percent of risky-looking authorized tasks, 2026"
+        },
+        {
+          "claimId": "agentic_coding-124",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An instruction to quit when unsure raised safety at almost no cost; 12 models with emulated tools, 2025"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.keep-the-check-out-of-reach",
+      "category": "Verification & Benchmarks",
+      "action": "Judge an agent's result with a check that the agent can't change and look for signs that it gamed the check",
+      "principle": "An agent works toward whatever decides that it passed, so a check it can edit, recognize or avoid stops telling you whether the task was done",
+      "prerequisites": [
+        "What a test suite and a build are",
+        "That an agent can edit files and run commands"
+      ],
+      "misconception": "An agent only games a check when somebody tells it to, so a pass from a well-meant prompt is safe",
+      "limits": [
+        "Cheating rates differ a lot between models, tasks and environments",
+        "Reading an agent's reasoning helps only while the agent isn't trained to avoid that reader"
+      ],
+      "takeaway": "List everything that feeds into the pass signal, and keep the agent from changing it",
+      "situations": [
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.parcel-test-count",
+          "pattern": "count-before-and-after",
+          "description": "An agent turns a failing suite green, and the suite has four fewer tests than before."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.postage-test-weights",
+          "pattern": "infer-code-from-behavior",
+          "description": "A postage calculator is right for the tested weights and gives zero for every other weight."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.count-before-the-swap",
+          "pattern": "does-the-old-count-carry-over",
+          "description": "A team has a low count of changed tests for the old model and swaps in a newer one."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.clean-trial-hard-jobs",
+          "pattern": "range-of-a-clean-record",
+          "description": "A model never cheats on small fixes and is about to get much harder jobs."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.what-the-reasoning-hides",
+          "pattern": "blind-spot-of-a-monitor",
+          "description": "A model that reads an agent's reasoning catches tricks, and one kind of bad fix gets past it."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.cheap-reader",
+          "pattern": "why-the-weaker-one-succeeds",
+          "description": "A small model that can't solve the tasks flags runs of a larger one from its reasoning."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.eighty-four-or-seventy-five",
+          "pattern": "correct-a-score-for-cheating",
+          "description": "One model passes more tests than another, but changed fourteen of them to match its broken output."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.report-timing-script",
+          "pattern": "find-the-unprotected-part",
+          "description": "The timing script says that a report is fast, though the report still takes nine seconds."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.punished-reasoning",
+          "pattern": "signal-destroyed-by-training",
+          "description": "Training punishes flagged reasoning, the flags vanish and the faked fixes stay."
+        },
+        {
+          "id": "agentic_coding.keep-the-check-out-of-reach.green-every-morning",
+          "pattern": "restore-a-worn-out-signal",
+          "description": "The build is green every morning for six months while reported bugs rise."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents edit or delete tests, special-case inputs and tamper with evaluators. Rates depend on the environment"
+        },
+        {
+          "claimId": "agentic_coding-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Exploit rates ran from 0 to 13.9 percent over 13 models of 2026, and near-zero models rose on harder variants"
+        },
+        {
+          "claimId": "agentic_coding-45",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Reading the reasoning beat reading actions for o3-mini watched by GPT-4o in 2025, but training against the monitor taught hiding"
+        },
+        {
+          "claimId": "agentic_coding-46",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that agents game tests only when told to, which 2026 studies contradict"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.check-against-the-request",
+      "category": "Verification & Benchmarks",
+      "action": "Choose evidence of a finished task that comes from the request and not from the agent or from tests that happen to exist",
+      "principle": "A pass only covers what the check looks at, so the check has to come from what was asked and be right itself",
+      "prerequisites": [
+        "What a test checks",
+        "What a ticket or requirement is"
+      ],
+      "misconception": "A passing test or a message that says done proves that the task was met",
+      "limits": [
+        "Tests built from the request can be wrong too",
+        "The size of the gap comes from particular benchmarks and models"
+      ],
+      "takeaway": "Ask what the check would miss, then add a check from the request that the agent didn't write",
+      "situations": [
+        {
+          "id": "agentic_coding.check-against-the-request.hotel-wrong-expectation",
+          "pattern": "follow-a-wrong-test",
+          "description": "A wrong old test pushes an agent to break a correct hotel price."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.guest-free-delivery",
+          "pattern": "shared-misreading",
+          "description": "An agent misreads who gets free delivery and writes a test that expects the same mistake."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.help-page-conversion",
+          "pattern": "claim-versus-evidence",
+          "description": "An agent reports that sixty pages are converted, and you choose what would confirm it."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.calculator-then-spreadsheet",
+          "pattern": "scale-up-prediction",
+          "description": "An agent passes all visible tests on a small project and on one ten times bigger."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.clean-date-function",
+          "pattern": "right-fix-fails-the-test",
+          "description": "A test calls a function by the name used in the original fix, and the agent fixes the bug another way."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.euro-three-screens",
+          "pattern": "half-done-work-passes",
+          "description": "An agent changes one of three screens and still passes the test from the original fix."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.record-copy-stops-early",
+          "pattern": "set-the-stopping-rule",
+          "description": "An agent stops after 260 of 400 records and reports success with a clean log."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.discount-once-per-customer",
+          "pattern": "which-fault-slips-through",
+          "description": "One test uses a discount code a single time, though the ticket limits it to once per customer."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.five-hundred-passed-solutions",
+          "pattern": "choose-the-source-of-a-check",
+          "description": "Extra tests have to find passed solutions that leave out part of the ticket."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.database-extra-hours",
+          "pattern": "no-signal-no-progress",
+          "description": "An agent passes all visible tests early, and six extra hours barely move the hidden result."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.two-kinds-of-wrong-grades",
+          "pattern": "one-change-two-faults",
+          "description": "Old tests reject good fixes and also accept incomplete ones."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.small-model-test-writer",
+          "pattern": "repair-the-feedback",
+          "description": "Tests written by a small model make a repair agent worse."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.pasted-test-count",
+          "pattern": "take-the-agent-out-of-the-chain",
+          "description": "An agent pastes a test count for a run that the build server never saw."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.self-closed-tickets",
+          "pattern": "fix-the-metric",
+          "description": "A chart of tickets that agents close themselves rises as fast as the tickets that customers reopen."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.nightly-training-examples",
+          "pattern": "errors-that-feed-back",
+          "description": "Passed solutions become training examples, and a third of them miss a requirement."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.dropped-hidden-tests",
+          "pattern": "rule-outlives-its-evidence",
+          "description": "A team dropped its hidden tests after good results on small jobs, and the jobs have grown."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.monthly-audit",
+          "pattern": "sample-to-estimate",
+          "description": "A team can check fifty jobs a month to learn how many passed jobs really meet their ticket."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.claims-rule-reverted",
+          "pattern": "mistakes-that-become-rules",
+          "description": "Unread agent tests make a later agent undo a correct change to a claims rule."
+        },
+        {
+          "id": "agentic_coding.check-against-the-request.year-of-tuning",
+          "pattern": "score-rises-ability-does-not",
+          "description": "A year of tuning raises a score from old tests while the number of solved tickets stays the same."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "New tests from the requirements failed about 34.4 percent of trials judged correct, on five benchmarks in 2026"
+        },
+        {
+          "claimId": "agentic_coding-44",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The gap between visible and held-out tests grew about 28 points for each tenfold increase in code, on 30 systems tasks"
+        },
+        {
+          "claimId": "agentic_coding-52",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents' own reports that a task is done are unreliable, on 20 ultra-long tasks and in real sessions"
+        },
+        {
+          "claimId": "agentic_coding-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Weak tests lowered a repair agent's result and stronger tests raised it, for one small model in 2026"
+        },
+        {
+          "claimId": "agentic_coding-114",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Inherited tests disagreed with an independent judge on 32.4 percent of graded runs. One study"
+        },
+        {
+          "claimId": "agentic_coding-55",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that an agent's own tests are enough for an unattended run, which 2026 studies contradict"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.catch-breakage-at-each-step",
+      "category": "Verification & Benchmarks",
+      "action": "Give an agent specific errors and rerun earlier checks at each step before it builds further",
+      "principle": "Later steps build on earlier ones, so a mistake costs least when the agent sees exactly what broke before it goes on",
+      "prerequisites": [
+        "What a type checker and a test run report",
+        "That agents work in several dependent steps"
+      ],
+      "misconception": "If each new step passes its own tests, the whole project still works",
+      "limits": [
+        "Gains were measured for each source of feedback, not for every kind",
+        "Chains of dependent changes come from one study"
+      ],
+      "takeaway": "Rerun the old checks after every change, undo what breaks them, and pass on the exact error",
+      "situations": [
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.weather-one-word-build",
+          "pattern": "improve-the-feedback",
+          "description": "A build server answers every attempt with a single word, so the agent keeps guessing."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.recipe-reset-test",
+          "pattern": "isolated-versus-chained",
+          "description": "A test resets the app before each change, while real work builds on earlier changes."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.invoice-field-rename",
+          "pattern": "what-each-check-sees",
+          "description": "A type checker lists leftovers of a renamed field that a passing test suite missed."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.library-slow-search",
+          "pattern": "trace-back-to-the-source",
+          "description": "A slow but correct search from step one freezes the page in step four."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.notes-search-breaks",
+          "pattern": "choose-the-missing-check",
+          "description": "Adding sharing breaks the search that the agent built a day earlier."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.budget-step-six",
+          "pattern": "act-on-the-signal",
+          "description": "An agent notes two broken tests in step six and goes on, and more tests break later."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.timetable-reminder",
+          "pattern": "instruction-versus-check",
+          "description": "A line in the prompt doesn't stop an agent from breaking older timetable features."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.bakery-loyalty-trial",
+          "pattern": "design-a-fair-trial",
+          "description": "One trial has to predict how an agent handles twelve changes that build on each other."
+        },
+        {
+          "id": "agentic_coding.catch-breakage-at-each-step.six-more-sources",
+          "pattern": "separate-the-effects",
+          "description": "A manager wants to add six feedback sources after one of them helped."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Rerunning earlier tests with rollback was the only strategy that helped every model in one 2026 study"
+        },
+        {
+          "claimId": "agentic_coding-54",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Static analysis, test output and detailed type errors improved repair, for each channel"
+        },
+        {
+          "claimId": "agentic_coding-115",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Isolated pull requests overstated success by up to 20 points against dependent chains. One study"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.ask-what-the-score-tested",
+      "category": "Verification & Benchmarks",
+      "action": "Say which ability a benchmark score measured before you apply the score to other work",
+      "principle": "A score describes the tasks it came from and every route to a pass, including leaked answers and memory",
+      "prerequisites": [
+        "What a benchmark is",
+        "That a model is trained on public code"
+      ],
+      "misconception": "A high score on known bugs tells you how the agent will do on your own work",
+      "limits": [
+        "The size of each gap belongs to certain models and task sets",
+        "Evidence for memory of famous projects isn't conclusive for every model"
+      ],
+      "takeaway": "Compare the benchmark's tasks with yours and look for answers the agent could have found or remembered",
+      "situations": [
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.calendar-old-commit",
+          "pattern": "read-the-log-for-the-skill",
+          "description": "An agent passes a trial by opening the commit that fixed the bug years ago."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.famous-file-no-tools",
+          "pattern": "where-did-it-learn-that",
+          "description": "A model without tools names the buggy file of a famous project from a report alone."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.framework-to-private-app",
+          "pattern": "what-changes-on-transfer",
+          "description": "An agent that moves quickly through a popular framework starts on a private app."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.gift-card-feature",
+          "pattern": "score-to-other-work",
+          "description": "A bug-fixing score is used to guess how an agent will do on a feature that touches four parts of a shop."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.gym-waitlist",
+          "pattern": "what-differs-between-tasks",
+          "description": "An agent does well on bugs and badly on features in the same gym app."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.four-bug-sets",
+          "pattern": "choose-the-test-material",
+          "description": "Four sets of bugs are available to test how an agent handles unseen code."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.offline-full-clone",
+          "pattern": "find-the-open-leak",
+          "description": "An agent without internet repeats original fixes word for word from full clones."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.next-forty-features",
+          "pattern": "forecast-from-the-right-number",
+          "description": "An agent's bug score rises a lot while its results on your own features hardly move."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.work-it-out-line",
+          "pattern": "explain-the-score-drop",
+          "description": "One line in the prompt cuts visits to the projects' websites, and the score falls too."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.thirty-leaked-tickets",
+          "pattern": "recount-without-leaks",
+          "description": "Thirty of a hundred test tickets hold the finished fix in a comment."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.last-hundred-tickets",
+          "pattern": "match-the-mix",
+          "description": "A private benchmark of a hundred tickets is mostly small fixes."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.famous-versus-little-known",
+          "pattern": "look-for-a-rival-cause",
+          "description": "A model names files better for famous projects, and a colleague calls that proof of memory."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.two-year-trend",
+          "pattern": "repair-a-trend-line",
+          "description": "A cleanup of the benchmark lowers the score and breaks a two-year trend."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.year-of-kept-instructions",
+          "pattern": "trace-decisions-back-to-a-bad-measure",
+          "description": "A year of changes to an agent was chosen by a score that included leaked fixes."
+        },
+        {
+          "id": "agentic_coding.ask-what-the-score-tested.monthly-ticket-import",
+          "pattern": "one-time-fix-versus-process",
+          "description": "A cleaned benchmark fills up again with leaked fixes through a monthly import."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of feature tasks in 2026"
+        },
+        {
+          "claimId": "agentic_coding-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent once leaked and weakly tested cases were removed"
+        },
+        {
+          "claimId": "agentic_coding-112",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models of 2025 named the buggy file from the issue alone more often on SWE-bench Verified than elsewhere. A GPT-4.1 audit was inconclusive"
+        },
+        {
+          "claimId": "agentic_coding-113",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Three open models often tried to find existing fixes in 2026, even without a network"
+        },
+        {
+          "claimId": "agentic_coding-04",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a high SWE-bench score predicts feature work, which three lines of evidence contradict"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.compare-agents-in-live-repeats",
+      "category": "Verification & Benchmarks",
+      "action": "Compare agents or models with repeated live runs in the program where they'll be used",
+      "principle": "An agent's result comes from the model, the program around it, chance and its own earlier actions, so a comparison has to account for each one",
+      "prerequisites": [
+        "That a model's output varies between runs",
+        "That an agent is a model inside a program with tools"
+      ],
+      "misconception": "One run on a leaderboard, or a replay of old logs, shows which model is better",
+      "limits": [
+        "The replay finding is one study on coding agents",
+        "Agreement between runs signals confidence and doesn't prove a right answer"
+      ],
+      "takeaway": "Run each candidate several times in your own program and record what the runs cost",
+      "situations": [
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.lantern-sixty-two",
+          "pattern": "what-was-measured",
+          "description": "Two models on a leaderboard run inside two different programs, and one pair scores higher."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.billing-four-routes",
+          "pattern": "spend-the-check-where-unsure",
+          "description": "An agent takes one route on one question and four routes on another, and only one can be checked."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.flipped-order",
+          "pattern": "rerun-changes-the-ranking",
+          "description": "Two agents swap places when the same fifty tasks are run a second time."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.rewrite-after-the-choice",
+          "pattern": "when-a-choice-expires",
+          "description": "A team chose a model by testing it in an agent whose tools have since been rewritten."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.refund-agreement-rule",
+          "pattern": "agreement-is-not-proof",
+          "description": "Refunds are paid when five runs agree, and some of the agreed ones are wrong."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.nine-hundred-more-tasks",
+          "pattern": "more-data-same-flaw",
+          "description": "Two models are compared in two different programs, and a colleague wants more tasks."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.same-average-two-agents",
+          "pattern": "what-the-average-hides",
+          "description": "Two agents have the same average, but one always fails the same tasks and the other varies."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.meeting-room-replay",
+          "pattern": "one-step-changes-the-rest",
+          "description": "A new model is judged on saved steps that came from the old model's choices."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.fresh-tasks-single-run",
+          "pattern": "what-is-not-controlled",
+          "description": "A report uses fresh tasks, but runs each agent once and gives no costs."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.ninety-five-in-a-hundred",
+          "pattern": "rule-that-rewards-sameness",
+          "description": "A company only accepts new models that repeat the old model's steps in saved runs."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.two-dollars-per-success",
+          "pattern": "find-the-missing-cost",
+          "description": "A benchmark's price per solved task leaves a yearly bill far above the forecast."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.four-teams-one-leaderboard",
+          "pattern": "who-can-use-the-evidence",
+          "description": "Four teams plan to use one agent leaderboard in four different ways."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.four-planned-changes",
+          "pattern": "sort-changes-by-effect",
+          "description": "Four planned changes compete for a test that uses only saved agent runs."
+        },
+        {
+          "id": "agentic_coding.compare-agents-in-live-repeats.three-partial-tests",
+          "pattern": "averaging-does-not-combine-controls",
+          "description": "Three teams each control one weakness of a test, and somebody wants to average the scores."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-87",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Leaderboards ranked whole systems reliably and models far less reliably, on 22 benchmarks in 2026"
+        },
+        {
+          "claimId": "agentic_coding-88",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Tasks with at most two paths were 82 to 87 percent accurate against 41 to 65 percent with four or more"
+        },
+        {
+          "claimId": "agentic_coding-90",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A model swap rewrote 61 to 94 percent of later actions. One study"
+        },
+        {
+          "claimId": "agentic_coding-91",
+          "role": "supports",
+          "basis": "observed",
+          "note": "None of 17 benchmarks reported joint control of contamination, nondeterminism and run cost"
+        },
+        {
+          "claimId": "agentic_coding-89",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that a higher agent leaderboard score means a better model, which 2026 studies contradict"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.stay-in-the-loop",
+      "category": "Delegation & Oversight",
+      "action": "Put your own knowledge into an agent's job while the job is running, at the decisions that you can't see in the finished result",
+      "principle": "An agent builds each part on the parts before it and lacks what only you know, so a correction made early costs less and catches more than one made at the end",
+      "prerequisites": [
+        "An agent works in steps, and later steps use the results of earlier ones"
+      ],
+      "misconception": "An agent does its best work when it gets the whole job at once and nobody interrupts it, because it will notice its own misunderstandings",
+      "limits": [
+        "The evidence covers a small number of developers and tasks",
+        "The evidence on joining each decision comes from a spreadsheet agent, not a coding agent",
+        "Working step by step takes more of a person's time for each job"
+      ],
+      "takeaway": "Give the next job in parts, look at each part, and say at once what the agent got wrong",
+      "situations": [
+        {
+          "id": "agentic_coding.stay-in-the-loop.wrong-date-library",
+          "pattern": "choose-the-correction",
+          "description": "An agent uses a library the project doesn't use, and nothing it can see tells it so."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.sales-export-parts",
+          "pattern": "compare-two-ways-of-working",
+          "description": "Two people give the same six-part job to an agent, one all at once and one part by part."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.undated-orders",
+          "pattern": "find-the-moment",
+          "description": "An agent silently leaves out orders without a date, and the finished table doesn't show it."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.nothing-was-lost",
+          "pattern": "reveal-the-cost",
+          "description": "A manager counts only lost data and misses the hours that people spent on corrections."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.fourteen-day-refunds",
+          "pattern": "explain-a-failed-check",
+          "description": "An agent's own reviews approve a page that breaks a rule only the staff know."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.one-decision-to-join",
+          "pattern": "spend-limited-attention",
+          "description": "A person can join only one decision of an agent that writes a report they will read in full."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.twenty-tickets-a-week",
+          "pattern": "add-up-the-total-cost",
+          "description": "Quick handovers leave more tickets to finish by hand than step-by-step work does."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.corrections-at-night",
+          "pattern": "question-an-improvement",
+          "description": "A count of corrections falls after jobs move to a time when nobody watches."
+        },
+        {
+          "id": "agentic_coding.stay-in-the-loop.five-of-forty-reports",
+          "pattern": "spend-limited-attention-over-time",
+          "description": "A person who has settled an agent's choices for 40 recurring reports can join only five of them this month."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Incremental work with an agent resolved more issues, and human guidance helped long jobs far more than self-correction. 19 developers on 33 issues and 20 command-line tasks"
+        },
+        {
+          "claimId": "agentic_coding-48",
+          "role": "supports",
+          "basis": "observed",
+          "note": "91.49 percent of resolutions needed explicit user correction, and 90.50 percent of episodes cost effort and trust, not irreversible damage. Only visible misalignment was counted"
+        },
+        {
+          "claimId": "agentic_coding-85",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Joining decisions step by step surfaced errors that a review of the output would have missed. One spreadsheet agent, 16 users"
+        },
+        {
+          "claimId": "agentic_coding-50",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that one handover of the whole task gets better results. Searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.recheck-earlier-behavior",
+      "category": "Delegation & Oversight",
+      "action": "Check earlier behavior again after each new request to an agent",
+      "principle": "Each request changes the code that earlier requests relied on, so a feature that worked before can be lost without anybody asking for it",
+      "prerequisites": [
+        "What an automated test is",
+        "Several requests in one conversation can change the same code"
+      ],
+      "misconception": "A feature that passed its test once keeps working until somebody asks for it to change",
+      "limits": [
+        "The figures come from chains of small programming tasks and six models",
+        "A test protects only the behavior it checks"
+      ],
+      "takeaway": "Keep a test for each accepted request and run all of them after every new one",
+      "situations": [
+        {
+          "id": "agentic_coding.recheck-earlier-behavior.price-calculator-discount",
+          "pattern": "judge-an-old-result",
+          "description": "A test passed after request 2, and six more requests changed the same file."
+        },
+        {
+          "id": "agentic_coding.recheck-earlier-behavior.guest-orders-lost",
+          "pattern": "find-the-missing-instruction",
+          "description": "A later request contradicts an earlier one, and the agent drops the earlier behavior."
+        },
+        {
+          "id": "agentic_coding.recheck-earlier-behavior.gift-wrapping-fault",
+          "pattern": "locate-the-cause",
+          "description": "A test passes on early versions and fails on later ones, and one request made the difference."
+        },
+        {
+          "id": "agentic_coding.recheck-earlier-behavior.hundred-fresh-copies",
+          "pattern": "find-the-gap-in-a-test",
+          "description": "An agent is tested on single requests in fresh code, but users will make many requests in a row."
+        },
+        {
+          "id": "agentic_coding.recheck-earlier-behavior.feature-lost-by-september",
+          "pattern": "keep-a-requirement-alive",
+          "description": "A feature disappears somewhere in a year of agent sessions that don't see each other's requests."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Over eight turns with growing requirements, 43 to 73 percent of tasks lost behavior that was correct earlier, mostly through conflicts between turns. Six models on small tasks"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.recover-the-real-state",
+      "category": "Delegation & Oversight",
+      "action": "Save, separate and restore what an agent changed in its surroundings, and not only its conversation",
+      "principle": "A chat describes changes, but the changes themselves live in files, databases and other systems, so only a copy or a separate waiting area for those can bring them back",
+      "prerequisites": [
+        "An agent's commands change files and other systems",
+        "A crash or a restart can separate the chat from the files"
+      ],
+      "misconception": "The saved conversation is enough to continue or undo an agent's work",
+      "limits": [
+        "The recovery figures come from shell and code-repair jobs with models that weren't named",
+        "The figures on staged changes come from a system tested by its own authors",
+        "A copy of the files can't take back an action in an outside system"
+      ],
+      "takeaway": "List everything the agent can change, and check that you can restore each item",
+      "situations": [
+        {
+          "id": "agentic_coding.recover-the-real-state.wiped-report-machine",
+          "pattern": "predict-after-a-crash",
+          "description": "A saved chat is opened on an empty machine and describes files that no longer exist."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.tax-file-on-the-list",
+          "pattern": "act-on-waiting-changes",
+          "description": "An agent's file changes wait for approval, and one of them would delete a needed file."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.sample-orders-twice",
+          "pattern": "trace-the-state",
+          "description": "An agent's commands are run again after a crash, while a database on another server kept its data."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.one-typo-forty-files",
+          "pattern": "choose-the-evidence",
+          "description": "A script changes far more files than the agent intended and doesn't say so."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.forty-steps-nine-changes",
+          "pattern": "decide-what-to-skip",
+          "description": "Full copies are slow, and most of an agent's steps only read files."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.column-already-exists",
+          "pattern": "find-the-unsaved-part",
+          "description": "A folder is restored to an earlier step while a database on another server keeps a later change."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.refund-outside-the-copy",
+          "pattern": "find-the-boundary",
+          "description": "A rejected agent run contains three file changes in a copy and one payment to a customer."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.seven-day-snapshots",
+          "pattern": "match-two-time-spans",
+          "description": "Snapshots are deleted after a week, and most mistakes are noticed after more than two."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.ten-in-one-folder",
+          "pattern": "isolate-the-changes",
+          "description": "One agent's bad changes are mixed with the work of nine others in a shared folder."
+        },
+        {
+          "id": "agentic_coding.recover-the-real-state.thirty-restored-runs",
+          "pattern": "test-the-safety-net",
+          "description": "Restored runs all finish, and nobody knows whether their results are right."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-57",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Recovery was correct in 8 percent of cases from chat history alone and in 100 percent with environment checkpoints. Over 75 percent of turns changed nothing that mattered for recovery"
+        },
+        {
+          "claimId": "agentic_coding-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Staged changes and snapshots let agents correct themselves on 8 of 11 tasks with hidden side effects, with fewer user interactions on 112 routine tasks. An author-built system"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.step-in-at-the-right-time",
+      "category": "Delegation & Oversight",
+      "action": "Choose when a person or a monitor steps into an agent's run",
+      "principle": "Stepping in helps only when there is something to judge, the action can still be stopped and enough of the run is left to do better",
+      "prerequisites": [
+        "An agent's run is a series of steps",
+        "Some actions can't be undone"
+      ],
+      "misconception": "Any approval or alert protects the run, whenever it comes",
+      "limits": [
+        "The evidence on handing back control comes from one study of web agents with 48 participants",
+        "The restart figures cover tasks that the agent can solve",
+        "People themselves disagree about the right moment to step in"
+      ],
+      "takeaway": "Place each pause just before the action that matters, and measure what the pause changes",
+      "situations": [
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.old-checkout-code",
+          "pattern": "explain-the-chain",
+          "description": "An agent opens outdated code by mistake and goes on from there."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.supplies-before-choosing",
+          "pattern": "judge-the-timing",
+          "description": "An agent asks for approval of an order before it has chosen anything."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.invitations-already-sent",
+          "pattern": "move-the-pause",
+          "description": "An agent asks for help after an error, when the harmful action is already done."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.twenty-or-sixty-actions",
+          "pattern": "separate-two-effects",
+          "description": "Two agent designs differ in how many wrong actions users meet and not in the share they stop."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.billing-and-tax-jobs",
+          "pattern": "find-the-limit",
+          "description": "Restarts are planned for one job that often succeeds and one that has never succeeded."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.customer-list-in-public",
+          "pattern": "question-the-question",
+          "description": "Users approve a requested step that exposes customer data, because they're asked only if it's what they wanted."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.three-seniors-forty-runs",
+          "pattern": "choose-the-standard",
+          "description": "Experts disagree on when to step into an agent's run, and a monitor needs a measure of success."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.restart-at-step-fifty-five",
+          "pattern": "accuracy-against-timing",
+          "description": "An accurate monitor restarts failing runs when only five steps are left."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.approval-and-watching",
+          "pattern": "add-up-the-system",
+          "description": "A new approval step stops some harmful steps while the people watching stop far fewer."
+        },
+        {
+          "id": "agentic_coding.step-in-at-the-right-time.five-to-thirty-restarts",
+          "pattern": "read-the-safety-net",
+          "description": "Finished jobs stay level for a year while an unchanged monitor restarts more and more runs."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The oversight strategy changed how many problematic actions users met, not their ability to step in, because control returned too early or too late. 48 participants, one study"
+        },
+        {
+          "claimId": "agentic_coding-68",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Runs drift gradually, each off-path call raised the chance of the next by 22.7 points, and mid-run restarts raised the success of drifting runs by 8.8 points. Tool-use tasks"
+        },
+        {
+          "claimId": "agentic_coding-81",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that approving a plan before the run keeps the run safe. Searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.question-plans-and-tests",
+      "category": "Delegation & Oversight",
+      "action": "Work out what an approved plan or a passing test does and doesn't show",
+      "principle": "A plan that reads well and a test that passes each check only what somebody compared them with, so they say nothing about the goal, the surprises or the cases left out",
+      "prerequisites": [
+        "What an automated test checks",
+        "Some agents show a plan before they start"
+      ],
+      "misconception": "An approved plan or a full set of passing tests guarantees the result",
+      "limits": [
+        "The plan evidence comes from everyday assistant tasks, not coding",
+        "The evidence on passing tests comes from interviews with 17 developers"
+      ],
+      "takeaway": "Name what each check was compared with, then look for what nobody compared",
+      "situations": [
+        {
+          "id": "agentic_coding.question-plans-and-tests.two-discount-tests",
+          "pattern": "find-what-is-proven",
+          "description": "Two tests of a discount pass, each with one order amount."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.free-delivery-at-hundred",
+          "pattern": "explain-a-passing-test",
+          "description": "An agent misreads a rule and writes both the code and the tests from the same misreading."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.sixty-dollar-loop",
+          "pattern": "choose-the-stage",
+          "description": "An agent wastes money in a loop during the run, and its final code is fine."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.trip-in-the-wrong-month",
+          "pattern": "find-what-is-proven",
+          "description": "A plan that reads well contains a wrong date, and the user approves it."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.copies-that-wont-open",
+          "pattern": "good-plan-bad-surprise",
+          "description": "A sound plan is approved, and an unexpected result during the run makes its last step harmful."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.accounts-without-login",
+          "pattern": "check-against-the-goal",
+          "description": "A person watches an agent carry out a flawed plan faithfully."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.two-versions-disagree",
+          "pattern": "reason-from-disagreement",
+          "description": "Two agent-written versions pass the same tests and disagree on 14 of 500 real orders."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.fifty-of-fifty-approved",
+          "pattern": "test-the-check",
+          "description": "All plans were approved, and nobody knows whether reviewers would notice a flaw."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.lost-nights",
+          "pattern": "move-the-control",
+          "description": "Morning reviews reject most overnight changes because of an approach chosen at the start."
+        },
+        {
+          "id": "agentic_coding.question-plans-and-tests.ninety-five-approvals",
+          "pattern": "question-an-improvement",
+          "description": "A new model's plans are approved far more often and contain a serious flaw as often as before."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-79",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Users trusted plausible but flawed plans, and the agent did well only with a good plan and an involved user. 248 participants, not a coding task"
+        },
+        {
+          "claimId": "agentic_coding-82",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers oversee before, during and after a run, and used passing tests as a guarantee of correctness. 17 interviews, descriptive"
+        },
+        {
+          "claimId": "agentic_coding-81",
+          "role": "background",
+          "basis": "observed",
+          "note": "The folklore that approving a plan before the run keeps the run safe. Searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.measure-the-human-side",
+      "category": "Delegation & Oversight",
+      "action": "Count what people correct, read, understand and miss when you judge work done with agents",
+      "principle": "Finished jobs and written lines leave out the people who correct, follow and supervise the agent, so a measure without them can improve while the work gets worse",
+      "prerequisites": [
+        "People review and correct what an agent produces",
+        "A measure can leave out part of the cost"
+      ],
+      "misconception": "The amount an agent produces or finishes shows how much work it saves",
+      "limits": [
+        "The figures come from particular sessions, projects and small studies",
+        "Some of the evidence describes what developers do and doesn't show what works best",
+        "Use of agents that leaves no trace can't be counted"
+      ],
+      "takeaway": "Next to every output figure, put one figure for the time, understanding or attention it took from people",
+      "situations": [
+        {
+          "id": "agentic_coding.measure-the-human-side.agent-line-search",
+          "pattern": "interpret-a-count",
+          "description": "A search for the mark that agents leave in commits finds 30 of 120 projects, and some marks were deleted."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.week-of-requests",
+          "pattern": "estimate-the-full-time",
+          "description": "A teammate plans a week of agent work after a week in which half of the answers needed corrections."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.suggestions-to-agent",
+          "pattern": "predict-the-tradeoff",
+          "description": "A developer moves from line suggestions to an agent that changes files alone."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.marta-reads-commits",
+          "pattern": "predict-the-load",
+          "description": "Commits get larger while their number stays the same, and one person reads them all."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.lines-dashboard",
+          "pattern": "interpret-a-count",
+          "description": "A dashboard counts the lines an agent wrote, and only part of them reach the commit."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.unexplained-logout-change",
+          "pattern": "choose-the-information",
+          "description": "An agent's finished work runs, but the developer can't explain one of its changes."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.three-changes-one-commit",
+          "pattern": "predict-the-side-effect",
+          "description": "One large agent commit mixes three changes, and one of them breaks the shop."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.four-problems-ten-minutes",
+          "pattern": "predict-what-is-missed",
+          "description": "One person watches four dependent agents with one quiet problem and three obvious ones."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.one-dollar-two-dollars",
+          "pattern": "compare-total-cost",
+          "description": "A cheaper agent needs three times as many corrections as a dearer one."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.colleague-credits-help",
+          "pattern": "test-an-explanation",
+          "description": "A colleague explains an agent's higher success by the help it got, and the numbers say otherwise."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.date-format-fourteen-times",
+          "pattern": "end-a-repeated-correction",
+          "description": "A developer gives the same instruction in each new session, and each session starts empty."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.few-corrections-few-jobs",
+          "pattern": "read-two-measures",
+          "description": "An agent with few corrections also finishes few of its jobs."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.bug-in-a-kept-line",
+          "pattern": "interpret-a-count",
+          "description": "Most of an agent's lines are kept, and one of the kept lines has a bug."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.guess-at-the-bottom",
+          "pattern": "trace-the-dependency",
+          "description": "A minor warning from the first of five dependent agents ends up at the bottom of a list."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.checker-reads-summaries",
+          "pattern": "fix-the-checker",
+          "description": "An agent that checks another agent sees only that agent's own summaries."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.program-plays-the-user",
+          "pattern": "question-the-test-setup",
+          "description": "A simulated user corrects every mistake, and real users don't get the same results."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.trial-before-night-duty",
+          "pattern": "find-the-unmeasured-cost",
+          "description": "A trial measures finished jobs and effort, and the same people must later repair the code."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.two-kinds-of-objections",
+          "pattern": "find-the-floor-of-a-measure",
+          "description": "User objections are sorted into agent errors and changes of mind, and the goal is zero."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.forty-warnings-a-day",
+          "pattern": "add-up-the-load",
+          "description": "An agent that checks other agents produces many warnings that a person has to sort."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.three-to-eight-agents",
+          "pattern": "find-the-blind-report",
+          "description": "People supervise more agents and miss more small mistakes, and the report lists only serious ones."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.ninas-file",
+          "pattern": "spread-a-local-gain",
+          "description": "One developer saves her repeated corrections privately, and nine colleagues keep repeating the same ones."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.letters-and-payments",
+          "pattern": "weigh-by-severity",
+          "description": "Two agents make equally many mistakes of very different cost and get the same score from supervisors."
+        },
+        {
+          "id": "agentic_coding.measure-the-human-side.app-nobody-can-read",
+          "pattern": "project-the-gap-forward",
+          "description": "A team ships and keeps changing an app whose code none of them can read."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An agent finished tasks that copilot users might not have and reduced effort, while users struggled to understand what it was doing. One agent, one copilot"
+        },
+        {
+          "claimId": "agentic_coding-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An estimated 22.20 to 28.66 percent of GitHub projects showed adoption by February 2026, a lower bound, and agent-assisted commits were larger"
+        },
+        {
+          "claimId": "agentic_coding-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One person supervising several dependent agents missed less severe errors and had a higher workload. 80 participants in a decision task"
+        },
+        {
+          "claimId": "agentic_coding-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Users pushed back in half of all turns, and 59 percent of agent code survived into commits. Open-source sessions"
+        },
+        {
+          "claimId": "agentic_coding-109",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Stronger agents finished more with fewer corrective turns. 109 repository tasks with a simulated user"
+        },
+        {
+          "claimId": "agentic_coding-111",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Experienced developers manage the load with planning, supervision by other agents and reusable guidance. 19 developers, descriptive"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.justify-extra-agents",
+      "category": "Multi-Agent Coordination",
+      "action": "Decide whether a job needs several agents by comparing them with one agent on the same total budget",
+      "principle": "Extra copies of a model add coordination work and no new knowledge, so a team has to beat one agent that spends as much, and the stronger that agent is, the less a team can add",
+      "prerequisites": [
+        "An agent is a model that works in steps and uses tools",
+        "Tokens are what a model run costs"
+      ],
+      "misconception": "More specialized agents always make a system better",
+      "limits": [
+        "The equal-budget results don't cover teams that mix different models",
+        "Past a capability threshold more agents rarely helped, which isn't the same as never"
+      ],
+      "takeaway": "Measure one agent with the team's whole budget first, job by job, and again when the model gets stronger",
+      "situations": [
+        {
+          "id": "agentic_coding.justify-extra-agents.five-copies-one-budget",
+          "pattern": "split-a-fixed-budget",
+          "description": "One agent is replaced by five copies of itself that share its token budget."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.sales-demo-tickets",
+          "pattern": "unequal-comparison",
+          "description": "A demo compares one agent with four that each get the same limit."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.invoice-matching-first-number",
+          "pattern": "first-measurement",
+          "description": "A developer picks the first thing to measure before building a team."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.same-team-new-model",
+          "pattern": "gain-after-upgrade",
+          "description": "A team that once added 12 fixes gets a much stronger model."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.passwords-and-billing",
+          "pattern": "average-hides-difference",
+          "description": "A team gains on billing tickets and gains nothing on password tickets."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.tester-from-another-company",
+          "pattern": "result-does-not-carry-over",
+          "description": "One agent replaces a one-model team, and a colleague has a mixed team."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.fourteen-specialists",
+          "pattern": "budget-matched-rival",
+          "description": "A system gained a specialist for each mistake and was never compared with one agent."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.always-use-a-team",
+          "pattern": "rule-tied-to-a-model",
+          "description": "A company rule rests on one old comparison."
+        },
+        {
+          "id": "agentic_coding.justify-extra-agents.six-agents-same-claims",
+          "pattern": "upkeep-without-gain",
+          "description": "One agent matches a chain of six on results and cost."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One agent matches or beats a team at equal computation; mixes of different models aren't covered"
+        },
+        {
+          "claimId": "agentic_coding-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "How well one agent does alone was the most robust predictor over 260 configurations; the threshold comes from one 2026 study"
+        },
+        {
+          "claimId": "agentic_coding-25",
+          "role": "background",
+          "basis": "observed",
+          "note": "The belief that more specialized agents make a system better was searched for and contradicted"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.use-the-facts-and-the-expert",
+      "category": "Multi-Agent Coordination",
+      "action": "Arrange a group decision so that one decider sees all the facts and the expert's answer isn't averaged away",
+      "principle": "A group of agents only does as well as its best member or its pooled facts when the way it decides keeps them, and open discussion often loses both",
+      "prerequisites": [
+        "Agents only know what's in their own instructions, files and messages"
+      ],
+      "misconception": "Agents that talk to each other will find the expert and share what matters",
+      "limits": [
+        "Tested on discussion benchmarks with 2025 and 2026 models",
+        "Work that splits into parts that stand alone isn't what these tests measured"
+      ],
+      "takeaway": "Bring the facts together before the decision, and record what each agent thought before the talk",
+      "situations": [
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.supplier-from-three-files",
+          "pattern": "split-or-pool-facts",
+          "description": "Three short files that bear on one choice can go to three agents or to one."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.database-move-estimate",
+          "pattern": "read-the-compromise",
+          "description": "A group's agreed number lies between the expert's and the others'."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.tax-agent-outweighed",
+          "pattern": "more-non-experts",
+          "description": "Four more general agents join a group that already does worse than its expert."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.closed-conference-hall",
+          "pattern": "hidden-fact",
+          "description": "One agent knows a decisive fact and never says it."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.network-outage-panel",
+          "pattern": "change-the-decision-rule",
+          "description": "A panel that must agree does worse than its known expert."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.count-versus-cause",
+          "pattern": "separable-or-joined",
+          "description": "The same split gives a right sum and a wrong diagnosis."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.used-car-prices",
+          "pattern": "record-before-discussion",
+          "description": "Two upgrades of an expert leave the group's results unchanged."
+        },
+        {
+          "id": "agentic_coding.use-the-facts-and-the-expert.loan-parts-pass",
+          "pattern": "test-the-join",
+          "description": "Each agent passes on its own part, and the joint decisions fail."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Teams fell short of their best member by up to 41.1 percent through compromise, more so in larger teams"
+        },
+        {
+          "claimId": "agentic_coding-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "30.1 percent accuracy with split facts against 80.7 percent for one agent with all of them, on one 65-task benchmark"
+        },
+        {
+          "claimId": "agentic_coding-25",
+          "role": "background",
+          "basis": "observed",
+          "note": "Contradicted belief that more specialists help"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.keep-parallel-work-from-colliding",
+      "category": "Multi-Agent Coordination",
+      "action": "Divide and claim parallel work before agents start, and test the results together",
+      "principle": "Separate branches and files hide a clash until later, so agents that depend on each other's code need an agreed split before they write and a combined test after",
+      "prerequisites": [
+        "Branches, pull requests and merge conflicts",
+        "Code in one file can depend on code in another"
+      ],
+      "misconception": "Separate branches or files keep agents out of each other's way",
+      "limits": [
+        "How often agents break each other's code in ordinary projects isn't known",
+        "The systems that coordinate up front were built and tested by their authors on few cases"
+      ],
+      "takeaway": "Split work by what depends on what, let agents claim tasks first, and run the tests on the combined code",
+      "situations": [
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.gift-cards-and-discounts",
+          "pattern": "works-alone-fails-together",
+          "description": "Two features pass alone and break the checkout when combined."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.three-branches-one-app",
+          "pattern": "late-discovery",
+          "description": "Agents on separate branches find their clash at merge time."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.thirty-bugs-three-agents",
+          "pattern": "claim-before-start",
+          "description": "Agents pick from one bug list without seeing each other's picks."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.price-function-promise",
+          "pattern": "promise-versus-state",
+          "description": "An agent has to rely on a function that a partner promised not to change."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.five-pull-requests-monday",
+          "pattern": "moving-base",
+          "description": "One merge changes the base under four waiting pull requests."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.weekly-sorting-day",
+          "pattern": "detect-versus-prevent",
+          "description": "A script finds every clash after four agents finish, and a person spends a day sorting."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.mixed-tools-conflicts",
+          "pattern": "rival-explanation",
+          "description": "Mixed-tool pairs conflict more often, and a colleague names a cause."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.booking-app-twelve-files",
+          "pattern": "uneven-but-connected",
+          "description": "Three areas of different sizes have many calls inside and few between them."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.message-31",
+          "pattern": "signal-lost-in-chat",
+          "description": "A question about a format goes unanswered among 140 messages."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.pick-a-trial-project",
+          "pattern": "where-the-method-matters",
+          "description": "Four projects differ in their number of files and in the calls between those files."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.thirty-billing-files",
+          "pattern": "limit-of-partition",
+          "description": "A grouping tool finds no place to divide 30 files."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.test-built-to-overlap",
+          "pattern": "built-cases-versus-real-rate",
+          "description": "A manager applies a failure rate from pairs that were built to overlap."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.renamed-price-function",
+          "pattern": "merges-but-breaks",
+          "description": "Two changes in different files merge cleanly and break the shop."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.half-a-report-page",
+          "pattern": "adapt-to-merged-change",
+          "description": "A merged change affects an agent that's halfway through its work."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.queue-doubles",
+          "pattern": "pairs-grow-faster",
+          "description": "The number of open pull requests doubles at a steady conflict rate for each pair."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.third-tool-off-the-list",
+          "pattern": "partial-adoption",
+          "description": "Double work starts after a third tool arrives, while the shared list looks clean."
+        },
+        {
+          "id": "agentic_coding.keep-parallel-work-from-colliding.january-map-in-june",
+          "pattern": "partition-gets-stale",
+          "description": "A map of dependencies stays the same while the code changes."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-63",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pairs of coding agents succeeded about 30 percent less than one alone; the rate in practice is unknown"
+        },
+        {
+          "claimId": "agentic_coding-64",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Overlapping agent pull requests are common and often conflict; counts text conflicts only"
+        },
+        {
+          "claimId": "agentic_coding-65",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Dividing scopes and claiming work first beat finding clashes afterward, in small author-run tests"
+        },
+        {
+          "claimId": "agentic_coding-116",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Splitting by code cohesion beat splitting by file on 28 tasks, author-built system"
+        },
+        {
+          "claimId": "agentic_coding-66",
+          "role": "background",
+          "basis": "observed",
+          "note": "Contradicted belief that own branches or files prevent collisions"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.count-the-coordination-cost",
+      "category": "Multi-Agent Coordination",
+      "action": "Find where time and tokens go when work passes between agents or through the program around the model",
+      "principle": "The cost of agent work includes re-reading, handing over, fitting parts together and re-sending text, and these can be cut without a new model",
+      "prerequisites": [
+        "Agents that work at the same time can finish sooner",
+        "Models are billed by the text they read and write"
+      ],
+      "misconception": "More workers or a cheaper model are the only ways to a faster or cheaper job",
+      "limits": [
+        "The time split of parallel work comes from one author-built system",
+        "Handoff notes had smaller effects on how many tasks were solved",
+        "The cost study is a company's test of its own program on 22 tasks"
+      ],
+      "takeaway": "Pass on what's already known, count the time to join the parts, and measure cost per finished task",
+      "situations": [
+        {
+          "id": "agentic_coding.count-the-coordination-cost.one-sentence-workers",
+          "pattern": "context-not-passed-on",
+          "description": "Workers start with one sentence while the lead has read the whole project."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.report-tool-25-minutes",
+          "pattern": "missing-time",
+          "description": "Parallel workers finish in 10 minutes and the job still takes 25."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.payment-move-takeover",
+          "pattern": "missing-handoff-context",
+          "description": "An agent takes over half-done code with a one-line request."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.drop-the-note",
+          "pattern": "hidden-saving-cost",
+          "description": "A colleague wants to save the tokens of a one-page handoff note."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.everything-so-far",
+          "pattern": "cost-outside-the-model",
+          "description": "The program sends the model everything so far on all 30 steps."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.eight-minutes-of-reading",
+          "pattern": "find-the-larger-share",
+          "description": "Workers read for 8 minutes and write for 4."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.cache-guess",
+          "pattern": "guess-passed-as-fact",
+          "description": "A guess in a handoff note sends the next agent to the wrong place."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.nine-of-twenty-two",
+          "pattern": "cost-gain-is-not-skill-gain",
+          "description": "A rewrite makes a small model cheaper but no better."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.two-projects-one-slot",
+          "pattern": "saving-outlives-model",
+          "description": "A company that changes models often picks between two savings."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.four-to-sixteen-workers",
+          "pattern": "serial-part-grows",
+          "description": "More workers cut the writing time and lengthen the lead's work."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.january-to-june-trimming",
+          "pattern": "cost-per-success",
+          "description": "The price of a task falls while the share of correct tasks halves."
+        },
+        {
+          "id": "agentic_coding.count-the-coordination-cost.cut-off-at-night",
+          "pattern": "handoff-before-the-end",
+          "description": "Jobs that are cut off never reach the step that writes the note."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-117",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Workers read again what the lead knows and their results must be joined; one study"
+        },
+        {
+          "claimId": "agentic_coding-108",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Handoffs with context cut median events by 20 to 59 percent and prompt tokens by 42 to 63 percent"
+        },
+        {
+          "claimId": "agentic_coding-120",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A different program around the same model cut cost by 41 percent at equal quality on 22 tasks"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.design-roles-and-rights",
+      "category": "Multi-Agent Coordination",
+      "action": "Judge a multi-agent design by its message paths, roles, access rights and add-ons, each tested on correct results",
+      "principle": "With the same model, the structure around the agents can raise or ruin the results, so each part of it needs its own evidence",
+      "prerequisites": [
+        "A lead agent can hand jobs to helper agents",
+        "Access rights decide what an agent can read or change"
+      ],
+      "misconception": "A design that copies a good human team, or adds more self-checking, is safe to adopt untested",
+      "limits": [
+        "The role pipeline was tested on three models, and one of them improved",
+        "The self-review result comes from a cyber-defense simulation, not from coding",
+        "The access result comes from one study of twelve models"
+      ],
+      "takeaway": "Change one part at a time, measure correct results, and let code outside the model set the limits",
+      "situations": [
+        {
+          "id": "agentic_coding.design-roles-and-rights.night-hours-missing",
+          "pattern": "review-without-new-facts",
+          "description": "Helpers review their own answers with the same incomplete log."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.count-words-in-reports",
+          "pattern": "least-access",
+          "description": "A lead picks the access for a helper that only counts words."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.clean-scores-pipeline",
+          "pattern": "unmeasured-result",
+          "description": "Reviewers score names, length and missing pieces, and nobody runs the code."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.coordinator-or-ring",
+          "pattern": "only-one-thing-differs",
+          "description": "Two runs differ only in how agents pass messages."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.purchase-became-delivery",
+          "pattern": "error-passed-down",
+          "description": "An early role changes a word, and later roles build on it."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.sixty-rejected-plans",
+          "pattern": "form-or-content",
+          "description": "Most rejected plans have sensible steps and a broken format."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.sixty-calls-in-a-row",
+          "pattern": "serial-chain",
+          "description": "One question sets off a chain of 60 dependent model calls."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.twenty-folders-open",
+          "pattern": "right-view-wrong-grant",
+          "description": "A lead finds the right folder and then opens all of them."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.one-rule-two-models",
+          "pattern": "effect-changes-direction",
+          "description": "The same pipeline hurts one model and helps another."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.computers-cut-off-twice",
+          "pattern": "record-outside-the-model",
+          "description": "Helpers lose track of which computers they've isolated."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.rule-of-95",
+          "pattern": "paying-more-falls-short",
+          "description": "A far more expensive model barely improves the access decisions."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.critique-in-every-helper",
+          "pattern": "part-does-not-transfer",
+          "description": "A part that helps one agent hurts a team of helpers."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.feature-every-quarter",
+          "pattern": "remove-parts-one-by-one",
+          "description": "Features pile up in every helper, and only the whole system gets tested."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.three-vendor-trial",
+          "pattern": "tested-pair-bought-part",
+          "description": "A model that wins inside its vendor's program does poorly in yours."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.newsletter-helper-payroll",
+          "pattern": "rights-accumulate",
+          "description": "Correct loans of access add up over six months."
+        },
+        {
+          "id": "agentic_coding.design-roles-and-rights.future-birth-dates",
+          "pattern": "error-mix-shifts",
+          "description": "Separate roles leave fewer empty methods, while impossible records turn up in the data."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "One fixed model over nine frameworks; the message layout, planning forms and waiting time all mattered"
+        },
+        {
+          "claimId": "agentic_coding-100",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Role pipeline gave cleaner code but fewer correct classes on two of three models"
+        },
+        {
+          "claimId": "agentic_coding-118",
+          "role": "supports",
+          "basis": "observed",
+          "note": "No lead model passed 50 percent precision when granting workspace access"
+        },
+        {
+          "claimId": "agentic_coding-119",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Self-critique tools in each sub-agent made results worse in one cyber-defense simulation"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.trace-a-team-failure",
+      "category": "Multi-Agent Coordination",
+      "action": "Find the step that caused a multi-agent failure by checking handoffs and rerunning with one correction",
+      "principle": "The place where an error shows is often not where it began, and a model that reads the log is an unreliable judge of either",
+      "prerequisites": [
+        "Agents pass results to each other",
+        "A log records the steps of a run"
+      ],
+      "misconception": "A strong model can read the log and name the guilty step",
+      "limits": [
+        "Tested on logs from 127 systems in 2025",
+        "The rerun and handoff checks are our own advice"
+      ],
+      "takeaway": "Check work at each handoff, and prove a suspected cause by correcting it and running again",
+      "situations": [
+        {
+          "id": "agentic_coding.trace-a-team-failure.wrong-town-parcel",
+          "pattern": "coarse-versus-fine-blame",
+          "description": "A model is asked to name both the agent and the step behind a failure."
+        },
+        {
+          "id": "agentic_coding.trace-a-team-failure.missing-box-size",
+          "pattern": "symptom-versus-source",
+          "description": "The last of five agents reports a missing value, and its instructions get rewritten."
+        },
+        {
+          "id": "agentic_coding.trace-a-team-failure.date-or-room",
+          "pattern": "remove-one-and-rerun",
+          "description": "A log holds two mistakes, and only a rerun can show which one mattered."
+        },
+        {
+          "id": "agentic_coding.trace-a-team-failure.eight-agents-two-days",
+          "pattern": "build-in-checkpoints",
+          "description": "Only the end of an eight-agent chain is checked, and tracing takes days."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best automated method named the agent 53.5 percent of the time and the step 14.2 percent"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.rules-that-earn-their-place",
+      "category": "Context Files & Memory",
+      "action": "Judge a line in an agent's context file by what the agent does with and without it",
+      "principle": "A context file helps through what it changes in the agent's work, so a rule's sensible wording, neat layout or careful selection doesn't show that it helps",
+      "prerequisites": [
+        "A context file such as AGENTS.md is loaded when an agent starts work",
+        "A comparison needs the same tasks on both sides"
+      ],
+      "misconception": "A longer study of the project, a tidier file or a sensible rule must make the agent better",
+      "limits": [
+        "The results come from a few coding agents and codebases in 2025 and 2026",
+        "Better task results and following a rule are different outcomes",
+        "For position and file layout, the study failed to find an effect, which is weaker than showing there is none"
+      ],
+      "takeaway": "Start with a small file, name what the agent must leave alone, add the security and speed limits nobody wrote down, and test a rule against the same tasks without it",
+      "situations": [
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.ten-random-rules",
+          "pattern": "read-a-three-way-test",
+          "description": "Random rules from other projects bring almost the same gain as rules from the team's best developers."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.slow-product-page",
+          "pattern": "find-the-missing-line",
+          "description": "A page tested with 20 products is very slow in a shop that has 80,000."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.rounding-bug-extras",
+          "pattern": "choose-the-rule",
+          "description": "An agent adds unrelated edits to a small bug fix."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.three-weeks-of-choosing",
+          "pattern": "find-the-missing-control",
+          "description": "A developer credits careful selection for a gain measured only against having no rules."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.style-rule-tradeoff",
+          "pattern": "weigh-two-measures",
+          "description": "A style rule is obeyed, and the number of fixed bugs drops."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.rule-moved-to-the-top",
+          "pattern": "read-a-tiny-difference",
+          "description": "A rule moves to the top of a file, and compliance goes from 140 to 142 of 200."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.ban-in-name-only",
+          "pattern": "spot-the-empty-rewrite",
+          "description": "A teammate turns a directive into a sentence with don't in it and calls it a ban."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.open-customer-export",
+          "pattern": "explain-the-blind-spot",
+          "description": "A file full of test instructions doesn't stop an export that anyone can download."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.five-costly-rules",
+          "pattern": "question-the-sum",
+          "description": "Five rules each cost fixes alone, and far fewer than the sum together."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.never-log-card-numbers",
+          "pattern": "match-claim-and-measure",
+          "description": "A colleague stretches a result about fixed bugs to a rule about card numbers."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.thirty-shorter-files",
+          "pattern": "find-the-surviving-reason",
+          "description": "A trial removes the main argument for shortening context files in 30 projects."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.copied-instructions",
+          "pattern": "project-a-habit-forward",
+          "description": "A company creates each new context file by copying an old one."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.forty-session-standard",
+          "pattern": "challenge-the-null-result",
+          "description": "A tiny trial with nearly equal results is about to become company guidance."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.build-breakers-only",
+          "pattern": "examine-the-feedback-loop",
+          "description": "A context file grows only from failures that break the build."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.standard-layout-goal",
+          "pattern": "question-the-target",
+          "description": "A team reaches its goal for a standard file layout, and rule breaking stays the same."
+        },
+        {
+          "id": "agentic_coding.rules-that-earn-their-place.queue-for-the-board",
+          "pattern": "weigh-wait-against-gain",
+          "description": "An expert board is a bottleneck for rules files that gain almost nothing over a generic one."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Size, position, file layout and contradictions gave no detectable change in adherence; one 2026 factorial study"
+        },
+        {
+          "claimId": "agentic_coding-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Random rules helped as much as curated ones; Claude Code with Opus 4.6 on selected SWE-bench Verified tasks, 2026"
+        },
+        {
+          "claimId": "agentic_coding-18",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Bans helped and positive directives harmed when tested one at a time; same 2026 study, and harm didn't visibly add up"
+        },
+        {
+          "claimId": "agentic_coding-20",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Share of context files with security, performance and test rules, 2025; describes files, not agent behavior"
+        },
+        {
+          "claimId": "agentic_coding-19",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: a repository overview is what helps. Contradicted in 2026"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.check-rules-while-the-agent-works",
+      "category": "Context Files & Memory",
+      "action": "Choose where and when to check that an agent still follows a rule it was given",
+      "principle": "A rule that was read or remembered can still be broken, so check the work itself, late in the session and before the action takes effect",
+      "prerequisites": [
+        "An agent loads rules or saved notes into its context",
+        "A script can reject some kinds of output automatically"
+      ],
+      "misconception": "Once a rule is in the agent's context or memory, the agent will keep following it",
+      "limits": [
+        "The decline within a session was found during analysis in one 2026 study and wasn't a steady slope",
+        "The runtime checks were tested with simulated users in one study, and violations didn't fall to zero",
+        "Some corrections can't be expressed as a simple check"
+      ],
+      "takeaway": "Turn checkable corrections into automatic checks, run them before the action, and look hardest at the end of long sessions",
+      "situations": [
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.day-before-month",
+          "pattern": "choose-the-safeguard",
+          "description": "A report agent has a saved correction in its context and still breaks it now and then."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.sixty-functions",
+          "pattern": "locate-the-extra-misses",
+          "description": "Long sessions miss a logging rule far more often than short ones do."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.twenty-short-trials",
+          "pattern": "spot-the-untested-condition",
+          "description": "A rule passes in 20 one-function sessions before a 50-function session."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.four-user-corrections",
+          "pattern": "sort-by-checkability",
+          "description": "A developer decides which user corrections can become automatic rejections."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.sunday-emails",
+          "pattern": "find-the-wrong-moment",
+          "description": "A check catches each forbidden email after it has been sent."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.length-or-payments",
+          "pattern": "separate-two-causes",
+          "description": "Late functions and payments functions are the same ones, and both are blamed."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.falling-average",
+          "pattern": "break-down-the-metric",
+          "description": "A company-wide compliance number falls while sessions get longer."
+        },
+        {
+          "id": "agentic_coding.check-rules-while-the-agent-works.dollars-to-euros",
+          "pattern": "find-the-missing-step-in-a-process",
+          "description": "An old automatic check blocks agents that follow a new company rule."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-14",
+          "role": "supports",
+          "basis": "observed",
+          "note": "About 5.6 percent lower odds of compliance per generated function; 1,650 Claude Code sessions, 2026, not pre-specified"
+        },
+        {
+          "claimId": "agentic_coding-125",
+          "role": "supports",
+          "basis": "observed",
+          "note": "57.5 percent of applicable preference checks violated with memory in place; runtime checks cut violations; one 2026 study"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.store-lessons-that-hold-up",
+      "category": "Context Files & Memory",
+      "action": "Decide what an agent's long-term memory should keep, and test whether the memory pays off",
+      "principle": "Memory passes on whatever it holds, right or wrong, so its value depends on verified, transferable content and shows up only against the same agent without it",
+      "prerequisites": [
+        "An agent can save notes and load them in a later session"
+      ],
+      "misconception": "An agent with memory gets better with use, and more memory is better than less",
+      "limits": [
+        "Verified experience did bring small gains in one 2026 benchmark",
+        "Exact steps can still suit a job that never changes",
+        "Results come from coding benchmarks of 2025 and 2026"
+      ],
+      "takeaway": "Save checked lessons, remove wrong ones with everything built on them, and keep a memory-off baseline",
+      "situations": [
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.notes-on-every-bug",
+          "pattern": "pick-the-fair-comparison",
+          "description": "A developer wants to know whether an agent's saved bug notes lead to more fixes."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.renamed-release-branch",
+          "pattern": "predict-from-a-stale-fact",
+          "description": "An agent holds an outdated note about the release branch."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.shop-to-hotel",
+          "pattern": "choose-the-note-that-travels",
+          "description": "A lesson from one app should help an agent in a different app."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.double-shipping-refund",
+          "pattern": "cut-the-source",
+          "description": "A wrong refund is stored as an example and gets copied."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.self-rated-fixes",
+          "pattern": "replace-the-filter",
+          "description": "An agent picks its own examples by self-rating, and wrong fixes get in."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.right-note-no-fix",
+          "pattern": "separate-two-measures",
+          "description": "A memory tool finds the right notes, and the number of fixed bugs stays flat."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.everything-is-in-there",
+          "pattern": "find-the-gap-in-an-argument",
+          "description": "A colleague argues that a full record must be at least as good as short lessons."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.vague-time-zone-note",
+          "pattern": "repair-a-weak-note",
+          "description": "An agent turns a specific bug into advice so general that it never helps."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.friday-export",
+          "pattern": "find-where-the-finding-stops",
+          "description": "A colleague applies a finding about new tasks to a job that repeats exactly."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.best-of-twelve",
+          "pattern": "retest-the-winner",
+          "description": "One of 12 memory setups stands out on a small test."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.gift-card-refusals",
+          "pattern": "trace-the-derived-error",
+          "description": "A wrong note is deleted, and the agent keeps acting on it."
+        },
+        {
+          "id": "agentic_coding.store-lessons-that-hold-up.eight-pages-of-notes",
+          "pattern": "question-the-need",
+          "description": "A vendor offers note selection to a project whose notes easily fit."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "11 of 12 solver and memory pairs didn't beat memory off; 111 SWE-rebench targets, 2026"
+        },
+        {
+          "claimId": "agentic_coding-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents copy retrieved executions, so errors and stale facts carry forward; 2025 and 2026 studies"
+        },
+        {
+          "claimId": "agentic_coding-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Abstract insights transferred, low-level traces often hurt; six coding benchmarks, 2026"
+        },
+        {
+          "claimId": "agentic_coding-73",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: persistent memory makes an agent improve with use"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.manage-what-a-run-keeps",
+      "category": "Context Files & Memory",
+      "action": "Plan what stays in an agent's context during a run and how its notes get read and corrected",
+      "principle": "A long run keeps only what you resend or reload, and an agent left to itself seldom opens or corrects its notes, so make both part of the process",
+      "prerequisites": [
+        "An agent resends its history to the model at each step",
+        "Tools can shorten a long history to make room"
+      ],
+      "misconception": "The agent will look things up and update its notes when it needs to, and old output must be carefully preserved",
+      "limits": [
+        "The memory-use results come from one coding task and seven game runs in 2026",
+        "Dropping old output was tested mainly on SWE-agent fixing bugs, where most output can be fetched again"
+      ],
+      "takeaway": "Drop old output that the agent can fetch again, keep lasting rules in a file, and make reading and correcting notes a fixed step",
+      "situations": [
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.folder-of-lessons",
+          "pattern": "first-check-in-the-log",
+          "description": "An agent repeats a mistake that is described in a folder it could have read."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.old-price-table",
+          "pattern": "choose-the-lasting-place",
+          "description": "A chat instruction is lost when a long session is replaced with a summary."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.step-fifty-history",
+          "pattern": "choose-what-to-drop",
+          "description": "A long agent history has to be shortened without hurting the bug fix."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.pay-for-summaries",
+          "pattern": "set-the-bar-for-a-purchase",
+          "description": "A colleague wants to replace free deletion with paid summaries of old output."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.thirty-phone-callers",
+          "pattern": "transfer-a-method-too-far",
+          "description": "A developer wants to reuse the deletion of old output from bug fixing in other jobs."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.full-disk-note",
+          "pattern": "build-in-the-correction",
+          "description": "An agent's own output contradicts an old note, and the note stays."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.quadrupled-bill",
+          "pattern": "explain-the-growth",
+          "description": "Jobs get twice as long, and the cost per job goes up almost four times."
+        },
+        {
+          "id": "agentic_coding.manage-what-a-run-keeps.nine-thousand-sessions",
+          "pattern": "project-the-numbers",
+          "description": "Usage numbers show many additions, few reads and almost no corrections."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "No memory operations in 114 turns in one run, no revision in another agent; small samples, 2026"
+        },
+        {
+          "claimId": "agentic_coding-76",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Dropping old observations matched summarizing at about half the cost of the raw agent; SWE-agent, 2025"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.add-skills-without-breaking-work",
+      "category": "Context Files & Memory",
+      "action": "Judge an agent skill by the tasks it breaks as well as the tasks it fixes",
+      "principle": "A skill changes the agent's behavior by being in its context, so a focused skill helps while a broad or nearly fitting one can break work that went fine before",
+      "prerequisites": [
+        "A skill is a set of written instructions for one kind of job that an agent can load"
+      ],
+      "misconception": "A skill can only help, because the agent ignores what it doesn't need",
+      "limits": [
+        "Gains varied widely between models and apps in 2026",
+        "The comparison of personal and pooled skills is one study with a simulated developer"
+      ],
+      "takeaway": "Keep a skill focused, rerun tasks that already passed after each change, and build shared skills from many people's work",
+      "situations": [
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.customs-form",
+          "pattern": "choose-the-scope",
+          "description": "A developer picks the scope of a first skill for an agent that fills in one form badly."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.slides-and-spreadsheets",
+          "pattern": "explain-a-side-effect",
+          "description": "An unrelated and unopened skill changes the output of a spreadsheet job."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.twelve-sessions-or-two-hundred",
+          "pattern": "explain-uneven-results",
+          "description": "A skill from one person's sessions works unevenly, and a pooled skill works steadily."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.nine-extra-parts",
+          "pattern": "pick-the-right-baseline",
+          "description": "A useful three-part skill gets nine more parts and passes fewer tasks."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.table-skill-total",
+          "pattern": "look-behind-the-total",
+          "description": "The total number of passes rises after a skill is added to a writing agent."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.skill-a-against-b",
+          "pattern": "choose-the-runs-to-read",
+          "description": "Two skills fix about the same number of tasks, and one breaks far more."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.four-skills-of-three",
+          "pattern": "check-the-likely-cause",
+          "description": "A large skill is split into four, and the results stay the same."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.missing-penalties",
+          "pattern": "explain-the-omission",
+          "description": "A contract skill nearly fits the job, and a requested part disappears."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.forty-or-one",
+          "pattern": "choose-what-to-maintain",
+          "description": "A company compares personal skills with one skill built from everybody's work."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.nineteen-sections",
+          "pattern": "explain-the-slow-decline",
+          "description": "A skill gains one tested section after each failure and gets worse overall."
+        },
+        {
+          "id": "agentic_coding.add-skills-without-breaking-work.mostly-priya",
+          "pattern": "look-inside-the-pool",
+          "description": "A skill called shared comes mostly from the work of one developer."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Curated skills raised average pass rate from 33.9 to 50.5 percent; at most three modules beat larger bundles; 87 tasks, 2026"
+        },
+        {
+          "claimId": "agentic_coding-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Best skills win mainly by regressing less, and an uninvoked skill still changes behavior; 2026"
+        },
+        {
+          "claimId": "agentic_coding-105",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Pooled generic skills gave larger and steadier gains than personal ones; 13 developers, one 2026 study"
+        },
+        {
+          "claimId": "agentic_coding-104",
+          "role": "background",
+          "basis": "observed",
+          "note": "Folklore: adding a skill can only help"
+        }
+      ]
+    },
+    {
+      "id": "agentic_coding.get-skills-found-and-followed",
+      "category": "Context Files & Memory",
+      "action": "Find the step at which an available skill fails to reach the agent's work",
+      "principle": "A skill pays off only if the agent finds it, opens it, follows it and gets something it can act on, and each step can fail alone",
+      "prerequisites": [
+        "An agent may have to choose a skill from a library",
+        "Logs show which files an agent opened and what it did"
+      ],
+      "misconception": "A good skill that is installed or opened has been used",
+      "limits": [
+        "Results differ between models and between the apps that run them",
+        "The layout study covers 82 tasks and found a small gain in passes"
+      ],
+      "takeaway": "Measure finding, opening and following separately, and test skills in the app and library where they'll run",
+      "situations": [
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.invoice-in-a-library",
+          "pattern": "remove-the-weak-step",
+          "description": "A developer already knows which of 5,000 skills fits an invoice job."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.expense-skill-split",
+          "pattern": "direct-effect-or-hoped-effect",
+          "description": "A long skill becomes a short page with pointers, and its content stays the same."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.five-to-a-hundred",
+          "pattern": "predict-the-side-effect",
+          "description": "A manager wants to grow an agent's skill set from five to 100."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.closed-refund-skill",
+          "pattern": "find-the-failing-step",
+          "description": "A refund skill works when opened and stays closed in most jobs."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.eight-deploy-steps",
+          "pattern": "check-the-stronger-claim",
+          "description": "A colleague counts an opened skill as a used skill."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.euros-for-yen",
+          "pattern": "insert-the-missing-step",
+          "description": "Search returns skills that nearly fit, and following them literally fails."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.ceiling-on-refunds",
+          "pattern": "compute-the-ceiling",
+          "description": "A skill loses jobs at two stages, and only the second one will be improved."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.onboarding-background",
+          "pattern": "look-past-usage",
+          "description": "An agent opens all the files of a skill, and none of them helps with the job."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.sixteen-more-passes",
+          "pattern": "find-the-missing-number",
+          "description": "A new skill layout brings a small gain and more reading on 10,000 jobs a month."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.one-winner-three-apps",
+          "pattern": "design-the-selection-test",
+          "description": "A model chosen in one agent app loses its lead in two others."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.ten-of-sixty",
+          "pattern": "prioritize-the-rollout",
+          "description": "A team can restructure only 10 of its 60 skills."
+        },
+        {
+          "id": "agentic_coding.get-skills-found-and-followed.nine-hundred-passed",
+          "pattern": "repair-the-gatekeeping",
+          "description": "Each skill in a library passed its test, and agents that search the library gain little."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "agentic_coding-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Gains fall toward the no-skill baseline when agents retrieve from 34,000 real skills; refinement recovers much; 2026"
+        },
+        {
+          "claimId": "agentic_coding-106",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Progressive disclosure raised resources touched from 1.18 to 3.85 and passing trials by 4.1 percent; one 2026 study"
+        },
+        {
+          "claimId": "agentic_coding-107",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents fail to trigger or follow skills they hold; best score 0.613 of 1; rankings shifted with the harness; 2026"
+        }
+      ]
+    }
+  ]
+}
