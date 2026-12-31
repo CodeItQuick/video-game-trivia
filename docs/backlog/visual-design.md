@@ -64,7 +64,7 @@ The epic closes after QUIZ-1391 to QUIZ-1404 are done or skipped, and after an
 `adversarial-pr-review` of its whole diff.
 
 The review of QUIZ-1391 to QUIZ-1404 ran on 2026-12-31, with one more pass for QUIZ-1401. The
-defects are fixed, and QUIZ-1405 and QUIZ-1406 hold the rest.
+defects are fixed, and QUIZ-1405 holds what is left to decide.
 
 ### QUIZ-1391 · Give every screen the Catalogue colors and font
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -675,8 +675,9 @@ these, so the build followed them.
 - Each detail has a decision here, and the code and `docs/design/catalogue.md` agree with it
 
 ### QUIZ-1406 · Give the question screen a main heading
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** none
+**Shipped:** 2026-12-31. The question is the `h1` in `GamePlay.vue`, and the verdict is the `h1` of the reply that takes its place. An answer option has the 3 px ring.
 **Discovered by:** the interface review of E108 on 2026-12-31. It is older than E108. The
 question in `GamePlay.vue` is an `h3`, and the screen has no `h1` or `h2`, so a screen reader
 that jumps by heading finds no title of the page. The answer options also keep a 2 px focus
@@ -708,4 +709,4 @@ as any other page.
 | QUIZ-1403 | Open each chapter with its cover | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1404 | Say "subject" in place of "branch" | E108 The Catalogue Design | P3 | Yes |
 | QUIZ-1405 | Decide three details that the E108 review questioned | E108 The Catalogue Design | P3 | No |
-| QUIZ-1406 | Give the question screen a main heading | E108 The Catalogue Design | P3 | No |
+| QUIZ-1406 | Give the question screen a main heading | E108 The Catalogue Design | P3 | Yes |
