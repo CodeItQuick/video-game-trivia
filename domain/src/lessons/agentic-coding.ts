@@ -2361,13 +2361,13 @@ export const whoCatchesMisalignment: Lesson = {
                 reply: 'They all passed. It picked the wrong date library in the first file and used it in all 40.',
             },
             {
+                text: 'Tell it to check its own work at the end.',
+                reply: 'It checked, and told me everything looks good. All 40 files use the wrong library.',
+            },
+            {
                 text: 'Let it do one file, read it, then let it go on.',
                 reply: 'Good thing I looked. The first file used the wrong date library. One line from me, and the other 39 came out right.',
                 right: true,
-            },
-            {
-                text: 'Tell it to check its own work at the end.',
-                reply: 'It checked, and told me everything looks good. All 40 files use the wrong library.',
             },
         ],
         walkedIn: 'It\'ll notice its own mistake.',
