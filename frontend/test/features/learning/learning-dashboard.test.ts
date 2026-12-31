@@ -136,9 +136,7 @@ describe('LearningDashboard', () => {
     const wrapper = await mountWith({}, { 'GET /api/learning': { status: 503 } });
 
     const error = textAt(wrapper, '[role="alert"] span');
-    const ready = wrapper.emitted('ready');
     expect(error).toBe('Your next step did not load. The branches below still work.');
-    expect(ready).toBeUndefined();
   });
 });
 

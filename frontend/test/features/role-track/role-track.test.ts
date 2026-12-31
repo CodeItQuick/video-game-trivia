@@ -13,7 +13,7 @@ import { attemptAt, summaryOf } from '../../support/quiz-attempts';
 
 // The dashboard has its own spec, and its own request. QUIZ-1187.
 vi.mock('../../../src/features/learning/LearningDashboard.vue', () => ({
-  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting'], emits: ['ready', 'startQuiz', 'reset'], template: '<div />' },
+  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting'], emits: ['startQuiz', 'reset'], template: '<div />' },
 }));
 
 /**
@@ -413,13 +413,13 @@ describe('RoleTrack', () => {
     ]);
   });
 
-  it('says what a branch is to a player who started', async () => {
+  it('says how many subjects the track has to a player who started, with no lessons', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
     const trackSubtitle = wrapper.find('.track-subtitle');
     const trackSubtitleText = trackSubtitle.text();
-    expect(trackSubtitleText).toBe('Each branch tests what you know of one subject.');
+    expect(trackSubtitleText).toBe('4 subjects. Take a quiz on one, then come back for the next.');
   });
 
   // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
@@ -566,16 +566,13 @@ const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) => {
 describe('RoleTrack – the next step', () => {
   const STAFF = rating(4, 'Staff', 2400);
 
-  it('marks no next step before the player has a rung, so the role test keeps the accent', async () => {
+  it('marks no next step before the player has a rung', async () => {
     const fundamentals = branch('fundamentals', 'Fundamentals', 'developer');
     mockFetchJson({ ...TRACK, branches: [fundamentals] });
     const wrapper = await mountTrack();
 
     const nextStepIds = nextSteps(wrapper);
     expect(nextStepIds).toEqual([]);
-    const startRoleTest = wrapper.find('#start-role-test');
-    const startRoleTestClasses = startRoleTest.classes();
-    expect(startRoleTestClasses).not.toContain('track-test__start--secondary');
   });
 
   // QUIZ-1141.
@@ -598,9 +595,6 @@ describe('RoleTrack – the next step', () => {
     const fundamentalsNext = wrapper.find('#branch-fundamentals .branch__next');
     const fundamentalsNextText = fundamentalsNext.text();
     expect(fundamentalsNextText).toBe('Next step');
-    const startRoleTest = wrapper.find('#start-role-test');
-    const startRoleTestClasses = startRoleTest.classes();
-    expect(startRoleTestClasses).toContain('track-test__start--secondary');
   });
 
   it('passes over a complete branch and a branch with no bank', async () => {
@@ -665,11 +659,20 @@ describe('RoleTrack and the dashboard', () => {
   const NEW_PLAYER = { ...TRACK, rating: { score: 0, complete: 0, rateable: 3 }, branches: [branch('fundamentals', 'Fundamentals', 'developer')] };
 
   it('tells a new player what the page is for', async () => {
-    mockFetchJson(NEW_PLAYER);
+    const twelve = Array.from({ length: 12 }, (_, index) => ({ ...branch(`subject-${index}`, `Subject ${index}`, 'developer'), lessonCount: 26 }));
+    const branches = [{ ...twelve[0]!, lessonCount: 36 }, ...twelve.slice(1)];
+    mockFetchJson({ ...NEW_PLAYER, branches });
     const wrapper = await mountTrack();
 
     const subtitle = wrapper.get('.track-subtitle').text();
-    expect(subtitle).toContain('Read a short lesson, take a quiz');
+    expect(subtitle).toBe('12 subjects and 322 short lessons. Read one, take a quiz on it, then come back for the next.');
+  });
+
+  it('counts one subject and one lesson in the singular', async () => {
+    const wrapper = await mountWith({ ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 1 });
+
+    const subtitle = wrapper.get('.track-subtitle').text();
+    expect(subtitle).toBe('1 subject and 1 short lesson. Read one, take a quiz on it, then come back for the next.');
   });
 
   it('shows a new player no row of zeros', async () => {
@@ -680,14 +683,25 @@ describe('RoleTrack and the dashboard', () => {
     expect(zeros).toHaveLength(0);
   });
 
-  it('leaves the accent to the dashboard once that has an activity', async () => {
-    mockFetchJson(NEW_PLAYER);
+  it.each([
+    ['a new player', NEW_PLAYER],
+    ['a returning player', TRACK],
+  ])('keeps the role test secondary for %s', async (_name, track) => {
+    mockFetchJson(track);
     const wrapper = await mountTrack();
-    wrapper.findComponent({ name: 'LearningDashboard' }).vm.$emit('ready');
-    await flushPromises();
 
     const classes = wrapper.get('#start-role-test').classes();
-    expect(classes).toContain('track-test__start--secondary');
+    expect(classes).toContain('app-button--secondary');
+  });
+
+  it('puts the score of a returning player below the subjects', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    const scoreAfterSubjects = wrapper.findAll('.track-list ~ .track-progress .track-score');
+    const heading = wrapper.get('.track-progress h2').text();
+    expect(scoreAfterSubjects).toHaveLength(1);
+    expect(heading).toBe('Your progress');
   });
 
   it('starts the topic quiz that the dashboard asks for', async () => {

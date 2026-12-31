@@ -22,7 +22,7 @@ async function playOneQuiz(page: Page) {
 // QUIZ-1187, QUIZ-1186.
 test('a new player gets a first lesson, and continues it at the same step in a cleared browser store', async ({ page }) => {
     await openTrack(page, TRACK);
-    await expect(page.locator('.track-subtitle')).toContainText('Read a short lesson');
+    await expect(page.locator('.track-subtitle')).toContainText('short lessons');
     await page.locator('.learning-next__go').click();
     await expect(page.locator('.lesson-step-count')).toContainText('Step 1 of');
     const saved = page.waitForResponse(isSecondStepSaved);
@@ -99,7 +99,9 @@ test('a reset empties the mistakes', async ({ page }) => {
     page.on('dialog', dialog => dialog.accept());
     await page.locator('.study-settings summary').click();
     await page.locator('#reset-progress').click();
-    await expect(page.locator('.track-subtitle')).toContainText('Read a short lesson');
+    // QUIZ-1395. The line below shows before the reset too. The counts go only after it.
+    await expect(page.locator('.track-counts')).toHaveCount(0);
+    await expect(page.locator('.track-subtitle')).toContainText('short lessons');
 
     await page.locator('#nav-mistakes').click();
     await expect(page.locator('.mistakes-empty')).toBeVisible();

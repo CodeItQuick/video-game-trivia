@@ -21,7 +21,6 @@ const properties = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  ready: [];
   startQuiz: [questionerType: string, topic?: string];
   reset: [];
 }>();
@@ -40,7 +39,6 @@ const load = async () => {
   try {
     learning.value = await api.get<LearningResponse>('/api/learning', { track: properties.trackId, tz: timeZone() });
     shown.value = 0;
-    emit('ready');
   } catch {
     loadError.value = true;
   }
