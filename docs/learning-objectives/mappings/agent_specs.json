@@ -1,0 +1,2805 @@
+{
+  "area": "agent_specs",
+  "questions": [
+    {
+      "questionKey": "aV5k9OK5nyAY",
+      "version": "aV5k9OK5nyAY",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.library-reminder-pair"
+    },
+    {
+      "questionKey": "+GgJ+GL1HxMw",
+      "version": "+GgJ+GL1HxMw",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.tennis-day-or-night"
+    },
+    {
+      "questionKey": "XL4C4NIgqCky",
+      "version": "XL4C4NIgqCky",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.three-test-databases"
+    },
+    {
+      "questionKey": "PerOQZlhb22p",
+      "version": "PerOQZlhb22p",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.steps-after-code"
+    },
+    {
+      "questionKey": "PXQEgF2glY5f",
+      "version": "PXQEgF2glY5f",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.returns-email-step"
+    },
+    {
+      "questionKey": "x5+czkYFT32q",
+      "version": "x5+czkYFT32q",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.tax-in-900-files"
+    },
+    {
+      "questionKey": "D8+Jmj8PPA3+",
+      "version": "D8+Jmj8PPA3+",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.free-shipping-at-fifty"
+    },
+    {
+      "questionKey": "Ws5mnqnlkRis",
+      "version": "Ws5mnqnlkRis",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.nine-times-the-tests"
+    },
+    {
+      "questionKey": "5rxUnDkuW7vw",
+      "version": "5rxUnDkuW7vw",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.loyalty-points-in-browser"
+    },
+    {
+      "questionKey": "itWv14wDoQWn",
+      "version": "itWv14wDoQWn",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.two-shipping-limits"
+    },
+    {
+      "questionKey": "4sgP5QfBfSvh",
+      "version": "4sgP5QfBfSvh",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.three-cafes"
+    },
+    {
+      "questionKey": "xnPRM82gZIrL",
+      "version": "xnPRM82gZIrL",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.midnight-meeting"
+    },
+    {
+      "questionKey": "Zth/z7VgV0Iu",
+      "version": "Zth/z7VgV0Iu",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.gift-card-refund"
+    },
+    {
+      "questionKey": "AUsCRWGrd/yP",
+      "version": "AUsCRWGrd/yP",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.full-shop-server"
+    },
+    {
+      "questionKey": "hdSQMcrkO3+C",
+      "version": "hdSQMcrkO3+C",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.gift-card-currency"
+    },
+    {
+      "questionKey": "rVkNB4/YSFTa",
+      "version": "rVkNB4/YSFTa",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.price-import-plan"
+    },
+    {
+      "questionKey": "rnTIpr8UY3XZ",
+      "version": "rnTIpr8UY3XZ",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.part-refund-hand-off"
+    },
+    {
+      "questionKey": "7ozsdjR0puua",
+      "version": "7ozsdjR0puua",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.skipped-reminder-step"
+    },
+    {
+      "questionKey": "k7op6V6gjmKZ",
+      "version": "k7op6V6gjmKZ",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.one-night-two-charges"
+    },
+    {
+      "questionKey": "mjMNBwtjLm98",
+      "version": "mjMNBwtjLm98",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.printed-start-time"
+    },
+    {
+      "questionKey": "eCrz7WTdkr+O",
+      "version": "eCrz7WTdkr+O",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.parking-garage-order"
+    },
+    {
+      "questionKey": "3eMDqBmNUv4d",
+      "version": "3eMDqBmNUv4d",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.sixth-document-fixed"
+    },
+    {
+      "questionKey": "NnGffOT6uAKP",
+      "version": "NnGffOT6uAKP",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.four-day-document"
+    },
+    {
+      "questionKey": "9IXDSBHK3vFA",
+      "version": "9IXDSBHK3vFA",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.gym-stories"
+    },
+    {
+      "questionKey": "5BWM/mj3H1CB",
+      "version": "5BWM/mj3H1CB",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.gift-card-scenarios"
+    },
+    {
+      "questionKey": "7cT7Wy3jxQt8",
+      "version": "7cT7Wy3jxQt8",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.fifty-dollar-gift-card"
+    },
+    {
+      "questionKey": "3rvOAQGvF/3g",
+      "version": "3rvOAQGvF/3g",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.dollars-or-cents"
+    },
+    {
+      "questionKey": "AgH9QcgtbnRp",
+      "version": "AgH9QcgtbnRp",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.one-spec-this-week"
+    },
+    {
+      "questionKey": "Zz2A9EZyaSoG",
+      "version": "Zz2A9EZyaSoG",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.pasted-ticket"
+    },
+    {
+      "questionKey": "NPuMPkutLYz6",
+      "version": "NPuMPkutLYz6",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.upload-page-reminder"
+    },
+    {
+      "questionKey": "SakYdwSylKl0",
+      "version": "SakYdwSylKl0",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.order-lookup"
+    },
+    {
+      "questionKey": "3BhyCP5faYYO",
+      "version": "3BhyCP5faYYO",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.bakery-top-customers"
+    },
+    {
+      "questionKey": "7UlvHPrYemtb",
+      "version": "7UlvHPrYemtb",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.hotel-cancel-button"
+    },
+    {
+      "questionKey": "9ViNhC+I87/G",
+      "version": "9ViNhC+I87/G",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.shoe-returns-ten-minutes"
+    },
+    {
+      "questionKey": "MTRNrIqsQujj",
+      "version": "MTRNrIqsQujj",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.twenty-tickets"
+    },
+    {
+      "questionKey": "igby59544m/O",
+      "version": "igby59544m/O",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.gym-app-gap"
+    },
+    {
+      "questionKey": "hKHhOPsVm2Wt",
+      "version": "hKHhOPsVm2Wt",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.sister-app-plan"
+    },
+    {
+      "questionKey": "ZXgmxBoaTz8m",
+      "version": "ZXgmxBoaTz8m",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.children-pay-nothing"
+    },
+    {
+      "questionKey": "tks0VeLtU7BI",
+      "version": "tks0VeLtU7BI",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.gym-renewals"
+    },
+    {
+      "questionKey": "vbPVo4GMJD0O",
+      "version": "vbPVo4GMJD0O",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.planted-shop-mistakes"
+    },
+    {
+      "questionKey": "3g6/nxHPhgTt",
+      "version": "3g6/nxHPhgTt",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.two-story-checkers"
+    },
+    {
+      "questionKey": "9lWNXtgjyus7",
+      "version": "9lWNXtgjyus7",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.larger-version-offered"
+    },
+    {
+      "questionKey": "Mqvi3VFWP7dm",
+      "version": "Mqvi3VFWP7dm",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.cake-orders"
+    },
+    {
+      "questionKey": "wu+v2uaiKoR4",
+      "version": "wu+v2uaiKoR4",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.free-shipping-banner"
+    },
+    {
+      "questionKey": "VYS3aURovoa6",
+      "version": "VYS3aURovoa6",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.five-hours-either-way"
+    },
+    {
+      "questionKey": "850dy8rO7erO",
+      "version": "850dy8rO7erO",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.hotel-cancellation-draft"
+    },
+    {
+      "questionKey": "THfB2bmvo1QB",
+      "version": "THfB2bmvo1QB",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.password-reset"
+    },
+    {
+      "questionKey": "6rLkMYqn5aLZ",
+      "version": "6rLkMYqn5aLZ",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.stock-report"
+    },
+    {
+      "questionKey": "p5O+6sB3or5x",
+      "version": "p5O+6sB3or5x",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.orders-to-a-file"
+    },
+    {
+      "questionKey": "uLrpRVA+q9y0",
+      "version": "uLrpRVA+q9y0",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.library-sunday-fees"
+    },
+    {
+      "questionKey": "qwmSLszyowXF",
+      "version": "qwmSLszyowXF",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.nickname-four-places"
+    },
+    {
+      "questionKey": "P1OWkknn48/V",
+      "version": "P1OWkknn48/V",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.exact-button-ticket"
+    },
+    {
+      "questionKey": "E0vnC4axC6R3",
+      "version": "E0vnC4axC6R3",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.cancel-rule-misread"
+    },
+    {
+      "questionKey": "K/uFH4V5+8AJ",
+      "version": "K/uFH4V5+8AJ",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.guessed-bug-location"
+    },
+    {
+      "questionKey": "zF/QgvmaKHG7",
+      "version": "zF/QgvmaKHG7",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.five-relevant-steps"
+    },
+    {
+      "questionKey": "yrsUTeoYrbCh",
+      "version": "yrsUTeoYrbCh",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.late-patient"
+    },
+    {
+      "questionKey": "dnTN2Vbgpv88",
+      "version": "dnTN2Vbgpv88",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.book-search-and-fine"
+    },
+    {
+      "questionKey": "0wZ/4Cm8YXZl",
+      "version": "0wZ/4Cm8YXZl",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.june-rent"
+    },
+    {
+      "questionKey": "B0VkBXzdPBt1",
+      "version": "B0VkBXzdPBt1",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.hotel-date-change"
+    },
+    {
+      "questionKey": "bssXSBCmxnJR",
+      "version": "bssXSBCmxnJR",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.expired-card-line"
+    },
+    {
+      "questionKey": "eC0Fbvlow8qO",
+      "version": "eC0Fbvlow8qO",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.lift-door-syntax"
+    },
+    {
+      "questionKey": "k/xMmS06Ui9/",
+      "version": "k/xMmS06Ui9/",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.march-release-spec"
+    },
+    {
+      "questionKey": "8LoWBx9uowZB",
+      "version": "8LoWBx9uowZB",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.event-app-second-version"
+    },
+    {
+      "questionKey": "nQv7KsRLpu5c",
+      "version": "nQv7KsRLpu5c",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.forty-minute-rule"
+    },
+    {
+      "questionKey": "0MpVPKzyPr/S",
+      "version": "0MpVPKzyPr/S",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.no-ratings-yet"
+    },
+    {
+      "questionKey": "FYkK2U1gjOig",
+      "version": "FYkK2U1gjOig",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.price-checker-rules"
+    },
+    {
+      "questionKey": "Y5+4mw1Nndil",
+      "version": "Y5+4mw1Nndil",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.gift-card-line"
+    },
+    {
+      "questionKey": "j5xgtPSaKipw",
+      "version": "j5xgtPSaKipw",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.cinema-fifteen-questions"
+    },
+    {
+      "questionKey": "5ulzMvMB+ZjS",
+      "version": "5ulzMvMB+ZjS",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.invoice-score-trial"
+    },
+    {
+      "questionKey": "j/m/P/7iNGFN",
+      "version": "j/m/P/7iNGFN",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.bike-rental-repair"
+    },
+    {
+      "questionKey": "lsX+OiA0vURC",
+      "version": "lsX+OiA0vURC",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.recipe-app-from-scratch"
+    },
+    {
+      "questionKey": "MDSht41PeE1e",
+      "version": "MDSht41PeE1e",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.late-fee-days"
+    },
+    {
+      "questionKey": "tAg3IuRTQKM3",
+      "version": "tAg3IuRTQKM3",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.closed-seat-service"
+    },
+    {
+      "questionKey": "fdMlXr8xP7ei",
+      "version": "fdMlXr8xP7ei",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.sorted-names"
+    },
+    {
+      "questionKey": "SfmAcrij673Q",
+      "version": "SfmAcrij673Q",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.query-in-the-page"
+    },
+    {
+      "questionKey": "Dt62JmVmxpZ1",
+      "version": "Dt62JmVmxpZ1",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.empty-shopping-list"
+    },
+    {
+      "questionKey": "zI9ok2F/56UD",
+      "version": "zI9ok2F/56UD",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.busy-shop-database"
+    },
+    {
+      "questionKey": "EV87miWf5chr",
+      "version": "EV87miWf5chr",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.pump-rule-in-five"
+    },
+    {
+      "questionKey": "qSwE5QdCqGYn",
+      "version": "qSwE5QdCqGYn",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.monday-and-tuesday"
+    },
+    {
+      "questionKey": "33wp17TVjtaS",
+      "version": "33wp17TVjtaS",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.library-fines-report"
+    },
+    {
+      "questionKey": "MdVrThScxNfQ",
+      "version": "MdVrThScxNfQ",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.third-of-the-price"
+    },
+    {
+      "questionKey": "Npb1QLF1Qfbh",
+      "version": "Npb1QLF1Qfbh",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.payroll-monday-tuesday"
+    },
+    {
+      "questionKey": "tZk9RKHTJ3/H",
+      "version": "tZk9RKHTJ3/H",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.nightly-late-fees"
+    },
+    {
+      "questionKey": "fjF4J8l6OG++",
+      "version": "fjF4J8l6OG++",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.bookings-with-ease"
+    },
+    {
+      "questionKey": "TL23tdaMTALN",
+      "version": "TL23tdaMTALN",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.holiday-page"
+    },
+    {
+      "questionKey": "WFaojFK2soFS",
+      "version": "WFaojFK2soFS",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.tax-sample-item"
+    },
+    {
+      "questionKey": "3lCzuDAW2NSe",
+      "version": "3lCzuDAW2NSe",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.build-or-ask-line"
+    },
+    {
+      "questionKey": "vyNFbfhH7xOt",
+      "version": "vyNFbfhH7xOt",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.museum-four-choices"
+    },
+    {
+      "questionKey": "wSPTQrf9Z7ik",
+      "version": "wSPTQrf9Z7ik",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.three-stage-bug-fixer"
+    },
+    {
+      "questionKey": "J3GTPv/Iwf0a",
+      "version": "J3GTPv/Iwf0a",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.duplicate-customers"
+    },
+    {
+      "questionKey": "mTAkCVfBsOAM",
+      "version": "mTAkCVfBsOAM",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.budget-sheet-plan-mode"
+    },
+    {
+      "questionKey": "XEtWSVmYBkQ8",
+      "version": "XEtWSVmYBkQ8",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.renew-a-loan"
+    },
+    {
+      "questionKey": "ifMC1cDBz2Kn",
+      "version": "ifMC1cDBz2Kn",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.five-book-limit"
+    },
+    {
+      "questionKey": "DlWayU/Quwo3",
+      "version": "DlWayU/Quwo3",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.readable-opening-hours"
+    },
+    {
+      "questionKey": "V/Mu6af52cLM",
+      "version": "V/Mu6af52cLM",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.empty-sorted-list"
+    },
+    {
+      "questionKey": "XNocBW1Q3dm2",
+      "version": "XNocBW1Q3dm2",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.bill-for-zero"
+    },
+    {
+      "questionKey": "k2bCpNc1Qe3x",
+      "version": "k2bCpNc1Qe3x",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.output-file-names"
+    },
+    {
+      "questionKey": "pF8eYrR506Ne",
+      "version": "pF8eYrR506Ne",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.sixty-thousand-projects"
+    },
+    {
+      "questionKey": "e2/ERZGWtgHz",
+      "version": "e2/ERZGWtgHz",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.three-day-returns-build"
+    },
+    {
+      "questionKey": "B4WfV81kx+E+",
+      "version": "B4WfV81kx+E+",
+      "file": "junior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.recipe-app-first-try"
+    },
+    {
+      "questionKey": "2CoCgCOcZHcp",
+      "version": "2CoCgCOcZHcp",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.coupon-and-shipping"
+    },
+    {
+      "questionKey": "bZzbTYxG/Zx4",
+      "version": "bZzbTYxG/Zx4",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.library-line-by-line"
+    },
+    {
+      "questionKey": "DX2J1ve14iLs",
+      "version": "DX2J1ve14iLs",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.total-includes-tax"
+    },
+    {
+      "questionKey": "uYDvN00AbbvC",
+      "version": "uYDvN00AbbvC",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.polished-export-ticket"
+    },
+    {
+      "questionKey": "5pgabtQQuTUS",
+      "version": "5pgabtQQuTUS",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.reminder-email-notes"
+    },
+    {
+      "questionKey": "53UxU82Z/vrh",
+      "version": "53UxU82Z/vrh",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.florist-four-gaps"
+    },
+    {
+      "questionKey": "c5UGH9kn/0fr",
+      "version": "c5UGH9kn/0fr",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.eight-task-report"
+    },
+    {
+      "questionKey": "G6CyiJeOR1JE",
+      "version": "G6CyiJeOR1JE",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.same-second-seat"
+    },
+    {
+      "questionKey": "i7lfu04ZD4VV",
+      "version": "i7lfu04ZD4VV",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.mostly-coupon-tests"
+    },
+    {
+      "questionKey": "U+p6eoNW2oUJ",
+      "version": "U+p6eoNW2oUJ",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.restaurant-bill"
+    },
+    {
+      "questionKey": "0eeuNax9eXpE",
+      "version": "0eeuNax9eXpE",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.double-charge-hint"
+    },
+    {
+      "questionKey": "r+rBkC9nGZVp",
+      "version": "r+rBkC9nGZVp",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.test-and-dozen-steps"
+    },
+    {
+      "questionKey": "gdhyc5a3KDBN",
+      "version": "gdhyc5a3KDBN",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.stop-answering-proposal"
+    },
+    {
+      "questionKey": "UKYe5fJ0FxaD",
+      "version": "UKYe5fJ0FxaD",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.cheese-shop-locking"
+    },
+    {
+      "questionKey": "rMakcTT7gwz+",
+      "version": "rMakcTT7gwz+",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.gym-hand-sorted-list"
+    },
+    {
+      "questionKey": "pWQqmALsJz3j",
+      "version": "pWQqmALsJz3j",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.new-model-plan-line"
+    },
+    {
+      "questionKey": "8nFlaKb2HaH8",
+      "version": "8nFlaKb2HaH8",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.dollars-to-cents"
+    },
+    {
+      "questionKey": "59nBhJv99tXn",
+      "version": "59nBhJv99tXn",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.plan-without-repository"
+    },
+    {
+      "questionKey": "hSiNVNT0qQ5E",
+      "version": "hSiNVNT0qQ5E",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.missing-cent"
+    },
+    {
+      "questionKey": "BJmuMfH6ZNh0",
+      "version": "BJmuMfH6ZNh0",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.seventy-of-a-hundred"
+    },
+    {
+      "questionKey": "Ti90NI0Bdxcc",
+      "version": "Ti90NI0Bdxcc",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.overtime-method"
+    },
+    {
+      "questionKey": "ATvxKgJcW+k5",
+      "version": "ATvxKgJcW+k5",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.nine-in-ten"
+    },
+    {
+      "questionKey": "OB6aSb4Cjc4f",
+      "version": "OB6aSb4Cjc4f",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.member-booking-fee"
+    },
+    {
+      "questionKey": "2TbOaNTmY5/W",
+      "version": "2TbOaNTmY5/W",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.priya-checks-flags"
+    },
+    {
+      "questionKey": "ubGIXiz8pfY8",
+      "version": "ubGIXiz8pfY8",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.small-enough-cutoff"
+    },
+    {
+      "questionKey": "lQxz1I5G+rYu",
+      "version": "lQxz1I5G+rYu",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.clinic-routes"
+    },
+    {
+      "questionKey": "k+4Dt5ZhUYQ0",
+      "version": "k+4Dt5ZhUYQ0",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.store-credit-rule"
+    },
+    {
+      "questionKey": "GcK1r/8lR1bK",
+      "version": "GcK1r/8lR1bK",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.photo-gallery-messages"
+    },
+    {
+      "questionKey": "7NyQiGSiXnyr",
+      "version": "7NyQiGSiXnyr",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.seven-password-rules"
+    },
+    {
+      "questionKey": "i7kigQwWa//j",
+      "version": "i7kigQwWa//j",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.forty-weaknesses"
+    },
+    {
+      "questionKey": "b1OlYf9DtDUM",
+      "version": "b1OlYf9DtDUM",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.document-download"
+    },
+    {
+      "questionKey": "3/M7SzOvq+To",
+      "version": "3/M7SzOvq+To",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.school-lunch-questions"
+    },
+    {
+      "questionKey": "hozDU7bwN5jz",
+      "version": "hozDU7bwN5jz",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.three-question-limit"
+    },
+    {
+      "questionKey": "F+Ltskiwnlg7",
+      "version": "F+Ltskiwnlg7",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.the-usual-people"
+    },
+    {
+      "questionKey": "LIL4V8UIbqUS",
+      "version": "LIL4V8UIbqUS",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.loyalty-points-gap"
+    },
+    {
+      "questionKey": "PloGuFRE+lAF",
+      "version": "PloGuFRE+lAF",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.sixty-requirements-audit"
+    },
+    {
+      "questionKey": "dogJt6DVoT5y",
+      "version": "dogJt6DVoT5y",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.vendor-demo"
+    },
+    {
+      "questionKey": "SpaMJTqjNo8q",
+      "version": "SpaMJTqjNo8q",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.sixty-against-one"
+    },
+    {
+      "questionKey": "andmaR21P/OF",
+      "version": "andmaR21P/OF",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.store-credit-refunds"
+    },
+    {
+      "questionKey": "TbPGIbCxX1HB",
+      "version": "TbPGIbCxX1HB",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.hotel-app-score"
+    },
+    {
+      "questionKey": "YGP3D09t9+jC",
+      "version": "YGP3D09t9+jC",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.shared-room"
+    },
+    {
+      "questionKey": "nythHuiv1ss9",
+      "version": "nythHuiv1ss9",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.ticket-shop-transcript"
+    },
+    {
+      "questionKey": "fLUCqhqXiDMi",
+      "version": "fLUCqhqXiDMi",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.farm-shop-follow-ups"
+    },
+    {
+      "questionKey": "joX9nj4MatQ+",
+      "version": "joX9nj4MatQ+",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.order-page-done"
+    },
+    {
+      "questionKey": "qAnn9Fd9d6gq",
+      "version": "qAnn9Fd9d6gq",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.ten-planted-doc-mistakes"
+    },
+    {
+      "questionKey": "q13npoVOKBA/",
+      "version": "q13npoVOKBA/",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.parking-app-refunds"
+    },
+    {
+      "questionKey": "cGaDlcUODxg6",
+      "version": "cGaDlcUODxg6",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.doctor-appointments"
+    },
+    {
+      "questionKey": "DZ75w4eOKPIi",
+      "version": "DZ75w4eOKPIi",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.two-models-same-price"
+    },
+    {
+      "questionKey": "0C3j8mCWdwd1",
+      "version": "0C3j8mCWdwd1",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.two-ways-to-data"
+    },
+    {
+      "questionKey": "JhW5klzLUQft",
+      "version": "JhW5klzLUQft",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.new-room-type"
+    },
+    {
+      "questionKey": "CltQqScVj62X",
+      "version": "CltQqScVj62X",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.staff-discount-notes"
+    },
+    {
+      "questionKey": "ZKLXFZc+FzW+",
+      "version": "ZKLXFZc+FzW+",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.coding-test-winner"
+    },
+    {
+      "questionKey": "zPCueK7afejD",
+      "version": "zPCueK7afejD",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.one-review-slot"
+    },
+    {
+      "questionKey": "qbpRqHnQ1/PG",
+      "version": "qbpRqHnQ1/PG",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.rough-plan-baseline"
+    },
+    {
+      "questionKey": "pQGvFG9o2IA8",
+      "version": "pQGvFG9o2IA8",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.clashing-first-phase"
+    },
+    {
+      "questionKey": "VBCRNlllr+MZ",
+      "version": "VBCRNlllr+MZ",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.florist-cancellation"
+    },
+    {
+      "questionKey": "hhlmXRSegJ+S",
+      "version": "hhlmXRSegJ+S",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.own-invoice"
+    },
+    {
+      "questionKey": "jwMgKCYe+oM+",
+      "version": "jwMgKCYe+oM+",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.leap-day-birthday"
+    },
+    {
+      "questionKey": "z1smq6mrIgR/",
+      "version": "z1smq6mrIgR/",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.overtime-line"
+    },
+    {
+      "questionKey": "9lpeRJ9uj0KW",
+      "version": "9lpeRJ9uj0KW",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.railway-crossing-stages"
+    },
+    {
+      "questionKey": "Gpy83dYU5t81",
+      "version": "Gpy83dYU5t81",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.twenty-cart-checks"
+    },
+    {
+      "questionKey": "/nL+kO9d9/vu",
+      "version": "/nL+kO9d9/vu",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.booking-class-dates"
+    },
+    {
+      "questionKey": "Yh54/Gsw3Jad",
+      "version": "Yh54/Gsw3Jad",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.cents-and-dollars-reports"
+    },
+    {
+      "questionKey": "S4IQteMADjzJ",
+      "version": "S4IQteMADjzJ",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.thirty-ranked-projects"
+    },
+    {
+      "questionKey": "aAnnKHfDzmcV",
+      "version": "aAnnKHfDzmcV",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.delivery-app-objects"
+    },
+    {
+      "questionKey": "WUJ5BrIGR9XZ",
+      "version": "WUJ5BrIGR9XZ",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.twenty-runs-twice"
+    },
+    {
+      "questionKey": "jBtjna1OoWt9",
+      "version": "jBtjna1OoWt9",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.two-required-fields"
+    },
+    {
+      "questionKey": "DucxV+7tZrB9",
+      "version": "DucxV+7tZrB9",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.dentist-coding-tool"
+    },
+    {
+      "questionKey": "inGgkk3MdxgU",
+      "version": "inGgkk3MdxgU",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.hotel-manager-interviews"
+    },
+    {
+      "questionKey": "LXIJGJWVHINi",
+      "version": "LXIJGJWVHINi",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.split-forty-tickets"
+    },
+    {
+      "questionKey": "2H1hakJtAW97",
+      "version": "2H1hakJtAW97",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.gym-renewal-gap"
+    },
+    {
+      "questionKey": "D5M5uEobAU/Z",
+      "version": "D5M5uEobAU/Z",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.stricter-plan-format"
+    },
+    {
+      "questionKey": "Gta6zUoE2yv5",
+      "version": "Gta6zUoE2yv5",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.same-plan-again"
+    },
+    {
+      "questionKey": "1wsORJqCjp+I",
+      "version": "1wsORJqCjp+I",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.saved-results"
+    },
+    {
+      "questionKey": "am59k5lhtU+u",
+      "version": "am59k5lhtU+u",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.print-queue-in-english"
+    },
+    {
+      "questionKey": "86zDjKaNaIxS",
+      "version": "86zDjKaNaIxS",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.warehouse-moves"
+    },
+    {
+      "questionKey": "P7qJh0J02++C",
+      "version": "P7qJh0J02++C",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.three-of-eleven"
+    },
+    {
+      "questionKey": "R8wRPYqWQuDz",
+      "version": "R8wRPYqWQuDz",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.unlabeled-drafts"
+    },
+    {
+      "questionKey": "aOxT1mB9Yx1P",
+      "version": "aOxT1mB9Yx1P",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.reminder-link"
+    },
+    {
+      "questionKey": "euV7mMqsCYg6",
+      "version": "euV7mMqsCYg6",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.second-vendor-agent"
+    },
+    {
+      "questionKey": "CloD/CUX6sNV",
+      "version": "CloD/CUX6sNV",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.applicant-spec-files"
+    },
+    {
+      "questionKey": "heWV3QWH6GRj",
+      "version": "heWV3QWH6GRj",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.june-discount-change"
+    },
+    {
+      "questionKey": "5CSCS8HXcfmT",
+      "version": "5CSCS8HXcfmT",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.minus-five-percent"
+    },
+    {
+      "questionKey": "ajwTG97yGoWH",
+      "version": "ajwTG97yGoWH",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.parcel-tracker-json"
+    },
+    {
+      "questionKey": "kRuQMFZJONsF",
+      "version": "kRuQMFZJONsF",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.plain-text-dates"
+    },
+    {
+      "questionKey": "lotn9KTHwd9s",
+      "version": "lotn9KTHwd9s",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.two-models-two-flaws"
+    },
+    {
+      "questionKey": "z13NWlf59SIe",
+      "version": "z13NWlf59SIe",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.long-spec-short-ticket"
+    },
+    {
+      "questionKey": "o+JeIcNjOrQN",
+      "version": "o+JeIcNjOrQN",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.payroll-server"
+    },
+    {
+      "questionKey": "tBZFZaSNgCRQ",
+      "version": "tBZFZaSNgCRQ",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.where-a-pipeline-fits"
+    },
+    {
+      "questionKey": "xbHDq8BQ7vrU",
+      "version": "xbHDq8BQ7vrU",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.twelve-routes"
+    },
+    {
+      "questionKey": "wlXBe0tznLEA",
+      "version": "wlXBe0tznLEA",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.after-the-rollout"
+    },
+    {
+      "questionKey": "IHceeLUGak+C",
+      "version": "IHceeLUGak+C",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.same-day-rental"
+    },
+    {
+      "questionKey": "obTQEJgNLYJ4",
+      "version": "obTQEJgNLYJ4",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.fifty-day-return"
+    },
+    {
+      "questionKey": "j6yP9WqfL1Nr",
+      "version": "j6yP9WqfL1Nr",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.contest-winner-or-list-follower"
+    },
+    {
+      "questionKey": "ThxRIiMeNHAa",
+      "version": "ThxRIiMeNHAa",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.up-to-date-stock"
+    },
+    {
+      "questionKey": "W+Dv8xXGAFbs",
+      "version": "W+Dv8xXGAFbs",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.december-and-leap-day"
+    },
+    {
+      "questionKey": "OrGSeVbEtCIy",
+      "version": "OrGSeVbEtCIy",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.four-thousand-pairs"
+    },
+    {
+      "questionKey": "18D4IgCbS4I6",
+      "version": "18D4IgCbS4I6",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.browser-tool-trial"
+    },
+    {
+      "questionKey": "kaDkXWRqxT7b",
+      "version": "kaDkXWRqxT7b",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.tax-app-old-tests"
+    },
+    {
+      "questionKey": "Cq+3tDBn3rai",
+      "version": "Cq+3tDBn3rai",
+      "file": "mid.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.calendar-time-zones"
+    },
+    {
+      "questionKey": "EyjjTGcvD9/n",
+      "version": "EyjjTGcvD9/n",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.warehouse-class-today"
+    },
+    {
+      "questionKey": "lquz57G/KkDW",
+      "version": "lquz57G/KkDW",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.clash-detector-offer"
+    },
+    {
+      "questionKey": "uWMuyKcQYsOx",
+      "version": "uWMuyKcQYsOx",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.zero-day-loan"
+    },
+    {
+      "questionKey": "gjpvfH806qjC",
+      "version": "gjpvfH806qjC",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.three-ways-to-fix"
+    },
+    {
+      "questionKey": "JMnVgtb4H1u8",
+      "version": "JMnVgtb4H1u8",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.three-design-rules"
+    },
+    {
+      "questionKey": "gvVI8Wajya5D",
+      "version": "gvVI8Wajya5D",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.second-date-formatter"
+    },
+    {
+      "questionKey": "dfB9FRBBa+4m",
+      "version": "dfB9FRBBa+4m",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.second-ring-of-callers"
+    },
+    {
+      "questionKey": "Fns4J/ZlkX4Z",
+      "version": "Fns4J/ZlkX4Z",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.new-template-new-setting"
+    },
+    {
+      "questionKey": "XpWTfsM4D1eN",
+      "version": "XpWTfsM4D1eN",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.three-hundred-records"
+    },
+    {
+      "questionKey": "UPdW7es2jOjs",
+      "version": "UPdW7es2jOjs",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.twenty-eight-of-forty"
+    },
+    {
+      "questionKey": "+kXhBHR69Rjk",
+      "version": "+kXhBHR69Rjk",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.mid-month-gym-fee"
+    },
+    {
+      "questionKey": "MPk0kuROgrro",
+      "version": "MPk0kuROgrro",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.overtime-module"
+    },
+    {
+      "questionKey": "LZyxtER8cTLO",
+      "version": "LZyxtER8cTLO",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.required-suggestions"
+    },
+    {
+      "questionKey": "B7rfdvpoHtw+",
+      "version": "B7rfdvpoHtw+",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.seventy-to-ninety"
+    },
+    {
+      "questionKey": "ufbQBsyLnTF/",
+      "version": "ufbQBsyLnTF/",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.twenty-of-twenty"
+    },
+    {
+      "questionKey": "RyvWcGNX41gW",
+      "version": "RyvWcGNX41gW",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.late-fee-cap"
+    },
+    {
+      "questionKey": "dRbEFfiYEo4H",
+      "version": "dRbEFfiYEo4H",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.new-date-library"
+    },
+    {
+      "questionKey": "GF0NUBaNr4WD",
+      "version": "GF0NUBaNr4WD",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.discount-before-tax"
+    },
+    {
+      "questionKey": "Bzk74fe1VOu2",
+      "version": "Bzk74fe1VOu2",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.zero-refund"
+    },
+    {
+      "questionKey": "zgbWq+cgyxcd",
+      "version": "zgbWq+cgyxcd",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.imports-and-helpers"
+    },
+    {
+      "questionKey": "ggnzx5V3bZUG",
+      "version": "ggnzx5V3bZUG",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.same-lines-more-bugs"
+    },
+    {
+      "questionKey": "Zjwi13+a+1Gb",
+      "version": "Zjwi13+a+1Gb",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.same-clerk-rule"
+    },
+    {
+      "questionKey": "JujJ03QPjPS4",
+      "version": "JujJ03QPjPS4",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.second-ai-reviewer"
+    },
+    {
+      "questionKey": "L7A9QgMO4CbA",
+      "version": "L7A9QgMO4CbA",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.one-expert-hour"
+    },
+    {
+      "questionKey": "3SX90CckkcyZ",
+      "version": "3SX90CckkcyZ",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.better-backlog"
+    },
+    {
+      "questionKey": "fAYBf7sz1hRc",
+      "version": "fAYBf7sz1hRc",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.thirty-prose-specs"
+    },
+    {
+      "questionKey": "EwDIQ1zkL1q7",
+      "version": "EwDIQ1zkL1q7",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.utc-in-a-chat"
+    },
+    {
+      "questionKey": "Oj1Md9wR7id4",
+      "version": "Oj1Md9wR7id4",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.tour-app-corrections"
+    },
+    {
+      "questionKey": "AZJdrWTzzoPm",
+      "version": "AZJdrWTzzoPm",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.clicks-for-testers"
+    },
+    {
+      "questionKey": "E/RSUbUs6xa9",
+      "version": "E/RSUbUs6xa9",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.tracker-and-model"
+    },
+    {
+      "questionKey": "13Hll+sy7BZc",
+      "version": "13Hll+sy7BZc",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.impossible-dates"
+    },
+    {
+      "questionKey": "l0wUBzi33bgj",
+      "version": "l0wUBzi33bgj",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.sixty-eight-unflagged"
+    },
+    {
+      "questionKey": "atVWk0UE0+Ea",
+      "version": "atVWk0UE0+Ea",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.grocer-member-delivery"
+    },
+    {
+      "questionKey": "d4+tJyw5PT9q",
+      "version": "d4+tJyw5PT9q",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.garage-started-hour"
+    },
+    {
+      "questionKey": "SwO8EpGWAIja",
+      "version": "SwO8EpGWAIja",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.silent-tax-error"
+    },
+    {
+      "questionKey": "dHjTR001WrSd",
+      "version": "dHjTR001WrSd",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.column-move-plan"
+    },
+    {
+      "questionKey": "R9yAx1ubCUFO",
+      "version": "R9yAx1ubCUFO",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.hundred-old-features"
+    },
+    {
+      "questionKey": "NmcVVl9kgRSW",
+      "version": "NmcVVl9kgRSW",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.rounding-try-forty"
+    },
+    {
+      "questionKey": "vqleNM3yaiDV",
+      "version": "vqleNM3yaiDV",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.ten-batches"
+    },
+    {
+      "questionKey": "Y2Hqu+0Xw4yy",
+      "version": "Y2Hqu+0Xw4yy",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.unrun-shipping-tests"
+    },
+    {
+      "questionKey": "hhFDJCf6RuE3",
+      "version": "hhFDJCf6RuE3",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.eighteen-then-nine"
+    },
+    {
+      "questionKey": "yGzoDwaE0i5r",
+      "version": "yGzoDwaE0i5r",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.worst-ten-stories"
+    },
+    {
+      "questionKey": "8+tly/IP1Pf0",
+      "version": "8+tly/IP1Pf0",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.school-letters"
+    },
+    {
+      "questionKey": "IFjVp/Igr2sa",
+      "version": "IFjVp/Igr2sa",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.two-looping-jobs"
+    },
+    {
+      "questionKey": "WeTy2Iu70oi3",
+      "version": "WeTy2Iu70oi3",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.three-hundred-page-spec"
+    },
+    {
+      "questionKey": "4emfGdRn3//z",
+      "version": "4emfGdRn3//z",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.eighty-to-forty-commits"
+    },
+    {
+      "questionKey": "a54qL9HBVIvh",
+      "version": "a54qL9HBVIvh",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.login-page-pasted"
+    },
+    {
+      "questionKey": "ql8uN3XrhXEH",
+      "version": "ql8uN3XrhXEH",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.help-desk-consent"
+    },
+    {
+      "questionKey": "5mo1DlaRh6Zv",
+      "version": "5mo1DlaRh6Zv",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.cheaper-model-b"
+    },
+    {
+      "questionKey": "jw/zvEXseQng",
+      "version": "jw/zvEXseQng",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.utc-or-local"
+    },
+    {
+      "questionKey": "2cxhH728/PmH",
+      "version": "2cxhH728/PmH",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.four-to-eight-limit"
+    },
+    {
+      "questionKey": "mI3wOVaRj1U9",
+      "version": "mI3wOVaRj1U9",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.designer-tax-answer"
+    },
+    {
+      "questionKey": "x4EmhKKti/j2",
+      "version": "x4EmhKKti/j2",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.rewrite-the-poor-plans"
+    },
+    {
+      "questionKey": "vIhGGH1CTWnz",
+      "version": "vIhGGH1CTWnz",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.quick-plan-odds"
+    },
+    {
+      "questionKey": "Hv5TOyzBHfsh",
+      "version": "Hv5TOyzBHfsh",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.one-phase-two-models"
+    },
+    {
+      "questionKey": "aXUeop6c1z3A",
+      "version": "aXUeop6c1z3A",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.two-hundred-orders"
+    },
+    {
+      "questionKey": "7UQC+jDeE3+O",
+      "version": "7UQC+jDeE3+O",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.fewest-coins"
+    },
+    {
+      "questionKey": "0nclakIW9A7B",
+      "version": "0nclakIW9A7B",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.always-failing-suite"
+    },
+    {
+      "questionKey": "NhkVuaHctqu3",
+      "version": "NhkVuaHctqu3",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.village-hall-tickets"
+    },
+    {
+      "questionKey": "VuZHOV3oga4a",
+      "version": "VuZHOV3oga4a",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.already-clear-lines"
+    },
+    {
+      "questionKey": "0fm01ayp5doR",
+      "version": "0fm01ayp5doR",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.tank-or-pump"
+    },
+    {
+      "questionKey": "n8VPzrsTLhRD",
+      "version": "n8VPzrsTLhRD",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.description-coverage"
+    },
+    {
+      "questionKey": "osszrUbZBx+A",
+      "version": "osszrUbZBx+A",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.sessions-in-files"
+    },
+    {
+      "questionKey": "jOqohvbFTmF5",
+      "version": "jOqohvbFTmF5",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.nightly-comparison"
+    },
+    {
+      "questionKey": "5AONyth9zHMg",
+      "version": "5AONyth9zHMg",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.billing-data-rule"
+    },
+    {
+      "questionKey": "tkPYj876O1Gt",
+      "version": "tkPYj876O1Gt",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.exercises-and-booking"
+    },
+    {
+      "questionKey": "4nRPDFrgc0bA",
+      "version": "4nRPDFrgc0bA",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.odd-report-page"
+    },
+    {
+      "questionKey": "Oiw4xkvBPLiE",
+      "version": "Oiw4xkvBPLiE",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.clinic-three-fields"
+    },
+    {
+      "questionKey": "VunKsC/wSCAe",
+      "version": "VunKsC/wSCAe",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.sunday-parking-rerun"
+    },
+    {
+      "questionKey": "UFanncSJiCoG",
+      "version": "UFanncSJiCoG",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.archive-old-orders"
+    },
+    {
+      "questionKey": "YhNHzX62dmN6",
+      "version": "YhNHzX62dmN6",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.drop-gift-cards"
+    },
+    {
+      "questionKey": "yBEbYqjXek5x",
+      "version": "yBEbYqjXek5x",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.swap-the-parts"
+    },
+    {
+      "questionKey": "leNUvE8sc0RF",
+      "version": "leNUvE8sc0RF",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.weakened-booking-rule"
+    },
+    {
+      "questionKey": "HAz6gm5I8qy/",
+      "version": "HAz6gm5I8qy/",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.eighteen-and-sixteen"
+    },
+    {
+      "questionKey": "rXvbqh10s9I8",
+      "version": "rXvbqh10s9I8",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.labels-through-orders"
+    },
+    {
+      "questionKey": "xe5c55i7/ovq",
+      "version": "xe5c55i7/ovq",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.set-a-or-set-b"
+    },
+    {
+      "questionKey": "NosujoGPPxaZ",
+      "version": "NosujoGPPxaZ",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.brake-controller"
+    },
+    {
+      "questionKey": "d96db4MJsg4/",
+      "version": "d96db4MJsg4/",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.thirty-day-deletion"
+    },
+    {
+      "questionKey": "1PdzKtBz92Sd",
+      "version": "1PdzKtBz92Sd",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.five-calls-a-second"
+    },
+    {
+      "questionKey": "yDh19lMHmzj8",
+      "version": "yDh19lMHmzj8",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.nine-hundred-rules"
+    },
+    {
+      "questionKey": "U2HfwE0Mj4jN",
+      "version": "U2HfwE0Mj4jN",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.file-names-in-spec"
+    },
+    {
+      "questionKey": "8f4BMncKnDqM",
+      "version": "8f4BMncKnDqM",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.three-day-refund"
+    },
+    {
+      "questionKey": "uXKc8TsY9/wV",
+      "version": "uXKc8TsY9/wV",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.amount-as-text"
+    },
+    {
+      "questionKey": "ZhKJNI0GAU34",
+      "version": "ZhKJNI0GAU34",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.forbidden-framework"
+    },
+    {
+      "questionKey": "1afb1KWFt6B+",
+      "version": "1afb1KWFt6B+",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.mailing-list-doubles"
+    },
+    {
+      "questionKey": "K6zDl3FhbYBy",
+      "version": "K6zDl3FhbYBy",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.bank-transfer-tests"
+    },
+    {
+      "questionKey": "Ca5Jig3L7RVM",
+      "version": "Ca5Jig3L7RVM",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.caterer-ten-points"
+    },
+    {
+      "questionKey": "8fTSD4VIppGb",
+      "version": "8fTSD4VIppGb",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.two-patient-colleagues"
+    },
+    {
+      "questionKey": "aSJC0+ufEKX+",
+      "version": "aSJC0+ufEKX+",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.from-bugs-to-features"
+    },
+    {
+      "questionKey": "+SIAnII2lRQ3",
+      "version": "+SIAnII2lRQ3",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.best-of-two-hundred"
+    },
+    {
+      "questionKey": "8yN1IPxizbvM",
+      "version": "8yN1IPxizbvM",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.fewer-corrections"
+    },
+    {
+      "questionKey": "xKNDMzEhhDt+",
+      "version": "xKNDMzEhhDt+",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.coupon-after-tax"
+    },
+    {
+      "questionKey": "764rzfEf/uCG",
+      "version": "764rzfEf/uCG",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.fair-late-fee"
+    },
+    {
+      "questionKey": "yIn11Tu9bJ0f",
+      "version": "yIn11Tu9bJ0f",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.three-price-rules"
+    },
+    {
+      "questionKey": "KU8SDWCD2I8F",
+      "version": "KU8SDWCD2I8F",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.skip-the-maintainers"
+    },
+    {
+      "questionKey": "NWs3JsVu/D73",
+      "version": "NWs3JsVu/D73",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.sixty-and-forty"
+    },
+    {
+      "questionKey": "SVnfyztdpEQU",
+      "version": "SVnfyztdpEQU",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.judge-approves-forty"
+    },
+    {
+      "questionKey": "fhiYOAuG8+II",
+      "version": "fhiYOAuG8+II",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.five-formats-near-tie"
+    },
+    {
+      "questionKey": "l94ylumB4DuW",
+      "version": "l94ylumB4DuW",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.warehouse-two-week-trial"
+    },
+    {
+      "questionKey": "tcog7nCEvS+O",
+      "version": "tcog7nCEvS+O",
+      "file": "senior.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.nine-tax-functions"
+    },
+    {
+      "questionKey": "cCDDuf+H8Wr9",
+      "version": "cCDDuf+H8Wr9",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.two-coupons"
+    },
+    {
+      "questionKey": "UKweLBSw3Iyv",
+      "version": "UKweLBSw3Iyv",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.eleven-comments-left"
+    },
+    {
+      "questionKey": "MrAOSKGwD/Df",
+      "version": "MrAOSKGwD/Df",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.insurance-unknown-features"
+    },
+    {
+      "questionKey": "ejeeBioOfGn1",
+      "version": "ejeeBioOfGn1",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.spec-commits-in-the-total"
+    },
+    {
+      "questionKey": "X3a4zGv+JvrP",
+      "version": "X3a4zGv+JvrP",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.fifteen-hundredths-gain"
+    },
+    {
+      "questionKey": "926LT+bMc1ni",
+      "version": "926LT+bMc1ni",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.server-move-simulator"
+    },
+    {
+      "questionKey": "T0UQjiOWMdqd",
+      "version": "T0UQjiOWMdqd",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.eight-teams-one-standard"
+    },
+    {
+      "questionKey": "pJx6no37YP4i",
+      "version": "pJx6no37YP4i",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.merged-tickets"
+    },
+    {
+      "questionKey": "v8dKXw7VfCSE",
+      "version": "v8dKXw7VfCSE",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.vendor-rewriting-tool"
+    },
+    {
+      "questionKey": "3UHgx350WUlw",
+      "version": "3UHgx350WUlw",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.seventy-eight-forecast"
+    },
+    {
+      "questionKey": "SjidU9JC2GIe",
+      "version": "SjidU9JC2GIe",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.managers-documents"
+    },
+    {
+      "questionKey": "DhQiAleBL4pm",
+      "version": "DhQiAleBL4pm",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.year-without-an-alarm"
+    },
+    {
+      "questionKey": "Xm0+IoTaEAKd",
+      "version": "Xm0+IoTaEAKd",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.four-teams-one-rule"
+    },
+    {
+      "questionKey": "Vnx8A1cfcwk7",
+      "version": "Vnx8A1cfcwk7",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.forty-to-five"
+    },
+    {
+      "questionKey": "+ylnKRjGBaLH",
+      "version": "+ylnKRjGBaLH",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.first-reply-share"
+    },
+    {
+      "questionKey": "XO5Tjyu9rqZw",
+      "version": "XO5Tjyu9rqZw",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.highest-effort-bill"
+    },
+    {
+      "questionKey": "o/62leKf8tCJ",
+      "version": "o/62leKf8tCJ",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.shared-billing-service"
+    },
+    {
+      "questionKey": "paFE137nPUxo",
+      "version": "paFE137nPUxo",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.quarter-of-plans"
+    },
+    {
+      "questionKey": "eBa8fP3I4z4a",
+      "version": "eBa8fP3I4z4a",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.ten-task-template"
+    },
+    {
+      "questionKey": "jHoYsE+5dDl3",
+      "version": "jHoYsE+5dDl3",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.template-rollout"
+    },
+    {
+      "questionKey": "0Ymlvq3JYOdV",
+      "version": "0Ymlvq3JYOdV",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.ana-leaves"
+    },
+    {
+      "questionKey": "dvafD12klcjK",
+      "version": "dvafD12klcjK",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.corrected-tax-rule"
+    },
+    {
+      "questionKey": "+OK1PVTcvJSu",
+      "version": "+OK1PVTcvJSu",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.year-of-ai-drafts"
+    },
+    {
+      "questionKey": "159n/+weYSCQ",
+      "version": "159n/+weYSCQ",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.zero-misses"
+    },
+    {
+      "questionKey": "obLjzn2PhSCJ",
+      "version": "obLjzn2PhSCJ",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.one-model-for-everything"
+    },
+    {
+      "questionKey": "vB+wGdTN1Y3k",
+      "version": "vB+wGdTN1Y3k",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.four-point-five"
+    },
+    {
+      "questionKey": "lWfbE3f4y5lv",
+      "version": "lWfbE3f4y5lv",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.twenty-teams-first"
+    },
+    {
+      "questionKey": "UGUAv9ujsvJt",
+      "version": "UGUAv9ujsvJt",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.five-year-spec-contract"
+    },
+    {
+      "questionKey": "RbbZ3ec2uOcP",
+      "version": "RbbZ3ec2uOcP",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.choose-form-and-detail",
+      "scenarioId": "agent_specs.choose-form-and-detail.refund-period-rebuild"
+    },
+    {
+      "questionKey": "OOzQXpi3128c",
+      "version": "OOzQXpi3128c",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.fourteen-lines"
+    },
+    {
+      "questionKey": "NKp98kGSoupD",
+      "version": "NKp98kGSoupD",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.two-experts"
+    },
+    {
+      "questionKey": "dwiK/UHw1mAo",
+      "version": "dwiK/UHw1mAo",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.expect-silent-guesses",
+      "scenarioId": "agent_specs.expect-silent-guesses.five-hundred-jobs"
+    },
+    {
+      "questionKey": "C53lJs7LubOO",
+      "version": "C53lJs7LubOO",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.bookkeeping-dashboard"
+    },
+    {
+      "questionKey": "SH3PyqbDI3m0",
+      "version": "SH3PyqbDI3m0",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.owners-time-metric"
+    },
+    {
+      "questionKey": "t1SUyt7Z8O7A",
+      "version": "t1SUyt7Z8O7A",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.payroll-server-shutdown"
+    },
+    {
+      "questionKey": "erKGvYZfsDi0",
+      "version": "erKGvYZfsDi0",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.six-projects-audit"
+    },
+    {
+      "questionKey": "Nwfmu/zG12uI",
+      "version": "Nwfmu/zG12uI",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.ninth-payment-method"
+    },
+    {
+      "questionKey": "sNZDpjqZkg+T",
+      "version": "sNZDpjqZkg+T",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.a-third-of-the-time"
+    },
+    {
+      "questionKey": "53TFjDZtj38y",
+      "version": "53TFjDZtj38y",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.thirty-or-forty-five"
+    },
+    {
+      "questionKey": "jtSUrrqLPHZN",
+      "version": "jtSUrrqLPHZN",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.eight-teams-one-suite"
+    },
+    {
+      "questionKey": "w5fp1cLAIQE8",
+      "version": "w5fp1cLAIQE8",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.thirty-websites-a-year"
+    },
+    {
+      "questionKey": "eoUuXt+7alei",
+      "version": "eoUuXt+7alei",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.eight-of-ten-fixes"
+    },
+    {
+      "questionKey": "cuhnU9gEAnxk",
+      "version": "cuhnU9gEAnxk",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draw-out-unspoken-needs",
+      "scenarioId": "agent_specs.draw-out-unspoken-needs.six-week-queue"
+    },
+    {
+      "questionKey": "JbQ/b1rexbZs",
+      "version": "JbQ/b1rexbZs",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.removed-in-week-two"
+    },
+    {
+      "questionKey": "HmmYO7wHBvVH",
+      "version": "HmmYO7wHBvVH",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.eighty-changing-services"
+    },
+    {
+      "questionKey": "SCcFNmch1Q0K",
+      "version": "SCcFNmch1Q0K",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.keep-spec-and-code-together",
+      "scenarioId": "agent_specs.keep-spec-and-code-together.thirty-specs-a-year-later"
+    },
+    {
+      "questionKey": "BERjNxquGGpy",
+      "version": "BERjNxquGGpy",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.sixty-internal-tools"
+    },
+    {
+      "questionKey": "YQcMKk6DK8/M",
+      "version": "YQcMKk6DK8/M",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-security-guidance-specific",
+      "scenarioId": "agent_specs.make-security-guidance-specific.finance-picks-the-model"
+    },
+    {
+      "questionKey": "cmgNBL/62QsQ",
+      "version": "cmgNBL/62QsQ",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.show-how-the-project-works",
+      "scenarioId": "agent_specs.show-how-the-project-works.template-of-20-pages"
+    },
+    {
+      "questionKey": "BjRUj0VDePY4",
+      "version": "BjRUj0VDePY4",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.choose-questions-that-matter",
+      "scenarioId": "agent_specs.choose-questions-that-matter.ten-questions-rollout"
+    },
+    {
+      "questionKey": "XoAlu44nut0q",
+      "version": "XoAlu44nut0q",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.two-leaving-reviewers"
+    },
+    {
+      "questionKey": "B1+xk0SKA8HO",
+      "version": "B1+xk0SKA8HO",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.trace-failures-to-the-gap",
+      "scenarioId": "agent_specs.trace-failures-to-the-gap.sixty-failure-reports"
+    },
+    {
+      "questionKey": "KLA4NMOgoMby",
+      "version": "KLA4NMOgoMby",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.falling-pass-rate"
+    },
+    {
+      "questionKey": "ueOIMn0dWUNi",
+      "version": "ueOIMn0dWUNi",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.mandatory-plans"
+    },
+    {
+      "questionKey": "NeKSekUnKLv6",
+      "version": "NeKSekUnKLv6",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-plan-quality",
+      "scenarioId": "agent_specs.judge-plan-quality.fifteen-phases"
+    },
+    {
+      "questionKey": "Q+7GFW5i405m",
+      "version": "Q+7GFW5i405m",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.nine-thousand-recordings"
+    },
+    {
+      "questionKey": "KWG6kTCStAPv",
+      "version": "KWG6kTCStAPv",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.proof-language"
+    },
+    {
+      "questionKey": "Oi6F4XE9DfCM",
+      "version": "Oi6F4XE9DfCM",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.state-the-contract",
+      "scenarioId": "agent_specs.state-the-contract.same-gain-next-year"
+    },
+    {
+      "questionKey": "VQV662SOu1o9",
+      "version": "VQV662SOu1o9",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.tax-system-rewrite"
+    },
+    {
+      "questionKey": "UdTMUZNoCwWp",
+      "version": "UdTMUZNoCwWp",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.ten-clauses-a-year"
+    },
+    {
+      "questionKey": "tJFmP0j8q0Em",
+      "version": "tJFmP0j8q0Em",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.language-changes-twice"
+    },
+    {
+      "questionKey": "Wnbd8zdfmaZ8",
+      "version": "Wnbd8zdfmaZ8",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.cheaper-tokens-higher-bill"
+    },
+    {
+      "questionKey": "UnWomNm20Isj",
+      "version": "UnWomNm20Isj",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.doubled-agent-licenses"
+    },
+    {
+      "questionKey": "G0fe+VroME7T",
+      "version": "G0fe+VroME7T",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.keep-control-of-the-work",
+      "scenarioId": "agent_specs.keep-control-of-the-work.overnight-pipeline-rejections"
+    },
+    {
+      "questionKey": "uoNC78fmjYYm",
+      "version": "uoNC78fmjYYm",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.complete-the-spec-first",
+      "scenarioId": "agent_specs.complete-the-spec-first.forty-kinds-of-task"
+    },
+    {
+      "questionKey": "Ba2fgzvnpto7",
+      "version": "Ba2fgzvnpto7",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.state-facts-an-agent-can-use",
+      "scenarioId": "agent_specs.state-facts-an-agent-can-use.pilot-with-engineers"
+    },
+    {
+      "questionKey": "Vn6U/fMynReY",
+      "version": "Vn6U/fMynReY",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.two-savings"
+    },
+    {
+      "questionKey": "KkDnDsCmSvPD",
+      "version": "KkDnDsCmSvPD",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-agreement-and-repetition",
+      "scenarioId": "agent_specs.judge-agreement-and-repetition.return-limit-copies"
+    },
+    {
+      "questionKey": "pSwdKjER8yaH",
+      "version": "pSwdKjER8yaH",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.supply-missing-facts-early",
+      "scenarioId": "agent_specs.supply-missing-facts-early.which-countries"
+    },
+    {
+      "questionKey": "q5xPINztjlJX",
+      "version": "q5xPINztjlJX",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.vendor-two-hundred-seats"
+    },
+    {
+      "questionKey": "bSEhsSQwBjND",
+      "version": "bSEhsSQwBjND",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.map-the-plan-to-code",
+      "scenarioId": "agent_specs.map-the-plan-to-code.framework-for-an-old-system"
+    },
+    {
+      "questionKey": "1Vo6hqUSkq3R",
+      "version": "1Vo6hqUSkq3R",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.check-plan-and-work",
+      "scenarioId": "agent_specs.check-plan-and-work.two-quarters-of-planning"
+    },
+    {
+      "questionKey": "pskuFrAF6y2o",
+      "version": "pskuFrAF6y2o",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.same-lesson-each-run"
+    },
+    {
+      "questionKey": "qKi/Q04eC4y8",
+      "version": "qKi/Q04eC4y8",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.green-is-not-done",
+      "scenarioId": "agent_specs.green-is-not-done.thirty-internal-tools"
+    },
+    {
+      "questionKey": "TQyzpF0RP0Sx",
+      "version": "TQyzpF0RP0Sx",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.trace-the-expected-result",
+      "scenarioId": "agent_specs.trace-the-expected-result.messages-after-restart"
+    },
+    {
+      "questionKey": "BhioSCfTM9MZ",
+      "version": "BhioSCfTM9MZ",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.january-list"
+    },
+    {
+      "questionKey": "IP+uza3YlTz0",
+      "version": "IP+uza3YlTz0",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.thirty-eight-to-nineteen"
+    },
+    {
+      "questionKey": "eezVEtPkG21D",
+      "version": "eezVEtPkG21D",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.translate-rules-into-formal-specs",
+      "scenarioId": "agent_specs.translate-rules-into-formal-specs.nurses-rules"
+    },
+    {
+      "questionKey": "0jLua4QFEoxP",
+      "version": "0jLua4QFEoxP",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-the-ai-judge",
+      "scenarioId": "agent_specs.judge-the-ai-judge.reason-eleven"
+    },
+    {
+      "questionKey": "TbUr26VulXiz",
+      "version": "TbUr26VulXiz",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.rewrite-for-a-cheaper-model"
+    },
+    {
+      "questionKey": "QMOafQhbNYLj",
+      "version": "QMOafQhbNYLj",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.two-hundred-specs-move"
+    },
+    {
+      "questionKey": "2iCbUzfYpQj7",
+      "version": "2iCbUzfYpQj7",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.give-agents-the-same-facts",
+      "scenarioId": "agent_specs.give-agents-the-same-facts.two-page-template"
+    },
+    {
+      "questionKey": "mw+FiA7RbUKu",
+      "version": "mw+FiA7RbUKu",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.style-score-in-june"
+    },
+    {
+      "questionKey": "vMkn+rRzEyLC",
+      "version": "vMkn+rRzEyLC",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.logging-library"
+    },
+    {
+      "questionKey": "dEmg58fZ4AkF",
+      "version": "dEmg58fZ4AkF",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.know-what-a-written-rule-guarantees",
+      "scenarioId": "agent_specs.know-what-a-written-rule-guarantees.monthly-billing-speedup"
+    },
+    {
+      "questionKey": "pKsSqAGuZl1y",
+      "version": "pKsSqAGuZl1y",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.four-hundred-questions"
+    },
+    {
+      "questionKey": "afTI/E8yNLOr",
+      "version": "afTI/E8yNLOr",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.quieter-customers"
+    },
+    {
+      "questionKey": "J3zgaf4unIpb",
+      "version": "J3zgaf4unIpb",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.build-the-decision-to-ask",
+      "scenarioId": "agent_specs.build-the-decision-to-ask.five-day-feature"
+    },
+    {
+      "questionKey": "FZiTAb/s3zva",
+      "version": "FZiTAb/s3zva",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fix-or-adapt-the-steps",
+      "scenarioId": "agent_specs.fix-or-adapt-the-steps.is-freedom-worth-it"
+    },
+    {
+      "questionKey": "3VpVKTE+L7Rb",
+      "version": "3VpVKTE+L7Rb",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.house-style-example"
+    },
+    {
+      "questionKey": "WrY3cY8TJFf1",
+      "version": "WrY3cY8TJFf1",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.plan-before-code",
+      "scenarioId": "agent_specs.plan-before-code.dropping-the-final-check"
+    },
+    {
+      "questionKey": "qBYiCXBsCxeV",
+      "version": "qBYiCXBsCxeV",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.tests-as-the-spec",
+      "scenarioId": "agent_specs.tests-as-the-spec.thirty-teams"
+    },
+    {
+      "questionKey": "iN/aeY7M4IcD",
+      "version": "iN/aeY7M4IcD",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.make-the-check-act",
+      "scenarioId": "agent_specs.make-the-check-act.both-sides-edited"
+    },
+    {
+      "questionKey": "C5l4EbQpyJbk",
+      "version": "C5l4EbQpyJbk",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.scenarios-users-can-settle",
+      "scenarioId": "agent_specs.scenarios-users-can-settle.lookups-and-payroll"
+    },
+    {
+      "questionKey": "qxmId0YFUZSC",
+      "version": "qxmId0YFUZSC",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.audit-model-written-specs",
+      "scenarioId": "agent_specs.audit-model-written-specs.engineers-moved-to-review"
+    },
+    {
+      "questionKey": "2awDlJUtPfvc",
+      "version": "2awDlJUtPfvc",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.read-ai-review-as-partial",
+      "scenarioId": "agent_specs.read-ai-review-as-partial.three-hundred-proposals"
+    },
+    {
+      "questionKey": "uFMvnhdhKjnT",
+      "version": "uFMvnhdhKjnT",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.draft-and-rewrite-with-ai",
+      "scenarioId": "agent_specs.draft-and-rewrite-with-ai.bank-backlog"
+    },
+    {
+      "questionKey": "3BAUf5ufpdjB",
+      "version": "3BAUf5ufpdjB",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.fit-the-spec-to-the-model",
+      "scenarioId": "agent_specs.fit-the-spec-to-the-model.nine-thousand-lines"
+    },
+    {
+      "questionKey": "dZ6cRkUpMGV0",
+      "version": "dZ6cRkUpMGV0",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.judge-what-the-numbers-show",
+      "scenarioId": "agent_specs.judge-what-the-numbers-show.twelve-alerts-to-one"
+    },
+    {
+      "questionKey": "LiYeOQSCabdW",
+      "version": "LiYeOQSCabdW",
+      "file": "staff.ts",
+      "objectiveId": "agent_specs.spend-spec-effort-where-it-pays",
+      "scenarioId": "agent_specs.spend-spec-effort-where-it-pays.sixty-fixes-no-spec-edits"
+    }
+  ]
+}
