@@ -17,6 +17,9 @@ const emit = defineEmits<{ next: [] }>();
 const guess = ref(0);
 const done = ref(false);
 
+// On a phone the bottom of these two guesses stands where the clock has its caption.
+const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
+
 const label = computed(() => labelFor(guess.value));
 const result = computed(() => (
   `Developers expected to be ${labelFor(TRIAL.expected)}, and afterwards felt ${labelFor(TRIAL.felt)}. ${drewFor(guess.value)}. The clock said ${labelFor(TRIAL.clock)}.`
@@ -58,7 +61,7 @@ const reveal = async () => {
               <div class="draw__bar" />
               <span class="draw__caption">They felt, after</span>
             </div>
-            <div class="draw__column draw__column--clock" :style="{ '--percent': -TRIAL.clock }">
+            <div class="draw__column draw__column--clock" :class="{ 'draw__column--lowered': isOverCaption }" :style="{ '--percent': -TRIAL.clock }">
               <div class="draw__bar"><strong>{{ -TRIAL.clock }}%</strong> slower</div>
               <span class="draw__caption">The stopwatch</span>
             </div>
@@ -276,6 +279,13 @@ const reveal = async () => {
   width: max-content;
   background-color: var(--cover-base);
   translate: -50%;
+}
+
+@media (max-width: 1023.98px) {
+  /* Under a guess of 25, and under the half of its handle that hangs below it. */
+  .draw__column--lowered .draw__caption {
+    top: calc(var(--zero) + 25 * var(--unit) + 18px);
+  }
 }
 
 /* The guess is an outline. Its handle stands over the middle line. */
