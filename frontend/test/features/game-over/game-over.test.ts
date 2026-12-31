@@ -5,6 +5,7 @@ import GameOver from '../../../src/features/game-over/GameOver.vue';
 const mountFor = (questionerType: string) =>
   shallowMount(GameOver, {
     props: { finalMmr: 1250, correctAnswers: 2, sessionId: 's1', hostAddress: '', questionerType },
+    global: { stubs: { AppButton: false } },
   });
 
 const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) => {
@@ -102,6 +103,19 @@ describe('GameOver - one name for a sitting (QUIZ-628)', () => {
     const startAnotherButtons = buttonNamed(wrapper, 'Start another assessment');
     expect(backButtons).toHaveLength(1);
     expect(startAnotherButtons).toHaveLength(0);
+  });
+});
+
+// QUIZ-1392.
+describe('GameOver - the next step', () => {
+  it('fills one button, the review of the answers', () => {
+    const wrapper = mountFor('developer');
+    const primaryButtons = wrapper.findAll('.app-button--primary');
+    const labels = primaryButtons.map(button => {
+      const label = button.text();
+      return label;
+    });
+    expect(labels).toEqual(['Review your answers']);
   });
 });
 

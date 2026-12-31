@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import AppButton from './AppButton.vue';
 import { useAuthSession } from '../auth-session';
 
 const { roleName } = defineProps<{
@@ -69,12 +70,14 @@ const getRankName = (mmr: number): string => {
         until you clear it.
       </p>
       <div class="keep-result__actions">
-        <button id="keep-result" type="button" class="keep-result__yes" @click="session.logIn()">
+        <AppButton id="keep-result" variant="secondary" @click="session.logIn()">
           Create an account or log in
-        </button>
-        <button id="decline-account" type="button" class="keep-result__no" @click="declined = true">
+        </AppButton>
+        <!-- The decline is deliberately quiet but not hidden: the anonymous path is a
+             whole path, and a player must be able to leave without hunting for the exit. -->
+        <AppButton id="decline-account" variant="text" @click="declined = true">
           Not now
-        </button>
+        </AppButton>
       </div>
     </div>
   </div>
@@ -109,35 +112,5 @@ const getRankName = (mmr: number): string => {
   flex-direction: column;
   gap: 0.5rem;
   margin-top: 1.25rem;
-}
-
-.keep-result__yes {
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  color: white;
-  background: var(--color-accent);
-  border: none;
-  border-radius: 0.75rem;
-  cursor: pointer;
-}
-
-.keep-result__yes:hover {
-  background: var(--color-accent-hover);
-}
-
-/* The decline is deliberately quiet but not hidden: the anonymous path is a
-   whole path, and a player must be able to leave without hunting for the exit. */
-.keep-result__no {
-  padding: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.keep-result__no:hover {
-  color: var(--color-text-primary);
 }
 </style>

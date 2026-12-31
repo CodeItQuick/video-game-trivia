@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import AppButton from '../../components/AppButton.vue';
 import Statistics from './QuizStatistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
 import WeakestTopicLessons from './WeakestTopicLessons.vue';
@@ -82,39 +83,32 @@ const heading = computed(() =>
     <!-- One primary action. Reviewing the answers is what the sitting was for,
          so it takes the accent; the others stay neutral. -->
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
-      <button
-        type="button"
-        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-accent hover:bg-accent-hover"
-        @click="showQuestionHistory = true"
-      >
+      <AppButton @click="showQuestionHistory = true">
         Review your answers
-      </button>
+      </AppButton>
 
-      <button
-        type="button"
-        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+      <AppButton
+        variant="secondary"
         @click="showStatistics = true"
       >
         View detailed statistics
-      </button>
+      </AppButton>
 
-      <button
-        type="button"
-        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+      <AppButton
+        variant="secondary"
         @click="requestNewInstance"
       >
         Back to the track
-      </button>
+      </AppButton>
 
       <!-- QUIZ-628. A new sitting of the same quiz, without the trip back. -->
-      <button
+      <AppButton
         id="play-again"
-        type="button"
-        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        variant="secondary"
         @click="emit('replay')"
       >
         Play again
-      </button>
+      </AppButton>
     </div>
 
     <!-- QUIZ-1174. A survey has no wrong answer. -->
