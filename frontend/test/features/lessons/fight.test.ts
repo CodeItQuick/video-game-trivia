@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { endWords, isOver, isWon, resultHeading, startFight, strike } from '../../../src/features/lessons/boss/fight';
+import { endWords, isOver, isWon, resultHeading, startFight, strike, sureLine } from '../../../src/features/lessons/boss/fight';
 import { fightOf, type Hit } from '../../support/fights';
 
 describe('the start of a fight', () => {
@@ -84,5 +84,21 @@ describe('endWords', () => {
   ])('after %s', (_name, hits, words) => {
     const fight = fightOf(3, hits);
     expect(endWords(fight)).toEqual(words);
+  });
+});
+
+// QUIZ-1430.
+describe('sureLine', () => {
+  it.each<[string, Hit[]]>([
+    ['You never went all in, and you were right every time. Trust yourself more.', [['right', 1], ['right', 2], ['right', 2]]],
+    ['You never went all in.', [['right', 1], ['wrong', 2], ['right', 2]]],
+    ['You went all in once, and you were right.', [['right', 3], ['wrong', 2]]],
+    ['You went all in once, and you were wrong.', [['wrong', 3], ['right', 2]]],
+    ['You went all in twice, and you were right every time.', [['right', 3], ['right', 3], ['wrong', 1]]],
+    ['You went all in twice, and you were wrong every time.', [['wrong', 3], ['wrong', 3]]],
+    ['You went all in 3 times, and you were right once.', [['wrong', 3], ['right', 3], ['wrong', 3]]],
+  ])('says %s', (line, hits) => {
+    const { rounds } = fightOf(3, hits);
+    expect(sureLine(rounds)).toBe(line);
   });
 });

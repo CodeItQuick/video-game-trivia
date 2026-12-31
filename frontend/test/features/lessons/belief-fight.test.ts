@@ -205,6 +205,26 @@ describe('BeliefFight', () => {
     expect(wrapper.emitted('finished')).toEqual([[]]);
   });
 
+  // QUIZ-1430.
+  it('lists the rounds at the end, and says how sure the player was', async () => {
+    const wrapper = mountFight();
+    await playRound(wrapper, WRONG, 2);
+    await playRound(wrapper, RIGHT, POKE);
+    await playRound(wrapper, WRONG, ALL_IN);
+
+    expect(textsAt(wrapper, '[aria-label="Your rounds"] li')).toEqual(['Round 1Hit Wrong', 'Round 2Poke Right', 'Round 3All in Wrong']);
+    expect(textAt(wrapper, '.fight-end__sure')).toBe('You went all in once, and you were wrong.');
+    expect(textAt(wrapper, '[role="status"]')).toBe('The belief has 5 left. You went all in once, and you were wrong.');
+  });
+
+  it('says at the end of a win that the belief is gone', async () => {
+    const wrapper = mountFight();
+
+    await win(wrapper);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('The belief is gone. You went all in twice, and you were right every time.');
+  });
+
   it('starts again with everything full', async () => {
     const wrapper = mountFight();
     await lose(wrapper);

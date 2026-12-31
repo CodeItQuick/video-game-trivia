@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
-QUIZ-1428, QUIZ-1429. The end of the fight, on the whole panel. A player who won goes on, and one who
+QUIZ-1428 to QUIZ-1430. The end of the fight, on the whole panel. A player who won goes on, and one who
 did not is asked to fight again first.
 */
 import { computed } from 'vue';
@@ -10,7 +10,8 @@ import LessonHead from '../play/LessonHead.vue';
 import { moodOf } from './boss-mood';
 import BossPicture from './BossPicture.vue';
 import type { BossShape } from './bosses';
-import { endWords, isWon, type Fight } from './fight';
+import { endWords, FORCES, isWon, sureLine, type Fight } from './fight';
+import ForceMarks from './ForceMarks.vue';
 
 const { lesson, boss, fight, shape, subject } = defineProps<{
   lesson: LessonView;
@@ -23,6 +24,15 @@ const emit = defineEmits<{ again: []; leave: [] }>();
 
 const hasWon = computed(() => isWon(fight));
 const mood = computed(() => moodOf(fight, 'end'));
+const rounds = computed(() => {
+  const rows = fight.rounds.map((round, index) => ({
+    number: index + 1,
+    force: FORCES.find(force => force.size === round.force)!,
+    isRight: round.isRight,
+  }));
+  return rows;
+});
+const sure = computed(() => sureLine(fight.rounds));
 const words = computed(() => endWords(fight));
 </script>
 
@@ -49,6 +59,14 @@ const words = computed(() => endWords(fight));
       </div>
     </div>
     <div class="fight-end__side">
+      <ol class="fight-end__rounds" aria-label="Your rounds">
+        <li v-for="round in rounds" :key="round.number" class="fight-end__round">
+          <span>Round {{ round.number }}</span>
+          <span class="fight-end__force">{{ round.force.name }} <ForceMarks :size="round.force.size" class="fight-end__marks" /></span>
+          <strong class="fight-end__verdict" :class="{ 'fight-end__verdict--right': round.isRight }">{{ round.isRight ? 'Right' : 'Wrong' }}</strong>
+        </li>
+      </ol>
+      <p class="fight-end__sure">{{ sure }}</p>
       <BossPicture :shape="shape" :subject="subject" :life="fight.belief" :mood="mood" screen="end" class="fight-end__boss" />
     </div>
   </div>
@@ -135,6 +153,46 @@ const words = computed(() => endWords(fight));
   flex-direction: column;
 }
 
+.fight-end__rounds {
+  margin-top: 28px;
+}
+
+.fight-end__round {
+  display: grid;
+  grid-template-columns: 1fr auto 74px;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1.5px solid var(--cover-mid);
+}
+
+.fight-end__force {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fight-end__marks {
+  --mark-height: 18px;
+
+  color: var(--cover-light);
+}
+
+.fight-end__verdict {
+  text-align: right;
+}
+
+.fight-end__verdict--right {
+  color: var(--cover-highlight);
+}
+
+.fight-end__sure {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 /* It stands on the bottom edge of the panel. */
 .fight-end .fight-end__boss {
   max-width: 260px;
@@ -158,7 +216,8 @@ const words = computed(() => endWords(fight));
     padding-bottom: 48px;
   }
 
-  .fight-end__belief {
+  .fight-end__belief,
+  .fight-end__rounds {
     margin-top: 48px;
   }
 

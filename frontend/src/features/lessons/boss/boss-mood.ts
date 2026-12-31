@@ -1,5 +1,5 @@
 import type { Boss } from '../lesson-types';
-import { isWon, lastRound, type Fight } from './fight';
+import { ALL_IN, isWon, lastRound, type Fight } from './fight';
 
 /**
 QUIZ-1429. How the boss looks and what it says, by the tables in docs/design/lessons.md.
@@ -7,7 +7,6 @@ QUIZ-1429. How the boss looks and what it says, by the tables in docs/design/les
 export type FightScreen = 'question' | 'result' | 'end';
 export type BossMood = 'smug' | 'worried' | 'hurt' | 'laughs' | 'out';
 
-const ALL_IN = 3;
 const TIRED_AT = 2;
 
 export const moodOf = (fight: Fight, screen: FightScreen): BossMood => {

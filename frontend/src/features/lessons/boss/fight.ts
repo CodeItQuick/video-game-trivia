@@ -13,7 +13,8 @@ export type Round = { pick: number; force: number; isRight: boolean };
 */
 export type Fight = { questionCount: number; rounds: Round[]; belief: Life; you: Life; isHeld: boolean };
 
-export const FORCES = [{ name: 'Poke', size: 1 }, { name: 'Hit', size: 2 }, { name: 'All in', size: 3 }];
+export const ALL_IN = 3;
+export const FORCES = [{ name: 'Poke', size: 1 }, { name: 'Hit', size: 2 }, { name: 'All in', size: ALL_IN }];
 
 const fullLife = (full: number): Life => ({ full, left: full, before: full });
 
@@ -87,4 +88,26 @@ export const endWords = (fight: Fight): EndWords => {
   const wasAlwaysRight = fight.rounds.every(round => round.isRight);
   const advice = wasAlwaysRight ? 'You were right every time, so hit harder.' : 'You can miss one, but not the last one.';
   return { heading: 'Still up.', line: `It has ${left} left. ${advice}` };
+};
+
+const times = (count: number) => {
+  const named = ['never', 'once', 'twice'][count];
+  return named ?? `${count} times`;
+};
+
+/**
+QUIZ-1430. Whether being sure went with being right.
+*/
+export const sureLine = (rounds: Round[]) => {
+  const allIn = rounds.filter(round => round.force === ALL_IN);
+  const rightAllIn = allIn.filter(round => round.isRight);
+  if (allIn.length === 0) {
+    const wasAlwaysRight = rounds.every(round => round.isRight);
+    return wasAlwaysRight ? 'You never went all in, and you were right every time. Trust yourself more.' : 'You never went all in.';
+  }
+  const start = `You went all in ${times(allIn.length)}, and you were`;
+  const isMixed = rightAllIn.length > 0 && rightAllIn.length < allIn.length;
+  if (isMixed) {return `${start} right ${times(rightAllIn.length)}.`;}
+  const verdict = rightAllIn.length > 0 ? 'right' : 'wrong';
+  return allIn.length === 1 ? `${start} ${verdict}.` : `${start} ${verdict} every time.`;
 };

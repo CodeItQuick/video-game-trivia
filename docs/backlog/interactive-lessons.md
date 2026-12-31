@@ -1588,7 +1588,7 @@ the player and laughs, and it has something to say about both.
 ---
 
 ### QUIZ-1430 · Show how sure the player was
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1429
 **Discovered by:** drawing the fight on 2026-12-31. The player says how sure they are in each round,
 and the end of QUIZ-1428 doesn't use it.
@@ -1615,6 +1615,8 @@ player can use at work.
 **Acceptance Criteria:**
 - The end looks like its pictures at 1280 px and at 390 px
 - `Fight it again` starts with no rounds
+
+**Shipped:** `sureLine` in `boss/fight.ts`, and the rounds in `FightEnd.vue`.
 
 ---
 
@@ -1778,7 +1780,7 @@ lessons get one.
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
-| QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | No |
+| QUIZ-1430 | Show how sure the player was | E110 A Boss Worth Fighting | P2 | Yes |
 | QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | No |
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |

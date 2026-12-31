@@ -11,7 +11,7 @@ import LessonPanel from '../play/LessonPanel.vue';
 import { lineOf, moodOf, type FightScreen } from './boss-mood';
 import BossPicture from './BossPicture.vue';
 import { bossShapeFor } from './bosses';
-import { isOver, settle, startFight, strike } from './fight';
+import { isOver, isWon, settle, startFight, strike, sureLine } from './fight';
 import FightEnd from './FightEnd.vue';
 import FightQuestion from './FightQuestion.vue';
 import FightResult from './FightResult.vue';
@@ -88,7 +88,10 @@ const goOn = () => {
   const isEnd = isOver(fight.value);
   screen.value = isEnd ? 'end' : 'question';
   void showTop('h1');
-  if (isEnd) {emit('finished');}
+  if (!isEnd) {return;}
+  const outcome = isWon(fight.value) ? 'The belief is gone.' : `The belief has ${fight.value.belief.left} left.`;
+  said.value = `${outcome} ${sureLine(fight.value.rounds)}`;
+  emit('finished');
 };
 const fightAgain = () => {
   isSettled.value = false;
