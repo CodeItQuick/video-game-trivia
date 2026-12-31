@@ -2337,8 +2337,43 @@ export const stepByStepOrAllAtOnce: Lesson = {
 export const whoCatchesMisalignment: Lesson = {
     id: 'who-catches-the-misalignment',
     area: 'agentic_coding',
-    title: 'Who catches the misalignment',
+    title: 'When to step in',
     claimIds: ['agentic_coding-48', 'agentic_coding-82', 'agentic_coding-97', 'agentic_coding-111'],
+    bet: { saidIn: 'Said before lunch', belief: 'Leave it alone. It\'ll notice its own mistake.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'In 20,574 real coding sessions, when a mix-up got fixed, the developer had to speak up 91% of the time.',
+        claimId: 'agentic_coding-48',
+        note: 'The run is made up. The study is from 2026.',
+    },
+    decide: {
+        who: 'Priya',
+        ask: 'The agent has 40 files to move to our new date library, and I have a meeting in ten minutes. Do I let it run and look at the end?',
+        job: {
+            title: 'Ten jobs like this one',
+            unit: 'usable',
+            before: { label: 'Checked at the end', good: 4 },
+            after: { label: 'Checked after one file', good: 9 },
+        },
+        options: [
+            {
+                text: 'Let it run. The tests will tell you.',
+                reply: 'They all passed. It picked the wrong date library in the first file and used it in all 40.',
+            },
+            {
+                text: 'Let it do one file, read it, then let it go on.',
+                reply: 'Good thing I looked. The first file used the wrong date library. One line from me, and the other 39 came out right.',
+                right: true,
+            },
+            {
+                text: 'Tell it to check its own work at the end.',
+                reply: 'It checked, and told me everything looks good. All 40 files use the wrong library.',
+            },
+        ],
+        walkedIn: 'It\'ll notice its own mistake.',
+        leaving: 'It won\'t tell you that it\'s off track. Look early, while there\'s little to undo.',
+    },
+    prove: ['agentic_coding-48', 'agentic_coding-97'],
     headings: {
         idea: 'The developer as the safety net',
         show: 'Four looks at oversight',
@@ -2419,8 +2454,7 @@ export const whoCatchesMisalignment: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team adopts a coding agent next month. Who keeps it on course, and how?',
-        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
+        // E51. Each wrong call points back to the finding that refutes it.
         options: [
             {
                 text: 'The agent, since it notices and fixes its own drift.', claimId: 'agentic_coding-48',
@@ -2448,7 +2482,8 @@ export const whoCatchesMisalignment: Lesson = {
         notCovered: 'This lesson does not cover how to check a plan before a run or how to recover a run that drifted, because other lessons cover those.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    // QUIZ-1413. The lesson that the player plays. The pages it leaves out stay above until QUIZ-1419.
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const checkingPlanSteppingIn: Lesson = {
