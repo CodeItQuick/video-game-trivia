@@ -36,7 +36,7 @@ const { variant = 'primary', href = '', disabled } = defineProps<{
 }
 
 /* The ring is text-primary, which measures 15:1 or more on the page and the
-   surface. The offset puts it on the page, not on a sage fill. */
+   surface. The offset puts it on the page, not on an accent fill. */
 :where(.app-button):focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
@@ -52,12 +52,12 @@ const { variant = 'primary', href = '', disabled } = defineProps<{
 }
 
 :where(.app-button--primary) {
-  background-color: var(--color-sage);
+  background-color: var(--color-accent);
   color: white;
 }
 
 :where(.app-button--primary):hover:not(:disabled) {
-  background-color: var(--color-sage-hover);
+  background-color: var(--color-accent-hover);
 }
 
 :where(.app-button--secondary) {

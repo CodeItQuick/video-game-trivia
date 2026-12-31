@@ -15,7 +15,7 @@ const failed = ref(false);
 
 const styles = getComputedStyle(document.documentElement);
 const config = computed(() => {
-  const sageValue = styles.getPropertyValue('--color-sage');
+  const sageValue = styles.getPropertyValue('--color-accent');
   const textValue = styles.getPropertyValue('--color-text-secondary');
   const bar = sageValue.trim();
   const text = textValue.trim();

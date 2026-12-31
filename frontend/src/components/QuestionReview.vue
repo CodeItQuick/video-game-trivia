@@ -45,7 +45,7 @@ const hasWhy = computed(() => {
       v-if="heading"
       class="text-xl font-bold mb-3"
       :class="{
-        'text-sage': isCorrect,
+        'text-accent': isCorrect,
         'text-amber': isPartialAnswer,
         'text-incorrect': !isCorrect && !isPartialAnswer
       }"

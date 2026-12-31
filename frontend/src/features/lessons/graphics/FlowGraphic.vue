@@ -20,7 +20,7 @@ onMounted(async () => {
       return color;
     };
     const textPrimary = cssColor('--color-text-primary');
-    const sage = cssColor('--color-sage');
+    const accent = cssColor('--color-accent');
     const textSecondary = cssColor('--color-text-secondary');
     const pageBackground = cssColor('--color-bg');
     const config: MermaidConfig = {
@@ -31,7 +31,7 @@ onMounted(async () => {
       flowchart: { useMaxWidth: true, nodeSpacing: 24 },
       themeCSS: `.edgeLabel, .edgeLabel p, .edgeLabel span { color: ${textPrimary}; }`,
       themeVariables: {
-        primaryColor: sage,
+        primaryColor: accent,
         primaryTextColor: 'white',
         lineColor: textSecondary,
         // An edge label on the page color reads as a gap in the line, not a box on it.

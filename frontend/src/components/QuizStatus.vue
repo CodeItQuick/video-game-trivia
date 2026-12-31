@@ -34,7 +34,7 @@ const markName = computed(() => {
     <div v-if="!scoresOnly" class="flex items-center gap-2">
       <span v-if="isTaken" class="quiz-status__mark quiz-status__mark--taken" role="img" :aria-label="markName">
         <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="8" fill="var(--color-sage-text)" />
+          <circle cx="8" cy="8" r="8" fill="var(--color-accent-text)" />
           <path d="M4.5 8.5l2.5 2.5 4.5-5.5" fill="none" stroke="var(--color-surface)" stroke-width="2" />
         </svg>
       </span>

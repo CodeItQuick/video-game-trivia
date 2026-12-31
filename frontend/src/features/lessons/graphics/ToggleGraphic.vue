@@ -32,7 +32,7 @@ const select = (value: unknown) => {
         v-for="(s, i) in graphic.states"
         :key="s.label"
         :value="String(i)"
-        class="px-3 py-1 rounded border border-border-control data-[state=on]:bg-sage data-[state=on]:text-white"
+        class="px-3 py-1 rounded border border-border-control data-[state=on]:bg-accent data-[state=on]:text-white"
       >
         {{ s.label }}
       </ToggleGroupItem>
@@ -44,7 +44,7 @@ const select = (value: unknown) => {
         class="toggle-item px-2 py-0.5 rounded border"
         :class="{
           'border-rose text-rose-text font-semibold': item.mark === 'warn',
-          'border-sage text-sage-text font-semibold': item.mark === 'good',
+          'border-accent text-accent-text font-semibold': item.mark === 'good',
         }"
       >
         <span v-if="item.mark === 'warn'" aria-label="Warning">! </span>

@@ -7,7 +7,7 @@ export const customerDiscoveryQuizDefinition: QuizDefinition = {
   label: 'Customer Discovery Quiz',
   description: 'Finding the real problem and the real user before you build for a customer.',
   emoji: '🔎',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-12-19',
   questionerType: 'customer-discovery',

@@ -12,7 +12,7 @@ export const forwardDeploymentEngineerQuizDefinition: QuizDefinition = {
   label: 'Forward Deployment Engineer Test',
   description: 'Where you stand across the whole forward deployment engineer role, not one corner of it.',
   emoji: '🛰️',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-12-19',
   questionerType: 'forward-deployment-engineer',

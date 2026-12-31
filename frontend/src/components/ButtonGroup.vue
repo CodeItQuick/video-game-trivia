@@ -38,10 +38,10 @@ const getVariantClasses = (variant?: string) => {
   // Quiz answers are peers, so none takes the accent at rest. The accent
   // arrives on hover and focus, where it marks the one being chosen.
   const variants = {
-    primary: 'bg-surface text-text-primary border-border-control hover:border-sage hover:bg-sage/5',
+    primary: 'bg-surface text-text-primary border-border-control hover:border-accent hover:bg-accent/5',
     secondary: 'bg-surface text-text-primary hover:bg-bg border-border-control',
     danger: 'bg-error-action text-white hover:bg-error-action-hover border-error-action',
-    success: 'bg-sage text-white hover:bg-sage-hover border-sage'
+    success: 'bg-accent text-white hover:bg-accent-hover border-accent'
   };
   return variants[variant as keyof typeof variants] || variants.secondary;
 };
@@ -67,10 +67,10 @@ const getGapClass = () => {
       :key="button.id"
       :disabled="button.disabled"
       :class="[
-        'flex items-center justify-center gap-x-3 text-sm sm:text-base rounded-lg border px-6 py-3 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage',
+        'flex items-center justify-center gap-x-3 text-sm sm:text-base rounded-lg border px-6 py-3 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         getVariantClasses(button.variant),
         button.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
-        selectedId === button.id ? 'ring-2 ring-sage ring-offset-2' : ''
+        selectedId === button.id ? 'ring-2 ring-accent ring-offset-2' : ''
       ]"
       @click="handleClick(button)"
     >

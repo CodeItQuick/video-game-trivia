@@ -140,7 +140,7 @@ onUnmounted(() => {
         <div class="mistakes-total"><dt>Remembered later</dt><dd>{{ page.totals.retained }}</dd></div>
       </dl>
 
-      <section v-if="page.unfinished" class="mistakes-unfinished mb-6 p-4 rounded-lg border-2 border-sage bg-surface flex flex-wrap items-center justify-between gap-3">
+      <section v-if="page.unfinished" class="mistakes-unfinished mb-6 p-4 rounded-lg border-2 border-accent bg-surface flex flex-wrap items-center justify-between gap-3">
         <p>You have a practice session with {{ countOf(page.unfinished.left, 'question') }} left of {{ page.unfinished.total }}.</p>
         <AppButton :href="practiceHref(page.unfinished.id, trackBack)">Continue</AppButton>
       </section>

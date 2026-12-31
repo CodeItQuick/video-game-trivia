@@ -7,7 +7,7 @@ export const systemsIntegrationQuizDefinition: QuizDefinition = {
   label: 'Systems Integration Quiz',
   description: 'Integration with customer systems you do not own, and how those integrations fail.',
   emoji: '🔌',
-  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  buttonColor: 'bg-accent hover:bg-accent-hover focus:bg-accent-hover',
   totalQuestions: 10,
   releasedOn: '2026-12-19',
   questionerType: 'systems-integration',

@@ -33,10 +33,10 @@ describe('difficultyLabel', () => {
 // and each band is inclusive of its lower bound. Each row is the lowest
 // percentage that still earns the band, and the one below it.
 const bands = [
-  { percentage: 100, class: 'performance-excellent', fill: 'bg-sage-hover', chip: 'bg-surface border border-sage text-sage-hover' },
-  { percentage: 80,  class: 'performance-excellent', fill: 'bg-sage-hover', chip: 'bg-surface border border-sage text-sage-hover' },
-  { percentage: 79,  class: 'performance-good',      fill: 'bg-sage',       chip: 'bg-surface border border-border-control text-text-primary' },
-  { percentage: 60,  class: 'performance-good',      fill: 'bg-sage',       chip: 'bg-surface border border-border-control text-text-primary' },
+  { percentage: 100, class: 'performance-excellent', fill: 'bg-accent-hover', chip: 'bg-surface border border-accent text-accent-hover' },
+  { percentage: 80,  class: 'performance-excellent', fill: 'bg-accent-hover', chip: 'bg-surface border border-accent text-accent-hover' },
+  { percentage: 79,  class: 'performance-good',      fill: 'bg-accent',       chip: 'bg-surface border border-border-control text-text-primary' },
+  { percentage: 60,  class: 'performance-good',      fill: 'bg-accent',       chip: 'bg-surface border border-border-control text-text-primary' },
   { percentage: 59,  class: 'performance-average',   fill: 'bg-amber',      chip: 'bg-surface border border-amber text-amber' },
   { percentage: 40,  class: 'performance-average',   fill: 'bg-amber',      chip: 'bg-surface border border-amber text-amber' },
   { percentage: 39,  class: 'performance-poor',      fill: 'bg-rose',       chip: 'bg-surface border border-rose text-error-text' },

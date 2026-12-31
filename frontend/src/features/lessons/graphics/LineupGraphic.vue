@@ -62,7 +62,7 @@ const place = (bin: number) => {
         <button
           type="button"
           class="lineup-card press-feedback px-3 py-2 rounded border-2 text-left"
-          :class="selected === index ? 'border-sage bg-surface font-semibold' : 'border-border-control border-dashed hover:bg-bg'"
+          :class="selected === index ? 'border-accent bg-surface font-semibold' : 'border-border-control border-dashed hover:bg-bg'"
           :aria-pressed="selected === index"
           @click="selected = index"
         >
@@ -78,7 +78,7 @@ const place = (bin: number) => {
         :key="bin"
         type="button"
         class="lineup-bin-target press-feedback rounded-(--corner-md) border border-border-control p-3 text-left font-semibold hover:bg-bg"
-        :class="selected !== null ? 'text-sage-text underline' : ''"
+        :class="selected !== null ? 'text-accent-text underline' : ''"
         @click="place(binIndex)"
       >
         {{ bin }}

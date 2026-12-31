@@ -247,7 +247,7 @@ const startTopicQuiz = async (topic: string | null) => {
 
     <template v-else>
       <!-- QUIZ-677. The way back sits above the first group, not under 35 cards. -->
-      <a :href="backHref()" class="text-sage underline lesson-back inline-block text-(length:--type-sm) mb-2">
+      <a :href="backHref()" class="text-accent underline lesson-back inline-block text-(length:--type-sm) mb-2">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
       <!-- QUIZ-694. The heading font, as on the results screens. Libre Baskerville loads at 700. -->
@@ -260,7 +260,7 @@ const startTopicQuiz = async (topic: string | null) => {
           {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="topicQuizCount.total > 0"> · {{ topicQuizCount.taken }} of {{ topicQuizCount.total }} topic quizzes</template>
         </p>
         <!-- QUIZ-1126. Every measure apart, with how each is calculated. -->
-        <a v-if="branch" :href="progressHref" class="lesson-list-progress text-sage underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
+        <a v-if="branch" :href="progressHref" class="lesson-list-progress text-accent underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
         <div class="flex flex-wrap items-center gap-3 mb-2">
           <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue">
             {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
@@ -297,7 +297,7 @@ const startTopicQuiz = async (topic: string | null) => {
               <!-- QUIZ-889. One dot for each lesson; the words say the same for a screen reader. -->
               <p v-if="section.lessons.length > 0" class="lesson-group-dots text-(length:--type-sm)">
                 <span aria-hidden="true">
-                  <span v-for="lesson in section.lessons" :key="lesson.id" :class="lesson.status === 'completed' ? 'text-sage' : 'text-text-secondary'">{{ lesson.status === 'completed' ? '●' : '○' }}</span>
+                  <span v-for="lesson in section.lessons" :key="lesson.id" :class="lesson.status === 'completed' ? 'text-accent' : 'text-text-secondary'">{{ lesson.status === 'completed' ? '●' : '○' }}</span>
                 </span>
                 <span class="sr-only">{{ section.lessons.filter(lesson => lesson.status === 'completed').length }} of {{ section.lessons.length }} lessons completed</span>
               </p>
@@ -319,14 +319,14 @@ const startTopicQuiz = async (topic: string | null) => {
           <!-- QUIZ-889. One short row a lesson: its status, its title and its read time. -->
           <ul v-else class="lesson-rows divide-y divide-border border-y border-border">
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-row" :class="{ 'lesson-row--completed': lesson.status === 'completed' }">
-              <a :href="lessonHref(lesson)" class="lesson-list-title group flex items-baseline gap-3 py-2 text-sage">
-                <span class="lesson-status w-20 shrink-0 text-(length:--type-sm)" :class="lesson.status === 'completed' ? 'lesson-status--completed font-semibold text-sage-hover' : 'text-text-secondary'">
+              <a :href="lessonHref(lesson)" class="lesson-list-title group flex items-baseline gap-3 py-2 text-accent">
+                <span class="lesson-status w-20 shrink-0 text-(length:--type-sm)" :class="lesson.status === 'completed' ? 'lesson-status--completed font-semibold text-accent-hover' : 'text-text-secondary'">
                   <!-- QUIZ-1135. A lesson not completed shows an empty ring, named for a screen reader. -->
                   <svg v-if="lesson.status !== 'completed'" class="lesson-status-ring inline align-[-1px] mr-1" width="12" height="12" viewBox="0 0 16 16" role="img" aria-label="Not completed">
                     <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
                   </svg>{{ lesson.status === 'completed' ? '✓ Done' : lesson.status === 'started' ? 'Started' : lesson.id === nextUp?.id ? 'Next' : '' }}
                 </span>
-                <span class="lesson-row-title grow underline group-hover:text-sage-hover">{{ lesson.title }}</span>
+                <span class="lesson-row-title grow underline group-hover:text-accent-hover">{{ lesson.title }}</span>
                 <span class="lesson-list-minutes shrink-0 text-(length:--type-sm) text-text-secondary">{{ lesson.minutes }} min</span>
               </a>
             </li>

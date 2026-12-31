@@ -84,7 +84,7 @@ const onToggle = (event: Event) => emit('writing', (event.target as HTMLDetailsE
           <textarea v-model="comment" rows="3" maxlength="1000" class="question-report__comment p-3 rounded-lg border border-border-control bg-surface" />
         </label>
         <p v-if="state === 'failed'" class="text-error-text" role="alert">Your feedback was not saved. Send it again.</p>
-        <button type="submit" class="question-report__send self-start min-h-11 px-6 rounded-lg border border-border-control bg-surface font-semibold cursor-pointer hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage" :disabled="state === 'sending'">
+        <button type="submit" class="question-report__send self-start min-h-11 px-6 rounded-lg border border-border-control bg-surface font-semibold cursor-pointer hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" :disabled="state === 'sending'">
           {{ state === 'sending' ? 'Sending…' : 'Send feedback' }}
         </button>
       </form>

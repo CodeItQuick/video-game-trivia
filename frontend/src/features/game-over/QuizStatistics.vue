@@ -134,7 +134,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
           <div
             :id="stats.netMmr >= 0 ? 'net-mmr-positive' : 'net-mmr-negative'"
             class="text-[1.75rem] font-bold tabular-nums"
-            :class="stats.netMmr >= 0 ? 'text-sage-hover' : 'text-error-text'"
+            :class="stats.netMmr >= 0 ? 'text-accent-hover' : 'text-error-text'"
           >
             {{ stats.netMmr >= 0 ? '+' : '' }}{{ stats.netMmr }}
           </div>

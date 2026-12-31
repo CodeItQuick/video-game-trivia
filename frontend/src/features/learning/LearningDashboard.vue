@@ -132,8 +132,8 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
     <p v-else-if="!learning" class="learning-loading text-text-secondary text-center" role="status">Finding your next step…</p>
 
     <template v-else>
-      <div class="learning-next p-5 rounded-lg border-2 border-sage bg-surface">
-        <h2 id="learning-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-sage-text">{{ learning.isNew ? 'Start here' : 'Do this next' }}</h2>
+      <div class="learning-next p-5 rounded-lg border-2 border-accent bg-surface">
+        <h2 id="learning-heading" class="text-(length:--type-xs) font-semibold uppercase tracking-wide text-accent-text">{{ learning.isNew ? 'Start here' : 'Do this next' }}</h2>
         <template v-if="activity">
           <div aria-live="polite">
             <p class="learning-next__title font-heading text-(length:--type-lg) font-bold mt-1">{{ activity.title }}</p>

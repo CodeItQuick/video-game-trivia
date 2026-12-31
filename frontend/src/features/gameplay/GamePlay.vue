@@ -164,14 +164,14 @@ void askQuestion();
           <button
             id="quit-quiz"
             type="button"
-            class="text-sm text-sage underline cursor-pointer"
+            class="text-sm text-accent underline cursor-pointer"
             @click="emit('quit')"
           >Quit to the track</button>
         </span>
       </div>
       <div class="h-1.5 w-full rounded-full bg-border overflow-hidden">
         <div
-          class="h-full bg-sage transition-[width] duration-300"
+          class="h-full bg-accent transition-[width] duration-300"
           :style="{ width: `${(totalQuestionsAnswered / totalQuestionsNeeded) * 100}%` }"
         />
       </div>

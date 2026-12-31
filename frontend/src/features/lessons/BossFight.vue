@@ -121,7 +121,7 @@ const optionClass = (option: number) => {
       <template v-if="picked !== null">
         <p class="boss-result font-semibold">{{ resultText }}</p>
         <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
-        <button v-if="!defeated" type="button" class="boss-next press-feedback mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button v-if="!defeated" type="button" class="boss-next press-feedback mt-3 px-6 py-2.5 rounded-md text-white bg-accent hover:bg-accent-hover" @click="next">
           {{ index === questions.length - 1 ? 'See the result' : 'Next round' }}
         </button>
       </template>

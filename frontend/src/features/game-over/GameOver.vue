@@ -66,7 +66,7 @@ const heading = computed(() =>
       v-if="topic && quizDefinition.answerStyle === 'multiple-choice'"
       id="topic-result"
       class="text-lg mt-1 enter-step enter-step--1"
-      :class="topicPassed ? 'text-sage-hover font-semibold' : 'text-text-secondary'"
+      :class="topicPassed ? 'text-accent-hover font-semibold' : 'text-text-secondary'"
     >
       {{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}
     </p>
@@ -84,7 +84,7 @@ const heading = computed(() =>
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
-        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-sage hover:bg-sage-hover"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-accent hover:bg-accent-hover"
         @click="showQuestionHistory = true"
       >
         Review your answers

@@ -181,7 +181,7 @@ const handleBackToGame = () => {
     <!-- First focusable element, so the keyboard can pass the nav. -->
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-lg focus:bg-sage focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
     >
       Skip to content
     </a>
@@ -285,7 +285,7 @@ const handleBackToGame = () => {
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
           <p class="mb-4">This link names a track that does not exist.</p>
-          <a href="/" class="text-sage underline">Go to the start</a>
+          <a href="/" class="text-accent underline">Go to the start</a>
         </section>
 
         <!-- User Profile Section -->

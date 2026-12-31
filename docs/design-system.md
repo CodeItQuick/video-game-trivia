@@ -6,7 +6,7 @@ the extensions that E49 in `docs/backlog/lesson-system-and-ui.md` plans.
 
 The source of truth for every value is `frontend/src/style.css`. Its `@theme`
 block registers each token as a CSS variable and as a Tailwind utility, so
-`bg-sage` and `var(--color-sage)` hold one value.
+`bg-accent` and `var(--color-accent)` hold one value.
 
 ## Audit
 
@@ -75,11 +75,11 @@ names that meaning.
 | `--color-surface` | `#FFFFFF` | Cards and raised controls |
 | `--color-border` | `#E0DDD8` | Structural borders, which can be faint |
 | `--color-border-control` | `#918675` | The border of a control. It measures 3.25:1 on `--color-bg`. |
-| `--color-sage` | `#4A7C6B` | The one primary action on a page, as a fill with white text |
-| `--color-sage-hover` | `#3A6357` | Hover on sage, and sage-colored text. Plain sage text measures 4.35:1 on the page (QUIZ-632). |
+| `--color-accent` | `#4A7C6B` | The one primary action on a page, as a fill with white text |
+| `--color-accent-hover` | `#3A6357` | Hover on accent, and accent-colored text. Plain accent text measures 4.35:1 on the page (QUIZ-632). |
 | `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
 | `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
-| `--color-sage-text` | `#3A6357` | Sage-colored text. The same value as `--color-sage-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
+| `--color-accent-text` | `#3A6357` | Accent-colored text. The same value as `--color-accent-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
 | `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
 | `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
 | `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
@@ -93,7 +93,7 @@ names that meaning.
 | `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
 | `--color-error-*` | 5 values | The error banner only |
 
-**Accent rule.** A page has one full-sage element at rest. The role test
+**Accent rule.** A page has one full-accent element at rest. The role test
 button has it until the player has a rung. After that, the "Next step" branch
 has it, and the role test changes to an outline (QUIZ-656).
 
@@ -169,7 +169,7 @@ Every variant has these states:
 
 | State | Visual |
 |---|---|
-| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on sage. |
+| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on accent. |
 | Disabled | 0.7 opacity, default cursor |
 | Touch screen | A 44 px minimum height |
 
@@ -179,13 +179,13 @@ banner pattern.
 
 ### Primary button
 
-A sage fill with white text, 600 weight, and a 44 px minimum height. Use it
+An accent fill with white text, 600 weight, and a 44 px minimum height. Use it
 once a page, for the action that the page exists for.
 
 | State | Visual |
 |---|---|
-| Default | `--color-sage` fill |
-| Hover | `--color-sage-hover` fill |
+| Default | `--color-accent` fill |
+| Hover | `--color-accent-hover` fill |
 
 Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
 `LessonPage.vue`.
@@ -194,7 +194,7 @@ Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
 
 A `--color-surface` fill, a 1 px `--color-border-control` border, primary
 text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
-start button keeps the faint `--color-border`, and it fills with sage on
+start button keeps the faint `--color-border`, and it fills with accent on
 hover, so the card under the pointer shows its action (QUIZ-120). Examples:
 `.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
 `.lesson-step-back` in `LessonPage.vue`.
@@ -215,13 +215,13 @@ reinforces the word (QUIZ-152).
 |---|---|---|
 | Default | `--color-border` border, secondary text | A neutral fact, for example "No bank yet" |
 | Rated | `--color-border-control` border, primary text, 600 weight | A rung the player reached |
-| Complete | Sage border and text | A finished branch |
-| Next | Sage-hover border and text | The next step on the track |
+| Complete | Accent border and text | A finished branch |
+| Next | Accent-hover border and text | The next step on the track |
 
 A branch that the player has not sat shows no chip. Twelve "Not started" chips
 repeated one fact (E47).
 
-Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip has a sage
+Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip has an accent
 fill, and a chip with too few questions has a line through it, with its reason
 in visible text (QUIZ-631).
 

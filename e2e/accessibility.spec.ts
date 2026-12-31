@@ -112,7 +112,7 @@ test('landmark, skip link and nav semantics', async ({ page }) => {
 test('the answer options carry a 3:1 boundary', async ({ page }) => {
     await startBranch(page, branchId);
     // Target an answer option by its label. 'button:has(span)' matched the nav
-    // button, whose sage border reads 4.35 and passed for the wrong reason.
+    // button, whose accent border reads 4.35 and passed for the wrong reason.
     const option = firstOption(page);
     await expect(option).toBeVisible();
     const borderRatio = async () => {

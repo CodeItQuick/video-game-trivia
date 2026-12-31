@@ -106,13 +106,13 @@ const totalQuestions = ref(0);
   font-size: 1rem;
   border: none;
   border-radius: 4px;
-  background-color: var(--color-sage);
+  background-color: var(--color-accent);
   color: white;
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .profile-actions button:hover {
-  background-color: var(--color-sage-hover);
+  background-color: var(--color-accent-hover);
 }
 </style>

@@ -53,9 +53,9 @@ const start = async () => {
         <label
           v-for="option in SIZES"
           :key="option"
-          class="practice-start__size inline-flex items-center gap-2 min-h-11 px-4 rounded-lg border border-border-control bg-surface cursor-pointer has-checked:border-sage has-checked:ring-1 has-checked:ring-sage"
+          class="practice-start__size inline-flex items-center gap-2 min-h-11 px-4 rounded-lg border border-border-control bg-surface cursor-pointer has-checked:border-accent has-checked:ring-1 has-checked:ring-accent"
         >
-          <input v-model="size" type="radio" :name="groupName" :value="option" class="accent-sage">
+          <input v-model="size" type="radio" :name="groupName" :value="option" class="accent-accent">
           {{ option === 'all' ? `All ${available}` : option }}
         </label>
       </div>

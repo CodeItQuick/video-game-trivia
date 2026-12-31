@@ -496,14 +496,14 @@ describe('Statistics – belief audit', () => {
 
 // The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:118.
 describe('Statistics – performance CSS classes', () => {
-  it('colours a topic chip sage at 80% or more', async () => {
+  it('colours a topic chip accent at 80% or more', async () => {
     const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     });
     const wrapper = await mountStatsAndFlush({}, stats);
     const topicChipAlgorithms = wrapper.find('#topic-chip-algorithms');
     const topicChipAlgorithmsClasses = topicChipAlgorithms.classes();
-    expect(topicChipAlgorithmsClasses).toContain('text-sage-hover');
+    expect(topicChipAlgorithmsClasses).toContain('text-accent-hover');
   });
 
   it('colours a topic chip neutral from 60% to below 80%', async () => {

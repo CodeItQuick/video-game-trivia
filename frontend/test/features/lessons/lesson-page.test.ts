@@ -463,7 +463,7 @@ describe('LessonPage', () => {
     const branchFinishedNotes = wrapper.findAll('.lesson-branch-finished');
     const backClasses = classesAt(wrapper, '.lesson-back');
     expect(branchFinishedNotes).toHaveLength(0);
-    expect(backClasses).toEqual(['lesson-back', 'text-sage', 'underline']);
+    expect(backClasses).toEqual(['lesson-back', 'text-accent', 'underline']);
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.

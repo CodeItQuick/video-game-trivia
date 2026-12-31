@@ -33,7 +33,7 @@ defineProps<{
       >
         <p class="m-0 text-[0.8rem] text-text-secondary">{{ entry.question }}</p>
         <p class="mt-1 mb-0 text-[0.95rem] text-amber">{{ entry.folklore }}</p>
-        <p v-if="entry.measuredInstead" class="mt-1 mb-0 text-[0.9rem] text-sage-hover">
+        <p v-if="entry.measuredInstead" class="mt-1 mb-0 text-[0.9rem] text-accent-hover">
           What was measured: {{ entry.measuredInstead }}
         </p>
         <ul v-if="entry.sources.length > 0" class="mt-2 mb-0 pl-4 list-disc">

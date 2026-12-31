@@ -23,14 +23,14 @@ const getRankName = (mmr: number): string => {
 
     <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your rating:</p>
-      <p class="text-5xl text-sage font-bold tabular-nums my-2">{{ finalMmr }}</p>
+      <p class="text-5xl text-accent font-bold tabular-nums my-2">{{ finalMmr }}</p>
       <p
         class="text-2xl font-bold mt-2"
         :class="{
           'text-incorrect': finalMmr < 2000,
           'text-rose-text': finalMmr >= 2000 && finalMmr < 2500,
           'text-amber': finalMmr >= 2500 && finalMmr < 3100,
-          'text-sage': finalMmr >= 3100 && finalMmr < 3500,
+          'text-accent': finalMmr >= 3100 && finalMmr < 3500,
           'text-rose': finalMmr >= 3500
         }"
       >

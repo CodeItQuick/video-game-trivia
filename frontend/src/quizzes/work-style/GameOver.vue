@@ -14,7 +14,7 @@ const error = ref<string | undefined>();
 const hasProfile = computed(() => factors.value.length > 0);
 
 const barClass = (score: number): string => {
-  if (score >= 75) {return 'bg-sage';}
+  if (score >= 75) {return 'bg-accent';}
   if (score >= 55) {return 'bg-grade-strong';}
   if (score >= 45) {return 'bg-amber';}
   return 'bg-rose-text';
@@ -63,7 +63,7 @@ onMounted(fetchProfile);
       class="my-8 p-8 bg-surface rounded-xl border border-border"
     >
       <p class="text-base text-text-secondary mb-2">Your strongest factor:</p>
-      <p class="text-4xl font-bold my-4 text-sage">{{ topFactor || '...' }}</p>
+      <p class="text-4xl font-bold my-4 text-accent">{{ topFactor || '...' }}</p>
 
       <div v-if="hasProfile" class="mt-8 space-y-4 text-left">
         <div v-for="factor in factors" :key="factor.slug">

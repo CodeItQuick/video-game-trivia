@@ -595,7 +595,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 .track-title-bar {
   width: 48px;
   height: 3px;
-  background-color: var(--color-sage);
+  background-color: var(--color-accent);
   border-radius: var(--corner-full);
   margin-bottom: 16px;
 }
@@ -622,7 +622,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-family: var(--font-heading);
   font-size: var(--type-2xl);
   font-weight: 700;
-  color: var(--color-sage);
+  color: var(--color-accent);
   line-height: 1;
 }
 
@@ -648,7 +648,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-score__formula summary {
   cursor: pointer;
-  color: var(--color-sage-hover);
+  color: var(--color-accent-hover);
   text-decoration: underline;
 }
 
@@ -800,7 +800,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 .branch__link:focus-visible,
 .branch__topic-name:focus-visible,
 .branch__next-lesson:focus-visible {
-  outline: 2px solid var(--color-sage-hover);
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 2px;
 }
 
@@ -869,24 +869,24 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 /* QUIZ-152. The chip carries the word, so the colour is reinforcement and not
    the message. */
 .chip--complete {
-  border-color: var(--color-sage);
-  color: var(--color-sage);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
-/* QUIZ-656, QUIZ-888. Sage-hover, because plain sage text measured 4.35:1 on
+/* QUIZ-656, QUIZ-888. The hover step, because plain accent text measured 4.35:1 on
    the page background (QUIZ-632). */
 .branch__next {
   font-family: var(--font-body);
   font-size: var(--type-xs);
   font-weight: 600;
-  color: var(--color-sage-hover);
+  color: var(--color-accent-hover);
 }
 
 /* QUIZ-888. The one card with the accent edge is the next step. */
 .branch--next .branch__main,
 .branch--complete .branch__main {
-  border-color: var(--color-sage);
+  border-color: var(--color-accent);
 }
 
 .branch--next .branch__main {
@@ -999,11 +999,11 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 .branch__bar--done {
-  background-color: var(--color-sage);
+  background-color: var(--color-accent);
 }
 
 .branch__bar:focus-visible {
-  outline: 2px solid var(--color-sage-hover);
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 2px;
 }
 
@@ -1032,7 +1032,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-family: var(--font-body);
   font-size: var(--type-sm);
   font-weight: 600;
-  color: var(--color-sage-hover);
+  color: var(--color-accent-hover);
   margin-bottom: 6px;
 }
 

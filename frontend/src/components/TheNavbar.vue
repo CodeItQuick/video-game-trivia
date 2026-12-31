@@ -61,8 +61,8 @@ const removeAccount = async () => {
           'transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap',
           'border-b-2',
           activeItem === item.id
-            ? 'text-text-primary border-sage'
-            : 'border-transparent hover:text-text-primary hover:border-sage'
+            ? 'text-text-primary border-accent'
+            : 'border-transparent hover:text-text-primary hover:border-accent'
         ]"
         @click="handleClick(item)"
       >
@@ -74,8 +74,8 @@ const removeAccount = async () => {
         id="nav-mistakes"
         href="?mistakes"
         :aria-current="activeItem === 'mistakes' ? 'page' : undefined"
-        class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 hover:text-text-primary hover:border-sage"
-        :class="activeItem === 'mistakes' ? 'text-text-primary border-sage' : 'border-transparent'"
+        class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 hover:text-text-primary hover:border-accent"
+        :class="activeItem === 'mistakes' ? 'text-text-primary border-accent' : 'border-transparent'"
       >Mistakes</a>
 
       <template v-if="session.available">
@@ -99,7 +99,7 @@ const removeAccount = async () => {
           v-if="session.isAuthenticated.value"
           id="log-out"
           type="button"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-accent"
           @click="session.logOut()"
         >
           Log out
@@ -109,7 +109,7 @@ const removeAccount = async () => {
           v-else
           id="log-in"
           type="button"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-accent"
           @click="session.logIn()"
         >
           Log in

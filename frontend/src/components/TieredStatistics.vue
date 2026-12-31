@@ -16,18 +16,18 @@ const getDifficultyLabel = difficultyLabel;
     <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Overall Performance</h3>
     <div class="grid grid-cols-3 gap-4">
       <div class="bg-surface border border-border rounded-lg p-4 text-center tabular-nums">
-        <div class="text-[1.75rem] font-bold text-sage-hover">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
+        <div class="text-[1.75rem] font-bold text-accent-hover">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
         <div class="text-[0.8rem] text-text-secondary mt-1">Right answers</div>
       </div>
       <div class="bg-surface border border-border rounded-lg p-4 text-center tabular-nums">
-        <div class="text-[1.75rem] font-bold text-sage-hover">{{ stats.accuracyRate.toFixed(1) }}%</div>
+        <div class="text-[1.75rem] font-bold text-accent-hover">{{ stats.accuracyRate.toFixed(1) }}%</div>
         <div class="text-[0.8rem] text-text-secondary mt-1">Accuracy Rate</div>
       </div>
       <div class="bg-surface border border-border rounded-lg p-4 text-center tabular-nums">
         <div
           :id="stats.totalMmrGained >= 0 ? 'mmr-value-positive' : 'mmr-value-negative'"
           class="text-[1.75rem] font-bold"
-          :class="stats.totalMmrGained >= 0 ? 'text-sage-hover' : 'text-error-text'"
+          :class="stats.totalMmrGained >= 0 ? 'text-accent-hover' : 'text-error-text'"
         >
           {{ stats.totalMmrGained >= 0 ? '+' : '' }}{{ stats.totalMmrGained }}
         </div>
@@ -71,7 +71,7 @@ const getDifficultyLabel = difficultyLabel;
           <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
         <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
-          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }" />
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-accent-hover" :style="{ width: `${topic.percentage}%` }" />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>

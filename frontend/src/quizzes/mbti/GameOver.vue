@@ -69,7 +69,7 @@ onMounted(fetchMBTIType);
 
     <div v-else class="my-8 p-8 bg-surface rounded-xl border border-border">
       <p class="text-base text-text-secondary mb-4">Your Personality Type:</p>
-      <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ mbtiType || '...' }}</p>
+      <p class="text-6xl font-bold my-4 text-accent tracking-widest">{{ mbtiType || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-text-primary">
         {{ getMBTITypeName(mbtiType) }}
       </p>

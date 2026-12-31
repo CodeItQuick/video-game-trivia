@@ -314,7 +314,7 @@ onUnmounted(() => {
     <section v-else-if="notFound" id="lesson-not-found" class="rounded border border-border-control bg-surface p-4">
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Lesson not found</h1>
       <!-- QUIZ-677. An unknown id names no branch, so the way out is the track the app opens on. -->
-      <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
+      <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-accent underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
     </section>
 
     <section v-else-if="locked" id="lesson-locked" class="rounded border border-border-control bg-surface p-4">
@@ -329,7 +329,7 @@ onUnmounted(() => {
       <template v-else>
         <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
         <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
-        <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
+        <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-accent underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
       </template>
     </section>
 
@@ -340,7 +340,7 @@ onUnmounted(() => {
 
     <template v-else>
       <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
-      <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
+      <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-accent underline mb-2">All lessons</a>
       <!-- QUIZ-682. The step heading is the main heading. The lesson title and the
            counter sit above it, small, and the counter is not styled as a content label. -->
       <p class="lesson-title font-semibold">{{ lesson.title }}</p>
@@ -380,7 +380,7 @@ onUnmounted(() => {
       <template v-for="(finding, index) in lesson.findings" :key="finding.claimId">
         <section v-if="mounted(`findings:${index}`)" v-show="isVisible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
           <p class="finding-text">{{ finding.text }}</p>
-          <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
+          <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-accent pl-4">{{ guessLine(finding.claimId) }}</p>
           <aside v-if="finding.aside" class="finding-aside rounded bg-surface border border-border p-4 text-(length:--type-sm)">
             <h2 class="font-semibold mb-1">{{ finding.aside.heading }}</h2>
             <p>{{ finding.aside.text }}</p>
@@ -411,7 +411,7 @@ onUnmounted(() => {
             <template v-else>{{ graded.text }}</template>
           </li>
         </ul>
-        <div v-if="takeaways.length > 0" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
+        <div v-if="takeaways.length > 0" class="lesson-takeaway mt-4 rounded border-2 border-accent p-4">
           <h3 class="font-semibold mb-2">So what do you do?</h3>
           <p v-for="takeaway in takeaways" :key="takeaway.text" class="mb-2">{{ takeaway.text }}</p>
           <p class="text-(length:--type-sm) italic">Our conclusion from the findings above. No study tested it directly.</p>
@@ -425,7 +425,7 @@ onUnmounted(() => {
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
-            <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
+            <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-accent underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
           </p>
         </template>
         <p v-else>{{ lesson.close }}</p>
@@ -443,7 +443,7 @@ onUnmounted(() => {
         </AppButton>
         <!-- QUIZ-676. The last lesson ends the branch, so the way back is the filled button. -->
         <p v-if="!lesson.nextLesson" class="lesson-branch-finished">You finished the last lesson in this branch.</p>
-        <component :is="lesson.nextLesson ? 'a' : AppButton" :href="backHref" class="lesson-back" :class="{ 'text-sage underline': lesson.nextLesson }">
+        <component :is="lesson.nextLesson ? 'a' : AppButton" :href="backHref" class="lesson-back" :class="{ 'text-accent underline': lesson.nextLesson }">
           {{ lesson.trackId ? 'Go to the track' : 'Go to the start' }}
         </component>
       </div>

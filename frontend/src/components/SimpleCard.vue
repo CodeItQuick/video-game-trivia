@@ -111,7 +111,7 @@ const handleAuthorClick = (event: Event) => {
         :href="readMoreUrl"
         :class="[
           'hover:underline',
-          'text-sage-text'
+          'text-accent-text'
         ]"
         tabindex="0"
         role="link"

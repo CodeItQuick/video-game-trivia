@@ -44,14 +44,14 @@ const getRankName = (mmr: number): string => {
 
     <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your rating:</p>
-      <p class="text-5xl text-sage font-bold tabular-nums my-2">{{ finalMmr }}</p>
+      <p class="text-5xl text-accent font-bold tabular-nums my-2">{{ finalMmr }}</p>
       <p
         class="text-2xl font-bold mt-2"
         :class="{
           'text-incorrect': finalMmr < 2000,
           'text-rose-text': finalMmr >= 2000 && finalMmr < 2500,
           'text-amber': finalMmr >= 2500 && finalMmr < 3000,
-          'text-sage': finalMmr >= 3000 && finalMmr < 4000,
+          'text-accent': finalMmr >= 3000 && finalMmr < 4000,
           'text-rose': finalMmr >= 4000
         }"
       >
@@ -115,14 +115,14 @@ const getRankName = (mmr: number): string => {
   padding: 0.75rem 1.5rem;
   font-weight: 600;
   color: white;
-  background: var(--color-sage);
+  background: var(--color-accent);
   border: none;
   border-radius: 0.75rem;
   cursor: pointer;
 }
 
 .keep-result__yes:hover {
-  background: var(--color-sage-hover);
+  background: var(--color-accent-hover);
 }
 
 /* The decline is deliberately quiet but not hidden: the anonymous path is a
