@@ -140,6 +140,12 @@ export function lessonProblems(
 
     const indexedLessons = lessons.entries();
     for (const [index, lesson] of indexedLessons) {
+        // The other checks read these fields, so half of them would crash the check.
+        const half = halfPlayedProblems(lesson);
+        if (half.length > 0) {
+            problems.push(...half);
+            continue;
+        }
         const claimGrade = claimGradeProblems(lesson, byId);
         const ofKind = 'decide' in lesson ? playedLessonProblems(lesson, byId) : readLessonProblems(lesson, lessons, byId);
         const quotedStems = stemProblems(lesson, stems);
@@ -172,6 +178,19 @@ function readLessonProblems(lesson: ReadLesson, lessons: readonly Lesson[], byId
         ...applyStepProblems(lesson),
         ...findingProblems(lesson),
     ];
+}
+
+const PLAYED_FIELDS = ['bet', 'play', 'decide', 'prove'];
+
+/**
+A lesson has all four fields of a played lesson, or none. QUIZ-1419.
+*/
+function halfPlayedProblems(lesson: Lesson): string[] {
+    const fields = new Set(Object.keys(lesson));
+    const present = PLAYED_FIELDS.filter(field => fields.has(field));
+    const missing = PLAYED_FIELDS.filter(field => !fields.has(field));
+    const isWhole = present.length === 0 || missing.length === 0;
+    return isWhole ? [] : [`${lesson.id}: has ${present.join(', ')}, so it needs ${missing.join(', ')}`];
 }
 
 function playedLessonProblems(lesson: PlayedLesson, byId: ClaimsById): string[] {
@@ -490,8 +509,7 @@ A belief that somebody could say out loud, on a lesson that goes on to test it. 
 */
 function betProblems(lesson: Lesson): string[] {
     const { id } = lesson;
-    if (!('bet' in lesson)) {return [];}
-    if (!('play' in lesson && 'decide' in lesson)) {return [`${id}: has a bet, so it needs play and decide`];}
+    if (!('decide' in lesson)) {return [];}
     const words = wordCount([lesson.bet.belief]);
     return words > MAX_BELIEF_WORDS ? [`${id}: belief has ${words} words, over ${MAX_BELIEF_WORDS}`] : [];
 }

@@ -183,7 +183,7 @@ export function lessonProblems(mapping, catalogue, lessons) {
 function lessonReferenceProblems(entry, mapping, objectives, lessons) {
     const problems = [];
     const lesson = lessons.find(one => one.id === entry.lessonId);
-    const finding = lesson?.findings.find(one => one.claimId === entry.exampleClaimId);
+    const finding = lesson?.findings?.find(one => one.claimId === entry.exampleClaimId);
     if (!lesson) problems.push(`the area has no lesson ${entry.lessonId}`);
     else if (!finding?.aside) problems.push(`${entry.lessonId} has no example in the aside of a finding on ${entry.exampleClaimId}`);
 

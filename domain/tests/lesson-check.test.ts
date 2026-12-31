@@ -79,12 +79,17 @@ describe('lessonProblems', () => {
         expect(problems).toEqual([]);
     });
 
-    it('reports a bet with no call to make', () => {
-        const betOnly = { ...valid, bet } as Lesson;
+    it.each<[string, object, string]>([
+        ['a bet with no call to make', { bet }, 'valid: has bet, so it needs play, decide, prove'],
+        ['a call to make with no toy', { bet, decide, prove: ['a-1'] }, 'valid: has bet, decide, prove, so it needs play'],
+        ['a call to make with nothing to prove', { bet, play, decide }, 'valid: has bet, play, decide, so it needs prove'],
+        ['a toy with no bet', { play, prove: ['a-1'] }, 'valid: has play, prove, so it needs bet, decide'],
+    ])('reports %s', (_name, fields, problem) => {
+        const halfPlayed = { ...valid, ...fields } as Lesson;
 
-        const problems = lessonProblems([betOnly], citations);
-        expect(problems)
-            .toEqual(['valid: has a bet, so it needs play and decide']);
+        const problems = lessonProblems([halfPlayed], citations);
+
+        expect(problems).toEqual([problem]);
     });
 
     it.each<[string, Partial<PlayedLesson>, string[]]>([
