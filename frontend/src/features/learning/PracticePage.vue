@@ -185,19 +185,20 @@ onUnmounted(() => {
         <AppButton class="practice-next" @click="load">{{ reply.finished ? 'See what changed' : 'Next question' }}</AppButton>
       </section>
 
-      <section v-else class="practice-question">
+      <section v-else class="practice-question max-w-180">
         <!-- QUIZ-1344. A block is not valid inside a heading, so the group takes the focus. Its
              name is the setup and then the question. A block gives its label, and not its lines. -->
-        <div ref="heading" tabindex="-1" role="group" aria-labelledby="practice-setup practice-question" class="mb-8 outline-none">
+        <div ref="heading" tabindex="-1" role="group" aria-labelledby="practice-setup practice-question" class="mb-6 outline-none">
           <QuestionSetup v-if="practice.question.setup" id="practice-setup" :setup="practice.question.setup" />
-          <h2 id="practice-question" class="text-2xl font-semibold font-heading leading-snug">{{ practice.question.text }}</h2>
+          <h2 id="practice-question" class="font-heading">{{ practice.question.text }}</h2>
         </div>
         <div role="group" aria-label="Answer options">
           <ButtonGroup
             :key="practice.question.key"
             :buttons="practice.question.answers.map((label, index) => ({ id: String(index), label, variant: 'primary' as const, disabled: isSending }))"
-            direction="grid"
-            max-width="max-w-3xl"
+            direction="vertical"
+            max-width="max-w-180"
+            gap="gap-y-2.5"
             @button-click="id => answer(Number(id))"
           />
         </div>
@@ -205,3 +206,21 @@ onUnmounted(() => {
     </template>
   </div>
 </template>
+
+<style scoped>
+/* QUIZ-1399. Only here, because the reviews show a setup in the same class. A
+   block and a table set their own size and color, so they do not change. */
+.practice-question :deep(.question-setup) {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.practice-question h2 {
+  font-size: var(--type-question);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+</style>

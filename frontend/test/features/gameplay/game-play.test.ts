@@ -235,6 +235,14 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     expect(buttons).toHaveLength(4);
   });
 
+  // QUIZ-1399.
+  it('sets the options of a multiple-choice question in one column', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const direction = group.props('direction');
+    expect(direction).toBe('vertical');
+  });
+
   it('renders 4-button layout for mbti quiz', async () => {
     const wrapper = await mountGamePlayAndFlush({
       options: { questionerType: 'mbti' },

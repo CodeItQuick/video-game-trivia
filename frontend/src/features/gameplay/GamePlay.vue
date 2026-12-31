@@ -189,7 +189,7 @@ void askQuestion();
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
         <!-- QUIZ-1336. The setup comes first, as normal text. The question takes
              the emphasis, with a setup and without one. -->
-        <div class="max-w-2xl mx-auto mb-8 text-left">
+        <div class="question-text max-w-180 mx-auto mb-6 text-left">
           <QuestionSetup v-if="currentSetup" :setup="currentSetup" />
           <h3 class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         </div>
@@ -203,9 +203,9 @@ void askQuestion();
                 variant: 'primary' as const,
                 disabled: answering
               }))"
-              :direction="isMultipleChoice ? 'grid' : 'vertical'"
-              max-width="max-w-2xl"
-              gap="gap-y-3"
+              direction="vertical"
+              max-width="max-w-180"
+              gap="gap-y-2.5"
               @button-click="(id: string) => answerQuestion(Number(id))"
           />
         </div>
@@ -228,3 +228,20 @@ void askQuestion();
   </div>
 </template>
 
+<style scoped>
+/* QUIZ-1399. Only here, because the reviews show a setup in the same class. A
+   block and a table set their own size and color, so they do not change. */
+.question-text :deep(.question-setup) {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.question-text h3 {
+  font-size: var(--type-question);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+</style>
