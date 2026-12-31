@@ -24,7 +24,7 @@ const answer = computed(() => (bet === undefined ? undefined : BET_ANSWERS[bet])
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 4px 24px;
+  gap: 4px 12px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--color-border);
 }

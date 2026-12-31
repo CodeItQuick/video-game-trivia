@@ -33,7 +33,7 @@ const family = computed(() => {
 
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 8.5rem);
+  min-height: calc(100dvh - 8.5rem - 1px);
   overflow: hidden;
   border-radius: var(--corner-xl);
   background-color: var(--cover-base);
@@ -48,10 +48,16 @@ const family = computed(() => {
   outline-offset: 3px;
 }
 
+/* A white side reaches two corners, so the panel under it is white too. */
+.lesson-panel--split {
+  background-color: var(--color-bg);
+}
+
 .lesson-panel__side {
   display: flex;
   flex-direction: column;
   padding: 40px 36px 0;
+  background-color: var(--cover-base);
 }
 
 .lesson-panel__paper {
@@ -69,13 +75,17 @@ const family = computed(() => {
   font-size: 1.125rem;
 }
 
-.lesson-panel .panel-button {
+/* Each color covers `:hover` too, so a tap on a phone leaves no hover color behind. */
+.lesson-panel .panel-button,
+.lesson-panel .panel-button:hover:not(:disabled) {
   background-color: var(--cover-highlight);
   color: var(--color-text-primary);
 }
 
-.lesson-panel .panel-button:hover:not(:disabled) {
-  background-color: white;
+.lesson-panel__paper .panel-button,
+.lesson-panel__paper .panel-button:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: white;
 }
 
 .lesson-panel .panel-button--outlined,
@@ -85,21 +95,22 @@ const family = computed(() => {
   color: inherit;
 }
 
-.lesson-panel .panel-button--outlined:hover:not(:disabled) {
-  background-color: var(--cover-mid);
-}
+@media (hover: hover) {
+  .lesson-panel .panel-button:hover:not(:disabled) {
+    background-color: white;
+  }
 
-.lesson-panel__paper .panel-button {
-  background-color: var(--color-accent);
-  color: white;
-}
+  .lesson-panel__paper .panel-button:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+  }
 
-.lesson-panel__paper .panel-button:hover:not(:disabled) {
-  background-color: var(--color-accent-hover);
-}
+  .lesson-panel .panel-button--outlined:hover:not(:disabled) {
+    background-color: var(--cover-mid);
+  }
 
-.lesson-panel__paper .panel-button--outlined:hover:not(:disabled) {
-  background-color: var(--color-surface);
+  .lesson-panel__paper .panel-button--outlined:hover:not(:disabled) {
+    background-color: var(--color-surface);
+  }
 }
 
 .panel-skip {

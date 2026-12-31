@@ -57,7 +57,8 @@ Bet, Play and Decide each fill one panel in place of the lesson page.
 **The head** is the same on all three, at the top left: the name of the subject (a link
 to the lesson list), the title of the lesson, and three marks named `Bet`, `Play` and
 `Decide`. Each mark has a 4 px line under it, in `--cover-highlight` for the current and
-the earlier ones, and in `--cover-mid` for the later ones. An earlier mark is a link back
+the earlier ones, and in `--cover-mid` for the later ones. On a light ground the reached ones
+are `--cover-base`, because the highlight barely shows there. An earlier mark is a link back
 to its step. The current one is bold and has `aria-current="step"`.
 
 **The strip** opens the white side of Play and Decide: the belief in quotes, and

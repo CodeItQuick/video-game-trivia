@@ -61,8 +61,9 @@ const marks = computed(() => {
   color: var(--cover-light);
 }
 
+/* The gray of a white page is too weak on a light cover, and so is the highlight below. */
 .lesson-head--light .lesson-head__subject {
-  color: var(--color-text-secondary);
+  color: inherit;
 }
 
 .lesson-head__subject a:hover {
@@ -90,6 +91,25 @@ const marks = computed(() => {
 
 .lesson-head__mark--reached {
   border-color: var(--cover-highlight);
+}
+
+.lesson-head--light .lesson-head__mark {
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.lesson-head--light .lesson-head__mark--reached {
+  border-color: var(--cover-base);
+}
+
+/* Room for a finger, with nothing moved. */
+.lesson-head a {
+  position: relative;
+}
+
+.lesson-head a::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .lesson-head__mark [aria-current] {
