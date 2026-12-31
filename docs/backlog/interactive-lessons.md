@@ -468,7 +468,7 @@ changes nothing else:
 - The note holds the user's own answers, and `NOW.md` says which of the three they chose
 
 ### QUIZ-1413 · Stop an agent before it goes too far
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1412
 **Discovered by:** the drawings of 2026-12-31. The user asked for the recipe on more subjects.
 
@@ -576,6 +576,8 @@ and 7 steps too late, with the literal texts. New `stop-the-run-toy.test.ts` wit
   the words, and its numbers are readable
 - The run stops at the step that was lit when the player pressed `Stop`
 - The timer stops when the player leaves the page
+
+**Shipped:** `StopTheRunToy.vue` and `stop-the-run.ts`, in the lesson now titled "When to step in".
 
 ### QUIZ-1414 · Teach the lesson skill the new recipe
 **Type:** Documentation | **Priority:** P2
@@ -1269,7 +1271,7 @@ stands as a comment, and take the flag out of the `test` script.
 | QUIZ-1410 | Prove it in three questions about the same idea | E109 Lessons You Play | P1 | Yes |
 | QUIZ-1411 | Show the belief on the lesson card | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1412 | Play the first lesson and decide whether to go on | E109 Lessons You Play | P1 | No |
-| QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | No |
+| QUIZ-1413 | Stop an agent before it goes too far | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1414 | Teach the lesson skill the new recipe | E109 Lessons You Play | P2 | No |
 | QUIZ-1415 | Pull the page that misleads the bot | E109 Lessons You Play | P2 | No |
 | QUIZ-1416 | Find the target behind ten equal grades | E109 Lessons You Play | P2 | No |
