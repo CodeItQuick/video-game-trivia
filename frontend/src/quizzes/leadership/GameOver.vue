@@ -61,7 +61,7 @@ onMounted(fetchLeadershipStyle);
       <p class="text-6xl font-bold my-4 text-accent tracking-widest">{{ style || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-text-primary">{{ readableName }}</p>
 
-      <div v-if="letters.length === 4" class="flex flex-wrap justify-center gap-2 mt-6">
+      <div v-if="letters.length === 4" class="flex flex-wrap gap-2 mt-6">
         <span
           v-for="letter in letters"
           :key="letter"

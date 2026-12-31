@@ -55,7 +55,7 @@ vi.mock('../../src/features/lessons/LessonList.vue', () => ({
 vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
-    props: ['sessionId', 'hostAddress', 'questionerType'],
+    props: ['sessionId', 'hostAddress', 'questionerType', 'topic'],
     emits: ['gameOver', 'quit'],
     template: '<div data-testid="game-play" />',
   },
@@ -456,6 +456,23 @@ describe('GamePage - a topic sitting', () => {
     await playTopicToGameOver(wrapper);
     await replay(wrapper);
 
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
+  });
+
+  // QUIZ-1400. The dashboard of a track also starts a quiz on one topic.
+  it('keeps the topic and the notice of a sitting from the track', async () => {
+    mockedStartQuiz.mockResolvedValue(startedSessionTwo);
+    const wrapper = mountMain();
+    await emitFrom(wrapper, 'RoleTrack', 'gameCreated', 'session-7', 'agentic-coding', 'You have seen these before.', 'Sandboxing');
+    await flushPromises();
+    const played = propertyOf(wrapper, 'GamePlay', 'topic');
+    const recycledNotice = wrapper.find('#recycled-notice span');
+    const noticeText = recycledNotice.text();
+    await emitFrom(wrapper, 'GamePlay', 'gameOver', 3500, 8);
+    await flushPromises();
+    await replay(wrapper);
+
+    expect([played, noticeText]).toEqual(['Sandboxing', 'You have seen these before.']);
     expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
   });
 

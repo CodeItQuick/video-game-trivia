@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import AppButton from './AppButton.vue';
 import { useAuthSession } from '../auth-session';
 
 const { roleName } = defineProps<{
@@ -42,7 +43,7 @@ const getRankName = (mmr: number): string => {
   <div>
     <p class="text-xl my-4">You completed the {{ roleName }} Test by answering 10 questions across the whole role!</p>
 
-    <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
+    <div class="my-8 p-6 max-w-md bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your rating:</p>
       <p class="text-5xl text-accent font-bold tabular-nums my-2">{{ finalMmr }}</p>
       <p
@@ -69,12 +70,14 @@ const getRankName = (mmr: number): string => {
         until you clear it.
       </p>
       <div class="keep-result__actions">
-        <button id="keep-result" type="button" class="keep-result__yes" @click="session.logIn()">
+        <AppButton id="keep-result" variant="secondary" @click="session.logIn()">
           Create an account or log in
-        </button>
-        <button id="decline-account" type="button" class="keep-result__no" @click="declined = true">
+        </AppButton>
+        <!-- The decline is deliberately quiet but not hidden: the anonymous path is a
+             whole path, and a player must be able to leave without hunting for the exit. -->
+        <AppButton id="decline-account" variant="text" @click="declined = true">
           Not now
-        </button>
+        </AppButton>
       </div>
     </div>
   </div>
@@ -83,12 +86,10 @@ const getRankName = (mmr: number): string => {
 <style scoped>
 .keep-result {
   max-width: 28rem;
-  margin: 0 auto;
   padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   background: var(--color-surface);
-  text-align: center;
 }
 
 .keep-result__ask {
@@ -106,38 +107,8 @@ const getRankName = (mmr: number): string => {
 
 .keep-result__actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   margin-top: 1.25rem;
-}
-
-.keep-result__yes {
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  color: white;
-  background: var(--color-accent);
-  border: none;
-  border-radius: 0.75rem;
-  cursor: pointer;
-}
-
-.keep-result__yes:hover {
-  background: var(--color-accent-hover);
-}
-
-/* The decline is deliberately quiet but not hidden: the anonymous path is a
-   whole path, and a player must be able to leave without hunting for the exit. */
-.keep-result__no {
-  padding: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.keep-result__no:hover {
-  color: var(--color-text-primary);
 }
 </style>

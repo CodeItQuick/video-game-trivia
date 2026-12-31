@@ -24,7 +24,7 @@ const rankColor = computed(() => {
   <div>
     <p class="text-xl my-4">You completed the {{ quizName }} by answering 10 questions!</p>
 
-    <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
+    <div class="my-8 p-6 max-w-md bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your rating:</p>
       <p class="text-5xl text-accent font-bold tabular-nums my-2">{{ finalMmr }}</p>
       <p

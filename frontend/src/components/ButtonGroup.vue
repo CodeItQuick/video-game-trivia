@@ -8,7 +8,7 @@ interface Button {
 
 interface Properties {
   buttons: Button[];
-  direction?: 'vertical' | 'horizontal' | 'grid';
+  direction?: 'vertical' | 'horizontal';
   maxWidth?: string;
   gap?: string;
   fullWidth?: boolean;
@@ -46,13 +46,7 @@ const getVariantClasses = (variant?: string) => {
   return variants[variant as keyof typeof variants] || variants.secondary;
 };
 
-// 'grid' lays the buttons out two across, collapsing to one column on narrow
-// screens where two would leave each button too cramped to read.
-const getLayoutClasses = () => {
-  if (direction === 'grid') {return 'grid grid-cols-1 sm:grid-cols-2';}
-  if (direction === 'vertical') {return 'flex flex-col';}
-  return 'flex flex-row flex-wrap';
-};
+const getLayoutClasses = () => direction === 'vertical' ? 'flex flex-col' : 'flex flex-row flex-wrap';
 
 const getGapClass = () => {
   const gapClass = direction === 'vertical' ? gap : 'gap-x-3 gap-y-3';
@@ -67,7 +61,7 @@ const getGapClass = () => {
       :key="button.id"
       :disabled="button.disabled"
       :class="[
-        'flex items-center justify-center gap-x-3 text-sm sm:text-base rounded-lg border px-6 py-3 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'flex items-center gap-x-3 min-h-15 text-left text-base font-medium rounded-(--corner-lg) border px-5.5 py-2.5 transition-[color,background-color,border-color,scale] duration-200 motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         getVariantClasses(button.variant),
         button.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
         selectedId === button.id ? 'ring-2 ring-accent ring-offset-2' : ''
