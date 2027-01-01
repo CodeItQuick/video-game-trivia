@@ -5340,7 +5340,7 @@ model's first answer, and nobody says that it's right:
 
 1. One dot lands in the middle, at `CENTER`
 2. The player puts the circle where they think nine more answers will land
-3. Nine dots land, at 352,505 · 140,250 · 560,180 · 620,560 · 210,700 · 470,760 · 90,520 · 450,330 · 300,130. One is in the middle and eight are all over the field
+3. Nine dots land, at 330,470 (right on the first answer) · 140,250 · 560,180 · 620,560 · 210,700 · 470,760 · 90,520 · 450,330 · 300,130. One is in the middle and eight are all over the field
 
 | Where | Words |
 |---|---|

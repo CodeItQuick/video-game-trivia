@@ -317,6 +317,7 @@ describe.each([
     buttons: ['Show its first answer', 'Ask nine more times'],
     firstShots: 1,
     laterShots: 9,
+    shotsAtTheEnd: 10,
     picture: 'A target. Its first answer is in the middle.',
     secrets: /spread over|each in its own direction|eight didn/,
     status: 'One of nine new tries landed on the first answer. The other eight are spread over the whole field.',
@@ -329,6 +330,8 @@ describe.each([
     buttons: ['Ask the ten copies', 'Let them argue'],
     firstShots: 10,
     laterShots: 10,
+    // QUIZ-1481. The copies moved, so the first ten are gone.
+    shotsAtTheEnd: 10,
     picture: 'A target. Ten copies answered. Six stand near the top right edge, two in the middle, and two somewhere else.',
     secrets: /tight group|talked them out|leaned that way/,
     status: 'All ten copies ended up in one tight group near the top right edge, away from the right answer.',
@@ -341,12 +344,13 @@ describe.each([
     buttons: ['Hand out ten crosswords', 'Show the bigger model'],
     firstShots: 10,
     laterShots: 10,
+    shotsAtTheEnd: 20,
     picture: 'A target. Ten crosswords of a small model lie far from the bullseye.',
     secrets: /ring right around|hardly a word wrong|nearly there/,
     status: 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.',
     answer: { cx: '330', cy: '305' },
   },
-])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, picture, secrets, status, answer }) => {
+])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
 
@@ -375,6 +379,7 @@ describe.each([
 
     expect(textAt(toy, 'h1')).toBe(headlines[2]);
     expect(toy.findAll('.target__shot--later')).toHaveLength(laterShots);
+    expect(toy.findAll('.target__shot')).toHaveLength(shotsAtTheEnd);
     expect(textAt(toy, '[role="status"]')).toBe(status);
   });
 

@@ -166,10 +166,10 @@ const circleInWords = (guess: Point): string => {
 };
 
 /**
-QUIZ-1469. Nine more answers to one sum, the first on the one before them. They are the tries of
-`SPREAD` but for one, because the first answer stands in the middle already.
+QUIZ-1469. Nine more answers to one sum, the first right on the one before them, so ten tries stand
+in nine places. The other eight are the far tries of `SPREAD`.
 */
-const NINE_MORE = SPREAD.slice(1);
+const NINE_MORE = [CENTER, ...SPREAD.slice(2)];
 const FIRST_ANSWER_IN_WORDS = 'A target. Its first answer is in the middle.';
 const NINE_MORE_IN_WORDS = 'One of nine new tries landed on the first answer. The other eight are spread over the whole field.';
 
@@ -210,6 +210,8 @@ export type FindTheTargetWords = {
   shots: Point[];
   // More dots that land at the end. The target of such a lesson is no secret, and stands there from the start.
   laterShots?: Point[];
+  // The later dots are the first ones after a move, so the first ones go away.
+  haveShotsMoved?: boolean;
   // Where `Show me the answer` puts the marker.
   answer: Point;
   placeInWords: (guess: Point) => string;
@@ -326,6 +328,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     markerName: 'Your circle',
     shots: BEFORE_THE_ARGUMENT,
     laterShots: SHOTS,
+    haveShotsMoved: true,
     answer: GROUP,
     placeInWords: circleInWords,
     after: {

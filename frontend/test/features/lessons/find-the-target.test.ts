@@ -164,13 +164,11 @@ describe('the same sum nine more times', () => {
   const words = FIND_THE_TARGET['better-signals-of-confidence']!;
 
   it('has one first answer in the middle, and lands one of nine more on it', () => {
-    const distances = words.laterShots!.map(({ x, y }) => Math.hypot(x - 330, y - 470));
-
-    const near = distances.filter(distance => distance < 60);
-    const far = distances.filter(distance => distance > 150);
+    const far = words.laterShots!.filter(({ x, y }) => Math.hypot(x - 330, y - 470) > 150);
 
     expect(words.shots).toEqual([{ x: 330, y: 470 }]);
-    expect(near).toHaveLength(1);
+    expect(words.laterShots).toHaveLength(9);
+    expect(words.laterShots![0]).toEqual({ x: 330, y: 470 });
     expect(far).toHaveLength(8);
   });
 });
