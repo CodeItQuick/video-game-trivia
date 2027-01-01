@@ -97,7 +97,9 @@ for (const height of [664, 700, 844]) {
     });
 }
 
-// QUIZ-1477.
+// QUIZ-1477. The bar sticks to the edge of the screen, and where its height is no whole number of pixels, a part
+// of one pixel can fall outside. Its padding is 14 px, so the words are all there.
+const WHOLE_BAR = 0.98;
 for (const { lessonId, pages } of [
     { lessonId: 'near-misses-hurt-most', pages: ['Shipping', 'Refunds, sale items'] },
     { lessonId: 'where-reasoning-models-break', pages: ['The plan', 'The group'] },
@@ -108,12 +110,12 @@ for (const { lessonId, pages } of [
 
         await page.getByRole('button', { name: pages[0], exact: true }).click();
         await expect(answer).toContainText(pages[0]!);
-        await expect(answer).toBeInViewport({ ratio: 1 });
+        await expect(answer).toBeInViewport({ ratio: WHOLE_BAR });
 
         // No scroll in between.
         await page.getByRole('button', { name: pages[1], exact: true }).click();
         await expect(answer).toContainText(pages[1]!);
-        await expect(answer).toBeInViewport({ ratio: 1 });
+        await expect(answer).toBeInViewport({ ratio: WHOLE_BAR });
     });
 }
 
