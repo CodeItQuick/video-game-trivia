@@ -283,14 +283,15 @@ describe('DrawYourGuessToy with the coding tasks', () => {
     expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
   });
 
-  it('leaves the page at its top in a lesson whose bar starts high', () => {
+  it('brings a bar that starts higher into view too', () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
 
-    mountToy(JUNE_LESSON);
+    const toy = mountToy(JUNE_LESSON);
 
-    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
   });
 
   it('draws from the ground, from 0 to 100 in steps of 2', () => {

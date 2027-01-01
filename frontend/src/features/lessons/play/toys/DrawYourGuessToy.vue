@@ -26,11 +26,12 @@ const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
 
-// A bar with no height is only its handle, at the foot of the chart, where a short screen ends above it.
+// A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
-  if (!isFlatAtStart) {return;}
+  // A short screen can end above the handle of a chart that stands on the ground.
+  if (!drawing.fromGround) {return;}
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
   requestAnimationFrame(() => guessColumn.value?.querySelector('.draw__caption')?.scrollIntoView?.({ block: 'nearest' }));
 });
@@ -204,21 +205,22 @@ const reveal = async () => {
 }
 
 /* The captions stand under the ground, below a handle that is pulled all the way down. Each of these
-   charts is as high as the others, whatever its highest percent is. */
+   charts is as high as the others, whatever its highest percent is. On a short screen they are lower,
+   so the page header leaves the question in view. */
 .draw__chart--ground {
-  --unit: calc(300px / var(--above));
+  --unit: calc(clamp(200px, 100svh - 384px, 300px) / var(--above));
   --below: 0;
   --foot: 48px;
   --guess-width: 27%;
 }
 
-/* Lower on a short screen, so the handle at 0 is in view when the toy opens. The margin leaves room
-   for one more line of text above, because the page grows by that when its font arrives. */
+/* Lower on a short screen, so the handle at 0 is in view when the toy opens. */
 .draw__chart--flat {
   --unit: clamp(1.6px, calc((100svh - 684px) / 100), 3px);
 }
 
-.draw__chart--flat .draw__caption {
+/* The margin leaves room for one more line of text above, because the page grows by that when its font arrives. */
+.draw__chart--ground .draw__caption {
   scroll-margin-bottom: 40px;
 }
 
@@ -546,7 +548,7 @@ const reveal = async () => {
     --unit: clamp(4px, calc((100svh - 260px) / 100), 5.5px);
   }
 
-  .draw__chart--flat .draw__caption {
+  .draw__chart--ground .draw__caption {
     scroll-margin-bottom: 16px;
   }
 

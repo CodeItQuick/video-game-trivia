@@ -32,3 +32,14 @@ test('the bar at 0 is on the screen when its toy opens', async ({ page }) => {
     await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
     await expect(page.getByText('No two alike')).toBeInViewport({ ratio: 1 });
 });
+
+// The review of E112.
+test('a bar that starts higher is on the screen with its question when its toy opens', async ({ page }) => {
+    await openToy(page, 'what-makes-someone-good-at-prompting');
+
+    await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
+    // The header stays on top of the page, so the question has to start below it.
+    const gapBelowHeader = () => page.evaluate(() =>
+        document.querySelector('#draw-question')!.getBoundingClientRect().top - document.querySelector('nav')!.getBoundingClientRect().bottom);
+    await expect.poll(gapBelowHeader).toBeGreaterThan(0);
+});
