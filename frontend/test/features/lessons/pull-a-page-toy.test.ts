@@ -3,7 +3,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import PullAPageToy from '../../../src/features/lessons/play/toys/PullAPageToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import { focused } from '../../support/focus';
-import { textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
 
 enableAutoUnmount(afterEach);
 
@@ -89,6 +89,16 @@ describe('PullAPageToy', () => {
     expect(textAt(toy, '.pull__note')).toBe('The shop is made up.');
     expect(textAt(toy, '.pull__next')).toBe('Now fix the search');
     expect(toy.find('.pull__skip').exists()).toBe(false);
+  });
+
+  // QUIZ-1480. Before the first pull, a pinned answer hides the pages on a short screen.
+  it('pins the answer only after the first pull', async () => {
+    const toy = mountToy();
+    expect(classesAt(toy, '.pull__status')).not.toContain('pull__status--pinned');
+
+    await pull(toy, 'Careers');
+
+    expect(classesAt(toy, '.pull__status')).toContain('pull__status--pinned');
   });
 
   it('puts the first page back when a second one is pulled', async () => {

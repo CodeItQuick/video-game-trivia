@@ -116,3 +116,24 @@ for (const { lessonId, pages } of [
         await expect(answer).toBeInViewport({ ratio: 1 });
     });
 }
+
+// QUIZ-1480. A short phone, a smaller one, and a phone held sideways.
+for (const { width, height } of [{ width: 390, height: 500 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    test.describe(`on a screen of ${width} by ${height}`, () => {
+        test.use({ viewport: { width, height } });
+
+        test('a part is in sight when the toy opens', async ({ page }) => {
+            await openToy(page, 'where-reasoning-models-break');
+            const part = page.getByRole('button', { name: 'The plan', exact: true });
+            // Held sideways, the screen cuts its lower edge.
+            await expect(part).toBeInViewport({ ratio: 0.5 });
+
+            // A part under the answer is in the viewport too, so this asks what stands there.
+            const isCovered = await part.evaluate(button => {
+                const { left, top, width: partWidth, height: partHeight } = button.getBoundingClientRect();
+                return !button.contains(document.elementFromPoint(left + partWidth / 2, top + partHeight / 2));
+            });
+            expect(isCovered).toBe(false);
+        });
+    });
+}

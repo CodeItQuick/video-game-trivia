@@ -80,7 +80,7 @@ const showAnswer = async () => {
           <span class="pull__page-name">{{ page.name }}</span>
         </button>
       </div>
-      <p role="status" class="pull__status lg:sr-only">{{ status }}</p>
+      <p role="status" class="pull__status lg:sr-only" :class="{ 'pull__status--pinned': tried.length > 0 }">{{ status }}</p>
     </div>
 
     <div class="lesson-panel__paper pull__paper">
@@ -298,7 +298,7 @@ const showAnswer = async () => {
   }
 }
 
-/* The pages reach below a small screen. So the last answer stays at the bottom edge until the player scrolls past it. */
+/* The pages reach below a small screen. So after the first pull, the last answer stays at the bottom edge until the player scrolls past it. */
 @media (max-width: 1023px) {
   /* Nothing sticks inside "hidden". */
   .pull {
@@ -306,8 +306,6 @@ const showAnswer = async () => {
   }
 
   .pull__status {
-    position: sticky;
-    bottom: 0;
     margin: 0 -24px -28px;
     padding: 14px 24px max(14px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--cover-mid);
@@ -315,9 +313,21 @@ const showAnswer = async () => {
     font-weight: 700;
   }
 
-  /* A page that gets the focus isn't under the answer or the header. */
+  /* A page that gets the focus isn't under the header, or under the answer below. */
   .pull__page {
-    scroll-margin-block: 7rem;
+    scroll-margin-top: 8.5rem;
+  }
+}
+
+/* On a lower screen the answer would leave no room for a page. */
+@media (max-width: 1023px) and (min-height: 20rem) {
+  .pull__status--pinned {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .pull__page {
+    scroll-margin-bottom: 9rem;
   }
 }
 
