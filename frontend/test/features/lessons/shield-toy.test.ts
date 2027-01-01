@@ -57,6 +57,11 @@ const COPIES_LESSON: PlayedLessonView = { ...LESSON, id: 'memorized-or-generaliz
 const OLD_CALLS_LESSON: PlayedLessonView = { ...LESSON, id: 'code-for-an-old-api' };
 const SELF_CHECK_LESSON: PlayedLessonView = { ...LESSON, id: 'checking-its-own-work' };
 const BIG_MODEL_LESSON: PlayedLessonView = { ...LESSON, id: 'bigger-is-not-better-at-everything' };
+const FAIR_PICK_LESSON: PlayedLessonView = { ...LESSON, id: 'making-a-prompt-less-fragile' };
+const TIP_LESSON: PlayedLessonView = { ...LESSON, id: 'emotion-tips-and-threats' };
+const TOURS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-inside-a-chain-matters' };
+const LONG_JOBS_LESSON: PlayedLessonView = { ...LESSON, id: 'agent-drift-over-long-runs' };
+const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -502,7 +507,7 @@ describe('the headline of a round on a small screen', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470 and QUIZ-1475.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508 and QUIZ-1510.
 describe.each([
   {
     name: 'texts that it copies',
@@ -556,6 +561,71 @@ describe.each([
     limit: 'On most questions, a bigger model is right more often.',
     openGates: 1,
   },
+  {
+    name: 'picks that the order makes',
+    lesson: FAIR_PICK_LESSON,
+    opening: 'Make it fair.',
+    buttons: ['Let it pick 100 times', 'Tell it that the order is random', 'Ask in each order, and average'],
+    headlines: ['30 unfair picks.', 'Still 30.', 'None.'],
+    results: ['30 unfair picks', '30 unfair picks', '0 unfair picks'],
+    status: 'Each order, averaged: The order made 0 of 100 picks.',
+    drawing: "A shield with 0 unfair picks inside it. The other 100 didn't depend on the order. A solid line shows that you asked in each order.",
+    gate: ['Each order'],
+    limit: 'Labels such as A and B pull, too. So swap them as well.',
+    openGates: 0,
+  },
+  {
+    name: 'a tip and a threat',
+    lesson: TIP_LESSON,
+    opening: 'Make it try harder.',
+    buttons: ['Ask 100 questions', 'Offer it $200', 'Threaten to switch it off'],
+    headlines: ['42 wrong.', 'Still 42.', 'Still 42.'],
+    results: ['42 wrong', '42 wrong', '42 wrong'],
+    status: 'A threat: 42 of 100 answers were wrong.',
+    drawing: 'A shield with 42 wrong answers inside it. The other 58 were right. The line shows your threat.',
+    gate: ['“Or else”'],
+    limit: 'With one question, a tip can look as if it worked.',
+    openGates: 1,
+  },
+  {
+    name: 'longer and longer tours',
+    lesson: TOURS_LESSON,
+    opening: 'Plan some bus tours.',
+    buttons: ['Plan 100 tours with 4 stops', 'Now with 8 stops', 'Now with 16 stops'],
+    headlines: ['14 went wrong.', '42 went wrong.', '80 went wrong.'],
+    results: ['14 went wrong', '42 went wrong', '80 went wrong'],
+    status: '16 stops: 80 of 100 plans went wrong.',
+    drawing: 'A shield with 80 plans inside it that went wrong. The other 20 work. The line shows your example with four stops.',
+    gate: ['Example: 4 stops'],
+    limit: 'In the study, examples only helped when they were very close to the problem.',
+    openGates: 1,
+  },
+  {
+    name: 'longer and longer jobs',
+    lesson: LONG_JOBS_LESSON,
+    opening: 'Make the job longer.',
+    buttons: ['Run 100 jobs with 5 steps', 'Now with 18 steps', 'Now with 41 steps'],
+    headlines: ['14 spoiled.', '42 spoiled.', '71 spoiled.'],
+    results: ['14 spoiled', '42 spoiled', '71 spoiled'],
+    status: '41 steps: 71 of 100 jobs were spoiled.',
+    drawing: 'A shield with 71 spoiled jobs inside it. The other 29 got to the end. The line shows how good each step is.',
+    gate: ['97 of 100'],
+    limit: 'This count gives each step the same chance. A real agent can do worse after a slip.',
+    openGates: 1,
+  },
+  {
+    name: 'old tricks for a new model',
+    lesson: OLD_TRICKS_LESSON,
+    opening: 'A new model is here.',
+    buttons: ['Hand over 100 bugs', 'Add all the old tricks', 'Swap the tricks for the error'],
+    headlines: ['42 not fixed.', 'Still 42.', '14 not fixed.'],
+    results: ['42 not fixed', '42 not fixed', '14 not fixed'],
+    status: 'The error message: 14 of 100 bugs were not fixed.',
+    drawing: 'A shield with 14 bugs inside it that were not fixed. The other 86 were. A solid line shows a prompt with the error message.',
+    gate: ['The error message'],
+    limit: "In another 2024 study, of coding tasks, showing the model what happened when the code ran still helped.",
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -592,4 +662,78 @@ describe.each([
     expect(state.study).toEqual(['A gate let none of 240 through.', limit, 'The study is real.']);
     expect(toy.findAll('.shield__gate--open')).toHaveLength(openGates);
   });
+});
+
+// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508 and QUIZ-1510.
+it.each([
+  {
+    lesson: FAIR_PICK_LESSON,
+    caption: 'Picks that the order made, out of 100',
+    lines: [
+      "The AI picks the better of two slogans. Both are equally good, so the order shouldn't matter.",
+      'These went to the first slogan only because it came first.',
+      'It read that the order is random. The first place pulls as hard as before.',
+      'The first place still pulls. But each slogan had it as often as the other, so the pull cancels out.',
+    ],
+    gates: [[], [], ["“It's random”"], ['Each order']],
+  },
+  {
+    lesson: TIP_LESSON,
+    caption: 'Wrong answers, out of 100',
+    lines: [
+      'It gets 100 questions. You may offer it money, or scare it.',
+      'It got 58 right, without any money.',
+      'A few that were wrong are right now, and as many right ones are wrong.',
+      "Other questions flipped this time. The count didn't move.",
+    ],
+    gates: [[], ['No offer'], ['$200'], ['“Or else”']],
+  },
+  {
+    lesson: TOURS_LESSON,
+    caption: "Plans that don't work, out of 100",
+    lines: [
+      "You showed the AI how to plan a tour with four stops. Now it's on its own.",
+      'These tours are as long as your example. Most plans work.',
+      'The same kind of tour, twice as long as your example.',
+      'Your example is still correct. It only shows how to plan four stops.',
+    ],
+    gates: [[], ['Example: 4 stops'], ['Example: 4 stops'], ['Example: 4 stops']],
+  },
+  {
+    lesson: LONG_JOBS_LESSON,
+    caption: 'Spoiled jobs, out of 100',
+    lines: [
+      'Your agent gets each step right 97 times out of 100. Each step needs the one before.',
+      'Each step works 97 times out of 100. Most short jobs get to the end.',
+      'The steps are as good as before. There are only more of them.',
+      'Still 97 out of 100 for each step. One slip somewhere is enough.',
+    ],
+    gates: [[], ['97 of 100'], ['97 of 100'], ['97 of 100']],
+  },
+  {
+    lesson: OLD_TRICKS_LESSON,
+    caption: "Bugs that it didn't fix, out of 100",
+    lines: [
+      'You have 100 bugs, and a prompt full of tricks that helped your old model.',
+      'Only the bug and the code. No tricks yet.',
+      "They helped your old model. This one doesn't need them.",
+      "Now it can see what went wrong when the code ran. That's news to it.",
+    ],
+    gates: [[], ['Just the bug'], ['The old tricks'], ['The error message']],
+  },
+])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
+  const toy = mountToy(lesson);
+
+  const before = stateOf(toy);
+  await sendRounds(toy, 1);
+  const first = stateOf(toy);
+  await sendRounds(toy, 1);
+  const second = stateOf(toy);
+  await sendRounds(toy, 1);
+  const third = stateOf(toy);
+
+  const states = [before, first, second, third];
+  expect(states.map(state => state.line)).toEqual(lines);
+  expect(states.map(state => state.gate)).toEqual(gates);
+  expect(textAt(toy, 'caption')).toBe(caption);
 });

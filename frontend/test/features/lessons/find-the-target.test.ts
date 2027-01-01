@@ -10,6 +10,8 @@ const NOT_FOOLED = 'You didn\'t trust the group, and that was right. But the gra
 
 // How far a dot is from the middle of the bullseye.
 const fromMiddle = ({ x, y }: Point) => Math.hypot(x - 330, y - 470);
+// And from the middle of the group near the top right edge.
+const fromGroup = ({ x, y }: Point) => Math.hypot(x - 540, y - 238);
 
 describe('the line under the headline', () => {
   it.each<[string, Point, string]>([
@@ -121,17 +123,6 @@ describe('the request in six messages', () => {
   const SAME_AS_BEFORE = 'You expected the same as before. Two landed in the middle, and eight didn\'t.';
   const EXPECTED_MISSES = 'You expected them to miss. They did, but each in its own direction.';
 
-  it('lands two of ten tries in the middle, and eight far from it', () => {
-    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
-    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
-
-    expect(near).toEqual([{ x: 318, y: 452 }, { x: 352, y: 505 }]);
-    expect(far).toEqual([
-      { x: 140, y: 250 }, { x: 560, y: 180 }, { x: 620, y: 560 }, { x: 210, y: 700 },
-      { x: 470, y: 760 }, { x: 90, y: 520 }, { x: 450, y: 330 }, { x: 300, y: 130 },
-    ]);
-  });
-
   it('comes after ten tries close together in the middle', () => {
     expect(words.shots).toEqual([
       { x: 330, y: 470 }, { x: 347, y: 461 }, { x: 315, y: 481 }, { x: 339, y: 489 }, { x: 311, y: 458 },
@@ -156,6 +147,25 @@ describe('the request in six messages', () => {
     const place = words.placeInWords(guess);
 
     expect(place).toBe(expected);
+  });
+});
+
+// QUIZ-1449 and QUIZ-1490. Both lessons have the same ten later dots.
+describe.each([
+  ['the request in six messages', 'lost-across-turns'],
+  ['the same six examples in ten orders', 'choosing-few-shot-examples'],
+])('the later dots of %s', (_name, lessonId) => {
+  it('have two in the middle, and eight far from it', () => {
+    const { laterShots } = FIND_THE_TARGET[lessonId]!;
+
+    const near = laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toEqual([{ x: 318, y: 452 }, { x: 352, y: 505 }]);
+    expect(far).toEqual([
+      { x: 140, y: 250 }, { x: 560, y: 180 }, { x: 620, y: 560 }, { x: 210, y: 700 },
+      { x: 470, y: 760 }, { x: 90, y: 520 }, { x: 450, y: 330 }, { x: 300, y: 130 },
+    ]);
   });
 });
 
@@ -214,13 +224,99 @@ describe('the crosswords that score zero', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473 and QUIZ-1474.
+// QUIZ-1490.
+describe('the same six examples in ten orders', () => {
+  const words = FIND_THE_TARGET['choosing-few-shot-examples']!;
+
+  it('has ten tests with one order close together in the middle', () => {
+    const farthest = Math.max(...words.shots.map(shot => fromMiddle(shot)));
+
+    expect(words.shots).toHaveLength(10);
+    expect(farthest).toBeLessThan(40);
+  });
+});
+
+// QUIZ-1497.
+describe('the same question, asked politely', () => {
+  const words = FIND_THE_TARGET['politeness-and-tone']!;
+
+  it('misses at first in one tight group', () => {
+    const farthest = Math.max(...words.shots.map(shot => fromGroup(shot)));
+
+    expect(words.shots).toHaveLength(10);
+    expect(farthest).toBeLessThan(45);
+  });
+
+  it('lands in the same group again, and at no old place', () => {
+    const oldPlaces = new Set(words.shots.map(({ x, y }) => `${x},${y}`));
+    const onOldPlaces = words.laterShots!.filter(({ x, y }) => oldPlaces.has(`${x},${y}`));
+    const farthest = Math.max(...words.laterShots!.map(shot => fromGroup(shot)));
+
+    expect(words.laterShots).toEqual([
+      { x: 548, y: 244 }, { x: 523, y: 229 }, { x: 555, y: 249 }, { x: 531, y: 257 }, { x: 559, y: 226 },
+      { x: 516, y: 251 }, { x: 544, y: 213 }, { x: 569, y: 241 }, { x: 536, y: 272 }, { x: 510, y: 218 },
+    ]);
+    expect(farthest).toBeLessThan(45);
+    expect(onOldPlaces).toEqual([]);
+  });
+});
+
+// QUIZ-1505.
+describe('a rule for the answer and for the thinking', () => {
+  const words = FIND_THE_TARGET['reading-a-models-reasoning']!;
+
+  it('has six of ten answers in the middle, and four far from it', () => {
+    const near = words.shots.filter(shot => fromMiddle(shot) < 60);
+    const far = words.shots.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toHaveLength(6);
+    expect(far).toEqual([{ x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 }]);
+  });
+
+  it('lands all of the thinking far from the middle', () => {
+    const nearest = Math.min(...words.laterShots!.map(shot => fromMiddle(shot)));
+
+    expect(words.laterShots).toHaveLength(10);
+    expect(nearest).toBeGreaterThan(150);
+  });
+});
+
+// QUIZ-1511.
+describe('the best prompt on a new model', () => {
+  const words = FIND_THE_TARGET['prompts-do-not-travel-between-models']!;
+
+  it('has all ten answers of the old model in the middle', () => {
+    const farthest = Math.max(...words.shots.map(shot => fromMiddle(shot)));
+
+    expect(words.shots).toHaveLength(10);
+    expect(farthest).toBeLessThan(60);
+  });
+
+  it('lands all ten answers of the new model in the group', () => {
+    const farthest = Math.max(...words.laterShots!.map(shot => fromGroup(shot)));
+
+    expect(words.laterShots).toHaveLength(10);
+    expect(farthest).toBeLessThan(60);
+  });
+});
+
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
 describe('the line for a circle of the player', () => {
   const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
   const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
   const LEANED_THAT_WAY = 'Six of them leaned that way before the first word.';
   const TRUSTED_TWO = 'You trusted the two that had it right. The others talked them out of it.';
   const HALFWAY = 'They didn\'t meet halfway. They all went to where most of them stood.';
+  const SAME_ORDER = 'Two orders did as well as before, and eight didn\'t.';
+  const ORDERS_MISS = 'You expected them to miss. Eight of ten did, some by a little and some by a lot.';
+  const NO_HELP = 'The “please” didn\'t help. Nothing moved.';
+  const PLEASE_FIXES_IT = 'You expected “please” to fix it. It missed in the same way as before.';
+  const STAYED = 'You expected it to move. It stayed where it was.';
+  const LISTENS = 'Its answers mostly listened, and its thinking didn\'t.';
+  const NOT_LISTENING = 'You didn\'t expect it to listen, and it didn\'t.';
+  const HITS_AGAIN = 'It was the best prompt for the old model. The new one missed every time.';
+  const SAW_IT_COMING = 'You saw that coming. All ten are off in the same way.';
+  const A_MISS = 'You expected a miss, and it was one. All ten are off in the same way.';
 
   it.each<[string, string, Point, string]>([
     ['better-signals-of-confidence', '90 from the middle', { x: 420, y: 470 }, ONE_LANDED],
@@ -231,6 +327,18 @@ describe('the line for a circle of the player', () => {
     ['debating-models', '91 from the middle', { x: 239, y: 470 }, HALFWAY],
     ['abilities-that-seem-to-jump', '210 from the middle', { x: 540, y: 470 }, 'The same zero, and hardly a word wrong.'],
     ['abilities-that-seem-to-jump', '211 from the middle', { x: 541, y: 470 }, 'You read the zero as “far away”. The bigger model had hardly a word wrong.'],
+    ['choosing-few-shot-examples', '90 from the middle', { x: 420, y: 470 }, SAME_ORDER],
+    ['choosing-few-shot-examples', '91 from the middle', { x: 421, y: 470 }, ORDERS_MISS],
+    ['politeness-and-tone', '90 from the group', { x: 630, y: 238 }, NO_HELP],
+    ['politeness-and-tone', '91 from the group', { x: 631, y: 238 }, STAYED],
+    ['politeness-and-tone', '90 from the middle', { x: 420, y: 470 }, PLEASE_FIXES_IT],
+    ['politeness-and-tone', '91 from the middle', { x: 421, y: 470 }, STAYED],
+    ['reading-a-models-reasoning', '90 from the middle', { x: 420, y: 470 }, LISTENS],
+    ['reading-a-models-reasoning', '91 from the middle', { x: 421, y: 470 }, NOT_LISTENING],
+    ['prompts-do-not-travel-between-models', '90 from the group', { x: 630, y: 238 }, SAW_IT_COMING],
+    ['prompts-do-not-travel-between-models', '91 from the group', { x: 631, y: 238 }, A_MISS],
+    ['prompts-do-not-travel-between-models', '90 from the middle', { x: 420, y: 470 }, HITS_AGAIN],
+    ['prompts-do-not-travel-between-models', '91 from the middle', { x: 421, y: 470 }, A_MISS],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

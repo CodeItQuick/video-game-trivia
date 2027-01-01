@@ -3,7 +3,7 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import { lessonSteps } from '../../../src/features/lessons/lesson-steps';
 import type { LessonView } from '../../../src/features/lessons/lesson-types';
 
-const ORDERED_LESSON = 'same-request-different-words';
+const ORDERED_LESSON = 'what-contamination-does-to-a-score';
 const stepKeys = (lesson: (typeof allLessons)[number]) => {
   const steps = lessonSteps(lesson as unknown as LessonView);
   const keys = steps.map(step => step.key);
@@ -42,7 +42,7 @@ describe('lessonSteps', () => {
 
     const keys = stepKeys(lesson);
     expect(keys).toEqual([
-      'idea', 'game', 'gapGuesser', 'findings:0', 'findings:1', 'findings:2', 'findings:3', 'findings:4', 'detective', 'show', 'shipIt', 'close', 'sources',
+      'idea', 'game', 'gapGuesser', 'findings:0', 'findings:1', 'findings:2', 'show', 'shipIt', 'close', 'sources',
     ]);
   });
 });

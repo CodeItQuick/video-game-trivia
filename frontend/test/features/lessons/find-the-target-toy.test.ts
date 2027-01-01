@@ -47,6 +47,10 @@ const SIX_MESSAGES: PlayedLessonView = {
 const NINE_MORE: PlayedLessonView = { ...LESSON, id: 'better-signals-of-confidence' };
 const COPIES: PlayedLessonView = { ...LESSON, id: 'debating-models' };
 const CROSSWORDS: PlayedLessonView = { ...LESSON, id: 'abilities-that-seem-to-jump' };
+const TEN_ORDERS: PlayedLessonView = { ...LESSON, id: 'choosing-few-shot-examples' };
+const POLITE: PlayedLessonView = { ...LESSON, id: 'politeness-and-tone' };
+const THINKING: PlayedLessonView = { ...LESSON, id: 'reading-a-models-reasoning' };
+const NEW_MODEL: PlayedLessonView = { ...LESSON, id: 'prompts-do-not-travel-between-models' };
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -308,7 +312,7 @@ describe('the request in six messages', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473 and QUIZ-1474.
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
 describe.each([
   {
     name: 'the same sum nine more times',
@@ -350,6 +354,58 @@ describe.each([
     status: 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.',
     answer: { cx: '330', cy: '305' },
   },
+  {
+    name: 'ten orders of six examples',
+    lesson: TEN_ORDERS,
+    headlines: ['Six good examples.', 'Now shuffle them.', 'The order did that.'],
+    buttons: ['Test it ten times', 'Test ten orders'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tests with the examples in one order sit close together in the middle.',
+    secrets: /spread over|order did that|all of them correct/,
+    status: 'Two of ten orders landed in the middle. The other eight are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'ten polite tries',
+    lesson: POLITE,
+    headlines: ['Just ask.', 'Now ask nicely.', 'The same place.'],
+    buttons: ['Ask ten times', 'Ask politely'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer.',
+    secrets: /same place|polite tries|Only the tone/,
+    status: 'All ten polite tries landed near the top right edge, where the first ten are.',
+    answer: { cx: '540', cy: '238' },
+  },
+  {
+    name: 'a rule for its thinking',
+    lesson: THINKING,
+    headlines: ['“Use only French.”', 'Now look at its thinking.', 'Not one of ten.'],
+    buttons: ['Show ten answers', 'Show its thinking'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Six of ten answers are in the middle. The other four are far from it.',
+    secrets: /Not one of ten|None of the ten|spread over/,
+    status: 'None of the ten thoughts landed in the middle. They\'re spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the best prompt on a new model',
+    lesson: NEW_MODEL,
+    headlines: ['Your best prompt.', 'Now a new model.', 'Same prompt, and it missed.'],
+    buttons: ['Ask the old model', 'Ask the new model'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten answers of the old model sit close together in the middle.',
+    secrets: /it missed|top right edge|tuned to another/,
+    status: 'All ten answers of the new model landed near the top right edge, away from the right answer.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -389,5 +445,55 @@ describe.each([
     await press(toy, '.target__skip');
 
     expect(markerAt(toy)).toEqual(answer);
+  });
+});
+
+describe.each([
+  {
+    name: 'ten orders of six examples',
+    lesson: TEN_ORDERS,
+    hints: ['Each dot is one test of your prompt. The closer to the middle, the better the score.', 'The same six examples, in ten new orders. Put the circle where you think the ten scores will land.'],
+    reason: 'The same six examples, and all of them correct.',
+    picture: 'A target. Ten tests with the examples in one order sit close together in the middle. Then the order changed. Two of ten orders landed in the middle. The other eight are spread over the whole field.',
+  },
+  {
+    name: 'ten polite tries',
+    lesson: POLITE,
+    hints: ['The middle is the right answer. Each dot is one try.', 'The same question, with “please” and “thank you”. Put the circle where you think the next ten will land.'],
+    reason: 'The question had the same facts in it. Only the tone was new.',
+    picture: 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer. All ten polite tries landed near the top right edge, where the first ten are.',
+  },
+  {
+    name: 'a rule for its thinking',
+    lesson: THINKING,
+    hints: ['The middle is your rule. Each dot is one final answer.', 'You gave its thinking the same rule. Put the circle where you think those ten will land.'],
+    reason: "It's the same model and the same rule.",
+    picture: "A target. Six of ten answers are in the middle. The other four are far from it. None of the ten thoughts landed in the middle. They're spread over the whole field.",
+  },
+  {
+    name: 'the best prompt on a new model',
+    lesson: NEW_MODEL,
+    hints: ['The middle is the right answer. Each dot is one answer from your old model.', 'It gets the same prompt, word for word. Put the circle where you think its ten answers will land.'],
+    reason: 'Nobody had changed a word. The prompt was tuned to another model.',
+    picture: 'A target. Ten answers of the old model sit close together in the middle. All ten answers of the new model landed near the top right edge, away from the right answer.',
+  },
+])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
+  it('explains the dots, and then the circle', async () => {
+    const toy = mountToy(lesson);
+    expect(textAt(toy, '.target__hint')).toBe(hints[0]);
+
+    await press(toy, '.target__fire');
+
+    expect(textAt(toy, '.target__hint')).toBe(hints[1]);
+    expect(toy.get('.target__handle').attributes('aria-label')).toBe('Your circle. The arrow keys move it.');
+  });
+
+  it('ends with the reason, and with the whole drawing in words', async () => {
+    const toy = mountToy(lesson);
+
+    await press(toy, '.target__skip');
+
+    expect(textAt(toy, '.target__reason')).toBe(reason);
+    expect(drawingLabel(toy)).toBe(picture);
   });
 });

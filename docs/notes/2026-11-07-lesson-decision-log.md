@@ -775,3 +775,35 @@ QUIZ-1475-1. Question: the right call sent every rare bird to a person, and only
 QUIZ-1475-2. Question: the title "The big one answers everything" stood above the bet. Choice: "We moved up a size". Reason: the old one gave the answer away.
 
 QUIZ-1476-1. Question: with the group pulled out, the bot still said "About 13". Choice: it says that nobody told it who's coming. Reason: it needs the 19 people for the wrong answer too.
+
+QUIZ-1489-1. Question: version 6 of the first prompt had already lost "oldest first", while the toy says that everything that matters is there. Choice: "oldest first" stays in until version 6. Reason: the verdict has to be true at every stop.
+
+QUIZ-1491-1. Question: the verdict said "It never needed your answers". Choice: "For this job, it hardly needed your answers." Reason: claim 142 says that labels matter little, and claim 143 says that more examples do teach something new.
+
+QUIZ-1495-1. Question: the title and the belief both named a hobby, and one of the seven lines is called The hobby. Choice: "Just for fun", and "a bit of personality". Reason: the old words gave the answer away before the first pull.
+
+QUIZ-1496-1. Question: the second question of the boss is about stereotypes and the size of a model, and the lesson had nothing on either. Choice: one sentence in the note. Reason: claim 91 has only two questions, and without claim 92 the boss has two.
+
+QUIZ-1497-1. Question: "Show me the answer" told the player what they had expected, also in QUIZ-1490, QUIZ-1505 and QUIZ-1511. Choice: the line for that place says only what happened. Reason: it is the same case as QUIZ-1469-1.
+
+QUIZ-1499-1. Question: the reply about the boss of the company said that 5 of 10 still crashed. Choice: 6 of 10 crashed this time. Reason: claim 128 says that authority lowered the quality, and a question of the boss asks that.
+
+QUIZ-1500-1. Question: the belief began with words in quotation marks, and the screen puts its own around it. QUIZ-1501 had quotes inside it too. Choice: both say "think step by step" without quotes. Reason: two marks in a row look like a mistake.
+
+QUIZ-1500-2. Question: nothing on the screen said that this model answers at once. Choice: the first line says it. Reason: claim 07 says that a model that already reasons gains hardly anything.
+
+QUIZ-1501-1. Question: the study sentence gave 2025 for both studies. Choice: "from 2024 and 2025". Reason: source 7 is from 2024. QUIZ-1515 corrects the claim.
+
+QUIZ-1506-1. Question: the toy counted messages. Choice: replies. Reason: the study counts turns, and in QUIZ-1507 a message is one side of the chat.
+
+QUIZ-1508-1. Question: "Check along the way" was the whole advice, and a question of the boss has fewer steps as its answer. Choice: "Use fewer steps, and check along the way." Reason: claim 69 says that added checks do not always help.
+
+QUIZ-1513-1. Question: Repairs, Returns and Parking nearly touched on a phone. Choice: Fixes, Loans and Travel. In QUIZ-1491, film in place of science. Reason: a bar there is about 40 px wide.
+
+QUIZ-1492-1. Question: a late stop can come right after a score that went up. Choice: "It never got back." Reason: that is true at every late stop, and "It went on falling." isn't.
+
+QUIZ-1495-2. Question: with the goodbye line pulled out, the bot still said "See you soon!" Choice: the line asks for "a friendly goodbye". Reason: the bot can say that by itself.
+
+QUIZ-1502-1. Question: the labels "Your example: 4 stops" and "The order is random" (QUIZ-1488) touched the gate. Choice: "Example: 4 stops" and "It's random". Reason: they fit.
+
+QUIZ-1507-1. Question: a stop at message 1 praised a correction that hadn't come yet. Choice: "The old mistake hadn't come back yet." Reason: that is true from message 1 on.

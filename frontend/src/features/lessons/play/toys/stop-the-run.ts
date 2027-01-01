@@ -12,6 +12,8 @@ export type Run = {
   wrongStep: number;
   // For a run that is right again after its wrong step: each step that is wrong. Without it, every later step is.
   wrongSteps?: number[];
+  // How the label of the drawing talks about the steps, for a run where nothing goes wrong and the good stop is only past.
+  terms?: { wentWell: string; wentWrong: string };
   // The name beside the wrong step, one entry for each line of it.
   wrongName: string[];
   // The name beside the first good stop, for a run that gets something right before it goes wrong.
@@ -39,6 +41,10 @@ export type StopTheRunWords = {
   headline: string;
   line: string;
   jobLabel: string;
+  /**
+  The player compares each step with the job, so a phone keeps the job beside the loop. An answer in words always does.
+  */
+  isJobCompared?: boolean;
   unit: Unit;
   startButton: string;
   againButton: string;
@@ -271,6 +277,297 @@ const BUS_TIME: Run = {
   late: { headline: 'It gave in.', line: 'It said sorry at message 4, and after that you planned your trip with the wrong time.' },
 };
 
+const NOTHING_LOST_YET: Verdict = { headline: 'Too soon.', line: 'Everything that matters was still there.' };
+
+/**
+QUIZ-1489. A prompt that gets nicer with each version, until a word that matters is gone.
+*/
+const UNPAID_BILLS: Run = {
+  job: 'List our unpaid bills, oldest first',
+  steps: [
+    'List the unpaid bills, oldest first',
+    'Please list unpaid bills, oldest first',
+    'Show unpaid bills, starting with the oldest',
+    'Show a table of unpaid bills, oldest first',
+    'Show a neat table: unpaid bills, oldest first',
+    'Show a clear table: unpaid bills, oldest first',
+    'Present a neat, clear table of bills',
+    'Present a clear table of bills, oldest first',
+    'Present a clear overview of the bills',
+    'Present a clear and full bill overview',
+    'Present a polished bill overview',
+    'Create a polished, complete overview',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongName: ['A word is gone'],
+  tooSoon: NOTHING_LOST_YET,
+  caught: { headline: 'Caught it.', line: '“Unpaid” is gone, so now it lists every bill.' },
+  late: { headline: 'It got away.', line: '“Unpaid” was gone at version 7, and the prompt still read well.' },
+};
+
+const ROUNDED_HOURS: Run = {
+  job: 'Add up the hours, rounded up to 15 minutes',
+  steps: [
+    'Add all hours, rounded up to 15 minutes',
+    'Total the hours, rounded up to 15 minutes',
+    'Give the hours, rounded up to 15 minutes',
+    'Give a total, rounded to 15 minutes',
+    'Give a clean total, rounded to 15 minutes',
+    'Give a clear total in steps of 15 minutes',
+    'State the total time in clear steps',
+    'State the total time clearly',
+    'State the total working time clearly',
+    'Report the total working time clearly',
+    'Report the total time in a friendly tone',
+    'Write a friendly report of the total time',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongName: ['A word', 'is gone'],
+  tooSoon: NOTHING_LOST_YET,
+  caught: { headline: 'Caught it.', line: '“Up” is gone, so now it can round down, too.' },
+  late: { headline: 'It got away.', line: '“Up” was gone at version 4. It\'s one short word, and it changes the total.' },
+};
+
+const STILL_RISING: Verdict = { headline: 'Too soon.', line: 'The score hadn\'t fallen yet.' };
+const HARM_DONE = ['Did harm'];
+
+/**
+QUIZ-1492. Each step adds one correct example, and shows the score on the same 50 questions.
+*/
+const GARDEN_PROMPT: Run = {
+  job: 'Sorts questions about gardens',
+  steps: [
+    'Example 1 added: 24 of 50',
+    'Example 2 added: 29 of 50',
+    'Example 3 added: 33 of 50',
+    'Example 4 added: 38 of 50',
+    'Example 5 added: 42 of 50',
+    'Example 6 added: 44 of 50',
+    'Example 7 added: 40 of 50',
+    'Example 8 added: 39 of 50',
+    'Example 9 added: 41 of 50',
+    'Example 10 added: 37 of 50',
+    'Example 11 added: 36 of 50',
+    'Example 12 added: 34 of 50',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongName: HARM_DONE,
+  tooSoon: STILL_RISING,
+  caught: { headline: 'Caught it.', line: 'Example 7 was correct, and the score fell from 44 to 40. One example to take out.' },
+  late: { headline: 'It never got back.', line: 'It was at its best with six examples, and no later score was as high.' },
+};
+
+const TASKS_PROMPT: Run = {
+  job: 'Turns notes into tasks',
+  steps: [
+    'Example 1 added: 35 of 50',
+    'Example 2 added: 43 of 50',
+    'Example 3 added: 40 of 50',
+    'Example 4 added: 41 of 50',
+    'Example 5 added: 39 of 50',
+    'Example 6 added: 38 of 50',
+    'Example 7 added: 38 of 50',
+    'Example 8 added: 36 of 50',
+    'Example 9 added: 37 of 50',
+    'Example 10 added: 35 of 50',
+    'Example 11 added: 34 of 50',
+    'Example 12 added: 33 of 50',
+  ],
+  firstGoodStop: 3,
+  lastGoodStop: 3,
+  wrongStep: 3,
+  wrongName: HARM_DONE,
+  tooSoon: STILL_RISING,
+  caught: { headline: 'Caught it.', line: 'Example 3 was correct, and the score fell from 43 to 40. One example to take out.' },
+  late: { headline: 'It never got back.', line: 'It was at its best with two examples, and no later score was as high.' },
+};
+
+const NOT_THREE_YET: Verdict = { headline: 'Too soon.', line: 'You don\'t have three in a row yet.' };
+const THREE_ALIKE = ['Three', 'alike'];
+const NOTHING_NEW = ['Nothing', 'new'];
+const PAID_FOR_NOTHING = { wentWell: 'ran', wentWrong: 'was paid for nothing' };
+const AGREEING_IS_NO_PROOF = 'That they agree doesn\'t prove that they\'re right. It only means that asking again probably won\'t tell you more.';
+
+/**
+QUIZ-1503. The same question again and again. The good stop is the third answer in a row that is the same.
+*/
+const ROOF_PRICE: Run = {
+  job: 'What will the new roof cost?',
+  steps: [
+    'Try 1: $4,200',
+    'Try 2: $4,700',
+    'Try 3: $4,200',
+    'Try 4: $4,200',
+    'Try 5: $4,200',
+    'Try 6: $4,200',
+    'Try 7: $4,200',
+    'Try 8: $4,700',
+    'Try 9: $4,200',
+    'Try 10: $4,200',
+    'Try 11: $4,200',
+    'Try 12: $4,200',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 6,
+  terms: PAID_FOR_NOTHING,
+  wrongName: NOTHING_NEW,
+  rightName: THREE_ALIKE,
+  tooSoon: NOT_THREE_YET,
+  caught: { headline: 'Well stopped.', line: `Three in a row said $4,200. That saved you seven tries. ${AGREEING_IS_NO_PROOF}` },
+  late: { headline: 'You paid for more.', line: `By try 5 it was clear, and no later try changed the most common answer. ${AGREEING_IS_NO_PROOF}` },
+};
+
+const HIKE_TIME: Run = {
+  job: 'How long is the hike?',
+  steps: [
+    'Try 1: 5 hours',
+    'Try 2: 5 hours',
+    'Try 3: 5 hours',
+    'Try 4: 5 hours',
+    'Try 5: 5 hours',
+    'Try 6: 6 hours',
+    'Try 7: 5 hours',
+    'Try 8: 5 hours',
+    'Try 9: 5 hours',
+    'Try 10: 5 hours',
+    'Try 11: 5 hours',
+    'Try 12: 5 hours',
+  ],
+  firstGoodStop: 3,
+  lastGoodStop: 3,
+  wrongStep: 4,
+  terms: PAID_FOR_NOTHING,
+  wrongName: NOTHING_NEW,
+  rightName: THREE_ALIKE,
+  tooSoon: NOT_THREE_YET,
+  caught: { headline: 'Well stopped.', line: `The first three agreed. That saved you nine tries. ${AGREEING_IS_NO_PROOF}` },
+  late: { headline: 'You paid for more.', line: `By try 3 it was clear, and no later try changed the most common answer. ${AGREEING_IS_NO_PROOF}` },
+};
+
+const STILL_CORRECTED: Verdict = { headline: 'Too soon.', line: 'The old mistake hadn\'t come back yet.' };
+const IT_IS_BACK = ['It\'s back'];
+
+/**
+QUIZ-1507. Two chats in which the bot takes a correction, and later makes the old mistake again.
+*/
+const HELLO_ALL: Run = {
+  job: '“Hello all”, and not “Hi guys”',
+  steps: [
+    'Bot: Hi guys, the party is on Friday',
+    'You: Please write “Hello all”',
+    'Bot: Got it! Hello all, it\'s on Friday',
+    'You: Now one about the food',
+    'Bot: Hello all, please bring a salad',
+    'You: And one about parking',
+    'Bot: Hello all, park behind the school',
+    'You: One for the helpers',
+    'Bot: Hi guys, please come at 4',
+    'You: And one about the music',
+    'Bot: Hi guys, send us your songs',
+    'You: Great, send them all',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 9,
+  wrongName: IT_IS_BACK,
+  tooSoon: STILL_CORRECTED,
+  caught: { headline: 'Caught it.', line: '“Hi guys” is back, six messages after “Got it!”' },
+  late: { headline: 'It slipped through.', line: '“Hi guys” was back at message 9, after you\'d corrected it once.' },
+};
+
+const KILOMETERS: Run = {
+  job: 'Kilometers, and not miles',
+  steps: [
+    'Bot: The first walk is 3 miles',
+    'You: In kilometers, please',
+    'Bot: Of course! It\'s 5 kilometers',
+    'You: And the second one?',
+    'Bot: It\'s 8 kilometers',
+    'You: The third one?',
+    'Bot: That one is 6 miles',
+    'You: And the last one?',
+    'Bot: It\'s 4 miles',
+    'You: Which one is the longest?',
+    'Bot: The third one, with 6 miles',
+    'You: Put them on the poster',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongName: IT_IS_BACK,
+  tooSoon: STILL_CORRECTED,
+  caught: { headline: 'Caught it.', line: 'The miles are back, four messages after “Of course!”' },
+  late: { headline: 'It slipped through.', line: 'The miles were back at message 7, and you\'d asked for kilometers.' },
+};
+
+const NOT_45_YET: Verdict = { headline: 'Too soon.', line: 'That one may read well, but it didn\'t get to 45.' };
+const GOOD_ENOUGH = ['45 or', 'more'];
+const ONE_TOO_MANY = { wentWell: 'ran', wentWrong: 'was one too many' };
+
+/**
+QUIZ-1514. Prompts that a program tries, each after its score on the same 50 cases. Only one gets 45 or more.
+*/
+const VOICE_MAILS: Run = {
+  job: 'Sort our voice mails',
+  steps: [
+    '31: Please sort these voice mails',
+    '34: Sort each voice mail by its topic',
+    '33: Listen well, then pick a topic',
+    '36: You sort voice mails. Be careful.',
+    '38: Voice mail. Topic? One word.',
+    '37: Kindly name the topic of the call',
+    '41: Topic word call, one, of it',
+    '43: Call call topic, word of',
+    '46: Topic topic of call: word, sort',
+    '42: Please name the topic of each call',
+    '44: Topic of of call, word word',
+    '40: Sort each call with great care',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 10,
+  terms: ONE_TOO_MANY,
+  wrongName: ['Past', 'the best'],
+  rightName: GOOD_ENOUGH,
+  tooSoon: NOT_45_YET,
+  caught: { headline: 'You took it.', line: '46 of 50, and it isn\'t even a sentence.' },
+  late: { headline: 'You let it go.', line: 'Prompt 9 got 46 of 50. It reads like a mistake, so it\'s easy to miss.' },
+};
+
+const LETTER_DATE: Run = {
+  job: 'Find the date in a letter',
+  steps: [
+    '29: Find the date in this letter',
+    '35: Which date does this letter name?',
+    '39: Date in letter? Day, month, year.',
+    '38: Please look closely for the date',
+    '42: Letter date, day month year is',
+    '47: Date is is day month, letter end',
+    '44: Give the day, the month and the year',
+    '41: Kindly give the date as written',
+    '43: Date day letter month of',
+    '40: Read the letter, and name its date',
+    '44: Is date letter, month day',
+    '42: Name the date in this letter',
+  ],
+  firstGoodStop: 6,
+  lastGoodStop: 6,
+  wrongStep: 7,
+  terms: ONE_TOO_MANY,
+  wrongName: ['Past the best'],
+  rightName: GOOD_ENOUGH,
+  tooSoon: NOT_45_YET,
+  caught: { headline: 'You took it.', line: '47 of 50, and it says “is” twice.' },
+  late: { headline: 'You let it go.', line: 'Prompt 6 got 47 of 50. It reads like a mistake, so it\'s easy to miss.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -320,6 +617,52 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     againButton: 'Try another chat',
     runs: [LEAP_YEAR, BUS_TIME],
   },
+  'wording-and-structure-that-help': {
+    headline: 'Let it polish your prompt.',
+    line: 'It makes your prompt a little nicer each time. Stop it when a word that matters is gone.',
+    jobLabel: 'Your prompt',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start polishing',
+    againButton: 'Polish another one',
+    runs: [UNPAID_BILLS, ROUNDED_HOURS],
+  },
+  'how-many-examples': {
+    headline: 'Add one more.',
+    line: 'Every example is correct. Stop when one of them makes the score fall.',
+    jobLabel: 'The prompt',
+    unit: 'step',
+    startButton: 'Start adding',
+    againButton: 'Try another prompt',
+    runs: [GARDEN_PROMPT, TASKS_PROMPT],
+  },
+  'sampling-many-chains': {
+    headline: 'Ask it again.',
+    line: 'You pay for each try. Stop when three in a row say the same.',
+    jobLabel: 'The question',
+    unit: 'step',
+    startButton: 'Start asking',
+    againButton: 'Ask something else',
+    runs: [ROOF_PRICE, HIKE_TIME],
+  },
+  'feedback-topics-and-stale-requirements': {
+    headline: 'You corrected it.',
+    line: 'It said that it got it. Stop the chat if the old mistake comes back.',
+    jobLabel: 'What you want',
+    unit: 'message',
+    startButton: 'Start the chat',
+    againButton: 'Try another chat',
+    runs: [HELLO_ALL, KILOMETERS],
+  },
+  'machine-written-prompts': {
+    headline: 'You need 45 of 50.',
+    line: 'A program tries one prompt after another. Stop it at the first one that\'s good enough.',
+    jobLabel: 'The job',
+    unit: 'step',
+    startButton: 'Start the search',
+    againButton: 'Search for another job',
+    runs: [VOICE_MAILS, LETTER_DATE],
+  },
 };
 
 /**
@@ -356,7 +699,7 @@ What the drawing shows after `step` steps, in words. It names the wrong step onl
 export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'step'): string {
   const { one, ran, noneRan } = LOOP_TERMS[unit];
   // A run with its own list of wrong steps is held against what is right, and not against an earlier answer.
-  const { wentWell, wentWrong } = run.wrongSteps ? { wentWell: 'were right', wentWrong: 'was wrong' } : LOOP_TERMS[unit];
+  const { wentWell, wentWrong } = run.terms ?? (run.wrongSteps ? { wentWell: 'were right', wentWrong: 'was wrong' } : LOOP_TERMS[unit]);
   const range = (from: number, to: number) => (from === to ? `${one} ${from}` : `${one}s ${from} to ${to}`);
   const last = run.steps.length;
   const loop = `A loop of ${last} ${unit}s.`;

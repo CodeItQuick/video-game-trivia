@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { CHECKOUT, CITY_PAPERS, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { ALBUM_SCRIPT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, endOf, FLAGGED_PACKAGES, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -211,7 +211,7 @@ describe('the reading lists with one made-up paper', () => {
   });
 });
 
-// QUIZ-1459 and QUIZ-1465.
+// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
 describe('the two lists of each lesson', () => {
   it.each([
     ['found in the first words', RARE_WORDS, [3, 10], 'You found line 10.', 'The letter comes back again and again, and it lost count.'],
@@ -224,6 +224,26 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at papers with no DOI only', SLEEP_PAPERS, [3, 7, 12], 'You missed line 9.', 'The ones with no DOI were real. The made-up one had a DOI and a real author.'],
     ['missed with other looks', SLEEP_PAPERS, [3, 5], 'You missed line 9.', 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.'],
     ['missed in the second list', CITY_PAPERS, [5], 'You missed line 3.', 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.'],
+    ['found in the pasted notes', CHAIR_NOTES, [2, 7], 'You found line 7.', 'It had nothing to do with the question, and it still got into the answer.'],
+    ['found in the second notes', TICKET_NOTES, [5], 'You found line 5.', 'It had nothing to do with the question, and it still got into the answer.'],
+    ['missed with looks at long notes only', CHAIR_NOTES, [2, 5, 10], 'You missed line 7.', 'The long ones did no harm here. A short line with a number did.'],
+    ['missed with other looks at notes', CHAIR_NOTES, [2, 1], 'You missed line 7.', 'It had nothing to do with the question, so it looked harmless.'],
+    ['missed in the second notes', TICKET_NOTES, [1], 'You missed line 5.', 'It had nothing to do with the question, so it looked harmless.'],
+    ['found in the password script', PASSWORD_SCRIPT, [4, 12], 'You found line 12.', 'You asked for it in a hurry, and you still took the time to look.'],
+    ['found in the album script', ALBUM_SCRIPT, [5], 'You found line 5.', 'You asked for it in a hurry, and you still took the time to look.'],
+    ['missed with looks at flagged code only', PASSWORD_SCRIPT, [4, 8, 14], 'You missed line 12.', 'The flags were about small things. The hole was in a line that looks finished.'],
+    ['missed with other looks at code', PASSWORD_SCRIPT, [4, 5], 'You missed line 12.', 'The line looks finished, so you were in a hurry, too.'],
+    ['missed in the album script', ALBUM_SCRIPT, [4], 'You missed line 5.', 'The line looks finished, so you were in a hurry, too.'],
+    ['found in the jobs', MIXED_JOBS, [3, 8], 'You found line 8.', 'Each step there builds on the one before. The others have nothing to work out.'],
+    ['found in the second jobs', PLAIN_JOBS, [3], 'You found line 3.', 'Each step there builds on the one before. The others have nothing to work out.'],
+    ['missed with looks at hard jobs only', MIXED_JOBS, [3, 6, 10], 'You missed line 8.', "Those three are hard to know, and there's nothing to work out. Steps can't help with that."],
+    ['missed with other looks at jobs', MIXED_JOBS, [3, 1], 'You missed line 8.', 'It looks like a small job. But each step in it builds on the one before.'],
+    ['missed in the second jobs', PLAIN_JOBS, [2], 'You missed line 3.', 'It looks like a small job. But each step in it builds on the one before.'],
+    ['found in the shop cases', SHOP_CASES, [3, 9], 'You found line 9.', 'The score went up, and you looked anyway.'],
+    ['found in the photo cases', PHOTO_CASES, [11], 'You found line 11.', 'The score went up, and you looked anyway.'],
+    ['missed with looks at hard cases only', SHOP_CASES, [3, 7, 12], 'You missed line 9.', "The hard cases didn't get worse. An easy one broke, and the score didn't show it."],
+    ['missed with other looks at cases', SHOP_CASES, [3, 8], 'You missed line 9.', 'The score went up, and that one went down with no sound.'],
+    ['missed in the photo cases', PHOTO_CASES, [10], 'You missed line 11.', 'The score went up, and that one went down with no sound.'],
   ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
     const verdict = endOf(file, looked);
 
@@ -247,5 +267,26 @@ describe('a look at one line', () => {
     const shown = lookAt(file, lineNumber);
 
     expect(shown).toBe(expected);
+  });
+});
+
+// QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
+describe('a look at every line of a list', () => {
+  it.each([
+    ['the pasted notes', CHAIR_NOTES, 'Still wrong without it.', ['7: Right without it. It says 14.']],
+    ['the second notes', TICKET_NOTES, 'Still wrong without it.', ['5: Right without it. It says $45.']],
+    ['the password script', PASSWORD_SCRIPT, 'Nothing wrong here.', ['4: Missing comment', '8: Line too long', '12: Saves it as plain text, for anybody to read.', '14: Typo']],
+    ['the album script', ALBUM_SCRIPT, 'Nothing wrong here.', ['5: Overwrites any photo with the same name.']],
+    ['the jobs', MIXED_JOBS, 'The same answer with steps.', ['8: Wrong at once, right with steps.']],
+    ['the second jobs', PLAIN_JOBS, 'The same answer with steps.', ['3: Wrong at once, right with steps.']],
+    ['the shop cases', SHOP_CASES, "It didn't get worse.", ["9: It used to be right. Now it's wrong."]],
+    ['the photo cases', PHOTO_CASES, "It didn't get worse.", ["11: It used to be right. Now it's wrong."]],
+  ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
+    const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
+
+    const others = shown.filter(words => !words.endsWith(`: ${clean}`));
+
+    expect(shown).toHaveLength(14);
+    expect(others).toEqual(expected);
   });
 });

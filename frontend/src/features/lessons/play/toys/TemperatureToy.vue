@@ -11,7 +11,7 @@ import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { addRun, chancesIn, countOf, DRAWS, drawTypicalWords, temperatureToyFor, type Run } from './temperature';
+import { addRun, chancesIn, countOf, DRAWS, drawTypicalWords, numberText, temperatureToyFor, type Run } from './temperature';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
@@ -132,6 +132,7 @@ const showAnswer = () => {
         <template v-if="broken"><span class="toy-headline__line">{{ toy.verdict[0] }}</span> <span class="toy-headline__line">{{ toy.verdict[1] }}</span></template>
         <template v-else>{{ toy.order.headline }}</template>
       </h1>
+      <p v-if="broken && toy.verdictLine" class="toy-order toy-order--verdict">{{ toy.verdictLine }}</p>
       <p v-if="!lastRun" class="toy-order">{{ toy.order.text }}</p>
       <table v-else class="toy-table" :class="{ 'toy-table--tight': toy.columns.isTight }">
         <thead>
@@ -153,7 +154,7 @@ const showAnswer = () => {
             <td>
               <div class="toy-result">
                 <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill" :style="{ width: `${row.other / (toy.longest ?? DRAWS) * 100}%` }" /></span>
-                {{ toy.longest ? row.other : `${row.other} of ${DRAWS}` }}
+                {{ toy.longest ? numberText(row.other) : `${row.other} of ${DRAWS}` }}
               </div>
             </td>
           </tr>
@@ -347,6 +348,10 @@ const showAnswer = () => {
 
 .toy-order {
   max-width: 30em;
+}
+
+.toy-order--verdict {
+  margin-bottom: 16px;
 }
 
 .toy-table {
