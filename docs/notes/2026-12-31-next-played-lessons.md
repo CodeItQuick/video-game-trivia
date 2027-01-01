@@ -69,6 +69,9 @@ On 2027-01-01 you chose the recommendation: the six lessons 7, 17, 20, 28, 31 an
 Later that day you played them and chose what comes next: six lessons of Prompting (E112), and the other four of
 Sampling & Reproducibility (E113), which use beliefs 1 and 2 below and two new ones.
 
+After those ten you chose the rest of this subject: the other 18 lessons (E114). Twelve of them use a belief below. The six with no good belief got a new or a narrower
+one, and their stories say which.
+
 ## The beliefs of How LLMs Work
 
 The number is the place of the objective in `docs/learning-objectives/llm_fundamentals.json`. The numbers for
