@@ -233,7 +233,7 @@ onUnmounted(() => {
       </div>
       <!-- On a phone there is no room beside the loop, so each name stands under it with the number of its step. -->
       <ul v-if="names.length > 0" class="stop-run__names" aria-hidden="true">
-        <li v-for="name in names" :key="name.number"><span class="stop-run__badge">{{ name.number }}</span>{{ name.lines.join(' ') }}</li>
+        <li v-for="name in names" :key="name.number"><span class="stop-run__badge" :class="{ 'stop-run__badge--done': toneOf(name.number) === 'done' }">{{ name.number }}</span>{{ name.lines.join(' ') }}</li>
       </ul>
     </div>
   </LessonPanel>
@@ -469,6 +469,11 @@ onUnmounted(() => {
   border-radius: var(--corner-full);
   background-color: var(--cover-highlight);
   color: var(--color-text-primary);
+}
+
+/* The same color as its step in the loop. */
+.stop-run__badge--done {
+  background-color: var(--cover-light);
 }
 
 /* On a phone the page is longer than the screen. While the run goes on, Stop sits at its foot, as the

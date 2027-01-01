@@ -290,6 +290,15 @@ describe('StopTheRunToy in the lesson on thinking time', () => {
     expect(textsAt(wrapper, '.loop-step--wrong')).toEqual(['8', '9', '10', '11', '12']);
   });
 
+  it('gives the badge of the right answer another color than the step that lost it', async () => {
+    const wrapper = mountToy(THINKING_LESSON);
+    await runTo(wrapper, 8);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textsAt(wrapper, '.stop-run__badge--done')).toEqual(['5']);
+  });
+
   it('gives one name to the step that lost the answer when the player stops there', async () => {
     const wrapper = mountToy(THINKING_LESSON);
     await runTo(wrapper, 8);
