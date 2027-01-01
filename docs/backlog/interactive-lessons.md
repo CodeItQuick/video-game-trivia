@@ -1384,7 +1384,7 @@ Then read each question that has this claim as its key, and each other claim tha
 ---
 
 ### QUIZ-1479 · Keep both answers of a low chart on a phone
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. At 390 by 664 px, the reveal of `how-sure-a-model-says-it-is` cuts
 "0.6 points" and "5.4 points" at the bottom of the screen, and hides their captions. In `what-makes-someone-good-at-prompting` the "1%" is completely below it.
@@ -1400,10 +1400,12 @@ gets shorter at the reveal.
 - At 390 by 664, 700 and 844 px, the headline, both numbers and both captions are in view after the reveal, in every lesson with a chart on the ground
 - `e2e/phone-toys.spec.ts` checks it for both lessons
 
+**Shipped:** 2027-01-01, `76cf8195`. Below 1024 px the chart gets lower at the reveal, and the page scrolls so that the verdict and every caption are in view. Measured in all six lessons with such a chart at the three heights. At 320 by 568 px the verdict is in view and the captions aren't, because they don't fit together. `e2e/phone-toys.spec.ts` checks both lessons at 664, 700 and 844 px.
+
 ---
 
 ### QUIZ-1480 · Pin the answer only after the first pull
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. QUIZ-1477 pins the last answer to the bottom of a small screen
 from the start. At 390 by 500, 320 by 568 and 844 by 390 px it hides every part when the toy opens. At 400% zoom there is no room for one part, and with large
@@ -1420,10 +1422,12 @@ to about `8.5rem 9rem`. The reviewer tried each of the three.
 - A part with the keyboard focus is fully in view at 320 by 568 px, and at 390 by 664 px with a font of 24 and 32 px
 - `e2e/phone-toys.spec.ts` checks the first one
 
+**Shipped:** 2027-01-01, `41916092`. The answer is pinned after the first pull, on a screen of at least 20rem high. All five lessons were measured at the three sizes, and a part with the focus is in view at each size of the criteria and at 320 by 200 px. At 844 by 390 px the first part shows its name and the screen cuts its lower edge.
+
 ---
 
 ### QUIZ-1481 · Make two target pictures agree with their words
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. `better-signals-of-confidence` says "Ten tries, nine answers."
 beside ten separate dots. In `debating-models` the two right dots stay in the middle, pale, and the story says that they are gone after the argument.
@@ -1437,10 +1441,12 @@ In the second, let the first dots leave when the later ones land, for this lesso
 - The picture of the first lesson has nine places, and its test fails when the near dot stands beside the first one
 - Ten dots are on the field of the second lesson after the argument, and none of them is in the middle
 
+**Shipped:** 2027-01-01, `c5ff051e`. The first of the nine new dots stands right on the first answer, so there are nine places. The first ten dots of `debating-models` go away when the later ones land (`haveShotsMoved`). Tests hold both.
+
 ---
 
 ### QUIZ-1482 · Show the line that the player missed on a phone
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. The lens toy says "You missed line 3." and scrolls to the verdict, and
 at 390 by 664 px the line is off the screen. It happens on the second list, and on the first one after "Show me the answer". The fault is older, and it's also in
@@ -1454,6 +1460,8 @@ screen reader. A larger scroll margin can't work, because the line can be 720 px
 **Acceptance Criteria:**
 - At 390 by 664 px, the missed line and its text in the glass are in view with the verdict, on both lists of every lesson with this toy
 - At 1280 px nothing changes
+
+**Shipped:** 2027-01-01, `ff040c11`. Under “You missed line 9.” a small screen repeats the line and what the glass says about it, hidden from a screen reader. Measured on both lists of all six lessons at 390 by 664 px, and it doesn't show at 1280 px.
 
 ---
 
@@ -4136,7 +4144,7 @@ with three questions.
   lessons, so those are new or narrower: QUIZ-1459, QUIZ-1464, QUIZ-1468, QUIZ-1469, QUIZ-1474 and QUIZ-1476. **Look at these six first.** A story whose belief
   doesn't convince the user is skipped, and its lesson stays as it is.
 - The user chose to build all 18 before playing any. They are built, and two fresh readers checked every sentence beside its row. The user
-  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
+  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. The first four are fixed. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
 
 | The belief | Story | Toy | Lesson |
 |---|---|---|---|
@@ -6235,10 +6243,10 @@ prove: ['llm_fundamentals-113'],
 | QUIZ-1476 | Pull out the line that it thought about | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
 | QUIZ-1477 | Show what a pull did on a phone | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1478 | Correct the base of one change in seven | E109 Lessons You Play | P2 | No |
-| QUIZ-1479 | Keep both answers of a low chart on a phone | E109 Lessons You Play | P2 | No |
-| QUIZ-1480 | Pin the answer only after the first pull | E109 Lessons You Play | P2 | No |
-| QUIZ-1481 | Make two target pictures agree with their words | E109 Lessons You Play | P2 | No |
-| QUIZ-1482 | Show the line that the player missed on a phone | E109 Lessons You Play | P2 | No |
+| QUIZ-1479 | Keep both answers of a low chart on a phone | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1480 | Pin the answer only after the first pull | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1481 | Make two target pictures agree with their words | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1482 | Show the line that the player missed on a phone | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1483 | Fix four small mismatches in two toys | E109 Lessons You Play | P3 | No |
 | QUIZ-1484 | Hold the words of the last 18 lessons in tests | E109 Lessons You Play | P3 | No |
 | QUIZ-1485 | Keep the desktop layout of the shelf with a large font | E109 Lessons You Play | P3 | No |
