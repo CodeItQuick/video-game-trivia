@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
-import { addRun, chancesAt, countOf, drawTypicalWords, drawWords, examRight, isBroken, hasRareAndFamous, TEMPERATURE_TOYS } from '../../../src/features/lessons/play/toys/temperature';
+import { addRun, chancesAt, chancesIn, countOf, drawTypicalWords, drawWords, examRight, isBroken, hasPlainAndTopRole, hasRareAndFamous, TEMPERATURE_TOYS } from '../../../src/features/lessons/play/toys/temperature';
 
 const runOf = (temperature: number, ...words: string[]) => ({ temperature, words });
 const temperaturesOf = (runs: { temperature: number }[]) => runs.map(run => run.temperature);
 
 const SKY = TEMPERATURE_TOYS['what-temperature-changes']!;
 const LIBRARY = TEMPERATURE_TOYS['how-often-a-fact-was-seen']!;
+const ROLE = TEMPERATURE_TOYS['what-an-expert-persona-does']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -185,6 +186,57 @@ describe('the pages that mention a library', () => {
     const runs = positions.map(position => runOf(LIBRARY.dial.temperatureAt(position)));
 
     const broken = hasRareAndFamous(runs);
+
+    expect(broken).toBe(false);
+  });
+});
+
+// QUIZ-1447. The stops of the role dial: 0 is no role, and 4 is the world's best expert.
+describe('the role of the model', () => {
+  it.each([0, 1, 2, 3, 4])('gives the seven years the same chances at stop %d', stop => {
+    const chances = chancesIn(ROLE, stop).map(chance => Math.round(chance * 100));
+
+    expect(chances).toEqual([7, 16, 47, 14, 9, 5, 3]);
+  });
+
+  // The first 20 draws give 1894 20 times. The next 20 give it 9 times, as 47% of 20 does.
+  it.each([0, 1, 2, 3, 4])('draws the right year 9 times out of 20 at stop %d', stop => {
+    const allRight = Array.from({ length: 20 }, () => 0.3);
+    const draws = [...allRight, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const random = () => draws.shift()!;
+
+    const words = drawTypicalWords(ROLE, stop, random);
+
+    expect(countOf('1894', { temperature: stop, words })).toBe(9);
+  });
+
+  it.each([
+    { stop: 0, role: 'No role', answerWords: 40 },
+    { stop: 1, role: 'Expert', answerWords: 70 },
+    { stop: 2, role: 'Senior expert', answerWords: 110 },
+    { stop: 3, role: 'Top expert', answerWords: 160 },
+    { stop: 4, role: "World's best expert", answerWords: 220 },
+  ])('answers in $answerWords words at stop $stop', ({ stop, role, answerWords }) => {
+    expect(ROLE.settingOf(stop)).toBe(role);
+    expect(ROLE.otherResult(stop)).toBe(answerWords);
+  });
+
+  it.each([
+    { stops: [0, 3] },
+    { stops: [4, 0] },
+    { stops: [1, 2, 4, 0] },
+  ])('makes the point with runs at $stops', ({ stops }) => {
+    const broken = hasPlainAndTopRole(stops.map(stop => runOf(stop)));
+
+    expect(broken).toBe(true);
+  });
+
+  it.each([
+    { stops: [0] },
+    { stops: [1, 4] },
+    { stops: [0, 1, 2] },
+  ])('does not make the point with runs at $stops', ({ stops }) => {
+    const broken = hasPlainAndTopRole(stops.map(stop => runOf(stop)));
 
     expect(broken).toBe(false);
   });
