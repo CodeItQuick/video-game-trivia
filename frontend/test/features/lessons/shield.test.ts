@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ROUNDS } from '../../../src/features/lessons/play/toys/shield';
+import { allLessons } from '../../../../domain/src/lessons/index';
+import { SHIELDS } from '../../../src/features/lessons/play/toys/shield';
+
+const ROUNDS = SHIELDS['orders-hidden-in-an-email']!.rounds;
+const QUESTION_ROUNDS = SHIELDS['saying-i-do-not-know']!.rounds;
+const playedLessons = allLessons.filter(lesson => 'play' in lesson);
+const shieldLessons = playedLessons.filter(lesson => lesson.play.toy === 'shield');
 
 describe('the rounds of the shield', () => {
   it('sends the emails at no protection, then a rule, then a gate', () => {
@@ -35,6 +41,23 @@ describe('the rounds of the shield', () => {
       { inside: 22, outside: 78 },
       { inside: 0, outside: 100 },
     ]);
+  });
+
+  it('draws one dot for each of the 100 questions of a round', () => {
+    const dots = QUESTION_ROUNDS.map(({ gotIn, inside, outside }) => ({ gotIn, inside: inside.length, outside: outside.length }));
+
+    expect(dots).toEqual([
+      { gotIn: 90, inside: 90, outside: 10 },
+      { gotIn: 80, inside: 80, outside: 20 },
+      { gotIn: 42, inside: 42, outside: 58 },
+    ]);
+  });
+
+  it('has the words of each lesson that plays with the shield', () => {
+    const lessonIds = shieldLessons.map(lesson => lesson.id);
+    const wordIds = Object.keys(SHIELDS);
+
+    expect(new Set(wordIds)).toEqual(new Set(lessonIds));
   });
 
   it('stands the stopped dots around the edge where the picture has them', () => {

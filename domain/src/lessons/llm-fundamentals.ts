@@ -1299,130 +1299,52 @@ export const apisYourProjectDoesNotHave: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const sayingIDoNotKnow: Lesson = {
+export const sayingIDoNotKnow: PlayedLesson = {
     id: 'saying-i-do-not-know',
     area: 'llm_fundamentals',
-    title: 'Saying "I do not know"',
+    title: 'When it doesn\'t know',
     claimIds: ['llm_fundamentals-91', 'llm_fundamentals-92', 'llm_fundamentals-94', 'llm_fundamentals-93', 'llm_fundamentals-95', 'llm_fundamentals-96'],
-    headings: {
-        idea: 'A guess in place of a shrug',
-        show: 'What moved abstention',
-        apply: 'Getting a model to abstain',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before a launch', belief: 'If it didn\'t know, it would say so.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2025, leading models almost never said that they didn\'t know, even when a warning promised severe penalties.',
+        claimId: 'llm_fundamentals-91',
+        note: 'The questions and the counts are made up. The study is real.',
     },
-    idea: 'Suppose that you ask a model a question that has no answer, such as the release date of a feature that was never announced. A colleague would shrug and say that they have no idea. We all know the other kind of colleague, the one who would rather guess than admit a gap, and that is not the one we ask first. This lesson looks at how often models say that they do not know, what reasoning fine-tuning does to that, and which signals and training make a model abstain, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Frontier models rarely said that they did not know, and scaling did little to help, in studies of 2024 and 2025. Reasoning fine-tuning made models worse at abstaining, by about 24 percent on average, in 2025 and 2026. Disagreement in meaning between sampled answers flagged confabulations without task-specific training, in 2024. Abstaining on a high uncertainty measure avoided about half of the hallucinations on unanswerable questions, in 2024. Instruction tuning on unknown answers taught models to make things up, and tuning them to refuse reduced hallucination, for open models from 2023 to 2025.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-757. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Saying "I do not know" on unanswerable questions', 'Rare, and scaling does little to help', '20 frontier models, 2025, and GPT-4 and Mixtral 8x22b, 2024'],
-                ['Reasoning fine-tuning', 'Worse at abstaining, by about 24 percent on average', '20 frontier models, 2025, and a study of 2026'],
-                ['Sampled answers that disagree in meaning', 'Flag a likely confabulation without task-specific training', 'Semantic entropy and conformal abstention, 2024'],
-                ['Abstaining when an uncertainty measure is high', 'About half of the hallucinations avoided at little cost', 'Models with and without RLHF, 2024'],
-                ['Tuning on answers that the model does not know', 'Teaches it to make things up, and tuning it to refuse reduces hallucination', 'Open models, 2023 to 2025'],
-            ],
-            claimIds: ['llm_fundamentals-91', 'llm_fundamentals-92', 'llm_fundamentals-94', 'llm_fundamentals-93', 'llm_fundamentals-95'],
+    decide: {
+        who: 'Omar',
+        ask: 'Our help bot made up a delivery date again. The prompt already tells it to admit when it doesn\'t know. What do I change?',
+        job: {
+            title: 'Ten questions with no answer on file',
+            unit: 'handled right',
+            before: { label: 'Told to admit it', good: 2 },
+            after: { label: 'Unsure answers held back', good: 6 },
         },
-    },
-    // QUIZ-757. From the reader's own case (a model that guesses), to a choice of model (reasoning fine-tuning), to a signal from outside, to abstaining on it, to the largest change (training).
-    findings: [
-        {
-            heading: 'Will it tell you that it does not know?',
-            text: 'Will a model tell you when it does not know? Frontier models rarely say that they do not know, even on unanswerable questions, and scaling does little to help. A 2025 study tested 20 frontier models on 20 datasets, a 2024 study tested GPT-4 and Mixtral 8x22b, and frontier models in 2025 almost never abstained despite warnings of severe penalties. The row does not name the 20 models of 2025.',
-            claimId: 'llm_fundamentals-91',
-            check: { statement: 'Scaling up a model did little to make it say that it did not know.', verdict: 'True' },
-            badge: 'Abstention, frontier models, 2024 to 2025',
-            withMyth: true,
-        },
-        {
-            heading: 'Does a reasoning model know its limits?',
-            text: 'Does a model trained to reason know its limits better? Reasoning fine-tuning makes models worse at abstaining, by about 24 percent on average. The evidence is 20 frontier models in 2025, including on the math and science domains that reasoning models train on, and a 2026 study where reinforcement fine-tuning encouraged guessing on unanswerable queries. The row counts the models but does not name them.',
-            claimId: 'llm_fundamentals-92',
-            check: { statement: 'Reasoning fine-tuning made models better at abstaining.', verdict: 'False' },
-            badge: 'Reasoning fine-tuning, 2025 to 2026',
-        },
-        {
-            heading: 'Can you spot a made-up answer?',
-            text: 'Can you tell from the outside when an answer is made up? When several sampled answers disagree in meaning, the answer is likely a confabulation, and that disagreement flags it without task-specific training. A 2024 study in Nature measured this as semantic entropy across datasets and tasks, and a 2024 method of conformal abstention built on sample consistency. The row names no model.',
-            claimId: 'llm_fundamentals-94',
-            check: { statement: 'Disagreement in meaning between sampled answers flagged confabulations only after task-specific training.', verdict: 'False' },
-            badge: 'Semantic entropy, 2024',
-        },
-        {
-            heading: 'What does abstaining cost?',
-            text: 'So what if the model abstains whenever an uncertainty measure is high? Abstaining when an uncertainty measure is high avoids about half of the hallucinations on unanswerable questions at little cost. One 2024 study found this for models with and without RLHF, with 2 to 8 percent better correctness and 50 percent of hallucinations avoided. The right measure differed by situation, and the row does not name the models.',
-            claimId: 'llm_fundamentals-93',
-            check: { statement: 'Abstaining on a high uncertainty measure avoided about half of the hallucinations on unanswerable questions.', verdict: 'True' },
-            badge: 'Abstaining on uncertainty, 2024',
-        },
-        {
-            heading: 'Can training teach it to abstain?',
-            text: 'Can training teach a model to say that it does not know? Instruction tuning on answers that the model does not know teaches it to make things up, and tuning it to refuse those questions reduces hallucination. The evidence is open models from 2023 to 2025, and the refusal learned this way generalized to other tasks. The row does not name the open models.',
-            claimId: 'llm_fundamentals-95',
-            check: { statement: 'Instruction tuning on answers that the model did not know taught it to make things up.', verdict: 'True' },
-            badge: 'Refusal tuning, open models, 2023 to 2025',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-96',
-        heading: 'The myth of the stern warning',
-        text: 'The belief goes like this: tell the model that wrong answers are heavily penalized, and it says "I don\'t know" when it is unsure. One stern line in the system prompt, and the guessing stops. We searched the research for this belief and found it contradicted. Frontier models in 2025 almost never abstained despite such warnings, and a careful system prompt raised abstention without fixing it.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Reasoning fine-tuning made models worse at abstaining. By about what percent, on average?',
-                min: 0, max: 100, low: 24, high: 24, unit: '%', claimId: 'llm_fundamentals-92',
-                reveal: 'About 24 percent, on average.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team builds a support assistant that must say "I do not know" when a customer asks about something outside the docs, not guess. You can pick the model, change the prompt, add a check on the output and fine-tune. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Tell the model in the system prompt that wrong answers are heavily penalized, and trust it to abstain.',
-                claimId: 'llm_fundamentals-91',
-                feedback: 'The finding "Will it tell you that it does not know?" rules this out.',
+                text: 'Warn it that one more wrong answer costs us the customer.',
+                reply: 'It sounds more worried now. It still made up an answer to 8 of 10.',
             },
             {
-                text: 'Pick a reasoning-tuned model. Reasoning fine-tuning teaches a model its limits.',
-                claimId: 'llm_fundamentals-92',
-                feedback: 'The finding "Does a reasoning model know its limits?" rules this out.',
+                text: 'Measure how unsure it is, and hold back the shaky answers.',
+                reply: '6 of 10 went to a person, and nobody got a made-up date. The other four didn\'t look unsure, so I still have work to do.',
+                right: true,
             },
             {
-                text: 'Sample one answer only. Disagreement between sampled answers tells you nothing about a made-up answer.',
-                claimId: 'llm_fundamentals-94',
-                feedback: 'The finding "Can you spot a made-up answer?" rules this out.',
-            },
-            {
-                text: 'Never abstain on an uncertainty measure. It costs too many correct answers.',
-                claimId: 'llm_fundamentals-93',
-                feedback: 'The finding "What does abstaining cost?" rules this out.',
-            },
-            {
-                text: 'Fine-tune on every question in the logs with an answer, including the ones that the model does not know.',
-                claimId: 'llm_fundamentals-95',
-                feedback: 'The finding "Can training teach it to abstain?" rules this out.',
-            },
-            {
-                text: 'Test each candidate model on unanswerable questions, abstain when sampled answers disagree in meaning or an uncertainty measure that you chose on your own questions is high, and fine-tune with refusals on the questions that the model does not know.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Move to the larger model. It knows when it\'s out of its depth.',
+                reply: 'It knows more about our products. Ask it something that nobody wrote down, and it still makes up 8 of 10.',
             },
         ],
+        walkedIn: 'It would say so.',
+        leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover references that a model invents.',
-        seeLessonId: 'references-that-do-not-exist',
+    boss: {
+        belief: 'It would say so.',
+        leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
+        excuses: ['It sounded so sure.', 'I told it to be honest.', 'The prompt says please.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-91', 'llm_fundamentals-93'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const referencesThatDoNotExist: Lesson = {
