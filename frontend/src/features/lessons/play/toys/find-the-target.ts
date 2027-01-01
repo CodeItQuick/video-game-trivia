@@ -1,6 +1,6 @@
 /**
-QUIZ-1416. What the target toy works out, in the units of its drawing. `CENTER` and what
-follows from it give the answer away, so the toy shows none of it before the end.
+QUIZ-1416. The words of the target toy and what it works out, in the units of its drawing. In the
+first lesson `CENTER` and what follows from it give the answer away, so they come only at the end.
 */
 export type Point = { x: number; y: number };
 export type Label = Point & { anchor: 'start' | 'middle' | 'end' };
@@ -134,3 +134,64 @@ export function markerLabelFor(guess: Point): Label {
     return isOnField && taken.every(other => isApart(box, other));
   })!;
 }
+
+const GUESSED: Record<Region, string> = {
+  group: 'You put the bullseye on the group. The right grade was in the middle.',
+  center: 'You put the bullseye near the middle, where the right grade was.',
+  elsewhere: 'You put the bullseye away from the group. The right grade was in the middle.',
+};
+const GROUP_IN_WORDS = 'Ten grades sit in one tight group near the top right edge.';
+
+type Screen = { headline: string; line: string; button: string; picture: string };
+
+/**
+The words, the dots and the verdicts of one lesson. A `picture` is what a screen reader hears for the drawing.
+*/
+export type FindTheTargetWords = {
+  before: Screen;
+  aiming: Screen;
+  markerName: string;
+  shots: Point[];
+  // Where `Show me the answer` puts the marker.
+  answer: Point;
+  placeInWords: (guess: Point) => string;
+  after: {
+    headline: string;
+    verdictFor: (guess: Point) => string;
+    statusFor: (guess: Point) => string;
+    pictureFor: (guess: Point) => string;
+    // One entry for each line of the name beside the marker.
+    labels: { center: string; marker: [string, string] };
+  };
+};
+
+/**
+By the id of the lesson.
+*/
+export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
+  'when-judges-agree-with-each-other': {
+    before: {
+      headline: 'Ten grades for one answer.',
+      line: 'Each dot is one grade from the same AI grader.',
+      button: 'Fire ten grades',
+      picture: 'An empty field, before the first grade.',
+    },
+    aiming: {
+      headline: 'Where\'s the bullseye?',
+      line: 'Put it where you think the right grade is.',
+      button: 'Show the target',
+      picture: GROUP_IN_WORDS,
+    },
+    markerName: 'Your bullseye',
+    shots: SHOTS,
+    answer: GROUP,
+    placeInWords,
+    after: {
+      headline: 'Ten times wrong.',
+      verdictFor,
+      statusFor: guess => GUESSED[regionOf(guess)],
+      pictureFor: guess => `A target. ${GROUP_IN_WORDS} ${GUESSED[regionOf(guess)]}`,
+      labels: { center: 'The right grade', marker: ['You put the', 'bullseye here'] },
+    },
+  },
+};

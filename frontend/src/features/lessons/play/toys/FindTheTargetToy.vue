@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
-QUIZ-1416. The toy of Evaluating LLM Output: ten equal grades land in one tight group, and the
-player puts the bullseye where they think the right grade is. The rings and the center come
-into the page only at the end, because they are the answer.
+QUIZ-1416. Ten dots land in one tight group, and the player puts a marker where they think the
+answer is. The rings and the center come into the page only at the end, because they are the
+answer. QUIZ-1449: the words, the dots and the verdicts come from the lesson.
 */
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -10,8 +10,8 @@ import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
 import {
-  CENTER, FIELD, GROUP, MARKER_RADIUS, SHOTS, START,
-  centerLabelFor, keepOnField, markerLabelFor, movedBy, placeInWords, regionOf, verdictFor,
+  CENTER, FIELD, FIND_THE_TARGET, MARKER_RADIUS, START,
+  centerLabelFor, keepOnField, markerLabelFor, movedBy,
   type Point,
 } from './find-the-target';
 
@@ -19,6 +19,8 @@ const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
 const RINGS = [300, 208, 120];
+
+const words = computed(() => FIND_THE_TARGET[lesson.id]!);
 
 const phase = ref<'waiting' | 'aiming' | 'shown'>('waiting');
 const guess = ref<Point>(START);
@@ -75,30 +77,22 @@ const showTarget = async () => {
 };
 
 const showAnswer = () => {
-  guess.value = GROUP;
+  guess.value = words.value.answer;
   void showTarget();
 };
 
 const markerLabel = computed(() => markerLabelFor(guess.value));
 const centerLabel = computed(() => centerLabelFor(guess.value));
 
-const GUESSED = {
-  group: 'You put the bullseye on the group. The right grade was in the middle.',
-  center: 'You put the bullseye near the middle, where the right grade was.',
-  elsewhere: 'You put the bullseye away from the group. The right grade was in the middle.',
-};
-const GROUP_IN_WORDS = 'Ten grades sit in one tight group near the top right edge.';
-
 const picture = computed(() => {
-  if (phase.value === 'waiting') {return 'An empty field, before the first grade.';}
-  if (phase.value === 'aiming') {return GROUP_IN_WORDS;}
-  return `A target. ${GROUP_IN_WORDS} ${GUESSED[regionOf(guess.value)]}`;
+  if (phase.value === 'shown') {return words.value.after.pictureFor(guess.value);}
+  return phase.value === 'waiting' ? words.value.before.picture : words.value.aiming.picture;
 });
 
 const status = computed(() => {
   if (phase.value === 'waiting') {return '';}
-  if (phase.value === 'aiming') {return placeInWords(guess.value);}
-  return GUESSED[regionOf(guess.value)];
+  if (phase.value === 'aiming') {return words.value.placeInWords(guess.value);}
+  return words.value.after.statusFor(guess.value);
 });
 </script>
 
@@ -120,7 +114,7 @@ const status = computed(() => {
           <template v-if="phase !== 'waiting'">
             <circle class="target__marker" :cx="guess.x" :cy="guess.y" :r="MARKER_RADIUS" />
             <circle
-              v-for="(shot, index) in SHOTS"
+              v-for="(shot, index) in words.shots"
               :key="index"
               class="target__shot"
               :cx="shot.x"
@@ -133,10 +127,10 @@ const status = computed(() => {
             <circle class="target__center" :cx="CENTER.x" :cy="CENTER.y" r="20" />
             <!-- The dark edge of one line would cover the line above it, so all of the edges come first. -->
             <g v-for="layer in ['edge', 'words']" :key="layer" :class="`target__labels target__labels--${layer}`">
-              <text class="target__center-label" :x="centerLabel.x" :y="centerLabel.y" dy="0.32em" :text-anchor="centerLabel.anchor">The right grade</text>
+              <text class="target__center-label" :x="centerLabel.x" :y="centerLabel.y" dy="0.32em" :text-anchor="centerLabel.anchor">{{ words.after.labels.center }}</text>
               <text class="target__marker-label" :x="markerLabel.x" :y="markerLabel.y" :text-anchor="markerLabel.anchor">
-                <tspan :x="markerLabel.x" dy="-0.25em">You put the</tspan>
-                <tspan :x="markerLabel.x" dy="1.2em">bullseye here</tspan>
+                <tspan :x="markerLabel.x" dy="-0.25em">{{ words.after.labels.marker[0] }}</tspan>
+                <tspan :x="markerLabel.x" dy="1.2em">{{ words.after.labels.marker[1] }}</tspan>
               </text>
             </g>
           </template>
@@ -146,7 +140,7 @@ const status = computed(() => {
           ref="marker"
           type="button"
           class="target__handle"
-          aria-label="Your bullseye. The arrow keys move it."
+          :aria-label="`${words.markerName}. The arrow keys move it.`"
           :style="{ left: `${(guess.x / FIELD.width) * 100}%`, top: `${(guess.y / FIELD.height) * 100}%` }"
           @keydown="move"
         />
@@ -156,18 +150,18 @@ const status = computed(() => {
     <div class="target__words">
       <p class="target__belief">“{{ lesson.bet.belief }}”</p>
       <template v-if="phase === 'waiting'">
-        <h1 class="target__headline">Ten grades for one answer.</h1>
-        <p class="target__hint">Each dot is one grade from the same AI grader.</p>
-        <AppButton class="target__fire panel-button" @click="fire">Fire ten grades</AppButton>
+        <h1 class="target__headline">{{ words.before.headline }}</h1>
+        <p class="target__hint">{{ words.before.line }}</p>
+        <AppButton class="target__fire panel-button" @click="fire">{{ words.before.button }}</AppButton>
       </template>
       <template v-else-if="phase === 'aiming'">
-        <h1 class="target__headline">Where's the bullseye?</h1>
-        <p class="target__hint">Put it where you think the right grade is.</p>
-        <AppButton class="target__show panel-button" :disabled="!isPlaced" @click="showTarget">Show the target</AppButton>
+        <h1 class="target__headline">{{ words.aiming.headline }}</h1>
+        <p class="target__hint">{{ words.aiming.line }}</p>
+        <AppButton class="target__show panel-button" :disabled="!isPlaced" @click="showTarget">{{ words.aiming.button }}</AppButton>
       </template>
       <template v-else>
-        <h1 ref="headline" tabindex="-1" class="target__headline stamp-in">Ten times wrong.</h1>
-        <p class="target__verdict">{{ verdictFor(guess) }}</p>
+        <h1 ref="headline" tabindex="-1" class="target__headline stamp-in">{{ words.after.headline }}</h1>
+        <p class="target__verdict">{{ words.after.verdictFor(guess) }}</p>
         <p class="target__study">{{ lesson.play.study }}</p>
         <AppButton class="target__next panel-button" @click="emit('next')">Use it on a real job</AppButton>
         <p class="target__note">{{ lesson.play.note }}</p>
