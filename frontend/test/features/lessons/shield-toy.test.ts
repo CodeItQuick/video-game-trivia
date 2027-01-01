@@ -41,6 +41,12 @@ const QUESTIONS_LESSON: PlayedLessonView = {
   bet: { saidIn: 'Said before a launch', belief: 'If it didn\'t know, it would say so.' },
 };
 
+const TASKS_LESSON: PlayedLessonView = {
+  ...LESSON,
+  id: 'many-attempts-and-a-way-to-pick',
+  bet: { saidIn: 'Said after a failed try', belief: 'Give it a hundred.' },
+};
+
 enableAutoUnmount(afterEach);
 
 const mountToy = (lesson = LESSON) => mount(ShieldToy, { props: { lesson, bet: 4 }, attachTo: globalThis.document.body });
@@ -278,6 +284,102 @@ describe('ShieldToy with the questions that nobody can answer', () => {
       gate: ['The check'],
       results: ['90 made up', '80 made up', '42 made up'],
       study: ['A gate let none of 240 through.', 'The check misses what the model doesn\'t look unsure about.', 'The study is real.'],
+      buttons: ['Use it on a real job'],
+    });
+  });
+});
+
+// QUIZ-1453.
+describe('ShieldToy with the 100 tries', () => {
+  it('starts with an empty shield and gives nothing away', () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    const state = stateOf(toy);
+
+    expect(state).toEqual({
+      headline: 'Solve 100 tasks.',
+      line: 'You ask a model for code, and send out what it writes.',
+      status: '',
+      drawing: 'An empty shield.',
+      gate: [],
+      results: [],
+      study: [],
+      buttons: ['Solve 100 tasks', 'Show me the answer'],
+    });
+  });
+
+  it('sends out 71 wrong answers after one try each', async () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    await sendRounds(toy, 1);
+
+    const state = stateOf(toy);
+    const caption = textAt(toy, 'caption');
+    expect(caption).toBe('Tasks with no working answer, out of 100');
+    expect(state).toEqual({
+      headline: '71 went out wrong.',
+      line: 'One try at each of 100 coding tasks. 29 of them worked.',
+      status: 'One try: 71 of 100 tasks got no working answer.',
+      drawing: 'A shield with 71 unsolved tasks inside it. The other 29 tasks got one that works.',
+      gate: [],
+      results: ['71 not solved', 'Not tried', 'Not tried'],
+      study: [],
+      buttons: ['Give it 100 tries each', 'Show me the answer'],
+    });
+  });
+
+  it('still sends out 71 when luck picks one of 100 tries, and says nothing about the last round', async () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    await sendRounds(toy, 2);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: 'Still 71 wrong.',
+      line: 'It wrote 100 answers to each task, and you took one without looking. That\'s no better than one try.',
+      status: '100 tries, and luck picks: 71 of 100 tasks got no working answer.',
+      drawing: 'A shield with 71 unsolved tasks inside it. The other 29 tasks got one that works. A dashed line shows where the tests would go.',
+      gate: ['The tests go here'],
+      results: ['71 not solved', '71 not solved', 'Not tried'],
+      study: [],
+      buttons: ['Let your tests pick', 'Show me the answer'],
+    });
+  });
+
+  it('names every way to pick in the table, and marks the one that was just played', async () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    await sendRounds(toy, 2);
+
+    expect(textsAt(toy, 'th')).toEqual(['One try', '100 tries, and luck picks', '100 tries, and tests pick']);
+    expect(textsAt(toy, '.shield__row--current th')).toEqual(['100 tries, and luck picks']);
+  });
+
+  it('draws the dots of the second round anew, although they end up in the same places', async () => {
+    const toy = mountToy(TASKS_LESSON);
+    await sendRounds(toy, 1);
+    const firstDot = toy.get('.shield__dot--in').element;
+
+    await sendRounds(toy, 1);
+
+    const secondDot = toy.get('.shield__dot--in').element;
+    expect(secondDot).not.toBe(firstDot);
+  });
+
+  it('sends out 30 when tests pick, and then shows the study and the way on', async () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    await sendRounds(toy, 3);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '30 still not solved.',
+      line: 'Your tests went through the same 100 tries, and found one that works for 41 more tasks. For the other 30, no try passed.',
+      status: '100 tries, and tests pick: 30 of 100 tasks got no working answer.',
+      drawing: 'A shield with 30 unsolved tasks inside it. The other 70 tasks got one that works. A solid line shows the tests.',
+      gate: ['The tests'],
+      results: ['71 not solved', '71 not solved', '30 not solved'],
+      study: ['A gate let none of 240 through.', 'If no try passes, the tests can\'t give you one.', 'The study is real.'],
       buttons: ['Use it on a real job'],
     });
   });

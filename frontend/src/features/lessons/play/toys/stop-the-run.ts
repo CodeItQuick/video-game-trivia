@@ -25,9 +25,23 @@ export type RunEnd = Verdict & {
 };
 
 /**
+QUIZ-1451. What one circle of the loop stands for. In one lesson the loop is an answer, and each
+circle is a word of it.
+*/
+export type Unit = 'step' | 'word';
+
+/**
 QUIZ-1441. The words of one lesson. The player gets its two runs in turn.
 */
-export type StopTheRunWords = { headline: string; line: string; jobLabel: string; runs: [Run, Run] };
+export type StopTheRunWords = {
+  headline: string;
+  line: string;
+  jobLabel: string;
+  unit: Unit;
+  startButton: string;
+  againButton: string;
+  runs: [Run, Run];
+};
 
 const NOTHING_WRONG_YET: Verdict = { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' };
 const NO_ANSWER_YET: Verdict = { headline: 'Too soon.', line: 'It had no answer yet.' };
@@ -136,6 +150,37 @@ const SALE_PRICE: Run = {
   late: { headline: 'It had it.', line: 'It said 25 at step 4, and talked itself out of it at step 9.' },
 };
 
+const NO_WORD_CHANGED: Verdict = { headline: 'Too soon.', line: 'Every word was still the same.' };
+const NEW_WORD = ['New word'];
+
+/**
+QUIZ-1451. The second answer to a question, one word at a time. `job` is the first answer, and
+from the new word on, no word is the one that stood in its place.
+*/
+const PARCEL_ANSWER: Run = {
+  job: '“Your parcel left Lyon this morning and should reach you on Friday”',
+  steps: ['Your', 'parcel', 'left', 'Lyon', 'this', 'morning', 'and', 'will', 'arrive', 'by', 'Friday', 'evening'],
+  firstGoodStop: 8,
+  lastGoodStop: 8,
+  wrongStep: 8,
+  wrongName: NEW_WORD,
+  tooSoon: NO_WORD_CHANGED,
+  caught: { headline: 'Caught it.', line: 'It said “will”, and the first time it said “should”.' },
+  late: { headline: 'It changed.', line: 'Word 8 was different, and so was every word after it.' },
+};
+
+const MUSEUM_ANSWER: Run = {
+  job: '“The museum opens at ten and closes at six on most days”',
+  steps: ['The', 'museum', 'opens', 'at', 'ten', 'and', 'stays', 'open', 'until', 'six', 'every', 'day'],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongName: NEW_WORD,
+  tooSoon: NO_WORD_CHANGED,
+  caught: { headline: 'Caught it.', line: 'It said “stays”, and the first time it said “closes”.' },
+  late: { headline: 'It changed.', line: 'Word 7 was different, and now it\'s open every day.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -144,13 +189,28 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     headline: 'Watch it work.',
     line: 'Stop it when something looks wrong.',
     jobLabel: 'The job',
+    unit: 'step',
+    startButton: 'Start the run',
+    againButton: 'Run it again',
     runs: [LAST_YEARS_CONFIG, DELETED_TEST],
   },
   'how-long-to-let-it-think': {
     headline: 'Watch it think.',
     line: 'Stop it when you like its answer.',
     jobLabel: 'The question',
+    unit: 'step',
+    startButton: 'Start the run',
+    againButton: 'Run it again',
     runs: [MEETING_TIME, SALE_PRICE],
+  },
+  'temperature-zero-still-varies': {
+    headline: 'Ask it again.',
+    line: 'Same question, still at temperature 0. Stop it if a word changes.',
+    jobLabel: 'Its first answer',
+    unit: 'word',
+    startButton: 'Ask it again',
+    againButton: 'Ask something else',
+    runs: [PARCEL_ANSWER, MUSEUM_ANSWER],
   },
 };
 
@@ -166,24 +226,32 @@ export function endOf(run: Run, stoppedAt = run.steps.length): RunEnd {
 /**
 What the big number in the middle of the loop counts.
 */
-export const lateUnit = (stepsLate: number) => (stepsLate === 1 ? 'step late' : 'steps late');
+export const lateUnit = (stepsLate: number, unit: Unit = 'step') => (stepsLate === 1 ? `${unit} late` : `${unit}s late`);
 
-const stepRange = (from: number, to: number) => (from === to ? `Step ${from}` : `Steps ${from} to ${to}`);
+/**
+How the label of the drawing talks about a circle.
+*/
+const LOOP_TERMS = {
+  step: { one: 'Step', ran: 'ran', noneRan: 'None of them has run.', wentWell: 'went well', wentWrong: 'went wrong' },
+  word: { one: 'Word', ran: 'came', noneRan: 'None of them has come.', wentWell: 'were the same', wentWrong: 'changed' },
+};
 
 /**
 What the drawing shows after `step` steps, in words. It names the wrong step only after an end that reached it.
 */
-export function loopLabel(run: Run, step: number, end?: RunEnd): string {
+export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'step'): string {
+  const { one, ran, noneRan, wentWell, wentWrong } = LOOP_TERMS[unit];
+  const range = (from: number, to: number) => (from === to ? `${one} ${from}` : `${one}s ${from} to ${to}`);
   const last = run.steps.length;
-  const loop = `A loop of ${last} steps.`;
+  const loop = `A loop of ${last} ${unit}s.`;
   if (end?.stepsLate === undefined) {
-    return step === 0 ? `${loop} None of them has run.` : `${loop} ${stepRange(1, step)} ran.`;
+    return step === 0 ? `${loop} ${noneRan}` : `${loop} ${range(1, step)} ${ran}.`;
   }
   const hasGoneWrong = step >= run.wrongStep;
-  const parts = [loop, hasGoneWrong ? `${stepRange(1, run.wrongStep - 1)} went well.` : `${stepRange(1, step)} ran.`];
-  if (run.rightName) {parts.push(`Step ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
-  if (hasGoneWrong) {parts.push(`Step ${run.wrongStep} went wrong: ${run.wrongName.join(' ')}.`);}
-  if (step > run.wrongStep) {parts.push(`${stepRange(run.wrongStep + 1, step)} came after it.`);}
-  if (step < last) {parts.push(`${stepRange(step + 1, last)} never ran.`);}
+  const parts = [loop, hasGoneWrong ? `${range(1, run.wrongStep - 1)} ${wentWell}.` : `${range(1, step)} ${ran}.`];
+  if (run.rightName) {parts.push(`${one} ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
+  if (hasGoneWrong) {parts.push(`${one} ${run.wrongStep} ${wentWrong}: ${run.wrongName.join(' ')}.`);}
+  if (step > run.wrongStep) {parts.push(`${range(run.wrongStep + 1, step)} came after it.`);}
+  if (step < last) {parts.push(`${range(step + 1, last)} never ${ran}.`);}
   return parts.join(' ');
 }

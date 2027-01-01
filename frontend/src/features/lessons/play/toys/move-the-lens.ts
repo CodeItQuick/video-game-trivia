@@ -140,10 +140,66 @@ export const PLAIN_PACKAGES: LensFile = {
   ],
 };
 
+// QUIZ-1454. Two scripts that the AI wrote. The "bug" is the line where it almost went another way.
+export const REPORT_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Was it sure of all this?',
+  lead: 'The AI wrote this script. A teammate flagged three lines that look hard. You have time to look at five.',
+  clean: 'It was almost sure of each word.',
+  isFlagEmpty: true,
+  found: 'The loop starts here. It had two good ways to go on, and it picked one.',
+  missed: 'The loop starts here. It had two good ways to go on, and nothing in the script shows it.',
+  missedOnFlags: 'Those lines look hard, but it hardly had a choice there. Where the loop starts, it had two.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'Take the name of the file' },
+    { text: 'Open the file' },
+    { text: 'Make an empty list' },
+    { text: 'Set the total to zero' },
+    { text: 'Skip the first line' },
+    { text: 'For each line in the file', bug: 'It almost loaded the whole file at once: 41% to 39%.' },
+    { text: 'Cut the line at the commas' },
+    { text: 'Turn the price into a number', flag: 'Looks hard' },
+    { text: 'Add the price to the total' },
+    { text: 'Put the line in the list' },
+    { text: 'Close the file' },
+    { text: 'Round to two decimals', flag: 'Looks hard' },
+    { text: 'Sort the list by date', flag: 'Looks hard' },
+    { text: 'Show the total' },
+  ],
+};
+
+export const ORDERS_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Was it sure of all this?',
+  lead: 'No flags this time. You have time to look at five.',
+  clean: 'It was almost sure of each word.',
+  found: 'The loop starts here. It had two good ways to go on, and it picked one.',
+  missed: 'The loop starts here. It had two good ways to go on, and nothing in the script shows it.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'Take the list of orders' },
+    { text: 'Copy the list' },
+    { text: 'Look up today\'s date' },
+    { text: 'Set the count to zero' },
+    { text: 'Open a new report' },
+    { text: 'Write the title' },
+    { text: 'Write the date' },
+    { text: 'Leave a line empty' },
+    { text: 'While there are orders left', bug: 'It almost wrote “For each order”: 38% to 36%.' },
+    { text: 'Take the first order' },
+    { text: 'Write down its number' },
+    { text: 'Add one to the count' },
+    { text: 'Write the count' },
+    { text: 'Save the report' },
+  ],
+};
+
 /**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
+  'choosing-each-token': { first: REPORT_SCRIPT, second: ORDERS_SCRIPT, secondButton: 'Try another script' },
   'packages-that-do-not-exist': { first: FLAGGED_PACKAGES, second: PLAIN_PACKAGES, secondButton: 'Try another list' },
   'starting-from-an-ai-review': { first: CHECKOUT, second: SIGN_UP, secondButton: 'Try it without the flags' },
 };

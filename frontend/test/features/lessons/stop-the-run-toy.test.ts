@@ -38,6 +38,7 @@ const LESSON: PlayedLessonView = {
 };
 
 const THINKING_LESSON: PlayedLessonView = { ...LESSON, id: 'how-long-to-let-it-think' };
+const ZERO_LESSON: PlayedLessonView = { ...LESSON, id: 'temperature-zero-still-varies' };
 
 const mountToy = (lesson = LESSON) => mount(StopTheRunToy, { props: { lesson }, attachTo: document.body });
 type Toy = ReturnType<typeof mount>;
@@ -96,6 +97,17 @@ describe('StopTheRunToy', () => {
 
     const loop = wrapper.get('.stop-run__loop').element;
     expect(scrollIntoView.mock.contexts).toEqual([loop]);
+  });
+
+  it('goes round like a clock, with step 1 at the top', () => {
+    const wrapper = mountToy();
+
+    const places = [0, 3, 6, 9].map(index => {
+      const { cx, cy } = wrapper.findAll('.loop-step circle')[index]!.attributes();
+      return `${Math.round(Number(cx))},${Math.round(Number(cy))}`;
+    });
+
+    expect(places).toEqual(['0,-235', '235,0', '0,235', '-235,0']);
   });
 
   it('does not mark the wrong step while the run goes on', async () => {
@@ -306,6 +318,96 @@ describe('StopTheRunToy in the lesson on thinking time', () => {
     await press(wrapper, '.stop-run__stop');
 
     expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Right answer', '8Lost it here']);
+  });
+});
+
+// QUIZ-1451.
+describe('StopTheRunToy in the lesson on temperature 0', () => {
+  it('opens with the first answer, and with no hint that the second is different', () => {
+    const wrapper = mountToy(ZERO_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Ask it again.');
+    expect(textAt(wrapper, '.stop-run__line')).toBe('Same question, still at temperature 0. Stop it if a word changes.');
+    expect(textAt(wrapper, '.stop-run__job')).toBe('Its first answer: “Your parcel left Lyon this morning and should reach you on Friday”');
+    expect(textsAt(wrapper, 'button')).toEqual(['Ask it again', 'Show me the answer']);
+  });
+
+  it('says each word, and does not mark the new one while the answer goes on', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+
+    await runTo(wrapper, 9);
+
+    const label = wrapper.get('svg').attributes('aria-label');
+    expect(textAt(wrapper, '[role="status"]')).toBe('Word 9: arrive.');
+    expect(label).toBe('A loop of 12 words. Words 1 to 9 came.');
+    expect(wrapper.findAll('.loop-step--wrong')).toHaveLength(0);
+    expect(wrapper.text()).not.toContain('New word');
+  });
+
+  it('shows the first answer and the current word while the second answer comes', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+
+    await runTo(wrapper, 8);
+
+    expect(textAt(wrapper, '.stop-run__job')).toBe('Its first answer: “Your parcel left Lyon this morning and should reach you on Friday”');
+    expect(textAt(wrapper, '.stop-run__number')).toBe('8');
+    expect(textAt(wrapper, '.stop-run__text')).toBe('will');
+  });
+
+  // On a phone this class puts the first answer right under the loop.
+  it('moves the first answer beside the loop only while the words come', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+    const before = classesAt(wrapper, '.stop-run');
+
+    await runTo(wrapper, 3);
+    const during = classesAt(wrapper, '.stop-run');
+    await press(wrapper, '.stop-run__stop');
+
+    expect(before).not.toContain('stop-run--compared');
+    expect(during).toContain('stop-run--compared');
+    expect(classesAt(wrapper, '.stop-run')).not.toContain('stop-run--compared');
+  });
+
+  it('marks the path after the new word as changed', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+    await runTo(wrapper, 10);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(wrapper.findAll('.loop-arc--wrong')).toHaveLength(2);
+  });
+
+  it('does not say that the player stopped the second run after they stopped only the first', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+    await runTo(wrapper, 10);
+    await press(wrapper, '.stop-run__stop');
+
+    await press(wrapper, '.stop-run__again');
+    await waitForSteps(12);
+
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['7New word']);
+  });
+
+  it('counts the words after the new one when nobody stops it', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+    await runTo(wrapper, 12);
+
+    await waitForSteps(1);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('It changed. 4 words late. Word 8 was different, and so was every word after it.');
+    expect(textAt(wrapper, '.stop-run__middle')).toBe('4words late');
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['8New word']);
+    expect(textsAt(wrapper, 'button')).toEqual(['Ask something else', 'Use it on a real job']);
+  });
+
+  it('asks about the museum next', async () => {
+    const wrapper = mountToy(ZERO_LESSON);
+    await runTo(wrapper, 8);
+    await press(wrapper, '.stop-run__stop');
+
+    await press(wrapper, '.stop-run__again');
+
+    expect(textAt(wrapper, '.stop-run__job')).toBe('Its first answer: “The museum opens at ten and closes at six on most days”');
   });
 });
 

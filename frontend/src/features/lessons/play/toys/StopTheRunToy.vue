@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
 QUIZ-1413. A model works through 12 steps by itself, it goes wrong at one of them, and the
-player presses Stop. QUIZ-1441: the words and the runs come from the lesson.
+player presses Stop. QUIZ-1441: the words and the runs come from the lesson. QUIZ-1451: a step
+can be a word of an answer.
 */
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -30,13 +31,16 @@ const run = computed(() => words.value.runs[runIndex.value]);
 const end = computed(() => (phase.value === 'ended' ? endOf(run.value, step.value) : undefined));
 const stepsLate = computed(() => end.value?.stepsLate);
 const isLate = computed(() => (stepsLate.value ?? 0) > 0);
+// The run is compared with the first answer, so that answer stays in sight beside it.
+const isCompared = computed(() => phase.value === 'running' && words.value.unit === 'word');
 const isCaught = computed(() => stepsLate.value === 0);
 const status = computed(() => {
   if (end.value) {
-    const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value)}.`;
+    const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value, words.value.unit)}.`;
     return `${end.value.headline}${late} ${end.value.line}`;
   }
-  return step.value === 0 ? '' : `Step ${step.value}: ${run.value.steps[step.value - 1]}.`;
+  const name = words.value.unit === 'word' ? 'Word' : 'Step';
+  return step.value === 0 ? '' : `${name} ${step.value}: ${run.value.steps[step.value - 1]}.`;
 });
 
 /**
@@ -178,7 +182,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <LessonPanel ref="panel" :lesson="lesson" class="stop-run">
+  <LessonPanel ref="panel" :lesson="lesson" class="stop-run" :class="{ 'stop-run--compared': isCompared }">
     <LessonHead :lesson="lesson" current="play" class="stop-run__head" />
 
     <div class="stop-run__words" :class="{ 'stop-run__words--running': phase === 'running' }">
@@ -189,11 +193,11 @@ onUnmounted(() => {
       <p v-if="isPointMade" class="stop-run__study">{{ lesson.play.study }}</p>
 
       <div class="stop-run__actions">
-        <AppButton v-if="phase === 'before'" class="stop-run__start panel-button" @click="start">Start the run</AppButton>
+        <AppButton v-if="phase === 'before'" class="stop-run__start panel-button" @click="start">{{ words.startButton }}</AppButton>
         <AppButton v-if="phase === 'running'" ref="stopButton" class="stop-run__stop panel-button" @pointerdown="press($event, true)" @keydown.space="press($event, false)" @keydown.enter="press($event, false)" @click="stop">Stop</AppButton>
         <AppButton v-if="phase === 'running' && isStepByStep" class="stop-run__next-step panel-button panel-button--outlined" @click="goOn">Next step</AppButton>
         <AppButton v-if="isCaught" class="stop-run__use panel-button" @click="emit('next')">Use it on a real job</AppButton>
-        <AppButton v-if="end" class="stop-run__again panel-button" :class="{ 'panel-button--outlined': isCaught }" @click="runAgain">Run it again</AppButton>
+        <AppButton v-if="end" class="stop-run__again panel-button" :class="{ 'panel-button--outlined': isCaught }" @click="runAgain">{{ words.againButton }}</AppButton>
         <span v-if="isLate" class="stop-run__dare">Can you catch it sooner?</span>
       </div>
 
@@ -208,7 +212,7 @@ onUnmounted(() => {
 
     <div class="stop-run__side">
       <div ref="loop" class="stop-run__loop">
-        <svg viewBox="-275 -275 550 550" role="img" :aria-label="loopLabel(run, step, end)">
+        <svg viewBox="-275 -275 550 550" role="img" :aria-label="loopLabel(run, step, end, words.unit)">
           <circle :r="RADIUS" class="loop-ring" />
           <path v-for="circle in circles" :key="circle.number" :d="circle.arc" :class="`loop-arc loop-arc--${circle.arcTone}`" />
           <g v-for="circle in circles" :key="circle.number" :class="`loop-step loop-step--${circle.tone}`">
@@ -223,7 +227,7 @@ onUnmounted(() => {
         <div class="stop-run__middle" aria-hidden="true">
           <template v-if="stepsLate !== undefined">
             <p class="stop-run__late">{{ stepsLate }}</p>
-            <p class="stop-run__unit">{{ lateUnit(stepsLate) }}</p>
+            <p class="stop-run__unit">{{ lateUnit(stepsLate, words.unit) }}</p>
           </template>
           <template v-else-if="step > 0">
             <p class="stop-run__number">{{ step }}</p>
@@ -486,6 +490,20 @@ onUnmounted(() => {
   /* Clear of the site header above it and of the Stop button under it. */
   .stop-run__loop {
     scroll-margin-block: 140px 96px;
+  }
+
+  /* The first answer moves from under the headline to right under the loop, and the Stop button leaves room for both. */
+  .stop-run--compared .stop-run__loop {
+    scroll-margin-bottom: 172px;
+  }
+
+  .stop-run--compared .stop-run__words {
+    margin-top: 12px;
+  }
+
+  .stop-run--compared .stop-run__job {
+    order: -1;
+    margin-bottom: 20px;
   }
 
   .stop-run__words--running .stop-run__actions {

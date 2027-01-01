@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, PLAIN_PACKAGES, SIGN_UP } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, REPORT_SCRIPT, SIGN_UP } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -103,5 +103,45 @@ describe('a look at a line', () => {
     const found = lookAt(file, lineNumber);
 
     expect(found).toBe(expected);
+  });
+});
+
+// QUIZ-1454.
+describe('the scripts with one line of doubt', () => {
+  it.each([
+    ['the report', REPORT_SCRIPT, [8, 6], 'You found line 6.'],
+    ['the orders', ORDERS_SCRIPT, [9], 'You found line 9.'],
+  ])('says that the player found the start of the loop in the script of %s', (_script, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'The loop starts here. It had two good ways to go on, and it picked one.' });
+  });
+
+  it('says that the hard-looking lines left hardly a choice when the player looked only at those', () => {
+    const verdict = endOf(REPORT_SCRIPT, [8, 12, 13]);
+
+    expect(verdict).toEqual({
+      headline: 'You missed line 6.',
+      reason: 'Those lines look hard, but it hardly had a choice there. Where the loop starts, it had two.',
+    });
+  });
+
+  it.each([
+    ['the report', REPORT_SCRIPT, [8, 7], 'You missed line 6.'],
+    ['the orders', ORDERS_SCRIPT, [1, 2, 3, 4, 5], 'You missed line 9.'],
+  ])('says that the script of %s does not show it when the player missed the line', (_script, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'The loop starts here. It had two good ways to go on, and nothing in the script shows it.' });
+  });
+
+  it.each([
+    ['a flagged line', REPORT_SCRIPT, 8, 'It was almost sure of each word.'],
+    ['the loop of the report', REPORT_SCRIPT, 6, 'It almost loaded the whole file at once: 41% to 39%.'],
+    ['the loop of the orders', ORDERS_SCRIPT, 9, 'It almost wrote “For each order”: 38% to 36%.'],
+  ])('shows on %s how sure the model was', (_line, file, lineNumber, expected) => {
+    const shown = lookAt(file, lineNumber);
+
+    expect(shown).toBe(expected);
   });
 });

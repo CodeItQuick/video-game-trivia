@@ -34,6 +34,7 @@ const LESSON: PlayedLessonView = {
 };
 
 const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
+const SCRIPTS: PlayedLessonView = { ...LESSON, id: 'choosing-each-token' };
 
 type Toy = ReturnType<typeof mountToy>;
 const mountToy = (lesson = LESSON) => mount(MoveTheLensToy, { props: { lesson }, attachTo: document.body });
@@ -253,6 +254,87 @@ describe('MoveTheLensToy with the packages', () => {
     expect(textsAt(toy, '.lens__bar')).toEqual([
       'numpy', 'pandas', 'httpx', 'pydantic', 'excel-sheet-merge', 'sqlalchemy', 'redis', 'pytest', 'celery',
       'uvicorn', 'scipy', 'boto3', 'matplotlib', 'psycopg2',
+    ]);
+  });
+});
+
+// QUIZ-1454.
+describe('MoveTheLensToy with the scripts', () => {
+  it('asks about a script, and does not say where the model had a choice', () => {
+    const toy = mountToy(SCRIPTS);
+
+    expect(textAt(toy, 'h1')).toBe('Was it sure of all this?');
+    expect(textAt(toy, '.lens__lead')).toBe('The AI wrote this script. A teammate flagged three lines that look hard. You have time to look at five.');
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe('The script');
+    expect(textsAt(toy, '.app-button')).toEqual(['Stop looking', 'Show me the answer']);
+    expect(toy.text()).not.toMatch(/loop|%/);
+  });
+
+  it('shows 14 lines, and flags three that are not the answer', () => {
+    const toy = mountToy(SCRIPTS);
+
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1Take the name of the file',
+      '2Open the file',
+      '3Make an empty list',
+      '4Set the total to zero',
+      '5Skip the first line',
+      '6For each line in the file',
+      '7Cut the line at the commas',
+      '8Turn the price into a numberFlagged: Looks hard',
+      '9Add the price to the total',
+      '10Put the line in the list',
+      '11Close the file',
+      '12Round to two decimalsFlagged: Looks hard',
+      '13Sort the list by dateFlagged: Looks hard',
+      '14Show the total',
+    ]);
+  });
+
+  it('shows that a flagged line was easy for the model, and still hides the other one', async () => {
+    const toy = mountToy(SCRIPTS);
+
+    await lookAtLine(toy, 8);
+
+    expect(textAt(toy, '.lens__glass')).toBe('It was almost sure of each word.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 8: It was almost sure of each word. 4 looks left.');
+    expect(toy.text()).not.toMatch(/loop|%/);
+  });
+
+  it('tells a player who looked only at the flags where the choice was', async () => {
+    const toy = mountToy(SCRIPTS);
+    await lookAtLine(toy, 8);
+
+    await press(toy, 'Stop looking');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 6.');
+    expect(textAt(toy, '.lens__lead')).toBe('Those lines look hard, but it hardly had a choice there. Where the loop starts, it had two.');
+    expect(textAt(toy, '.lens__glass')).toBe('It almost loaded the whole file at once: 41% to 39%.');
+  });
+
+  it('opens a second script with no flags', async () => {
+    const toy = mountToy(SCRIPTS);
+    await press(toy, 'Show me the answer');
+
+    await press(toy, 'Try another script');
+
+    expect(textAt(toy, '.lens__lead')).toBe('No flags this time. You have time to look at five.');
+    expect(toy.findAll('.lens__flag')).toHaveLength(0);
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1Take the list of orders',
+      '2Copy the list',
+      '3Look up today\'s date',
+      '4Set the count to zero',
+      '5Open a new report',
+      '6Write the title',
+      '7Write the date',
+      '8Leave a line empty',
+      '9While there are orders left',
+      '10Take the first order',
+      '11Write down its number',
+      '12Add one to the count',
+      '13Write the count',
+      '14Save the report',
     ]);
   });
 });

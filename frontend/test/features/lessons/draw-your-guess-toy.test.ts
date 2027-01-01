@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import DrawYourGuessToy from '../../../src/features/lessons/play/toys/DrawYourGuessToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
@@ -25,6 +25,8 @@ const JUNE_LESSON = {
   title: 'Is it still the same model?',
   play: { toy: 'draw-your-guess', study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.', claimId: 'llm_fundamentals-28', note: 'Nothing here is made up.' },
 } as unknown as PlayedLessonView;
+
+const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
@@ -251,6 +253,93 @@ describe('DrawYourGuessToy from the ground', () => {
     await press(toy, 'Show me June');
 
     const expected = 'In March 2023, GPT-4 was right about prime numbers 84% of the time. You drew 60% for June 2023. It was right 51% of the time.';
+    expect(textAt(toy, '[role="status"]')).toBe(expected);
+    expect(drawingLabel(toy)).toBe(expected);
+  });
+});
+
+// QUIZ-1452.
+describe('DrawYourGuessToy with the coding tasks', () => {
+  afterEach(() => {
+    // jsdom has no scrollIntoView, so two tests add one.
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+    vi.unstubAllGlobals();
+  });
+
+  it('brings the bar at 0 into view when it opens, because a short screen ends above it', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+
+    const toy = mountToy(TRIES_LESSON);
+
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+  });
+
+  it('leaves the page at its top in a lesson whose bar starts high', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+
+    mountToy(JUNE_LESSON);
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('draws from the ground, from 0 to 100 in steps of 2', () => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const range = toy.get('input[type="range"]').attributes();
+    expect(range).toMatchObject({ min: '0', max: '100', step: '2' });
+    expect(classesAt(toy, '.draw__chart')).toContain('draw__chart--ground');
+  });
+
+  it('starts at 0, with no other bar', () => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    expect(textAt(toy, 'h1')).toBe('Draw it.');
+    expect(textAt(toy, '#draw-question')).toBe('ChatGPT got the same coding task more than once, and each try was tested. On how many tasks did no two tries have the same test results?');
+    expect(textsAt(toy, '.draw__column')).toEqual(['0%No two alike']);
+    expect(slider.element.value).toBe('0');
+    expect(textsAt(toy, 'button')).toEqual(['Show me the tests', 'Show me the answer']);
+  });
+
+  it.each(['48', '76'])('does not give %s away before the end', figure => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const shownText = toy.text();
+    const spokenText = drawingLabel(toy);
+
+    expect(shownText).not.toContain(figure);
+    expect(spokenText).not.toContain(figure);
+  });
+
+  it('brings the lowest and the highest set, and keeps the guess beside them', async () => {
+    const toy = mountToy(TRIES_LESSON);
+    await pull(toy, 30);
+
+    await press(toy, 'Show me the tests');
+
+    expect(textAt(toy, 'h1')).toBe('48 to 76%.');
+    expect(textsAt(toy, '.draw__column')).toEqual(['48%Lowest set', '76%Highest set', 'You drew 30%']);
+    expect(heightsOf(toy)).toEqual(['48', '76', '30']);
+    expect(textsAt(toy, '.draw__line')).toEqual([
+      'You drew 30%. You had your doubts, and it was more than that.',
+      'The same request can get different test results the next time.',
+    ]);
+  });
+
+  it('says the guess before the end and the result after it', async () => {
+    const toy = mountToy(TRIES_LESSON);
+    await pull(toy, 30);
+    const before = drawingLabel(toy);
+
+    await press(toy, 'Show me the tests');
+
+    const expected = 'You drew 30%. On 48 to 76% of the coding tasks, depending on the set, no two tries had the same test results.';
+    expect(before).toBe('Your bar for tasks where no two tries were alike: 30%.');
     expect(textAt(toy, '[role="status"]')).toBe(expected);
     expect(drawingLabel(toy)).toBe(expected);
   });

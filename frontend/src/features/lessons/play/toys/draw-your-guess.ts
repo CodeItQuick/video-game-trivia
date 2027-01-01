@@ -46,9 +46,23 @@ export function primesLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1452. On how many coding tasks no two tries had the same test results, in percent. The study
+had three sets of tasks, and these are the lowest set and the highest. Claim llm_fundamentals-10.
+*/
+export const NO_TWO_ALIKE = { lowest: 48, highest: 76 };
+
+export function noTwoAlikeLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess > NO_TWO_ALIKE.highest) {return `${drew} It wasn't quite that many.`;}
+  if (guess >= NO_TWO_ALIKE.lowest) {return `${drew} That's right in the range.`;}
+  if (guess >= 20) {return `${drew} You had your doubts, and it was more than that.`;}
+  return `${drew} One good try says less than it seems to.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
-export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'march' | 'june'; percent: number; label: string; caption: string };
+export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'march' | 'june' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
 
 /**
 The words and the numbers of the toy in one lesson. `fromGround` is for a chart whose bars all
@@ -121,5 +135,27 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: primesLineFor,
     pictureFor: guess => `March 2023: ${PRIMES.march}%. Your bar for June 2023: ${guess}%.`,
     resultFor: guess => `In March 2023, GPT-4 was right about prime numbers ${PRIMES.march}% of the time. You drew ${guess}% for June 2023. It was right ${PRIMES.june}% of the time.`,
+  },
+  'one-run-is-one-draw': {
+    fromGround: true,
+    // It starts at 0, because the belief says that a second try does the same.
+    slider: { start: 0, min: 0, max: 100, step: 2 },
+    order: 'Draw it.',
+    question: 'ChatGPT got the same coding task more than once, and each try was tested. On how many tasks did no two tries have the same test results?',
+    button: 'Show me the tests',
+    verdict: `${NO_TWO_ALIKE.lowest} to ${NO_TWO_ALIKE.highest}%.`,
+    takeaway: 'The same request can get different test results the next time.',
+    wayOn: 'So how do you test it?',
+    given: [],
+    revealed: [
+      { kind: 'lowest', percent: NO_TWO_ALIKE.lowest, label: `${NO_TWO_ALIKE.lowest}%`, caption: 'Lowest set' },
+      { kind: 'highest', percent: NO_TWO_ALIKE.highest, label: `${NO_TWO_ALIKE.highest}%`, caption: 'Highest set' },
+    ],
+    guessCaption: 'No two alike',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: noTwoAlikeLineFor,
+    pictureFor: guess => `Your bar for tasks where no two tries were alike: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. On ${NO_TWO_ALIKE.lowest} to ${NO_TWO_ALIKE.highest}% of the coding tasks, depending on the set, no two tries had the same test results.`,
   },
 };

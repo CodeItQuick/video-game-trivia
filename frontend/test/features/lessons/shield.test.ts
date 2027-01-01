@@ -4,6 +4,7 @@ import { SHIELDS } from '../../../src/features/lessons/play/toys/shield';
 
 const ROUNDS = SHIELDS['orders-hidden-in-an-email']!.rounds;
 const QUESTION_ROUNDS = SHIELDS['saying-i-do-not-know']!.rounds;
+const TASK_ROUNDS = SHIELDS['many-attempts-and-a-way-to-pick']!.rounds;
 const playedLessons = allLessons.filter(lesson => 'play' in lesson);
 const shieldLessons = playedLessons.filter(lesson => lesson.play.toy === 'shield');
 
@@ -66,6 +67,50 @@ describe('the rounds of the shield', () => {
       { widest: 104, lowest: 119 },
       { widest: 108.5, lowest: 92 },
     ]);
+  });
+
+  // QUIZ-1453. Codex solved 28.8% of its problems with one try, and 70.2% with 100 and tests.
+  it('draws one dot for each of the 100 tasks of a round', () => {
+    const dots = TASK_ROUNDS.map(({ gotIn, inside, outside }) => ({ gotIn, inside: inside.length, outside: outside.length }));
+
+    expect(dots).toEqual([
+      { gotIn: 71, inside: 71, outside: 29 },
+      { gotIn: 71, inside: 71, outside: 29 },
+      { gotIn: 30, inside: 30, outside: 70 },
+    ]);
+  });
+
+  it('keeps the dots of the tasks inside the core', () => {
+    const edges = TASK_ROUNDS.map(({ inside }) => {
+      const widest = Math.max(...inside.map(dot => dot.x));
+      const lowest = Math.max(...inside.map(dot => dot.y));
+      return { widest, lowest };
+    });
+
+    expect(edges).toEqual([
+      { widest: 101.5, lowest: 128 },
+      { widest: 101.5, lowest: 128 },
+      { widest: 99, lowest: 90 },
+    ]);
+  });
+
+  // The core gets narrow towards its tip, so the rows of dots do too.
+  it('draws the 30 tasks that are left in rows that get shorter towards the tip', () => {
+    const { inside } = TASK_ROUNDS[2]!;
+    const heights = [-70, -38, -6, 26, 58, 90];
+
+    const lengths = heights.map(height => inside.filter(dot => dot.y === height).length);
+
+    expect(lengths).toEqual([4, 7, 7, 6, 4, 2]);
+  });
+
+  it('draws the 70 solved tasks in two rings outside the shield', () => {
+    const { outside } = TASK_ROUNDS[2]!;
+    const places = outside.map(({ x, y }) => `${Math.round(x)},${Math.round(y)}`);
+    const heights = outside.map(({ y }) => Math.round(y));
+
+    expect(new Set(places)).toHaveLength(70);
+    expect(Math.min(...heights)).toBe(-321);
   });
 
   it('has the words of each lesson that plays with the shield', () => {
