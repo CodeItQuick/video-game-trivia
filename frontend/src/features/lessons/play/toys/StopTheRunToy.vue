@@ -31,6 +31,8 @@ const run = computed(() => words.value.runs[runIndex.value]);
 const end = computed(() => (phase.value === 'ended' ? endOf(run.value, step.value) : undefined));
 const stepsLate = computed(() => end.value?.stepsLate);
 const isLate = computed(() => (stepsLate.value ?? 0) > 0);
+// The run is compared with the first answer, so that answer stays in sight beside it.
+const isCompared = computed(() => phase.value === 'running' && words.value.unit === 'word');
 const isCaught = computed(() => stepsLate.value === 0);
 const status = computed(() => {
   if (end.value) {
@@ -180,7 +182,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <LessonPanel ref="panel" :lesson="lesson" class="stop-run">
+  <LessonPanel ref="panel" :lesson="lesson" class="stop-run" :class="{ 'stop-run--compared': isCompared }">
     <LessonHead :lesson="lesson" current="play" class="stop-run__head" />
 
     <div class="stop-run__words" :class="{ 'stop-run__words--running': phase === 'running' }">
@@ -488,6 +490,20 @@ onUnmounted(() => {
   /* Clear of the site header above it and of the Stop button under it. */
   .stop-run__loop {
     scroll-margin-block: 140px 96px;
+  }
+
+  /* The first answer moves from under the headline to right under the loop, and the Stop button leaves room for both. */
+  .stop-run--compared .stop-run__loop {
+    scroll-margin-bottom: 172px;
+  }
+
+  .stop-run--compared .stop-run__words {
+    margin-top: 12px;
+  }
+
+  .stop-run--compared .stop-run__job {
+    order: -1;
+    margin-bottom: 20px;
   }
 
   .stop-run__words--running .stop-run__actions {
