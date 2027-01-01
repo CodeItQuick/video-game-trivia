@@ -725,3 +725,13 @@ QUIZ-991-3. Question: four lessons have no claim with a digit in its text (`-69`
 QUIZ-991-4. Question: the server per-area count literal and the built `server/src/domain/dist` output. Choice: leave both. Reason: `role-track.test.js` counts only the AI track, and the person rebuilds the dist after the merge.
 
 QUIZ-1033-1. Question: round 2 of Solution Scoping gave `adding-people-to-a-late-project` four boss questions, and `boss-fight.test.ts` fails a game lesson that keeps `close` when its bank can fill a boss fight. What replaces the close? Choice: a `bossFight` whose `notCovered` is the last sentence of the old close, with `seeLessonId` set to `fixed-price-and-the-overrun-risk`, the next lesson in the reading order. Reason: the sentence was already the lesson's not-covered statement, and the other two close sentences repeated the findings. Expect more such lessons as E71 and E72 grow their banks.
+
+QUIZ-1436-1. Question: the toy said "Only a lookup tells." Claim 19 says that made-up names get registered and installed, so a name on the registry can still be a trap. Choice: "Only a lookup tells you if it exists." Reason: a lookup answers that question and no other, and the third boss question is about the trap.
+
+QUIZ-1437-1. Question: the right reply said that nobody got a made-up date, and the count beside it says that four of ten questions went wrong. Choice: say what happened to the four. Reason: the reply and the two counts have to agree.
+
+QUIZ-1438-1. Question: the verdict "It read your page once" stood over a dial of 10 to 100,000 pages. Choice: "It may have read your docs. That isn't knowing it." Reason: it holds at every stop, and no claim says what a model read about one library.
+
+QUIZ-1439-1. Question: the end of the toy gave the sure voice as the cause. Claim 47 says that certainty adds to it, and claim 48 that a plain opinion is enough. Choice: "It was the opinion." Reason: the player pulls out the whole opinion, so the toy shows no more than that.
+
+QUIZ-1441-1. Question: a player can stop on the step that loses the answer. Which name does the step get? Choice: only "Lost it here". Reason: a step has room for one name, and the count in the middle already says that the stop was late.

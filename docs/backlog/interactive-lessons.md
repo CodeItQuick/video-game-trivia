@@ -1853,6 +1853,8 @@ The steps and the six rules of "How to work a story of this epic" in E109 hold h
 The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1436 · Find the package that nobody published
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The missed line says “if it exists”, because a published package can still be a trap.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 7. The old lesson has the title "Packages that do not exist", which gives the
@@ -1964,6 +1966,8 @@ after this epic.
 ---
 
 ### QUIZ-1437 · Count the answers that nobody could know
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The right reply now says that four of ten still got a made-up answer.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 17.
@@ -2067,6 +2071,8 @@ three headlines of this lesson, and its button from round to round.
 ---
 
 ### QUIZ-1438 · Turn up how often the model read about your library
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The verdict no longer says “once”, which did not fit a dial of 10 to 100,000 pages.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 20.
@@ -2177,6 +2183,8 @@ by 1,000 and 10,000. `temperature-toy.test.ts`: the words of this lesson, and th
 ---
 
 ### QUIZ-1439 · Pull out the line that made it give in
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The end of the toy names the opinion and not the sure voice, because claim 48 says that a plain opinion is enough.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 28. The note drew it with a refund rule. Claim 45 says that eight models gave up
@@ -2293,6 +2301,8 @@ it isn't among the sources here. Its reply gives the plain reason instead.
 ---
 
 ### QUIZ-1440 · Draw where the same model went in June
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The chart stands on the ground in this lesson, in the same component.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 31. The old title, "The same name, a different model", gives the answer away.
@@ -2401,6 +2411,8 @@ starts at 84, a key moves it by 2, and the result says both months in words.
 ---
 
 ### QUIZ-1441 · Stop the model while it's still right
+**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. On a phone the badge of the right answer has the color of its step.
+
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 35.
@@ -2521,7 +2533,9 @@ The tests of the first lesson still say 0, 4 and 7 steps too late. `stop-the-run
 ---
 
 ### QUIZ-1442 · Teach the lesson skill about the boss
-**Type:** Process | **Priority:** P2
+**Type:** Process | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01. `.claude/skills/writing-a-lesson/SKILL.md` has a paragraph on `boss` and its shape, and says how a second lesson uses a toy.
+
 **Depends on:** nothing
 **Discovered by:** filing E111 on 2027-01-01. `.claude/skills/writing-a-lesson/SKILL.md` has `bet`, `play`, `decide` and
 `prove`, and nothing about `boss`. A lesson written from it alone ends in the old fight. It also says that a toy's words live in its
@@ -2582,4 +2596,4 @@ component, and doesn't say how a second lesson uses the same toy.
 | QUIZ-1439 | Pull out the line that made it give in | E111 Six More Lessons You Play | P2 | No |
 | QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | No |
 | QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | No |
+| QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | Yes |
