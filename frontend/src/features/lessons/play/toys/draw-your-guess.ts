@@ -120,6 +120,6 @@ export const DRAWINGS: Record<string, Drawing> = {
     drewFor: guess => `You drew ${guess}%`,
     lineFor: primesLineFor,
     pictureFor: guess => `March 2023: ${PRIMES.march}%. Your bar for June 2023: ${guess}%.`,
-    resultFor: guess => `In March 2023, GPT-4 was right ${PRIMES.march}% of the time. You drew ${guess}% for June 2023. It was right ${PRIMES.june}% of the time.`,
+    resultFor: guess => `In March 2023, GPT-4 was right about prime numbers ${PRIMES.march}% of the time. You drew ${guess}% for June 2023. It was right ${PRIMES.june}% of the time.`,
   },
 };

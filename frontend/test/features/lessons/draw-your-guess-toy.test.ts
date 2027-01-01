@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import DrawYourGuessToy from '../../../src/features/lessons/play/toys/DrawYourGuessToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
-import { textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
 
 enableAutoUnmount(afterEach);
 
@@ -23,12 +23,15 @@ const JUNE_LESSON = {
   ...LESSON,
   id: 'the-same-name-a-different-model',
   title: 'Is it still the same model?',
-  play: { toy: 'draw-your-guess', study: 'Both times its name was GPT-4.', claimId: 'llm_fundamentals-28', note: 'Nothing here is made up.' },
+  play: { toy: 'draw-your-guess', study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.', claimId: 'llm_fundamentals-28', note: 'Nothing here is made up.' },
 } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
+
+// How high each bar is drawn. The CSS reads it from here.
+const heightsOf = (toy: Toy) => toy.findAll<HTMLElement>('.draw__column').map(column => column.element.style.getPropertyValue('--percent'));
 
 const pull = async (toy: Toy, guess: number) => {
   const slider = toy.get('input[type="range"]');
@@ -55,6 +58,28 @@ describe('DrawYourGuessToy', () => {
     expect(textAt(toy, '.draw__value')).toBe('No change');
     expect(slider.element.value).toBe('0');
     expect(textsAt(toy, 'button')).toEqual(['Show me the clock', 'Show me the answer']);
+  });
+
+  it('draws its bars up and down from the middle', async () => {
+    const toy = mountToy();
+    await pull(toy, -10);
+
+    await press(toy, 'Show me the clock');
+
+    expect(classesAt(toy, '.draw__chart')).not.toContain('draw__chart--ground');
+    expect(heightsOf(toy)).toEqual(['24', '20', '19', '10']);
+  });
+
+  // jsdom does not move a slider on a key. The browser moves it by `step`.
+  it('goes from 40% slower to 40% faster, and a key moves it by 5', () => {
+    const toy = mountToy();
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    slider.element.stepDown();
+
+    expect(slider.element.value).toBe('-5');
+    expect(slider.attributes('min')).toBe('-40');
+    expect(slider.attributes('max')).toBe('40');
   });
 
   it.each(['24', '20', '19'])('does not give %s away before the end', figure => {
@@ -174,6 +199,16 @@ describe('DrawYourGuessToy from the ground', () => {
     expect(drawingLabel(toy)).toBe('March 2023: 84%. Your bar for June 2023: 60%.');
   });
 
+  it('draws its bars up from the ground', async () => {
+    const toy = mountToy(JUNE_LESSON);
+    await pull(toy, 60);
+
+    await press(toy, 'Show me June');
+
+    expect(classesAt(toy, '.draw__chart')).toContain('draw__chart--ground');
+    expect(heightsOf(toy)).toEqual(['84', '51', '60']);
+  });
+
   it('does not give 51 away before the end', () => {
     const toy = mountToy(JUNE_LESSON);
 
@@ -195,7 +230,7 @@ describe('DrawYourGuessToy from the ground', () => {
       "You drew 84%. The name hadn't changed, but the answers had.",
       'A provider can change the model and keep its name.',
     ]);
-    expect(textAt(toy, '.draw__study')).toBe('Both times its name was GPT-4.');
+    expect(textAt(toy, '.draw__study')).toBe('GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.');
     expect(textAt(toy, '.draw__note')).toBe('Nothing here is made up.');
     expect(textsAt(toy, 'button')).toEqual(['So how would you notice?']);
   });
@@ -215,7 +250,7 @@ describe('DrawYourGuessToy from the ground', () => {
 
     await press(toy, 'Show me June');
 
-    const expected = 'In March 2023, GPT-4 was right 84% of the time. You drew 60% for June 2023. It was right 51% of the time.';
+    const expected = 'In March 2023, GPT-4 was right about prime numbers 84% of the time. You drew 60% for June 2023. It was right 51% of the time.';
     expect(textAt(toy, '[role="status"]')).toBe(expected);
     expect(drawingLabel(toy)).toBe(expected);
   });
