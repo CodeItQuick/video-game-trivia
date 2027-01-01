@@ -1383,6 +1383,138 @@ Then read each question that has this claim as its key, and each other claim tha
 
 ---
 
+### QUIZ-1479 · Keep both answers of a low chart on a phone
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. At 390 by 664 px, the reveal of `how-sure-a-model-says-it-is` cuts
+"0.6 points" and "5.4 points" at the bottom of the screen, and hides their captions. In `what-makes-someone-good-at-prompting` the "1%" is completely below it.
+The headline moved down for QUIZ-1455, so the chart did too.
+
+**Value alone:** a player on a phone sees the two numbers that the toy is about.
+
+**Work.** Make a chart that stands on the ground lower after the reveal, below 1024 px. The reviewer tried
+`--unit: calc(clamp(150px, 100svh - 494px, 300px) / var(--above))` in the first lesson, and everything fit. Look at the bar that the player drew, because it
+gets shorter at the reveal.
+
+**Acceptance Criteria:**
+- At 390 by 664, 700 and 844 px, the headline, both numbers and both captions are in view after the reveal, in every lesson with a chart on the ground
+- `e2e/phone-toys.spec.ts` checks it for both lessons
+
+---
+
+### QUIZ-1480 · Pin the answer only after the first pull
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. QUIZ-1477 pins the last answer to the bottom of a small screen
+from the start. At 390 by 500, 320 by 568 and 844 by 390 px it hides every part when the toy opens. At 400% zoom there is no room for one part, and with large
+text it covers some of the part that has the focus.
+
+**Value alone:** a player with a short screen sees something to press.
+
+**Work.** Pin the answer once the player has pulled something, and only on a screen that is at least 20rem high. Raise the scroll margin of a part
+to about `8.5rem 9rem`. The reviewer tried each of the three.
+
+**Acceptance Criteria:**
+- At the three sizes above, a part is in view when the toy opens, in all five lessons
+- The criteria of QUIZ-1477 still hold
+- A part with the keyboard focus is fully in view at 320 by 568 px, and at 390 by 664 px with a font of 24 and 32 px
+- `e2e/phone-toys.spec.ts` checks the first one
+
+---
+
+### QUIZ-1481 · Make two target pictures agree with their words
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. `better-signals-of-confidence` says "Ten tries, nine answers."
+beside ten separate dots. In `debating-models` the two right dots stay in the middle, pale, and the story says that they are gone after the argument.
+
+**Value alone:** a player who counts the dots gets the number in the headline.
+
+**Work.** Put the near dot of the first lesson on the first answer, as in `[CENTER, ...SPREAD.slice(2)]`, and correct 352,505 in the story of QUIZ-1469.
+In the second, let the first dots leave when the later ones land, for this lesson only. `lost-across-turns` needs its first dots.
+
+**Acceptance Criteria:**
+- The picture of the first lesson has nine places, and its test fails when the near dot stands beside the first one
+- Ten dots are on the field of the second lesson after the argument, and none of them is in the middle
+
+---
+
+### QUIZ-1482 · Show the line that the player missed on a phone
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. The lens toy says "You missed line 3." and scrolls to the verdict, and
+at 390 by 664 px the line is off the screen. It happens on the second list, and on the first one after "Show me the answer". The fault is older, and it's also in
+`packages-that-do-not-exist` and `starting-from-an-ai-review`. Two more lessons have it since E114.
+
+**Value alone:** a player on a phone sees which line it was without scrolling back.
+
+**Work.** Repeat the line, and what the glass says about it, under the headline on a small screen. The status line says it already, so hide the copy from a
+screen reader. A larger scroll margin can't work, because the line can be 720 px above the headline.
+
+**Acceptance Criteria:**
+- At 390 by 664 px, the missed line and its text in the glass are in view with the verdict, on both lists of every lesson with this toy
+- At 1280 px nothing changes
+
+---
+
+### QUIZ-1483 · Fix four small mismatches in two toys
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. None of them stops a player.
+
+**Value alone:** what a lesson shows, says and reads aloud is the same thing.
+
+**Work.** Four small ones:
+- `likely-text-over-right-text`: the label of the loop says "were the same" and "changed". It should say "were right" and "was wrong"
+- The same lesson: paint only the words that differ from the message as wrong. In the first run those are 4 and 9
+- `pushback-across-turns`: the loop says "steps" and the verdict says "message". The story asks for both, so ask the user which one stays
+- `what-the-reader-believes`: "No reasons" and "Five pages" break over two lines in the table. 18 px of space beside a column, and not 32, fixes it
+
+**Acceptance Criteria:**
+- Each of the four is gone, and a test holds the first three
+- The older lessons with these toys look and read as before
+
+---
+
+### QUIZ-1484 · Hold the words of the last 18 lessons in tests
+**Type:** Test | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. Its agents broke copies of the code, and more than 60 breaks
+went unseen. The words and numbers are right today.
+
+**Value alone:** someone who changes a word of one lesson finds out from a test that a player would read something wrong.
+
+**Work.** Add literals to the tables that the tests have already, and change nothing else. Do QUIZ-1458 with it, because it's the same work in the same files:
+- Every toy: the line under the headline, the question, the buttons, and the lines after each move
+- `draw-your-guess`: the heights of the bars and the step of the slider
+- `find-the-target`: the text of the drawing at the end, the reason and the hint
+- `move-the-lens`: the second list of both lessons
+- `shield`: no two outside dots touch
+- `stop-the-run`: a word that comes twice gives no warning about its key
+- `temperature`: the stop that it starts on, its spoken name, and the sentence on lines of its own
+- The bosses: each bar is on the canvas and none overlaps. The comment above `probabilities-or-words` says that each bar is taller than the last, and it isn't
+
+**Acceptance Criteria:**
+- Each check fails when the code is broken in the way it describes, and passes again after
+- Nothing outside `frontend/test/` changes, apart from that comment
+
+---
+
+### QUIZ-1485 · Keep the desktop layout of the shelf with a large font
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. At 1280 by 800 px with a default font of 24 px, the phone question and
+the status line of `PullAPageToy.vue` show up in the desktop layout and push the parts below the screen. `lg:` counts in rem and the toy counts in px. It is older than E114.
+
+**Value alone:** a player who reads with a large font sees the shelf.
+
+**Work.** Hide both elements in the toy's own query at 1024 px, in place of `lg:hidden` and `lg:sr-only`. Look for the same mix in the other toys.
+
+**Acceptance Criteria:**
+- With a default font of 16, 20 and 24 px at 1280 by 800 px, the question and the status line don't show, and the parts are on the first screen
+
+---
+
 ### QUIZ-1426 · Let the mutation run start in the frontend
 **Type:** Bug | **Priority:** P3
 **Depends on:** nothing
@@ -4003,8 +4135,8 @@ with three questions.
 - Twelve of the beliefs come from [`2026-12-31-next-played-lessons.md`](../notes/2026-12-31-next-played-lessons.md). The note found no good belief for the other six
   lessons, so those are new or narrower: QUIZ-1459, QUIZ-1464, QUIZ-1468, QUIZ-1469, QUIZ-1474 and QUIZ-1476. **Look at these six first.** A story whose belief
   doesn't convince the user is skipped, and its lesson stays as it is.
-- The user chose to build all 18 before playing any. They are built, and two fresh readers checked every sentence beside its row. None is marked done, because
-  the user hasn't played them yet. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
+- The user chose to build all 18 before playing any. They are built, and two fresh readers checked every sentence beside its row. The user
+  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
 
 | The belief | Story | Toy | Lesson |
 |---|---|---|---|
@@ -4058,7 +4190,7 @@ The epic closes after its stories are done or skipped, and after an `adversarial
 
 ### QUIZ-1459 · Find the word that it can't count
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 21 of the note, which is partly right: tokens do matter for sums and for work on single letters. The belief here is only the wrong half, that they are the whole story. It needs no new toy.
 
@@ -4158,11 +4290,13 @@ prove: ['llm_fundamentals-14'],
 - Nothing says that tokens have no effect
 - The lessons about packages, prompts, scripts and the AI review play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1460 · Stop it when it writes what it expects
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 22 of the note. The note has it with draw-your-guess, which shows a number and no reason. Here the player sees the reason.
 
@@ -4265,11 +4399,13 @@ What the message really says stands beside the loop the whole time, where the fi
 - Nothing says that familiar text always comes out right. It was 51%
 - "The same question, twice", "How long to let it think" and the run with last year's config play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1461 · Draw how often it knew it the other way round
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 19 of the note. The old title gives the answer away.
 
@@ -4374,11 +4510,13 @@ prove: ['llm_fundamentals-97', 'llm_fundamentals-99', 'llm_fundamentals-98'],
 - Nothing says that the model can never do it. It did it 33% of the time
 - The other lessons that draw a bar play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1462 · Paste more until it copies
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 23 of the note, narrowed as it says there: this is about word for word copies, and not about what a high score means. The note has it with the temperature toy, which this group uses already.
 
@@ -4473,11 +4611,13 @@ that the model went on with word for word. The rounds get worse, so `neverHolds`
 - The screen says that the counts are made up
 - The four older lessons with the shield play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1463 · Tell it the version and get the old call
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 8 of the note.
 
@@ -4572,11 +4712,13 @@ old version:
 - The lesson never says that docs fix everything
 - The four older lessons with the shield play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1464 · Draw how many files had a mistake
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the note, which gives this lesson no belief of its own because 7 and 8 share it. This one is new, from claim 82. It is about how small mistakes add up.
 
@@ -4679,11 +4821,13 @@ prove: ['llm_fundamentals-82'],
 - At the start the handle of the bar is in sight at 390 by 664, as in "It passed the first time"
 - The other lessons that draw a bar play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1465 · Look up the paper that looks real
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 9 of the note. The old title gives the answer away.
 
@@ -4794,11 +4938,13 @@ prove: ['llm_fundamentals-124', 'llm_fundamentals-121'],
 - On the day that you build it, search for both made-up titles. If a real paper has one of them, take another title
 - The list fits at 390 px with no line cut off
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1466 · Give it more reasons and no more right answers
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 18 of the note, turned around. "I'd notice a mistake" can be true for a player who finds the mistake in a toy. "It must be right" can't.
 
@@ -4903,11 +5049,13 @@ and only the last column moves.
 - The setting `A paragraph` fits on a phone, and the slider doesn't move when the words get longer
 - The three older lessons with the dial play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1467 · Draw how much surer it is when it's right
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 13 of the note.
 
@@ -5013,11 +5161,13 @@ there at the start:
 - The word "points" stands wherever a number does, so nobody reads 5.4%
 - The other lessons that draw a bar play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1468 · Pull out the points for a sure tone
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the note, which has only partly right beliefs for this lesson (14, 15 and 16). This one is new, from claim 52, and takes the part of belief 14 that is wrong: that a surer tone shows a better model.
 
@@ -5125,11 +5275,13 @@ prove: ['llm_fundamentals-52'],
 - The points are called made up on the screen
 - The three older lessons with this toy play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1469 · Ask it nine more times
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the note, which has only partly right beliefs for this lesson (14, 15 and 16). This is belief 12 in fewer words, with claim 54, which says what to do in its place.
 
@@ -5235,11 +5387,13 @@ model's first answer, and nobody says that it's right:
 - The lesson says that answers can agree and all be wrong
 - "When a grader repeats itself" and "One message or six?" play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1470 · Let it check itself, then let the tests
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 25 of the note.
 
@@ -5334,11 +5488,13 @@ with a bug:
 - Nothing says that a self-check never helps on any task. The row names a few that suit it
 - The four older lessons with the shield play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1471 · Train it until everybody likes it
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 29 of the note.
 
@@ -5444,11 +5600,13 @@ and only the last column moves.
 - The study says what happened in two tests, and not that approval always goes up with no gain. Approval and right answers can rise together
 - The older lessons with the dial play as before, and "A page of reasons", if it is built, too
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1472 · Stop it when it says sorry
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 27 of the note.
 
@@ -5559,11 +5717,13 @@ prove: ['llm_fundamentals-43', 'llm_fundamentals-44'],
 - "Will it stand its ground?" has the same subject and another point: there, an opinion in the prompt. Play both
 - The other lessons with this toy play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1473 · Let ten copies talk until they agree
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 30 of the note, narrowed as it says there: this is about copies of one model. The dots that move, which the note asks for, came with "One message or six?".
 
@@ -5670,11 +5830,13 @@ right answer, and the player sees it the whole time:
 - Nothing says that a debate is worse than one answer. Much of its gain comes from the vote
 - "When a grader repeats itself" and "One message or six?" play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1474 · Score zero and come close
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the note, which has belief 34 for this lesson and calls it partly right: some jumps are real. This one is narrower. It is about what a score of zero tells you when only a perfect result counts.
 
@@ -5780,11 +5942,13 @@ the bullseye, with a radius of 120 around `CENTER`, and only a dot inside it sco
 - A job that starts at 0 of 10 draws its first bar as it should, and the change in the recap reads well
 - "When a grader repeats itself" and "One message or six?" play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1475 · Swap in the big model and lose "I don't know"
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** belief 32 of the note. The old title gives the answer away.
 
@@ -5879,11 +6043,13 @@ others got a right one, or an "I don't know". The rounds get worse, so `neverHol
 - "When it doesn't know" is about a question with no answer, and this one is about the size of a model. Play both
 - The four older lessons with the shield play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1476 · Pull out the line that it thought about
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the note, which has belief 36 for this lesson and calls it partly right: more thinking does help on some hard problems. This one is new, from claim 113, and is about what you paste in.
 
@@ -5989,6 +6155,8 @@ prove: ['llm_fundamentals-113'],
 - Nothing says that every model family gets distracted in the same way
 - The three older lessons with this toy play as before
 
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
 ---
 
 ## Summary Table
@@ -6047,23 +6215,30 @@ prove: ['llm_fundamentals-113'],
 | QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1454 | Find the line that it almost wrote another way | E113 Four Sampling Lessons You Play | P2 | Yes |
-| QUIZ-1459 | Find the word that it can't count | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1460 | Stop it when it writes what it expects | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1461 | Draw how often it knew it the other way round | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1462 | Paste more until it copies | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1463 | Tell it the version and get the old call | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1464 | Draw how many files had a mistake | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1465 | Look up the paper that looks real | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1466 | Give it more reasons and no more right answers | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1467 | Draw how much surer it is when it's right | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1468 | Pull out the points for a sure tone | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1469 | Ask it nine more times | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1470 | Let it check itself, then let the tests | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1471 | Train it until everybody likes it | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1472 | Stop it when it says sorry | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1473 | Let ten copies talk until they agree | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1474 | Score zero and come close | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1475 | Swap in the big model and lose "I don't know" | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1476 | Pull out the line that it thought about | E114 The Rest Of How LLMs Work You Play | P2 | No |
+| QUIZ-1459 | Find the word that it can't count | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1460 | Stop it when it writes what it expects | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1461 | Draw how often it knew it the other way round | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1462 | Paste more until it copies | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1463 | Tell it the version and get the old call | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1464 | Draw how many files had a mistake | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1465 | Look up the paper that looks real | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1466 | Give it more reasons and no more right answers | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1467 | Draw how much surer it is when it's right | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1468 | Pull out the points for a sure tone | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1469 | Ask it nine more times | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1470 | Let it check itself, then let the tests | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1471 | Train it until everybody likes it | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1472 | Stop it when it says sorry | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1473 | Let ten copies talk until they agree | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1474 | Score zero and come close | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1475 | Swap in the big model and lose "I don't know" | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1476 | Pull out the line that it thought about | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
 | QUIZ-1477 | Show what a pull did on a phone | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1478 | Correct the base of one change in seven | E109 Lessons You Play | P2 | No |
+| QUIZ-1479 | Keep both answers of a low chart on a phone | E109 Lessons You Play | P2 | No |
+| QUIZ-1480 | Pin the answer only after the first pull | E109 Lessons You Play | P2 | No |
+| QUIZ-1481 | Make two target pictures agree with their words | E109 Lessons You Play | P2 | No |
+| QUIZ-1482 | Show the line that the player missed on a phone | E109 Lessons You Play | P2 | No |
+| QUIZ-1483 | Fix four small mismatches in two toys | E109 Lessons You Play | P3 | No |
+| QUIZ-1484 | Hold the words of the last 18 lessons in tests | E109 Lessons You Play | P3 | No |
+| QUIZ-1485 | Keep the desktop layout of the shelf with a large font | E109 Lessons You Play | P3 | No |

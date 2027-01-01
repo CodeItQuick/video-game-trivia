@@ -758,6 +758,8 @@ QUIZ-1464-1. Question: the verdict explained the 84% with "each call is one more
 
 QUIZ-1465-1. Question: the study named ChatGPT for all its references. Choice: "AI chatbots". Reason: one of the three sources of claim 124 names no model.
 
+QUIZ-1465-2. Question: could the two made-up papers be real? Choice: keep both titles. Reason: a web search on 2027-01-01 for "Naps on night shifts" (Varga 2014) and "Bees on roof gardens" (Haas 2015) found no paper with that title and author.
+
 QUIZ-1468-1. Question: the toy marks each answer right or wrong, and here the bot can't know the day. Choice: "Honest" and "Bluffing". Reason: "I think it's Tuesday" isn't right either, and the lesson is about the tone.
 
 QUIZ-1469-1. Question: "Show me the answer" puts the circle in place, and the verdict then told the player what they had believed. Choice: the line for that place says only what happened, here and in QUIZ-1473 and QUIZ-1474. Reason: a player who skips made no guess.
