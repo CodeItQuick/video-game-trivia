@@ -42,6 +42,18 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 344, width: 36, height: 262, tone: 'light' },
     ],
   },
+  // One side is tall and the other nearly empty, like a famous topic and a rare one.
+  'how-often-a-fact-was-seen': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 476, width: 54, height: 22, tone: 'light' },
+      { x: 414, width: 54, height: 34, tone: 'mid' },
+      { x: 352, width: 54, height: 52, tone: 'light' },
+      { x: 30, width: 54, height: 190, tone: 'mid' },
+      { x: 92, width: 54, height: 250, tone: 'light' },
+      { x: 154, width: 54, height: 310, tone: 'mid' },
+    ],
+  },
   // One giant, and stumps around it.
   'one-run-is-one-draw': {
     face: { x: 200, width: 160, height: 424 },
