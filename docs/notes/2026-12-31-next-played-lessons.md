@@ -63,6 +63,9 @@ into putting the branches together and looking at every screen, which one sessio
 
 ## Your choice
 
+On 2027-01-01 you chose the recommendation: the six lessons 7, 17, 20, 28, 31 and 35 of How LLMs Work. E111 in
+`docs/backlog/interactive-lessons.md` holds their stories. What comes after them waits until you have played them.
+
 ## The beliefs of How LLMs Work
 
 The number is the place of the objective in `docs/learning-objectives/llm_fundamentals.json`. The numbers for

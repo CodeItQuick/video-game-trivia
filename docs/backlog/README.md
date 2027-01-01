@@ -43,7 +43,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
 | [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | [visual-design.md](visual-design.md) | How the whole app looks: the track page, the quiz and the lessons | E108 |
-| [interactive-lessons.md](interactive-lessons.md) | Lessons that a player plays: a bet, a toy, a decision and three questions, and the boss fight at the end | E109, E110 |
+| [interactive-lessons.md](interactive-lessons.md) | Lessons that a player plays: a bet, a toy, a decision and three questions, and the boss fight at the end | E109, E110, E111 |
 
 ---
 
@@ -59,7 +59,7 @@ by hand when an epic is filed. E84 only moves the lessons, and E109 changes what
 | Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | Automated maintenance | E104 |
 | Catalogue design | E108 |
-| Lessons you play | E109, E110 |
+| Lessons you play | E109, E110, E111 |
 
 ---
 
@@ -177,6 +177,7 @@ by hand when an epic is filed. E84 only moves the lessons, and E109 changes what
 | E108 | The Catalogue Design | Give each subject its own cover, put the subjects on named shelves, and open the track page on the next one. | [visual-design.md](visual-design.md) |
 | E109 | Lessons You Play | Take one wrong belief for each lesson, let the player bet on it, break it with a toy and use it on a job. | [interactive-lessons.md](interactive-lessons.md) |
 | E110 | A Boss Worth Fighting | Make the wrong belief the boss of the last game, with a face, a voice and hits that say how sure the player is, in the first five lessons of How LLMs Work. | [interactive-lessons.md](interactive-lessons.md) |
+| E111 | Six More Lessons You Play | Turn six old lessons of How LLMs Work into ones that a player plays, and use six toys a second time. | [interactive-lessons.md](interactive-lessons.md) |
 
 ---
 
