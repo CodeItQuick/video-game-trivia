@@ -991,7 +991,7 @@ export const packagesThatDoNotExist: PlayedLesson = {
             },
             {
                 text: 'Ask a second model whether the packages are real.',
-                reply: 'It said yes to all of them, and four more installs failed. It knew the same made-up names.',
+                reply: 'It said yes to all of them, and four more installs failed. It makes up some of the same names.',
             },
             {
                 text: 'Move to this year\'s model. It won\'t make up names.',
@@ -1275,7 +1275,7 @@ export const sayingIDoNotKnow: PlayedLesson = {
             },
             {
                 text: 'Measure how unsure it is, and hold back the shaky answers.',
-                reply: '6 of 10 went to a person, and nobody got a made-up date. The other four didn\'t look unsure, so I still have work to do.',
+                reply: '6 of 10 went to a person. The other four still got a made-up answer, because the bot didn\'t look unsure.',
                 right: true,
             },
             {
@@ -2225,7 +2225,7 @@ export const whatMakesAModelGiveWay: PlayedLesson = {
             },
             {
                 text: 'Have it ignore sellers who say that they\'re experts.',
-                reply: 'Hardly anybody said that. They only sounded sure, and it still agreed 6 times out of 10.',
+                reply: 'Hardly anybody said that. They only gave their opinion, and it still agreed 6 times out of 10.',
             },
         ],
         walkedIn: 'It\'ll stand its ground.',

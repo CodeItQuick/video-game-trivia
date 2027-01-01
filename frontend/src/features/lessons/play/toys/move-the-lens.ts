@@ -93,7 +93,7 @@ export const FLAGGED_PACKAGES: LensFile = {
   clean: 'It\'s on PyPI.',
   isFlagEmpty: true,
   found: 'It sounds as real as the others, and you looked it up anyway.',
-  missed: 'It sounds as real as the others. Only a lookup tells.',
+  missed: 'It sounds as real as the others. Only a lookup tells you if it exists.',
   missedOnFlags: 'The odd names were real. The made-up one sounded fine.',
   endButton: 'Install them',
   lines: [
@@ -120,7 +120,7 @@ export const PLAIN_PACKAGES: LensFile = {
   lead: 'No flags this time. You have time to look up five.',
   clean: 'It\'s on PyPI.',
   found: 'It sounds as real as the others, and you looked it up anyway.',
-  missed: 'It sounds as real as the others. Only a lookup tells.',
+  missed: 'It sounds as real as the others. Only a lookup tells you if it exists.',
   endButton: 'Install them',
   lines: [
     { text: 'numpy' },

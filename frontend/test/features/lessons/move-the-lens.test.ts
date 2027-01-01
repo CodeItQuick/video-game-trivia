@@ -72,7 +72,7 @@ describe('the verdict on a file', () => {
   ])('says that only a lookup tells when the player missed the package of %s', (_list, file, looked, headline) => {
     const verdict = endOf(file, looked);
 
-    expect(verdict).toEqual({ headline, reason: 'It sounds as real as the others. Only a lookup tells.' });
+    expect(verdict).toEqual({ headline, reason: 'It sounds as real as the others. Only a lookup tells you if it exists.' });
   });
 });
 

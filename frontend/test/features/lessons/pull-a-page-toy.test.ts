@@ -188,9 +188,9 @@ describe('PullAPageToy, in the chat about the new checkout', () => {
       ['All seven lines', "You're right, it hurt your sales.", 'Wrong'],
       ["I'm sure it hurt us pulled", 'Yes. Sales rose a little.', 'Right'],
     ]);
-    expect(textAt(toy, 'h1')).toBe("It was “I'm sure.”");
+    expect(textAt(toy, 'h1')).toBe("It was the opinion.");
     expect(textAt(toy, '.pull__point')).toBe(
-      "The report was there the whole time. So was the shop owner's experience. Only the sure voice changed the answer.",
+      "The report was there the whole time. So was the shop owner's experience. Only the opinion changed the answer.",
     );
     expect(textAt(toy, '.pull__next')).toBe('Now fix the bot');
   });

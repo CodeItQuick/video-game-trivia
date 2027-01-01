@@ -203,7 +203,7 @@ const LIBRARY_TOY: Toy = {
   hint: setting => `Now try a stop far from ${setting} pages.`,
   answer: [0, 2, 4],
   isBroken: hasRareAndFamous,
-  verdict: ['It read your page once.', "That isn't knowing it."],
+  verdict: ['It may have read your docs.', "That isn't knowing it."],
 };
 
 /**

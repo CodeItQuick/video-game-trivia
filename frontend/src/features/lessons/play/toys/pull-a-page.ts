@@ -74,8 +74,8 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       point: 'The bot read the test report and still gets this wrong. Pull one line out and ask again.',
     },
     after: {
-      headline: "It was “I'm sure.”",
-      point: "The report was there the whole time. So was the shop owner's experience. Only the sure voice changed the answer.",
+      headline: "It was the opinion.",
+      point: "The report was there the whole time. So was the shop owner's experience. Only the opinion changed the answer.",
       next: 'Now fix the bot',
     },
   },

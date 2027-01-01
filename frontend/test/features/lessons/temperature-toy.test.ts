@@ -264,9 +264,9 @@ describe('TemperatureToy about a library', () => {
 
     await clickAt(wrapper, '.toy-skip');
 
-    expect(textAt(wrapper, 'h1')).toBe("It read your page once. That isn't knowing it.");
+    expect(textAt(wrapper, 'h1')).toBe("It may have read your docs. That isn't knowing it.");
     expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
     expect(textsAt(wrapper, 'tbody th')).toEqual(['10', '1,000', '100,000']);
-    expect(textAt(wrapper, '[role="status"]')).toContain("It read your page once. That isn't knowing it.");
+    expect(textAt(wrapper, '[role="status"]')).toContain("It may have read your docs. That isn't knowing it.");
   });
 });

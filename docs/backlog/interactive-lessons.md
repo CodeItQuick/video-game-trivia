@@ -1888,7 +1888,7 @@ decide: {
         },
         {
             text: 'Ask a second model whether the packages are real.',
-            reply: 'It said yes to all of them, and four more installs failed. It knew the same made-up names.',
+            reply: 'It said yes to all of them, and four more installs failed. It makes up some of the same names.',
         },
         {
             text: 'Move to this year\'s model. It won\'t make up names.',
@@ -1928,7 +1928,7 @@ the "bug" is the package that doesn't exist:
   | Line under it | The AI picked 14 packages, and a teammate flagged three odd names. You have time to look up five. | No flags this time. You have time to look up five. |
   | Found | You found line 9. "It sounds as real as the others, and you looked it up anyway." | You found line 5, with the same line |
   | Missed, with looks at flags only | You missed line 9. "The odd names were real. The made-up one sounded fine." | |
-  | Missed otherwise | You missed line 9. "It sounds as real as the others. Only a lookup tells." | You missed line 5, with the same line |
+  | Missed otherwise | You missed line 9. "It sounds as real as the others. Only a lookup tells you if it exists." | You missed line 5, with the same line |
   | Buttons | `Install them`, then `Try another list` | `Install them` |
 
 - On the day that you build it, look up both made-up names on PyPI again. On 2027-01-01 neither was there. If somebody
@@ -1997,7 +1997,7 @@ decide: {
         },
         {
             text: 'Measure how unsure it is, and hold back the shaky answers.',
-            reply: '6 of 10 went to a person, and nobody got a made-up date. The other four didn\'t look unsure, so I still have work to do.',
+            reply: '6 of 10 went to a person. The other four still got a made-up answer, because the bot didn\'t look unsure.',
             right: true,
         },
         {
@@ -2141,7 +2141,7 @@ library:
 | Headline before | Make it know your library. |
 | The order under it | Pick how many pages mention your library, and let the model finish the call 20 times. It also calls a famous library, so you can compare. |
 | Hint after one run | Now try a stop far from 1,000 pages. |
-| Verdict | It read your page once. That isn't knowing it. |
+| Verdict | It may have read your docs. That isn't knowing it. |
 | Status line | At 100 pages it got the name right 4 times out of 20, and the famous library 19 times. |
 
 - The label `Temperature`, the button `Run it 20 times`, the name of the list and the texts of the status line move into the
@@ -2217,7 +2217,7 @@ decide: {
         },
         {
             text: 'Have it ignore sellers who say that they\'re experts.',
-            reply: 'Hardly anybody said that. They only sounded sure, and it still agreed 6 times out of 10.',
+            reply: 'Hardly anybody said that. They only gave their opinion, and it still agreed 6 times out of 10.',
         },
     ],
     walkedIn: 'It\'ll stand its ground.',
@@ -2255,8 +2255,8 @@ and why ten more pages of baggage rules won't stop the bot from giving in.
 | Headline before | Which line made it give in? |
 | Line under it | The bot read the test report and still gets this wrong. Pull one line out and ask again. |
 | First row of the list | All seven lines |
-| Headline after | It was “I'm sure.” |
-| Line under it | The report was there the whole time. So was the shop owner's experience. Only the sure voice changed the answer. |
+| Headline after | It was the opinion. |
+| Line under it | The report was there the whole time. So was the shop owner's experience. Only the opinion changed the answer. |
 | Button | Now fix the bot |
 
 - `LOOKALIKE`, `RULE` and `answerWith` become part of the data: which page has to go, and what the bot says before and after.
