@@ -175,7 +175,7 @@ export type Toy = {
   otherResult: (temperature: number) => number;
   longest?: number;
   resultText: (setting: string, topCount: number, otherResult: number) => string;
-  hint: (setting: string) => string;
+  hint: (setting: string, runs: Run[]) => string;
   // The positions that "Show me the answer" runs, from left to right.
   answer: number[];
   isBroken: (runs: Run[]) => boolean;
@@ -268,7 +268,7 @@ const ROLE_TOY: Toy = {
     const role = setting === 'No role' ? 'With no role' : `With the role “${setting}”`;
     return `${role} it got the year right ${timesText(right)} out of ${DRAWS}, in answers of about ${answerWords} words.`;
   },
-  hint: () => 'Now try a role far from this one.',
+  hint: (_role, runs) => (runs.some(run => run.temperature === 0) ? 'Now try a role far from this one.' : 'Now try it with no role.'),
   answer: [0, 2, 4],
   isBroken: hasPlainAndTopRole,
   verdict: ['It says more.', "It doesn't know more."],

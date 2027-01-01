@@ -337,6 +337,23 @@ describe('TemperatureToy about a role', () => {
     expect(wrapper.get('td:last-child .toy-meter__fill').attributes('style')).toBe('width: 100%;');
   });
 
+  it('asks for a run with no role while there is none', async () => {
+    const wrapper = mountToy(ROLE_LESSON);
+
+    await runAt(wrapper, 1);
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try it with no role.');
+  });
+
+  it('asks for a role far away after a run with no role', async () => {
+    const wrapper = mountToy(ROLE_LESSON);
+
+    await runAt(wrapper, 0);
+
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try a role far from this one.');
+  });
+
   it('keeps its answer off the screen and out of the status until a run with no role and one with a top role', async () => {
     const wrapper = mountToy(ROLE_LESSON);
     await runAt(wrapper, 1);
@@ -347,7 +364,7 @@ describe('TemperatureToy about a role', () => {
     await runAt(wrapper, 0);
 
     expect(statusBefore).toBe("With the role “World's best expert” it got the year right 20 times out of 20, in answers of about 220 words.");
-    expect(textBefore).toContain('Now try a role far from this one.');
+    expect(textBefore).toContain('Now try it with no role.');
     expect(textBefore).not.toContain('False.');
     expect(textBefore).not.toContain('It says more.');
     expect(textBefore).not.toContain("It doesn't know more.");

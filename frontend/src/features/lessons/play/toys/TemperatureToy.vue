@@ -159,7 +159,7 @@ const showAnswer = () => {
           </tr>
         </tbody>
       </table>
-      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">{{ toy.hint(toy.settingOf(lastRun.temperature)) }}</p>
+      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">{{ toy.hint(toy.settingOf(lastRun.temperature), runs) }}</p>
       <template v-if="broken">
         <div ref="outcome" class="toy-verdict">
           <p class="toy-verdict__word stamp-in">False.</p>
