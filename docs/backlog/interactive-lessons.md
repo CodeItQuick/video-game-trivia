@@ -3135,7 +3135,7 @@ play: {
     note: 'The dots are made up. The study is real.',
 },
 decide: {
-    who: 'Leo',
+    who: 'Hana',
     ask: 'The AI plans the menu for our canteen. We send it our wishes all week, one by one, and 6 of 10 menus ignore one. What do we change?',
     job: {
         title: 'Ten canteen menus',
@@ -3335,6 +3335,508 @@ screen or read out before the reveal.
 
 ---
 
+## E113 — Four Sampling Lessons You Play
+
+Filed on 2027-01-01. The user asked to turn the other four lessons of Sampling & Reproducibility, the first group of How LLMs
+Work, into the new format. Its first lesson, "What temperature changes", already has it.
+
+**What it delivers.** The first group that a new player meets is played from start to end. Each of the four gets a bet, a toy, a
+call for a teammate and a boss with three questions. The five lessons of the group use five different toys.
+
+**The measure.** The user plays the group in order, and says which of the four ship. No model scores a lesson.
+
+**Decisions (2027-01-01):**
+- The decisions of E111 hold here: a story builds the toy's words, the lesson and the boss together, the words of a toy stay in the toy's own
+  `.ts` file, and an old lesson keeps its `id` and its `claimIds`.
+- The four already have a boss, from E110, with five questions and ten bars. A played lesson has three questions, so each boss gets six
+  bars and three excuses. Its look stays the same.
+- The beliefs are 1 and 2 of [`2026-12-31-next-played-lessons.md`](../notes/2026-12-31-next-played-lessons.md), and two new ones. Belief 4, "Nine of ten
+  runs agree, so it must be true", would play just like "When a grader repeats itself". Belief 6, one temperature for a whole file, is partly right.
+- No new toy.
+
+| The belief | Story | Toy | Lesson |
+|---|---|---|---|
+| It's at zero, so it'll say the same thing every time. | QUIZ-1451 | stop-the-run | `temperature-zero-still-varies` |
+| It passed on the first try, so it can do this. | QUIZ-1452 | draw-your-guess | `one-run-is-one-draw` |
+| One try isn't enough? Give it a hundred. That's all it takes. | QUIZ-1453 | shield | `many-attempts-and-a-way-to-pick` |
+| It wrote that straight out, so it was sure. | QUIZ-1454 | move-the-lens | `choosing-each-token` |
+
+**What goes out of sight.** The old pages also cover the serving software that moves a score (claim 59), and how a word is picked from a list
+(claims 115, 118 and 119). The claims stay in `claimIds` and the questions stay in the bank. Belief 5 of the note, "Same model, same settings, so we'll
+get the same score", is free for a later lesson.
+
+**What it does to QUIZ-1433.** That story asks the user to play five fights of five questions each. After this epic, all five have three. Nobody has to play the
+old ones first, but the long fights are gone after this. Their code stays, because a lesson that is read can still get a boss.
+
+### How to work a story of this epic
+
+The steps and the six rules of "How to work a story of this epic" in E109 hold here, and so do steps 2 to 5 of the same part in E111. These
+things are different:
+
+1. The stories don't depend on each other or on E112, and can be built side by side, each in its own worktree and branch. They all change
+   `llm-fundamentals.ts`, `bosses.ts` and one line of counts in `domain/tests/lessons.test.ts`, where the second to the fifth number go from 5 to 3. Expect small
+   conflicts there, and keep both sides.
+2. E112 adds to three of the same toy files. Don't work on two stories with the same toy at once: 1452 and 1450, 1453 and 1446, 1454 and 1445.
+3. When stories are built side by side, don't commit `server/src/domain/dist/` or `server/public/` on their branches. Build once after the merge.
+   The same goes for looking at the screens, because the app needs port 3000.
+4. Replace the boss of the old lesson in `bosses.ts`, and don't add a second one.
+5. Each story has a test that its answer isn't on the screen, and isn't read out, before the end.
+6. The three questions that a story names are the ones that the app asked on 2027-01-01. Check that they are still the ones you get.
+7. A fresh agent reads each sentence beside its row in `docs/research/practice/llm_fundamentals.md`. Then the user plays the lesson. Only the
+   user decides that it ships.
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1451 · Stop it when a word changes
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** nothing
+**Discovered by:** the user, who asked for the rest of this group. The belief is number 1 of the note. The old title, "Temperature zero still varies", gives the
+answer away.
+
+**Value alone:** a player watches the same question get a different answer at temperature 0, and sees that one changed word changes the rest.
+
+**Work, the lesson** `temperature-zero-still-varies`:
+
+```ts
+title: 'The same question, twice',
+bet: { saidIn: 'Said about temperature 0', belief: 'It\'s at zero, so it\'ll say the same thing every time.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'Three studies from 2023 to 2026 sent models the same request again and again at temperature 0. The answers varied less, but they still varied.',
+    claimId: 'llm_fundamentals-08',
+    note: 'The answers here are made up. The studies are real.',
+},
+decide: {
+    who: 'Greta',
+    ask: 'When a customer complains about our bot, I ask it the same thing again at zero to see what they got. 4 of 10 times, it doesn\'t match. What do I do?',
+    job: {
+        title: 'Ten complaints',
+        unit: 'had the exact answer',
+        before: { label: 'Asked again at zero', good: 6 },
+        after: { label: 'Saved when it was sent', good: 9 },
+    },
+    options: [
+        {
+            text: 'Save each answer when the bot sends it.',
+            reply: 'Now I open the answer that the customer got. 9 of 10 were there, and the tenth was from before we saved them.',
+            right: true,
+        },
+        {
+            text: 'Give it a fixed seed, so that it repeats itself.',
+            reply: 'It repeats itself a little more often. 3 of 10 still don\'t match.',
+        },
+        {
+            text: 'Ask three times, and take the answer that comes up most.',
+            reply: 'All three often agree with each other. 4 of 10 still don\'t match what the customer got.',
+        },
+    ],
+    walkedIn: 'Zero means the same answer every time.',
+    leaving: 'Zero makes it steadier, not identical. Save any answer that you\'ll need again.',
+},
+boss: {
+    belief: 'Zero means the same answer every time.',
+    leaving: 'Zero makes it steadier, not identical. Save any answer that you\'ll need again.',
+    excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.'],
+},
+prove: ['llm_fundamentals-62', 'llm_fundamentals-08'],
+```
+
+**The questions:** which word is likeliest to change between two runs, why a test that compares word for word fails after a week, and why two essays
+stay different after word 41.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id already. Here a run is the second answer to a question, and each step is one word of it. The first
+answer stands beside the loop the whole time, where the job stands in the other lessons. Each answer has 12 words:
+
+| | First answer, in full view | Second answer, one word at a time | Changes at |
+|---|---|---|---|
+| Run 1 | Your parcel left Lyon this morning and should reach you on Friday | Your parcel left Lyon this morning and *will arrive by Friday evening* | 8 |
+| Run 2 | The museum opens at ten and closes at six on most days | The museum opens at ten and *stays open until six every day* | 7 |
+
+- From the changed word on, no word is the same as the one in the same place in the first answer. A test checks that
+- The good stop is the changed word itself, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 8 in run 1 and 7 in run 2. The name beside it is `New word`
+
+| Where | Words |
+|---|---|
+| Headline before | Ask it again. |
+| Line under it | Same question, still at temperature 0. Stop it if a word changes. |
+| Before the first answer | Its first answer |
+| Stopped too soon | Too soon. Every word was still the same. |
+| Caught, run 1 | Caught it. It said “will”, and the first time it said “should”. |
+| Caught, run 2 | Caught it. It said “stays”, and the first time it said “closes”. |
+| Late, run 1 | It changed. Word 8 was different, and so was every word after it. |
+| Late, run 2 | It changed. Word 7 was different, and now it's open every day. |
+| Buttons | `Ask it again` in place of `Start the run`, `Ask something else` in place of `Run it again` |
+| Big number | `1 word late`, `4 words late` |
+
+- So three things move into the words of a lesson: the two buttons, and what a step is called. `lateUnit`, `loopLabel` and the status line say `word` here, and `step` in the
+  other two lessons. `loopLabel` also says `went wrong` today. Here it says `Word 8 changed: New word.`
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 words, the words match up to the change and never after it, and a stop at 7, 8 and 9 in run 1. `stop-the-run-toy.test.ts`: the
+words of this lesson, and no `New word` on the screen or in the label while the run goes on. The other two lessons pass with no change to what they expect.
+
+**Boss shape.** The same on both sides, but for one bar, as today:
+
+```ts
+'temperature-zero-still-varies': {
+  face: { x: 222, width: 116, height: 390 },
+  bars: [
+    { x: 30, width: 54, height: 120, tone: 'light' },
+    { x: 476, width: 54, height: 120, tone: 'light' },
+    { x: 92, width: 54, height: 200, tone: 'mid' },
+    { x: 414, width: 54, height: 200, tone: 'mid' },
+    { x: 154, width: 54, height: 290, tone: 'light' },
+    { x: 352, width: 54, height: 262, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** why it happens. Question 1 touches the cause, and `mid.ts` and `senior.ts` of the bank ask about the server (claim 57).
+
+**Acceptance Criteria:**
+- `/?lesson=temperature-zero-still-varies&step=2&track=ai-assisted-developer` opens with the first answer about the parcel
+- The first answer and the new word can be read at the same time while the run goes on, at 1280 px and at 390 px
+- Nothing says that temperature 0 does nothing. It does make answers vary less, and the study on the screen says so
+- "How long to let it think" and the run with last year's config play as before
+
+---
+
+### QUIZ-1452 · Draw how often no two tries agreed
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** nothing
+**Discovered by:** the user, who asked for the rest of this group. The belief is number 2 of the note. The old title, "One run is one draw", gives the
+answer away.
+
+**Value alone:** a player finds out how little one passed test says about what a model can do.
+
+**Work, the lesson** `one-run-is-one-draw`:
+
+```ts
+title: 'It passed the first time',
+bet: { saidIn: 'Said after one good try', belief: 'It passed on the first try, so it can do this.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2023, ChatGPT got 829 coding tasks from three sets, more than once each, at its default settings. On 48 to 76% of them, depending on the set, no two tries had the same test results.',
+    claimId: 'llm_fundamentals-10',
+    note: 'Nothing here is made up. The study is about ChatGPT in 2023, so your model will have other numbers.',
+},
+decide: {
+    who: 'Felix',
+    ask: 'I tried two prompts for our recipe page, once each. The new one won, so I switched. Now 5 of 10 recipes are missing a step. How do I pick the better one?',
+    job: {
+        title: 'Ten recipes',
+        unit: 'had every step',
+        before: { label: 'The prompt that won once', good: 5 },
+        after: { label: 'The prompt that won most often', good: 9 },
+    },
+    options: [
+        {
+            text: 'Try each one once more, and keep the winner.',
+            reply: 'The new one won again, so I kept it. 5 of 10 recipes are still missing a step.',
+        },
+        {
+            text: 'Read both prompts, and keep the clearer one.',
+            reply: 'The new one is clearer, so I kept it. 5 of 10 recipes are still missing a step.',
+        },
+        {
+            text: 'Run each one ten times, and count.',
+            reply: 'The old one won by a lot. It just had one bad try. I switched back, and 9 of 10 recipes have every step.',
+            right: true,
+        },
+    ],
+    walkedIn: 'One run tells you how good it is.',
+    leaving: 'One run is one draw. Run it a few times before you decide.',
+},
+boss: {
+    belief: 'One run tells you how good it is.',
+    leaving: 'One run is one draw. Run it a few times before you decide.',
+    excuses: ['The demo went great.', 'I saw it work. Once.', 'Who has time for two runs?'],
+},
+prove: ['llm_fundamentals-10', 'llm_fundamentals-60'],
+```
+
+**The questions:** what can happen when you ask for the date parser a second time, what you get when you run the lost labeling job again, and what would show
+whether Omar is right about the model.
+
+**Work, the toy.** `draw-your-guess.ts` holds its drawings by lesson id, and the chart of GPT-4 in June already stands on the ground. This one is the same chart from 0 to 100, in
+steps of 2. The player's bar starts at 0, because the belief says that a second try does the same:
+
+- No bar is given. The caption of the player's bar is `No two alike`
+- The answer is two bars, because the study had three sets of tasks: `48%` with the caption `Lowest set`, and `76%` with the caption `Highest set`. They stand where March and June stand in
+  the other chart, and the guess stays as an outline beside them. The study has 47.56 and 75.76
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| Line under it | ChatGPT got the same coding task more than once, and each try was tested. On how many tasks did no two tries have the same test results? |
+| Button | Show me the tests |
+| Headline after | 48 to 76%. |
+| Guess under 20 | You drew 10%. One good try says less than it seems to. |
+| Guess from 20 to 46 | You drew 30%. You had your doubts, and it was more than that. |
+| Guess from 48 to 76 | You drew 60%. That's right in the range. |
+| Guess of 78 or more | You drew 90%. It wasn't quite that many. |
+| Line under each of them | The same request can pass once and fail the next time. |
+| Button to Decide | So how do you test it? |
+
+- The result for a screen reader: `You drew 30%. On 48 to 76% of the coding tasks, depending on the set, no two tries had the same test results.`
+
+**Tests:** `draw-your-guess.test.ts`: the line for a guess of 0, 18, 20, 46, 48, 76 and 78. `draw-your-guess-toy.test.ts`: the bar starts at 0, and no `48` or `76` is on the
+screen or read out before the reveal. "Links a question keyed by a lesson claim to that lesson" in `domain/tests/lessons.test.ts` has the old title, so it gets the new one.
+
+**Boss shape.** One giant, and stumps around it, as today:
+
+```ts
+'one-run-is-one-draw': {
+  face: { x: 200, width: 160, height: 424 },
+  bars: [
+    { x: 12, width: 54, height: 30, tone: 'mid' },
+    { x: 494, width: 54, height: 44, tone: 'light' },
+    { x: 74, width: 54, height: 58, tone: 'light' },
+    { x: 432, width: 54, height: 26, tone: 'mid' },
+    { x: 136, width: 54, height: 46, tone: 'mid' },
+    { x: 370, width: 54, height: 72, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the software that serves the model (claim 59). If QUIZ-1450 has renamed the classes of the bars, use the new names.
+
+**Acceptance Criteria:**
+- The bar at 0 is easy to find and to pull up, with the mouse, a finger and the arrow keys, at 1280 px and at 390 px
+- Nobody can read the two bars as two models. The captions say that they are sets of tasks
+- "Is it still the same model?" and "Did it save you time?" play as before
+
+---
+
+### QUIZ-1453 · Give it a hundred tries and nothing to pick with
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** nothing
+**Discovered by:** the user, who asked for the rest of this group. The belief is the one of the boss that E110 drew for this lesson. The old title, "Many attempts and a way
+to pick", gives the answer away.
+
+**Value alone:** a player pays for a hundred tries, gets nothing for it, and then sees what a test does with the same tries.
+
+**Work, the lesson** `many-attempts-and-a-way-to-pick`:
+
+```ts
+title: 'One more try',
+bet: { saidIn: 'Said after a failed try', belief: 'One try isn\'t enough? Give it a hundred. That\'s all it takes.' },
+play: {
+    toy: 'shield',
+    study: 'In 2021, a model called Codex solved 28.8% of a set of coding problems with one try. With 100 tries, and tests to find one that works, it solved 70.2%.',
+    claimId: 'llm_fundamentals-11',
+    note: 'The first and the last round use the numbers of the study. The round in the middle is made up.',
+},
+decide: {
+    who: 'Ines',
+    ask: 'The AI plans the shifts for our café. I ask for ten plans and take the last one, but 6 of 10 weeks still break a rule about days off. Do I ask for more?',
+    job: {
+        title: 'Ten weeks of shifts',
+        unit: 'kept every rule',
+        before: { label: 'Ten plans, and I take the last', good: 4 },
+        after: { label: 'Ten plans, and the rules pick', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. Ask for fifty, and take the last one.',
+            reply: 'That took all morning. 6 of 10 weeks still break a rule.',
+        },
+        {
+            text: 'No. Check each plan against the rules, and keep one that passes.',
+            reply: '9 of 10 weeks are fine now. In the tenth, no plan passed, so I did that one by hand.',
+            right: true,
+        },
+        {
+            text: 'No. Ask it which of the ten plans it likes best.',
+            reply: 'It liked one with nobody in on Sunday. 6 of 10 weeks still break a rule.',
+        },
+    ],
+    walkedIn: 'More tries are all it takes.',
+    leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
+},
+boss: {
+    belief: 'More tries are all it takes.',
+    leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
+    excuses: ['Twenty more. I can feel it.', 'It was so close last time.', 'Ten of them said the same thing.'],
+},
+prove: ['llm_fundamentals-11', 'llm_fundamentals-116', 'llm_fundamentals-75'],
+```
+
+**The questions:** why 20 more tries can get you a working parser, how a small model with 16 tries can beat a large one, and what ten matching answers about a
+bridge show.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id already, so this is a new entry and no new code. Each dot is one of 100 coding tasks, and a dot inside is a wrong
+answer that went out. Rounds 1 and 3 are the numbers of the study, rounded:
+
+| Round | `Inside` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| One try | 71 | 71 went out wrong. | One try at each of 100 coding tasks. 29 of them worked. | Solve 100 tasks |
+| 100 tries, and luck picks | 71 | Still 71 wrong. | It wrote 100 answers to each task, and you took one without looking. That's no better than one try. | Give it 100 tries each |
+| 100 tries, and tests pick | 30 | 30 went out wrong. | The same 100 tries. This time your tests looked for one that works, and found one for 41 more tasks. | Let your tests pick |
+
+- Before the first round: the headline `Solve 100 tasks.`, with "You ask a model for code, and send out what it writes."
+- The rows of dots inside: `[3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2]` from -112 at 29 by 24 for both rounds of 71, and `[4, 7, 7, 6, 4, 2]` from -70 at 33 by 32 for the 30. They fit in
+  the core
+- Outside: 29 in the inner ring twice, then 32 in the inner ring and 38 in the outer one
+- The label of the gate is `The tests go here` in round 2 and `The tests` in round 3
+- The table says `71 wrong`. Its caption is `Wrong answers that went out, out of 100 tasks`
+- The status line says `71 of 100 tasks got a wrong answer.` The drawing says `A shield with 71 wrong answers inside it. The other 29 tasks got one that works.`
+- The line beside the study is "The tests only find what they check for."
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, the first two rounds have the same count, and all dots stay in the core. `shield-toy.test.ts`: the three headlines,
+and nothing that says how round 3 ends before it.
+
+**Boss shape.** A crowd that watches the player, as today:
+
+```ts
+'many-attempts-and-a-way-to-pick': {
+  face: { x: 226, width: 108, height: 300 },
+  isWatching: true,
+  bars: [
+    { x: 16, width: 54, height: 196, tone: 'light' },
+    { x: 490, width: 54, height: 204, tone: 'light' },
+    { x: 84, width: 54, height: 222, tone: 'light' },
+    { x: 422, width: 54, height: 190, tone: 'light' },
+    { x: 152, width: 54, height: 234, tone: 'light' },
+    { x: 354, width: 54, height: 212, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a vote between the tries. It helps when an answer can be checked, as in math (claim 117), and not when it can't (claim 75), so the lesson mustn't say that a vote never works.
+
+**Acceptance Criteria:**
+- The dots of round 2 land again, so a player sees that something ran, although the picture ends up the same
+- The screen says which round is made up
+- "Orders hidden in an email" and "When it doesn't know" play as before
+
+---
+
+### QUIZ-1454 · Find the line that it almost wrote another way
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** nothing
+**Discovered by:** the user, who asked for the rest of this group. The belief behind "Choosing each token" in E110, "How it picks a word doesn't matter", leads to the same advice
+as the first lesson of the group: turn the temperature down where one odd word breaks things. So this lesson takes another finding, about where the doubt is (claim 120).
+
+**Value alone:** a player learns where in a piece of code the model had a real choice to make, and that the code itself doesn't show it.
+
+**Work, the lesson** `choosing-each-token`:
+
+```ts
+title: 'Was it sure of that line?',
+bet: { saidIn: 'Said about generated code', belief: 'It wrote that straight out, so it was sure.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In a 2023 study of models that write code, most of the doubt was about a few tokens at the start of a block.',
+    claimId: 'llm_fundamentals-120',
+    note: 'The scripts and the percentages are made up. The study is real.',
+},
+decide: {
+    who: 'Pavel',
+    ask: 'The AI wrote our sales report script ten times. 6 of 10 load the whole file at once and run out of memory. The others go line by line. How do I get that every time?',
+    job: {
+        title: 'Ten report scripts',
+        unit: 'ran to the end',
+        before: { label: 'It chose how to start', good: 4 },
+        after: { label: 'We wrote the first line of the loop', good: 9 },
+    },
+    options: [
+        {
+            text: 'Turn the temperature down, so that it stops guessing.',
+            reply: 'They\'re nearly all the same now. 8 of 10 load the whole file.',
+        },
+        {
+            text: 'Turn the temperature up, so that it looks at more ways.',
+            reply: 'It found some new ways. Two of them didn\'t even start, and five still ran out of memory.',
+        },
+        {
+            text: 'Write the first line of the loop, and let it go on from there.',
+            reply: '9 of 10 ran. I made the one hard choice, and it did the rest. The tenth had the wrong column name.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It was sure of every line.',
+    leaving: 'In code, a lot of the doubt sits where a block starts. Make that choice yourself.',
+},
+boss: {
+    belief: 'It was sure of every line.',
+    leaving: 'In code, a lot of the doubt sits where a block starts. Make that choice yourself.',
+    excuses: ['It didn\'t stop once.', 'I saw no question mark.', 'It even wrote a comment.'],
+},
+prove: ['llm_fundamentals-120'],
+```
+
+**The questions:** where a higher temperature gives you another way to solve it that still runs, why the same rule may not work for poems, and which 5 words in 100 a stronger model
+should write.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id already, so this is a new entry and no new code. Its two files are two scripts of 14 lines in plain words, and the line with the
+"bug" is the one where the model had two good ways to go on:
+
+| Line | Script 1 | Script 2 |
+|---|---|---|
+| 1 | Take the name of the file | Take the list of orders |
+| 2 | Open the file | Copy the list |
+| 3 | Make an empty list | Look up today's date |
+| 4 | Set the total to zero | Set the count to zero |
+| 5 | Skip the first line | Open a new report |
+| 6 | *For each line in the file* | Write the title |
+| 7 | Cut the line at the commas | Write the date |
+| 8 | **Turn the price into a number** | Leave a line empty |
+| 9 | Add the price to the total | *While there are orders left* |
+| 10 | Put the line in the list | Take the first order |
+| 11 | Close the file | Write down its number |
+| 12 | **Round to two decimals** | Add one to the count |
+| 13 | **Sort the list by date** | Write the count |
+| 14 | Show the total | Save the report |
+
+Lines in bold have the flag `Looks hard`. The line in italics is the one with the doubt.
+
+- What the lens shows: `It almost loaded the whole file at once: 41% to 39%.` on line 6 of script 1, `It almost wrote “For each order”: 38% to 36%.` on line 9 of script 2, and
+  `It was almost sure of each word.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+- This is the first use of the lens where the first round helps with the second. Both answers are the line where a loop starts
+
+| Where | Script 1 | Script 2 |
+|---|---|---|
+| Headline before | Was it sure of all this? | Was it sure of all this? |
+| Line under it | The AI wrote this script. A teammate flagged three lines that look hard. You have time to look at five. | No flags this time. You have time to look at five. |
+| Found | The loop starts here. It had two good ways to go on, and it picked one. | The same line |
+| Missed, with looks at flags only | Those lines look hard, but it hardly had a choice there. Where the loop starts, it had two. | |
+| Missed otherwise | The loop starts here. It had two good ways to go on, and nothing in the script shows it. | The same line |
+| Buttons | `Stop looking`, then `Try another script` | `Stop looking` |
+
+- A screen reader calls the lines `The script`
+
+**Tests:** `move-the-lens.test.ts`: line 6 and line 9 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, a flagged line that shows `It was almost sure of each
+word.`, and no `loop` and no percentage on the screen before the end or a look at the right line.
+
+**Boss shape.** The likeliest word first, and the others in their order, as today:
+
+```ts
+'choosing-each-token': {
+  face: { x: 6, width: 116, height: 400 },
+  bars: [
+    { x: 492, width: 54, height: 26, tone: 'light' },
+    { x: 422, width: 54, height: 56, tone: 'mid' },
+    { x: 352, width: 54, height: 100, tone: 'light' },
+    { x: 282, width: 54, height: 160, tone: 'mid' },
+    { x: 212, width: 54, height: 230, tone: 'light' },
+    { x: 142, width: 54, height: 312, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** the names and the settings of the ways to pick a word. A player of this lesson mostly can't set them.
+
+**Acceptance Criteria:**
+- Nothing says that a line with doubt is wrong, or that a line without it is right. The study measured doubt, and not mistakes
+- Nothing says that every block starts with a hard choice, or that code is the same as other text
+- "Starting from an AI review" and "Is that package real?" play as before
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -3383,3 +3885,7 @@ screen or read out before the reveal.
 | QUIZ-1448 | Pull out the line that it never mentioned | E112 Six Prompting Lessons You Play | P2 | No |
 | QUIZ-1449 | Send one request in six messages | E112 Six Prompting Lessons You Play | P2 | No |
 | QUIZ-1450 | Draw how far the tricks got them | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1451 | Stop it when a word changes | E113 Four Sampling Lessons You Play | P2 | No |
+| QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | No |
+| QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | No |
+| QUIZ-1454 | Find the line that it almost wrote another way | E113 Four Sampling Lessons You Play | P2 | No |
