@@ -1478,7 +1478,8 @@ export const FORCES = [{ name: 'Poke', size: 1 }, { name: 'Hit', size: 2 }, { na
 - The fight stays in the page when the player opens another step, so it waits where they left it. A
   reload starts it again at round 1. Today's fight does the same
 
-**The focus:** after a hit, on the button that leads on. After that button, on the next question
+**The focus:** after a hit, on the heading of the result (changed by the user on 2027-01-01, from the
+button that leads on, which was often below the screen). After the button, on the next question
 or on the heading of the end. After `Fight it again`, on the first question. Each time, set
 `document.documentElement.scrollTop = 0` and focus with `preventScroll`, so a phone shows the
 boss first.
@@ -1498,7 +1499,7 @@ boss first.
 - New `frontend/test/features/lessons/belief-fight.test.ts`:
   - The three hits are disabled until an answer is picked
   - A right answer keeps the explanation closed, and a wrong one shows it
-  - The status line says `Right. The answer is “…”. The belief has 3 of 6 left. You have 5 of 5 left.`
+  - The status line says `The answer is “…”. The belief has 3 of 6 left. You have 5 of 5 left.`
   - A won fight emits `finished` once, and shows `Gone.` with the `leaving` text
   - `Fight it again` starts at `Round 1 of 3` with everything full
 - `lesson-page.test.ts`: a lesson with a `boss` shows the fight in the panel, with no `Lesson
@@ -1746,7 +1747,7 @@ boss: {
 - Is winning too easy or too hard. The rules are a few numbers in `boss/fight.ts`
 - Which lessons are next: the six other played ones, whose belief and closing line already exist, or the
   other five groups of How LLMs Work
-- Where the focus goes after a hit, and whether the boss stops breathing. The review says why:
+- Whether the boss stops breathing. The review says why:
   `docs/notes/2026-12-31-e110-adversarial-review.md`
 - Which subjects need a boss of their own. The mockup has a floor plan for Agent Specs & Planning and a
   magnifier for Reviewing AI-Generated Code. The other nine have no drawing yet

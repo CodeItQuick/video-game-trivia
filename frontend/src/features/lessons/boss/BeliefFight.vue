@@ -63,12 +63,12 @@ watch(() => isShown, shown => {
   isSettled.value = true;
 });
 
-// Each move takes away the control it came from, so the focus goes to what replaced it. A
+// Each move takes away the control it came from, so the focus goes to the new heading. A
 // phone shows the boss first, so the focus does not scroll the page.
 const arena = useTemplateRef<HTMLElement>('arena');
-const showTop = async (selector: string) => {
+const showTop = async () => {
   await nextTick();
-  const target = arena.value?.querySelector<HTMLElement>(selector);
+  const target = arena.value?.querySelector<HTMLElement>('h1');
   document.documentElement.scrollTop = 0;
   target?.focus({ preventScroll: true });
 };
@@ -80,8 +80,9 @@ const onStrike = (pick: number, force: number) => {
   fight.value = strike(fight.value, { pick, force, isRight });
   screen.value = 'result';
   const { belief, you } = fight.value;
-  said.value = `${isRight ? 'Right' : 'Wrong'}. The answer is “${options[answer]}”. The belief has ${belief.left} of ${belief.full} left. You have ${you.left} of ${you.full} left.`;
-  void showTop('.fight-next');
+  // The heading takes the focus and says right or wrong, so this says the rest.
+  said.value = `The answer is “${options[answer]}”. The belief has ${belief.left} of ${belief.full} left. You have ${you.left} of ${you.full} left.`;
+  void showTop();
 };
 const goOn = () => {
   fight.value = settle(fight.value);
@@ -89,7 +90,7 @@ const goOn = () => {
   said.value = '';
   const isEnd = isOver(fight.value);
   screen.value = isEnd ? 'end' : 'question';
-  void showTop('h1');
+  void showTop();
   if (!isEnd) {return;}
   const outcome = isWon(fight.value) ? 'The belief is gone.' : `The belief has ${fight.value.belief.left} left.`;
   said.value = `${outcome} ${sureLine(fight.value.rounds)}`;
@@ -100,7 +101,7 @@ const fightAgain = () => {
   fight.value = startFight(questions.length);
   screen.value = 'question';
   said.value = '';
-  void showTop('h1');
+  void showTop();
 };
 </script>
 

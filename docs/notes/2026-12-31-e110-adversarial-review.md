@@ -25,8 +25,8 @@ fail without it too. CI passes them, and the packages installed here are older t
 
 ## For the user to decide
 
-- After a hit the focus goes to `Next round`, as QUIZ-1428 asks. That button is often below the screen, so a player
-  with a keyboard can skip the explanation unread. The other choice is the heading of the result.
+- Decided on 2027-01-01: after a hit the focus goes to the heading of the result, and no longer to `Next round`,
+  which was often below the screen.
 - The boss breathes as long as a question is open, as the design asks. WCAG 2.2.2 wants a way to stop motion that
   runs for more than 5 seconds. Reduced motion stops it. The other choice is to stop after two breaths.
 

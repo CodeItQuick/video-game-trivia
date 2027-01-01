@@ -18,7 +18,7 @@ const nextLabel = computed(() => (isOver(fight) ? 'See how it ended' : 'Next rou
 
 <template>
   <div class="fight-result">
-    <h1 class="fight-result__heading">{{ heading }}</h1>
+    <h1 tabindex="-1" class="fight-result__heading">{{ heading }}</h1>
     <p class="fight-result__question">{{ question.question }}</p>
     <ul class="fight-result__answers">
       <li v-if="!round.isRight" class="fight-result__answer fight-result__answer--wrong">
@@ -52,6 +52,10 @@ const nextLabel = computed(() => (isOver(fight) ? 'See how it ended' : 'Next rou
   line-height: 1;
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+.fight-result__heading:focus {
+  outline: none;
 }
 
 .fight-result__question,

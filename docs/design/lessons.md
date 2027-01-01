@@ -267,9 +267,9 @@ Under `prefers-reduced-motion: reduce` each of these shows its end state at once
 - Everything works with the keyboard alone, and each control has a visible focus ring.
 - One `role="status"` line in each toy says the result of each move in words, such as
   `At 1.4 it said “blue” 6 times out of 20, and got 14 exam answers right.`
-- In a fight that line says, after each hit, `Right. The answer is “…”. The belief has 3
-  of 6 left. You have 5 of 5 left.` The focus goes to the button that leads on, then to
-  the next question, and at the end to the heading.
+- In a fight the focus goes after each hit to the heading of the result, such as `Right. 3
+  off it.`, then to the next question, and at the end to the heading. So the line says only the
+  rest: `The answer is “…”. The belief has 3 of 6 left. You have 5 of 5 left.`
 - A drawing is an `svg` with `role="img"` and an `aria-label` that says what it shows now.
 - `Step 2 of 5` stays on the page as `sr-only` text in `.lesson-step-count`, and takes the
   focus on a step change, as it does today.

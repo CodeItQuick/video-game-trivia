@@ -115,11 +115,11 @@ describe('BeliefFight', () => {
     const wrapper = mountFight();
 
     await hit(wrapper, RIGHT, ALL_IN);
-    expect(textsAt(wrapper, '[role="status"]')).toEqual(['Right. The answer is “Beta”. The belief has 3 of 6 left. You have 5 of 5 left.']);
+    expect(textsAt(wrapper, '[role="status"]')).toEqual(['The answer is “Beta”. The belief has 3 of 6 left. You have 5 of 5 left.']);
     await press(wrapper, '.fight-next');
     await hit(wrapper, WRONG, POKE);
 
-    expect(textsAt(wrapper, '[role="status"]')).toEqual(['Wrong. The answer is “Beta”. The belief has 3 of 6 left. You have 4 of 5 left.']);
+    expect(textsAt(wrapper, '[role="status"]')).toEqual(['The answer is “Beta”. The belief has 3 of 6 left. You have 4 of 5 left.']);
   });
 
   it('empties the cells of the belief from the right, and those of the player from the left', async () => {
@@ -340,7 +340,7 @@ describe('BeliefFight', () => {
     const wrapper = mountFight();
 
     await hit(wrapper, WRONG, ALL_IN);
-    expect(await focusedText()).toBe('Next round');
+    expect(await focusedText()).toBe('Wrong. 3 off you.');
     await press(wrapper, '.fight-next');
     expect(await focusedText()).toBe('Question 2?');
     await playRound(wrapper, WRONG, ALL_IN);
