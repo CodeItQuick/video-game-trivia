@@ -14,6 +14,18 @@ export type BossShape = { face: Omit<Bar, 'tone'>; bars: Bar[]; isWatching?: boo
 export const CANVAS = { width: 560, height: 440 };
 
 export const BOSSES: Record<string, BossShape> = {
+  // Six equal bars, like names that all look fine.
+  'packages-that-do-not-exist': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 30, width: 54, height: 200, tone: 'light' },
+      { x: 476, width: 54, height: 200, tone: 'light' },
+      { x: 92, width: 54, height: 200, tone: 'mid' },
+      { x: 414, width: 54, height: 200, tone: 'mid' },
+      { x: 154, width: 54, height: 200, tone: 'light' },
+      { x: 352, width: 54, height: 200, tone: 'light' },
+    ],
+  },
   // One clear winner, as on the cover.
   'what-temperature-changes': {
     face: { x: 218, width: 124, height: 380 },

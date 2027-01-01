@@ -1014,140 +1014,52 @@ export const memorizedOrGeneralized: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const packagesThatDoNotExist: Lesson = {
+export const packagesThatDoNotExist: PlayedLesson = {
     id: 'packages-that-do-not-exist',
     area: 'llm_fundamentals',
-    title: 'Packages that do not exist',
+    title: 'Is that package real?',
     claimIds: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-21', 'llm_fundamentals-20', 'llm_fundamentals-19', 'llm_fundamentals-18'],
-    headings: {
-        idea: 'A package that sounds right',
-        show: 'What the studies counted',
-        apply: 'Checking a dependency',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before an install', belief: 'If that package didn\'t exist, the model wouldn\'t suggest it.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'Five models from late 2025 and early 2026 still made up package names, at rates of 4.6 to 6.1%. All five made up 127 of the same names.',
+        claimId: 'llm_fundamentals-17',
+        note: 'The lists are made up. The study is from 2026.',
     },
-    idea: 'Suppose that a coding assistant adds an import for a package that sounds right, and the install fails because the package does not exist. It is tempting to fix the line and move on, as you would with a typo in a README. The studies say that code models do this at a measurable rate, and that a missing name does not always stay missing. This lesson looks at how often models invent package names, what newer models change, how the rate is measured, and what happens when someone registers an invented name, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Code models recommended packages that do not exist at 5.2 percent or more for commercial models and 21.7 percent for open-source models, in studies from 2024 to 2026. Five frontier models of late 2025 and early 2026 invented names at 4.62 to 6.10 percent, with 127 names that all five invented. Counting standard-library modules inflated Python rates by up to 9.4 percentage points in 2026. A higher HumanEval score tended to come with fewer invented packages in 2025. Invented names registered on npm in 2026 were installed by real developers, and web search made invented names persist more.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-756. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['How often models invent a package', '5.2 percent or more for commercial models, 21.7 percent for open-source models', '16 models in 2024, five frontier models in 2026'],
-                ['The frontier models of late 2025 and early 2026', '4.62 to 6.10 percent, and 127 names that all five invent', 'Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2'],
-                ['Standard-library modules counted as invented', 'Python rates inflated by up to 9.4 percentage points', 'Eight models from five families, 2026'],
-                ['A higher HumanEval score', 'Tends to come with fewer invented packages', 'Models of 2025, a correlation'],
-                ['Invented names registered on npm', 'Installed by real developers, and web search made invented names persist more', 'Names from eight models, 2026'],
-            ],
-            claimIds: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-21', 'llm_fundamentals-20', 'llm_fundamentals-19'],
+    decide: {
+        who: 'Ana',
+        ask: 'The AI picks the packages for our small tools. 4 of the last 10 installs failed, because a package didn\'t exist. How do I stop that?',
+        job: {
+            title: 'Ten small tools',
+            unit: 'installed',
+            before: { label: 'Names straight from the AI', good: 6 },
+            after: { label: 'Each name looked up first', good: 9 },
         },
-    },
-    // QUIZ-756. From the reader's own case (an invented name), to newer models, to how the rate is measured, to choosing a model, to the limit of a fix (a registered name and web search).
-    findings: [
-        {
-            heading: 'How often does it invent a package?',
-            text: 'How often does a code model name a package that does not exist? Code-generating models recommend packages that do not exist, at 5.2 percent or more for commercial models and 21.7 percent for open-source models. The evidence is a 2024 study of 16 models and 576,000 samples, a 2026 replication on five frontier models, and a third study across languages. Rates vary with the model, the language and how specific the task is. The row does not name the 16 models of 2024.',
-            claimId: 'llm_fundamentals-16',
-            check: { statement: 'Open-source models recommended packages that do not exist at 21.7 percent.', verdict: 'True' },
-            badge: 'Invented packages, 2024 to 2026',
-        },
-        {
-            heading: 'Have newer models stopped?',
-            text: 'So have the newest models grown out of it? Frontier models from late 2025 and early 2026 invent package names at 4.62 to 6.10 percent, a narrower spread than in 2024. All five of them invent 127 of the same names. The five were Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2, across 199,845 prompts. The shared names are the part that no single-model study can show.',
-            claimId: 'llm_fundamentals-17',
-            check: { statement: 'The frontier models of late 2025 and early 2026 no longer invented package names.', verdict: 'False' },
-            badge: 'Frontier models, late 2025 to early 2026',
-            withMyth: true,
-        },
-        {
-            heading: 'Is every unknown import invented?',
-            text: 'Before you count invented names in your own project, how do you tell that a name is invented? Counting standard-library modules as invented packages inflates measured Python hallucination rates by up to 9.4 percentage points. A 2026 study found this across eight models from five families and four languages. It is a statement about how the rate is measured. The row counts the models but does not name them.',
-            claimId: 'llm_fundamentals-21',
-            check: { statement: 'Counting standard-library modules as invented packages can inflate a measured Python rate.', verdict: 'True' },
-            badge: 'Measuring the rate, eight models, 2026',
-        },
-        {
-            heading: 'Does a better coder invent less?',
-            text: 'Can you pick a model that invents fewer names? Models that score higher on HumanEval tend to invent fewer packages. The evidence is a correlation across 2025 models and several languages, and the row does not name the models. Read it as a heuristic for choosing a model, not as a cause.',
-            claimId: 'llm_fundamentals-20',
-            check: { statement: 'A higher HumanEval score causes a model to invent fewer packages.', verdict: 'False' },
-            badge: 'HumanEval and invented packages, 2025',
-        },
-        {
-            heading: 'What happens to an invented name?',
-            text: 'So what is the harm, if the install just fails? Invented package names, once registered, are installed by real developers. In one 2026 study, 107 invented names from eight models were registered on npm for six months, and 35.2 percent of the installs came from developers. Web-search augmentation made invented names persist more, from 11.2 to 17.3 percent. It was one study on one registry, and the row does not name the eight models.',
-            claimId: 'llm_fundamentals-19',
-            check: { statement: 'Web-search augmentation made invented package names persist less.', verdict: 'False' },
-            badge: 'Registered names on npm, 2026',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-18',
-        heading: 'The myth of the cured model',
-        text: 'The belief goes like this: current models no longer invent package names. That was a habit of older models, and newer releases fixed it. We searched the research for this belief and found it contradicted. The 2026 frontier cohort still invents them at about 5 percent, and invented names persist across repeated requests.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'At what rate did open-source models recommend packages that do not exist?',
-                min: 0, max: 50, low: 21.7, high: 21.7, unit: '%', claimId: 'llm_fundamentals-16',
-                reveal: '21.7 percent, for open-source models, in studies from 2024 to 2026.',
-            },
-            {
-                question: 'At what rates did five frontier models of late 2025 and early 2026 invent package names?',
-                min: 0, max: 30, low: 4.62, high: 6.1, unit: '%', claimId: 'llm_fundamentals-17',
-                reveal: '4.62 to 6.10 percent, across the five frontier models.',
-            },
-            {
-                question: 'Web-search augmentation made invented names persist more. From 11.2 percent, up to what share?',
-                min: 0, max: 50, low: 17.3, high: 17.3, unit: '%', claimId: 'llm_fundamentals-19',
-                reveal: '17.3 percent, up from 11.2, in one 2026 study.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team lets a coding assistant add dependencies to a Python service and an npm front end. You want to know how often it names a package that does not exist, and a teammate thinks that the newest model makes the question moot. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Install each package that the assistant names. A code model recommends only packages that exist.',
-                claimId: 'llm_fundamentals-16',
-                feedback: 'The finding "How often does it invent a package?" rules this out.',
+                text: 'Look up each name on the registry before the install.',
+                reply: 'It caught three made-up names this week. 9 of 10 installed, and the tenth was my own typo.',
+                right: true,
             },
             {
-                text: 'Skip the check on a frontier model from 2026. Models that new no longer invent package names.',
-                claimId: 'llm_fundamentals-17',
-                feedback: 'The finding "Have newer models stopped?" rules this out.',
+                text: 'Ask a second model whether the packages are real.',
+                reply: 'It said yes to all of them, and four more installs failed. It knew the same made-up names.',
             },
             {
-                text: 'Count each Python import that is not on PyPI as an invented package when you measure the rate.',
-                claimId: 'llm_fundamentals-21',
-                feedback: 'The finding "Is every unknown import invented?" rules this out.',
-            },
-            {
-                text: 'Ignore code benchmark scores when you pick the model. They tell you nothing about invented packages.',
-                claimId: 'llm_fundamentals-20',
-                feedback: 'The finding "Does a better coder invent less?" rules this out.',
-            },
-            {
-                text: 'Let a failed install be the check. A name that does not exist does no harm.',
-                claimId: 'llm_fundamentals-19',
-                feedback: 'The finding "What happens to an invented name?" rules this out.',
-            },
-            {
-                text: 'Check each suggested package in the registry, and who published it and when, before you install it, leave standard-library modules out of the count, and use a benchmark score only as a hint when you pick a model.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Move to this year\'s model. It won\'t make up names.',
+                reply: 'Its code is better. Three installs still failed on packages that nobody ever published.',
             },
         ],
+        walkedIn: 'It wouldn\'t suggest a fake.',
+        leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the supply-chain attack on invented names, or code that a model writes for an old version of an API.',
-        seeLessonId: 'code-for-an-old-api',
+    boss: {
+        belief: 'It wouldn\'t suggest a fake.',
+        leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
+        excuses: ['It sounds like a real one.', 'It even came with an example.', 'My other AI knows it too.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-19'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const codeForAnOldApi: Lesson = {
