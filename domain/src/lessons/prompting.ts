@@ -2850,136 +2850,52 @@ export const pressureAndAuthority: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const lostAcrossTurns: Lesson = {
+export const lostAcrossTurns: PlayedLesson = {
     id: 'lost-across-turns',
     area: 'prompting',
-    title: 'Lost across turns',
+    title: 'One message or six?',
     claimIds: ['prompting-58', 'prompting-59', 'prompting-61', 'prompting-100', 'prompting-104', 'prompting-62'],
-    headings: {
-        idea: 'One task, many messages',
-        show: 'Where the turns go wrong',
-        apply: 'Giving a model the whole task',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said in the middle of a long chat', belief: 'One message or six, it gets the same information.' },
+    play: {
+        toy: 'find-the-target',
+        study: 'In 2025, top models scored 39% lower on average when a task came in pieces over several messages. Mostly, they got less reliable.',
+        claimId: 'prompting-58',
+        note: 'The dots are made up. The study is real.',
     },
-    idea: 'Do you give a model a task one piece at a time, and add each detail as you think of it? It is the way a chat works, after all. But does the model end up where it would with the whole task in one prompt? This lesson looks at five findings on that question, from benchmarks of 2024 and 2025 models and from 2025 and 2026 methods that recover much of the loss. Another lesson, in the agentic coding area, looks at how a later turn breaks code that an earlier turn got right.',
-    show: {
-        illustrative: false,
-        alt: 'In a 2025 study, a model that made a wrong assumption early in a conversation relied on it and rarely recovered. In 2025 and 2026 methods, consolidating the multi-turn conversation into one explicit prompt recovered much of the multi-turn loss.',
-        graphic: {
-            kind: 'flow',
-            nodes: [
-                { id: 'turns', label: 'The task arrives over several turns of an underspecified conversation' },
-                { id: 'assume', label: 'The model relies on its early assumption' },
-                { id: 'stuck', label: 'It rarely recovers' },
-                { id: 'merge', label: 'One explicit prompt' },
-                { id: 'back', label: 'Much of the multi-turn loss recovered' },
-            ],
-            edges: [
-                { from: 'turns', to: 'assume', label: 'If a wrong assumption comes early' },
-                { from: 'assume', to: 'stuck' },
-                { from: 'turns', to: 'merge', label: 'If the turns are consolidated' },
-                { from: 'merge', to: 'back' },
-            ],
-            highlight: 'merge',
+    decide: {
+        who: 'Hana',
+        ask: 'The AI plans the menu for our canteen. We send it our wishes all week, one by one, and 6 of 10 menus ignore one. What do we change?',
+        job: {
+            title: 'Ten canteen menus',
+            unit: 'kept every wish',
+            before: { label: 'One wish at a time', good: 4 },
+            after: { label: 'All wishes in one message', good: 9 },
         },
-    },
-    // E51. One page for each finding, from the reader's own split task to the repair.
-    findings: [
-        {
-            heading: 'A task split over turns',
-            text: 'What happens when your task arrives over several turns? Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
-            claimId: 'prompting-58',
-            check: { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
-            badge: 'Three benchmarks of the multi-turn drop',
-            withMyth: true,
-        },
-        {
-            heading: 'An early wrong assumption',
-            text: 'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
-            claimId: 'prompting-59',
-            check: { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
-            badge: 'Early assumptions, one 2025 study',
-        },
-        {
-            heading: 'What multi-turn performance depends on',
-            text: 'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated.',
-            claimId: 'prompting-104',
-            aside: {
-                heading: 'Two studies, two years',
-                text: 'That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
-            },
-            check: { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
-            badge: 'Ten 2024 models, 1,170 queries',
-        },
-        {
-            heading: 'Frontier models on a realistic benchmark',
-            text: 'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent.',
-            claimId: 'prompting-61',
-            aside: {
-                heading: 'How the benchmark was scored',
-                text: 'An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
-            },
-            check: { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
-            badge: 'A realistic 2025 benchmark',
-        },
-        {
-            heading: 'One explicit prompt',
-            text: 'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
-            claimId: 'prompting-100',
-            check: { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
-            badge: 'Three consolidation methods, 2025 and 2026',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-62',
-        heading: 'The myth of the capable model',
-        text: 'The belief goes like this: a model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns. We searched the research for this belief and found it contradicted. The degradation was not correlated with fundamental capability in 2024. It appeared in every top model tested in 2025.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'On a realistic multi-turn benchmark, what score did the best model, Claude 3.5 Sonnet of June 2024, reach?',
-                min: 0,
-                max: 100,
-                low: 41.4,
-                high: 41.4,
-                unit: '%',
-                claimId: 'prompting-61',
-                // E51. The finding page on -61 states the 50 percent line, so the reveal gives the figure alone.
-                reveal: '41.4 percent, in a 2025 benchmark.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'A user built up a report request over twelve chat turns, and the model\'s draft misses half of it. What do you do?',
-        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Keep adding turns until the model gets there.',
-                claimId: 'prompting-59',
-                feedback: 'The finding "An early wrong assumption" rules this out.',
+                text: 'Point out the wish that it forgot, and ask again.',
+                reply: 'It put the soup back and dropped the vegan dish. 6 of 10 menus still ignore something.',
             },
             {
-                text: 'Trust the chat, since the model does well on one full prompt.',
-                claimId: 'prompting-58',
-                feedback: 'The finding "A task split over turns" rules this out.',
+                text: 'Collect the wishes, and send them all at once.',
+                reply: '9 of 10 menus keep everything. It knows the whole week before it writes the first dish.',
+                right: true,
             },
             {
-                text: 'Move to a frontier model that tops the older multi-turn benchmarks.',
-                claimId: 'prompting-61',
-                feedback: 'The finding "Frontier models on a realistic benchmark" rules this out.',
-            },
-            {
-                text: 'Write the whole request into one explicit prompt and start again.',
-                feedback: 'One fully specified prompt is the setting that beat several underspecified turns.',
+                text: 'Have it confirm each wish before you send the next.',
+                reply: 'It confirmed every single one. Then 6 of 10 menus ignored one anyway.',
             },
         ],
+        walkedIn: 'It got the same information.',
+        leaving: 'Collect the details first. Then put them all in one message.',
     },
-    bossFight: { notCovered: 'This lesson does not cover how instructions fade over turns.', seeLessonId: 'instructions-fade-over-turns' },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It got the same information.',
+        leaving: 'Collect the details first. Then put them all in one message.',
+        excuses: ['I did tell it. Somewhere.', 'It said “Got it!” each time.', 'Just scroll up a bit.'],
+    },
+    prove: ['prompting-58', 'prompting-100'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const instructionsFadeOverTurns: Lesson = {
