@@ -2,7 +2,8 @@
 /**
 QUIZ-1416. Ten dots land in one tight group, and the player puts a marker where they think the
 answer is. The rings and the center come into the page only at the end, because they are the
-answer. QUIZ-1449: the words, the dots and the verdicts come from the lesson.
+answer. QUIZ-1449: the words, the dots and the verdicts come from the lesson. In a lesson with
+`laterShots` the rings stand there from the start, and the answer is where those dots land.
 */
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -100,16 +101,16 @@ const status = computed(() => {
   <LessonPanel :lesson="lesson" class="target">
     <LessonHead :lesson="lesson" current="play" ground="light" class="target__head" />
 
-    <div class="target__side" :class="{ 'target__side--shown': phase === 'shown' }">
+    <div class="target__side" :class="{ 'target__side--shown': phase === 'shown' && !words.laterShots }">
       <!-- The marker is the control. A click on the field is a short way to move it. -->
       <div ref="field" class="target__field" :class="{ 'target__field--aiming': phase === 'aiming' }" @click="place">
         <svg :viewBox="`0 0 ${FIELD.width} ${FIELD.height}`" role="img" :aria-label="picture" class="target__drawing">
-          <template v-if="phase === 'shown'">
+          <template v-if="phase === 'shown' || words.laterShots">
             <circle class="target__disc" :cx="CENTER.x" :cy="CENTER.y" r="410" />
             <g class="target__rings">
               <circle v-for="radius in RINGS" :key="radius" :cx="CENTER.x" :cy="CENTER.y" :r="radius" />
             </g>
-            <path class="target__line" d="M344 456L502 278" />
+            <path v-if="words.after.labels" class="target__line" d="M344 456L502 278" />
           </template>
           <template v-if="phase !== 'waiting'">
             <circle class="target__marker" :cx="guess.x" :cy="guess.y" :r="MARKER_RADIUS" />
@@ -117,13 +118,25 @@ const status = computed(() => {
               v-for="(shot, index) in words.shots"
               :key="index"
               class="target__shot"
+              :class="{ 'target__shot--pale': words.laterShots }"
               :cx="shot.x"
               :cy="shot.y"
               r="11"
               :style="{ animationDelay: `${index * 40}ms` }"
             />
           </template>
-          <template v-if="phase === 'shown'">
+          <template v-if="phase === 'shown' && words.laterShots">
+            <circle
+              v-for="(shot, index) in words.laterShots"
+              :key="index"
+              class="target__shot target__shot--later"
+              :cx="shot.x"
+              :cy="shot.y"
+              r="11"
+              :style="{ animationDelay: `${index * 40}ms` }"
+            />
+          </template>
+          <template v-if="phase === 'shown' && words.after.labels">
             <circle class="target__center" :cx="CENTER.x" :cy="CENTER.y" r="20" />
             <!-- The dark edge of one line would cover the line above it, so all of the edges come first. -->
             <g v-for="layer in ['edge', 'words']" :key="layer" :class="`target__labels target__labels--${layer}`">
@@ -162,6 +175,7 @@ const status = computed(() => {
       <template v-else>
         <h1 ref="headline" tabindex="-1" class="target__headline stamp-in">{{ words.after.headline }}</h1>
         <p class="target__verdict">{{ words.after.verdictFor(guess) }}</p>
+        <p v-if="words.after.reason" class="target__reason">{{ words.after.reason }}</p>
         <p class="target__study">{{ lesson.play.study }}</p>
         <AppButton class="target__next panel-button" @click="emit('next')">Use it on a real job</AppButton>
         <p class="target__note">{{ lesson.play.note }}</p>
@@ -262,6 +276,12 @@ const status = computed(() => {
   animation: target-land var(--duration-base) var(--ease-out) backwards;
 }
 
+/* They land as bright as the others, and then make room for the ten that come later. */
+.target__shot--pale {
+  opacity: 0.4;
+  animation: target-land-and-fade 1200ms var(--ease-out) backwards;
+}
+
 .target__labels {
   fill: white;
   font-weight: 700;
@@ -328,6 +348,7 @@ const status = computed(() => {
   line-height: 1.35;
 }
 
+.target__reason,
 .target__study {
   margin-top: 14px;
 }
@@ -352,6 +373,7 @@ const status = computed(() => {
 }
 
 @keyframes target-land { from { opacity: 0; scale: 2.5; } }
+@keyframes target-land-and-fade { from { opacity: 0; scale: 2.5; } 20%, 60% { opacity: 1; scale: 1; } }
 @keyframes target-grow { from { scale: 0; } }
 
 @media (min-width: 1024px) {

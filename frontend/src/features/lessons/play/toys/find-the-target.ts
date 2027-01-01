@@ -13,10 +13,11 @@ export const MARKER_RADIUS = 66;
 export const STEP = 20;
 
 /**
-The ten grades, in the order they land.
+Ten dots close together, in the order they land.
 */
 const OFFSETS = [[0, 0], [17, -9], [-15, 11], [9, 19], [-19, -12], [24, 13], [-4, -25], [-29, 3], [4, 34], [30, -20]] as const;
-export const SHOTS: Point[] = OFFSETS.map(([x, y]) => ({ x: GROUP.x + x, y: GROUP.y + y }));
+const tenAround = (middle: Point): Point[] => OFFSETS.map(([x, y]) => ({ x: middle.x + x, y: middle.y + y }));
+export const SHOTS = tenAround(GROUP);
 
 const ARROWS: Record<string, Point> = {
   ArrowLeft: { x: -STEP, y: 0 },
@@ -66,11 +67,16 @@ const stepsAway = (distance: number, back: string, on: string) => {
 };
 
 /**
-Where the marker is, in presses of an arrow key from the group.
+How far the marker is from a place, in presses of an arrow key. Undefined when it stands there.
 */
+function stepsFrom(place: Point, guess: Point): string | undefined {
+  const away = [...stepsAway(guess.x - place.x, 'left', 'right'), ...stepsAway(guess.y - place.y, 'up', 'down')];
+  return away.length === 0 ? undefined : away.join(' and ');
+}
+
 export function placeInWords(guess: Point): string {
-  const away = [...stepsAway(guess.x - GROUP.x, 'left', 'right'), ...stepsAway(guess.y - GROUP.y, 'up', 'down')];
-  return away.length === 0 ? 'Your bullseye is on the group.' : `Your bullseye is ${away.join(' and ')} from the group.`;
+  const away = stepsFrom(GROUP, guess);
+  return away ? `Your bullseye is ${away} from the group.` : 'Your bullseye is on the group.';
 }
 
 /**
@@ -142,6 +148,16 @@ const GUESSED: Record<Region, string> = {
 };
 const GROUP_IN_WORDS = 'Ten grades sit in one tight group near the top right edge.';
 
+/**
+QUIZ-1449. The ten tries of the request in six messages, in the order they land.
+*/
+const SPREAD: Point[] = [
+  { x: 318, y: 452 }, { x: 352, y: 505 }, { x: 140, y: 250 }, { x: 560, y: 180 }, { x: 620, y: 560 },
+  { x: 210, y: 700 }, { x: 470, y: 760 }, { x: 90, y: 520 }, { x: 450, y: 330 }, { x: 300, y: 130 },
+];
+const MIDDLE_IN_WORDS = 'A target. Ten tries with one message sit close together in the middle.';
+const SPREAD_IN_WORDS = 'Two of ten tries landed in the middle. The other eight are spread over the whole field.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -152,16 +168,20 @@ export type FindTheTargetWords = {
   aiming: Screen;
   markerName: string;
   shots: Point[];
+  // Ten more dots that land at the end. The target of such a lesson is no secret, and stands there from the start.
+  laterShots?: Point[];
   // Where `Show me the answer` puts the marker.
   answer: Point;
   placeInWords: (guess: Point) => string;
   after: {
     headline: string;
     verdictFor: (guess: Point) => string;
+    // The line under each verdict.
+    reason?: string;
     statusFor: (guess: Point) => string;
     pictureFor: (guess: Point) => string;
-    // One entry for each line of the name beside the marker.
-    labels: { center: string; marker: [string, string] };
+    // The names on the drawing. The one beside the marker has an entry for each line of it.
+    labels?: { center: string; marker: [string, string] };
   };
 };
 
@@ -192,6 +212,37 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       statusFor: guess => GUESSED[regionOf(guess)],
       pictureFor: guess => `A target. ${GROUP_IN_WORDS} ${GUESSED[regionOf(guess)]}`,
       labels: { center: 'The right grade', marker: ['You put the', 'bullseye here'] },
+    },
+  },
+  'lost-across-turns': {
+    before: {
+      headline: 'Ten tries, one message.',
+      line: 'The middle is what you asked for. Each dot is one try at the same request.',
+      button: 'Send it in one message',
+      picture: 'A target, before the first try.',
+    },
+    aiming: {
+      headline: 'Now send it in six.',
+      line: 'The same request, in six pieces. Put the circle where you think the next ten will land.',
+      button: 'Send the six messages',
+      picture: MIDDLE_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SPREAD,
+    answer: CENTER,
+    placeInWords: guess => {
+      const away = stepsFrom(CENTER, guess);
+      return away ? `Your circle is ${away} from the middle.` : 'Your circle is on the middle.';
+    },
+    after: {
+      headline: 'All over the place.',
+      verdictFor: guess => (Math.hypot(guess.x - CENTER.x, guess.y - CENTER.y) <= 90
+        ? 'You expected the same as before. Two landed in the middle, and eight didn\'t.'
+        : 'You expected them to miss. They did, but each in its own direction.'),
+      reason: 'After the first piece it guessed the rest, and it mostly stuck to its guess.',
+      statusFor: () => SPREAD_IN_WORDS,
+      pictureFor: () => `${MIDDLE_IN_WORDS} Then it came in six. ${SPREAD_IN_WORDS}`,
     },
   },
 };
