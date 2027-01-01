@@ -1277,6 +1277,24 @@ each round. Look at the drawing of the shield too: its dots land after the press
 
 ---
 
+### QUIZ-1456 · Keep the first answer in sight after the run ends
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E113 on 2027-01-01. `StopTheRunToy.vue` takes the first answer away when the run ends. In
+`temperature-zero-still-varies` the player then reads that a word was different, and can't look at the sentence it was different from.
+QUIZ-1451 asks for that answer the whole time.
+
+**Value alone:** the player can compare the two answers after the verdict too.
+
+**Work.** Keep the line with the first answer after the end when the lesson counts in words.
+
+**Acceptance Criteria:**
+- After the verdict, the first answer is on the page in `temperature-zero-still-varies`
+- The other two lessons with this toy look as they do today
+- At 1280 by 800 px and at 390 by 844 px, nothing overlaps
+
+---
+
 ### QUIZ-1426 · Let the mutation run start in the frontend
 **Type:** Bug | **Priority:** P3
 **Depends on:** nothing
@@ -3890,6 +3908,7 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
 | QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | No |
+| QUIZ-1456 | Keep the first answer in sight after the run ends | E109 Lessons You Play | P3 | No |
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
