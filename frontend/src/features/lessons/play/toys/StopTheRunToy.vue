@@ -1,14 +1,14 @@
 <script setup lang="ts">
 /**
-QUIZ-1413. The toy of Agents & Tool Use. An agent works through 12 steps by itself, one of
-them is wrong, and the player presses Stop when something looks wrong.
+QUIZ-1413. A model works through 12 steps by itself, it goes wrong at one of them, and the
+player presses Stop. QUIZ-1441: the words and the runs come from the lesson.
 */
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { endOf, lateUnit, loopLabel, RUNS } from './stop-the-run';
+import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from './stop-the-run';
 
 // The bet is not on this screen, because a toy with no white side shows only the belief.
 const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
@@ -25,7 +25,8 @@ const isStepByStep = ref(false);
 // Once true, the study and the way on stay, whatever the player does next.
 const isPointMade = ref(false);
 
-const run = computed(() => RUNS[runIndex.value]);
+const words = computed(() => STOP_THE_RUN[lesson.id]!);
+const run = computed(() => words.value.runs[runIndex.value]);
 const end = computed(() => (phase.value === 'ended' ? endOf(run.value, step.value) : undefined));
 const stepsLate = computed(() => end.value?.stepsLate);
 const isLate = computed(() => (stepsLate.value ?? 0) > 0);
@@ -52,9 +53,13 @@ const toneOf = (number: number) => {
 };
 const names = computed(() => {
   if (stepsLate.value === undefined) {return [];}
-  const wrong = { number: run.value.wrongStep, lines: run.value.wrongName };
-  const stopped = { number: step.value, lines: ['You hit', 'stop here'] };
-  return isStoppedByPlayer.value && isLate.value ? [wrong, stopped] : [wrong];
+  const { firstGoodStop, rightName, wrongStep, wrongName } = run.value;
+  const marks = rightName ? [{ number: firstGoodStop, lines: rightName }] : [];
+  // A run that was stopped in time may not have reached the wrong step.
+  if (step.value >= wrongStep) {marks.push({ number: wrongStep, lines: wrongName });}
+  // A step has room for one name.
+  if (isStoppedByPlayer.value && step.value > wrongStep) {marks.push({ number: step.value, lines: ['You hit', 'stop here'] });}
+  return marks;
 });
 const circles = computed(() => run.value.steps.map((_text, index) => {
   const number = index + 1;
@@ -178,9 +183,9 @@ onUnmounted(() => {
 
     <div class="stop-run__words" :class="{ 'stop-run__words--running': phase === 'running' }">
       <p class="stop-run__belief">“{{ lesson.bet.belief }}”</p>
-      <h1 ref="headline" tabindex="-1" class="stop-run__headline" :class="{ 'stop-run__headline--verdict stamp-in': end }">{{ end?.headline ?? 'Watch it work.' }}</h1>
-      <p class="stop-run__line">{{ end?.line ?? 'Stop it when something looks wrong.' }}</p>
-      <p v-if="!end" class="stop-run__job">The job: {{ run.job }}</p>
+      <h1 ref="headline" tabindex="-1" class="stop-run__headline" :class="{ 'stop-run__headline--verdict stamp-in': end }">{{ end?.headline ?? words.headline }}</h1>
+      <p class="stop-run__line">{{ end?.line ?? words.line }}</p>
+      <p v-if="!end" class="stop-run__job">{{ words.jobLabel }}: {{ run.job }}</p>
       <p v-if="isPointMade" class="stop-run__study">{{ lesson.play.study }}</p>
 
       <div class="stop-run__actions">
@@ -228,7 +233,7 @@ onUnmounted(() => {
       </div>
       <!-- On a phone there is no room beside the loop, so each name stands under it with the number of its step. -->
       <ul v-if="names.length > 0" class="stop-run__names" aria-hidden="true">
-        <li v-for="name in names" :key="name.number"><span class="stop-run__badge">{{ name.number }}</span>{{ name.lines.join(' ') }}</li>
+        <li v-for="name in names" :key="name.number"><span class="stop-run__badge" :class="{ 'stop-run__badge--done': toneOf(name.number) === 'done' }">{{ name.number }}</span>{{ name.lines.join(' ') }}</li>
       </ul>
     </div>
   </LessonPanel>
@@ -464,6 +469,11 @@ onUnmounted(() => {
   border-radius: var(--corner-full);
   background-color: var(--cover-highlight);
   color: var(--color-text-primary);
+}
+
+/* The same color as its step in the loop. */
+.stop-run__badge--done {
+  background-color: var(--cover-light);
 }
 
 /* On a phone the page is longer than the screen. While the run goes on, Stop sits at its foot, as the

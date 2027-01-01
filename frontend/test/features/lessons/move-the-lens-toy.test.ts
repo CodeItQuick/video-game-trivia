@@ -33,8 +33,10 @@ const LESSON: PlayedLessonView = {
   trackId: 'ai-assisted-developer',
 };
 
+const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
+
 type Toy = ReturnType<typeof mountToy>;
-const mountToy = () => mount(MoveTheLensToy, { props: { lesson: LESSON }, attachTo: document.body });
+const mountToy = (lesson = LESSON) => mount(MoveTheLensToy, { props: { lesson }, attachTo: document.body });
 
 const lookAtLine = async (toy: Toy, lineNumber: number) => {
   const lines = toy.findAll('.lens__line');
@@ -63,6 +65,7 @@ describe('MoveTheLensToy', () => {
     expect(textAt(toy, '.lens__lead')).toBe('The AI flagged three lines. You have time to look at five.');
     expect(textAt(toy, '.lens__looks')).toBe('5 looks left');
     expect(textsAt(toy, '.app-button')).toEqual(['Merge it', 'Show me the answer']);
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
     expect(toy.text()).not.toContain('They found more small problems.');
   });
 
@@ -190,5 +193,66 @@ describe('MoveTheLensToy', () => {
     await press(toy, 'Use it on a real job');
 
     expect(toy.emitted('next')).toEqual([[]]);
+  });
+});
+
+describe('MoveTheLensToy with the packages', () => {
+  it('asks about a list of packages', () => {
+    const toy = mountToy(PACKAGES);
+
+    expect(textAt(toy, 'h1')).toBe('Can you install all of these?');
+    expect(textAt(toy, '.lens__lead')).toBe('The AI picked 14 packages, and a teammate flagged three odd names. You have time to look up five.');
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe('The list');
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Install them', 'Show me the answer']);
+    expect(textsAt(toy, '.lens__bar')).toEqual([
+      'requests', 'flask', 'tqdm', 'pillow', 'attrs', 'click', 'reportlab', 'pyyaml', 'invoice-table-reader',
+      'rich', 'jinja2', 'beautifulsoup4', 'openpyxl', 'python-dateutil',
+    ]);
+  });
+
+  it('shows that a flagged package is on PyPI', async () => {
+    const toy = mountToy(PACKAGES);
+
+    await lookAtLine(toy, 3);
+
+    expect(textAt(toy, '.lens__glass')).toBe('It\'s on PyPI.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 3: It\'s on PyPI. 4 looks left.');
+    expect(textsAt(toy, '.lens__marks')).toEqual([
+      'Flagged: Odd nameYou looked here',
+      'Flagged: Odd name',
+      'Flagged: Odd name',
+    ]);
+  });
+
+  it('tells a player who looked up only the flagged names why they missed the made-up one', async () => {
+    const toy = mountToy(PACKAGES);
+    await lookAtLine(toy, 3);
+    await lookAtLine(toy, 5);
+    await lookAtLine(toy, 12);
+
+    await press(toy, 'Install them');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 9.');
+    expect(textAt(toy, '.lens__lead')).toBe('The odd names were real. The made-up one sounded fine.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 9: Nobody has published this.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Try another list', 'Use it on a real job']);
+  });
+
+  it('opens a second list with no flags', async () => {
+    const toy = mountToy(PACKAGES);
+    await press(toy, 'Show me the answer');
+
+    await press(toy, 'Try another list');
+
+    expect(textAt(toy, 'h1')).toBe('Can you install all of these?');
+    expect(textAt(toy, '.lens__lead')).toBe('No flags this time. You have time to look up five.');
+    expect(textsAt(toy, '.lens__marks')).toEqual([]);
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Install them', 'Use it on a real job']);
+    expect(textsAt(toy, '.lens__bar')).toEqual([
+      'numpy', 'pandas', 'httpx', 'pydantic', 'excel-sheet-merge', 'sqlalchemy', 'redis', 'pytest', 'celery',
+      'uvicorn', 'scipy', 'boto3', 'matplotlib', 'psycopg2',
+    ]);
   });
 });

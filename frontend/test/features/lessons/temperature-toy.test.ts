@@ -47,7 +47,7 @@ const LESSON: PlayedLessonView = {
 
 type Wrapper = ReturnType<typeof mount>;
 
-const mountToy = () => mount(TemperatureToy, { props: { lesson: LESSON, bet: 4 }, attachTo: document.body });
+const mountToy = (lesson = LESSON) => mount(TemperatureToy, { props: { lesson, bet: 4 }, attachTo: document.body });
 
 const runAt = async (wrapper: Wrapper, temperature: number) => {
   await wrapper.get('input[type="range"]').setValue(temperature);
@@ -210,5 +210,75 @@ describe('TemperatureToy for a screen reader', () => {
     await clickAt(wrapper, '.toy-run');
 
     expect(textAt(wrapper, '[role="status"]')).toBe('At 0.7 it said “blue” 1 time out of 20, and got 15 exam answers right.');
+  });
+});
+
+// QUIZ-1438. The slider has five stops: 0 is 10 pages, and 4 is 100,000.
+describe('TemperatureToy about a library', () => {
+  const LIBRARY_LESSON: PlayedLessonView = { ...LESSON, id: 'how-often-a-fact-was-seen' };
+
+  it('opens with its own order, names and dial', () => {
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Make it know your library.');
+    expect(textAt(wrapper, '.toy-order')).toBe('Pick how many pages mention your library, and let the model finish the call 20 times. It also calls a famous library, so you can compare.');
+    expect(textAt(wrapper, '.toy-sentence')).toBe('To send a report, call …');
+    expect(textsAt(wrapper, '.toy-bar__word')).toEqual(['send_report', 'mail_report', 'push_report', 'post_report', 'export_report', 'share_report', 'report_out']);
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('1,000');
+  });
+
+  it('tells a screen reader the pages and the chance of each name', async () => {
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    await wrapper.get('input[type="range"]').setValue(1);
+
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe('100 pages');
+    const label = wrapper.get('[role="img"]').attributes('aria-label');
+    expect(label).toBe('The chance of each name at 100 pages: send_report 13%, mail_report 16%, push_report 21%, post_report 15%, export_report 13%, share_report 12%, report_out 10%');
+  });
+
+  it('moves one stop for each press of an arrow key', () => {
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    const { min, max, step } = wrapper.get('input[type="range"]').attributes();
+
+    expect([min, max, step]).toEqual(['0', '4', '1']);
+  });
+
+  it('shows the row, the hint and the result of one run', async () => {
+    // Four draws of the right name, and 16 of the first one.
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+      .mockReturnValueOnce(0.3).mockReturnValueOnce(0.3).mockReturnValueOnce(0.3).mockReturnValueOnce(0.3);
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    await runAt(wrapper, 1);
+
+    expect(textsAt(wrapper, 'thead th')).toEqual(['Pages', 'Right name', 'Famous library']);
+    expect(textsAt(wrapper, 'tbody th, tbody td')).toEqual(['100', '4 of 20', '19 of 20']);
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try a stop far from 100 pages.');
+    expect(textAt(wrapper, '[role="status"]')).toBe('At 100 pages it got the name right 4 times out of 20, and the famous library 19 times.');
+  });
+
+  it('highlights the right name, in the bars and in the list', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0).mockReturnValueOnce(0.3);
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    await runAt(wrapper, 1);
+
+    const highlighted = wrapper.findAll('.toy-bar').filter(bar => bar.find('.toy-bar__fill--top').exists());
+    const names = highlighted.map(bar => bar.get('.toy-bar__word').text());
+    expect(names).toEqual(['push_report']);
+    expect(textsAt(wrapper, '.toy-word--top')).toEqual(['push_report']);
+  });
+
+  it('shows its verdict after the answer is asked for, with the fewest pages first', async () => {
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textAt(wrapper, 'h1')).toBe("It may have read your docs. That isn't knowing it.");
+    expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['10', '1,000', '100,000']);
+    expect(textAt(wrapper, '[role="status"]')).toContain("It may have read your docs. That isn't knowing it.");
   });
 });

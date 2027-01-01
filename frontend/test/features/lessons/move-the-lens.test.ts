@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { CHECKOUT, endOf, lookAt, SIGN_UP } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { allLessons } from '../../../../domain/src/lessons/index';
+import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, PLAIN_PACKAGES, SIGN_UP } from '../../../src/features/lessons/play/toys/move-the-lens';
+
+const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
+const lensLessonIds = lensLessons.map(lesson => lesson.id);
+
+describe('LENSES', () => {
+  it('has the words of every lesson that plays this toy', () => {
+    const idsWithWords = Object.keys(LENSES);
+
+    expect(lensLessonIds).toContain('starting-from-an-ai-review');
+    expect(idsWithWords).toEqual(expect.arrayContaining(lensLessonIds));
+  });
+});
 
 describe('the verdict on a file', () => {
   it('says that the player found the bug of the checkout', () => {
@@ -37,6 +50,30 @@ describe('the verdict on a file', () => {
       reason: 'No flags this time. Ask of each line what happens when it goes wrong.',
     });
   });
+
+  it.each([
+    ['the flagged list', FLAGGED_PACKAGES, [3, 9], 'You found line 9.'],
+    ['the list with no flags', PLAIN_PACKAGES, [5], 'You found line 5.'],
+  ])('says that the player found the made-up package of %s', (_list, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'It sounds as real as the others, and you looked it up anyway.' });
+  });
+
+  it('says that the flagged packages were real when the player looked up only those', () => {
+    const verdict = endOf(FLAGGED_PACKAGES, [3, 5, 12]);
+
+    expect(verdict).toEqual({ headline: 'You missed line 9.', reason: 'The odd names were real. The made-up one sounded fine.' });
+  });
+
+  it.each([
+    ['the flagged list', FLAGGED_PACKAGES, [3, 8], 'You missed line 9.'],
+    ['the list with no flags', PLAIN_PACKAGES, [1, 2, 3, 4, 6], 'You missed line 5.'],
+  ])('says that only a lookup tells when the player missed the package of %s', (_list, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'It sounds as real as the others. Only a lookup tells you if it exists.' });
+  });
 });
 
 describe('a look at a line', () => {
@@ -54,5 +91,17 @@ describe('a look at a line', () => {
     const found = lookAt(SIGN_UP, 11);
 
     expect(found).toBe('Writes each password into the log');
+  });
+
+  it.each([
+    ['a package with no flag', FLAGGED_PACKAGES, 1, 'It\'s on PyPI.'],
+    ['a flagged package, and not its flag', FLAGGED_PACKAGES, 3, 'It\'s on PyPI.'],
+    ['the made-up package of the flagged list', FLAGGED_PACKAGES, 9, 'Nobody has published this.'],
+    ['a package of the list with no flags', PLAIN_PACKAGES, 1, 'It\'s on PyPI.'],
+    ['the made-up package of the list with no flags', PLAIN_PACKAGES, 5, 'Nobody has published this.'],
+  ])('shows if anybody published %s', (_line, file, lineNumber, expected) => {
+    const found = lookAt(file, lineNumber);
+
+    expect(found).toBe(expected);
   });
 });

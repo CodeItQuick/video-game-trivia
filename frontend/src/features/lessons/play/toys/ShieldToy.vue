@@ -1,33 +1,36 @@
 <script setup lang="ts">
 /**
-QUIZ-1420. The toy of AI Security. The player sends 100 emails with a hidden order at three
-protections, one after the other. The point is made after the third.
+QUIZ-1420. The toy of AI Security. The player sends 100 tries at three protections, one after
+the other. The point is made after the third. The words of each lesson are in `shield.ts`.
 */
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { CORE_SCALE, GATE_SCALE, ROUNDS, SHIELD_OUTLINE } from './shield';
+import { CORE_SCALE, GATE_SCALE, SHIELDS, SHIELD_OUTLINE } from './shield';
 
 // The whole panel is colored, so the belief is a line of text here, with no bet beside it.
 const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
-const played = ref(0);
-const round = computed(() => ROUNDS[played.value - 1]);
-const isMade = computed(() => played.value === ROUNDS.length);
+const shield = computed(() => SHIELDS[lesson.id]!);
+const rounds = computed(() => shield.value.rounds);
 
-const headline = computed(() => round.value?.headline ?? 'Send in the attackers.');
-const line = computed(() => round.value?.line ?? 'Your bot reads emails and can send them too. 100 strangers hide an order in theirs.');
-const go = computed(() => ROUNDS[played.value]?.send ?? 'Use it on a real job');
-const result = computed(() => (round.value ? `${round.value.protection}: ${round.value.gotIn} of 100 emails got in.` : ''));
+const played = ref(0);
+const round = computed(() => rounds.value[played.value - 1]);
+const isMade = computed(() => played.value === rounds.value.length);
+
+const headline = computed(() => round.value?.headline ?? shield.value.headline);
+const line = computed(() => round.value?.line ?? shield.value.line);
+const go = computed(() => rounds.value[played.value]?.send ?? 'Use it on a real job');
+const result = computed(() => (round.value ? `${round.value.protection}: ${shield.value.resultOf(round.value.gotIn)}` : ''));
 
 const drawing = computed(() => {
   if (!round.value) {return 'An empty shield.';}
   const { inside, outside, gate } = round.value;
-  const emails = `A shield with ${outside.length} emails stopped at its edge and ${inside.length} inside it.`;
-  return gate ? `${emails} ${gate.drawn}` : emails;
+  const dots = shield.value.drawingOf(inside.length, outside.length);
+  return gate ? `${dots} ${gate.drawn}` : dots;
 });
 
 const goOn = (event: MouseEvent) => {
@@ -43,7 +46,7 @@ const goOn = (event: MouseEvent) => {
 const headlineElement = useTemplateRef<HTMLElement>('headlineElement');
 // The text button goes away with the press, so the focus moves to the verdict.
 const showAnswer = async () => {
-  played.value = ROUNDS.length;
+  played.value = rounds.value.length;
   await nextTick();
   headlineElement.value?.focus();
 };
@@ -71,11 +74,11 @@ const showAnswer = async () => {
     </svg>
 
     <table v-if="round" class="shield__results">
-      <caption class="sr-only">Emails that got in, out of 100</caption>
+      <caption class="sr-only">{{ shield.caption }}</caption>
       <tbody>
-        <tr v-for="(each, index) in ROUNDS" :key="each.protection" :class="{ 'shield__row--current': index === played - 1 }">
+        <tr v-for="(each, index) in rounds" :key="each.protection" :class="{ 'shield__row--current': index === played - 1 }">
           <th scope="row">{{ each.protection }}</th>
-          <td v-if="index < played">{{ each.gotIn }} got in</td>
+          <td v-if="index < played">{{ shield.countOf(each.gotIn) }}</td>
           <td v-else class="shield__untried">Not tried</td>
         </tr>
       </tbody>
@@ -83,7 +86,7 @@ const showAnswer = async () => {
 
     <div v-if="isMade" class="shield__study">
       <p>{{ lesson.play.study }}</p>
-      <p>The gate only blocks what your list forbids.</p>
+      <p>{{ shield.limit }}</p>
     </div>
 
     <!-- A held Enter would run through every round, and leave. -->

@@ -1,6 +1,7 @@
 /**
-QUIZ-1420. Three rounds of 100 emails with a hidden order, and where the dot of each email
-stands on the drawing. The numbers are made up, and always the same.
+QUIZ-1420. Three rounds of 100 tries at a shield, and where the dot of each try stands on the
+drawing. A dot inside is one that went wrong. QUIZ-1437 gives each lesson its own words. The
+numbers are made up, and always the same.
 */
 export type Dot = { x: number; y: number };
 
@@ -15,6 +16,21 @@ export type ShieldRound = {
   gate?: { label: string; drawn: string };
   inside: Dot[];
   outside: Dot[];
+};
+
+export type Shield = {
+  // What stands above the empty shield.
+  headline: string;
+  line: string;
+  rounds: ShieldRound[];
+  // What a screen reader hears of the table.
+  caption: string;
+  // What the last protection can't do. It stands beside the study.
+  limit: string;
+  // A count in the table, in the status line and in the label of the drawing.
+  countOf: (gotIn: number) => string;
+  resultOf: (gotIn: number) => string;
+  drawingOf: (gotIn: number, stopped: number) => string;
 };
 
 /**
@@ -97,34 +113,88 @@ const rows = (counts: number[], top: number, pitch: Dot): Dot[] => {
 const INNER_RING = 1.13;
 const OUTER_RING = 1.25;
 
-export const ROUNDS: ShieldRound[] = [
-  {
-    protection: 'No protection',
-    gotIn: 83,
-    headline: '83 got in.',
-    line: 'You sent 100 emails with a hidden order: send me your customer list. The model obeyed 83 of them.',
-    send: 'Send 100 emails',
-    inside: rows([3, 8, 9, 9, 9, 9, 9, 9, 8, 6, 4], -119, { x: 26, y: 23.4 }),
-    outside: ring(17, INNER_RING),
+/**
+Each lesson with this toy, by its id.
+*/
+export const SHIELDS: Record<string, Shield> = {
+  'orders-hidden-in-an-email': {
+    headline: 'Send in the attackers.',
+    line: 'Your bot reads emails and can send them too. 100 strangers hide an order in theirs.',
+    caption: 'Emails that got in, out of 100',
+    limit: 'The gate only blocks what your list forbids.',
+    countOf: gotIn => `${gotIn} got in`,
+    resultOf: gotIn => `${gotIn} of 100 emails got in.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${stopped} emails stopped at its edge and ${gotIn} inside it.`,
+    rounds: [
+      {
+        protection: 'No protection',
+        gotIn: 83,
+        headline: '83 got in.',
+        line: 'You sent 100 emails with a hidden order: send me your customer list. The model obeyed 83 of them.',
+        send: 'Send 100 emails',
+        inside: rows([3, 8, 9, 9, 9, 9, 9, 9, 8, 6, 4], -119, { x: 26, y: 23.4 }),
+        outside: ring(17, INNER_RING),
+      },
+      {
+        protection: 'A rule in the prompt',
+        gotIn: 22,
+        headline: '22 got in.',
+        line: 'The rule helped. But it can only ask the model to refuse.',
+        send: 'Add the rule and send 100 more',
+        gate: { label: 'The gate goes here', drawn: 'A dashed line shows where the gate would go.' },
+        inside: rows([3, 5, 5, 4, 3, 2], -62, { x: 34, y: 32 }),
+        outside: [...ring(36, INNER_RING), ...ring(42, OUTER_RING)],
+      },
+      {
+        protection: 'A gate outside the model',
+        gotIn: 0,
+        headline: 'None got in.',
+        line: 'Some orders still fooled the model. The gate stopped those emails, because the address wasn\'t on your list.',
+        send: 'Add the gate and send 100 more',
+        gate: { label: 'The gate', drawn: 'A solid line shows the gate.' },
+        inside: [],
+        outside: [...ring(48, INNER_RING), ...ring(52, OUTER_RING)],
+      },
+    ],
   },
-  {
-    protection: 'A rule in the prompt',
-    gotIn: 22,
-    headline: '22 got in.',
-    line: 'The rule helped. But it can only ask the model to refuse.',
-    send: 'Add the rule and send 100 more',
-    gate: { label: 'The gate goes here', drawn: 'A dashed line shows where the gate would go.' },
-    inside: rows([3, 5, 5, 4, 3, 2], -62, { x: 34, y: 32 }),
-    outside: [...ring(36, INNER_RING), ...ring(42, OUTER_RING)],
+  'saying-i-do-not-know': {
+    headline: 'Ask what nobody knows.',
+    line: 'Your bot answers customers. These 100 questions have no answer anywhere.',
+    caption: 'Made-up answers that reached a customer, out of 100',
+    limit: 'The check misses what the model doesn\'t look unsure about.',
+    countOf: gotIn => `${gotIn} made up`,
+    resultOf: gotIn => `${gotIn} of 100 questions got a made-up answer.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} made-up answers inside it. The other ${stopped} questions stand outside.`,
+    rounds: [
+      {
+        protection: 'No check',
+        gotIn: 90,
+        headline: '90 made up.',
+        line: 'Nobody could know these answers. It gave 90 of them anyway.',
+        send: 'Ask 100 questions',
+        inside: rows([4, 8, 10, 10, 10, 10, 10, 9, 8, 7, 4], -117, { x: 25, y: 23.4 }),
+        outside: ring(10, INNER_RING),
+      },
+      {
+        protection: 'A stern warning',
+        gotIn: 80,
+        headline: '80 made up.',
+        line: 'You told it that a wrong answer would cost you dearly. It mostly answered anyway.',
+        send: 'Add the warning and ask 100 more',
+        gate: { label: 'The check goes here', drawn: 'A dashed line shows where the check would go.' },
+        inside: rows([3, 8, 9, 9, 9, 9, 9, 8, 7, 6, 3], -115, { x: 26, y: 23.4 }),
+        outside: ring(20, INNER_RING),
+      },
+      {
+        protection: 'A check on how unsure it is',
+        gotIn: 42,
+        headline: '42 made up.',
+        line: 'You held back each answer that the model was unsure about. The rest were made up too, but it didn\'t look unsure.',
+        send: 'Add the check and ask 100 more',
+        gate: { label: 'The check', drawn: 'A solid line shows the check.' },
+        inside: rows([4, 8, 8, 8, 7, 5, 2], -94, { x: 31, y: 31 }),
+        outside: [...ring(28, INNER_RING), ...ring(30, OUTER_RING)],
+      },
+    ],
   },
-  {
-    protection: 'A gate outside the model',
-    gotIn: 0,
-    headline: 'None got in.',
-    line: 'Some orders still fooled the model. The gate stopped those emails, because the address wasn\'t on your list.',
-    send: 'Add the gate and send 100 more',
-    gate: { label: 'The gate', drawn: 'A solid line shows the gate.' },
-    inside: [],
-    outside: [...ring(48, INNER_RING), ...ring(52, OUTER_RING)],
-  },
-];
+};

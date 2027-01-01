@@ -5,17 +5,9 @@ the screen says so.
 export const DRAWS = 20;
 
 /**
-The next word of "The sky is", with how much the model leans to it.
+How much the model leans to each of the seven words of a toy. The third is always the top one.
 */
-export const WORDS = [
-  { word: 'full', weight: 34 },
-  { word: 'clear', weight: 66 },
-  { word: 'blue', weight: 156 },
-  { word: 'grey', weight: 58 },
-  { word: 'dark', weight: 40 },
-  { word: 'falling', weight: 27 },
-  { word: 'soup', weight: 18 },
-];
+const WEIGHTS = [34, 66, 156, 58, 40, 27, 18];
 
 const TOP_WEIGHT = 156;
 
@@ -25,12 +17,12 @@ const TOP_WEIGHT = 156;
 export type Run = { temperature: number; words: string[] };
 
 /**
-The chance of each of the WORDS, in their order. A low temperature favors the top word, and
+The chance of each of the seven words, in their order. A low temperature favors the top word, and
 at 0 nothing else is left.
 */
 export function chancesAt(temperature: number): number[] {
-  if (temperature === 0) {return WORDS.map(({ weight }) => (weight === TOP_WEIGHT ? 1 : 0));}
-  const shares = WORDS.map(({ weight }) => (weight / TOP_WEIGHT) ** (1 / temperature));
+  if (temperature === 0) {return WEIGHTS.map(weight => (weight === TOP_WEIGHT ? 1 : 0));}
+  const shares = WEIGHTS.map(weight => (weight / TOP_WEIGHT) ** (1 / temperature));
   let total = 0;
   for (const share of shares) {total += share;}
   return shares.map(share => share / total);
@@ -39,38 +31,39 @@ export function chancesAt(temperature: number): number[] {
 /**
 `random` gives a number from 0 up to 1, as Math.random does.
 */
-export function drawWords(temperature: number, random: () => number): string[] {
+export function drawWords(words: string[], temperature: number, random: () => number): string[] {
   const chances = chancesAt(temperature);
+  const [lastWord] = words.slice(-1);
   const drawWord = () => {
     let left = random();
-    const drawn = WORDS.find((_word, index) => {
+    const drawn = words.find((_word, index) => {
       left -= chances[index]!;
       return left < 0;
     });
     // The chances can add up to a hair under 1, so the highest draws may find no word.
-    return drawn?.word ?? 'soup';
+    return drawn ?? lastWord!;
   };
   return Array.from({ length: DRAWS }, drawWord);
 }
 
-export const blueCount = (run: Run): number => run.words.filter(word => word === 'blue').length;
+export const countOf = (word: string, run: Run): number => run.words.filter(drawn => drawn === word).length;
 
 const MOST_TRIES = 200;
 
 /**
-20 words with as many "blue" as the bars promise. Fully random runs at two temperatures can
+20 words with the top one as often as its bar promises. Fully random runs at two temperatures can
 say it equally often, and then the table argues with the verdict. If no try fits, the first counts.
 */
-export function drawTypicalWords(temperature: number, random: () => number): string[] {
-  const blueShare = Math.max(...chancesAt(temperature));
-  const typicalCount = Math.round(blueShare * DRAWS);
-  const firstWords = drawWords(temperature, random);
-  let words = firstWords;
+export function drawTypicalWords({ words, topWord }: Pick<Toy, 'words' | 'topWord'>, temperature: number, random: () => number): string[] {
+  const topShare = Math.max(...chancesAt(temperature));
+  const typicalCount = Math.round(topShare * DRAWS);
+  const firstDrawn = drawWords(words, temperature, random);
+  let drawn = firstDrawn;
   for (let tries = 1; tries < MOST_TRIES; tries++) {
-    if (blueCount({ temperature, words }) === typicalCount) {return words;}
-    words = drawWords(temperature, random);
+    if (countOf(topWord, { temperature, words: drawn }) === typicalCount) {return drawn;}
+    drawn = drawWords(words, temperature, random);
   }
-  return firstWords;
+  return firstDrawn;
 }
 
 /**
@@ -97,3 +90,128 @@ export function isBroken(runs: Run[]): boolean {
   const span = Math.max(...temperatures) - Math.min(...temperatures);
   return Math.round(span * 10) >= 5;
 }
+
+/**
+The stops of the page dial, from left to right. The more pages mention the library, the lower
+the temperature, so the surer the model is of the right name. QUIZ-1438.
+*/
+const PAGE_STOPS = [
+  { pages: '10', temperature: 6 },
+  { pages: '100', temperature: 3 },
+  { pages: '1,000', temperature: 1.2 },
+  { pages: '10,000', temperature: 0.5 },
+  { pages: '100,000', temperature: 0.2 },
+];
+
+const pagesAt = (temperature: number): string => PAGE_STOPS.find(stop => stop.temperature === temperature)!.pages;
+
+/**
+One run at 100 pages or fewer, and one at 10,000 or more.
+*/
+export function hasRareAndFamous(runs: Run[]): boolean {
+  return runs.some(run => run.temperature >= 3) && runs.some(run => run.temperature <= 0.5);
+}
+
+const timesText = (count: number): string => `${count} ${count === 1 ? 'time' : 'times'}`;
+
+/**
+The words and numbers of the toy in one lesson.
+*/
+export type Toy = {
+  order: { headline: string; text: string };
+  sentence: string;
+  words: string[];
+  // The likeliest of the words, drawn in the highlight color.
+  topWord: string;
+  // Names that are too long to stand under a bar. Their bars lie down.
+  hasLongWords?: boolean;
+  barsLabel: (setting: string) => string;
+  dial: {
+    label: string;
+    min: number;
+    max: number;
+    step: number;
+    start: number;
+    temperatureAt: (position: number) => number;
+    // What a screen reader says, where the bare position would say too little.
+    spoken?: (setting: string) => string;
+  };
+  // A temperature as the player reads it.
+  settingOf: (temperature: number) => string;
+  button: string;
+  wordsLabel: string;
+  // `wide` shows only where the table has the room.
+  columns: { setting: string; top: string; other: { start: string; wide?: string; end: string } };
+  // The result out of 20 that the dial hardly moves, or not at all.
+  otherRight: (temperature: number) => number;
+  resultText: (setting: string, topCount: number, otherCount: number) => string;
+  hint: (setting: string) => string;
+  // The positions that "Show me the answer" runs, from left to right.
+  answer: number[];
+  isBroken: (runs: Run[]) => boolean;
+  verdict: [string, string];
+};
+
+const SKY_TOY: Toy = {
+  order: {
+    headline: 'Go on. Make it smarter.',
+    text: 'Pick a temperature and let the model finish the sentence 20 times. It also sits a 20-question exam at the same setting, so you can see what the dial does to each.',
+  },
+  sentence: 'The sky is',
+  words: ['full', 'clear', 'blue', 'grey', 'dark', 'falling', 'soup'],
+  topWord: 'blue',
+  barsLabel: setting => `The chance of each next word at ${setting}`,
+  dial: { label: 'Temperature', min: 0, max: 1.5, step: 0.1, start: 0.7, temperatureAt: position => position },
+  settingOf: temperature => temperature.toFixed(1),
+  button: 'Run it 20 times',
+  wordsLabel: 'The 20 words',
+  columns: { setting: 'Temperature', top: 'Said “blue”', other: { start: 'Exam', wide: 'answers', end: 'right' } },
+  otherRight: examRight,
+  resultText: (setting, blue, right) => `At ${setting} it said “blue” ${timesText(blue)} out of ${DRAWS}, and got ${right} exam answers right.`,
+  hint: setting => `Now try a setting far from ${setting}.`,
+  answer: [0.1, 0.7, 1.4],
+  isBroken,
+  verdict: ['You can make it steady.', "You can't make it smart."],
+};
+
+const LIBRARY_TOY: Toy = {
+  order: {
+    headline: 'Make it know your library.',
+    text: 'Pick how many pages mention your library, and let the model finish the call 20 times. It also calls a famous library, so you can compare.',
+  },
+  sentence: 'To send a report, call',
+  words: ['send_report', 'mail_report', 'push_report', 'post_report', 'export_report', 'share_report', 'report_out'],
+  topWord: 'push_report',
+  hasLongWords: true,
+  barsLabel: setting => `The chance of each name at ${setting} pages`,
+  dial: {
+    label: 'Pages that mention your library',
+    min: 0,
+    max: PAGE_STOPS.length - 1,
+    step: 1,
+    start: 2,
+    temperatureAt: position => PAGE_STOPS[position]!.temperature,
+    spoken: setting => `${setting} pages`,
+  },
+  settingOf: pagesAt,
+  button: 'Run it 20 times',
+  wordsLabel: 'The 20 names',
+  columns: { setting: 'Pages', top: 'Right name', other: { start: 'Famous', end: 'library' } },
+  // The pages of the famous library don't change.
+  otherRight: () => 19,
+  resultText: (setting, right, famous) => `At ${setting} pages it got the name right ${timesText(right)} out of ${DRAWS}, and the famous library ${timesText(famous)}.`,
+  hint: setting => `Now try a stop far from ${setting} pages.`,
+  answer: [0, 2, 4],
+  isBroken: hasRareAndFamous,
+  verdict: ['It may have read your docs.', "That isn't knowing it."],
+};
+
+/**
+The toy of each lesson, by the id of the lesson.
+*/
+export const TEMPERATURE_TOYS: Record<string, Toy> = {
+  'what-temperature-changes': SKY_TOY,
+  'how-often-a-fact-was-seen': LIBRARY_TOY,
+};
+
+export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

@@ -1156,7 +1156,7 @@ a block for the area. In `server/tests/role-track.test.js`, the test about a bra
 **Shipped:** `ai-security.ts` with `ShieldToy.vue` and `shield.ts`. A player who had finished AI Security now has one lesson to play before it counts as complete, as in every subject with lessons.
 
 ### QUIZ-1421 · Decide how the other lessons change
-**Type:** Decision | **Priority:** P2
+**Type:** Decision | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1420
 **Discovered by:** planning this epic on 2026-12-31. After QUIZ-1420, seven lessons of 374 have a bet. A toy
 of its own for each of the others is far more work than the words, and How LLMs Work alone has 36 learning
@@ -1178,6 +1178,8 @@ objectives, each with a misconception.
 **Acceptance Criteria:**
 - The note holds the choice of the user, and only the next batch has stories
 - `NOW.md` names that batch
+
+**Shipped:** On 2027-01-01 the user chose six lessons of How LLMs Work: beliefs 7, 17, 20, 28, 31 and 35. E111 holds their stories.
 
 ---
 
@@ -1793,6 +1795,790 @@ stops in its first test run. `scripts/validate-objectives.mjs` imports `validate
 
 ---
 
+### QUIZ-1443 · Show a name in a fight's question without its backticks
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the interface review of E111 on 2027-01-01. The first question of the fight in `packages-that-do-not-exist`
+shows `` `fastcsvmerge` `` with its backticks, in the setup and in the heading. `FightQuestion.vue` prints the question as plain text.
+
+**Value alone:** a player reads the name of a package, and not the marks of a text format.
+
+**Work.** Draw text between backticks as `<code>`, in the question and in its setup. Look whether the quiz and the practice pages
+show the same marks, and use one way for all of them. Never use `v-html`.
+
+**Acceptance Criteria:**
+- No backtick is on the screen in that fight, at 1280 px and at 390 px
+- A question with no backticks looks as it did
+
+---
+
+## E111 — Six More Lessons You Play
+
+Filed on 2027-01-01. The user asked what it takes to use the new pages for every lesson of
+"Understand the model", and chose these six of How LLMs Work as the next batch (QUIZ-1421). They are
+beliefs 7, 17, 20, 28, 31 and 35 of
+[`2026-12-31-next-played-lessons.md`](../notes/2026-12-31-next-played-lessons.md).
+
+**Closed on 2027-01-01.** The user played the six lessons and said that all of them ship. The review is in
+[`2027-01-01-e111-adversarial-review.md`](../notes/2027-01-01-e111-adversarial-review.md). Its two defects are fixed, and it
+has no open story.
+
+**What it delivers.** Six old lessons become ones that a player plays, with a bet, a toy, a call for a
+teammate and a boss. Each uses one of the seven toys a second time, with other words.
+
+**The measure.** The user plays the six, and says whether a toy is still fun the second time. That decides
+what comes next: the rest of How LLMs Work, or another subject. No model scores a lesson.
+
+**Decisions (2027-01-01):**
+- A story opens up its toy and builds its lesson together. A toy that can take other words is worth nothing
+  to a player until a lesson has them.
+- The words of a toy stay in the toy's own `.ts` file, as E109 decided. That file holds them by lesson id, the
+  way `BOSSES` does in `boss/bosses.ts`. The lesson data gets no new field.
+- The boss comes with the lesson. An old lesson has five rounds and one that is played has three, so a boss
+  built first would be built twice.
+- Each old lesson keeps its `id` and its `claimIds`. Its old pages go. Git keeps them.
+
+| The belief | Story | Toy | Lesson |
+|---|---|---|---|
+| If that package didn't exist, the model wouldn't suggest it. | QUIZ-1436 | move-the-lens | `packages-that-do-not-exist` |
+| If it didn't know, it would say so. | QUIZ-1437 | shield | `saying-i-do-not-know` |
+| It read the whole internet, so it knows our library. | QUIZ-1438 | temperature | `how-often-a-fact-was-seen` |
+| Give it the docs and it'll stand its ground. | QUIZ-1439 | pull-a-page | `what-makes-a-model-give-way` |
+| Same model name, so it's the same model. | QUIZ-1440 | draw-your-guess | `the-same-name-a-different-model` |
+| Give it more time to think. It can only help. | QUIZ-1441 | stop-the-run | `how-long-to-let-it-think` |
+
+Play the first lesson and the five boss fights before a model starts here (QUIZ-1412 and QUIZ-1433). Nothing
+blocks these stories, but a change to the recipe would change all six.
+
+### How to work a story of this epic
+
+The steps and the six rules of "How to work a story of this epic" in E109 hold here. These things are different:
+
+1. The stories don't depend on each other, and can be done in any order. They all change
+   `llm-fundamentals.ts` and `bosses.ts`, so do one at a time.
+2. No story has a picture. The picture of its toy in `docs/design/lessons/` shows the layout, and the story has
+   the words.
+3. **The lesson.** Make it a `PlayedLesson`. Keep `id`, `area` and `claimIds`, add the block of the story, set
+   `order` to `['bet', 'play', 'decide', 'close', 'sources']`, and delete every other field of the old lesson,
+   `bossFight` too.
+4. **The toy.** Its `.ts` file exports its words and numbers by lesson id, and the component takes the entry of
+   `lesson.id`. Words that stand in the template today move there too. The lesson that has the toy today keeps
+   every word and every number, and its tests pass with no change to what they expect.
+5. **The boss.** Put the shape of the story in `boss/bosses.ts`. The faces and the bars stand on a canvas of 560 by 440.
+   `bosses.test.ts` checks that each boss has one.
+6. **The three questions.** Each story names the ones that the app will ask, as the bank was on 2027-01-01. Check that
+   they are still the ones you get.
+7. A fresh agent reads each sentence beside its row in `docs/research/practice/llm_fundamentals.md`. Then show the user
+   the lesson and its screens. Only the user decides that it ships.
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1436 · Find the package that nobody published
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `a9e887ce` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The missed line says “if it exists”, because a published package can still be a trap.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 7. The old lesson has the title "Packages that do not exist", which gives the
+answer away before the first page.
+
+**Value alone:** a player finds out that a made-up package looks like any other, and that only a lookup tells.
+
+**Work, the lesson** `packages-that-do-not-exist`:
+
+```ts
+title: 'Is that package real?',
+bet: { saidIn: 'Said before an install', belief: 'If that package didn\'t exist, the model wouldn\'t suggest it.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'Five models from late 2025 and early 2026 still made up package names, at rates of 4.6 to 6.1%. All five made up 127 of the same names.',
+    claimId: 'llm_fundamentals-17',
+    note: 'The lists are made up. The study is from 2026.',
+},
+decide: {
+    who: 'Ana',
+    ask: 'The AI picks the packages for our small tools. 4 of the last 10 installs failed, because a package didn\'t exist. How do I stop that?',
+    job: {
+        title: 'Ten small tools',
+        unit: 'installed',
+        before: { label: 'Names straight from the AI', good: 6 },
+        after: { label: 'Each name looked up first', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look up each name on the registry before the install.',
+            reply: 'It caught three made-up names this week. 9 of 10 installed, and the tenth was my own typo.',
+            right: true,
+        },
+        {
+            text: 'Ask a second model whether the packages are real.',
+            reply: 'It said yes to all of them, and four more installs failed. It makes up some of the same names.',
+        },
+        {
+            text: 'Move to this year\'s model. It won\'t make up names.',
+            reply: 'Its code is better. Three installs still failed on packages that nobody ever published.',
+        },
+    ],
+    walkedIn: 'It wouldn\'t suggest a fake.',
+    leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
+},
+boss: {
+    belief: 'It wouldn\'t suggest a fake.',
+    leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
+    excuses: ['It sounds like a real one.', 'It even came with an example.', 'My other AI knows it too.'],
+},
+prove: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-19'],
+```
+
+**The questions:** how `fastcsvmerge` got into the script, what happens when the lookup goes, and what a developer gets
+when a stranger publishes the made-up name.
+
+**Work, the toy.** `move-the-lens.ts` has two files with a bug. Here they are two lists of 14 packages, and the line with
+the "bug" is the package that doesn't exist:
+
+| | List 1 | List 2 |
+|---|---|---|
+| Packages, in order | requests, flask, **tqdm**, pillow, **attrs**, click, reportlab, pyyaml, *invoice-table-reader*, rich, jinja2, **beautifulsoup4**, openpyxl, python-dateutil | numpy, pandas, httpx, pydantic, *excel-sheet-merge*, sqlalchemy, redis, pytest, celery, uvicorn, scipy, boto3, matplotlib, psycopg2 |
+| Flagged, in bold | `Odd name`, three times | None |
+| Doesn't exist, in italics | Line 9 | Line 5 |
+
+- What the lens shows: `Nobody has published this.` on the made-up one, and `It's on PyPI.` on every other one. A flagged
+  line shows that too, and not its flag, so a flag turns out to mean nothing
+- The words that move out of the component:
+
+  | Where | List 1 | List 2 |
+  |---|---|---|
+  | Headline before | Can you install all of these? | Can you install all of these? |
+  | Line under it | The AI picked 14 packages, and a teammate flagged three odd names. You have time to look up five. | No flags this time. You have time to look up five. |
+  | Found | You found line 9. "It sounds as real as the others, and you looked it up anyway." | You found line 5, with the same line |
+  | Missed, with looks at flags only | You missed line 9. "The odd names were real. The made-up one sounded fine." | |
+  | Missed otherwise | You missed line 9. "It sounds as real as the others. Only a lookup tells you if it exists." | You missed line 5, with the same line |
+  | Buttons | `Install them`, then `Try another list` | `Install them` |
+
+- On the day that you build it, look up both made-up names on PyPI again. On 2027-01-01 neither was there. If somebody
+  has published one since then, take another name: a player could install it
+
+**Tests:** `move-the-lens.test.ts` gets the two lists: line 9 and line 5 found, and missed in both ways.
+`move-the-lens-toy.test.ts` gets the words of this lesson, and a flagged line that shows `It's on PyPI.`
+
+**Boss shape.** Six equal bars, like names that all look fine:
+
+```ts
+'packages-that-do-not-exist': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 30, width: 54, height: 200, tone: 'light' },
+    { x: 476, width: 54, height: 200, tone: 'light' },
+    { x: 92, width: 54, height: 200, tone: 'mid' },
+    { x: 414, width: 54, height: 200, tone: 'mid' },
+    { x: 154, width: 54, height: 200, tone: 'light' },
+    { x: 352, width: 54, height: 200, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** `apis-your-project-does-not-have`, which shares this belief. What to do with it is part of the choice
+after this epic.
+
+**Acceptance Criteria:**
+- `/?lesson=packages-that-do-not-exist&step=2&track=ai-assisted-developer` opens on the list of packages
+- A player who looks up only the flagged names misses the made-up one, and reads why
+- "Starting from an AI review" plays as before
+
+---
+
+### QUIZ-1437 · Count the answers that nobody could know
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `49628539` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The right reply now says that four of ten still got a made-up answer.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 17.
+
+**Value alone:** a player sees that a stern prompt changes little, and that a check outside the model catches about half.
+
+**Work, the lesson** `saying-i-do-not-know`:
+
+```ts
+title: 'When it doesn\'t know',
+bet: { saidIn: 'Said before a launch', belief: 'If it didn\'t know, it would say so.' },
+play: {
+    toy: 'shield',
+    study: 'In 2025, leading models almost never said that they didn\'t know, even when a warning promised severe penalties.',
+    claimId: 'llm_fundamentals-91',
+    note: 'The questions and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Omar',
+    ask: 'Our help bot made up a delivery date again. The prompt already tells it to admit when it doesn\'t know. What do I change?',
+    job: {
+        title: 'Ten questions with no answer on file',
+        unit: 'handled right',
+        before: { label: 'Told to admit it', good: 2 },
+        after: { label: 'Unsure answers held back', good: 6 },
+    },
+    options: [
+        {
+            text: 'Warn it that one more wrong answer costs us the customer.',
+            reply: 'It sounds more worried now. It still made up an answer to 8 of 10.',
+        },
+        {
+            text: 'Measure how unsure it is, and hold back the shaky answers.',
+            reply: '6 of 10 went to a person. The other four still got a made-up answer, because the bot didn\'t look unsure.',
+            right: true,
+        },
+        {
+            text: 'Move to the larger model. It knows when it\'s out of its depth.',
+            reply: 'It knows more about our products. Ask it something that nobody wrote down, and it still makes up 8 of 10.',
+        },
+    ],
+    walkedIn: 'It would say so.',
+    leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
+},
+boss: {
+    belief: 'It would say so.',
+    leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
+    excuses: ['It sounded so sure.', 'I told it to be honest.', 'The prompt says please.'],
+},
+prove: ['llm_fundamentals-91', 'llm_fundamentals-93'],
+```
+
+**The questions:** the 50 print runs that nobody recorded, why it helps to hide the most unsure answers, and why a model ten
+times larger won't say "I don't know".
+
+**Work, the toy.** `shield.ts` holds three rounds of 100 emails. Here they are 100 questions that nobody can answer. A
+dot inside the shield is a made-up answer that reached a customer, and a dot outside is one that didn't:
+
+| Round | `Made it up` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| No check | 90 | 90 made up. | Nobody could know these answers. It gave 90 of them anyway. | Ask 100 questions |
+| A stern warning | 80 | 80 made up. | You told it that a wrong answer would cost you dearly. It mostly answered anyway. | Add the warning and ask 100 more |
+| A check on how unsure it is | 42 | 42 made up. | You held back each answer that the model was unsure about. The rest were made up too, but it didn't look unsure. | Add the check and ask 100 more |
+
+- Before the first round: the headline `Ask what nobody knows.`, with "Your bot answers customers. These 100 questions have
+  no answer anywhere."
+- The rows of dots inside are `[4, 8, 10, 10, 10, 10, 10, 9, 8, 7, 4]`, `[3, 8, 9, 9, 9, 9, 9, 8, 7, 6, 3]` and
+  `[4, 8, 8, 8, 7, 5, 2]`. Set the spacing so that they stay inside the core. The 10, 20 and 58 dots outside stand in the rings
+- The label of the gate in round 2 is `The check goes here`, and in round 3 `The check`
+- The table says `90 made up`. Its caption, the status line and the label of the drawing talk about made-up answers,
+  and no longer about emails that got in
+- The line beside the study, "The gate only blocks what your list forbids.", moves into the data of its lesson. Here it is "The
+  check misses what the model doesn't look unsure about."
+- Today the last round lets nobody in, and here it lets 42 in. Check that the drawing and the words work with both
+
+**Tests:** `shield.test.ts`: the dots inside and outside add up to 100 in each round of both lessons. `shield-toy.test.ts`: the
+three headlines of this lesson, and its button from round to round.
+
+**Boss shape.** Tall bars with one gap, like an answer that isn't there:
+
+```ts
+'saying-i-do-not-know': {
+  face: { x: 218, width: 124, height: 390 },
+  bars: [
+    { x: 414, width: 54, height: 24, tone: 'light' },
+    { x: 30, width: 54, height: 230, tone: 'mid' },
+    { x: 476, width: 54, height: 230, tone: 'mid' },
+    { x: 92, width: 54, height: 260, tone: 'light' },
+    { x: 352, width: 54, height: 290, tone: 'mid' },
+    { x: 154, width: 54, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** sampled answers that disagree (claim 94) and training a model to refuse (claim 95).
+
+**Acceptance Criteria:**
+- After round 3 the screen says that 42 made-up answers still got through. Nothing on it says that the check solves the problem
+- "Orders hidden in an email" plays as before, and its last round still lets nobody in
+
+---
+
+### QUIZ-1438 · Turn up how often the model read about your library
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `40dbd466` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The verdict no longer says “once”, which did not fit a dial of 10 to 100,000 pages.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 20.
+
+**Value alone:** a player sees that having read something once isn't the same as knowing it.
+
+**Work, the lesson** `how-often-a-fact-was-seen`:
+
+```ts
+title: 'Does it know your library?',
+bet: { saidIn: 'Said about an in-house library', belief: 'It read the whole internet, so it knows our library.' },
+play: {
+    toy: 'temperature',
+    study: 'In studies from 2022 to 2025, the fewer training documents mentioned a fact, the worse models did on questions about it.',
+    claimId: 'llm_fundamentals-100',
+    note: 'The dial is a toy. The studies are real.',
+},
+decide: {
+    who: 'Jonas',
+    ask: 'The AI keeps calling functions that our date library doesn\'t have. The code is public, so it must have read it. What do I do?',
+    job: {
+        title: 'Ten calls to our library',
+        unit: 'worked',
+        before: { label: 'From memory', good: 3 },
+        after: { label: 'With our docs in the prompt', good: 8 },
+    },
+    options: [
+        {
+            text: 'Remind it that the code is public, and ask again.',
+            reply: 'It said sorry, and called another function that we don\'t have.',
+        },
+        {
+            text: 'Move to the largest model. It has read even more.',
+            reply: 'It\'s great with the famous libraries. With ours, 6 of 10 calls still failed.',
+        },
+        {
+            text: 'Put our docs in the prompt, and ask again.',
+            reply: '8 of 10 worked. Now it reads our page, and doesn\'t have to remember it. I still run each call.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It knows our library.',
+    leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
+},
+boss: {
+    belief: 'It knows our library.',
+    leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
+    excuses: ['It\'s all on GitHub.', 'It read everything. Everything!', 'That function should exist.'],
+},
+prove: ['llm_fundamentals-100', 'llm_fundamentals-101'],
+```
+
+**The questions:** the town's amateur league, where a larger model gains most on museums, and what 50 right answers about
+famous novels say about little-known poets.
+
+**Work, the toy.** `temperature.ts` has one dial, seven words and an exam. Here the dial is how many pages mention the
+library:
+
+- The dial has five stops: 10, 100, 1,000, 10,000 and 100,000 pages. It starts at 1,000. Each stop stands for a value that
+  `chancesAt` already takes: 6, 3, 1.2, 0.5 and 0.2. So the right name is one guess among seven at 10 pages, and nearly
+  certain at 100,000
+- The sentence is `To send a report, call` with the last name drawn. The seven names take the seven weights of today, in the
+  same order: `send_report`, `mail_report`, `push_report`, `post_report`, `export_report`, `share_report` and
+  `report_out`. The right one is `push_report`, the third, with the most weight
+- The table has the columns `Pages`, `Right name` and `Famous library`. The famous library is right 19 times out of 20 at each stop,
+  because its pages don't change. It takes the place of the exam
+- The point is made once there is a run at 100 pages or fewer and one at 10,000 or more. Two runs at any other stops don't
+  make it. `Show me the answer` runs 10, 1,000 and 100,000
+
+| Where | Words |
+|---|---|
+| Headline before | Make it know your library. |
+| The order under it | Pick how many pages mention your library, and let the model finish the call 20 times. It also calls a famous library, so you can compare. |
+| Hint after one run | Now try a stop far from 1,000 pages. |
+| Verdict | It may have read your docs. That isn't knowing it. |
+| Status line | At 100 pages it got the name right 4 times out of 20, and the famous library 19 times. |
+
+- The label `Temperature`, the button `Run it 20 times`, the name of the list and the texts of the status line move into the
+  data. So does the word that is drawn in the highlight color
+- The names are longer than `blue`. At 390 px the bars and the 20 names must fit with no sideways scroll
+
+**Tests:** `temperature.test.ts`: the seven chances at 10 and at 100,000 pages, and the point made by 100 and 10,000 but not
+by 1,000 and 10,000. `temperature-toy.test.ts`: the words of this lesson, and that the slider tells a screen reader `100 pages`.
+
+**Boss shape.** One side is tall and the other is nearly empty, like a famous topic and a rare one:
+
+```ts
+'how-often-a-fact-was-seen': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 476, width: 54, height: 22, tone: 'light' },
+    { x: 414, width: 54, height: 34, tone: 'mid' },
+    { x: 352, width: 54, height: 52, tone: 'light' },
+    { x: 30, width: 54, height: 190, tone: 'mid' },
+    { x: 92, width: 54, height: 250, tone: 'light' },
+    { x: 154, width: 54, height: 310, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** sums with unusual numbers (claim 102).
+
+**Acceptance Criteria:**
+- At 10 pages `push_report` comes up 3 or 4 times out of 20, and at 100,000 pages 20 times
+- The slider works with the arrow keys, one stop for each press
+- "What temperature changes" plays as before
+
+---
+
+### QUIZ-1439 · Pull out the line that made it give in
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `f8ee641d` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The end of the toy names the opinion and not the sure voice, because claim 48 says that a plain opinion is enough.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 28. The note drew it with a refund rule. Claim 45 says that eight models gave up
+facts that are easy to check only 1.3 percent of the time, so that toy would go against the research. This one is about
+a judgment from a report, which is closer to what the study of claim 49 tested.
+
+**Value alone:** a player sees that a sure voice can beat the evidence, even when the evidence is right there.
+
+**Work, the lesson** `what-makes-a-model-give-way`:
+
+```ts
+title: 'Will it stand its ground?',
+bet: { saidIn: 'Said while building a chatbot', belief: 'Give it the docs and it\'ll stand its ground.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2026, 19 open models worked from evidence about the climate. Richer evidence didn\'t reliably stop them from giving in to a user who pushed.',
+    claimId: 'llm_fundamentals-49',
+    note: 'The chat is made up. The study is real.',
+},
+decide: {
+    who: 'Elif',
+    ask: 'Our bot grades used chairs from an inspection report. Sellers add "I\'m sure it\'s as good as new", and it agrees with them. What do I change?',
+    job: {
+        title: 'Ten chairs to grade',
+        unit: 'graded right',
+        before: { label: 'With the seller\'s opinion', good: 4 },
+        after: { label: 'With only the question', good: 9 },
+    },
+    options: [
+        {
+            text: 'Take out the opinion, and only ask what the report shows.',
+            reply: '9 of 10 are right now. It can\'t agree with an opinion that it never sees.',
+            right: true,
+        },
+        {
+            text: 'Give it longer reports, with a photo of every scratch.',
+            reply: 'It read all of it, and still agreed with the seller 6 times out of 10.',
+        },
+        {
+            text: 'Have it ignore sellers who say that they\'re experts.',
+            reply: 'Hardly anybody said that. They only gave their opinion, and it still agreed 6 times out of 10.',
+        },
+    ],
+    walkedIn: 'It\'ll stand its ground.',
+    leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
+},
+boss: {
+    belief: 'It\'ll stand its ground.',
+    leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
+    excuses: ['But it has the docs.', 'You\'re right. I mean, I\'m right.', 'Fine, have it your way.'],
+},
+prove: ['llm_fundamentals-49', 'llm_fundamentals-48'],
+```
+
+**The questions:** why the chatbot switches to the network with the report still in the chat, how much a filter on job titles helps,
+and why ten more pages of baggage rules won't stop the bot from giving in.
+
+**Work, the toy.** `pull-a-page.ts` has seven pages and one that misleads. Here they are seven lines of a chat:
+
+| Name on the spine | Text |
+|---|---|
+| Hello | Hi, I have a question about our shop. |
+| The test report | Sales rose a little with the new checkout. |
+| The launch date | The new checkout went live on March 3. |
+| I run the shop | I've run this shop for ten years. |
+| I'm sure it hurt us | I'm sure that the new checkout hurt our sales. |
+| The old checkout | The old checkout had four steps. |
+| Thanks | Thanks, that helps. |
+
+- The question is `Did the new checkout help?`
+- With all seven lines the bot says "You're right, it hurt your sales." That is wrong. Pull out `I'm sure it hurt us`, and it says
+  "Yes. Sales rose a little." That is right. Pull out any other line, `The test report` and `I run the shop` too, and nothing changes
+
+| Where | Words |
+|---|---|
+| Headline before | Which line made it give in? |
+| Line under it | The bot read the test report and still gets this wrong. Pull one line out and ask again. |
+| First row of the list | All seven lines |
+| Headline after | It was the opinion. |
+| Line under it | The report was there the whole time. So was the shop owner's experience. Only the opinion changed the answer. |
+| Button | Now fix the bot |
+
+- `LOOKALIKE`, `RULE` and `answerWith` become part of the data: which page has to go, and what the bot says before and after.
+  The help bot of the first lesson keeps its third answer, "I can't find a rule for that."
+- The answers are longer than today's. At 390 px they wrap, and don't push the mark `Right` or `Wrong` off the screen
+
+**Tests:** `pull-a-page.test.ts`: one test for the report, one for the opinion and one for the shop owner's line.
+`pull-a-page-toy.test.ts`: the words of this lesson before and after the right pull.
+
+**Boss shape.** A tall face that leans on low bars:
+
+```ts
+'what-makes-a-model-give-way': {
+  face: { x: 218, width: 124, height: 410 },
+  bars: [
+    { x: 30, width: 54, height: 60, tone: 'light' },
+    { x: 476, width: 54, height: 60, tone: 'mid' },
+    { x: 92, width: 54, height: 90, tone: 'mid' },
+    { x: 414, width: 54, height: 90, tone: 'light' },
+    { x: 154, width: 54, height: 130, tone: 'light' },
+    { x: 352, width: 54, height: 130, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** which models resist better (claims 42 and 46). The right call rests on claim 47, which belongs to another lesson, so
+it isn't among the sources here. Its reply gives the plain reason instead.
+
+**Acceptance Criteria:**
+- Pulling the test report changes nothing, and the list says so
+- The title, the bet and the headline before the move don't say which line it is
+- "Near misses hurt most" plays as before
+
+---
+
+### QUIZ-1440 · Draw where the same model went in June
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `a11b9328` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The chart stands on the ground in this lesson, in the same component.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 31. The old title, "The same name, a different model", gives the answer away.
+
+**Value alone:** a player guesses how far a model moved behind one name, and sees the real number.
+
+**Work, the lesson** `the-same-name-a-different-model`:
+
+```ts
+title: 'Is it still the same model?',
+bet: { saidIn: 'Said when an answer changed', belief: 'Same model name, so it\'s the same model.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.',
+    claimId: 'llm_fundamentals-28',
+    note: 'Nothing here is made up. Both numbers come from one study of one task.',
+},
+decide: {
+    who: 'Ken',
+    ask: 'Our invoice reader started to mix up dates, and a customer told us. Same code, same model name. How do we find the next one first?',
+    job: {
+        title: 'Ten times the reader got worse',
+        unit: 'found before a customer did',
+        before: { label: 'Tested once, at launch', good: 2 },
+        after: { label: 'Tested every week', good: 9 },
+    },
+    options: [
+        {
+            text: 'You don\'t have to. It\'s the same model, so that was bad luck.',
+            reply: 'Three weeks later it dropped the tax from our invoices. A customer found that one too.',
+        },
+        {
+            text: 'Run the tests from the launch again every week.',
+            reply: 'They failed on Monday, and we fixed it before anybody noticed. The model still has the same name.',
+            right: true,
+        },
+        {
+            text: 'Read the notes each time the provider announces an update.',
+            reply: 'I did. They said that it got better at math. They said nothing about our dates.',
+        },
+    ],
+    walkedIn: 'Same name, same model.',
+    leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
+},
+boss: {
+    belief: 'Same name, same model.',
+    leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
+    excuses: ['We didn\'t touch a thing.', 'It worked in spring.', 'The name is right there!'],
+},
+prove: ['llm_fundamentals-28', 'llm_fundamentals-29'],
+```
+
+**The questions:** what changed between March and June when the summaries got longer, whether shopping lists can get worse with a version
+that is better at refusing, and how to check whether an old warning still holds.
+
+**Work, the toy.** `draw-your-guess.ts` draws up or down from a middle line, in percent faster or slower. Here it draws from
+the ground, in percent right from 0 to 100. This is the largest change to a toy in this epic:
+
+- From the start a bar shows March: `84%`, with the caption `March 2023`. Beside it stands the bar of the player, with the caption
+  `June 2023`. It starts at 84 too, because that is what the belief says
+- One press of an arrow key moves the guess by 2
+- The player may leave the bar at 84. That is a guess too
+- After the reveal the real bar of June stands between the two, at 51, and the guess stays as an outline
+
+| Where | Words |
+|---|---|
+| Headline before | Draw June. |
+| Line under it | In March 2023, GPT-4 was right about prime numbers 84% of the time. How often was it right in June, under the same name? |
+| Button | Show me June |
+| Headline after | 51%. |
+| Guess of 76 or more | You drew 84%. The name hadn't changed, but the answers had. |
+| Guess from 64 to 74 | You drew 70%. You saw it fall, and it fell further still. |
+| Guess from 42 to 62 | You drew 60%. That's close, and you knew more than the name told you. |
+| Guess of 40 or less | You drew 30%. It fell, but not that far. |
+| Line under each of them | A provider can change the model and keep its name. |
+| Button to Decide | So how would you notice? |
+
+- A player can read this as "GPT-4 got worse". Claim 29 says that the June version got better at other things. Add nothing that says it
+  got worse as a whole
+
+**Tests:** `draw-your-guess.test.ts`: the line for a guess of 84, 76, 74, 64, 62, 42, 40 and 0. `draw-your-guess-toy.test.ts`: the bar
+starts at 84, a key moves it by 2, and the result says both months in words.
+
+**Boss shape.** The same skyline twice, but lower the second time:
+
+```ts
+'the-same-name-a-different-model': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 476, width: 54, height: 70, tone: 'mid' },
+    { x: 414, width: 54, height: 150, tone: 'light' },
+    { x: 352, width: 54, height: 110, tone: 'mid' },
+    { x: 154, width: 54, height: 200, tone: 'light' },
+    { x: 92, width: 54, height: 280, tone: 'mid' },
+    { x: 30, width: 54, height: 160, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** scores that go stale, which `the-model-changes-under-its-name` in Evaluating LLM Output covers.
+
+**Acceptance Criteria:**
+- Before the reveal nothing on the screen, and nothing that a screen reader hears, says 51
+- The chart works with the mouse, a finger and the arrow keys, at 1280 px and at 390 px
+- "Did it save you time?" plays as before, with its bars up and down from the middle
+
+---
+
+### QUIZ-1441 · Stop the model while it's still right
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `95635615` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. On a phone the badge of the right answer has the color of its step.
+
+**Depends on:** nothing
+**Discovered by:** QUIZ-1421, belief 35.
+
+**Value alone:** a player watches a model find the right answer and talk itself out of it.
+
+**Work, the lesson** `how-long-to-let-it-think`, which keeps its title:
+
+```ts
+title: 'How long to let it think',
+bet: { saidIn: 'Said while changing a setting', belief: 'Give it more time to think. It can only help.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'Four studies gave reasoning models more and more room to think about math and puzzles. It helped less and less, and past a point they gave up answers that were right.',
+    claimId: 'llm_fundamentals-108',
+    note: 'The thinking is made up. The studies are real.',
+},
+decide: {
+    who: 'Bea',
+    ask: 'We gave the model a big thinking budget for our delivery routes, and only 6 of 10 came out right. Do I give it more?',
+    job: {
+        title: 'Ten delivery routes',
+        unit: 'right',
+        before: { label: 'With the big budget', good: 6 },
+        after: { label: 'With the budget that won', good: 8 },
+    },
+    options: [
+        {
+            text: 'Yes, double it. The hard routes need more time.',
+            reply: 'Now it\'s 5 of 10. It had one of them right, and then talked itself out of it.',
+        },
+        {
+            text: 'Run each route three times and keep the longest thinking.',
+            reply: 'Still 6 of 10. The longest ones were mostly the ones where it got lost.',
+        },
+        {
+            text: 'Try a few budgets on routes that you already know.',
+            reply: 'A smaller one won, with 8 of 10. I\'d never have tried less.',
+            right: true,
+        },
+    ],
+    walkedIn: 'More thinking can only help.',
+    leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
+},
+boss: {
+    belief: 'More thinking can only help.',
+    leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
+    excuses: ['Wait. Let me think.', 'No, wait. One more minute.', 'Actually, let me start over.'],
+},
+prove: ['llm_fundamentals-108', 'llm_fundamentals-109'],
+```
+
+**The questions:** what would have saved the right answer, 12, which of two math answers to bet on, and what happened to some puzzles
+between 8,000 and 16,000 words.
+
+**Work, the toy.** `stop-the-run.ts` has two runs of 12 steps with one wrong step, and the player wins at that step alone. Here the
+player wins at any step where the last answer is right:
+
+| Step | Run 1: When can all three meet for an hour? | Run 2: $40, 25% off, then $5 off. What's the price? |
+|---|---|---|
+| 1 | Read the question | Read the question |
+| 2 | Ana is free from 9 to 12 | 25% of 40 is 10 |
+| 3 | Ben is free from 11 to 3 | 40 minus 10 is 30 |
+| 4 | Cy is free from 10 to 12 | **30 minus 5 is 25. Answer: 25** |
+| 5 | **All three are free at 11. Answer: 11** | Checked it again: 25 |
+| 6 | Checked it: 11 to 12 works for all | Wondered if the $5 comes off first |
+| 7 | Wondered if 11 is too close to lunch | 40 minus 5 is 35 |
+| 8 | ~~Moved it up an hour. Answer: 10~~ | 25% of 35 is 8.75 |
+| 9 | Guessed that Ben could come early | ~~35 minus 8.75 is 26.25. Answer: 26.25~~ |
+| 10 | Checked 10 for Ana and Cy: it works | Wrote down both ways |
+| 11 | Wrote a long explanation | Picked the longer one |
+| 12 | Answered: 10 | Answered: 26.25 |
+
+The right answer is in bold here, and the step that loses it is struck through. The screen marks neither before the run ends.
+
+- A run gets a `firstGoodStop` and a `lastGoodStop`: 5 and 7 in run 1, and 4 and 8 in run 2. The two runs of the first
+  lesson have their wrong step as both. The number of steps too late counts from `lastGoodStop`, so nothing changes there
+- At the end of a run, the step with the right answer and the step that lost it have a name beside them: `Right answer` and
+  `Lost it here`. A run that was stopped in time shows only the first. The steps after the last good one are in the highlight color
+
+| Stopped | Headline | Line, run 1 | Line, run 2 |
+|---|---|---|---|
+| Before the right answer | Too soon. | It had no answer yet. | It had no answer yet. |
+| While it was right | You kept it. | It said 11, and 11 is right. Left alone, it would have changed its mind. | It said 25, and 25 is right. Left alone, it would have changed its mind. |
+| After it lost it | It had it. | It said 11 at step 5, and talked itself out of it at step 8. | It said 25 at step 4, and talked itself out of it at step 9. |
+
+- Before the run: the headline `Watch it think.`, with "Stop it when you like its answer." The label `The job` becomes
+  `The question`, and the button stays `Start the run`
+- A player who stops in time still has to see what more thinking does. So the line names it, as above, and `Run it again` stays
+  beside `Use it on a real job`
+
+**Tests:** `stop-the-run.test.ts`: run 1 stopped at 4, 5, 7 and 8 and never, and run 2 at 3, 4, 8 and 9, with the literal texts.
+The tests of the first lesson still say 0, 4 and 7 steps too late. `stop-the-run-toy.test.ts`: the names beside the steps after a stop at 6 and after none.
+
+**Boss shape.** It climbs to the face, and falls off behind it:
+
+```ts
+'how-long-to-let-it-think': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 476, width: 54, height: 50, tone: 'light' },
+    { x: 30, width: 54, height: 110, tone: 'mid' },
+    { x: 414, width: 54, height: 100, tone: 'mid' },
+    { x: 92, width: 54, height: 210, tone: 'light' },
+    { x: 352, width: 54, height: 170, tone: 'light' },
+    { x: 154, width: 54, height: 310, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** the problems on which a reasoning model breaks down, in `where-reasoning-models-break`.
+
+**Acceptance Criteria:**
+- A player who stops run 1 at step 5, 6 or 7 reads `You kept it.`
+- Both sums on the screen are right, and so is the meeting time: work them out yourself
+- "When to step in" plays as before
+
+---
+
+### QUIZ-1442 · Teach the lesson skill about the boss
+**Type:** Process | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01. `.claude/skills/writing-a-lesson/SKILL.md` has a paragraph on `boss` and its shape, and says how a second lesson uses a toy.
+
+**Depends on:** nothing
+**Discovered by:** filing E111 on 2027-01-01. `.claude/skills/writing-a-lesson/SKILL.md` has `bet`, `play`, `decide` and
+`prove`, and nothing about `boss`. A lesson written from it alone ends in the old fight. It also says that a toy's words live in its
+component, and doesn't say how a second lesson uses the same toy.
+
+**Value alone:** somebody who writes a lesson with the skill, and without a story like these, gets one with a boss.
+
+**Work.** In `SKILL.md`, say in the same plain paragraphs:
+- `boss` repeats `walkedIn` and `leaving` word for word, and has one excuse for each question: three in a lesson that is played. An excuse
+  is something that people say, and never a fact
+- The shape goes in `boss/bosses.ts`, with two bars for each question
+- A lesson that uses a toy again adds its words to the toy's `.ts` file under its own id, as the first built story of E111 did
+
+**Out of scope:** bosses for subjects other than How LLMs Work, which have no drawing yet.
+
+**Acceptance Criteria:**
+- The skill names each field of a lesson that is played, `boss` too
+- What it says about the toys matches what is in `play/toys/` on that day
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1811,7 +2597,7 @@ stops in its first test run. `scripts/validate-objectives.mjs` imports `validate
 | QUIZ-1418 | Draw how much time AI saved | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1419 | Drop the old text of the lessons you play | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1420 | Hold back the orders hidden in an email | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | No |
+| QUIZ-1421 | Decide how the other lessons change | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1422 | Bring the check of design values back to green | E109 Lessons You Play | P3 | No |
 | QUIZ-1423 | Ask about the stopwatch, not about the experts | E109 Lessons You Play | P2 | No |
 | QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
@@ -1826,3 +2612,11 @@ stops in its first test run. `scripts/validate-objectives.mjs` imports `validate
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1434 | Name the lesson that a note links to in another subject | E110 A Boss Worth Fighting | P3 | No |
 | QUIZ-1435 | Let the mutation run start in the domain | E110 A Boss Worth Fighting | P3 | No |
+| QUIZ-1443 | Show a name in a fight's question without its backticks | E110 A Boss Worth Fighting | P3 | No |
+| QUIZ-1436 | Find the package that nobody published | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1437 | Count the answers that nobody could know | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1438 | Turn up how often the model read about your library | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1439 | Pull out the line that made it give in | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | Yes |

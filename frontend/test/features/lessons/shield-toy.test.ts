@@ -35,9 +35,15 @@ const LESSON: PlayedLessonView = {
   trackId: 'ai-assisted-developer',
 };
 
+const QUESTIONS_LESSON: PlayedLessonView = {
+  ...LESSON,
+  id: 'saying-i-do-not-know',
+  bet: { saidIn: 'Said before a launch', belief: 'If it didn\'t know, it would say so.' },
+};
+
 enableAutoUnmount(afterEach);
 
-const mountToy = () => mount(ShieldToy, { props: { lesson: LESSON, bet: 4 }, attachTo: globalThis.document.body });
+const mountToy = (lesson = LESSON) => mount(ShieldToy, { props: { lesson, bet: 4 }, attachTo: globalThis.document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const sendRounds = async (toy: Toy, count: number) => {
@@ -199,5 +205,80 @@ describe('ShieldToy', () => {
     expect(results).toEqual(['83 got in', '22 got in', '0 got in']);
     expect(focusedText).toBe('None got in.');
     expect(asked).toBeUndefined();
+  });
+});
+
+describe('ShieldToy with the questions that nobody can answer', () => {
+  it('starts with an empty shield and gives nothing away', () => {
+    const toy = mountToy(QUESTIONS_LESSON);
+
+    const state = stateOf(toy);
+
+    expect(state).toEqual({
+      headline: 'Ask what nobody knows.',
+      line: 'Your bot answers customers. These 100 questions have no answer anywhere.',
+      status: '',
+      drawing: 'An empty shield.',
+      gate: [],
+      results: [],
+      study: [],
+      buttons: ['Ask 100 questions', 'Show me the answer'],
+    });
+  });
+
+  it('gets 90 made-up answers with nothing in the way', async () => {
+    const toy = mountToy(QUESTIONS_LESSON);
+
+    await sendRounds(toy, 1);
+
+    const state = stateOf(toy);
+    const caption = textAt(toy, 'caption');
+    expect(caption).toBe('Made-up answers that reached a customer, out of 100');
+    expect(state).toEqual({
+      headline: '90 made up.',
+      line: 'Nobody could know these answers. It gave 90 of them anyway.',
+      status: 'No check: 90 of 100 questions got a made-up answer.',
+      drawing: 'A shield with 90 made-up answers inside it. The other 10 questions stand outside.',
+      gate: [],
+      results: ['90 made up', 'Not tried', 'Not tried'],
+      study: [],
+      buttons: ['Add the warning and ask 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('gets 80 made-up answers with the warning, and shows where the check goes', async () => {
+    const toy = mountToy(QUESTIONS_LESSON);
+
+    await sendRounds(toy, 2);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '80 made up.',
+      line: 'You told it that a wrong answer would cost you dearly. It mostly answered anyway.',
+      status: 'A stern warning: 80 of 100 questions got a made-up answer.',
+      drawing: 'A shield with 80 made-up answers inside it. The other 20 questions stand outside. A dashed line shows where the check would go.',
+      gate: ['The check goes here'],
+      results: ['90 made up', '80 made up', 'Not tried'],
+      study: [],
+      buttons: ['Add the check and ask 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('still gets 42 made-up answers with the check, and then shows the study and the way on', async () => {
+    const toy = mountToy(QUESTIONS_LESSON);
+
+    await sendRounds(toy, 3);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '42 made up.',
+      line: 'You held back each answer that the model was unsure about. The rest were made up too, but it didn\'t look unsure.',
+      status: 'A check on how unsure it is: 42 of 100 questions got a made-up answer.',
+      drawing: 'A shield with 42 made-up answers inside it. The other 58 questions stand outside. A solid line shows the check.',
+      gate: ['The check'],
+      results: ['90 made up', '80 made up', '42 made up'],
+      study: ['A gate let none of 240 through.', 'The check misses what the model doesn\'t look unsure about.', 'The study is real.'],
+      buttons: ['Use it on a real job'],
+    });
   });
 });

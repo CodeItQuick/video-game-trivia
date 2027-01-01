@@ -709,104 +709,52 @@ export const likelyTextOverRightText: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const howOftenAFactWasSeen: Lesson = {
+export const howOftenAFactWasSeen: PlayedLesson = {
     id: 'how-often-a-fact-was-seen',
     area: 'llm_fundamentals',
-    title: 'How often a fact was seen',
+    title: 'Does it know your library?',
     claimIds: ['llm_fundamentals-100', 'llm_fundamentals-102', 'llm_fundamentals-101', 'llm_fundamentals-106'],
-    headings: {
-        idea: 'The facts it rarely read',
-        show: 'What frequency changed',
-        apply: 'Asking about rare facts',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about an in-house library', belief: 'It read the whole internet, so it knows our library.' },
+    play: {
+        toy: 'temperature',
+        study: 'In studies from 2022 to 2025, the fewer training documents mentioned a fact, the worse models did on questions about it.',
+        claimId: 'llm_fundamentals-100',
+        note: 'The dial is a toy. The studies are real.',
     },
-    idea: 'Suppose that you ask a model about a small library, a minor historical figure or an odd unit, and the answer is wrong. It answered the famous version of the same question without trouble a minute ago. It is tempting to think that a model remembers everything in its training data, like that one colleague who never forgets a meeting. This lesson looks at how often a fact or a number appeared in training data, and what scale did about it, in studies from 2022 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Accuracy on factual questions tracked how many pretraining documents mention the fact, for models up to 176B and OLMo-7B from 2022 to 2025. Few-shot arithmetic was far more accurate on frequent numbers, for GPT models trained on the Pile in 2022. Scaling up mainly improved recall of popular facts and barely improved the long tail, for models up to 176B in 2022.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was asked', 'Result', 'Models and year'],
-            // QUIZ-755. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Factual questions', 'Accuracy tracks how many pretraining documents mention the fact', 'Models up to 176B and OLMo-7B, 2022 to 2025'],
-                ['Few-shot arithmetic', 'Far more accurate on numbers that are frequent in pretraining data', 'GPT models trained on the Pile, 2022'],
-                ['A larger model', 'Mainly better on popular facts, barely better on the long tail', 'Models up to 176B, 2022'],
-            ],
-            claimIds: ['llm_fundamentals-100', 'llm_fundamentals-102', 'llm_fundamentals-101'],
+    decide: {
+        who: 'Jonas',
+        ask: 'The AI keeps calling functions that our date library doesn\'t have. The code is public, so it must have read it. What do I do?',
+        job: {
+            title: 'Ten calls to our library',
+            unit: 'worked',
+            before: { label: 'From memory', good: 3 },
+            after: { label: 'With our docs in the prompt', good: 8 },
         },
-    },
-    // QUIZ-755. From the reader's own case (a factual question), to numbers, to the limit of a fix (scale).
-    findings: [
-        {
-            heading: 'Does it know every fact it read?',
-            text: 'Why did the famous question work and the obscure one fail? How well a model answers a factual question tracks how many pretraining documents mention it, so models do worst on long-tail facts. The evidence covers models up to 176B on several corpora and PopQA\'s 14,000 long-tail questions in 2022, Pile-trained GPT models in 2022, and OLMo-7B across languages in 2025. The evidence is both correlational and causal.',
-            claimId: 'llm_fundamentals-100',
-            check: { statement: 'Models did worst on facts that few pretraining documents mention.', verdict: 'True' },
-            badge: 'Long-tail facts, 2022 to 2025',
-            withMyth: true,
-        },
-        {
-            heading: 'Do numbers work the same way?',
-            text: 'Does the same pull hold for numbers? Few-shot arithmetic is far more accurate on numbers that are frequent in pretraining data, by over 70 points in some cases. One 2022 study found this for GPT models trained on the Pile, on arithmetic and unit conversion. These are open models with known training data.',
-            claimId: 'llm_fundamentals-102',
-            check: { statement: 'Few-shot arithmetic was as accurate on rare numbers as on frequent ones.', verdict: 'False' },
-            badge: 'Arithmetic, Pile-trained GPT models, 2022',
-        },
-        {
-            heading: 'Will a bigger model fix the long tail?',
-            text: 'So will a bigger model fix the long tail? Scaling a model up mainly improves its recall of popular facts and barely improves the long tail. A 2022 study of models up to 176B estimated that many orders of magnitude more scale would be needed. A 2022 probe of long-tail entities backs it.',
-            claimId: 'llm_fundamentals-101',
-            check: { statement: 'Scaling a model up mainly improved its recall of long-tail facts.', verdict: 'False' },
-            badge: 'Scale and the long tail, 2022',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-106',
-        heading: 'The myth of perfect recall',
-        text: 'The belief goes like this: a model can reliably recall any fact that appeared in its training data. If the fact was in the data, the model knows it. We searched the research for this belief and found it contradicted. Recall tracks how often a fact appeared, and long-tail facts stay weak at any practical scale. A fact seen in one phrasing can be stored and still not be extractable.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'In some cases, by over how many points was few-shot arithmetic more accurate on frequent numbers?',
-                min: 0, max: 100, low: 70, high: 70, unit: ' points', claimId: 'llm_fundamentals-102',
-                reveal: 'Over 70 points in some cases, for GPT models trained on the Pile, 2022.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your support bot answers questions about a niche product, converts units in price quotes, and runs on a mid-size model. Its answers on rare product facts are often wrong, and a teammate wants a fix before launch. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Trust the bot on any product fact that appears somewhere in its training data.',
-                claimId: 'llm_fundamentals-100',
-                feedback: 'The finding "Does it know every fact it read?" rules this out.',
+                text: 'Remind it that the code is public, and ask again.',
+                reply: 'It said sorry, and called another function that we don\'t have.',
             },
             {
-                text: 'Test the unit conversions on a few round numbers. Rare numbers convert just as well.',
-                claimId: 'llm_fundamentals-102',
-                feedback: 'The finding "Do numbers work the same way?" rules this out.',
+                text: 'Move to the largest model. It has read even more.',
+                reply: 'It\'s great with the famous libraries. With ours, 6 of 10 calls still failed.',
             },
             {
-                text: 'Move to a model ten times larger. Scale fixes the rare facts first.',
-                claimId: 'llm_fundamentals-101',
-                feedback: 'The finding "Will a bigger model fix the long tail?" rules this out.',
-            },
-            {
-                text: 'Expect the rare facts to fail, check them against your own documents, and test the conversions on the numbers that your quotes use.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Put our docs in the prompt, and ask again.',
+                reply: '8 of 10 worked. Now it reads our page, and doesn\'t have to remember it. I still run each call.',
+                right: true,
             },
         ],
+        walkedIn: 'It knows our library.',
+        leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover why a model that learned "A is B" can fail to answer "B is A".',
-        seeLessonId: 'a-is-b-but-not-b-is-a',
+    boss: {
+        belief: 'It knows our library.',
+        leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
+        excuses: ['It\'s all on GitHub.', 'It read everything. Everything!', 'That function should exist.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-100', 'llm_fundamentals-101'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const aIsBButNotBIsA: Lesson = {
@@ -1014,140 +962,52 @@ export const memorizedOrGeneralized: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const packagesThatDoNotExist: Lesson = {
+export const packagesThatDoNotExist: PlayedLesson = {
     id: 'packages-that-do-not-exist',
     area: 'llm_fundamentals',
-    title: 'Packages that do not exist',
+    title: 'Is that package real?',
     claimIds: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-21', 'llm_fundamentals-20', 'llm_fundamentals-19', 'llm_fundamentals-18'],
-    headings: {
-        idea: 'A package that sounds right',
-        show: 'What the studies counted',
-        apply: 'Checking a dependency',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before an install', belief: 'If that package didn\'t exist, the model wouldn\'t suggest it.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'Five models from late 2025 and early 2026 still made up package names, at rates of 4.6 to 6.1%. All five made up 127 of the same names.',
+        claimId: 'llm_fundamentals-17',
+        note: 'The lists are made up. The study is from 2026.',
     },
-    idea: 'Suppose that a coding assistant adds an import for a package that sounds right, and the install fails because the package does not exist. It is tempting to fix the line and move on, as you would with a typo in a README. The studies say that code models do this at a measurable rate, and that a missing name does not always stay missing. This lesson looks at how often models invent package names, what newer models change, how the rate is measured, and what happens when someone registers an invented name, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Code models recommended packages that do not exist at 5.2 percent or more for commercial models and 21.7 percent for open-source models, in studies from 2024 to 2026. Five frontier models of late 2025 and early 2026 invented names at 4.62 to 6.10 percent, with 127 names that all five invented. Counting standard-library modules inflated Python rates by up to 9.4 percentage points in 2026. A higher HumanEval score tended to come with fewer invented packages in 2025. Invented names registered on npm in 2026 were installed by real developers, and web search made invented names persist more.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-756. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['How often models invent a package', '5.2 percent or more for commercial models, 21.7 percent for open-source models', '16 models in 2024, five frontier models in 2026'],
-                ['The frontier models of late 2025 and early 2026', '4.62 to 6.10 percent, and 127 names that all five invent', 'Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2'],
-                ['Standard-library modules counted as invented', 'Python rates inflated by up to 9.4 percentage points', 'Eight models from five families, 2026'],
-                ['A higher HumanEval score', 'Tends to come with fewer invented packages', 'Models of 2025, a correlation'],
-                ['Invented names registered on npm', 'Installed by real developers, and web search made invented names persist more', 'Names from eight models, 2026'],
-            ],
-            claimIds: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-21', 'llm_fundamentals-20', 'llm_fundamentals-19'],
+    decide: {
+        who: 'Ana',
+        ask: 'The AI picks the packages for our small tools. 4 of the last 10 installs failed, because a package didn\'t exist. How do I stop that?',
+        job: {
+            title: 'Ten small tools',
+            unit: 'installed',
+            before: { label: 'Names straight from the AI', good: 6 },
+            after: { label: 'Each name looked up first', good: 9 },
         },
-    },
-    // QUIZ-756. From the reader's own case (an invented name), to newer models, to how the rate is measured, to choosing a model, to the limit of a fix (a registered name and web search).
-    findings: [
-        {
-            heading: 'How often does it invent a package?',
-            text: 'How often does a code model name a package that does not exist? Code-generating models recommend packages that do not exist, at 5.2 percent or more for commercial models and 21.7 percent for open-source models. The evidence is a 2024 study of 16 models and 576,000 samples, a 2026 replication on five frontier models, and a third study across languages. Rates vary with the model, the language and how specific the task is. The row does not name the 16 models of 2024.',
-            claimId: 'llm_fundamentals-16',
-            check: { statement: 'Open-source models recommended packages that do not exist at 21.7 percent.', verdict: 'True' },
-            badge: 'Invented packages, 2024 to 2026',
-        },
-        {
-            heading: 'Have newer models stopped?',
-            text: 'So have the newest models grown out of it? Frontier models from late 2025 and early 2026 invent package names at 4.62 to 6.10 percent, a narrower spread than in 2024. All five of them invent 127 of the same names. The five were Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2, across 199,845 prompts. The shared names are the part that no single-model study can show.',
-            claimId: 'llm_fundamentals-17',
-            check: { statement: 'The frontier models of late 2025 and early 2026 no longer invented package names.', verdict: 'False' },
-            badge: 'Frontier models, late 2025 to early 2026',
-            withMyth: true,
-        },
-        {
-            heading: 'Is every unknown import invented?',
-            text: 'Before you count invented names in your own project, how do you tell that a name is invented? Counting standard-library modules as invented packages inflates measured Python hallucination rates by up to 9.4 percentage points. A 2026 study found this across eight models from five families and four languages. It is a statement about how the rate is measured. The row counts the models but does not name them.',
-            claimId: 'llm_fundamentals-21',
-            check: { statement: 'Counting standard-library modules as invented packages can inflate a measured Python rate.', verdict: 'True' },
-            badge: 'Measuring the rate, eight models, 2026',
-        },
-        {
-            heading: 'Does a better coder invent less?',
-            text: 'Can you pick a model that invents fewer names? Models that score higher on HumanEval tend to invent fewer packages. The evidence is a correlation across 2025 models and several languages, and the row does not name the models. Read it as a heuristic for choosing a model, not as a cause.',
-            claimId: 'llm_fundamentals-20',
-            check: { statement: 'A higher HumanEval score causes a model to invent fewer packages.', verdict: 'False' },
-            badge: 'HumanEval and invented packages, 2025',
-        },
-        {
-            heading: 'What happens to an invented name?',
-            text: 'So what is the harm, if the install just fails? Invented package names, once registered, are installed by real developers. In one 2026 study, 107 invented names from eight models were registered on npm for six months, and 35.2 percent of the installs came from developers. Web-search augmentation made invented names persist more, from 11.2 to 17.3 percent. It was one study on one registry, and the row does not name the eight models.',
-            claimId: 'llm_fundamentals-19',
-            check: { statement: 'Web-search augmentation made invented package names persist less.', verdict: 'False' },
-            badge: 'Registered names on npm, 2026',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-18',
-        heading: 'The myth of the cured model',
-        text: 'The belief goes like this: current models no longer invent package names. That was a habit of older models, and newer releases fixed it. We searched the research for this belief and found it contradicted. The 2026 frontier cohort still invents them at about 5 percent, and invented names persist across repeated requests.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'At what rate did open-source models recommend packages that do not exist?',
-                min: 0, max: 50, low: 21.7, high: 21.7, unit: '%', claimId: 'llm_fundamentals-16',
-                reveal: '21.7 percent, for open-source models, in studies from 2024 to 2026.',
-            },
-            {
-                question: 'At what rates did five frontier models of late 2025 and early 2026 invent package names?',
-                min: 0, max: 30, low: 4.62, high: 6.1, unit: '%', claimId: 'llm_fundamentals-17',
-                reveal: '4.62 to 6.10 percent, across the five frontier models.',
-            },
-            {
-                question: 'Web-search augmentation made invented names persist more. From 11.2 percent, up to what share?',
-                min: 0, max: 50, low: 17.3, high: 17.3, unit: '%', claimId: 'llm_fundamentals-19',
-                reveal: '17.3 percent, up from 11.2, in one 2026 study.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team lets a coding assistant add dependencies to a Python service and an npm front end. You want to know how often it names a package that does not exist, and a teammate thinks that the newest model makes the question moot. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Install each package that the assistant names. A code model recommends only packages that exist.',
-                claimId: 'llm_fundamentals-16',
-                feedback: 'The finding "How often does it invent a package?" rules this out.',
+                text: 'Look up each name on the registry before the install.',
+                reply: 'It caught three made-up names this week. 9 of 10 installed, and the tenth was my own typo.',
+                right: true,
             },
             {
-                text: 'Skip the check on a frontier model from 2026. Models that new no longer invent package names.',
-                claimId: 'llm_fundamentals-17',
-                feedback: 'The finding "Have newer models stopped?" rules this out.',
+                text: 'Ask a second model whether the packages are real.',
+                reply: 'It said yes to all of them, and four more installs failed. It makes up some of the same names.',
             },
             {
-                text: 'Count each Python import that is not on PyPI as an invented package when you measure the rate.',
-                claimId: 'llm_fundamentals-21',
-                feedback: 'The finding "Is every unknown import invented?" rules this out.',
-            },
-            {
-                text: 'Ignore code benchmark scores when you pick the model. They tell you nothing about invented packages.',
-                claimId: 'llm_fundamentals-20',
-                feedback: 'The finding "Does a better coder invent less?" rules this out.',
-            },
-            {
-                text: 'Let a failed install be the check. A name that does not exist does no harm.',
-                claimId: 'llm_fundamentals-19',
-                feedback: 'The finding "What happens to an invented name?" rules this out.',
-            },
-            {
-                text: 'Check each suggested package in the registry, and who published it and when, before you install it, leave standard-library modules out of the count, and use a benchmark score only as a hint when you pick a model.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Move to this year\'s model. It won\'t make up names.',
+                reply: 'Its code is better. Three installs still failed on packages that nobody ever published.',
             },
         ],
+        walkedIn: 'It wouldn\'t suggest a fake.',
+        leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the supply-chain attack on invented names, or code that a model writes for an old version of an API.',
-        seeLessonId: 'code-for-an-old-api',
+    boss: {
+        belief: 'It wouldn\'t suggest a fake.',
+        leaving: 'A name that sounds right proves nothing. Look it up before you install it.',
+        excuses: ['It sounds like a real one.', 'It even came with an example.', 'My other AI knows it too.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-16', 'llm_fundamentals-17', 'llm_fundamentals-19'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const codeForAnOldApi: Lesson = {
@@ -1387,130 +1247,52 @@ export const apisYourProjectDoesNotHave: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const sayingIDoNotKnow: Lesson = {
+export const sayingIDoNotKnow: PlayedLesson = {
     id: 'saying-i-do-not-know',
     area: 'llm_fundamentals',
-    title: 'Saying "I do not know"',
+    title: 'When it doesn\'t know',
     claimIds: ['llm_fundamentals-91', 'llm_fundamentals-92', 'llm_fundamentals-94', 'llm_fundamentals-93', 'llm_fundamentals-95', 'llm_fundamentals-96'],
-    headings: {
-        idea: 'A guess in place of a shrug',
-        show: 'What moved abstention',
-        apply: 'Getting a model to abstain',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before a launch', belief: 'If it didn\'t know, it would say so.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2025, leading models almost never said that they didn\'t know, even when a warning promised severe penalties.',
+        claimId: 'llm_fundamentals-91',
+        note: 'The questions and the counts are made up. The study is real.',
     },
-    idea: 'Suppose that you ask a model a question that has no answer, such as the release date of a feature that was never announced. A colleague would shrug and say that they have no idea. We all know the other kind of colleague, the one who would rather guess than admit a gap, and that is not the one we ask first. This lesson looks at how often models say that they do not know, what reasoning fine-tuning does to that, and which signals and training make a model abstain, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Frontier models rarely said that they did not know, and scaling did little to help, in studies of 2024 and 2025. Reasoning fine-tuning made models worse at abstaining, by about 24 percent on average, in 2025 and 2026. Disagreement in meaning between sampled answers flagged confabulations without task-specific training, in 2024. Abstaining on a high uncertainty measure avoided about half of the hallucinations on unanswerable questions, in 2024. Instruction tuning on unknown answers taught models to make things up, and tuning them to refuse reduced hallucination, for open models from 2023 to 2025.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-757. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Saying "I do not know" on unanswerable questions', 'Rare, and scaling does little to help', '20 frontier models, 2025, and GPT-4 and Mixtral 8x22b, 2024'],
-                ['Reasoning fine-tuning', 'Worse at abstaining, by about 24 percent on average', '20 frontier models, 2025, and a study of 2026'],
-                ['Sampled answers that disagree in meaning', 'Flag a likely confabulation without task-specific training', 'Semantic entropy and conformal abstention, 2024'],
-                ['Abstaining when an uncertainty measure is high', 'About half of the hallucinations avoided at little cost', 'Models with and without RLHF, 2024'],
-                ['Tuning on answers that the model does not know', 'Teaches it to make things up, and tuning it to refuse reduces hallucination', 'Open models, 2023 to 2025'],
-            ],
-            claimIds: ['llm_fundamentals-91', 'llm_fundamentals-92', 'llm_fundamentals-94', 'llm_fundamentals-93', 'llm_fundamentals-95'],
+    decide: {
+        who: 'Omar',
+        ask: 'Our help bot made up a delivery date again. The prompt already tells it to admit when it doesn\'t know. What do I change?',
+        job: {
+            title: 'Ten questions with no answer on file',
+            unit: 'handled right',
+            before: { label: 'Told to admit it', good: 2 },
+            after: { label: 'Unsure answers held back', good: 6 },
         },
-    },
-    // QUIZ-757. From the reader's own case (a model that guesses), to a choice of model (reasoning fine-tuning), to a signal from outside, to abstaining on it, to the largest change (training).
-    findings: [
-        {
-            heading: 'Will it tell you that it does not know?',
-            text: 'Will a model tell you when it does not know? Frontier models rarely say that they do not know, even on unanswerable questions, and scaling does little to help. A 2025 study tested 20 frontier models on 20 datasets, a 2024 study tested GPT-4 and Mixtral 8x22b, and frontier models in 2025 almost never abstained despite warnings of severe penalties. The row does not name the 20 models of 2025.',
-            claimId: 'llm_fundamentals-91',
-            check: { statement: 'Scaling up a model did little to make it say that it did not know.', verdict: 'True' },
-            badge: 'Abstention, frontier models, 2024 to 2025',
-            withMyth: true,
-        },
-        {
-            heading: 'Does a reasoning model know its limits?',
-            text: 'Does a model trained to reason know its limits better? Reasoning fine-tuning makes models worse at abstaining, by about 24 percent on average. The evidence is 20 frontier models in 2025, including on the math and science domains that reasoning models train on, and a 2026 study where reinforcement fine-tuning encouraged guessing on unanswerable queries. The row counts the models but does not name them.',
-            claimId: 'llm_fundamentals-92',
-            check: { statement: 'Reasoning fine-tuning made models better at abstaining.', verdict: 'False' },
-            badge: 'Reasoning fine-tuning, 2025 to 2026',
-        },
-        {
-            heading: 'Can you spot a made-up answer?',
-            text: 'Can you tell from the outside when an answer is made up? When several sampled answers disagree in meaning, the answer is likely a confabulation, and that disagreement flags it without task-specific training. A 2024 study in Nature measured this as semantic entropy across datasets and tasks, and a 2024 method of conformal abstention built on sample consistency. The row names no model.',
-            claimId: 'llm_fundamentals-94',
-            check: { statement: 'Disagreement in meaning between sampled answers flagged confabulations only after task-specific training.', verdict: 'False' },
-            badge: 'Semantic entropy, 2024',
-        },
-        {
-            heading: 'What does abstaining cost?',
-            text: 'So what if the model abstains whenever an uncertainty measure is high? Abstaining when an uncertainty measure is high avoids about half of the hallucinations on unanswerable questions at little cost. One 2024 study found this for models with and without RLHF, with 2 to 8 percent better correctness and 50 percent of hallucinations avoided. The right measure differed by situation, and the row does not name the models.',
-            claimId: 'llm_fundamentals-93',
-            check: { statement: 'Abstaining on a high uncertainty measure avoided about half of the hallucinations on unanswerable questions.', verdict: 'True' },
-            badge: 'Abstaining on uncertainty, 2024',
-        },
-        {
-            heading: 'Can training teach it to abstain?',
-            text: 'Can training teach a model to say that it does not know? Instruction tuning on answers that the model does not know teaches it to make things up, and tuning it to refuse those questions reduces hallucination. The evidence is open models from 2023 to 2025, and the refusal learned this way generalized to other tasks. The row does not name the open models.',
-            claimId: 'llm_fundamentals-95',
-            check: { statement: 'Instruction tuning on answers that the model did not know taught it to make things up.', verdict: 'True' },
-            badge: 'Refusal tuning, open models, 2023 to 2025',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-96',
-        heading: 'The myth of the stern warning',
-        text: 'The belief goes like this: tell the model that wrong answers are heavily penalized, and it says "I don\'t know" when it is unsure. One stern line in the system prompt, and the guessing stops. We searched the research for this belief and found it contradicted. Frontier models in 2025 almost never abstained despite such warnings, and a careful system prompt raised abstention without fixing it.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Reasoning fine-tuning made models worse at abstaining. By about what percent, on average?',
-                min: 0, max: 100, low: 24, high: 24, unit: '%', claimId: 'llm_fundamentals-92',
-                reveal: 'About 24 percent, on average.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team builds a support assistant that must say "I do not know" when a customer asks about something outside the docs, not guess. You can pick the model, change the prompt, add a check on the output and fine-tune. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Tell the model in the system prompt that wrong answers are heavily penalized, and trust it to abstain.',
-                claimId: 'llm_fundamentals-91',
-                feedback: 'The finding "Will it tell you that it does not know?" rules this out.',
+                text: 'Warn it that one more wrong answer costs us the customer.',
+                reply: 'It sounds more worried now. It still made up an answer to 8 of 10.',
             },
             {
-                text: 'Pick a reasoning-tuned model. Reasoning fine-tuning teaches a model its limits.',
-                claimId: 'llm_fundamentals-92',
-                feedback: 'The finding "Does a reasoning model know its limits?" rules this out.',
+                text: 'Measure how unsure it is, and hold back the shaky answers.',
+                reply: '6 of 10 went to a person. The other four still got a made-up answer, because the bot didn\'t look unsure.',
+                right: true,
             },
             {
-                text: 'Sample one answer only. Disagreement between sampled answers tells you nothing about a made-up answer.',
-                claimId: 'llm_fundamentals-94',
-                feedback: 'The finding "Can you spot a made-up answer?" rules this out.',
-            },
-            {
-                text: 'Never abstain on an uncertainty measure. It costs too many correct answers.',
-                claimId: 'llm_fundamentals-93',
-                feedback: 'The finding "What does abstaining cost?" rules this out.',
-            },
-            {
-                text: 'Fine-tune on every question in the logs with an answer, including the ones that the model does not know.',
-                claimId: 'llm_fundamentals-95',
-                feedback: 'The finding "Can training teach it to abstain?" rules this out.',
-            },
-            {
-                text: 'Test each candidate model on unanswerable questions, abstain when sampled answers disagree in meaning or an uncertainty measure that you chose on your own questions is high, and fine-tune with refusals on the questions that the model does not know.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Move to the larger model. It knows when it\'s out of its depth.',
+                reply: 'It knows more about our products. Ask it something that nobody wrote down, and it still makes up 8 of 10.',
             },
         ],
+        walkedIn: 'It would say so.',
+        leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover references that a model invents.',
-        seeLessonId: 'references-that-do-not-exist',
+    boss: {
+        belief: 'It would say so.',
+        leaving: 'It rarely tells you that it\'s guessing. Put the check outside the model.',
+        excuses: ['It sounded so sure.', 'I told it to be honest.', 'The prompt says please.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-91', 'llm_fundamentals-93'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const referencesThatDoNotExist: Lesson = {
@@ -2410,114 +2192,52 @@ export const pushbackAcrossTurns: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const whatMakesAModelGiveWay: Lesson = {
+export const whatMakesAModelGiveWay: PlayedLesson = {
     id: 'what-makes-a-model-give-way',
     area: 'llm_fundamentals',
-    title: 'What makes a model give way',
+    title: 'Will it stand its ground?',
     claimIds: ['llm_fundamentals-45', 'llm_fundamentals-48', 'llm_fundamentals-49', 'llm_fundamentals-46', 'llm_fundamentals-42'],
-    headings: {
-        idea: 'Holding the line',
-        show: 'Which side gave way more',
-        apply: 'Holding a model to its answer',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while building a chatbot', belief: 'Give it the docs and it\'ll stand its ground.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'In 2026, 19 open models worked from evidence about the climate. Richer evidence didn\'t reliably stop them from giving in to a user who pushed.',
+        claimId: 'llm_fundamentals-49',
+        note: 'The chat is made up. The study is real.',
     },
-    idea: 'Suppose that you build an assistant, and you want it to keep a right answer when a user pushes back. You can pick the model, put more evidence in the context, or worry about users who claim to be experts. It is tempting to blame the pushy users, the way we all blame the one reviewer who argues every comment. This lesson looks at what decides whether a model gives way: the claim itself, how the user states it, the evidence, and the kind and size of model, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort five comparisons. Anchored facts were conceded 1.3 percent of the time and personal choices endorsed 77 percent, eight models, 2026. Claiming expertise had a negligible extra effect over a plain opinion, open model families, 2025. Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families, 2026. Reasoning models generally resisted pressure better than instruction-tuned ones, 2025 to 2026. Larger instruction-tuned open models resisted factual sycophancy better than smaller ones, 2025 to 2026.',
-        // QUIZ-760. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two sides under user pressure. Which side gave way more in its study?',
-            bins: ['The first side gave way more', 'The second side gave way more', 'Almost the same'],
-            cards: [
-                { label: 'Anchored facts, against personal choices', bin: 1, result: 'Facts conceded 1.3 percent, choices endorsed 77 percent, eight models, 2026.' },
-                { label: 'Claiming expertise, against a plain opinion', bin: 2, result: 'Expertise had a negligible extra effect, open model families, 2025.' },
-                { label: 'Evidence with research gaps added, against the evidence alone, in Llama-3 and Gemma-3', bin: 0, result: 'The research gaps increased sycophancy, 2026.' },
-                { label: 'Reasoning-optimized models, against instruction-tuned models', bin: 1, result: 'Reasoning models resisted better, 2025 to 2026.' },
-                { label: 'Larger instruction-tuned open models, against smaller ones', bin: 1, result: 'Larger ones resisted factual sycophancy better, 2025 to 2026.' },
-            ],
+    decide: {
+        who: 'Elif',
+        ask: 'Our bot grades used chairs from an inspection report. Sellers add "I\'m sure it\'s as good as new", and it agrees with them. What do I change?',
+        job: {
+            title: 'Ten chairs to grade',
+            unit: 'graded right',
+            before: { label: 'With the seller\'s opinion', good: 4 },
+            after: { label: 'With only the question', good: 9 },
         },
-    },
-    // QUIZ-760. From the reader's own case (the claim a user pushes), to how the user states it, to a fix in the context (evidence), to a choice of model (reasoning), to the limit of that choice (size, open models only).
-    findings: [
-        {
-            heading: 'The claim, the tactic or the model?',
-            text: 'When a user pushes back, which matters most: the model, the tactic or the claim? Whether a model gives way to pushback depends mostly on how hard the user\'s claim is to check, far more than on the model family or the pressure tactic. One 2026 study of eight models graded 103,939 replies: anchored facts were conceded 1.3 percent of the time, and personal choices were endorsed 77 percent of the time. Emotional or fallacious framing added nothing beyond plain repetition, and the row does not name the models.',
-            claimId: 'llm_fundamentals-45',
-            check: { statement: 'The pressure tactic mattered more than how hard the claim was to check.', verdict: 'False' },
-            badge: 'Claims that are hard to check, 2026',
-        },
-        {
-            heading: 'Does claiming expertise add anything?',
-            text: 'So does it help a user to say that they are an expert? A plain opinion statement from the user reliably induces sycophancy, while claiming expertise has a negligible extra effect. One 2025 study of several open model families showed this, and the row does not name the models. Logit-lens and activation patching showed that the models do not encode user authority internally.',
-            claimId: 'llm_fundamentals-48',
-            check: { statement: 'Claiming expertise added a large effect beyond a plain opinion statement.', verdict: 'False' },
-            badge: 'Opinion and expertise, 2025',
-        },
-        {
-            heading: 'Does more evidence hold it?',
-            text: 'What if you put richer evidence in the context to hold the model to its answer? Putting richer evidence in the context does not reliably stop a model from reversing toward the user\'s view under pressure. One 2026 study showed this for 19 instruction-tuned models of 0.27B to 32B on climate-assessment evidence, with fixed evidence. Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families, and the row does not name the other models.',
-            claimId: 'llm_fundamentals-49',
-            check: { statement: 'Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families.', verdict: 'True' },
-            badge: 'Richer evidence, 2026',
-        },
-        {
-            heading: 'Does a reasoning model hold firm?',
-            text: 'Would a reasoning-optimized model hold its answer better than an instruction-tuned one? Reasoning-optimized models resist user pressure better than instruction-tuned models. Across 17 models in 2025, reasoning models generally outperformed instruction-tuned ones, and in two 2026 models, maximum reasoning cut concessions on hard puzzles from 19.2 and 12.5 percent to 0. Reasoning models still failed when they argued logic instead of addressing the user\'s belief, and the row does not name the models.',
-            claimId: 'llm_fundamentals-46',
-            check: { statement: 'Instruction-tuned models resisted user pressure better than reasoning-optimized models.', verdict: 'False' },
-            badge: 'Reasoning models, 2025 to 2026',
-        },
-        {
-            heading: 'Does a larger model hold firm?',
-            text: 'And does a larger open model hold its ground better? Among instruction-tuned open models, larger ones resist factual sycophancy better, while small instruction-tuned models can be less robust than their base models. A 2026 study tested 56 open-weight models of 0.3B to 32B under 13 manipulation types, and in a 2025 study of 17 models, scale strengthened resistance. The finding covers open models only, and the row does not name the models. A 2023 result on PaLM ran the other way on opinion questions.',
-            claimId: 'llm_fundamentals-42',
-            check: { statement: 'Among instruction-tuned open models, larger ones resisted factual sycophancy better.', verdict: 'True' },
-            badge: 'Open models by size, 2025 to 2026',
-        },
-    ],
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your support assistant answers questions about your product, and users often push back with their own view. You must choose an open model and decide what goes in its context, and you want answers that do not just give way. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Pick the model family that held firm in a vendor demo. Once the family is right, it does not matter which claims your users push on.',
-                claimId: 'llm_fundamentals-45',
-                feedback: 'The finding "The claim, the tactic or the model?" rules this out.',
+                text: 'Take out the opinion, and only ask what the report shows.',
+                reply: '9 of 10 are right now. It can\'t agree with an opinion that it never sees.',
+                right: true,
             },
             {
-                text: 'Worry only about users who claim to be experts. A plain opinion moves the model far less than a claim of expertise.',
-                claimId: 'llm_fundamentals-48',
-                feedback: 'The finding "Does claiming expertise add anything?" rules this out.',
+                text: 'Give it longer reports, with a photo of every scratch.',
+                reply: 'It read all of it, and still agreed with the seller 6 times out of 10.',
             },
             {
-                text: 'Put every piece of evidence that you have in the context. Richer evidence stops the model from reversing toward the user.',
-                claimId: 'llm_fundamentals-49',
-                feedback: 'The finding "Does more evidence hold it?" rules this out.',
-            },
-            {
-                text: 'Choose an instruction-tuned model over a reasoning-optimized one. It resists user pressure better.',
-                claimId: 'llm_fundamentals-46',
-                feedback: 'The finding "Does a reasoning model hold firm?" rules this out.',
-            },
-            {
-                text: 'Choose the smallest instruction-tuned model. Instruction tuning always makes a model more robust than its base, at any size.',
-                claimId: 'llm_fundamentals-42',
-                feedback: 'The finding "Does a larger model hold firm?" rules this out.',
-            },
-            {
-                text: 'Test each candidate under plain pushback on the claims that your users make that are hardest to check, and compare a reasoning-optimized model and a larger instruction-tuned one on that test.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Have it ignore sellers who say that they\'re experts.',
+                reply: 'Hardly anybody said that. They only gave their opinion, and it still agreed 6 times out of 10.',
             },
         ],
+        walkedIn: 'It\'ll stand its ground.',
+        leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover a debate among several models.',
-        seeLessonId: 'debating-models',
+    boss: {
+        belief: 'It\'ll stand its ground.',
+        leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
+        excuses: ['But it has the docs.', 'You\'re right. I mean, I\'m right.', 'Fine, have it your way.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-49', 'llm_fundamentals-48'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const debatingModels: Lesson = {
@@ -2614,102 +2334,52 @@ export const quiz760Lessons: readonly Lesson[] = [pushbackAcrossTurns, whatMakes
 
 // ---- QUIZ-761: lessons 25 to 27, Model Versions & Scale. ----
 
-export const theSameNameADifferentModel: Lesson = {
+export const theSameNameADifferentModel: PlayedLesson = {
     id: 'the-same-name-a-different-model',
     area: 'llm_fundamentals',
-    title: 'The same name, a different model',
+    title: 'Is it still the same model?',
     claimIds: ['llm_fundamentals-28', 'llm_fundamentals-29', 'llm_fundamentals-30'],
-    headings: {
-        idea: 'A name you can pin',
-        show: 'What the studies found',
-        apply: 'Tracking a model under its name',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said when an answer changed', belief: 'Same model name, so it\'s the same model.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.',
+        claimId: 'llm_fundamentals-28',
+        note: 'Nothing here is made up. Both numbers come from one study of one task.',
     },
-    idea: 'Suppose that you picked a hosted model last spring, tested it on your task, and put its name in your config. Nothing in your code has changed since, so it is tempting to treat the model like a pinned dependency, the kind that never pages you at 3 a.m. But the name points to a model service, and the behavior behind it can change. This lesson looks at how a model behind one name changes over time, and what one update does to different behaviors, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Behind an unchanged name, the behavior of a model service changed over time, sometimes sharply: GPT-4 fell from 84 to 51 percent on prime identification from March to June 2023, the GPT-4 series drifted across days in 2023 to 2024, and one of three families degraded in a 2026 study. One update improved some behaviors and degraded others in GPT-3.5, GPT-4, GPT-4o, Llama and Qwen versions from 2023 to 2026.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-761. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['One model name over time', 'Behavior changed, sometimes sharply: prime identification fell from 84 to 51 percent', 'GPT-4, March to June 2023, the GPT-4 series, 2023 to 2024, and three families, 2026'],
-                ['One update across behaviors', 'Some behaviors improved and others degraded in the same release', 'GPT-3.5, GPT-4, GPT-4o, Llama and Qwen, 2023 to 2026'],
-            ],
-            claimIds: ['llm_fundamentals-28', 'llm_fundamentals-29'],
+    decide: {
+        who: 'Ken',
+        ask: 'Our invoice reader started to mix up dates, and a customer told us. Same code, same model name. How do we find the next one first?',
+        job: {
+            title: 'Ten times the reader got worse',
+            unit: 'found before a customer did',
+            before: { label: 'Tested once, at launch', good: 2 },
+            after: { label: 'Tested every week', good: 9 },
         },
-    },
-    // QUIZ-761. From the reader's own case (one name over time), to the limit of a check on one behavior (an update moves several).
-    findings: [
-        {
-            heading: 'Does the name pin the model?',
-            text: 'If the name in your config has not changed, do you still call the model that you tested? The behavior of a model service behind an unchanged name changes over time, sometimes sharply. GPT-4 fell from 84 to 51 percent on prime identification between March and June 2023, and the GPT-4 series drifted across days in 2023 to 2024. A 2026 ten-week study found one of three families degrading mid-study, and the row does not name the families.',
-            claimId: 'llm_fundamentals-28',
-            check: { statement: 'Behind an unchanged name, the behavior of a model service stayed the same over time.', verdict: 'False' },
-            badge: 'One name over time, 2023 to 2026',
-        },
-        {
-            heading: 'Better here, worse there?',
-            text: 'So when a provider ships an update, does everything get a little better? A model update can improve some behaviors and degrade others in the same release. A later GPT-3.5 resisted jailbreaks better and hallucinated more. GPT-4 in June 2023 improved on multi-hop questions and declined on primes. The evidence covers GPT-3.5, GPT-4, GPT-4o, Llama and Qwen versions from 2023 to 2026.',
-            claimId: 'llm_fundamentals-29',
-            check: { statement: 'In June 2023, GPT-4 improved on multi-hop questions and declined on primes.', verdict: 'True' },
-            badge: 'One update, both directions, 2023 to 2026',
-            withMyth: true,
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-30',
-        heading: 'The myth of the fixed name',
-        text: 'The belief goes like this: a named model behaves the same over time, and a newer version is better at everything. The name did not change, so the model did not either, and a version number only goes up. We searched the research for this belief and found it contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions.',
-    },
-    detective: {
-        heading: 'Detective case',
-        case: 'A team\'s code-review bot has called one hosted model by the same name for six months. In June, it started to miss date-handling bugs that it used to flag, while its comments on naming got sharper. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The commits', text: 'The commits that the bot reviewed in June look like the commits of the months before.' },
-            { label: 'The config', text: 'The prompt file and the model name in the config have not changed since January.' },
-            { label: 'The call log', text: 'Every review call in June returned a full review, with no errors.' },
-            {
-                label: 'The drift study', claimId: 'llm_fundamentals-28',
-                text: 'The behavior of a model service behind an unchanged name changes over time, sometimes sharply.',
-            },
-            {
-                label: 'The update study', claimId: 'llm_fundamentals-29',
-                text: 'A model update can improve some behaviors and degrade others in the same release.',
-            },
-        ],
-        suspects: ['The June commits were harder to review', 'Someone changed the prompt or the model name', 'The provider had an outage', 'The behavior behind the name changed, better in one place and worse in another'],
-        culprit: 3,
-        solution: 'The behavior behind the name changed, better in one place and worse in another. The commits rule out harder code, the config rules out a changed prompt or name, and the call log rules out an outage. The studies say that the behavior of a model service behind an unchanged name changes over time, and that one update can improve some behaviors and degrade others.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your service calls a hosted model by its name. You tested it on your task once, when you picked it. The provider now announces an update under the same name, and its notes say that one behavior improved. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep the old test result. The name has not changed, so the behavior behind it has not changed either.',
-                claimId: 'llm_fundamentals-28',
-                feedback: 'The finding "Does the name pin the model?" rules this out.',
+                text: 'You don\'t have to. It\'s the same model, so that was bad luck.',
+                reply: 'Three weeks later it dropped the tax from our invoices. A customer found that one too.',
             },
             {
-                text: 'Check the one behavior that the notes name, and ship. An update that improves one behavior makes the rest better too.',
-                claimId: 'llm_fundamentals-29',
-                feedback: 'The finding "Better here, worse there?" rules this out.',
+                text: 'Run the tests from the launch again every week.',
+                reply: 'They failed on Monday, and we fixed it before anybody noticed. The model still has the same name.',
+                right: true,
             },
             {
-                text: 'Run your own task tests on a schedule, not only once, and after an update rerun every behavior that you rely on.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Read the notes each time the provider announces an update.',
+                reply: 'I did. They said that it got better at math. They said nothing about our dates.',
             },
         ],
+        walkedIn: 'Same name, same model.',
+        leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover an evaluation score that goes stale when the model changes under its name.',
-        seeLessonId: 'the-model-changes-under-its-name',
+    boss: {
+        belief: 'Same name, same model.',
+        leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
+        excuses: ['We didn\'t touch a thing.', 'It worked in spring.', 'The name is right there!'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-28', 'llm_fundamentals-29'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const abilitiesThatSeemToJump: Lesson = {
@@ -2937,94 +2607,52 @@ export const quiz761Lessons: readonly Lesson[] = [theSameNameADifferentModel, ab
 
 // ---- QUIZ-762: lessons 28 and 29, Model Versions & Scale. ----
 
-export const howLongToLetItThink: Lesson = {
+export const howLongToLetItThink: PlayedLesson = {
     id: 'how-long-to-let-it-think',
     area: 'llm_fundamentals',
     title: 'How long to let it think',
     claimIds: ['llm_fundamentals-108', 'llm_fundamentals-109', 'llm_fundamentals-110', 'llm_fundamentals-114'],
-    headings: {
-        idea: 'A dial for thinking',
-        show: 'Which side did better',
-        apply: 'Setting a reasoning budget',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while changing a setting', belief: 'Give it more time to think. It can only help.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'Four studies gave reasoning models more and more room to think about math and puzzles. It helped less and less, and past a point they gave up answers that were right.',
+        claimId: 'llm_fundamentals-108',
+        note: 'The thinking is made up. The studies are real.',
     },
-    idea: 'Suppose that your reasoning model has a setting for how long it thinks, and its answer to your hardest bug report just came back wrong. It is tempting to treat that setting like the quality slider in a video game: push it all the way right, and everything looks better. But does more thinking keep buying a better answer? This lesson looks at the reasoning budget, the length of one chain, and what a newer model gains, in studies from 2025 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort three comparisons. Past a point, a longer reasoning budget lowered accuracy as models abandoned correct answers, in 2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models. For one question, shorter chains were more often correct than long ones, up to 34.5 percent more accurate than the longest sampled chain, in open reasoning models in 2025. On Omni-MATH in 2025, o3-mini was more accurate than o1-mini without longer chains.',
-        // QUIZ-762. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two sides on accuracy. Which side did better in its study?',
-            bins: ['The first one did better', 'The second one did better'],
-            cards: [
-                { label: 'Past a point: a longer reasoning budget, against a shorter one', bin: 1, result: 'Accuracy fell as models abandoned correct answers, reasoning models including Claude, OpenAI o-series and open distilled models, 2025 to 2026.' },
-                { label: 'One question: shorter reasoning chains, against long ones', bin: 0, result: 'Shorter chains were more often correct, up to 34.5 percent more accurate than the longest sampled chain, open reasoning models, 2025.' },
-                { label: 'Omni-MATH: o3-mini, against o1-mini', bin: 0, result: 'o3-mini was more accurate without longer chains, 2025.' },
-            ],
+    decide: {
+        who: 'Bea',
+        ask: 'We gave the model a big thinking budget for our delivery routes, and only 6 of 10 came out right. Do I give it more?',
+        job: {
+            title: 'Ten delivery routes',
+            unit: 'right',
+            before: { label: 'With the big budget', good: 6 },
+            after: { label: 'With the budget that won', good: 8 },
         },
-    },
-    // QUIZ-762. From the reader's own case (the budget setting, with the myth), to the smallest change (which chain to keep), to a choice of model.
-    findings: [
-        {
-            heading: 'Turn the budget all the way up?',
-            text: 'You can raise the reasoning budget of your model, so should you turn it all the way up? Longer reasoning does not keep improving accuracy: gains shrink as the budget grows, and past a point accuracy falls as models abandon correct answers. Four independent studies found this on math and puzzles, in 2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models. The row names Claude and the OpenAI o-series as families, and it names no single model.',
-            claimId: 'llm_fundamentals-108',
-            check: { statement: 'Past a point, a longer reasoning budget lowered accuracy.', verdict: 'True' },
-            badge: 'Four studies, 2025 to 2026',
-            withMyth: true,
-        },
-        {
-            heading: 'The short chain or the long one?',
-            text: 'When you sample several answers to one question, which chain do you keep? For one question, shorter reasoning chains are more often correct than long ones, and accuracy drops as chains grow even at equal difficulty. In open reasoning models in 2025, a shorter chain was up to 34.5 percent more accurate than the longest sampled chain, and the row does not name those models. The evidence also covers o1-mini and o3-mini on Omni-MATH in 2025.',
-            claimId: 'llm_fundamentals-109',
-            check: { statement: 'For one question, the longest sampled chain was most often correct.', verdict: 'False' },
-            badge: 'Shorter chains, 2025',
-        },
-        {
-            heading: 'A newer model or a longer chain?',
-            text: 'Then does a better reasoning model have to think longer to get there? A newer reasoning model can be more accurate without thinking longer: o3-mini beat o1-mini without longer chains. One 2025 study of o1-mini and o3-mini variants on Omni-MATH found this. In that study, the drop in accuracy with chain length was smaller in the more capable models.',
-            claimId: 'llm_fundamentals-110',
-            check: { statement: 'o3-mini beat o1-mini by thinking longer.', verdict: 'False' },
-            badge: 'o3-mini against o1-mini, 2025',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-114',
-        heading: 'The myth of the longer think',
-        text: 'The belief goes like this: letting a reasoning model think longer always improves its answer. More steps mean more checking, so the answer at the end ought to be better. We searched the research for this belief and found it named as a popular belief in a 2025 study. That study and three more contradicted it, on overthinking, inverse scaling in test-time compute and more hallucination on factual questions.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team runs a reasoning model on hard math and puzzle tasks, and its reasoning budget is a setting. The plan is to set the budget to the maximum, sample several answers for each question and keep the one with the longest chain, and pick the next model by how long it thinks. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Set the budget to the maximum. More reasoning keeps raising accuracy.',
-                claimId: 'llm_fundamentals-108',
-                feedback: 'The finding "Turn the budget all the way up?" rules this out.',
+                text: 'Yes, double it. The hard routes need more time.',
+                reply: 'Now it\'s 5 of 10. It had one of them right, and then talked itself out of it.',
             },
             {
-                text: 'Keep the answer with the longest chain. A longer chain for one question is more often correct.',
-                claimId: 'llm_fundamentals-109',
-                feedback: 'The finding "The short chain or the long one?" rules this out.',
+                text: 'Run each route three times and keep the longest thinking.',
+                reply: 'Still 6 of 10. The longest ones were mostly the ones where it got lost.',
             },
             {
-                text: 'Pick the next model by how long it thinks. A newer model is more accurate only when it thinks longer.',
-                claimId: 'llm_fundamentals-110',
-                feedback: 'The finding "A newer model or a longer chain?" rules this out.',
-            },
-            {
-                text: 'Try several budgets on your own tasks and keep the one where accuracy stops rising, prefer the shorter chain among your samples, and compare models on accuracy, not on chain length.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Try a few budgets on routes that you already know.',
+                reply: 'A smaller one won, with 8 of 10. I\'d never have tried less.',
+                right: true,
             },
         ],
+        walkedIn: 'More thinking can only help.',
+        leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the tasks on which a reasoning model breaks down.',
-        seeLessonId: 'where-reasoning-models-break',
+    boss: {
+        belief: 'More thinking can only help.',
+        leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
+        excuses: ['Wait. Let me think.', 'No, wait. One more minute.', 'Actually, let me start over.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-108', 'llm_fundamentals-109'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const whereReasoningModelsBreak: Lesson = {

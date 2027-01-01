@@ -2,20 +2,22 @@
 /**
 QUIZ-1417. The toy of Reviewing AI-Generated Code. The player has five looks at a file whose
 three flags all miss the bug, and then at a file with no flags. docs/design/lessons.md.
+move-the-lens.ts has the words of each lesson that plays it.
 */
 import { computed, nextTick, ref } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { bugLineOf, CHECKOUT, endOf, flaggedLinesOf, lookAt, LOOKS, SIGN_UP } from './move-the-lens';
+import { bugLineOf, endOf, flaggedLinesOf, LENSES, lookAt, LOOKS } from './move-the-lens';
 
 // The panel has no white side, so it shows the belief with no bet.
 const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
 const isSecondFile = ref(false);
-const file = computed(() => (isSecondFile.value ? SIGN_UP : CHECKOUT));
+const lens = computed(() => LENSES[lesson.id]!);
+const file = computed(() => (isSecondFile.value ? lens.value.second : lens.value.first));
 const looked = ref<number[]>([]);
 // The line under the magnifying glass. 0 is none, before the first look.
 const openLine = ref(0);
@@ -23,13 +25,8 @@ const isOver = ref(false);
 
 const isPointMade = computed(() => isOver.value || isSecondFile.value);
 
-const headline = computed(() => (isOver.value ? endOf(file.value, looked.value).headline : 'Can this file go out?'));
-const lead = computed(() => {
-  if (isOver.value) {return endOf(file.value, looked.value).reason;}
-  return isSecondFile.value
-    ? 'No flags this time. You have time to look at five lines.'
-    : 'The AI flagged three lines. You have time to look at five.';
-});
+const headline = computed(() => (isOver.value ? endOf(file.value, looked.value).headline : file.value.question));
+const lead = computed(() => (isOver.value ? endOf(file.value, looked.value).reason : file.value.lead));
 const looksLeft = computed(() => {
   const left = LOOKS - looked.value.length;
   return `${left} ${left === 1 ? 'look' : 'looks'} left`;
@@ -80,10 +77,10 @@ const openSecondFile = async () => {
   <LessonPanel :lesson="lesson" class="lens">
     <LessonHead :lesson="lesson" current="play" class="lens__head" />
 
-    <div ref="fileElement" class="lens__file" role="group" tabindex="-1" aria-label="The file" aria-describedby="lens-lead">
+    <div ref="fileElement" class="lens__file" role="group" tabindex="-1" :aria-label="file.name" aria-describedby="lens-lead">
       <div class="lens__lines">
         <button
-          v-for="(line, index) in file"
+          v-for="(line, index) in file.lines"
           :key="line.text"
           type="button"
           class="lens__line"
@@ -113,8 +110,8 @@ const openSecondFile = async () => {
       <p v-if="!isOver" class="lens__looks tabular-nums">{{ looksLeft }}</p>
       <p v-if="isPointMade" class="lens__study">{{ lesson.play.study }}</p>
       <div class="lens__buttons">
-        <AppButton v-if="!isOver" class="panel-button" :disabled="looked.length === 0" @click="end">Merge it</AppButton>
-        <AppButton v-else-if="!isSecondFile" class="panel-button" @click="openSecondFile">Try it without the flags</AppButton>
+        <AppButton v-if="!isOver" class="panel-button" :disabled="looked.length === 0" @click="end">{{ file.endButton }}</AppButton>
+        <AppButton v-else-if="!isSecondFile" class="panel-button" @click="openSecondFile">{{ lens.secondButton }}</AppButton>
         <AppButton
           v-if="isPointMade"
           class="panel-button"
