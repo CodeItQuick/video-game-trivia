@@ -26,6 +26,18 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 154, width: 54, height: 250, tone: 'light' },
     ],
   },
+  // Tall bars with one gap, like an answer that isn't there.
+  'saying-i-do-not-know': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 414, width: 54, height: 24, tone: 'light' },
+      { x: 30, width: 54, height: 230, tone: 'mid' },
+      { x: 476, width: 54, height: 230, tone: 'mid' },
+      { x: 92, width: 54, height: 260, tone: 'light' },
+      { x: 352, width: 54, height: 290, tone: 'mid' },
+      { x: 154, width: 54, height: 290, tone: 'light' },
+    ],
+  },
   // The same on both sides, but for one bar.
   'temperature-zero-still-varies': {
     face: { x: 222, width: 116, height: 390 },
