@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
-QUIZ-1408. The toy of "What temperature changes". The player runs one sentence and one exam
-at a temperature. Two runs far apart show that the words change and the exam does not.
+QUIZ-1408. The toy with one dial, seven words and 20 draws. Its words and numbers stand in
+temperature.ts, by the id of the lesson. In "What temperature changes" the dial is the
+temperature, and in "Does it know your library?" the pages that mention a library (QUIZ-1438).
 */
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -9,36 +10,38 @@ import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { addRun, blueCount, chancesAt, DRAWS, drawTypicalWords, examRight, isBroken, WORDS, type Run } from './temperature';
+import { addRun, chancesAt, countOf, DRAWS, drawTypicalWords, temperatureToyFor, type Run } from './temperature';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
+const toy = computed(() => temperatureToyFor(lesson.id));
 const sliderId = useId();
 const headline = useTemplateRef<HTMLElement>('headline');
 // The hint, and later the verdict. Only one of them is on the page.
 const outcome = useTemplateRef<HTMLElement>('outcome');
 
-const temperature = ref(0.7);
+// Where the slider stands. A toy turns it into a temperature.
+const position = ref(toy.value.dial.start);
+const temperature = computed(() => toy.value.dial.temperatureAt(position.value));
+const setting = computed(() => toy.value.settingOf(temperature.value));
 const runs = ref<Run[]>([]);
 const runNumber = ref(0);
 // Once true it stays true, whatever the player runs next.
 const broken = ref(false);
 const announcement = ref('');
 
-const setting = (value: number) => value.toFixed(1);
-
 const bars = computed(() => {
   const chances = chancesAt(temperature.value);
   const highest = Math.max(...chances);
-  return WORDS.map(({ word }, index) => {
+  return toy.value.words.map((word, index) => {
     const chance = chances[index]!;
     return { word, percent: `${Math.round(chance * 100)}%`, height: chance / highest };
   });
 });
 const barsLabel = computed(() => {
   const chances = bars.value.map(bar => `${bar.word} ${bar.percent}`).join(', ');
-  return `The chance of each next word at ${setting(temperature.value)}: ${chances}`;
+  return `${toy.value.barsLabel(setting.value)}: ${chances}`;
 });
 
 const lastRun = computed(() => {
@@ -46,24 +49,28 @@ const lastRun = computed(() => {
   return latest;
 });
 const lastWord = computed(() => lastRun.value?.words[DRAWS - 1] ?? '…');
+const topCount = (run: Run) => countOf(toy.value.topWord, run);
 const rows = computed(() => {
+  const { dial, settingOf, otherRight } = toy.value;
+  // The rows stand in the order of the dial, and that of the pages runs from hot to cold.
+  const direction = Math.sign(dial.temperatureAt(dial.max) - dial.temperatureAt(dial.min));
   const sortedRuns = [...runs.value];
-  sortedRuns.sort((first, second) => first.temperature - second.temperature);
-  return sortedRuns.map(run => ({ temperature: setting(run.temperature), blue: blueCount(run), right: examRight(run.temperature) }));
+  sortedRuns.sort((first, second) => direction * (first.temperature - second.temperature));
+  return sortedRuns.map(run => ({ setting: settingOf(run.temperature), top: topCount(run), other: otherRight(run.temperature) }));
 });
 
 const resultText = (run: Run) => {
-  const blue = blueCount(run);
-  return `At ${setting(run.temperature)} it said “blue” ${blue} ${blue === 1 ? 'time' : 'times'} out of ${DRAWS}, and got ${examRight(run.temperature)} exam answers right.`;
+  const { settingOf, otherRight, resultText: textOf } = toy.value;
+  return textOf(settingOf(run.temperature), topCount(run), otherRight(run.temperature));
 };
 
 const runIt = () => {
-  const run = { temperature: temperature.value, words: drawTypicalWords(temperature.value, Math.random) };
+  const run = { temperature: temperature.value, words: drawTypicalWords(toy.value, temperature.value, Math.random) };
   runs.value = addRun(runs.value, run);
   runNumber.value++;
-  const breaksNow = !broken.value && isBroken(runs.value);
+  const breaksNow = !broken.value && toy.value.isBroken(runs.value);
   broken.value ||= breaksNow;
-  announcement.value = breaksNow ? `${resultText(run)} You can make it steady. You can't make it smart.` : resultText(run);
+  announcement.value = breaksNow ? `${resultText(run)} ${toy.value.verdict.join(' ')}` : resultText(run);
 };
 
 /**
@@ -78,8 +85,8 @@ const runAndShow = () => {
 };
 
 const showAnswer = () => {
-  for (const value of [0.1, 0.7, 1.4]) {
-    temperature.value = value;
+  for (const value of toy.value.answer) {
+    position.value = value;
     runIt();
   }
   // The button goes away, so the focus moves to the verdict.
@@ -91,28 +98,28 @@ const showAnswer = () => {
   <LessonPanel :lesson="lesson" class="lesson-panel--split">
     <div class="lesson-panel__side toy-side">
       <LessonHead :lesson="lesson" current="play" large />
-      <p class="toy-sentence">The sky is <span class="toy-sentence__word">{{ lastWord }}</span></p>
-      <div class="toy-bars" role="img" :aria-label="barsLabel">
+      <p class="toy-sentence">{{ toy.sentence }} <span class="toy-sentence__word">{{ lastWord }}</span></p>
+      <div class="toy-bars" :class="{ 'toy-bars--lying': toy.hasLongWords }" role="img" :aria-label="barsLabel">
         <div v-for="bar in bars" :key="bar.word" class="toy-bar">
           <p class="toy-bar__percent">{{ bar.percent }}</p>
-          <div class="toy-bar__fill" :class="{ 'toy-bar__fill--blue': bar.word === 'blue' }" :style="{ '--height': bar.height }" />
+          <div class="toy-bar__fill" :class="{ 'toy-bar__fill--top': bar.word === toy.topWord }" :style="{ '--height': bar.height }" />
           <p class="toy-bar__word">{{ bar.word }}</p>
         </div>
       </div>
       <div class="toy-dial">
-        <label :for="sliderId">Temperature</label>
+        <label :for="sliderId">{{ toy.dial.label }}</label>
         <!-- The slider says its own value. -->
-        <span class="toy-dial__value" aria-hidden="true">{{ setting(temperature) }}</span>
+        <span class="toy-dial__value" aria-hidden="true">{{ setting }}</span>
       </div>
-      <input :id="sliderId" v-model.number="temperature" type="range" min="0" max="1.5" step="0.1" class="toy-slider" />
+      <input :id="sliderId" v-model.number="position" type="range" :min="toy.dial.min" :max="toy.dial.max" :step="toy.dial.step" :aria-valuetext="toy.dial.spoken?.(setting)" class="toy-slider" />
       <div class="toy-actions">
         <!-- Outlined once the way on shows, so the screen keeps one filled button. -->
-        <AppButton class="toy-run panel-button" :class="{ 'panel-button--outlined': broken }" @click="runAndShow">Run it 20 times</AppButton>
+        <AppButton class="toy-run panel-button" :class="{ 'panel-button--outlined': broken }" @click="runAndShow">{{ toy.button }}</AppButton>
         <AppButton v-if="!broken" variant="text" class="toy-skip panel-skip" @click="showAnswer">Show me the answer</AppButton>
       </div>
       <!-- The key draws the list anew, so its words appear one by one after each run. -->
-      <ul v-if="lastRun" :key="runNumber" class="toy-words" aria-label="The 20 words">
-        <li v-for="(word, index) in lastRun.words" :key="index" class="toy-word" :class="{ 'toy-word--blue': word === 'blue' }" :style="{ '--index': index }">{{ word }}</li>
+      <ul v-if="lastRun" :key="runNumber" class="toy-words" :aria-label="toy.wordsLabel">
+        <li v-for="(word, index) in lastRun.words" :key="index" class="toy-word" :class="{ 'toy-word--top': word === toy.topWord }" :style="{ '--index': index }">{{ word }}</li>
       </ul>
       <!-- The key makes a screen reader say a result that is the same as the one before it. -->
       <p class="sr-only" role="status"><span :key="runNumber">{{ announcement }}</span></p>
@@ -121,37 +128,37 @@ const showAnswer = () => {
     <div class="lesson-panel__paper toy-paper">
       <BeliefStrip :belief="lesson.bet.belief" :bet="bet" />
       <h1 ref="headline" tabindex="-1" class="toy-headline">
-        <template v-if="broken"><span class="toy-headline__line">You can make it steady.</span> <span class="toy-headline__line">You can't make it smart.</span></template>
-        <template v-else>Go on. Make it smarter.</template>
+        <template v-if="broken"><span class="toy-headline__line">{{ toy.verdict[0] }}</span> <span class="toy-headline__line">{{ toy.verdict[1] }}</span></template>
+        <template v-else>{{ toy.order.headline }}</template>
       </h1>
-      <p v-if="!lastRun" class="toy-order">Pick a temperature and let the model finish the sentence 20 times. It also sits a 20-question exam at the same setting, so you can see what the dial does to each.</p>
+      <p v-if="!lastRun" class="toy-order">{{ toy.order.text }}</p>
       <table v-else class="toy-table">
         <thead>
           <tr>
-            <th scope="col">Temperature</th>
-            <th scope="col">Said “blue”</th>
-            <th scope="col">Exam <span class="toy-table__wide">answers </span>right</th>
+            <th scope="col">{{ toy.columns.setting }}</th>
+            <th scope="col">{{ toy.columns.top }}</th>
+            <th scope="col">{{ toy.columns.other.start }} <span v-if="toy.columns.other.wide" class="toy-table__wide">{{ `${toy.columns.other.wide} ` }}</span>{{ toy.columns.other.end }}</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in rows" :key="row.temperature" class="toy-row">
-            <th scope="row">{{ row.temperature }}</th>
+          <tr v-for="row in rows" :key="row.setting" class="toy-row">
+            <th scope="row">{{ row.setting }}</th>
             <td>
               <div class="toy-result">
-                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill toy-meter__fill--blue" :style="{ width: `${row.blue / DRAWS * 100}%` }" /></span>
-                {{ row.blue }} of {{ DRAWS }}
+                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill toy-meter__fill--top" :style="{ width: `${row.top / DRAWS * 100}%` }" /></span>
+                {{ row.top }} of {{ DRAWS }}
               </div>
             </td>
             <td>
               <div class="toy-result">
-                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill" :style="{ width: `${row.right / DRAWS * 100}%` }" /></span>
-                {{ row.right }} of {{ DRAWS }}
+                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill" :style="{ width: `${row.other / DRAWS * 100}%` }" /></span>
+                {{ row.other }} of {{ DRAWS }}
               </div>
             </td>
           </tr>
         </tbody>
       </table>
-      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">Now try a setting far from {{ setting(lastRun.temperature) }}.</p>
+      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">{{ toy.hint(toy.settingOf(lastRun.temperature)) }}</p>
       <template v-if="broken">
         <div ref="outcome" class="toy-verdict">
           <p class="toy-verdict__word stamp-in">False.</p>
@@ -201,7 +208,7 @@ const showAnswer = () => {
   background-color: var(--cover-light);
 }
 
-.toy-bar__fill--blue {
+.toy-bar__fill--top {
   background-color: var(--cover-highlight);
 }
 
@@ -210,8 +217,43 @@ const showAnswer = () => {
   color: var(--cover-light);
 }
 
+/* Each bar is a row with its word before it and its percent after it. The words have room for
+   13 characters, and the `em` grows with the text. */
+.toy-bars.toy-bars--lying {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 0;
+}
+
+.toy-bars--lying .toy-bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: 8em minmax(0, 1fr) 2.75em;
+  align-items: center;
+  gap: 10px;
+}
+
+.toy-bars--lying .toy-bar__fill {
+  order: 1;
+  width: calc(var(--height) * 100%);
+  height: 18px;
+  border-radius: 0 5px 5px 0;
+}
+
+.toy-bars--lying .toy-bar__percent {
+  order: 2;
+  text-align: right;
+}
+
+.toy-bars--lying .toy-bar__word {
+  margin-top: 0;
+  text-align: left;
+}
+
 .toy-dial {
   display: flex;
+  gap: 16px;
   justify-content: space-between;
   align-items: baseline;
   margin-top: 26px;
@@ -260,7 +302,7 @@ const showAnswer = () => {
   animation: fade-in var(--duration-base) var(--ease-out) calc(var(--index) * 40ms) backwards;
 }
 
-.toy-word--blue {
+.toy-word--top {
   background-color: var(--cover-highlight);
   color: var(--color-text-primary);
 }
@@ -426,7 +468,7 @@ const showAnswer = () => {
     background-color: var(--cover-base);
   }
 
-  .toy-meter__fill--blue {
+  .toy-meter__fill--top {
     background-color: var(--cover-highlight);
   }
 
