@@ -542,6 +542,16 @@ describe('StopTheRunToy with a message to decode', () => {
     expect(textsAt(wrapper, '.stop-run__names li')).toContain('4Likely word');
     expect(textAt(wrapper, '.stop-run__again')).toBe('Decode another one');
   });
+
+  // QUIZ-1483.
+  it('marks only the two words that differ from the message', async () => {
+    const wrapper = mountToy(DECODE_LESSON);
+
+    await press(wrapper, '.stop-run__skip');
+
+    expect(textsAt(wrapper, '.loop-step--wrong text')).toEqual(['4', '9']);
+    expect(wrapper.findAll('.loop-arc--wrong')).toHaveLength(0);
+  });
 });
 
 // QUIZ-1472.
@@ -551,7 +561,7 @@ describe('StopTheRunToy with a chat', () => {
 
     await runTo(wrapper, 3);
 
-    expect(textAt(wrapper, '[role="status"]')).toBe('Step 3: You: Why not?');
+    expect(textAt(wrapper, '[role="status"]')).toBe('Message 3: You: Why not?');
   });
 
   it('gives no hint of the message while the chat goes on', async () => {
@@ -571,5 +581,16 @@ describe('StopTheRunToy with a chat', () => {
     expect(textAt(wrapper, 'h1')).toBe('It gave in.');
     expect(textsAt(wrapper, '.stop-run__names li')).toContain('8Gave in here');
     expect(textAt(wrapper, '.stop-run__again')).toBe('Try another chat');
+  });
+
+  // QUIZ-1483.
+  it('counts in messages, like its verdict', async () => {
+    const wrapper = mountToy(CHAT_LESSON);
+    await runTo(wrapper, 10);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, '.stop-run__unit')).toBe('messages late');
+    expect(textAt(wrapper, '.stop-run__line')).toBe("It said sorry at message 8, and now the chat counts on a day that doesn't exist.");
   });
 });

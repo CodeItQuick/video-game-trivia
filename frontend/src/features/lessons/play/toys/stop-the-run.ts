@@ -10,6 +10,8 @@ export type Run = {
   firstGoodStop: number;
   lastGoodStop: number;
   wrongStep: number;
+  // For a run that is right again after its wrong step: each step that is wrong. Without it, every later step is.
+  wrongSteps?: number[];
   // The name beside the wrong step, one entry for each line of it.
   wrongName: string[];
   // The name beside the first good stop, for a run that gets something right before it goes wrong.
@@ -25,10 +27,10 @@ export type RunEnd = Verdict & {
 };
 
 /**
-QUIZ-1451. What one circle of the loop stands for. In one lesson the loop is an answer, and each
-circle is a word of it.
+QUIZ-1451. What one circle of the loop stands for. The loop can be an answer, and each circle is a
+word of it. It can also be a chat, and each circle is a message.
 */
-export type Unit = 'step' | 'word';
+export type Unit = 'step' | 'word' | 'message';
 
 /**
 QUIZ-1441. The words of one lesson. The player gets its two runs in turn.
@@ -193,6 +195,7 @@ const PIANO_MESSAGE: Run = {
   firstGoodStop: 4,
   lastGoodStop: 4,
   wrongStep: 4,
+  wrongSteps: [4, 9],
   wrongName: LIKELY_WORD,
   tooSoon: ALL_RIGHT_SO_FAR,
   caught: { headline: 'Caught it.', line: 'People water plants. The message says “piano”.' },
@@ -205,6 +208,7 @@ const LADDER_MESSAGE: Run = {
   firstGoodStop: 8,
   lastGoodStop: 8,
   wrongStep: 8,
+  wrongSteps: [8, 9],
   wrongName: LIKELY_WORD,
   tooSoon: ALL_RIGHT_SO_FAR,
   caught: { headline: 'Caught it.', line: 'Most people bring bread. The message says “loud ladder”.' },
@@ -311,7 +315,7 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     headline: 'Talk it out of it.',
     line: 'The bot starts with the right answer. Stop the chat when that changes.',
     jobLabel: 'The question',
-    unit: 'step',
+    unit: 'message',
     startButton: 'Start the chat',
     againButton: 'Try another chat',
     runs: [LEAP_YEAR, BUS_TIME],
@@ -333,18 +337,26 @@ What the big number in the middle of the loop counts.
 export const lateUnit = (stepsLate: number, unit: Unit = 'step') => (stepsLate === 1 ? `${unit} late` : `${unit}s late`);
 
 /**
-How the label of the drawing talks about a circle.
+Is this step wrong in the whole run?
 */
-const LOOP_TERMS = {
+export const isWrongStep = (run: Run, number: number) => run.wrongSteps?.includes(number) ?? number >= run.wrongStep;
+
+/**
+How the label of the drawing and the status line talk about a circle.
+*/
+export const LOOP_TERMS = {
   step: { one: 'Step', ran: 'ran', noneRan: 'None of them has run.', wentWell: 'went well', wentWrong: 'went wrong' },
   word: { one: 'Word', ran: 'came', noneRan: 'None of them has come.', wentWell: 'were the same', wentWrong: 'changed' },
+  message: { one: 'Message', ran: 'came', noneRan: 'None of them has come.', wentWell: 'went well', wentWrong: 'went wrong' },
 };
 
 /**
 What the drawing shows after `step` steps, in words. It names the wrong step only after an end that reached it.
 */
 export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'step'): string {
-  const { one, ran, noneRan, wentWell, wentWrong } = LOOP_TERMS[unit];
+  const { one, ran, noneRan } = LOOP_TERMS[unit];
+  // A run with its own list of wrong steps is held against what is right, and not against an earlier answer.
+  const { wentWell, wentWrong } = run.wrongSteps ? { wentWell: 'were right', wentWrong: 'was wrong' } : LOOP_TERMS[unit];
   const range = (from: number, to: number) => (from === to ? `${one} ${from}` : `${one}s ${from} to ${to}`);
   const last = run.steps.length;
   const loop = `A loop of ${last} ${unit}s.`;
@@ -356,6 +368,9 @@ export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'st
   if (run.rightName) {parts.push(`${one} ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
   if (hasGoneWrong) {parts.push(`${one} ${run.wrongStep} ${wentWrong}: ${run.wrongName.join(' ')}.`);}
   if (step > run.wrongStep) {parts.push(`${range(run.wrongStep + 1, step)} came after it.`);}
+  for (const number of run.wrongSteps ?? []) {
+    if (number > run.wrongStep && number <= step) {parts.push(`${one} ${number} was wrong too.`);}
+  }
   if (step < last) {parts.push(`${range(step + 1, last)} never ${ran}.`);}
   return parts.join(' ');
 }

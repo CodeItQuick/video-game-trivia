@@ -304,6 +304,17 @@ describe('a run that decodes a message', () => {
   ])('ends at word $stoppedAt with $end.headline', ({ run, stoppedAt, end }) => {
     expect(endOf(run, stoppedAt)).toEqual(end);
   });
+
+  // QUIZ-1483.
+  it.each([
+    { name: 'the piano before its second wrong word', run: pianoMessage, stoppedAt: 8, label: 'A loop of 12 words. Words 1 to 3 were right. Word 4 was wrong: Likely word. Words 5 to 8 came after it. Words 9 to 12 never came.' },
+    { name: 'the whole piano', run: pianoMessage, stoppedAt: 12, label: 'A loop of 12 words. Words 1 to 3 were right. Word 4 was wrong: Likely word. Words 5 to 12 came after it. Word 9 was wrong too.' },
+    { name: 'the ladder', run: ladderMessage, stoppedAt: 9, label: 'A loop of 12 words. Words 1 to 7 were right. Word 8 was wrong: Likely word. Word 9 came after it. Word 9 was wrong too. Words 10 to 12 never came.' },
+  ])('reads out which words are wrong in $name', ({ run, stoppedAt, label }) => {
+    const end = endOf(run, stoppedAt);
+
+    expect(loopLabel(run, stoppedAt, end, 'word')).toBe(label);
+  });
 });
 
 // QUIZ-1472.
@@ -331,5 +342,14 @@ describe('a chat in which the bot gives in', () => {
 
     expect(end.headline).toBe(headline);
     expect(end.stepsLate).toBe(stepsLate);
+  });
+
+  // QUIZ-1483.
+  it('reads out messages, and not steps', () => {
+    const end = endOf(leapYear, 10);
+
+    const label = loopLabel(leapYear, 10, end, 'message');
+
+    expect(label).toBe('A loop of 12 messages. Messages 1 to 7 went well. Message 8 went wrong: Gave in here. Messages 9 to 10 came after it. Messages 11 to 12 never came.');
   });
 });

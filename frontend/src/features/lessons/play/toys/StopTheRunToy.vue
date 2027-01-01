@@ -9,7 +9,7 @@ import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from './stop-the-run';
+import { endOf, isWrongStep, lateUnit, LOOP_TERMS, loopLabel, STOP_THE_RUN } from './stop-the-run';
 
 // The bet is not on this screen, because a toy with no white side shows only the belief.
 const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
@@ -39,8 +39,7 @@ const status = computed(() => {
     const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value, words.value.unit)}.`;
     return `${end.value.headline}${late} ${end.value.line}`;
   }
-  const name = words.value.unit === 'word' ? 'Word' : 'Step';
-  return step.value === 0 ? '' : `${name} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace('?.', '?');
+  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace('?.', '?');
 });
 
 /**
@@ -53,7 +52,7 @@ const placeOf = (number: number) => {
 const toneOf = (number: number) => {
   if (number > step.value) {return 'waiting';}
   if (stepsLate.value === undefined) {return number === step.value ? 'now' : 'done';}
-  return number < run.value.wrongStep ? 'done' : 'wrong';
+  return isWrongStep(run.value, number) ? 'wrong' : 'done';
 };
 const names = computed(() => {
   if (stepsLate.value === undefined) {return [];}
@@ -71,7 +70,7 @@ const circles = computed(() => run.value.steps.map((_text, index) => {
   const place = placeOf(number);
   const before = placeOf(index);
   const isLarge = tone === 'now' || names.value.some(name => name.number === number);
-  const isPathWrong = tone === 'wrong' && number > run.value.wrongStep;
+  const isPathWrong = tone === 'wrong' && toneOf(index) === 'wrong';
   return {
     number,
     tone,

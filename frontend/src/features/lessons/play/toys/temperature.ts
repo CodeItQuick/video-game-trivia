@@ -194,8 +194,8 @@ export type Toy = {
   settingOf: (temperature: number) => string;
   button: string;
   wordsLabel: string;
-  // `wide` shows only where the table has the room.
-  columns: { setting: string; top: string; other: { start: string; wide?: string; end?: string } };
+  // `wide` shows only where the table has the room. A table with long words in its first two columns is `isTight`, so that they stay on one line.
+  columns: { setting: string; top: string; other: { start: string; wide?: string; end?: string }; isTight?: boolean };
   // The last column: a result out of 20, or with `longest` a number of words that fills its meter there.
   otherResult: (temperature: number) => number;
   longest?: number;
@@ -323,7 +323,7 @@ const REASONS_TOY: Toy = {
   settingOf: stop => REASON_STOPS[stop]!.reasons,
   button: 'Ask it 20 times',
   wordsLabel: 'The 20 heights',
-  columns: { setting: 'Reasons', top: 'Right height', other: { start: 'Convinced' } },
+  columns: { setting: 'Reasons', top: 'Right height', other: { start: 'Convinced' }, isTight: true },
   otherResult: stop => REASON_STOPS[stop]!.convinced,
   resultText: (setting, right, convinced) => {
     const reasons = setting === 'No reasons' ? 'no reasons' : `${setting.toLowerCase()} of reasons`;
