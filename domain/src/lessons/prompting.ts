@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, PlayedLesson } from './lesson.js';
 
 export const whenChainOfThoughtHelps: Lesson = {
     id: 'when-chain-of-thought-helps',
@@ -882,149 +882,52 @@ export const readingModelReasoning: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
-export const howMuchFormatMovesModel: Lesson = {
+export const howMuchFormatMovesModel: PlayedLesson = {
     id: 'how-much-format-moves-a-model',
     area: 'prompting',
-    title: 'How much format moves a model',
+    title: 'Only the layout changed',
     claimIds: ['prompting-13', 'prompting-14', 'prompting-36', 'prompting-154', 'prompting-155', 'prompting-170'],
-    headings: {
-        idea: 'Same content, new clothes',
-        show: 'What each format change did',
-        apply: 'Treating format as a variable',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after a tidy-up', belief: 'I only tidied the layout. The answers can\'t change.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'In a 2024 study of models from the ChatGPT era, one extra space at the end of a prompt could flip the label that a text got.',
+        claimId: 'prompting-155',
+        note: 'The prompts are made up. The study is real.',
     },
-    idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The research runs from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
-    show: {
-        illustrative: false,
-        alt: 'Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
-        graphic: {
-            kind: 'table',
-            columns: ['Format change', 'Result', 'Models and year'],
-            // QUIZ-729. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Plain text, Markdown, JSON or YAML for the same content', 'Up to 40 percent on code translation for GPT-3.5-turbo, and GPT-4 was more robust', 'OpenAI GPT models, 2024'],
-                ['A trailing space, or a request for XML output', 'A trailing space could flip an answer, and XML output changed labels drastically', 'ChatGPT-era models on text classification, 2024'],
-                ['Plausible formats that keep the meaning', 'Up to 76 accuracy points apart', 'LLaMA-2-13B, few-shot, near the worst case'],
-                ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
-                ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'LLaMA-2, Falcon, Llama 3, Mistral and OLMo, 2023 and 2024'],
-            ],
-            claimIds: ['prompting-154', 'prompting-155', 'prompting-13', 'prompting-36', 'prompting-14'],
+    decide: {
+        who: 'Hugo',
+        ask: 'I pasted the prompt for our event calendar into a new editor. Same words, but now 5 of 10 dates come out wrong. Where do I look?',
+        job: {
+            title: 'Ten events',
+            unit: 'got the right date',
+            before: { label: 'With the new layout', good: 5 },
+            after: { label: 'With the old layout back', good: 9 },
         },
-    },
-    // QUIZ-726. One page for each finding, from the reader's own case to the limits of a fix.
-    findings: [
-        {
-            heading: 'Your prompt in a new format',
-            text: 'What happens when your own prompt changes format? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. Our review notes that it agrees with a 2026 result later in this lesson: no format wins everywhere.',
-            claimId: 'prompting-154',
-            check: { statement: 'GPT-3.5-turbo and GPT-4 were equally robust to a change of prompt format.', verdict: 'False' },
-            badge: 'Four formats on GPT-3.5-turbo',
-        },
-        {
-            heading: 'How small a change can matter',
-            text: 'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next finding asks how far a change of form can move a model.',
-            claimId: 'prompting-155',
-            check: { statement: 'A trailing space is too small a change to flip a model\'s answer.', verdict: 'False' },
-            badge: 'A trailing space and XML output',
-        },
-        {
-            heading: 'How large the swing can be',
-            text: 'How large can the swing be? Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting.',
-            claimId: 'prompting-13',
-            aside: {
-                heading: 'Near the worst case',
-                text: 'Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
-            },
-            check: { statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.', verdict: 'True' },
-            badge: 'Format sensitivity, up to 76 points',
-        },
-        {
-            heading: 'Is there a best format?',
-            text: 'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text.',
-            claimId: 'prompting-36',
-            aside: { heading: 'The token cost', text: 'In that study, Markdown cost 22 to 37 percent more tokens than plain text.' },
-            check: { statement: 'Across five models, Markdown gave a reliable advantage over plain text.', verdict: 'False' },
-            badge: 'Markdown against plain text',
-            withMyth: true,
-        },
-        {
-            heading: 'Does a bigger model fix it?',
-            text: 'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
-            claimId: 'prompting-14',
-            check: { statement: 'A larger model is less sensitive to the format of a prompt.', verdict: 'Partly' },
-            badge: 'Larger models and instruction tuning',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-170',
-        heading: 'The myth of the best format',
-        text: 'The belief goes like this: one prompt format, such as Markdown, works best for every model. Find it once, and use it everywhere. We searched the research for this belief and found it contradicted. A 2026 study found that neither pre-registered format ordering held across five models, and a 2024 study found that the best template varied by model. Studies from 2025 and 2026 found that Markdown or JSON helped one model and not another.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'A teammate wants to convert every prompt of your team to Markdown, because Markdown works best. What do you do?',
-        // QUIZ-727. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Convert them all. Markdown is the best format.',
-                claimId: 'prompting-36',
-                feedback: 'The finding "Is there a best format?" rules this out.',
+                text: 'Look at the events. The prompt says the same as before.',
+                reply: 'The events are fine. I ran last month\'s again, and half of those are wrong now too.',
             },
             {
-                text: 'Convert them. A change of format with the same meaning cannot move the output much.',
-                claimId: 'prompting-13',
-                feedback: 'The finding "How large the swing can be" rules this out.',
+                text: 'Put the old layout back, and run the same events again.',
+                reply: '9 of 10 are right again. The editor had turned our list into one long line. Now I test a tidy-up before I use it.',
+                right: true,
             },
             {
-                text: 'Convert them. Small details such as spacing do not matter.',
-                claimId: 'prompting-155',
-                feedback: 'The finding "How small a change can matter" rules this out.',
-            },
-            {
-                text: 'Convert them, and move to a larger model that ignores format.',
-                claimId: 'prompting-14',
-                feedback: 'The finding "Does a bigger model fix it?" rules this out.',
-            },
-            {
-                text: 'Run both formats on a fixed set of your own inputs and compare the results.',
-                feedback: 'No format won everywhere, so your own inputs decide.',
+                text: 'Move to a larger model. It won\'t care about the layout.',
+                reply: 'It\'s a little better. 4 of 10 dates are still wrong, and they were fine before the new editor.',
             },
         ],
+        walkedIn: 'It\'s only the layout.',
+        leaving: 'A new layout can change the answers. Test it like any other change.',
     },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'How many accuracy points apart were plausible formats on LLaMA-2-13B?',
-                min: 0,
-                max: 100,
-                low: 76,
-                high: 76,
-                unit: ' points',
-                claimId: 'prompting-13',
-                // QUIZ-730. The aside on the how-large page says that 76 is near the worst case.
-                reveal: 'Up to 76 points, in a few-shot setting.',
-            },
-            {
-                question: 'How far did the format of the same content move GPT-3.5-turbo on code translation?',
-                min: 0,
-                max: 100,
-                low: 40,
-                high: 40,
-                unit: '%',
-                claimId: 'prompting-154',
-                reveal: 'Up to 40 percent, and GPT-4 was more robust.',
-            },
-        ],
+    boss: {
+        belief: 'It\'s only the layout.',
+        leaving: 'A new layout can change the answers. Test it like any other change.',
+        excuses: ['It looks so much neater now.', 'I didn\'t touch a single word.', 'It\'s one space. One!'],
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
-        seeLessonId: 'same-request-different-words',
-    },
-    // QUIZ-725 to QUIZ-727. The guess comes before any page that shows 76 or 40, each finding has its own page,
-    // and the ship-it page answers the scenario that the idea page poses.
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['prompting-13', 'prompting-155'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const sameRequestDifferentWords: Lesson = {
