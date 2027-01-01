@@ -43,3 +43,34 @@ test('a bar that starts higher is on the screen with its question when its toy o
         document.querySelector('#draw-question')!.getBoundingClientRect().top - document.querySelector('nav')!.getBoundingClientRect().bottom);
     await expect.poll(gapBelowHeader).toBeGreaterThan(0);
 });
+
+// QUIZ-1455. A short phone, one in between, and a tall one.
+for (const height of [664, 700, 844]) {
+    test.describe(`on a screen ${height} high`, () => {
+        test.use({ viewport: { width: 390, height } });
+
+        // The page keeps the headline of the bet, out of sight, so this asks for the one with these words.
+        const gapBelowHeader = async (page: Page, name: string) => {
+            const headline = await page.getByRole('heading', { name }).boundingBox();
+            const header = await page.locator('nav').first().boundingBox();
+            return headline!.y - (header!.y + header!.height);
+        };
+
+        test('the verdict of a drawing is below the header', async ({ page }) => {
+            await openToy(page, 'what-developers-think-they-gained');
+            await page.getByRole('button', { name: 'Show me the clock' }).click();
+
+            await expect(page.getByRole('heading', { name: '19% slower.' })).toBeInViewport({ ratio: 1 });
+            await expect.poll(() => gapBelowHeader(page, '19% slower.')).toBeGreaterThan(0);
+        });
+
+        test('the headline of a round at the shield is in sight after the press', async ({ page }) => {
+            await openToy(page, 'orders-hidden-in-an-email');
+            await page.getByRole('button', { name: 'Send 100 emails' }).click();
+            await page.getByRole('button', { name: 'Add the rule and send 100 more' }).click();
+
+            await expect(page.getByRole('heading', { name: '22 got in.' })).toBeInViewport({ ratio: 1 });
+            await expect.poll(() => gapBelowHeader(page, '22 got in.')).toBeGreaterThan(0);
+        });
+    });
+}

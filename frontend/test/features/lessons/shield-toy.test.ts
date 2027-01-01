@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import ShieldToy from '../../../src/features/lessons/play/toys/ShieldToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
@@ -54,6 +54,10 @@ const RULES_LESSON: PlayedLessonView = {
 };
 
 enableAutoUnmount(afterEach);
+afterEach(() => {
+  // jsdom has no scrollIntoView, so one test adds one.
+  delete (Element.prototype as Partial<Element>).scrollIntoView;
+});
 
 const mountToy = (lesson = LESSON) => mount(ShieldToy, { props: { lesson, bet: 4 }, attachTo: globalThis.document.body });
 type Toy = ReturnType<typeof mountToy>;
@@ -476,5 +480,19 @@ describe('ShieldToy with more and more rules', () => {
     await sendRounds(toy, sent);
 
     expect(toy.findAll('.shield__gate--open')).toHaveLength(1);
+  });
+});
+
+// QUIZ-1455.
+describe('the headline of a round on a small screen', () => {
+  it('comes into view after the press, because the button is under the drawing', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const toy = mountToy();
+
+    await sendRounds(toy, 1);
+
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('h1').element]);
   });
 });

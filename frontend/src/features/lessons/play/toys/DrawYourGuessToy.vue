@@ -138,6 +138,8 @@ const reveal = async () => {
 }
 
 .draw__headline {
+  /* The sticky header does not cover it. */
+  scroll-margin-top: 6rem;
   margin: 16px 0 10px;
   font-size: 3.25rem;
   font-weight: 700;
