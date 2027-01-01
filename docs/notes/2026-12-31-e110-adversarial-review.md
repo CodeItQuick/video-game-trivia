@@ -5,7 +5,7 @@ Reviewed on 2026-12-31: QUIZ-1427 to QUIZ-1432, on the branch `lesson-formats-mo
 looked for defects, each in one part. An eleventh did the interface review. A last fresh agent tried to refute
 the three claims that no test or script had settled.
 
-There is no blocker, and one finding is major. Everything that stands is fixed, filed, or waits for the user.
+There is no blocker, and one finding is major. Everything that stands is fixed or filed, or was decided by the user.
 
 The checks after the fixes: domain tests 1676 of 1676, server 680 of 680, the domain build passes, and the linters
 give 0 errors. The browser tests of the lessons and the contrast pass, 15 of 15, on other ports. In the frontend
@@ -23,12 +23,12 @@ fail without it too. CI passes them, and the packages installed here are older t
 | minor | `fight.test.ts`, `belief-fight.test.ts`, `lesson-page.test.ts` | Nine gaps. No test noticed when a way out, the boss's moves or the scroll to the top broke | Tests added in `5a67896f`. 18 deliberate breaks each fail one now |
 | minor | `LessonPage.vue` | A note that links to a lesson of another subject doesn't name it. Older than this epic | QUIZ-1434 |
 
-## For the user to decide
+## Decided by the user
 
 - Decided on 2027-01-01: after a hit the focus goes to the heading of the result, and no longer to `Next round`,
   which was often below the screen.
-- The boss breathes as long as a question is open, as the design asks. WCAG 2.2.2 wants a way to stop motion that
-  runs for more than 5 seconds. Reduced motion stops it. The other choice is to stop after two breaths.
+- Decided on 2027-01-01: the boss breathes twice for each question, in 4.8 seconds, and then stands still. Motion that
+  runs for more than 5 seconds needs a way to stop it (WCAG 2.2.2).
 
 ## Limits
 

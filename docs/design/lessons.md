@@ -232,7 +232,7 @@ until the next click in it.
 |---|---|---|
 | `rise` | The boss comes up from the ground when the fight starts | 700 ms |
 | `pop` | What it says | 350 ms |
-| `breathe` | The face, while it waits | 3.2 s, again and again |
+| `breathe` | The face, while it waits | 2.4 s, twice for each question and at the end |
 | `shake` | The boss, after a right answer | 450 ms |
 | `fall` | Each bar that it loses, 90 ms apart | 900 ms |
 | `blow` | The number that it lost, such as `−3` | 1.1 s, then gone |

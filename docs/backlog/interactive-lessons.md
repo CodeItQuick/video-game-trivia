@@ -1747,8 +1747,6 @@ boss: {
 - Is winning too easy or too hard. The rules are a few numbers in `boss/fight.ts`
 - Which lessons are next: the six other played ones, whose belief and closing line already exist, or the
   other five groups of How LLMs Work
-- Whether the boss stops breathing. The review says why:
-  `docs/notes/2026-12-31-e110-adversarial-review.md`
 - Which subjects need a boss of their own. The mockup has a floor plan for Agent Specs & Planning and a
   magnifier for Reviewing AI-Generated Code. The other nine have no drawing yet
 

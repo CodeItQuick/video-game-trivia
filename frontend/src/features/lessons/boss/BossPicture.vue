@@ -141,8 +141,9 @@ const eyes = computed(() => (look === undefined ? {} : { '--look-x': '9px', '--l
   animation: rise 700ms var(--ease-out);
 }
 
+/* Two breaths for each question, because motion next to text has to stop within 5 seconds (WCAG 2.2.2). */
 .fight-boss--breathes .fight-boss__core {
-  animation: breathe 3.2s ease-in-out infinite;
+  animation: breathe 2.4s ease-in-out 2;
 }
 
 .fight-boss--shakes .fight-boss__all {
