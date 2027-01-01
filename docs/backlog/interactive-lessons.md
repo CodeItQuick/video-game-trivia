@@ -1257,6 +1257,26 @@ controls that have the keyboard focus, on every page.
 
 ---
 
+### QUIZ-1455 · Keep the verdict of a toy in sight on a phone
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E113 on 2027-01-01. The defect is older. In `DrawYourGuessToy.vue` the focus moves to the
+verdict after the reveal, and the browser can put it under the site header. At 390 by 700 px that hides "19% slower." completely.
+In `ShieldToy.vue` the button of a round doesn't move the page, so the new headline stays above the screen.
+QUIZ-1425 is about another case, a screen at 400% zoom.
+
+**Value alone:** a player on a phone reads the verdict without looking for it.
+
+**Work.** Give both headlines a `scroll-margin-top`, as `FindTheTargetToy.vue` does, and bring the headline of the shield into view after
+each round. Look at the drawing of the shield too: its dots land after the press, and the player should still see them.
+
+**Acceptance Criteria:**
+- At 390 by 664, 390 by 700 and 390 by 844 px, the verdict is below the header after the reveal, in all three lessons with the drawing toy
+- At the same sizes, the headline of each round is in sight after the press, in all three lessons with the shield
+- Nothing moves smoothly under reduced motion
+
+---
+
 ### QUIZ-1426 · Let the mutation run start in the frontend
 **Type:** Bug | **Priority:** P3
 **Depends on:** nothing
@@ -3869,6 +3889,7 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
+| QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | No |
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
