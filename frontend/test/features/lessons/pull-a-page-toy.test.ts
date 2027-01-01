@@ -230,7 +230,7 @@ describe('PullAPageToy, in the expense claim', () => {
       ['All seven parts', "No. The receipt isn't clear enough.", 'Wrong'],
       ['The receipt pulled out', "No. The receipt isn't clear enough.", 'Wrong'],
     ]);
-    expect(textAt(toy, '[role="status"]')).toBe("The receipt pulled out. The bot says “No. The receipt isn't clear enough.” Wrong.");
+    expect(textAt(toy, '[role="status"]')).toBe("The receipt pulled out. The model says “No. The receipt isn't clear enough.” Wrong.");
     expect(textAt(toy, 'h1')).toBe('What made it say no?');
     expect(textAt(toy, '.pull__paper')).not.toContain('file name');
     expect(toy.text()).not.toContain('rejected');

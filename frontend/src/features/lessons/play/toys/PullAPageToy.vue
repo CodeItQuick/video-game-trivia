@@ -36,7 +36,7 @@ const found = computed(() => results.value.some(result => result.right));
 const outPage = computed(() => toy.value.pages.find(page => page.name === out.value));
 const status = computed(() => {
   const { label, answer, verdict } = resultOf(out.value);
-  return `${label}. The bot says “${answer}” ${verdict}.`;
+  return `${label}. ${toy.value.speaker} says “${answer}” ${verdict}.`;
 });
 
 const toggle = (page: string) => {

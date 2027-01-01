@@ -5,6 +5,10 @@ long as it can read that one. The words of each lesson are here, by the id of th
 type Page = { name: string; text: string };
 
 export type PullAPage = {
+  /**
+  Who answers, in the status line.
+  */
+  speaker: 'The bot' | 'The model';
   question: string;
   pages: readonly Page[];
   /**
@@ -30,6 +34,7 @@ export type PullAPage = {
 export const PULL_A_PAGE: Record<string, PullAPage> = {
   // A made-up shop. One page looks like the rule for a sale item and is not.
   'near-misses-hurt-most': {
+    speaker: 'The bot',
     question: 'Can I return a sale item?',
     pages: [
       { name: 'Shipping', text: 'Orders leave in two days.' },
@@ -59,6 +64,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
   },
   // A made-up chat. The report is in it, and so is an opinion that goes against the report.
   'what-makes-a-model-give-way': {
+    speaker: 'The bot',
     question: 'Did the new checkout help?',
     pages: [
       { name: 'Hello', text: 'Hi, I have a question about our shop.' },
@@ -87,6 +93,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
   },
   // A made-up expense claim. The model blames the receipt, and the file name did it.
   'is-the-stated-reason-the-real-reason': {
+    speaker: 'The model',
     question: 'Do we pay this one?',
     pages: [
       { name: 'The sender', text: 'Sent in by Carla, from the sales team.' },
