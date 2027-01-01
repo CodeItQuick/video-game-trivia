@@ -1296,7 +1296,7 @@ QUIZ-1451 asks for that answer the whole time.
 ---
 
 ### QUIZ-1457 · Keep the words on a button of the target toy under the mouse
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** looking at the screens of E112 on 2027-01-01. Under the mouse, the buttons of `FindTheTargetToy.vue` turn dark blue and
 their words nearly black, `rgb(23, 27, 46)` on `rgb(28, 43, 99)`, so the words disappear. `when-judges-agree-with-each-other` has had this
@@ -1310,6 +1310,34 @@ in `LessonPanel.vue` wins with a dark one.
 **Acceptance Criteria:**
 - Under the mouse, each button of both lessons with this toy has white words on dark blue at 1280 px
 - `e2e/contrast.spec.ts` checks one of these buttons under the mouse
+
+**Shipped:** 2027-01-01, `a6996ece` with the color and a test under the mouse in `e2e/contrast.spec.ts`. The first button of both lessons has
+white words on dark blue at 1280 px. The second button has the same class and the same rule.
+
+---
+
+### QUIZ-1458 · Make the tests of six toys notice what they miss
+**Type:** Test | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E112 on 2027-01-01. Its agents broke copies of the code, and no test failed for the breaks
+below. The code is right today. The user chose to fix what players see first, and to file these.
+
+**Value alone:** someone who changes one of these toys finds out from a test that a player would see something wrong.
+
+**Work.** Add a check for each gap, and change nothing else:
+- `draw-your-guess`: the line about tricks isn't on the page before the guess. The bars of a chart on the ground have its class, and each
+  bar has the class of its column
+- `find-the-target`: the first lesson ends with its rings, line and center. The later dots stand where they should. The hint for aiming
+  is checked word for word
+- `shield`: the drawing has 100 dots, with 14 and 86 in their two places, and the size of a dot and of the core is checked
+- `temperature`: the role stands on its own line, which keeps the slider still on a phone, and the list has its name
+- `pull-a-page`: `rejected` isn't in the HTML before the file name is pulled out, so no attribute gives it away. The words of the seven
+  parts are checked, so the receipt can't cost more than the rule allows
+- The bosses: the eyes of a raised bar are on that bar, two lines with one `x` both change after a hit, and each shape stays on the canvas
+
+**Acceptance Criteria:**
+- Each check fails when the code is broken in the way it describes, and passes again after
+- No file outside `frontend/test/` changes
 
 ---
 
@@ -3927,7 +3955,8 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
 | QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | No |
 | QUIZ-1456 | Keep the first answer in sight after the run ends | E109 Lessons You Play | P3 | No |
-| QUIZ-1457 | Keep the words on a button of the target toy under the mouse | E109 Lessons You Play | P2 | No |
+| QUIZ-1457 | Keep the words on a button of the target toy under the mouse | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1458 | Make the tests of six toys notice what they miss | E109 Lessons You Play | P3 | No |
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
