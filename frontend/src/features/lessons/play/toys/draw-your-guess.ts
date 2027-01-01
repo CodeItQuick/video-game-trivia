@@ -66,7 +66,7 @@ export const TRAINING = { requirements: 20, tricks: 1 };
 
 export function tricksLineFor(guess: number): string {
   const drew = `You drew ${guess}%.`;
-  if (guess >= TRAINING.requirements) {return `${drew} The tricks sound better than they are.`;}
+  if (guess >= TRAINING.requirements) {return `${drew} The training sounded better than it was.`;}
   if (guess >= 10) {return `${drew} You had your doubts, and it was less than that.`;}
   if (guess >= 4) {return `${drew} That's close, and it was even less.`;}
   return `${drew} You didn't fall for it.`;
@@ -189,6 +189,6 @@ export const DRAWINGS: Record<string, Drawing> = {
     drewFor: guess => `You drew ${guess}%`,
     lineFor: tricksLineFor,
     pictureFor: guess => `Clear requirements: ${TRAINING.requirements}%. Your bar for tricks: ${guess}%.`,
-    resultFor: guess => `Training in clear requirements made prompts ${TRAINING.requirements}% better. You drew ${guess}% for prompting tricks. They made prompts ${TRAINING.tricks}% better.`,
+    resultFor: guess => `Training in clear requirements made prompts ${TRAINING.requirements}% better. You drew ${guess}% for training in prompting tricks. It made prompts ${TRAINING.tricks}% better.`,
   },
 };

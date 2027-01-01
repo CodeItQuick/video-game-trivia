@@ -404,7 +404,7 @@ describe('DrawYourGuessToy with the prompting tricks', () => {
 
     expect(textAt(toy, 'h1')).toBe('1%.');
     expect(textsAt(toy, '.draw__line')).toEqual([
-      'You drew 20%. The tricks sound better than they are.',
+      'You drew 20%. The training sounded better than it was.',
       "A trick can't tell the model what you want.",
     ]);
     expect(textAt(toy, '.draw__note')).toBe('Both numbers come from one small study of beginners.');
@@ -428,7 +428,7 @@ describe('DrawYourGuessToy with the prompting tricks', () => {
 
     await press(toy, 'Show me the tricks');
 
-    const expected = 'Training in clear requirements made prompts 20% better. You drew 15% for prompting tricks. They made prompts 1% better.';
+    const expected = 'Training in clear requirements made prompts 20% better. You drew 15% for training in prompting tricks. It made prompts 1% better.';
     expect(textAt(toy, '[role="status"]')).toBe(expected);
     expect(drawingLabel(toy)).toBe(expected);
   });

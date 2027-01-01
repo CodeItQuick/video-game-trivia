@@ -456,7 +456,7 @@ describe('ShieldToy with more and more rules', () => {
     const state = stateOf(toy);
     expect(state).toEqual({
       headline: 'All 100 broke a rule.',
-      line: 'Each rule is still kept most of the time. All 80 at once never are.',
+      line: 'You added 40 more. Not one message kept all 80.',
       status: '80 rules: 100 of 100 messages broke at least one rule.',
       drawing: 'A shield with 100 messages inside it that broke a rule. The other 0 kept every rule. The line shows your 80 rules.',
       gate: ['80 rules'],

@@ -69,8 +69,8 @@ describe('the line under the verdict of the coding tasks', () => {
 // QUIZ-1450.
 describe('the line under the verdict of the tricks', () => {
   it.each([
-    [40, 'You drew 40%. The tricks sound better than they are.'],
-    [20, 'You drew 20%. The tricks sound better than they are.'],
+    [40, 'You drew 40%. The training sounded better than it was.'],
+    [20, 'You drew 20%. The training sounded better than it was.'],
     [19, 'You drew 19%. You had your doubts, and it was less than that.'],
     [10, 'You drew 10%. You had your doubts, and it was less than that.'],
     [9, "You drew 9%. That's close, and it was even less."],

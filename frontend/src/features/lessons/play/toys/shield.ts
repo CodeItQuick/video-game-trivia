@@ -275,7 +275,7 @@ export const SHIELDS: Record<string, Shield> = {
         protection: '80 rules',
         gotIn: 100,
         headline: 'All 100 broke a rule.',
-        line: 'Each rule is still kept most of the time. All 80 at once never are.',
+        line: 'You added 40 more. Not one message kept all 80.',
         send: 'Add 40 rules and send 100 more',
         gate: { label: '80 rules', drawn: 'The line shows your 80 rules.' },
         inside: rows([5, 9, 11, 11, 11, 11, 11, 10, 9, 7, 4, 1], -115, { x: 23, y: 22.6 }),
