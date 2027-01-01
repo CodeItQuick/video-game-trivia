@@ -154,6 +154,26 @@ describe('MoveTheLensToy', () => {
     ]);
   });
 
+  // QUIZ-1482.
+  it('repeats the missed line under the verdict, for the eye only', async () => {
+    const toy = mountToy();
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, '.lens__missed .lens__bar')).toBe('Charge the card');
+    expect(textAt(toy, '.lens__missed .lens__found')).toBe('Charges the card twice if the page reloads');
+    expect(toy.get('.lens__missed').attributes('aria-hidden')).toBe('true');
+  });
+
+  it('repeats no line that the player found', async () => {
+    const toy = mountToy();
+    await lookAtLine(toy, 8);
+
+    await press(toy, 'Merge it');
+
+    expect(toy.find('.lens__missed').exists()).toBe(false);
+  });
+
   it('keeps the looks of a player who asks for the answer halfway', async () => {
     const toy = mountToy();
     await lookAtLine(toy, 1);

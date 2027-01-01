@@ -137,3 +137,21 @@ for (const { width, height } of [{ width: 390, height: 500 }, { width: 320, heig
         });
     });
 }
+
+// QUIZ-1482. The line itself can be 720 px above the verdict.
+test('the missed line is in sight with the verdict, on both lists', async ({ page }) => {
+    await openToy(page, 'references-that-do-not-exist');
+    const missed = page.locator('.lens__missed');
+
+    await page.getByRole('button', { name: 'Show me the answer' }).click();
+    await expect(page.getByRole('heading', { name: 'You missed line 9.' })).toBeInViewport({ ratio: 1 });
+    await expect(missed).toContainText('Varga 2014, Naps on night shifts');
+    await expect(missed).toBeInViewport({ ratio: 1 });
+
+    await page.getByRole('button', { name: 'Try another list' }).click();
+    await page.getByRole('button', { name: 'Costa 2012, Bees in the city' }).click();
+    await page.getByRole('button', { name: 'Hand it out' }).click();
+    await expect(page.getByRole('heading', { name: 'You missed line 3.' })).toBeInViewport({ ratio: 1 });
+    await expect(missed).toContainText('Haas 2015, Bees on roof gardens');
+    await expect(missed).toBeInViewport({ ratio: 1 });
+});
