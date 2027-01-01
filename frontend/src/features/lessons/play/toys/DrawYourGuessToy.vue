@@ -51,7 +51,7 @@ const reveal = async () => {
   headline.value?.focus({ preventScroll: true });
   const captions = drawing.fromGround ? chart.value!.querySelectorAll('.draw__caption') : [];
   // The headline comes last, so it's the one in view when they don't all fit. jsdom has no scrollIntoView.
-  [...captions, headline.value].forEach(element => element?.scrollIntoView?.({ block: 'nearest' }));
+  for (const element of [...captions, headline.value]) {element?.scrollIntoView?.({ block: 'nearest' });}
 };
 </script>
 
