@@ -1870,9 +1870,9 @@ The steps and the six rules of "How to work a story of this epic" in E109 hold h
 The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1436 · Find the package that nobody published
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The missed line says “if it exists”, because a published package can still be a trap.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `a9e887ce` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The missed line says “if it exists”, because a published package can still be a trap.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 7. The old lesson has the title "Packages that do not exist", which gives the
 answer away before the first page.
@@ -1983,9 +1983,9 @@ after this epic.
 ---
 
 ### QUIZ-1437 · Count the answers that nobody could know
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The right reply now says that four of ten still got a made-up answer.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `49628539` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The right reply now says that four of ten still got a made-up answer.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 17.
 
@@ -2088,9 +2088,9 @@ three headlines of this lesson, and its button from round to round.
 ---
 
 ### QUIZ-1438 · Turn up how often the model read about your library
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The verdict no longer says “once”, which did not fit a dial of 10 to 100,000 pages.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `40dbd466` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The verdict no longer says “once”, which did not fit a dial of 10 to 100,000 pages.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 20.
 
@@ -2200,9 +2200,9 @@ by 1,000 and 10,000. `temperature-toy.test.ts`: the words of this lesson, and th
 ---
 
 ### QUIZ-1439 · Pull out the line that made it give in
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The end of the toy names the opinion and not the sure voice, because claim 48 says that a plain opinion is enough.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `f8ee641d` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The end of the toy names the opinion and not the sure voice, because claim 48 says that a plain opinion is enough.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 28. The note drew it with a refund rule. Claim 45 says that eight models gave up
 facts that are easy to check only 1.3 percent of the time, so that toy would go against the research. This one is about
@@ -2318,9 +2318,9 @@ it isn't among the sources here. Its reply gives the plain reason instead.
 ---
 
 ### QUIZ-1440 · Draw where the same model went in June
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. The chart stands on the ground in this lesson, in the same component.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `a11b9328` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. The chart stands on the ground in this lesson, in the same component.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 31. The old title, "The same name, a different model", gives the answer away.
 
@@ -2429,9 +2429,9 @@ starts at 84, a key moves it by 2, and the result says both months in words.
 ---
 
 ### QUIZ-1441 · Stop the model while it's still right
-**Built:** 2027-01-01, on `e111-six-played-lessons`, with the toy, the lesson and the boss. Open until the user has played it and says that it ships. On a phone the badge of the right answer has the color of its step.
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `95635615` and the fixes after it, with the toy, the lesson and the boss. The user played it and said that it ships. On a phone the badge of the right answer has the color of its step.
 
-**Type:** Feature | **Priority:** P2
 **Depends on:** nothing
 **Discovered by:** QUIZ-1421, belief 35.
 
@@ -2609,10 +2609,10 @@ component, and doesn't say how a second lesson uses the same toy.
 | QUIZ-1434 | Name the lesson that a note links to in another subject | E110 A Boss Worth Fighting | P3 | No |
 | QUIZ-1435 | Let the mutation run start in the domain | E110 A Boss Worth Fighting | P3 | No |
 | QUIZ-1443 | Show a name in a fight's question without its backticks | E110 A Boss Worth Fighting | P3 | No |
-| QUIZ-1436 | Find the package that nobody published | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1437 | Count the answers that nobody could know | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1438 | Turn up how often the model read about your library | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1439 | Pull out the line that made it give in | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | No |
-| QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | No |
+| QUIZ-1436 | Find the package that nobody published | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1437 | Count the answers that nobody could know | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1438 | Turn up how often the model read about your library | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1439 | Pull out the line that made it give in | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | Yes |
 | QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | Yes |
