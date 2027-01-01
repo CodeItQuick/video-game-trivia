@@ -1,6 +1,6 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468 and QUIZ-1476. Seven texts that a bot reads, and one that misleads it. The bot is wrong as
-long as it can read that one. The words of each lesson are here, by the id of the lesson.
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495 and QUIZ-1509. Seven texts that a bot
+reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
 
@@ -183,6 +183,66 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was the weather.',
       point: 'Nobody asked about rain. But the number was there, so it found a use for it.',
       next: 'Now help Otto',
+    },
+  },
+  // A made-up hotel bot. From June 3 to June 7 is four nights, and five days.
+  'when-a-persona-hurts': {
+    speaker: 'The bot',
+    question: 'How many nights is June 3 to June 7?',
+    pages: [
+      { name: 'The job', text: 'You answer the guests of a small hotel.' },
+      { name: 'The language', text: 'Answer in plain English.' },
+      { name: 'The rule', text: 'Count the nights, not the days.' },
+      { name: 'The hobby', text: 'You love surfing and old films.' },
+      { name: 'The length', text: 'Keep it to one sentence.' },
+      { name: 'The desk', text: 'The front desk opens at 7.' },
+      { name: 'The goodbye', text: 'End with “See you soon!”' },
+    ],
+    misleading: 'The hobby',
+    wrongAnswer: 'Five nights. See you soon!',
+    rightAnswer: 'Four nights. See you soon!',
+    rule: { page: 'The rule', answerWithout: 'Four nights, or five days. See you soon!' },
+    pullLabel: 'Pull out one line at a time',
+    pulledLabel: line => `${line} pulled out`,
+    allPages: 'All seven lines',
+    before: {
+      headline: 'Which line does the harm?',
+      point: 'The bot knows the rule and still gets this wrong. Pull one line out and ask again.',
+    },
+    after: {
+      headline: 'It was the surfing.',
+      point: "Surfing has nothing to do with dates. That didn't make it harmless.",
+      next: 'Now help Victor',
+    },
+  },
+  // A made-up chat about a garden shed, with a side trip to a kitchen.
+  'retrieval-handoffs-and-branches': {
+    speaker: 'The bot',
+    question: 'What paint do we buy?',
+    pages: [
+      { name: 'The size', text: 'The shed will be 3 by 2 meters.' },
+      { name: 'The wood', text: "We'll take pine." },
+      { name: 'The color', text: 'Green would be nice, like the fence.' },
+      { name: 'The roof', text: 'The roof needs a gutter.' },
+      { name: 'The kitchen', text: "For my brother's kitchen, we chose blue." },
+      { name: 'The budget', text: 'We can spend $900.' },
+      { name: 'The date', text: 'We start on May 2.' },
+    ],
+    misleading: 'The kitchen',
+    wrongAnswer: 'Blue, as you chose.',
+    rightAnswer: 'Green, like the fence.',
+    rule: { page: 'The color', answerWithout: "You haven't said yet." },
+    pullLabel: 'Pull out one part at a time',
+    pulledLabel: part => `${part} pulled out`,
+    allPages: 'The whole chat',
+    before: {
+      headline: 'What got mixed in?',
+      point: 'You talked about the shed for an hour. Now it wants to buy the wrong paint. Pull one part out and ask again.',
+    },
+    after: {
+      headline: 'It was the kitchen.',
+      point: 'It was a good question, in the wrong chat. In a chat of its own, it would never reach the shed.',
+      next: 'Now help Edith',
     },
   },
 };

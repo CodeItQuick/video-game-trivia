@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { celebrityLineFor, DRAWINGS, filesLineFor, gapLineFor, labelFor, lineFor, noTwoAlikeLineFor, primesLineFor, tricksLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
+import {
+  celebrityLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, labelFor, lineFor, notMentionedLineFor,
+  noTwoAlikeLineFor, primesLineFor, ruleLineFor, testCasesLineFor, tricksLineFor, wordingsLineFor,
+} from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
 describe('the line under the verdict', () => {
@@ -127,6 +130,88 @@ describe('the line under the verdict of the gap', () => {
     [0, 'You drew 0 points. There was a gap, but only a small one.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = gapLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1486.
+describe('the line under the verdict of the wordings', () => {
+  it.each([
+    [55, "You drew 55%. They meant the same, and they didn't do the same."],
+    [45, "You drew 45%. They meant the same, and they didn't do the same."],
+    [44, 'You drew 44%. You expected a gap, and it was wider than that.'],
+    [25, 'You drew 25%. You expected a gap, and it was wider than that.'],
+    [24, "You drew 24%. That's close. The wording alone did that."],
+    [5, "You drew 5%. That's close. The wording alone did that."],
+    [4, 'You drew 4%. It was bad, but not that bad.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = wordingsLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1494.
+describe('the line under the verdict of the test cases', () => {
+  it.each([
+    [16, 'You drew 16. All of them, and you knew it.'],
+    [15, "You drew 15. That's close, and it was even more."],
+    [11, "You drew 11. That's close, and it was even more."],
+    [10, 'You drew 10. You thought that it helps now and then. It helped each time.'],
+    [5, 'You drew 5. You thought that it helps now and then. It helped each time.'],
+    [4, 'You drew 4. It helped every time, even if only by a little.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = testCasesLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1496.
+describe('the line under the verdict of the facts about a person', () => {
+  it.each([
+    [50, 'You drew 50%. The facts look like a whole person, and they hardly tell you what somebody thinks.'],
+    [48, 'You drew 48%. You had your doubts, and it was less than that.'],
+    [20, 'You drew 20%. You had your doubts, and it was less than that.'],
+    [18, "You drew 18%. That's close, and it was even less."],
+    [10, "You drew 10%. That's close, and it was even less."],
+    [8, "You drew 8%. That's in the range."],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = factsLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1504.
+describe('the line under the verdict of the tricks that a model kept quiet', () => {
+  it.each([
+    [96, "You drew 96%. It wasn't quite that many."],
+    [94, "You drew 94%. That's close. It kept quiet most of the time."],
+    [78, "You drew 78%. That's close. It kept quiet most of the time."],
+    [76, 'You drew 76%. You had your doubts, and it was more than that.'],
+    [40, 'You drew 40%. You had your doubts, and it was more than that.'],
+    [38, 'You drew 38%. It kept quiet far more often than it told.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = notMentionedLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1506.
+describe('the line under the verdict of reply 16', () => {
+  it.each([
+    [73, "You drew 73%. The rule hadn't changed, and the replies had."],
+    [65, "You drew 65%. The rule hadn't changed, and the replies had."],
+    [64, 'You drew 64%. You saw it fall, and it fell further still.'],
+    [45, 'You drew 45%. You saw it fall, and it fell further still.'],
+    [44, "You drew 44%. That's close. It lost more than half."],
+    [23, "You drew 23%. That's close. It lost more than half."],
+    [22, 'You drew 22%. It fell, but not that far.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = ruleLineFor(guess);
 
     expect(line).toBe(expected);
   });

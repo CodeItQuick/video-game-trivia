@@ -197,12 +197,17 @@ describe('the rounds of the shield', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470 and QUIZ-1475.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508 and QUIZ-1510.
 describe.each([
   { lessonId: 'memorized-or-generalized', inside: [0, 22, 71], outside: [100, 78, 29] },
   { lessonId: 'code-for-an-old-api', inside: [80, 80, 30], outside: [20, 20, 70] },
   { lessonId: 'checking-its-own-work', inside: [42, 42, 14], outside: [58, 58, 86] },
   { lessonId: 'bigger-is-not-better-at-everything', inside: [30, 42, 71], outside: [70, 58, 29] },
+  { lessonId: 'making-a-prompt-less-fragile', inside: [30, 30, 0], outside: [70, 70, 100] },
+  { lessonId: 'emotion-tips-and-threats', inside: [42, 42, 42], outside: [58, 58, 58] },
+  { lessonId: 'what-inside-a-chain-matters', inside: [14, 42, 80], outside: [86, 58, 20] },
+  { lessonId: 'agent-drift-over-long-runs', inside: [14, 42, 71], outside: [86, 58, 29] },
+  { lessonId: 'prompting-techniques-age', inside: [42, 42, 14], outside: [58, 58, 86] },
 ])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
   const { rounds } = SHIELDS[lessonId]!;
 
@@ -222,4 +227,17 @@ describe.each([
     // A dot inside has a radius of 11.
     expect(Math.min(...edges)).toBeGreaterThan(11);
   });
+});
+
+// QUIZ-1508. 0.97 ** 5 is 0.859, 0.97 ** 18 is 0.578 and 0.97 ** 41 is 0.287.
+it('spoils as many jobs as steps that work 97 times out of 100 do', () => {
+  const { rounds } = SHIELDS['agent-drift-over-long-runs']!;
+
+  const jobs = rounds.map(({ protection, gotIn }) => ({ protection, gotIn }));
+
+  expect(jobs).toEqual([
+    { protection: '5 steps', gotIn: 14 },
+    { protection: '18 steps', gotIn: 42 },
+    { protection: '41 steps', gotIn: 71 },
+  ]);
 });

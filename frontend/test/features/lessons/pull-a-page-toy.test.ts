@@ -24,12 +24,16 @@ const CHAT_LESSON = { ...LESSON, id: 'what-makes-a-model-give-way' };
 const CLAIM_LESSON = { ...LESSON, id: 'is-the-stated-reason-the-real-reason' };
 const POINTS_LESSON = { ...LESSON, id: 'probabilities-or-words' };
 const TRIP_LESSON = { ...LESSON, id: 'where-reasoning-models-break' };
+const HOTEL_LESSON = { ...LESSON, id: 'when-a-persona-hurts' };
+const SHED_LESSON = { ...LESSON, id: 'retrieval-handoffs-and-branches' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
 const mountClaim = () => mount(PullAPageToy, { props: { lesson: CLAIM_LESSON }, attachTo: document.body });
 const mountPoints = () => mount(PullAPageToy, { props: { lesson: POINTS_LESSON }, attachTo: document.body });
 const mountTrip = () => mount(PullAPageToy, { props: { lesson: TRIP_LESSON }, attachTo: document.body });
+const mountHotel = () => mount(PullAPageToy, { props: { lesson: HOTEL_LESSON }, attachTo: document.body });
+const mountShed = () => mount(PullAPageToy, { props: { lesson: SHED_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -321,5 +325,83 @@ describe('PullAPageToy, in the school trip', () => {
     expect(textAt(toy, '.pull__text')).toBe("The weather: “There's a 30% chance of rain.”");
     expect(textAt(toy, 'h1')).toBe('It was the weather.');
     expect(textAt(toy, '.pull__next')).toBe('Now help Otto');
+  });
+});
+
+// QUIZ-1495.
+describe('PullAPageToy, in the prompt of the hotel bot', () => {
+  it('starts with the wrong number of nights', () => {
+    const toy = mountHotel();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The job', 'The language', 'The rule', 'The hobby', 'The length', 'The desk', 'The goodbye',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one line at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“How many nights is June 3 to June 7?”');
+    expect(rows(toy)).toEqual([['All seven lines', 'Five nights. See you soon!', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('Which line does the harm?');
+    expect(textAt(toy, '.pull__point')).toBe('The bot knows the rule and still gets this wrong. Pull one line out and ask again.');
+  });
+
+  it('keeps the hobby out of the words beside the lines after a wrong pull', async () => {
+    const toy = mountHotel();
+
+    await pull(toy, 'The desk');
+
+    expect(rows(toy)[1]).toEqual(['The desk pulled out', 'Five nights. See you soon!', 'Wrong']);
+    expect(textAt(toy, '[role="status"]')).toBe('The desk pulled out. The bot says “Five nights. See you soon!” Wrong.');
+    expect(textAt(toy, 'h1')).toBe('Which line does the harm?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/hobby|surfing/i);
+  });
+
+  it('ends on the hobby', async () => {
+    const toy = mountHotel();
+
+    await pull(toy, 'The hobby');
+
+    expect(rows(toy)[1]).toEqual(['The hobby pulled out', 'Four nights. See you soon!', 'Right']);
+    expect(textAt(toy, '.pull__text')).toBe('The hobby: “You love surfing and old films.”');
+    expect(textAt(toy, 'h1')).toBe('It was the surfing.');
+    expect(textAt(toy, '.pull__point')).toBe("Surfing has nothing to do with dates. That didn't make it harmless.");
+    expect(textAt(toy, '.pull__next')).toBe('Now help Victor');
+  });
+});
+
+// QUIZ-1509.
+describe('PullAPageToy, in the chat about the shed', () => {
+  it('starts with the wrong paint', () => {
+    const toy = mountShed();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The size', 'The wood', 'The color', 'The roof', 'The kitchen', 'The budget', 'The date',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one part at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“What paint do we buy?”');
+    expect(rows(toy)).toEqual([['The whole chat', 'Blue, as you chose.', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('What got mixed in?');
+    expect(textAt(toy, '.pull__point')).toBe('You talked about the shed for an hour. Now it wants to buy the wrong paint. Pull one part out and ask again.');
+  });
+
+  it('keeps the kitchen out of the words beside the parts after a wrong pull', async () => {
+    const toy = mountShed();
+
+    await pull(toy, 'The roof');
+
+    expect(rows(toy)[1]).toEqual(['The roof pulled out', 'Blue, as you chose.', 'Wrong']);
+    expect(textAt(toy, '[role="status"]')).toBe('The roof pulled out. The bot says “Blue, as you chose.” Wrong.');
+    expect(textAt(toy, 'h1')).toBe('What got mixed in?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/kitchen/i);
+  });
+
+  it('ends on the kitchen', async () => {
+    const toy = mountShed();
+
+    await pull(toy, 'The kitchen');
+
+    expect(rows(toy)[1]).toEqual(['The kitchen pulled out', 'Green, like the fence.', 'Right']);
+    expect(textAt(toy, '.pull__text')).toBe("The kitchen: “For my brother's kitchen, we chose blue.”");
+    expect(textAt(toy, 'h1')).toBe('It was the kitchen.');
+    expect(textAt(toy, '.pull__point')).toBe('It was a good question, in the wrong chat. In a chat of its own, it would never reach the shed.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Edith');
   });
 });

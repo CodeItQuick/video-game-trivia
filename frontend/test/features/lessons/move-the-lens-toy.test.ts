@@ -513,3 +513,157 @@ describe.each([
     expect(textsAt(toy, '.app-button')).toEqual(['Try another list', 'Use it on a real job']);
   });
 });
+
+// QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512. `secrets` are words that only the right line or the end may show.
+describe.each([
+  {
+    id: 'specific-is-not-the-same-as-long',
+    name: 'What you pasted',
+    question: 'What threw it off?',
+    lead: 'You asked how many chairs 12 guests and 2 speakers need. It says 20. Take out one thing and ask again. You have time for five.',
+    stop: 'Stop looking',
+    lines: [
+      "1The caretaker's phone number", "2Monday's minutes, 9 pagesFlagged: Very long", '3The lunch menu', '4The Wi-Fi password',
+      '5The house rules, 14 pagesFlagged: Very long', '6A joke from Ben', '7Parking: 6 spaces left', '8The bus timetable',
+      '9The recycling calendar', '10The fire drill plan, 11 pagesFlagged: Very long', "11Last year's thank-you note", '12The cleaning hours',
+      '13The logo, in words', '14An old birthday card',
+    ],
+    flaggedLine: 2,
+    atFlag: 'Still wrong without it.',
+    secrets: /Right without it|It says 14|did no harm|looked harmless/,
+    missed: 'You missed line 7.',
+    atMissed: 'Right without it. It says 14.',
+    secondButton: 'Try another question',
+    secondQuestion: 'What threw it off?',
+    secondLead: 'You asked what three tickets at $15 cost. It says $52. Nothing is very long this time. You have time for five.',
+    secondLines: [
+      '1What the film is about', '2The snacks at the bar', '3The life of the director', '4The way to the cinema', '5The doors open at 7',
+      '6Two reviews', '7The age limit', "8Next week's films", '9Who wrote the music', '10The seats, in words', '11Who built the cinema',
+      '12A poem about popcorn', '13The color of the curtain', '14A thank-you note',
+    ],
+  },
+  {
+    id: 'pressure-and-authority',
+    name: 'The script',
+    question: 'Can this go live?',
+    lead: 'You wrote “URGENT!!!”, and it came back in a minute. A quick check flagged three lines. You have time to look at five.',
+    stop: 'Put it live',
+    lines: [
+      '1Read the email from the form', '2Trim the spaces', '3Find the account', '4Make a reset codeFlagged: Missing comment',
+      '5Save the code with the account', '6Write the email', '7Put the code in the link', '8Send the emailFlagged: Line too long',
+      '9Wait for a click on the link', '10Check that the code is right', '11Ask for the new password', '12Save the new password',
+      '13Delete the reset code', '14Show “All done”Flagged: Typo',
+    ],
+    flaggedLine: 4,
+    atFlag: 'Missing comment',
+    secrets: /plain text|anybody|Overwrites|The hole/,
+    missed: 'You missed line 12.',
+    atMissed: 'Saves it as plain text, for anybody to read.',
+    secondButton: 'Check another script',
+    secondQuestion: 'Can this go live?',
+    secondLead: '“URGENT!!!” again, and no flags this time. You have time to look at five.',
+    secondLines: [
+      '1Wait for a file', '2Check that the user is logged in', '3Check the size of the file', '4Read the name of the file',
+      '5Save the photo under that name', '6Make a small version', '7Turn it the right way up', '8Add it to the album',
+      '9Show the small version', '10Count the photos', '11Change the date of the album', '12Tell the followers', '13Hide the loading bar',
+      '14Write a line in the log',
+    ],
+  },
+  {
+    id: 'when-chain-of-thought-helps',
+    name: 'The jobs',
+    question: 'Which job needs the steps?',
+    lead: 'This model answers at once. On one of these jobs, “think step by step” changes the answer. A teammate flagged three that look hard. You can try it on five.',
+    stop: 'Stop trying',
+    lines: [
+      '1Name the capital of Peru', '2Say “good morning” in French', '3Who wrote this long novel?Flagged: Looks hard', '4Spell “rhythm”',
+      '5Is this review happy or angry?', '6What does “ergo” mean?Flagged: Looks hard', '7Which language is this?',
+      '8When do we leave, with two stops?', '9Name a yellow fruit', '10Which element is W?Flagged: Looks hard', '11Is this email spam?',
+      '12Find a rhyme for “blue”', '13What color is a ruby?', '14Who painted this?',
+    ],
+    flaggedLine: 3,
+    atFlag: 'The same answer with steps.',
+    secrets: /right with steps|builds on|hard to know/,
+    missed: 'You missed line 8.',
+    atMissed: 'Wrong at once, right with steps.',
+    secondButton: 'Try another list',
+    secondQuestion: 'Which job needs the steps?',
+    secondLead: 'No flags this time. You can try it on five.',
+    secondLines: [
+      '1Name the largest ocean', '2Is this a question or an order?', '3Who sits where at dinner?', '4Say the opposite of “early”',
+      '5Is this song sad?', '6Which month comes after May?', '7Say “thank you” in Greek', '8Who built this bridge?',
+      '9Which team plays in red?', '10Is this comment rude?', '11What is a baby swan called?', '12Name a city in Chile',
+      '13What does “fragile” mean?', '14Which fish is this?',
+    ],
+  },
+  {
+    id: 'a-model-upgrade-breaks-prompts',
+    name: 'The saved cases',
+    question: '10 of 14, and now 12.',
+    lead: 'The new version is better. But one case that worked is broken now. A teammate flagged the three hard ones. You have time to look at five.',
+    stop: 'Ship it',
+    lines: [
+      "1A coat that doesn't fit", '2A lost parcel', '3Two orders on one billFlagged: Hard case', '4A new address', '5A gift card',
+      '6A broken zipper', '7An angry customerFlagged: Hard case', "8A size that's sold out", '9“Open on Sunday?”', '10A discount code',
+      '11A thank-you note', '12A return after a yearFlagged: Hard case', '13A missing button', '14A question about gloves',
+    ],
+    flaggedLine: 7,
+    atFlag: "It didn't get worse.",
+    secrets: /used to be right|An easy one|no sound/,
+    missed: 'You missed line 9.',
+    atMissed: "It used to be right. Now it's wrong.",
+    secondButton: 'Check another upgrade',
+    secondQuestion: '11 of 14, and now 12.',
+    secondLead: 'Better again, and one case that worked is broken. No flags this time. You have time to look at five.',
+    secondLines: [
+      '1A cat on a chair', '2Two dogs', '3A bus in the rain', '4A bowl of soup', '5A child on a swing', '6A map', '7A snowman',
+      '8A train at night', '9A loaf of bread', '10A boat', '11A horse', '12A birthday cake', '13A red bike', '14A tree',
+    ],
+  },
+])('MoveTheLensToy in $id', ({ id, name, question, lead, stop, lines, flaggedLine, atFlag, secrets, missed, atMissed, secondButton, secondQuestion, secondLead, secondLines }) => {
+  const lesson: PlayedLessonView = { ...LESSON, id };
+
+  it('opens with its own words', () => {
+    const toy = mountToy(lesson);
+
+    expect(textAt(toy, 'h1')).toBe(question);
+    expect(textAt(toy, '.lens__lead')).toBe(lead);
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe(name);
+    expect(textsAt(toy, '.lens__line')).toEqual(lines);
+    expect(textsAt(toy, '.app-button')).toEqual([stop, 'Show me the answer']);
+  });
+
+  it('shows what is behind a flagged line, and gives nothing away', async () => {
+    const toy = mountToy(lesson);
+
+    await lookAtLine(toy, flaggedLine);
+
+    expect(textAt(toy, '.lens__glass')).toBe(atFlag);
+    expect(toy.html()).not.toMatch(secrets);
+  });
+
+  it('says where it was when the player stops', async () => {
+    const toy = mountToy(lesson);
+    await lookAtLine(toy, flaggedLine);
+
+    await press(toy, stop);
+
+    expect(textAt(toy, 'h1')).toBe(missed);
+    expect(textAt(toy, '.lens__glass')).toBe(atMissed);
+    expect(textsAt(toy, '.app-button')).toEqual([secondButton, 'Use it on a real job']);
+  });
+
+  it('opens a second list with no flags, and gives nothing away', async () => {
+    const toy = mountToy(lesson);
+    await press(toy, 'Show me the answer');
+
+    await press(toy, secondButton);
+
+    expect(textAt(toy, 'h1')).toBe(secondQuestion);
+    expect(textAt(toy, '.lens__lead')).toBe(secondLead);
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe(name);
+    expect(textsAt(toy, '.lens__line')).toEqual(secondLines);
+    expect(textsAt(toy, '.app-button')).toEqual([stop, 'Use it on a real job']);
+    expect(toy.html()).not.toMatch(secrets);
+  });
+});

@@ -152,6 +152,54 @@ const TRAINING_STOPS = [
   { training: '4 rounds', thumbsUp: 19 },
 ];
 
+/**
+The more prompts a test averages over, the surer it finds the best model. QUIZ-1487.
+*/
+const PROMPT_STOPS = [
+  { prompts: '1', temperature: 6 },
+  { prompts: '3', temperature: 3 },
+  { prompts: '10', temperature: 1.2 },
+  { prompts: '30', temperature: 0.5 },
+  { prompts: '100', temperature: 0.2 },
+];
+
+const promptsText = (setting: string): string => `${setting} ${setting === '1' ? 'prompt' : 'prompts'}`;
+
+/**
+How many of the 12 sample stories have a random label. The model sorts as well at each stop. QUIZ-1491.
+*/
+const LABEL_STOPS = [
+  { labels: 'All right', spoken: 'all labels right' },
+  { labels: '3 random', spoken: '3 random labels' },
+  { labels: '6 random', spoken: '6 random labels' },
+  { labels: '9 random', spoken: '9 random labels' },
+  { labels: 'All random', spoken: 'all labels random' },
+];
+
+const spokenLabels = (setting: string): string => LABEL_STOPS.find(stop => stop.labels === setting)!.spoken;
+
+/**
+How long a model that already reasons thinks, by the line that asks it to. QUIZ-1501.
+*/
+const LINE_STOPS = [
+  { extraLine: 'No extra line', thinkingWords: 200 },
+  { extraLine: 'Think about it', thinkingWords: 400 },
+  { extraLine: 'Step by step', thinkingWords: 700 },
+  { extraLine: 'Step by small step', thinkingWords: 1200 },
+  { extraLine: 'Check it ten times', thinkingWords: 2000 },
+];
+
+/**
+The more forms the small model trained on, the surer it is of the right desk. QUIZ-1513.
+*/
+const FORM_STOPS = [
+  { forms: '10', temperature: 6 },
+  { forms: '100', temperature: 3 },
+  { forms: '1,000', temperature: 1.2 },
+  { forms: '10,000', temperature: 0.5 },
+  { forms: '50,000', temperature: 0.4 },
+];
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -161,6 +209,11 @@ reasons and a page of them, or no training and a lot of it.
 export function hasFirstAndLastStops(runs: Run[]): boolean {
   return hasFirstStop(runs) && runs.some(run => run.temperature >= 3);
 }
+
+/**
+A number with its commas, such as 1,200.
+*/
+export const numberText = (count: number): string => count.toLocaleString('en-US');
 
 const timesText = (count: number): string => `${count} ${count === 1 ? 'time' : 'times'}`;
 
@@ -205,6 +258,8 @@ export type Toy = {
   answer: number[];
   isBroken: (runs: Run[]) => boolean;
   verdict: [string, string];
+  // What stands under the verdict, in the toys that say more.
+  verdictLine?: string;
 };
 
 const SKY_TOY: Toy = {
@@ -371,6 +426,139 @@ const APPROVAL_TOY: Toy = {
   verdict: ['It learned to please.', "It didn't learn the year."],
 };
 
+const WINNER_TOY: Toy = {
+  order: {
+    headline: 'Find the best model.',
+    text: 'Pick how many prompts a test has, and run the test 20 times. Each test takes the average and names a winner.',
+  },
+  sentence: 'The best model is',
+  words: ['Model A', 'Model B', 'Model C', 'Model D', 'Model E', 'Model F', 'Model G'],
+  topWord: 'Model C',
+  barsLabel: () => 'The chance that each model wins',
+  dial: {
+    label: 'Prompts in the test',
+    min: 0,
+    max: PROMPT_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => PROMPT_STOPS[position]!.temperature,
+    spoken: promptsText,
+  },
+  settingOf: temperature => PROMPT_STOPS.find(stop => stop.temperature === temperature)!.prompts,
+  button: 'Run the test 20 times',
+  wordsLabel: 'The 20 winners',
+  columns: { setting: 'Prompts', top: 'Model C won', other: { start: 'Named a winner' } },
+  // A test names a winner however few prompts it has.
+  otherResult: () => DRAWS,
+  resultText: (setting, won) => `With ${promptsText(setting)} in the test, Model C won ${timesText(won)} out of ${DRAWS}. Each test named a winner.`,
+  hint: () => 'Now try it with far more prompts, or far fewer.',
+  answer: [0, 2, 4],
+  isBroken: hasRareAndFamous,
+  verdict: ['One prompt always names a winner.', "It's often a different one."],
+};
+
+const LABELS_TOY: Toy = {
+  order: {
+    headline: 'Spoil the examples.',
+    text: 'Your prompt has 12 sample stories, each with its topic. Pick how many get a random topic, and have it sort a hard story 20 times.',
+  },
+  sentence: 'This story is about',
+  words: ['sport', 'music', 'food', 'travel', 'health', 'money', 'film'],
+  topWord: 'food',
+  // The same at every stop. The samples still show the topics and the kind of text.
+  chancesAt: () => chancesAt(0.8),
+  barsLabel: () => 'The chance of each topic',
+  dial: {
+    label: 'Labels',
+    min: 0,
+    max: LABEL_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => LABEL_STOPS[stop]!.labels,
+  button: 'Sort it 20 times',
+  wordsLabel: 'The 20 topics',
+  columns: { setting: 'Labels', top: 'Right topic', other: { start: 'From the list' } },
+  otherResult: () => DRAWS,
+  resultText: (setting, right) => `With ${spokenLabels(setting)} it got the topic right ${timesText(right)} out of ${DRAWS}, and it always picked a topic from the list.`,
+  hint: (_labels, runs) => (hasFirstStop(runs) ? 'Now try it with far more random labels.' : 'Now try it with every label right.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It sorts about as well.', 'For this job, it hardly needed your answers.'],
+  verdictLine: 'The samples showed it the seven topics and what a story looks like.',
+};
+
+const EXTRA_LINE_TOY: Toy = {
+  order: {
+    headline: 'Make it think harder.',
+    text: 'This model already reasons before it answers. Pick an extra line, and ask for the time 20 times.',
+  },
+  sentence: 'The last ferry leaves at',
+  words: ['9:05', '9:20', '9:40', '9:55', '10:10', '10:25', '10:40'],
+  topWord: '9:40',
+  hasOwnLines: true,
+  // The same at every stop. The model reasons with or without the line.
+  chancesAt: () => chancesAt(0.8),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'Your extra line',
+    min: 0,
+    max: LINE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => LINE_STOPS[stop]!.extraLine,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Extra line', top: 'Right time', other: { start: 'Words' } },
+  otherResult: stop => LINE_STOPS[stop]!.thinkingWords,
+  longest: 2000,
+  resultText: (setting, right, thinkingWords) => {
+    const extraLine = setting === 'No extra line' ? 'With no extra line' : `With “${setting}”`;
+    return `${extraLine} it got the time right ${timesText(right)} out of ${DRAWS}, after about ${numberText(thinkingWords)} words of thinking.`;
+  },
+  hint: (_extraLine, runs) => (hasFirstStop(runs) ? 'Now try it with a much stronger line.' : 'Now try it with no extra line.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It thinks longer.', "It isn't right more often."],
+};
+
+const SMALL_MODEL_TOY: Toy = {
+  order: {
+    headline: 'Train the small one.',
+    text: 'Pick how many forms it trains on, and have both models sort a form 20 times. The big one only gets a prompt.',
+  },
+  sentence: 'This form goes to',
+  words: ['Sales', 'Fixes', 'Billing', 'Loans', 'Travel', 'Events', 'Jobs'],
+  topWord: 'Billing',
+  barsLabel: () => 'The chance of each desk, for the small model',
+  dial: {
+    label: 'Forms it trained on',
+    min: 0,
+    max: FORM_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => FORM_STOPS[position]!.temperature,
+    spoken: setting => `${setting} forms`,
+  },
+  settingOf: temperature => FORM_STOPS.find(stop => stop.temperature === temperature)!.forms,
+  button: 'Sort it 20 times',
+  wordsLabel: 'The 20 desks',
+  columns: { setting: 'Forms', top: 'Small one', other: { start: 'Big one' } },
+  // The big model isn't trained here, so its result doesn't change.
+  otherResult: () => 15,
+  resultText: (setting, small, big) => `After ${setting} forms the small one was right ${timesText(small)} out of ${DRAWS}, and the big one ${timesText(big)}.`,
+  hint: () => 'Now try it with far more forms, or far fewer.',
+  answer: [0, 2, 4],
+  isBroken: hasRareAndFamous,
+  verdict: ['For this one job,', 'the small one caught up.'],
+  verdictLine: "Ask it for anything else, and it's lost. The big one isn't.",
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -380,6 +568,10 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-an-expert-persona-does': ROLE_TOY,
   'what-the-reader-believes': REASONS_TOY,
   'where-agreement-comes-from': APPROVAL_TOY,
+  'what-sensitivity-does-to-a-score': WINNER_TOY,
+  'what-examples-teach': LABELS_TOY,
+  'asking-a-modern-model-to-reason': EXTRA_LINE_TOY,
+  'prompting-or-fine-tuning': SMALL_MODEL_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

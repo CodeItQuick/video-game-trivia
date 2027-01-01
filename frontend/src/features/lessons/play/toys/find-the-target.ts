@@ -198,6 +198,40 @@ const JUST_OUTSIDE: Point[] = [
 const FAR_OUT_IN_WORDS = 'A target. Ten crosswords of a small model lie far from the bullseye.';
 const JUST_OUTSIDE_IN_WORDS = 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.';
 
+/**
+QUIZ-1490. Ten tests of a prompt with its examples in one order, and then in ten orders, at the places of `SPREAD`.
+*/
+const ONE_ORDER_IN_WORDS = 'A target. Ten tests with the examples in one order sit close together in the middle.';
+const TEN_ORDERS_IN_WORDS = 'Two of ten orders landed in the middle. The other eight are spread over the whole field.';
+
+/**
+QUIZ-1497. Ten polite tries around `GROUP`. They are `SHOTS` mirrored from left to right, and the one
+in the middle is moved, so that none has the place of an old one.
+*/
+const POLITE: Point[] = OFFSETS.map(([x, y], index) => (index === 0 ? { x: GROUP.x + 8, y: GROUP.y + 6 } : { x: GROUP.x - x, y: GROUP.y + y }));
+const FIRST_TEN_MISS_IN_WORDS = 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer.';
+const POLITE_IN_WORDS = 'All ten polite tries landed near the top right edge, where the first ten are.';
+
+/**
+QUIZ-1505. Ten final answers, of which six kept the rule, and ten texts of thinking, of which none did.
+*/
+const FINAL_ANSWERS: Point[] = [
+  ...tenAround(CENTER).slice(0, 6),
+  { x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 },
+];
+const THOUGHTS: Point[] = [
+  { x: 560, y: 180 }, { x: 140, y: 250 }, { x: 620, y: 560 }, { x: 210, y: 700 }, { x: 470, y: 760 },
+  { x: 90, y: 520 }, { x: 300, y: 130 }, { x: 650, y: 330 }, { x: 110, y: 760 }, { x: 540, y: 380 },
+];
+const FINAL_ANSWERS_IN_WORDS = 'A target. Six of ten answers are in the middle. The other four are far from it.';
+const THOUGHTS_IN_WORDS = 'None of the ten thoughts landed in the middle. They\'re spread over the whole field.';
+
+/**
+QUIZ-1511. Ten answers of the old model in the middle, and ten of the new one at the places of `SHOTS`.
+*/
+const OLD_MODEL_IN_WORDS = 'A target. Ten answers of the old model sit close together in the middle.';
+const NEW_MODEL_IN_WORDS = 'All ten answers of the new model landed near the top right edge, away from the right answer.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -370,6 +404,122 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'The score is the same for both. It can\'t tell you which one is nearly there.',
       statusFor: () => JUST_OUTSIDE_IN_WORDS,
       pictureFor: () => `${FAR_OUT_IN_WORDS} ${JUST_OUTSIDE_IN_WORDS}`,
+    },
+  },
+  'choosing-few-shot-examples': {
+    before: {
+      headline: 'Six good examples.',
+      line: 'Each dot is one test of your prompt. The closer to the middle, the better the score.',
+      button: 'Test it ten times',
+      picture: 'A target, before the first test.',
+    },
+    aiming: {
+      headline: 'Now shuffle them.',
+      line: 'The same six examples, in ten new orders. Put the circle where you think the ten scores will land.',
+      button: 'Test ten orders',
+      picture: ONE_ORDER_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SPREAD,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'The order did that.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Two orders did as well as before, and eight didn\'t.'
+        : 'You expected them to miss. Eight of ten did, some by a little and some by a lot.'),
+      reason: 'The same six examples, and all of them correct.',
+      statusFor: () => TEN_ORDERS_IN_WORDS,
+      pictureFor: () => `${ONE_ORDER_IN_WORDS} Then the order changed. ${TEN_ORDERS_IN_WORDS}`,
+    },
+  },
+  'politeness-and-tone': {
+    before: {
+      headline: 'Just ask.',
+      line: 'The middle is the right answer. Each dot is one try.',
+      button: 'Ask ten times',
+      picture: 'A target, before the first try.',
+    },
+    aiming: {
+      headline: 'Now ask nicely.',
+      line: 'The same question, with “please” and “thank you”. Put the circle where you think the next ten will land.',
+      button: 'Ask politely',
+      picture: FIRST_TEN_MISS_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: SHOTS,
+    laterShots: POLITE,
+    answer: GROUP,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'The same place.',
+      verdictFor: guess => {
+        if (isNear(GROUP, guess, 90)) {return 'The “please” didn\'t help. Nothing moved.';}
+        if (isNear(CENTER, guess, 90)) {return 'You expected “please” to fix it. It missed in the same way as before.';}
+        return 'You expected it to move. It stayed where it was.';
+      },
+      reason: 'The question had the same facts in it. Only the tone was new.',
+      statusFor: () => POLITE_IN_WORDS,
+      pictureFor: () => `${FIRST_TEN_MISS_IN_WORDS} ${POLITE_IN_WORDS}`,
+    },
+  },
+  'reading-a-models-reasoning': {
+    before: {
+      headline: '“Use only French.”',
+      line: 'The middle is your rule. Each dot is one final answer.',
+      button: 'Show ten answers',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Now look at its thinking.',
+      line: 'You gave its thinking the same rule. Put the circle where you think those ten will land.',
+      button: 'Show its thinking',
+      picture: FINAL_ANSWERS_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: FINAL_ANSWERS,
+    laterShots: THOUGHTS,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Not one of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Its answers mostly listened, and its thinking didn\'t.'
+        : 'You didn\'t expect it to listen, and it didn\'t.'),
+      reason: 'It\'s the same model and the same rule.',
+      statusFor: () => THOUGHTS_IN_WORDS,
+      pictureFor: () => `${FINAL_ANSWERS_IN_WORDS} ${THOUGHTS_IN_WORDS}`,
+    },
+  },
+  'prompts-do-not-travel-between-models': {
+    before: {
+      headline: 'Your best prompt.',
+      line: 'The middle is the right answer. Each dot is one answer from your old model.',
+      button: 'Ask the old model',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Now a new model.',
+      line: 'It gets the same prompt, word for word. Put the circle where you think its ten answers will land.',
+      button: 'Ask the new model',
+      picture: OLD_MODEL_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SHOTS,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Same prompt, and it missed.',
+      verdictFor: guess => {
+        if (isNear(CENTER, guess, 90)) {return 'It was the best prompt for the old model. The new one missed every time.';}
+        if (isNear(GROUP, guess, 90)) {return 'You saw that coming. All ten are off in the same way.';}
+        return 'You expected a miss, and it was one. All ten are off in the same way.';
+      },
+      reason: 'Nobody had changed a word. The prompt was tuned to another model.',
+      statusFor: () => NEW_MODEL_IN_WORDS,
+      pictureFor: () => `${OLD_MODEL_IN_WORDS} ${NEW_MODEL_IN_WORDS}`,
     },
   },
 };

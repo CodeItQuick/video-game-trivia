@@ -31,15 +31,15 @@ const run = computed(() => words.value.runs[runIndex.value]);
 const end = computed(() => (phase.value === 'ended' ? endOf(run.value, step.value) : undefined));
 const stepsLate = computed(() => end.value?.stepsLate);
 const isLate = computed(() => (stepsLate.value ?? 0) > 0);
-// The run is compared with the first answer, so that answer stays in sight beside it.
-const isCompared = computed(() => phase.value === 'running' && words.value.unit === 'word');
+// The run is compared with the first answer or with the player's own prompt, so that stays in sight beside it.
+const isCompared = computed(() => phase.value === 'running' && (words.value.unit === 'word' || words.value.isJobCompared === true));
 const isCaught = computed(() => stepsLate.value === 0);
 const status = computed(() => {
   if (end.value) {
     const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value, words.value.unit)}.`;
     return `${end.value.headline}${late} ${end.value.line}`;
   }
-  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace('?.', '?');
+  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace(/([.?])\.$/, '$1');
 });
 
 /**

@@ -595,3 +595,153 @@ describe('StopTheRunToy with a chat', () => {
     expect(textAt(wrapper, '.stop-run__line')).toBe("It said sorry at message 8, and now the chat counts on a day that doesn't exist.");
   });
 });
+
+// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507 and QUIZ-1514. `atEleven` is the label of the drawing while step 11 is lit,
+// and `late` is the end of a run that is stopped there.
+describe.each([
+  {
+    id: 'wording-and-structure-that-help',
+    headline: 'Let it polish your prompt.',
+    line: 'It makes your prompt a little nicer each time. Stop it when a word that matters is gone.',
+    job: 'Your prompt: List our unpaid bills, oldest first',
+    startButton: 'Start polishing',
+    status: 'Step 11: Present a polished bill overview.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /A word is gone|went wrong/,
+    late: { headline: 'It got away.', middle: '4steps late', names: ['7A word is gone', '11You hit stop here'] },
+    againButton: 'Polish another one',
+    secondJob: 'Your prompt: Add up the hours, rounded up to 15 minutes',
+    secondNames: ['4A word is gone'],
+  },
+  {
+    id: 'how-many-examples',
+    headline: 'Add one more.',
+    line: 'Every example is correct. Stop when one of them makes the score fall.',
+    job: 'The prompt: Sorts questions about gardens',
+    startButton: 'Start adding',
+    status: 'Step 11: Example 11 added: 36 of 50.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /Did harm|went wrong/,
+    late: { headline: 'It went on falling.', middle: '4steps late', names: ['7Did harm', '11You hit stop here'] },
+    againButton: 'Try another prompt',
+    secondJob: 'The prompt: Turns notes into tasks',
+    secondNames: ['3Did harm'],
+  },
+  {
+    id: 'sampling-many-chains',
+    headline: 'Ask it again.',
+    line: 'You pay for each try. Stop when three in a row say the same.',
+    job: 'The question: What will the new roof cost?',
+    startButton: 'Start asking',
+    status: 'Step 11: Try 11: $4,200.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /Three\s*alike|Nothing\s*new|went wrong/,
+    late: { headline: 'You paid for more.', middle: '6steps late', names: ['5Three alike', '6Nothing new', '11You hit stop here'] },
+    againButton: 'Ask something else',
+    secondJob: 'The question: How long is the hike?',
+    secondNames: ['3Three alike', '4Nothing new'],
+  },
+  {
+    id: 'feedback-topics-and-stale-requirements',
+    headline: 'You corrected it.',
+    line: 'It said that it got it. Stop the chat if the old mistake comes back.',
+    job: 'What you want: “Hello all”, and not “Hi guys”',
+    startButton: 'Start the chat',
+    status: 'Message 11: Bot: Hi guys, send us your songs.',
+    atEleven: 'A loop of 12 messages. Messages 1 to 11 came.',
+    secrets: /It's back|went wrong/,
+    late: { headline: 'It slipped through.', middle: '2messages late', names: ["9It's back", '11You hit stop here'] },
+    againButton: 'Try another chat',
+    secondJob: 'What you want: Kilometers, and not miles',
+    secondNames: ["7It's back"],
+  },
+  {
+    id: 'machine-written-prompts',
+    headline: 'You need 45 of 50.',
+    line: "A program tries one prompt after another. Stop it at the first one that's good enough.",
+    job: 'The job: Sort our voice mails',
+    startButton: 'Start the search',
+    status: 'Step 11: 44: Topic of of call, word word.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /45 or\s*more|Past\s*the best|went wrong/,
+    late: { headline: 'You let it go.', middle: '2steps late', names: ['945 or more', '10Past the best', '11You hit stop here'] },
+    againButton: 'Search for another job',
+    secondJob: 'The job: Find the date in a letter',
+    secondNames: ['645 or more', '7Past the best'],
+  },
+])('StopTheRunToy in $id', ({ id, headline, line, job, startButton, status, atEleven, secrets, late, againButton, secondJob, secondNames }) => {
+  const lesson: PlayedLessonView = { ...LESSON, id };
+
+  it('opens with its own words', () => {
+    const wrapper = mountToy(lesson);
+
+    expect(textAt(wrapper, 'h1')).toBe(headline);
+    expect(textAt(wrapper, '.stop-run__line')).toBe(line);
+    expect(textAt(wrapper, '.stop-run__job')).toBe(job);
+    expect(textsAt(wrapper, 'button')).toEqual([startButton, 'Show me the answer']);
+    expect(wrapper.html()).not.toMatch(secrets);
+  });
+
+  it('gives nothing away while the run goes on', async () => {
+    const wrapper = mountToy(lesson);
+
+    await runTo(wrapper, 11);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(wrapper.get('svg').attributes('aria-label')).toBe(atEleven);
+    expect(wrapper.findAll('.loop-step--wrong')).toHaveLength(0);
+    expect(wrapper.html()).not.toMatch(secrets);
+  });
+
+  it('names what happened after a late stop', async () => {
+    const wrapper = mountToy(lesson);
+    await runTo(wrapper, 11);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe(late.headline);
+    expect(textAt(wrapper, '.stop-run__middle')).toBe(late.middle);
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(late.names);
+    expect(textAt(wrapper, '.stop-run__again')).toBe(againButton);
+  });
+
+  it('plays its second run to the end', async () => {
+    const wrapper = mountToy(lesson);
+    await press(wrapper, '.stop-run__skip');
+    await press(wrapper, '.stop-run__again');
+    const jobInSight = textAt(wrapper, '.stop-run__job');
+
+    await waitForSteps(12);
+
+    expect(jobInSight).toBe(secondJob);
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(secondNames);
+  });
+});
+
+// QUIZ-1503.
+it('never says that a try went wrong, also not after the end', async () => {
+  const wrapper = mountToy({ ...LESSON, id: 'sampling-many-chains' });
+
+  await press(wrapper, '.stop-run__skip');
+
+  expect(wrapper.get('svg').attributes('aria-label')).toBe('A loop of 12 steps. Steps 1 to 5 ran. Step 5: Three alike. Step 6 was paid for nothing: Nothing new. Steps 7 to 12 came after it.');
+  expect(wrapper.html()).not.toContain('went wrong');
+});
+
+// QUIZ-1489. On a phone this class puts the prompt right under the loop.
+it('keeps your own prompt beside the loop while the AI polishes it', async () => {
+  const wrapper = mountToy({ ...LESSON, id: 'wording-and-structure-that-help' });
+
+  await runTo(wrapper, 3);
+
+  expect(classesAt(wrapper, '.stop-run')).toContain('stop-run--compared');
+});
+
+// QUIZ-1514.
+it('reads out a prompt that ends with a period with one period', async () => {
+  const wrapper = mountToy({ ...LESSON, id: 'machine-written-prompts' });
+
+  await runTo(wrapper, 5);
+
+  expect(textAt(wrapper, '[role="status"]')).toBe('Step 5: 38: Voice mail. Topic? One word.');
+});

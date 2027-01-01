@@ -47,6 +47,10 @@ const SIX_MESSAGES: PlayedLessonView = {
 const NINE_MORE: PlayedLessonView = { ...LESSON, id: 'better-signals-of-confidence' };
 const COPIES: PlayedLessonView = { ...LESSON, id: 'debating-models' };
 const CROSSWORDS: PlayedLessonView = { ...LESSON, id: 'abilities-that-seem-to-jump' };
+const TEN_ORDERS: PlayedLessonView = { ...LESSON, id: 'choosing-few-shot-examples' };
+const POLITE: PlayedLessonView = { ...LESSON, id: 'politeness-and-tone' };
+const THINKING: PlayedLessonView = { ...LESSON, id: 'reading-a-models-reasoning' };
+const NEW_MODEL: PlayedLessonView = { ...LESSON, id: 'prompts-do-not-travel-between-models' };
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -308,7 +312,7 @@ describe('the request in six messages', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473 and QUIZ-1474.
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
 describe.each([
   {
     name: 'the same sum nine more times',
@@ -349,6 +353,58 @@ describe.each([
     secrets: /ring right around|hardly a word wrong|nearly there/,
     status: 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.',
     answer: { cx: '330', cy: '305' },
+  },
+  {
+    name: 'ten orders of six examples',
+    lesson: TEN_ORDERS,
+    headlines: ['Six good examples.', 'Now shuffle them.', 'The order did that.'],
+    buttons: ['Test it ten times', 'Test ten orders'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tests with the examples in one order sit close together in the middle.',
+    secrets: /spread over|order did that|all of them correct/,
+    status: 'Two of ten orders landed in the middle. The other eight are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'ten polite tries',
+    lesson: POLITE,
+    headlines: ['Just ask.', 'Now ask nicely.', 'The same place.'],
+    buttons: ['Ask ten times', 'Ask politely'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer.',
+    secrets: /same place|polite tries|Only the tone/,
+    status: 'All ten polite tries landed near the top right edge, where the first ten are.',
+    answer: { cx: '540', cy: '238' },
+  },
+  {
+    name: 'a rule for its thinking',
+    lesson: THINKING,
+    headlines: ['“Use only French.”', 'Now look at its thinking.', 'Not one of ten.'],
+    buttons: ['Show ten answers', 'Show its thinking'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Six of ten answers are in the middle. The other four are far from it.',
+    secrets: /Not one of ten|None of the ten|spread over/,
+    status: 'None of the ten thoughts landed in the middle. They\'re spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the best prompt on a new model',
+    lesson: NEW_MODEL,
+    headlines: ['Your best prompt.', 'Now a new model.', 'Same prompt, and it missed.'],
+    buttons: ['Ask the old model', 'Ask the new model'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten answers of the old model sit close together in the middle.',
+    secrets: /it missed|top right edge|tuned to another/,
+    status: 'All ten answers of the new model landed near the top right edge, away from the right answer.',
+    answer: { cx: '330', cy: '470' },
   },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {

@@ -442,6 +442,354 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 352, width: 54, height: 290, tone: 'light' },
     ],
   },
+  // Two long lines at the top, and a steep fall.
+  'same-request-different-words': {
+    face: { x: 218, width: 124, height: 384 },
+    bars: [
+      { x: 14, width: 194, height: 34, lift: 330, tone: 'light' },
+      { x: 352, width: 194, height: 34, lift: 330, tone: 'light' },
+      { x: 14, width: 120, height: 34, lift: 180, tone: 'mid' },
+      { x: 426, width: 120, height: 34, lift: 180, tone: 'mid' },
+      { x: 14, width: 46, height: 34, lift: 30, tone: 'light' },
+      { x: 500, width: 46, height: 34, lift: 30, tone: 'light' },
+    ],
+  },
+  // Seven places on a ranking, and nobody knows who stands where.
+  'what-sensitivity-does-to-a-score': {
+    face: { x: 218, width: 124, height: 352 },
+    bars: [
+      { x: 94, width: 114, height: 34, lift: 270, tone: 'light' },
+      { x: 352, width: 60, height: 34, lift: 270, tone: 'light' },
+      { x: 44, width: 164, height: 34, lift: 160, tone: 'mid' },
+      { x: 352, width: 154, height: 34, lift: 160, tone: 'mid' },
+      { x: 134, width: 74, height: 34, lift: 50, tone: 'light' },
+      { x: 352, width: 104, height: 34, lift: 50, tone: 'light' },
+    ],
+  },
+  // Everything leans to the first side.
+  'making-a-prompt-less-fragile': {
+    face: { x: 218, width: 124, height: 366 },
+    bars: [
+      { x: 14, width: 194, height: 40, lift: 300, tone: 'light' },
+      { x: 500, width: 46, height: 40, lift: 300, tone: 'light' },
+      { x: 14, width: 194, height: 40, lift: 180, tone: 'mid' },
+      { x: 500, width: 46, height: 40, lift: 180, tone: 'mid' },
+      { x: 14, width: 194, height: 40, lift: 60, tone: 'light' },
+      { x: 500, width: 46, height: 40, lift: 60, tone: 'light' },
+    ],
+  },
+  // Neat, even lines, and one short gap where a word was.
+  'wording-and-structure-that-help': {
+    face: { x: 218, width: 124, height: 372 },
+    bars: [
+      { x: 14, width: 194, height: 26, lift: 300, tone: 'light' },
+      { x: 352, width: 194, height: 26, lift: 300, tone: 'light' },
+      { x: 14, width: 194, height: 26, lift: 180, tone: 'mid' },
+      { x: 352, width: 194, height: 26, lift: 180, tone: 'mid' },
+      { x: 14, width: 194, height: 26, lift: 60, tone: 'light' },
+      { x: 352, width: 90, height: 26, lift: 60, tone: 'light' },
+    ],
+  },
+  // Six lines of six lengths, as if somebody had shuffled them.
+  'choosing-few-shot-examples': {
+    face: { x: 218, width: 124, height: 376 },
+    bars: [
+      { x: 158, width: 50, height: 34, lift: 310, tone: 'light' },
+      { x: 352, width: 170, height: 34, lift: 310, tone: 'light' },
+      { x: 34, width: 174, height: 34, lift: 190, tone: 'mid' },
+      { x: 352, width: 70, height: 34, lift: 190, tone: 'mid' },
+      { x: 104, width: 104, height: 34, lift: 70, tone: 'light' },
+      { x: 352, width: 130, height: 34, lift: 70, tone: 'light' },
+    ],
+  },
+  // Small labels beside long lines, and the labels are what you look at.
+  'what-examples-teach': {
+    face: { x: 218, width: 124, height: 358 },
+    bars: [
+      { x: 20, width: 40, height: 40, lift: 290, tone: 'light' },
+      { x: 500, width: 40, height: 40, lift: 290, tone: 'light' },
+      { x: 80, width: 128, height: 40, lift: 170, tone: 'mid' },
+      { x: 352, width: 128, height: 40, lift: 170, tone: 'mid' },
+      { x: 20, width: 40, height: 40, lift: 50, tone: 'light' },
+      { x: 500, width: 40, height: 40, lift: 50, tone: 'light' },
+    ],
+  },
+  // Lines that pile up until they wobble.
+  'how-many-examples': {
+    face: { x: 218, width: 124, height: 394 },
+    bars: [
+      { x: 114, width: 94, height: 30, lift: 20, tone: 'light' },
+      { x: 352, width: 94, height: 30, lift: 20, tone: 'light' },
+      { x: 94, width: 114, height: 30, lift: 70, tone: 'mid' },
+      { x: 352, width: 114, height: 30, lift: 70, tone: 'mid' },
+      { x: 24, width: 184, height: 30, lift: 120, tone: 'light' },
+      { x: 352, width: 184, height: 30, lift: 120, tone: 'light' },
+    ],
+  },
+  // Thick blocks that fill every bit of room.
+  'specific-is-not-the-same-as-long': {
+    face: { x: 218, width: 124, height: 340 },
+    bars: [
+      { x: 14, width: 194, height: 110, lift: 300, tone: 'light' },
+      { x: 352, width: 194, height: 110, lift: 300, tone: 'light' },
+      { x: 14, width: 194, height: 110, lift: 160, tone: 'mid' },
+      { x: 352, width: 194, height: 110, lift: 160, tone: 'mid' },
+      { x: 14, width: 194, height: 110, lift: 20, tone: 'light' },
+      { x: 352, width: 194, height: 110, lift: 20, tone: 'light' },
+    ],
+  },
+  // Code, with its lines moved in.
+  'prompts-for-code': {
+    face: { x: 218, width: 124, height: 362 },
+    bars: [
+      { x: 14, width: 110, height: 28, lift: 300, tone: 'light' },
+      { x: 352, width: 110, height: 28, lift: 300, tone: 'light' },
+      { x: 54, width: 120, height: 28, lift: 210, tone: 'mid' },
+      { x: 392, width: 120, height: 28, lift: 210, tone: 'mid' },
+      { x: 94, width: 100, height: 28, lift: 120, tone: 'light' },
+      { x: 432, width: 100, height: 28, lift: 120, tone: 'light' },
+    ],
+  },
+  // A party hat of short lines.
+  'when-a-persona-hurts': {
+    face: { x: 218, width: 124, height: 350 },
+    bars: [
+      { x: 168, width: 40, height: 24, lift: 400, tone: 'light' },
+      { x: 352, width: 40, height: 24, lift: 400, tone: 'light' },
+      { x: 138, width: 70, height: 24, lift: 350, tone: 'mid' },
+      { x: 352, width: 70, height: 24, lift: 350, tone: 'mid' },
+      { x: 108, width: 100, height: 24, lift: 300, tone: 'light' },
+      { x: 352, width: 100, height: 24, lift: 300, tone: 'light' },
+    ],
+  },
+  // Six short name tags, and no person behind them.
+  'persona-wording-and-simulated-people': {
+    face: { x: 218, width: 124, height: 346 },
+    bars: [
+      { x: 120, width: 80, height: 44, lift: 290, tone: 'light' },
+      { x: 360, width: 80, height: 44, lift: 290, tone: 'light' },
+      { x: 120, width: 80, height: 44, lift: 180, tone: 'mid' },
+      { x: 360, width: 80, height: 44, lift: 180, tone: 'mid' },
+      { x: 120, width: 80, height: 44, lift: 70, tone: 'light' },
+      { x: 360, width: 80, height: 44, lift: 70, tone: 'light' },
+    ],
+  },
+  // Lines that bow, the lower the nicer.
+  'politeness-and-tone': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 24, width: 90, height: 30, lift: 330, tone: 'light' },
+      { x: 446, width: 90, height: 30, lift: 330, tone: 'light' },
+      { x: 74, width: 90, height: 30, lift: 250, tone: 'mid' },
+      { x: 396, width: 90, height: 30, lift: 250, tone: 'mid' },
+      { x: 114, width: 90, height: 30, lift: 170, tone: 'light' },
+      { x: 356, width: 90, height: 30, lift: 170, tone: 'light' },
+    ],
+  },
+  // Six equal coins that change nothing.
+  'emotion-tips-and-threats': {
+    face: { x: 218, width: 124, height: 364 },
+    bars: [
+      { x: 40, width: 60, height: 60, lift: 310, tone: 'light' },
+      { x: 460, width: 60, height: 60, lift: 310, tone: 'light' },
+      { x: 120, width: 60, height: 60, lift: 190, tone: 'mid' },
+      { x: 380, width: 60, height: 60, lift: 190, tone: 'mid' },
+      { x: 40, width: 60, height: 60, lift: 70, tone: 'light' },
+      { x: 460, width: 60, height: 60, lift: 70, tone: 'light' },
+    ],
+  },
+  // Lines that race to the right.
+  'pressure-and-authority': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 14, width: 130, height: 24, lift: 310, tone: 'light' },
+      { x: 352, width: 60, height: 24, lift: 310, tone: 'light' },
+      { x: 54, width: 130, height: 24, lift: 200, tone: 'mid' },
+      { x: 352, width: 120, height: 24, lift: 200, tone: 'mid' },
+      { x: 94, width: 114, height: 24, lift: 90, tone: 'light' },
+      { x: 352, width: 190, height: 24, lift: 90, tone: 'light' },
+    ],
+  },
+  // A staircase that goes nowhere.
+  'when-chain-of-thought-helps': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 14, width: 60, height: 28, lift: 60, tone: 'light' },
+      { x: 486, width: 60, height: 28, lift: 60, tone: 'light' },
+      { x: 74, width: 60, height: 28, lift: 120, tone: 'mid' },
+      { x: 426, width: 60, height: 28, lift: 120, tone: 'mid' },
+      { x: 134, width: 60, height: 28, lift: 180, tone: 'light' },
+      { x: 366, width: 60, height: 28, lift: 180, tone: 'light' },
+    ],
+  },
+  // The same line again and again, a little longer each time.
+  'asking-a-modern-model-to-reason': {
+    face: { x: 218, width: 124, height: 388 },
+    bars: [
+      { x: 148, width: 60, height: 26, lift: 320, tone: 'light' },
+      { x: 352, width: 60, height: 26, lift: 320, tone: 'light' },
+      { x: 98, width: 110, height: 26, lift: 210, tone: 'mid' },
+      { x: 352, width: 110, height: 26, lift: 210, tone: 'mid' },
+      { x: 38, width: 170, height: 26, lift: 100, tone: 'light' },
+      { x: 352, width: 170, height: 26, lift: 100, tone: 'light' },
+    ],
+  },
+  // Small, twice as large, and twice as large again.
+  'what-inside-a-chain-matters': {
+    face: { x: 218, width: 124, height: 392 },
+    bars: [
+      { x: 188, width: 20, height: 40, lift: 350, tone: 'light' },
+      { x: 352, width: 20, height: 40, lift: 350, tone: 'light' },
+      { x: 158, width: 50, height: 70, lift: 230, tone: 'mid' },
+      { x: 352, width: 50, height: 70, lift: 230, tone: 'mid' },
+      { x: 88, width: 120, height: 130, lift: 50, tone: 'light' },
+      { x: 352, width: 120, height: 130, lift: 50, tone: 'light' },
+    ],
+  },
+  // Six times the same line.
+  'sampling-many-chains': {
+    face: { x: 218, width: 124, height: 368 },
+    bars: [
+      { x: 74, width: 134, height: 30, lift: 320, tone: 'light' },
+      { x: 352, width: 134, height: 30, lift: 320, tone: 'light' },
+      { x: 74, width: 134, height: 30, lift: 210, tone: 'mid' },
+      { x: 352, width: 134, height: 30, lift: 210, tone: 'mid' },
+      { x: 74, width: 134, height: 30, lift: 100, tone: 'light' },
+      { x: 352, width: 134, height: 30, lift: 100, tone: 'light' },
+    ],
+  },
+  // Lines blacked out, all but one short one.
+  'can-training-make-reasoning-faithful': {
+    face: { x: 218, width: 124, height: 374 },
+    bars: [
+      { x: 14, width: 194, height: 44, lift: 300, tone: 'light' },
+      { x: 352, width: 194, height: 44, lift: 300, tone: 'light' },
+      { x: 14, width: 194, height: 44, lift: 190, tone: 'mid' },
+      { x: 352, width: 194, height: 44, lift: 190, tone: 'mid' },
+      { x: 14, width: 194, height: 44, lift: 80, tone: 'light' },
+      { x: 352, width: 24, height: 44, lift: 80, tone: 'light' },
+    ],
+  },
+  // Thoughts that drift off in all directions.
+  'reading-a-models-reasoning': {
+    face: { x: 218, width: 124, height: 356 },
+    bars: [
+      { x: 30, width: 90, height: 26, lift: 360, tone: 'light' },
+      { x: 420, width: 120, height: 26, lift: 360, tone: 'light' },
+      { x: 110, width: 98, height: 26, lift: 240, tone: 'mid' },
+      { x: 362, width: 70, height: 26, lift: 240, tone: 'mid' },
+      { x: 14, width: 70, height: 26, lift: 90, tone: 'light' },
+      { x: 470, width: 76, height: 26, lift: 90, tone: 'light' },
+    ],
+  },
+  // Each line down is a little shorter.
+  'instructions-fade-over-turns': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 24, width: 184, height: 32, lift: 330, tone: 'light' },
+      { x: 352, width: 184, height: 32, lift: 330, tone: 'light' },
+      { x: 94, width: 114, height: 32, lift: 220, tone: 'mid' },
+      { x: 352, width: 114, height: 32, lift: 220, tone: 'mid' },
+      { x: 164, width: 44, height: 32, lift: 110, tone: 'light' },
+      { x: 352, width: 44, height: 32, lift: 110, tone: 'light' },
+    ],
+  },
+  // A line that is pushed down and comes up again.
+  'feedback-topics-and-stale-requirements': {
+    face: { x: 218, width: 124, height: 382 },
+    bars: [
+      { x: 14, width: 90, height: 30, lift: 300, tone: 'light' },
+      { x: 456, width: 90, height: 30, lift: 300, tone: 'light' },
+      { x: 114, width: 90, height: 30, lift: 60, tone: 'mid' },
+      { x: 356, width: 90, height: 30, lift: 60, tone: 'mid' },
+      { x: 14, width: 90, height: 30, lift: 180, tone: 'light' },
+      { x: 456, width: 90, height: 30, lift: 180, tone: 'light' },
+    ],
+  },
+  // A tower of small lines that leans more with each one.
+  'agent-drift-over-long-runs': {
+    face: { x: 218, width: 124, height: 404 },
+    bars: [
+      { x: 128, width: 80, height: 26, lift: 20, tone: 'light' },
+      { x: 352, width: 80, height: 26, lift: 20, tone: 'light' },
+      { x: 98, width: 80, height: 26, lift: 120, tone: 'mid' },
+      { x: 382, width: 80, height: 26, lift: 120, tone: 'mid' },
+      { x: 58, width: 80, height: 26, lift: 220, tone: 'light' },
+      { x: 422, width: 80, height: 26, lift: 220, tone: 'light' },
+    ],
+  },
+  // A long chat, and branches that stick out of it.
+  'retrieval-handoffs-and-branches': {
+    face: { x: 218, width: 124, height: 428 },
+    bars: [
+      { x: 138, width: 70, height: 22, lift: 350, tone: 'light' },
+      { x: 352, width: 70, height: 22, lift: 350, tone: 'light' },
+      { x: 38, width: 170, height: 22, lift: 250, tone: 'mid' },
+      { x: 352, width: 70, height: 22, lift: 250, tone: 'mid' },
+      { x: 138, width: 70, height: 22, lift: 150, tone: 'light' },
+      { x: 352, width: 170, height: 22, lift: 150, tone: 'light' },
+    ],
+  },
+  // Old medals in a row, and all of them on top.
+  'prompting-techniques-age': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 20, width: 50, height: 50, lift: 350, tone: 'light' },
+      { x: 490, width: 50, height: 50, lift: 350, tone: 'light' },
+      { x: 84, width: 50, height: 50, lift: 350, tone: 'mid' },
+      { x: 426, width: 50, height: 50, lift: 350, tone: 'mid' },
+      { x: 148, width: 50, height: 50, lift: 350, tone: 'light' },
+      { x: 362, width: 50, height: 50, lift: 350, tone: 'light' },
+    ],
+  },
+  // A key with teeth that fit one lock.
+  'prompts-do-not-travel-between-models': {
+    face: { x: 218, width: 124, height: 378 },
+    bars: [
+      { x: 134, width: 74, height: 60, lift: 320, tone: 'light' },
+      { x: 352, width: 74, height: 60, lift: 320, tone: 'light' },
+      { x: 174, width: 34, height: 60, lift: 200, tone: 'mid' },
+      { x: 352, width: 34, height: 60, lift: 200, tone: 'mid' },
+      { x: 104, width: 104, height: 60, lift: 80, tone: 'light' },
+      { x: 352, width: 104, height: 60, lift: 80, tone: 'light' },
+    ],
+  },
+  // A rising row with one line that fell.
+  'a-model-upgrade-breaks-prompts': {
+    face: { x: 218, width: 124, height: 410 },
+    bars: [
+      { x: 14, width: 56, height: 30, lift: 120, tone: 'light' },
+      { x: 352, width: 56, height: 30, lift: 120, tone: 'light' },
+      { x: 82, width: 56, height: 30, lift: 220, tone: 'mid' },
+      { x: 420, width: 56, height: 30, lift: 220, tone: 'mid' },
+      { x: 150, width: 56, height: 30, lift: 320, tone: 'light' },
+      { x: 490, width: 56, height: 30, lift: 320, tone: 'light' },
+    ],
+  },
+  // Two big blocks, and the small lines that keep up with them.
+  'prompting-or-fine-tuning': {
+    face: { x: 218, width: 124, height: 396 },
+    bars: [
+      { x: 14, width: 110, height: 120, lift: 280, tone: 'light' },
+      { x: 436, width: 110, height: 120, lift: 280, tone: 'light' },
+      { x: 144, width: 64, height: 36, lift: 300, tone: 'mid' },
+      { x: 352, width: 64, height: 36, lift: 300, tone: 'mid' },
+      { x: 144, width: 64, height: 36, lift: 180, tone: 'light' },
+      { x: 352, width: 64, height: 36, lift: 180, tone: 'light' },
+    ],
+  },
+  // Pieces of lines that make no sentence.
+  'machine-written-prompts': {
+    face: { x: 218, width: 124, height: 386 },
+    bars: [
+      { x: 14, width: 40, height: 30, lift: 340, tone: 'light' },
+      { x: 500, width: 46, height: 30, lift: 340, tone: 'light' },
+      { x: 84, width: 124, height: 30, lift: 230, tone: 'mid' },
+      { x: 352, width: 30, height: 30, lift: 230, tone: 'mid' },
+      { x: 50, width: 30, height: 30, lift: 110, tone: 'light' },
+      { x: 402, width: 90, height: 30, lift: 110, tone: 'light' },
+    ],
+  },
 };
 
 /**

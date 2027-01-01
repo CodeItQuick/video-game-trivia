@@ -22,12 +22,12 @@ describe('GET /api/lessons/:id', () => {
     });
 
     it('sends the boss questions of a lesson with a boss fight, one for each claim', async () => {
-        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/same-request-different-words' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/when-a-team-of-agents-helps' });
 
         const { questions } = JSON.parse(response.body);
         const claims = questions.map(question => question.claimId);
         expect(claims)
-            .toEqual(['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110']);
+            .toEqual(['agentic_coding-24', 'agentic_coding-99', 'agentic_coding-100', 'agentic_coding-108', 'agentic_coding-118']);
     });
 
     it('sends no boss questions for a lesson with a close', async () => {

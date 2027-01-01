@@ -10,6 +10,11 @@ const ROLE = TEMPERATURE_TOYS['what-an-expert-persona-does']!;
 const REASONS = TEMPERATURE_TOYS['what-the-reader-believes']!;
 const APPROVAL = TEMPERATURE_TOYS['where-agreement-comes-from']!;
 
+const WINNER = TEMPERATURE_TOYS['what-sensitivity-does-to-a-score']!;
+const LABELS = TEMPERATURE_TOYS['what-examples-teach']!;
+const EXTRA_LINE = TEMPERATURE_TOYS['asking-a-modern-model-to-reason']!;
+const SMALL_MODEL = TEMPERATURE_TOYS['prompting-or-fine-tuning']!;
+
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -281,5 +286,130 @@ describe('the training on approval', () => {
   ])('gets $thumbsUp of 20 thumbs-up at stop $stop', ({ stop, training, thumbsUp }) => {
     expect(APPROVAL.settingOf(stop)).toBe(training);
     expect(APPROVAL.otherResult(stop)).toBe(thumbsUp);
+  });
+});
+
+/**
+First 20 draws of the third word, which fit only the surest stops. Then `count` of it, and the first word for the rest.
+*/
+const drawsWith = (count: number) => {
+  const thirdWords = Array.from({ length: 20 + count }, () => 0.3);
+  const firstWords = Array.from({ length: 20 - count }, () => 0);
+  const draws = [...thirdWords, ...firstWords];
+  return () => draws.shift()!;
+};
+
+// QUIZ-1487 and QUIZ-1513. The stops of the two dials that make the right word surer.
+describe.each([
+  {
+    name: 'the prompts in a test',
+    toy: WINNER,
+    stops: [
+      { position: 0, setting: '1', count: 3, other: 20 },
+      { position: 1, setting: '3', count: 4, other: 20 },
+      { position: 2, setting: '10', count: 7, other: 20 },
+      { position: 3, setting: '30', count: 14, other: 20 },
+      { position: 4, setting: '100', count: 20, other: 20 },
+    ],
+  },
+  {
+    name: 'the forms that a small model trained on',
+    toy: SMALL_MODEL,
+    stops: [
+      { position: 0, setting: '10', count: 3, other: 15 },
+      { position: 1, setting: '100', count: 4, other: 15 },
+      { position: 2, setting: '1,000', count: 7, other: 15 },
+      { position: 3, setting: '10,000', count: 14, other: 15 },
+      { position: 4, setting: '50,000', count: 16, other: 15 },
+    ],
+  },
+])('$name', ({ toy, stops }) => {
+  it.each(stops)('give the third word $count times out of 20 at $setting', ({ position, setting, count, other }) => {
+    const temperature = toy.dial.temperatureAt(position);
+
+    const words = drawTypicalWords(toy, temperature, drawsWith(count));
+
+    expect(toy.settingOf(temperature)).toBe(setting);
+    expect(countOf(toy.words[2]!, { temperature, words })).toBe(count);
+    expect(toy.otherResult(temperature)).toBe(other);
+  });
+
+  it.each([
+    { positions: [0, 3] },
+    { positions: [4, 1] },
+    { positions: [2, 1, 3] },
+  ])('make the point with runs at the stops $positions', ({ positions }) => {
+    const broken = toy.isBroken(positions.map(position => runOf(toy.dial.temperatureAt(position))));
+
+    expect(broken).toBe(true);
+  });
+
+  it.each([
+    { positions: [0, 1] },
+    { positions: [3, 4] },
+    { positions: [0, 2] },
+    { positions: [2, 4] },
+  ])('do not make the point with runs at the stops $positions', ({ positions }) => {
+    const broken = toy.isBroken(positions.map(position => runOf(toy.dial.temperatureAt(position))));
+
+    expect(broken).toBe(false);
+  });
+});
+
+// QUIZ-1491 and QUIZ-1501. The stops of the two dials that leave the chances as they are.
+describe.each([
+  {
+    name: 'the labels of the samples',
+    toy: LABELS,
+    stops: [
+      { stop: 0, setting: 'All right', other: 20 },
+      { stop: 1, setting: '3 random', other: 20 },
+      { stop: 2, setting: '6 random', other: 20 },
+      { stop: 3, setting: '9 random', other: 20 },
+      { stop: 4, setting: 'All random', other: 20 },
+    ],
+  },
+  {
+    name: 'the extra line',
+    toy: EXTRA_LINE,
+    stops: [
+      { stop: 0, setting: 'No extra line', other: 200 },
+      { stop: 1, setting: 'Think about it', other: 400 },
+      { stop: 2, setting: 'Step by step', other: 700 },
+      { stop: 3, setting: 'Step by small step', other: 1200 },
+      { stop: 4, setting: 'Check it ten times', other: 2000 },
+    ],
+  },
+])('$name', ({ toy, stops }) => {
+  it.each(stops)('leaves the seven chances the same at $setting', ({ stop, setting, other }) => {
+    const chances = chancesIn(toy, stop).map(chance => Math.round(chance * 100));
+
+    expect(toy.settingOf(stop)).toBe(setting);
+    expect(chances).toEqual([7, 16, 47, 14, 9, 5, 3]);
+    expect(toy.otherResult(stop)).toBe(other);
+  });
+
+  it.each([0, 1, 2, 3, 4])('gives the third word 9 times out of 20 at stop %d', stop => {
+    const words = drawTypicalWords(toy, stop, drawsWith(9));
+
+    expect(countOf(toy.words[2]!, { temperature: stop, words })).toBe(9);
+  });
+
+  it.each([
+    { stops: [0, 3] },
+    { stops: [4, 0] },
+  ])('makes the point with runs at the stops $stops', ({ stops: played }) => {
+    const broken = toy.isBroken(played.map(stop => runOf(stop)));
+
+    expect(broken).toBe(true);
+  });
+
+  it.each([
+    { stops: [0, 1, 2] },
+    { stops: [1, 2, 3, 4] },
+  ])('does not make the point with runs at the stops $stops', ({ stops: played }) => {
+    const broken = toy.isBroken(played.map(stop => runOf(stop)));
+
+    expect(broken).toBe(false);
   });
 });

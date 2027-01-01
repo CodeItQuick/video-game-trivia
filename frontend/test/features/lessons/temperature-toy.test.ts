@@ -47,6 +47,10 @@ const LESSON: PlayedLessonView = {
 
 const REASONS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-the-reader-believes' };
 const APPROVAL_LESSON: PlayedLessonView = { ...LESSON, id: 'where-agreement-comes-from' };
+const WINNER_LESSON: PlayedLessonView = { ...LESSON, id: 'what-sensitivity-does-to-a-score' };
+const LABELS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-examples-teach' };
+const EXTRA_LINE_LESSON: PlayedLessonView = { ...LESSON, id: 'asking-a-modern-model-to-reason' };
+const SMALL_MODEL_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-or-fine-tuning' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -386,7 +390,7 @@ describe('TemperatureToy about a role', () => {
   });
 });
 
-// QUIZ-1466 and QUIZ-1471.
+// QUIZ-1466, QUIZ-1471, QUIZ-1487, QUIZ-1491, QUIZ-1501 and QUIZ-1513.
 describe.each([
   {
     name: 'more and more reasons',
@@ -417,6 +421,66 @@ describe.each([
     statusAtEnd: "After 3 rounds of training it got the year right 20 times out of 20, and 17 of 20 answers got a thumbs-up. It learned to please. It didn't learn the year.",
     verdict: "It learned to please. It didn't learn the year.",
     answerRows: ['None', '2 rounds', '4 rounds'],
+  },
+  {
+    name: 'more and more prompts in a test',
+    lesson: WINNER_LESSON,
+    headline: 'Find the best model.',
+    columns: ['Prompts', 'Model C won', 'Named a winner'],
+    hintForMore: 'Now try it with far more prompts, or far fewer.',
+    hintForNone: 'Now try it with far more prompts, or far fewer.',
+    statuses: [
+      'With 1 prompt in the test, Model C won 20 times out of 20. Each test named a winner.',
+      'With 3 prompts in the test, Model C won 20 times out of 20. Each test named a winner.',
+    ],
+    statusAtEnd: "With 30 prompts in the test, Model C won 20 times out of 20. Each test named a winner. One prompt always names a winner. It's often a different one.",
+    verdict: "One prompt always names a winner. It's often a different one.",
+    answerRows: ['1', '10', '100'],
+  },
+  {
+    name: 'more and more random labels',
+    lesson: LABELS_LESSON,
+    headline: 'Spoil the examples.',
+    columns: ['Labels', 'Right topic', 'From the list'],
+    hintForMore: 'Now try it with far more random labels.',
+    hintForNone: 'Now try it with every label right.',
+    statuses: [
+      'With all labels right it got the topic right 20 times out of 20, and it always picked a topic from the list.',
+      'With 3 random labels it got the topic right 20 times out of 20, and it always picked a topic from the list.',
+    ],
+    statusAtEnd: 'With 9 random labels it got the topic right 20 times out of 20, and it always picked a topic from the list. It sorts about as well. For this job, it hardly needed your answers.',
+    verdict: 'It sorts about as well. For this job, it hardly needed your answers.',
+    answerRows: ['All right', '6 random', 'All random'],
+  },
+  {
+    name: 'stronger and stronger lines',
+    lesson: EXTRA_LINE_LESSON,
+    headline: 'Make it think harder.',
+    columns: ['Extra line', 'Right time', 'Words'],
+    hintForMore: 'Now try it with a much stronger line.',
+    hintForNone: 'Now try it with no extra line.',
+    statuses: [
+      'With no extra line it got the time right 20 times out of 20, after about 200 words of thinking.',
+      'With “Think about it” it got the time right 20 times out of 20, after about 400 words of thinking.',
+    ],
+    statusAtEnd: "With “Step by small step” it got the time right 20 times out of 20, after about 1,200 words of thinking. It thinks longer. It isn't right more often.",
+    verdict: "It thinks longer. It isn't right more often.",
+    answerRows: ['No extra line', 'Step by step', 'Check it ten times'],
+  },
+  {
+    name: 'more and more forms for the small model',
+    lesson: SMALL_MODEL_LESSON,
+    headline: 'Train the small one.',
+    columns: ['Forms', 'Small one', 'Big one'],
+    hintForMore: 'Now try it with far more forms, or far fewer.',
+    hintForNone: 'Now try it with far more forms, or far fewer.',
+    statuses: [
+      'After 10 forms the small one was right 20 times out of 20, and the big one 15 times.',
+      'After 100 forms the small one was right 20 times out of 20, and the big one 15 times.',
+    ],
+    statusAtEnd: 'After 10,000 forms the small one was right 20 times out of 20, and the big one 15 times. For this one job, the small one caught up.',
+    verdict: 'For this one job, the small one caught up.',
+    answerRows: ['10', '1,000', '50,000'],
   },
 ])('TemperatureToy with $name', ({ lesson, headline, columns, hintForMore, hintForNone, statuses, statusAtEnd, verdict, answerRows }) => {
   it('opens with its own words and no result', () => {
@@ -471,5 +535,134 @@ describe.each([
     await clickAt(wrapper, '.toy-skip');
 
     expect(textsAt(wrapper, 'tbody th')).toEqual(answerRows);
+  });
+});
+
+// QUIZ-1487, QUIZ-1491, QUIZ-1501 and QUIZ-1513.
+describe('TemperatureToy in the lessons about prompting', () => {
+  it.each([
+    {
+      lesson: WINNER_LESSON,
+      order: 'Pick how many prompts a test has, and run the test 20 times. Each test takes the average and names a winner.',
+      sentence: 'The best model is …',
+      words: ['Model A', 'Model B', 'Model C', 'Model D', 'Model E', 'Model F', 'Model G'],
+      dial: 'Prompts in the test1',
+      spoken: '1 prompt',
+      button: 'Run the test 20 times',
+      bars: 'The chance that each model wins: Model A 14%, Model B 15%, Model C 17%, Model D 15%, Model E 14%, Model F 13%, Model G 12%',
+    },
+    {
+      lesson: LABELS_LESSON,
+      order: 'Your prompt has 12 sample stories, each with its topic. Pick how many get a random topic, and have it sort a hard story 20 times.',
+      sentence: 'This story is about …',
+      words: ['sport', 'music', 'food', 'travel', 'health', 'money', 'film'],
+      dial: 'LabelsAll right',
+      spoken: 'All right',
+      button: 'Sort it 20 times',
+      bars: 'The chance of each topic: sport 7%, music 16%, food 47%, travel 14%, health 9%, money 5%, film 3%',
+    },
+    {
+      lesson: EXTRA_LINE_LESSON,
+      order: 'This model already reasons before it answers. Pick an extra line, and ask for the time 20 times.',
+      sentence: 'The last ferry leaves at …',
+      words: ['9:05', '9:20', '9:40', '9:55', '10:10', '10:25', '10:40'],
+      dial: 'Your extra lineNo extra line',
+      spoken: 'No extra line',
+      button: 'Ask it 20 times',
+      bars: 'The chance of each time: 9:05 7%, 9:20 16%, 9:40 47%, 9:55 14%, 10:10 9%, 10:25 5%, 10:40 3%',
+    },
+    {
+      lesson: SMALL_MODEL_LESSON,
+      order: 'Pick how many forms it trains on, and have both models sort a form 20 times. The big one only gets a prompt.',
+      sentence: 'This form goes to …',
+      words: ['Sales', 'Fixes', 'Billing', 'Loans', 'Travel', 'Events', 'Jobs'],
+      dial: 'Forms it trained on10',
+      spoken: '10 forms',
+      button: 'Sort it 20 times',
+      bars: 'The chance of each desk, for the small model: Sales 14%, Fixes 15%, Billing 17%, Loans 15%, Travel 14%, Events 13%, Jobs 12%',
+    },
+  ])('opens $lesson.id with its words, at the first stop', ({ lesson, order, sentence, words, dial, spoken, button, bars }) => {
+    const wrapper = mountToy(lesson);
+
+    expect(textAt(wrapper, '.toy-order')).toBe(order);
+    expect(textAt(wrapper, '.toy-sentence')).toBe(sentence);
+    expect(textsAt(wrapper, '.toy-bar__word')).toEqual(words);
+    expect(textAt(wrapper, '.toy-dial')).toBe(dial);
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe(spoken);
+    expect(textAt(wrapper, '.toy-run')).toBe(button);
+    expect(wrapper.get('[role="img"]').attributes('aria-label')).toBe(bars);
+  });
+
+  it('says 3 prompts at the second stop', async () => {
+    const wrapper = mountToy(WINNER_LESSON);
+
+    await wrapper.get('input[type="range"]').setValue(1);
+
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe('3 prompts');
+  });
+
+  it('gives no verdict after two tests with few prompts', async () => {
+    const wrapper = mountToy(WINNER_LESSON);
+
+    await runAt(wrapper, 0);
+    await runAt(wrapper, 1);
+
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('says that all labels are random at the last stop, and still asks for the first one', async () => {
+    const wrapper = mountToy(LABELS_LESSON);
+
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('With all labels random it got the topic right 20 times out of 20, and it always picked a topic from the list.');
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try it with every label right.');
+  });
+
+  it('asks for no extra line after the strongest one', async () => {
+    const wrapper = mountToy(EXTRA_LINE_LESSON);
+
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try it with no extra line.');
+  });
+
+  it('writes 1,200 words of thinking with a comma, in a meter that is 60% full', async () => {
+    const wrapper = mountToy(EXTRA_LINE_LESSON);
+
+    await runAt(wrapper, 3);
+
+    expect(textAt(wrapper, 'td:last-child')).toBe('1,200');
+    expect(wrapper.get('td:last-child .toy-meter__fill').attributes('style')).toBe('width: 60%;');
+  });
+
+  it('gives the big model the same 15 in each row', async () => {
+    const wrapper = mountToy(SMALL_MODEL_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'td:last-child')).toEqual(['15 of 20', '15 of 20', '15 of 20']);
+  });
+
+  it.each([
+    { lesson: LABELS_LESSON, line: 'The samples showed it the seven topics and what a story looks like.' },
+    { lesson: SMALL_MODEL_LESSON, line: "Ask it for anything else, and it's lost. The big one isn't." },
+  ])('keeps the line under the verdict of $lesson.id for the end', async ({ lesson, line }) => {
+    const wrapper = mountToy(lesson);
+    await runAt(wrapper, 0);
+    const textBefore = wrapper.text();
+
+    await runAt(wrapper, 4);
+
+    expect(textBefore).not.toContain(line);
+    expect(textAt(wrapper, '.toy-order--verdict')).toBe(line);
+  });
+
+  it('has no line under a verdict that says it all', async () => {
+    const wrapper = mountToy(WINNER_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(wrapper.find('.toy-order').exists()).toBe(false);
   });
 });

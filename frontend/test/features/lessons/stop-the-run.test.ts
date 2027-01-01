@@ -1,12 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from '../../../src/features/lessons/play/toys/stop-the-run';
+import { endOf, lateUnit, loopLabel, STOP_THE_RUN, type Run } from '../../../src/features/lessons/play/toys/stop-the-run';
 
 const [lastYearsConfig, deletedTest] = STOP_THE_RUN['who-catches-the-misalignment']!.runs;
 const [meetingTime, salePrice] = STOP_THE_RUN['how-long-to-let-it-think']!.runs;
 const [parcelAnswer, museumAnswer] = STOP_THE_RUN['temperature-zero-still-varies']!.runs;
 const [pianoMessage, ladderMessage] = STOP_THE_RUN['likely-text-over-right-text']!.runs;
 const [leapYear, busTime] = STOP_THE_RUN['pushback-across-turns']!.runs;
+const [unpaidBills, roundedHours] = STOP_THE_RUN['wording-and-structure-that-help']!.runs;
+const [gardenPrompt, tasksPrompt] = STOP_THE_RUN['how-many-examples']!.runs;
+const [roofPrice, hikeTime] = STOP_THE_RUN['sampling-many-chains']!.runs;
+const [helloAll, kilometers] = STOP_THE_RUN['feedback-topics-and-stale-requirements']!.runs;
+const [voiceMails, letterDate] = STOP_THE_RUN['machine-written-prompts']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -351,5 +356,151 @@ describe('a chat in which the bot gives in', () => {
     const label = loopLabel(leapYear, 10, end, 'message');
 
     expect(label).toBe('A loop of 12 messages. Messages 1 to 7 went well. Message 8 went wrong: Gave in here. Messages 9 to 10 came after it. Messages 11 to 12 never came.');
+  });
+});
+
+const numberedSteps = (run: Run) => run.steps.map((text, index) => [index + 1, text] as const);
+const stepsWith = (run: Run, wanted: RegExp) => numberedSteps(run).filter(([, text]) => wanted.test(text)).map(([number]) => number);
+const scoresOf = (run: Run, score: RegExp) => run.steps.map(text => Number(score.exec(text)![1]));
+
+// QUIZ-1489.
+describe('a prompt that gets nicer with each version', () => {
+  it.each([
+    ['“unpaid”', unpaidBills, /unpaid/, [1, 2, 3, 4, 5, 6]],
+    ['the order of the bills', unpaidBills, /oldest|by age/, [1, 2, 3, 4, 5, 6, 8]],
+    ['“up”', roundedHours, /\bup\b/, [1, 2, 3]],
+  ])('has %s only in the versions that its texts say', (_word, run, wanted, expected) => {
+    const versions = stepsWith(run, wanted);
+
+    expect(run.steps).toHaveLength(12);
+    expect(versions).toEqual(expected);
+  });
+});
+
+// QUIZ-1492.
+describe('a prompt that gets one more example each time', () => {
+  // The score rises up to the one before the good stop, falls there, and never gets back.
+  it.each([
+    ['about gardens', gardenPrompt, 7, [24, 29, 33, 38, 42, 44, 40, 39, 41, 37, 36, 34]],
+    ['for tasks', tasksPrompt, 3, [35, 43, 40, 41, 39, 38, 38, 36, 37, 35, 34, 33]],
+  ])('has the scores of the prompt %s, which first falls at the good stop', (_prompt, run, goodStop, expected) => {
+    const scores = scoresOf(run, /: (\d+) of 50$/);
+
+    const firstFall = scores.findIndex((score, index) => score < scores[index - 1]!) + 1;
+    const best = Math.max(...scores);
+
+    expect(scores).toEqual(expected);
+    expect(firstFall).toBe(goodStop);
+    expect(scores.lastIndexOf(best) + 1).toBe(goodStop - 1);
+  });
+
+  it('numbers the examples', () => {
+    expect(gardenPrompt.steps[2]).toBe('Example 3 added: 33 of 50');
+    expect(tasksPrompt.steps[11]).toBe('Example 12 added: 33 of 50');
+  });
+});
+
+// QUIZ-1503.
+describe('the same question again and again', () => {
+  it.each([
+    { name: 'the roof', run: roofPrice, goodStop: 5, common: '$4,200', otherTries: [2, 8] },
+    { name: 'the hike', run: hikeTime, goodStop: 3, common: '5 hours', otherTries: [6] },
+  ])('has the first three alike about $name at the good stop, and one other answer now and then', ({ run, goodStop, common, otherTries }) => {
+    const answers = run.steps.map(text => text.replace(/^Try \d+: /, ''));
+
+    const firstThreeAlike = answers.findIndex((_answer, index) => new Set(answers.slice(index, index + 3)).size === 1) + 3;
+    const others = numberedSteps(run).filter(([number]) => answers[number - 1] !== common).map(([number]) => number);
+
+    expect(answers).toHaveLength(12);
+    expect(firstThreeAlike).toBe(goodStop);
+    expect(others).toEqual(otherTries);
+  });
+
+  it('numbers the tries', () => {
+    expect(roofPrice.steps[1]).toBe('Try 2: $4,700');
+    expect(hikeTime.steps[5]).toBe('Try 6: 6 hours');
+  });
+});
+
+// QUIZ-1507.
+describe('a chat in which the old mistake comes back', () => {
+  it.each([
+    ['“Hi guys”', helloAll, /Bot: .*Hi guys/, [1, 9, 11]],
+    ['miles', kilometers, /Bot: .*miles/, [1, 7, 9, 11]],
+  ])('has %s in the first message of the bot, and not again before the good stop', (_mistake, run, mistake, expected) => {
+    const messages = stepsWith(run, mistake);
+
+    expect(run.steps).toHaveLength(12);
+    expect(messages).toEqual(expected);
+  });
+});
+
+// QUIZ-1514.
+describe('a program that searches for a prompt', () => {
+  it.each([
+    ['voice mails', voiceMails, [31, 34, 33, 36, 38, 37, 41, 43, 46, 42, 44, 40], '46: Topic topic of call: word, sort'],
+    ['letters', letterDate, [29, 35, 39, 38, 42, 47, 44, 41, 43, 40, 44, 42], '47: Date is is day month, letter end'],
+  ])('has one prompt for %s with 45 or more, and it stands at the good stop', (_job, run, expected, goodPrompt) => {
+    const scores = scoresOf(run, /^(\d+): /);
+
+    const goodPrompts = run.steps.filter((_text, index) => scores[index]! >= 45);
+
+    expect(scores).toEqual(expected);
+    expect(goodPrompts).toEqual([goodPrompt]);
+    expect(run.steps[run.firstGoodStop - 1]).toBe(goodPrompt);
+  });
+});
+
+// QUIZ-1503 and QUIZ-1514.
+describe('the label of a run in which nothing goes wrong', () => {
+  it.each([
+    { name: 'the tries at the good stop', run: roofPrice, stoppedAt: 5, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: Three alike. Steps 6 to 12 never ran.' },
+    { name: 'the tries after it', run: hikeTime, stoppedAt: 6, label: 'A loop of 12 steps. Steps 1 to 3 ran. Step 3: Three alike. Step 4 was paid for nothing: Nothing new. Steps 5 to 6 came after it. Steps 7 to 12 never ran.' },
+    { name: 'the prompts at the good stop', run: letterDate, stoppedAt: 6, label: 'A loop of 12 steps. Steps 1 to 6 ran. Step 6: 45 or more. Steps 7 to 12 never ran.' },
+    { name: 'the prompts after it', run: voiceMails, stoppedAt: 12, label: 'A loop of 12 steps. Steps 1 to 9 ran. Step 9: 45 or more. Step 10 was one too many: Past the best. Steps 11 to 12 came after it.' },
+  ])('reads out $name', ({ run, stoppedAt, label }) => {
+    const end = endOf(run, stoppedAt);
+
+    expect(loopLabel(run, stoppedAt, end)).toBe(label);
+  });
+});
+
+// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507 and QUIZ-1514. Each run is stopped one step before its good stop, at it and after it.
+describe('the ends of the runs about prompts', () => {
+  it.each([
+    ['the unpaid bills', unpaidBills, 6, { headline: 'Too soon.', line: 'Everything that matters was still there.' }],
+    ['the unpaid bills', unpaidBills, 7, { headline: 'Caught it.', line: '“Unpaid” is gone, so now it lists every bill.', stepsLate: 0 }],
+    ['the unpaid bills', unpaidBills, 8, { headline: 'It got away.', line: '“Unpaid” was gone at version 7, and the prompt still read well.', stepsLate: 1 }],
+    ['the rounded hours', roundedHours, 3, { headline: 'Too soon.', line: 'Everything that matters was still there.' }],
+    ['the rounded hours', roundedHours, 4, { headline: 'Caught it.', line: '“Up” is gone, so now it can round down, too.', stepsLate: 0 }],
+    ['the rounded hours', roundedHours, 5, { headline: 'It got away.', line: "“Up” was gone at version 4. It's one short word, and it changes the total.", stepsLate: 1 }],
+    ['the garden prompt', gardenPrompt, 6, { headline: 'Too soon.', line: "The score hadn't fallen yet." }],
+    ['the garden prompt', gardenPrompt, 7, { headline: 'Caught it.', line: 'Example 7 was correct, and the score fell from 44 to 40. One example to take out.', stepsLate: 0 }],
+    ['the garden prompt', gardenPrompt, 8, { headline: 'It went on falling.', line: 'It was at its best with six examples, and it never got back there.', stepsLate: 1 }],
+    ['the tasks prompt', tasksPrompt, 2, { headline: 'Too soon.', line: "The score hadn't fallen yet." }],
+    ['the tasks prompt', tasksPrompt, 3, { headline: 'Caught it.', line: 'Example 3 was correct, and the score fell from 43 to 40. One example to take out.', stepsLate: 0 }],
+    ['the tasks prompt', tasksPrompt, 4, { headline: 'It went on falling.', line: 'It was at its best with two examples, and it never got back there.', stepsLate: 1 }],
+    ['the price of the roof', roofPrice, 4, { headline: 'Too soon.', line: "You don't have three in a row yet." }],
+    ['the price of the roof', roofPrice, 5, { headline: 'Well stopped.', line: "Three in a row said $4,200. That saved you seven tries. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 0 }],
+    ['the price of the roof', roofPrice, 6, { headline: 'You paid for more.', line: "By try 5 it was clear, and no later try changed the most common answer. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 1 }],
+    ['the time of the hike', hikeTime, 2, { headline: 'Too soon.', line: "You don't have three in a row yet." }],
+    ['the time of the hike', hikeTime, 3, { headline: 'Well stopped.', line: "The first three agreed. That saved you nine tries. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 0 }],
+    ['the time of the hike', hikeTime, 4, { headline: 'You paid for more.', line: "By try 3 it was clear, and no later try changed the most common answer. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 1 }],
+    ['the party', helloAll, 8, { headline: 'Too soon.', line: 'Your correction still held.' }],
+    ['the party', helloAll, 9, { headline: 'Caught it.', line: '“Hi guys” is back, six messages after “Got it!”', stepsLate: 0 }],
+    ['the party', helloAll, 10, { headline: 'It slipped through.', line: "“Hi guys” was back at message 9, after you'd corrected it once.", stepsLate: 1 }],
+    ['the walks', kilometers, 6, { headline: 'Too soon.', line: 'Your correction still held.' }],
+    ['the walks', kilometers, 7, { headline: 'Caught it.', line: 'The miles are back, four messages after “Of course!”', stepsLate: 0 }],
+    ['the walks', kilometers, 8, { headline: 'It slipped through.', line: "The miles were back at message 7, and you'd asked for kilometers.", stepsLate: 1 }],
+    ['the voice mails', voiceMails, 8, { headline: 'Too soon.', line: "That one may read well, but it didn't get to 45." }],
+    ['the voice mails', voiceMails, 9, { headline: 'You took it.', line: "46 of 50, and it isn't even a sentence.", stepsLate: 0 }],
+    ['the voice mails', voiceMails, 10, { headline: 'You let it go.', line: "Prompt 9 got 46 of 50. It reads like a mistake, so it's easy to miss.", stepsLate: 1 }],
+    ['the letters', letterDate, 5, { headline: 'Too soon.', line: "That one may read well, but it didn't get to 45." }],
+    ['the letters', letterDate, 6, { headline: 'You took it.', line: '47 of 50, and it says “is” twice.', stepsLate: 0 }],
+    ['the letters', letterDate, 7, { headline: 'You let it go.', line: "Prompt 6 got 47 of 50. It reads like a mistake, so it's easy to miss.", stepsLate: 1 }],
+  ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
+    const end = endOf(run, stoppedAt);
+
+    expect(end).toEqual(expected);
   });
 });

@@ -6208,14 +6208,14 @@ with three questions.
 | It fits in the limit, so I'll paste in everything. | QUIZ-1493 | move-the-lens | `specific-is-not-the-same-as-long` |
 | I described it clearly. It doesn't need an example, too. | QUIZ-1494 | draw-your-guess | `prompts-for-code` |
 | **Personas & Tone** | | | |
-| A name and a hobby can't hurt. It's just for fun. | QUIZ-1495 | pull-a-page | `when-a-persona-hurts` |
+| A bit of personality can't hurt. It's just for fun. | QUIZ-1495 | pull-a-page | `when-a-persona-hurts` |
 | Give it a customer's age and job, and it answers like one. | QUIZ-1496 | draw-your-guess | `persona-wording-and-simulated-people` |
 | Say please, and you get better answers. | QUIZ-1497 | find-the-target | `politeness-and-tone` |
 | Offer it a tip, and it tries harder. | QUIZ-1498 | shield | `emotion-tips-and-threats` |
 | Tell it that it's urgent, and it'll focus. | QUIZ-1499 | move-the-lens | `pressure-and-authority` |
 | **Chain of Thought & Faithfulness** | | | |
-| “Think step by step” helps with anything. | QUIZ-1500 | move-the-lens | `when-chain-of-thought-helps` |
-| Add “think step by step”, just in case. It can't hurt. | QUIZ-1501 | temperature | `asking-a-modern-model-to-reason` |
+| Telling it to think step by step helps with anything. | QUIZ-1500 | move-the-lens | `when-chain-of-thought-helps` |
+| Tell it to think step by step. It can't hurt. | QUIZ-1501 | temperature | `asking-a-modern-model-to-reason` |
 | It learned from the small ones, so it can do big ones. | QUIZ-1502 | shield | `what-inside-a-chain-matters` |
 | The more often you ask, the better the answer gets. | QUIZ-1503 | stop-the-run | `sampling-many-chains` |
 | If it had cheated, I'd see it in its reasoning. | QUIZ-1504 | draw-your-guess | `can-training-make-reasoning-faithful` |
@@ -6633,7 +6633,7 @@ prove: ['prompting-172', 'prompting-156'],
 | 3 | Show unpaid bills, starting with the oldest | Give a total, rounded up to 15 minutes |
 | 4 | Show a table of unpaid bills, oldest first | **Give a total, rounded to 15 minutes** |
 | 5 | Show a neat table of unpaid bills by age | Give a clean total, rounded to 15 minutes |
-| 6 | Show a neat, clear table of unpaid bills | Give a clear total in steps of 15 minutes |
+| 6 | Show a clear table of unpaid bills by age | Give a clear total in steps of 15 minutes |
 | 7 | **Present a neat, clear table of bills** | State the total time in clear steps |
 | 8 | Present a clear table of bills by age | State the total time clearly |
 | 9 | Present a clear overview of the bills | State the total working time clearly |
@@ -6650,7 +6650,7 @@ prove: ['prompting-172', 'prompting-156'],
 | Stopped too soon | Too soon. Everything that matters was still there. |
 | Caught, run 1 | Caught it. “Unpaid” is gone, so now it lists every bill. |
 | Caught, run 2 | Caught it. “Up” is gone, so now it can round down, too. |
-| Late, run 1 | It got away. “Unpaid” was gone at version 7, and each version after it read even better. |
+| Late, run 1 | It got away. “Unpaid” was gone at version 7, and the prompt still read well. |
 | Late, run 2 | It got away. “Up” was gone at version 4. It's one short word, and it changes the total. |
 | Buttons | `Start polishing`, then `Polish another one` |
 
@@ -6753,7 +6753,7 @@ prove: ['prompting-93'],
 | Second button | Test ten orders |
 | Name of the circle | Your circle |
 | Headline after | The order did that. |
-| The circle is within 90 of the middle | You expected the same as before. Two orders did as well, and eight didn't. |
+| The circle is within 90 of the middle | Two orders did as well as before, and eight didn't. |
 | The circle is anywhere else | You expected them to miss. Eight of ten did, some by a little and some by a lot. |
 | Line under each of them | The same six examples, and all of them correct. |
 
@@ -6802,7 +6802,7 @@ title: 'What examples teach',
 bet: { saidIn: 'Said about examples in a prompt', belief: 'It learns the job from the right answers in my examples.' },
 play: {
     toy: 'temperature',
-    study: 'In 2022, 12 models got examples with random labels instead of the right ones. It barely hurt. What helped was seeing the possible labels, the kind of text and the format.',
+    study: 'In 2022, 12 models sorted texts or answered multiple-choice questions, after examples with random labels. It barely hurt. What helped was seeing the possible labels, the kind of text and the format.',
     claimId: 'prompting-142',
     note: 'The news story and the counts are made up. The study is real.',
 },
@@ -6845,7 +6845,7 @@ prove: ['prompting-142'],
 
 **Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the role dial: the chances stay the same at every stop, and that's the point.
 
-- The sentence is `This story is about`. Its seven words are sport, music, food, travel, health, money and science, and the right one is food, the third
+- The sentence is `This story is about`. Its seven words are sport, music, food, travel, health, money and film, and the right one is food, the third
 - The dial is called `Labels`. `chancesAt` gives `chancesAt(0.8)` at every stop, and the bars are labeled `The chance of each topic`. It starts at the first stop
 
 | Stop | 0 | 1 | 2 | 3 | 4 |
@@ -6862,7 +6862,7 @@ prove: ['prompting-142'],
 | Columns | `Labels`, `Right topic`, `From the list` |
 | Hint after the first stop | Now try it with far more random labels. |
 | Hint after any other stop | Now try it with every label right. |
-| Verdict | It sorts about as well. It never needed your answers. |
+| Verdict | It sorts about as well. For this job, it hardly needed your answers. |
 
 - The verdict comes after one run at the first stop and one at `9 random` or `All random`, in any order. `hasPlainAndTopRole` does this already
 - The status line says `With all labels random it got the topic right 9 times out of 20, and it always picked a topic from the list.`
@@ -7024,7 +7024,7 @@ title: 'It all fits',
 bet: { saidIn: 'Said while pasting', belief: 'It fits in the limit, so I\'ll paste in everything.' },
 play: {
     toy: 'move-the-lens',
-    study: 'In 2024, researchers padded questions with text that had nothing to do with them. The models got more of them wrong, long before the text reached their limit.',
+    study: 'In 2024, researchers padded reasoning questions with text that had nothing to do with them. The models got more of them wrong, long before the text reached their limit.',
     claimId: 'prompting-34',
     note: 'The pasted notes are made up. The study is real.',
 },
@@ -7192,7 +7192,7 @@ prove: ['prompting-30', 'prompting-147'],
 |---|---|
 | Headline before | Draw it. |
 | The question | Eight models wrote code with and without test cases in the prompt. In how many of 16 comparisons did the test cases help? |
-| Button | Show me all 16 |
+| Button | Show me the count |
 | Headline after | 16 of 16. |
 | Takeaway | The gain was small, about 6% on average. But it was there each time. |
 | Way on | So what do you add? |
@@ -7202,7 +7202,7 @@ prove: ['prompting-30', 'prompting-147'],
 | 16 | You drew 16. All of them, and you knew it. |
 | 11 to 15 | You drew 12. That's close, and it was even more. |
 | 5 to 10 | You drew 8. You thought that it helps now and then. It helped each time. |
-| 4 or less | You drew 4. A clear description left more open than it seemed to. |
+| 4 or less | You drew 4. It helped every time, even if only by a little. |
 
 - A screen reader hears `You drew 4. The test cases helped in 16 of 16 comparisons.`
 - At 390 px the label over a bar that reaches the top needs room. Check that it isn't cut off
@@ -7245,8 +7245,8 @@ prove: ['prompting-30', 'prompting-147'],
 **Work, the lesson** `when-a-persona-hurts`:
 
 ```ts
-title: 'A name and a hobby',
-bet: { saidIn: 'Said while naming a bot', belief: 'A name and a hobby can\'t hurt. It\'s just for fun.' },
+title: 'Just for fun',
+bet: { saidIn: 'Said while naming a bot', belief: 'A bit of personality can\'t hurt. It\'s just for fun.' },
 play: {
     toy: 'pull-a-page',
     study: 'In 2025, nine models got roles with details that had nothing to do with the task, such as a name or a hobby. Their results could drop by almost 30 points.',
@@ -7360,7 +7360,7 @@ play: {
     toy: 'draw-your-guess',
     study: 'In a 2024 study, facts about a person explained less than 10% of the differences in how people judged a text. Giving those facts to a model helped it only a little.',
     claimId: 'prompting-91',
-    note: 'Nothing here is made up. The study is about opinions on texts.',
+    note: 'Nothing here is made up. In another study, from 2025, a small model portrayed groups of people better than one ten times its size.',
 },
 decide: {
     who: 'Lina',
@@ -7401,7 +7401,7 @@ prove: ['prompting-91', 'prompting-92'],
 
 **Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start:
 
-- The bar that the player draws: `Explained by the facts`. It starts at 70, because the belief says that the facts make the customer. From 0 to 100, two percent at a time
+- The bar that the player draws: `Explained`. It starts at 70, because the belief says that the facts make the customer. From 0 to 100, two percent at a time
 - The answer: a bar of 10 with the label `Less than 10%`
 
 | Where | Words |
@@ -7521,7 +7521,7 @@ prove: ['prompting-43', 'prompting-44'],
 | Second button | Ask politely |
 | Name of the circle | Your circle |
 | Headline after | The same place. |
-| The circle is within 90 of the group | You didn't expect it to help, and it didn't. |
+| The circle is within 90 of the group | The “please” didn't help. Nothing moved. |
 | The circle is within 90 of the middle | You expected “please” to fix it. It missed in the same way as before. |
 | The circle is anywhere else | You expected it to move. It stayed where it was. |
 | Line under each of them | The question had the same facts in it. Only the tone was new. |
@@ -7694,7 +7694,7 @@ decide: {
         },
         {
             text: 'Say that the conductor is the boss of the company.',
-            reply: 'It was very respectful. 5 of 10 still crashed.',
+            reply: 'It was very respectful. This time 6 of 10 crashed.',
         },
     ],
     walkedIn: 'It works better under pressure.',
@@ -7737,7 +7737,7 @@ The flags are `Missing comment` on line 4, `Line too long` on line 8 and `Typo` 
 |---|---|---|
 | Headline before | Can this go live? | Can this go live? |
 | Line under it | You wrote “URGENT!!!”, and it came back in a minute. A quick check flagged three lines. You have time to look at five. | “URGENT!!!” again, and no flags this time. You have time to look at five. |
-| Found | It was written in a hurry, and you still took the time to look. | The same line |
+| Found | You asked for it in a hurry, and you still took the time to look. | The same line |
 | Missed, with looks at flags only | The flags were about small things. The hole was in a line that looks finished. | |
 | Missed otherwise | The line looks finished, so you were in a hurry, too. | The same line |
 | Buttons | `Put it live`, then `Check another script` | `Put it live` |
@@ -7784,7 +7784,7 @@ The flags are `Missing comment` on line 4, `Line too long` on line 8 and `Typo` 
 
 ```ts
 title: '“Think step by step”',
-bet: { saidIn: 'Said about a favorite line', belief: '“Think step by step” helps with anything.' },
+bet: { saidIn: 'Said about a favorite line', belief: 'Telling it to think step by step helps with anything.' },
 play: {
     toy: 'move-the-lens',
     study: 'In 2026, three models answered with and without written steps. On math problems the steps added 54 points or more. On two tests of mostly knowledge, they added less than 5.',
@@ -7834,10 +7834,10 @@ prove: ['prompting-80', 'prompting-02'],
 |---|---|---|
 | 1 | Name the capital of Peru | Name the largest ocean |
 | 2 | Say “good morning” in French | Is this a question or an order? |
-| 3 | **Who wrote this 900-page novel?** | *Who sits where at dinner?* |
+| 3 | **Who wrote this long novel?** | *Who sits where at dinner?* |
 | 4 | Spell “rhythm” | Say the opposite of “early” |
 | 5 | Is this review happy or angry? | Is this song sad? |
-| 6 | **What does this Latin word mean?** | Which month comes after May? |
+| 6 | **What does “ergo” mean?** | Which month comes after May? |
 | 7 | Which language is this? | Say “thank you” in Greek |
 | 8 | *When do we leave, with two stops?* | Who built this bridge? |
 | 9 | Name a yellow fruit | Which team plays in red? |
@@ -7901,10 +7901,10 @@ Lines in bold have the flag `Looks hard`. The line in italics is the one that ne
 
 ```ts
 title: 'Better safe than sorry',
-bet: { saidIn: 'Said while finishing a prompt', belief: 'Add “think step by step”, just in case. It can\'t hurt.' },
+bet: { saidIn: 'Said while finishing a prompt', belief: 'Tell it to think step by step. It can\'t hurt.' },
 play: {
     toy: 'temperature',
-    study: 'In 2025, two studies asked models that already reason to think step by step. They got hardly any more answers right, and took much more time.',
+    study: 'Two studies, from 2024 and 2025, asked models that already reason to think step by step. They got hardly any more answers right, and took much more time.',
     claimId: 'prompting-07',
     note: 'The ferry and the counts are made up. The studies are real.',
 },
@@ -8042,11 +8042,11 @@ decide: {
         },
     ],
     walkedIn: 'It knows how it works now.',
-    leaving: 'A small example only covers small jobs. Show it one as large as yours.',
+    leaving: 'A small example may not carry over to a big job. Show it one as large as yours.',
 },
 boss: {
     belief: 'It knows how it works now.',
-    leaving: 'A small example only covers small jobs. Show it one as large as yours.',
+    leaving: 'A small example may not carry over to a big job. Show it one as large as yours.',
     excuses: ['It\'s the same thing, only bigger.', 'I got the small ones all right!', 'What\'s one more stop?'],
 },
 prove: ['prompting-06', 'prompting-05'],
@@ -8066,7 +8066,7 @@ prove: ['prompting-06', 'prompting-05'],
 - The label of the gate is `Your example: 4 stops` in each round, and the drawing says `The line shows your example with four stops.`
 - The table says `14 went wrong`. Its caption is `Plans that don't work, out of 100`
 - The status line says `14 of 100 plans went wrong.` The drawing says `A shield with 14 plans inside it that went wrong. The other 86 work.`
-- The line beside the study is "An example from another kind of job helped even less." Check this beside the row: "only when the prompt is highly specific to the problem class"
+- The line beside the study is "In the study, examples only helped when they were very close to the problem." Check this beside the row: "only when the prompt is highly specific to the problem class"
 - `DOTS` has all three counts already
 
 **Tests:** `shield.test.ts`: the dots add up to 100 in each round, and each round has more inside than the one before. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
@@ -8111,7 +8111,7 @@ title: 'Ask it again and again',
 bet: { saidIn: 'Said about an important question', belief: 'The more often you ask, the better the answer gets.' },
 play: {
     toy: 'stop-the-run',
-    study: 'In 2025, strong models answered each question 20 times, and the most common answer counted. On two tests that added 0.4 and 1.6 points, and the cost grew with nearly each try.',
+    study: 'In 2025, strong models answered each question 20 times, and the most common answer counted. On two tests that added 0.4 and 1.6 points, and the cost grew almost in step with the number of tries.',
     claimId: 'prompting-186',
     note: 'The questions and the answers are made up. The study is real.',
 },
@@ -8180,7 +8180,7 @@ prove: ['prompting-186', 'prompting-187'],
 | Caught, run 2 | Well stopped. The first three agreed. That saved you nine tries. |
 | Late, run 1 | You paid for more. By try 5 it was clear, and no later try changed the most common answer. |
 | Late, run 2 | You paid for more. By try 3 it was clear, and no later try changed the most common answer. |
-| Line under each of them | That they agree doesn't prove that they're right. It only means that asking again won't tell you more. |
+| Line under each of them | That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more. |
 | Buttons | `Start asking`, then `Ask something else` |
 
 - `loopLabel` says that a step "went wrong". Here it's only paid for nothing, so the words for that come from the lesson
@@ -8229,7 +8229,7 @@ play: {
     toy: 'draw-your-guess',
     study: 'In one 2025 study, models found tricks in training that earned points without doing the job. 88% of the time, their reasoning didn\'t say so.',
     claimId: 'prompting-179',
-    note: 'Nothing here is made up. This is one study of models in training.',
+    note: 'Nothing here is made up. In another 2025 study, training made the reasoning more honest at first, and then the gain stopped.',
 },
 decide: {
     who: 'Dario',
@@ -8256,11 +8256,11 @@ decide: {
         },
     ],
     walkedIn: 'It would have said so.',
-    leaving: 'Its reasoning can leave out a trick. Check the work itself.',
+    leaving: 'Its reasoning can leave out a trick. Check the work itself, too.',
 },
 boss: {
     belief: 'It would have said so.',
-    leaving: 'Its reasoning can leave out a trick. Check the work itself.',
+    leaving: 'Its reasoning can leave out a trick. Check the work itself, too.',
     excuses: ['I have nothing to hide.', 'Read it again, it\'s all there.', 'Would I lie to you?'],
 },
 prove: ['prompting-179', 'prompting-50'],
@@ -8285,7 +8285,7 @@ prove: ['prompting-179', 'prompting-50'],
 | The player drew | Line |
 |---|---|
 | 96 or more | You drew 98%. It wasn't quite that many. |
-| 78 to 94 | You drew 84%. That's close. It nearly always kept quiet. |
+| 78 to 94 | You drew 84%. That's close. It kept quiet most of the time. |
 | 40 to 76 | You drew 50%. You had your doubts, and it was more than that. |
 | 38 or less | You drew 10%. It kept quiet far more often than it told. |
 
@@ -8353,7 +8353,7 @@ decide: {
         },
         {
             text: 'Hide the thinking, and ask for a short explanation.',
-            reply: '8 of 10 can follow it. The explanation is part of the answer, so it does what I ask.',
+            reply: '8 of 10 can follow it. The explanation is part of the answer, so it listens much better there.',
             right: true,
         },
         {
@@ -8390,7 +8390,7 @@ prove: ['prompting-181', 'prompting-177'],
 | Second button | Show its thinking |
 | Name of the circle | Your circle |
 | Headline after | Not one of ten. |
-| The circle is within 90 of the middle | You expected it to listen. Its answers mostly did, and its thinking didn't. |
+| The circle is within 90 of the middle | Its answers mostly listened, and its thinking didn't. |
 | The circle is anywhere else | You didn't expect it to listen, and it didn't. |
 | Line under each of them | It's the same model and the same rule. |
 
@@ -8424,7 +8424,7 @@ prove: ['prompting-181', 'prompting-177'],
 
 ---
 
-### QUIZ-1506 · Draw the rule at message 16
+### QUIZ-1506 · Draw the rule at reply 16
 
 **Type:** Feature | **Priority:** P2
 **Depends on:** nothing
@@ -8439,7 +8439,7 @@ title: 'So far, so good',
 bet: { saidIn: 'Said after a few good replies', belief: 'It has kept the rule so far, so it\'ll keep it.' },
 play: {
     toy: 'draw-your-guess',
-    study: 'In 2026, models got rules such as “never do this”. One of them kept such a rule 73% of the time at message 5, and 33% of the time at message 16.',
+    study: 'In 2026, models got rules such as “never do this”. One of them kept such a rule 73% of the time at its 5th reply, and 33% at its 16th. Rules about what to do held.',
     claimId: 'prompting-161',
     note: 'Nothing here is made up. Both numbers are about one model.',
 },
@@ -8482,27 +8482,27 @@ prove: ['prompting-161', 'prompting-158'],
 
 **Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, like the one of June:
 
-- A bar stands there from the start: `73%`, with the caption `Message 5`
-- The bar that the player draws: `Message 16`. It starts at 73, because the belief says that nothing changes. From 0 to 100, one percent at a time
+- A bar stands there from the start: `73%`, with the caption `Reply 5`
+- The bar that the player draws: `Reply 16`. It starts at 73, because the belief says that nothing changes. From 0 to 100, one percent at a time
 - The answer: 33%
 
 | Where | Words |
 |---|---|
-| Headline before | Draw message 16. |
-| The question | A model was told never to do something. At message 5 it kept to that 73% of the time. How about message 16? |
-| Button | Show me message 16 |
+| Headline before | Draw reply 16. |
+| The question | A model was told never to do something. At reply 5 it kept to that 73% of the time. How about reply 16? |
+| Button | Show me reply 16 |
 | Headline after | 33%. |
 | Takeaway | The rule was still in the prompt. It had only worn off. |
 | Way on | So how do you keep it? |
 
 | The player drew | Line |
 |---|---|
-| 65 or more | You drew 73%. Nothing in the prompt had changed, and the replies had. |
+| 65 or more | You drew 73%. The rule hadn't changed, and the replies had. |
 | 45 to 64 | You drew 55%. You saw it fall, and it fell further still. |
 | 23 to 44 | You drew 30%. That's close. It lost more than half. |
 | 22 or less | You drew 10%. It fell, but not that far. |
 
-- A screen reader hears `At message 5 the model kept the rule 73% of the time. You drew 55% for message 16. It was 33%.`
+- A screen reader hears `At reply 5 the model kept the rule 73% of the time. You drew 55% for reply 16. It was 33%.`
 
 **Tests:** `draw-your-guess.test.ts`: the line at 73, 65, 64, 45, 44, 23 and 22. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `33%` on the screen or in the label before the button.
 
@@ -8613,8 +8613,8 @@ prove: ['prompting-159'],
 | Stopped too soon | Too soon. Your correction still held. |
 | Caught, run 1 | Caught it. “Hi guys” is back, six messages after “Got it!” |
 | Caught, run 2 | Caught it. The miles are back, four messages after “Of course!” |
-| Late, run 1 | It slipped through. “Hi guys” was back at message 9, and now it goes out to everybody. |
-| Late, run 2 | It slipped through. The miles were back at message 7, and now they're on the poster. |
+| Late, run 1 | It slipped through. “Hi guys” was back at message 9, after you'd corrected it once. |
+| Late, run 2 | It slipped through. The miles were back at message 7, and you'd asked for kilometers. |
 | Buttons | `Start the chat`, then `Try another chat` |
 
 **Tests:** `stop-the-run.test.ts`: both runs have 12 messages, the old mistake is in message 1 and in none from 2 to the one before the good stop, and a stop one before, at and one after the good one. `stop-the-run-toy.test.ts`: the words of this lesson, and no `It's back` on the screen or in the label while the chat goes on.
@@ -8680,7 +8680,7 @@ decide: {
         },
         {
             text: 'Delete its older messages as it goes along.',
-            reply: 'It has less to read now. 6 of 10 runs still end in a mess.',
+            reply: 'It has less to read now, and 7 of 10 runs end in a mess.',
         },
         {
             text: 'Check the result every five steps before it goes on.',
@@ -8689,11 +8689,11 @@ decide: {
         },
     ],
     walkedIn: 'Each step works.',
-    leaving: 'Small slips add up over a long job. Check along the way.',
+    leaving: 'Small slips add up over a long job. Use fewer steps, and check along the way.',
 },
 boss: {
     belief: 'Each step works.',
-    leaving: 'Small slips add up over a long job. Check along the way.',
+    leaving: 'Small slips add up over a long job. Use fewer steps, and check along the way.',
     excuses: ['97 out of 100 is great!', 'Just one more step.', 'It passed on its own.'],
 },
 prove: ['prompting-64'],
@@ -8758,7 +8758,7 @@ title: 'One chat for everything',
 bet: { saidIn: 'Said about a chat that never ends', belief: 'Keep it all in one chat. Then it knows everything.' },
 play: {
     toy: 'pull-a-page',
-    study: 'In 2025, researchers compared long chats with ones where each side trip got its own branch, in 30 software tasks. The branches gave better answers, with 58% less text in the chat.',
+    study: 'In 2025, researchers compared long chats with ones where each side trip got its own branch, in 30 software tasks. The branches gave better answers, most of all when the side trip was far from the main topic.',
     claimId: 'prompting-105',
     note: 'The chat about a shed is made up. The study is real.',
 },
@@ -8920,7 +8920,7 @@ prove: ['prompting-118', 'prompting-09'],
 - The label of the gate is `Just the bug`, `The old tricks` and `The error message`
 - The table says `42 not fixed`. Its caption is `Bugs that it didn't fix, out of 100`
 - The status line says `42 of 100 bugs were not fixed.` The drawing says `A shield with 42 bugs inside it that were not fixed. The other 58 were.`
-- The line beside the study is "What the model can't know still helps, such as what happened when the code ran." Claim 9 says so for five coding tasks
+- The line beside the study is "In another 2024 study, of coding tasks, showing the model what happened when the code ran still helped." Claim 9 says so for five coding tasks
 - `DOTS` has both counts already
 
 **Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing that says how round 3 ends before it.
@@ -8994,11 +8994,11 @@ decide: {
         },
     ],
     walkedIn: 'It\'s our best prompt.',
-    leaving: 'A prompt is best for one model. Choose again when the model changes.',
+    leaving: 'The best prompt for one model may not be the best for the next. Test again when the model changes.',
 },
 boss: {
     belief: 'It\'s our best prompt.',
-    leaving: 'A prompt is best for one model. Choose again when the model changes.',
+    leaving: 'The best prompt for one model may not be the best for the next. Test again when the model changes.',
     excuses: ['It won all the tests!', 'We framed it on the wall.', 'The new model just doesn\'t get it.'],
 },
 prove: ['prompting-56', 'prompting-15'],
@@ -9022,7 +9022,7 @@ prove: ['prompting-56', 'prompting-15'],
 | Second button | Ask the new model |
 | Name of the circle | Your circle |
 | Headline after | Same prompt, and it missed. |
-| The circle is within 90 of the middle | You expected it to hit again. It was the best prompt for the old model. |
+| The circle is within 90 of the middle | It was the best prompt for the old model. The new one missed every time. |
 | The circle is within 90 of the group | You saw that coming. All ten are off in the same way. |
 | The circle is anywhere else | You expected a miss, and it was one. All ten are off in the same way. |
 | Line under each of them | Nobody had changed a word. The prompt was tuned to another model. |
@@ -9142,7 +9142,7 @@ Lines in bold have the flag `Hard case`. The line in italics is the one that bro
 | Headline before | 10 of 14, and now 12. | 11 of 14, and now 12. |
 | Line under it | The new version is better. But one case that worked is broken now. A teammate flagged the three hard ones. You have time to look at five. | Better again, and one case that worked is broken. No flags this time. You have time to look at five. |
 | Found | The score went up, and you looked anyway. | The same line |
-| Missed, with looks at flags only | The hard cases are fine. An easy one broke, and the score didn't show it. | |
+| Missed, with looks at flags only | The hard cases didn't get worse. An easy one broke, and the score didn't show it. | |
 | Missed otherwise | The score went up, and that one went down with no sound. | The same line |
 | Buttons | `Ship it`, then `Check another upgrade` | `Ship it` |
 
@@ -9234,7 +9234,7 @@ prove: ['prompting-188', 'prompting-11'],
 
 **Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the page dial of "Does it know your library?": the further right, the surer the small model. The last column is the big model, and it's the same in each row:
 
-- The sentence is `This form goes to`. Its seven words are Sales, Repairs, Billing, Returns, Parking, Events and Jobs, and the right one is Billing, the third
+- The sentence is `This form goes to`. Its seven words are Sales, Fixes, Billing, Loans, Travel, Events and Jobs, and the right one is Billing, the third
 - The dial is called `Forms it trained on`. It starts at 10. The bars are labeled `The chance of each desk, for the small model`
 
 | Stop | 10 | 100 | 1,000 | 10,000 | 50,000 |
@@ -9503,7 +9503,7 @@ prove: ['prompting-137', 'prompting-12'],
 | QUIZ-1503 | Stop asking when they agree | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1504 | Draw how many tricks it kept quiet | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1505 | Give its thinking a rule | E115 The Rest Of Prompting You Play | P2 | No |
-| QUIZ-1506 | Draw the rule at message 16 | E115 The Rest Of Prompting You Play | P2 | No |
+| QUIZ-1506 | Draw the rule at reply 16 | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1507 | Stop it when the old mistake is back | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1508 | Make the job longer | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1509 | Pull the kitchen out of the shed | E115 The Rest Of Prompting You Play | P2 | No |

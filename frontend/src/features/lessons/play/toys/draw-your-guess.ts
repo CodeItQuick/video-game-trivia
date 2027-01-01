@@ -116,6 +116,72 @@ export function gapLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1486. What the best and the worst wordings of the same requests scored, in percent. Claim prompting-108.
+*/
+export const WORDINGS = { best: 55, worst: 9 };
+
+export function wordingsLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 45) {return `${drew} They meant the same, and they didn't do the same.`;}
+  if (guess >= 25) {return `${drew} You expected a gap, and it was wider than that.`;}
+  if (guess >= 5) {return `${drew} That's close. The wording alone did that.`;}
+  return `${drew} It was bad, but not that bad.`;
+}
+
+/**
+QUIZ-1494. In how many comparisons the test cases in the prompt helped. It was each of them. Claim prompting-30.
+*/
+export const COMPARISONS = 16;
+
+export function testCasesLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= COMPARISONS) {return `${drew} All of them, and you knew it.`;}
+  if (guess >= 11) {return `${drew} That's close, and it was even more.`;}
+  if (guess >= 5) {return `${drew} You thought that it helps now and then. It helped each time.`;}
+  return `${drew} It helped every time, even if only by a little.`;
+}
+
+/**
+QUIZ-1496. The facts about a person explained less than this much of the differences, in percent. Claim prompting-91.
+*/
+export const EXPLAINED_BELOW = 10;
+
+export function factsLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 50) {return `${drew} The facts look like a whole person, and they hardly tell you what somebody thinks.`;}
+  if (guess >= 20) {return `${drew} You had your doubts, and it was less than that.`;}
+  if (guess >= EXPLAINED_BELOW) {return `${drew} That's close, and it was even less.`;}
+  return `${drew} That's in the range.`;
+}
+
+/**
+QUIZ-1504. How often the reasoning of a model didn't mention its trick, in percent. Claim prompting-179.
+*/
+export const NOT_MENTIONED = 88;
+
+export function notMentionedLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 96) {return `${drew} It wasn't quite that many.`;}
+  if (guess >= 78) {return `${drew} That's close. It kept quiet most of the time.`;}
+  if (guess >= 40) {return `${drew} You had your doubts, and it was more than that.`;}
+  return `${drew} It kept quiet far more often than it told.`;
+}
+
+/**
+QUIZ-1506. How often one model kept to a rule about what never to do, early and late in a chat, in
+percent. Claim prompting-161.
+*/
+export const RULE_KEPT = { reply5: 73, reply16: 33 };
+
+export function ruleLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 65) {return `${drew} The rule hadn't changed, and the replies had.`;}
+  if (guess >= 45) {return `${drew} You saw it fall, and it fell further still.`;}
+  if (guess >= 23) {return `${drew} That's close. It lost more than half.`;}
+  return `${drew} It fell, but not that far.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -272,7 +338,7 @@ export const DRAWINGS: Record<string, Drawing> = {
     pictureFor: guess => `Your bar for files with a mistake: ${guess}%.`,
     resultFor: guess => `You drew ${guess}%. Of 100 files, ${FILES_WITH_A_MISTAKE} had at least one mistake with a library.`,
   },
-  // The only chart that counts points and not percent.
+  // This chart counts points and not percent.
   'how-sure-a-model-says-it-is': {
     fromGround: true,
     // It starts high, because the belief says that the number tells right from wrong.
@@ -294,5 +360,101 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: gapLineFor,
     pictureFor: guess => `Your bar for how much surer they were when right: ${pointsText(guess)}.`,
     resultFor: guess => `You drew ${pointsText(guess)}. Depending on the model, the gap was ${SURER_WHEN_RIGHT.smallest} to ${SURER_WHEN_RIGHT.largest} points.`,
+  },
+  'same-request-different-words': {
+    fromGround: true,
+    // It starts as high as the best wordings, because the belief says that the wording doesn't matter.
+    slider: { start: WORDINGS.best, min: 0, max: 100, step: 1 },
+    order: 'Draw the worst one.',
+    question: `One model got the same requests in several wordings. The best wordings scored ${WORDINGS.best}%. How did the worst ones do?`,
+    button: 'Show me the worst',
+    verdict: `${WORDINGS.worst}%.`,
+    takeaway: 'Nobody could tell in advance which wording would be the bad one.',
+    wayOn: 'So how do you choose?',
+    given: [{ kind: 'given', percent: WORDINGS.best, label: `${WORDINGS.best}%`, caption: 'Best wording' }],
+    revealed: [{ kind: 'answer', percent: WORDINGS.worst, label: `${WORDINGS.worst}%`, caption: 'Worst wording' }],
+    guessCaption: 'Worst wording',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: wordingsLineFor,
+    pictureFor: guess => `Best wording: ${WORDINGS.best}%. Your bar for the worst wording: ${guess}%.`,
+    resultFor: guess => `The best wordings scored ${WORDINGS.best}%. You drew ${guess}% for the worst ones. They scored ${WORDINGS.worst}%.`,
+  },
+  // This chart counts comparisons and not percent.
+  'prompts-for-code': {
+    fromGround: true,
+    // It starts low, because the belief says that an example adds little.
+    slider: { start: 4, min: 0, max: COMPARISONS, step: 1 },
+    order: 'Draw it.',
+    question: `Eight models wrote code with and without test cases in the prompt. In how many of ${COMPARISONS} comparisons did the test cases help?`,
+    button: 'Show me the count',
+    verdict: `${COMPARISONS} of ${COMPARISONS}.`,
+    takeaway: 'The gain was small, about 6% on average. But it was there each time.',
+    wayOn: 'So what do you add?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: COMPARISONS, label: `${COMPARISONS} of ${COMPARISONS}`, caption: 'Helped' }],
+    guessCaption: 'Helped',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: testCasesLineFor,
+    pictureFor: guess => `Your bar for the comparisons where test cases helped: ${guess}.`,
+    resultFor: guess => `You drew ${guess}. The test cases helped in ${COMPARISONS} of ${COMPARISONS} comparisons.`,
+  },
+  'persona-wording-and-simulated-people': {
+    fromGround: true,
+    // It starts high, because the belief says that the facts make the customer.
+    slider: { start: 70, min: 0, max: 100, step: 2 },
+    order: 'Draw it.',
+    question: 'People judged the same texts and often disagreed. How much of that could you explain with a few facts about each person?',
+    button: 'Show me how much',
+    verdict: `Less than ${EXPLAINED_BELOW}%.`,
+    takeaway: 'Two people can share an age and a job, and still disagree.',
+    wayOn: 'So whom do you ask?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: EXPLAINED_BELOW, label: `Less than ${EXPLAINED_BELOW}%`, caption: 'Explained' }],
+    guessCaption: 'Explained',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: factsLineFor,
+    pictureFor: guess => `Your bar for how much the facts explain: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. A few facts about each person explained less than ${EXPLAINED_BELOW}% of the differences.`,
+  },
+  'can-training-make-reasoning-faithful': {
+    fromGround: true,
+    // It starts low, because the belief says that the reasoning shows a trick.
+    slider: { start: 10, min: 0, max: 100, step: 2 },
+    order: 'Draw it.',
+    question: 'Models in training used tricks to earn points. How often did their reasoning not mention the trick?',
+    button: 'Show me how often',
+    verdict: `${NOT_MENTIONED}%.`,
+    takeaway: "No word about a trick doesn't mean that there was none.",
+    wayOn: 'So where do you look?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: NOT_MENTIONED, label: `${NOT_MENTIONED}%`, caption: 'Not mentioned' }],
+    guessCaption: 'Not mentioned',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: notMentionedLineFor,
+    pictureFor: guess => `Your bar for how often the trick was not mentioned: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. In ${NOT_MENTIONED}% of cases, the reasoning didn't mention the trick.`,
+  },
+  'instructions-fade-over-turns': {
+    fromGround: true,
+    // It starts as high as reply 5, because the belief says that nothing changes.
+    slider: { start: RULE_KEPT.reply5, min: 0, max: 100, step: 1 },
+    order: 'Draw reply 16.',
+    question: `A model was told never to do something. At reply 5 it kept to that ${RULE_KEPT.reply5}% of the time. How about reply 16?`,
+    button: 'Show me reply 16',
+    verdict: `${RULE_KEPT.reply16}%.`,
+    takeaway: 'The rule was still in the prompt. It had only worn off.',
+    wayOn: 'So how do you keep it?',
+    given: [{ kind: 'given', percent: RULE_KEPT.reply5, label: `${RULE_KEPT.reply5}%`, caption: 'Reply 5' }],
+    revealed: [{ kind: 'answer', percent: RULE_KEPT.reply16, label: `${RULE_KEPT.reply16}%`, caption: 'Reply 16' }],
+    guessCaption: 'Reply 16',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: ruleLineFor,
+    pictureFor: guess => `Reply 5: ${RULE_KEPT.reply5}%. Your bar for reply 16: ${guess}%.`,
+    resultFor: guess => `At reply 5 the model kept the rule ${RULE_KEPT.reply5}% of the time. You drew ${guess}% for reply 16. It was ${RULE_KEPT.reply16}%.`,
   },
 };

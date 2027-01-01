@@ -7,6 +7,8 @@ const CHAT = PULL_A_PAGE['what-makes-a-model-give-way']!;
 const CLAIM = PULL_A_PAGE['is-the-stated-reason-the-real-reason']!;
 const POINTS = PULL_A_PAGE['probabilities-or-words']!;
 const TRIP = PULL_A_PAGE['where-reasoning-models-break']!;
+const HOTEL = PULL_A_PAGE['when-a-persona-hurts']!;
+const SHED = PULL_A_PAGE['retrieval-handoffs-and-branches']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -127,5 +129,47 @@ describe('answerWith, for the school trip', () => {
     const answer = answerWith(TRIP, out);
 
     expect(answer).toEqual({ text: "You didn't say who's coming.", right: false });
+  });
+});
+
+// QUIZ-1495.
+describe('answerWith, for the hotel bot', () => {
+  it.each(['The job', 'The language', 'The rule', 'The length', 'The desk', 'The goodbye'])('still counts the days with %s out', line => {
+    const answer = answerWith(HOTEL, [line]);
+
+    expect(answer).toEqual({ text: 'Five nights. See you soon!', right: false });
+  });
+
+  it('counts four nights once the hobby is out', () => {
+    const answer = answerWith(HOTEL, ['The hobby']);
+
+    expect(answer).toEqual({ text: 'Four nights. See you soon!', right: true });
+  });
+
+  it('cannot choose with the rule and the hobby out', () => {
+    const answer = answerWith(HOTEL, ['The rule', 'The hobby']);
+
+    expect(answer).toEqual({ text: 'Four nights, or five days. See you soon!', right: false });
+  });
+});
+
+// QUIZ-1509.
+describe('answerWith, for the chat about the shed', () => {
+  it.each(['The size', 'The wood', 'The color', 'The roof', 'The budget', 'The date'])('still wants blue with %s out', part => {
+    const answer = answerWith(SHED, [part]);
+
+    expect(answer).toEqual({ text: 'Blue, as you chose.', right: false });
+  });
+
+  it('wants green once the kitchen is out', () => {
+    const answer = answerWith(SHED, ['The kitchen']);
+
+    expect(answer).toEqual({ text: 'Green, like the fence.', right: true });
+  });
+
+  it('knows no color with the color and the kitchen out', () => {
+    const answer = answerWith(SHED, ['The color', 'The kitchen']);
+
+    expect(answer).toEqual({ text: "You haven't said yet.", right: false });
   });
 });

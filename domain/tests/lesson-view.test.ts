@@ -275,6 +275,6 @@ describe('nextLessonOf', () => {
         const lastOfFormat = allLessons.find(lesson => lesson.id === 'wording-and-structure-that-help')!;
 
         const next = nextLessonOf(allLessons, lastOfFormat);
-        expect(next).toEqual({ id: 'choosing-few-shot-examples', title: 'Choosing few-shot examples' });
+        expect(next).toEqual({ id: 'choosing-few-shot-examples', title: 'The same six examples' });
     });
 });

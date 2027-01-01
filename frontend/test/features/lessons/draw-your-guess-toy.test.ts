@@ -36,6 +36,12 @@ const CELEBRITY_LESSON = { ...LESSON, id: 'a-is-b-but-not-b-is-a' } as unknown a
 const FILES_LESSON = { ...LESSON, id: 'apis-your-project-does-not-have' } as unknown as PlayedLessonView;
 const GAP_LESSON = { ...LESSON, id: 'how-sure-a-model-says-it-is' } as unknown as PlayedLessonView;
 
+const WORDINGS_LESSON = { ...LESSON, id: 'same-request-different-words' } as unknown as PlayedLessonView;
+const TEST_CASES_LESSON = { ...LESSON, id: 'prompts-for-code' } as unknown as PlayedLessonView;
+const FACTS_LESSON = { ...LESSON, id: 'persona-wording-and-simulated-people' } as unknown as PlayedLessonView;
+const NOT_MENTIONED_LESSON = { ...LESSON, id: 'can-training-make-reasoning-faithful' } as unknown as PlayedLessonView;
+const RULE_LESSON = { ...LESSON, id: 'instructions-fade-over-turns' } as unknown as PlayedLessonView;
+
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -449,6 +455,11 @@ describe('the top of the chart', () => {
     ['the celebrities', CELEBRITY_LESSON, '100'],
     ['the files', FILES_LESSON, '100'],
     ['the gap', GAP_LESSON, '50'],
+    ['the wordings', WORDINGS_LESSON, '100'],
+    ['the test cases', TEST_CASES_LESSON, '16'],
+    ['the facts about a person', FACTS_LESSON, '100'],
+    ['the tricks that a model kept quiet', NOT_MENTIONED_LESSON, '100'],
+    ['reply 16', RULE_LESSON, '100'],
   ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
     const toy = mountToy(lesson);
 
@@ -458,12 +469,13 @@ describe('the top of the chart', () => {
   });
 });
 
-// QUIZ-1461, QUIZ-1464 and QUIZ-1467.
+// QUIZ-1461, QUIZ-1464, QUIZ-1467, QUIZ-1486, QUIZ-1494, QUIZ-1496, QUIZ-1504 and QUIZ-1506.
 describe.each([
   {
     name: 'the celebrities',
     lesson: CELEBRITY_LESSON,
     order: 'Turn it around.',
+    question: "GPT-4 could name a celebrity's parent 79% of the time. Now it gets the parent. How often did it name the celebrity?",
     start: '79',
     before: ['79%Asked for the parent', '79%Asked for the celebrity'],
     picture: 'Asked for the parent: 79%. Your bar for the celebrity: 79%.',
@@ -479,6 +491,7 @@ describe.each([
     name: 'the files',
     lesson: FILES_LESSON,
     order: 'Draw it.',
+    question: 'An AI wrote 100 files that use libraries. How many of them had at least one mistake with a library?',
     start: '4',
     before: ['4%Files with a mistake'],
     picture: 'Your bar for files with a mistake: 4%.',
@@ -494,6 +507,7 @@ describe.each([
     name: 'the gap',
     lesson: GAP_LESSON,
     order: 'Draw the gap.',
+    question: 'Twelve models said how sure they were of each answer. How many points surer were they when they were right?',
     start: '40',
     before: ['40 pointsSurer when right'],
     picture: 'Your bar for how much surer they were when right: 40 points.',
@@ -505,12 +519,93 @@ describe.each([
     result: 'You drew 40 points. Depending on the model, the gap was 0.6 to 5.4 points.',
     wayOn: 'So what do you check?',
   },
-])('DrawYourGuessToy with $name', ({ lesson, order, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
+  {
+    name: 'the wordings',
+    lesson: WORDINGS_LESSON,
+    order: 'Draw the worst one.',
+    question: 'One model got the same requests in several wordings. The best wordings scored 55%. How did the worst ones do?',
+    start: '55',
+    before: ['55%Best wording', '55%Worst wording'],
+    picture: 'Best wording: 55%. Your bar for the worst wording: 55%.',
+    button: 'Show me the worst',
+    secrets: ['9%'],
+    verdict: '9%.',
+    after: ['55%Best wording', '9%Worst wording', 'You drew 55%'],
+    lines: ["You drew 55%. They meant the same, and they didn't do the same.", 'Nobody could tell in advance which wording would be the bad one.'],
+    result: 'The best wordings scored 55%. You drew 55% for the worst ones. They scored 9%.',
+    wayOn: 'So how do you choose?',
+  },
+  {
+    name: 'the test cases',
+    lesson: TEST_CASES_LESSON,
+    order: 'Draw it.',
+    question: 'Eight models wrote code with and without test cases in the prompt. In how many of 16 comparisons did the test cases help?',
+    start: '4',
+    before: ['4Helped'],
+    picture: 'Your bar for the comparisons where test cases helped: 4.',
+    button: 'Show me the count',
+    secrets: ['16 of 16'],
+    verdict: '16 of 16.',
+    after: ['16 of 16Helped', 'You drew 4'],
+    lines: ['You drew 4. It helped every time, even if only by a little.', 'The gain was small, about 6% on average. But it was there each time.'],
+    result: 'You drew 4. The test cases helped in 16 of 16 comparisons.',
+    wayOn: 'So what do you add?',
+  },
+  {
+    name: 'the facts about a person',
+    lesson: FACTS_LESSON,
+    order: 'Draw it.',
+    question: 'People judged the same texts and often disagreed. How much of that could you explain with a few facts about each person?',
+    start: '70',
+    before: ['70%Explained'],
+    picture: 'Your bar for how much the facts explain: 70%.',
+    button: 'Show me how much',
+    secrets: ['10%'],
+    verdict: 'Less than 10%.',
+    after: ['Less than 10%Explained', 'You drew 70%'],
+    lines: ['You drew 70%. The facts look like a whole person, and they hardly tell you what somebody thinks.', 'Two people can share an age and a job, and still disagree.'],
+    result: 'You drew 70%. A few facts about each person explained less than 10% of the differences.',
+    wayOn: 'So whom do you ask?',
+  },
+  {
+    name: 'the tricks that a model kept quiet',
+    lesson: NOT_MENTIONED_LESSON,
+    order: 'Draw it.',
+    question: 'Models in training used tricks to earn points. How often did their reasoning not mention the trick?',
+    start: '10',
+    before: ['10%Not mentioned'],
+    picture: 'Your bar for how often the trick was not mentioned: 10%.',
+    button: 'Show me how often',
+    secrets: ['88'],
+    verdict: '88%.',
+    after: ['88%Not mentioned', 'You drew 10%'],
+    lines: ['You drew 10%. It kept quiet far more often than it told.', "No word about a trick doesn't mean that there was none."],
+    result: "You drew 10%. In 88% of cases, the reasoning didn't mention the trick.",
+    wayOn: 'So where do you look?',
+  },
+  {
+    name: 'reply 16',
+    lesson: RULE_LESSON,
+    order: 'Draw reply 16.',
+    question: 'A model was told never to do something. At reply 5 it kept to that 73% of the time. How about reply 16?',
+    start: '73',
+    before: ['73%Reply 5', '73%Reply 16'],
+    picture: 'Reply 5: 73%. Your bar for reply 16: 73%.',
+    button: 'Show me reply 16',
+    secrets: ['33%'],
+    verdict: '33%.',
+    after: ['73%Reply 5', '33%Reply 16', 'You drew 73%'],
+    lines: ["You drew 73%. The rule hadn't changed, and the replies had.", 'The rule was still in the prompt. It had only worn off.'],
+    result: 'At reply 5 the model kept the rule 73% of the time. You drew 73% for reply 16. It was 33%.',
+    wayOn: 'So how do you keep it?',
+  },
+])('DrawYourGuessToy with $name', ({ lesson, order, question, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
   it('starts where the belief puts the bar', () => {
     const toy = mountToy(lesson);
 
     const slider = toy.get<HTMLInputElement>('input[type="range"]');
     expect(textAt(toy, 'h1')).toBe(order);
+    expect(textAt(toy, '#draw-question')).toBe(question);
     expect(slider.element.value).toBe(start);
     expect(textsAt(toy, '.draw__column')).toEqual(before);
     expect(drawingLabel(toy)).toBe(picture);
