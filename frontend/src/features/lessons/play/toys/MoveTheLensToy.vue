@@ -111,7 +111,7 @@ const openSecondFile = async () => {
       <p class="lens__belief">“{{ lesson.bet.belief }}”</p>
       <h1 ref="headlineElement" tabindex="-1" class="lens__headline" :class="{ 'stamp-in': isOver }">{{ headline }}</h1>
       <!-- On a phone the line itself can be far above the screen. The status line says the same in words. -->
-      <div v-if="missedLine" class="lens__missed lg:hidden" aria-hidden="true">
+      <div v-if="missedLine" class="lens__missed" aria-hidden="true">
         <span class="lens__bar">{{ missedLine }}</span>
         <p class="lens__found lens__found--bug">{{ inTheGlass }}</p>
       </div>
@@ -316,6 +316,11 @@ const openSecondFile = async () => {
 }
 
 @media (min-width: 1024px) {
+  /* Not `lg:hidden`: that counts in rem, and with a large font it starts later than this layout. */
+  .lens__missed {
+    display: none;
+  }
+
   .lens {
     --row: clamp(3rem, calc((100dvh - 13rem) / 14), 3.5rem);
 

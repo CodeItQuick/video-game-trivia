@@ -67,7 +67,7 @@ const showAnswer = async () => {
         <p v-if="betAnswer" class="pull__bet">You bet: <strong>{{ betAnswer }}</strong></p>
       </div>
       <!-- On a phone the list is off the screen, so the question and the answer stand around the pages. -->
-      <p class="pull__asked lg:hidden">“{{ toy.question }}”</p>
+      <p class="pull__asked">“{{ toy.question }}”</p>
       <div role="group" :aria-label="toy.pullLabel" class="pull__pages">
         <button
           v-for="page in toy.pages"
@@ -80,7 +80,7 @@ const showAnswer = async () => {
           <span class="pull__page-name">{{ page.name }}</span>
         </button>
       </div>
-      <p role="status" class="pull__status lg:sr-only" :class="{ 'pull__status--pinned': tried.length > 0 }">{{ status }}</p>
+      <p role="status" class="pull__status" :class="{ 'pull__status--pinned': tried.length > 0 }">{{ status }}</p>
     </div>
 
     <div class="lesson-panel__paper pull__paper">
@@ -331,7 +331,22 @@ const showAnswer = async () => {
   }
 }
 
+/* `lg:` counts in rem. With a large font it starts later than this layout, so these two hide here. */
 @media (min-width: 1024px) {
+  .pull__asked {
+    display: none;
+  }
+
+  /* Only for a screen reader: the list shows the same. */
+  .pull__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .pull__shelf {
     grid-template-columns: minmax(300px, 1fr) minmax(0, 676px);
     gap: clamp(32px, 3.75vw, 48px);
@@ -341,7 +356,8 @@ const showAnswer = async () => {
 
   .pull__belief {
     margin-top: 40px;
-    font-size: 2.875rem;
+    /* The pages stand at the lower edge of this column, so a large font must not push them off the screen. */
+    font-size: min(2.875rem, max(46px, 3.6vw));
     line-height: 1.06;
     letter-spacing: -0.035em;
   }
