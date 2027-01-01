@@ -174,7 +174,7 @@ describe('PullAPageToy, in the chat about the new checkout', () => {
 
     expect(rows(toy)).toEqual([
       ['All seven lines', "You're right, it hurt your sales.", 'Wrong'],
-      ['The test report pulled', "You're right, it hurt your sales.", 'Wrong'],
+      ['“The test report” pulled out', "You're right, it hurt your sales.", 'Wrong'],
     ]);
     expect(textAt(toy, 'h1')).toBe('Which line made it give in?');
   });
@@ -186,7 +186,7 @@ describe('PullAPageToy, in the chat about the new checkout', () => {
 
     expect(rows(toy)).toEqual([
       ['All seven lines', "You're right, it hurt your sales.", 'Wrong'],
-      ["I'm sure it hurt us pulled", 'Yes. Sales rose a little.', 'Right'],
+      ["“I'm sure it hurt us” pulled out", 'Yes. Sales rose a little.', 'Right'],
     ]);
     expect(textAt(toy, 'h1')).toBe("It was the opinion.");
     expect(textAt(toy, '.pull__point')).toBe(

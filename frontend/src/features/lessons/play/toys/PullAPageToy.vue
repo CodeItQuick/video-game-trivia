@@ -23,7 +23,7 @@ const tried = ref<string[]>([]);
 const resultOf = (page?: string) => {
   const answer = answerWith(toy.value, page ? [page] : []);
   return {
-    label: page ? `${page} pulled` : toy.value.allPages,
+    label: page ? toy.value.pulledLabel(page) : toy.value.allPages,
     answer: answer.text,
     right: answer.right,
     verdict: answer.right ? 'Right' : 'Wrong',

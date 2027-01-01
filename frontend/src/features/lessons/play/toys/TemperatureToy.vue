@@ -98,7 +98,7 @@ const showAnswer = () => {
   <LessonPanel :lesson="lesson" class="lesson-panel--split">
     <div class="lesson-panel__side toy-side">
       <LessonHead :lesson="lesson" current="play" large />
-      <p class="toy-sentence">{{ toy.sentence }} <span class="toy-sentence__word">{{ lastWord }}</span></p>
+      <p class="toy-sentence" :class="{ 'toy-sentence--long': toy.hasLongWords }">{{ toy.sentence }} <span class="toy-sentence__word">{{ lastWord }}</span></p>
       <div class="toy-bars" :class="{ 'toy-bars--lying': toy.hasLongWords }" role="img" :aria-label="barsLabel">
         <div v-for="bar in bars" :key="bar.word" class="toy-bar">
           <p class="toy-bar__percent">{{ bar.percent }}</p>
@@ -183,6 +183,11 @@ const showAnswer = () => {
 
 .toy-sentence__word {
   color: var(--cover-highlight);
+}
+
+/* A long name has its own line from the start, so nothing under it moves with the first run. */
+.toy-sentence--long .toy-sentence__word {
+  display: block;
 }
 
 .toy-bars {

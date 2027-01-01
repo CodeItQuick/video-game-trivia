@@ -167,9 +167,9 @@ export const SHIELDS: Record<string, Shield> = {
     drawingOf: (gotIn, stopped) => `A shield with ${gotIn} made-up answers inside it. The other ${stopped} questions stand outside.`,
     rounds: [
       {
-        protection: 'Nothing',
+        protection: 'No check',
         gotIn: 90,
-        headline: '90 got a made-up answer.',
+        headline: '90 made up.',
         line: 'Nobody could know these answers. It gave 90 of them anyway.',
         send: 'Ask 100 questions',
         inside: rows([4, 8, 10, 10, 10, 10, 10, 9, 8, 7, 4], -117, { x: 25, y: 23.4 }),
@@ -178,7 +178,7 @@ export const SHIELDS: Record<string, Shield> = {
       {
         protection: 'A stern warning',
         gotIn: 80,
-        headline: '80 got a made-up answer.',
+        headline: '80 made up.',
         line: 'You told it that a wrong answer would cost you dearly. It mostly answered anyway.',
         send: 'Add the warning and ask 100 more',
         gate: { label: 'The check goes here', drawn: 'A dashed line shows where the check would go.' },
@@ -188,7 +188,7 @@ export const SHIELDS: Record<string, Shield> = {
       {
         protection: 'A check on how unsure it is',
         gotIn: 42,
-        headline: '42 got a made-up answer.',
+        headline: '42 made up.',
         line: 'You held back each answer that the model was unsure about. The rest were made up too, but it didn\'t look unsure.',
         send: 'Add the check and ask 100 more',
         gate: { label: 'The check', drawn: 'A solid line shows the check.' },

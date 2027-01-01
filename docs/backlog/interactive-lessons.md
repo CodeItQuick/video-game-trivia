@@ -1795,6 +1795,23 @@ stops in its first test run. `scripts/validate-objectives.mjs` imports `validate
 
 ---
 
+### QUIZ-1443 · Show a name in a fight's question without its backticks
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the interface review of E111 on 2027-01-01. The first question of the fight in `packages-that-do-not-exist`
+shows `` `fastcsvmerge` `` with its backticks, in the setup and in the heading. `FightQuestion.vue` prints the question as plain text.
+
+**Value alone:** a player reads the name of a package, and not the marks of a text format.
+
+**Work.** Draw text between backticks as `<code>`, in the question and in its setup. Look whether the quiz and the practice pages
+show the same marks, and use one way for all of them. Never use `v-html`.
+
+**Acceptance Criteria:**
+- No backtick is on the screen in that fight, at 1280 px and at 390 px
+- A question with no backticks looks as it did
+
+---
+
 ## E111 — Six More Lessons You Play
 
 Filed on 2027-01-01. The user asked what it takes to use the new pages for every lesson of
@@ -2028,9 +2045,9 @@ dot inside the shield is a made-up answer that reached a customer, and a dot out
 
 | Round | `Made it up` | Headline | Line | Button before it |
 |---|---|---|---|---|
-| Nothing | 90 | 90 got a made-up answer. | Nobody could know these answers. It gave 90 of them anyway. | Ask 100 questions |
-| A stern warning | 80 | 80 got a made-up answer. | You told it that a wrong answer would cost you dearly. It mostly answered anyway. | Add the warning and ask 100 more |
-| A check on how unsure it is | 42 | 42 got a made-up answer. | You held back each answer that the model was unsure about. The rest were made up too, but it didn't look unsure. | Add the check and ask 100 more |
+| No check | 90 | 90 made up. | Nobody could know these answers. It gave 90 of them anyway. | Ask 100 questions |
+| A stern warning | 80 | 80 made up. | You told it that a wrong answer would cost you dearly. It mostly answered anyway. | Add the warning and ask 100 more |
+| A check on how unsure it is | 42 | 42 made up. | You held back each answer that the model was unsure about. The rest were made up too, but it didn't look unsure. | Add the check and ask 100 more |
 
 - Before the first round: the headline `Ask what nobody knows.`, with "Your bot answers customers. These 100 questions have
   no answer anywhere."
@@ -2374,7 +2391,8 @@ the ground, in percent right from 0 to 100. This is the largest change to a toy 
 | Button | Show me June |
 | Headline after | 51%. |
 | Guess of 76 or more | You drew 84%. The name hadn't changed, but the answers had. |
-| Guess from 42 to 74 | You drew 60%. That's close, and you knew more than the name told you. |
+| Guess from 64 to 74 | You drew 70%. You saw it fall, and it fell further still. |
+| Guess from 42 to 62 | You drew 60%. That's close, and you knew more than the name told you. |
 | Guess of 40 or less | You drew 30%. It fell, but not that far. |
 | Line under each of them | A provider can change the model and keep its name. |
 | Button to Decide | So how would you notice? |
@@ -2382,7 +2400,7 @@ the ground, in percent right from 0 to 100. This is the largest change to a toy 
 - A player can read this as "GPT-4 got worse". Claim 29 says that the June version got better at other things. Add nothing that says it
   got worse as a whole
 
-**Tests:** `draw-your-guess.test.ts`: the line for a guess of 84, 76, 74, 42, 40 and 0. `draw-your-guess-toy.test.ts`: the bar
+**Tests:** `draw-your-guess.test.ts`: the line for a guess of 84, 76, 74, 64, 62, 42, 40 and 0. `draw-your-guess-toy.test.ts`: the bar
 starts at 84, a key moves it by 2, and the result says both months in words.
 
 **Boss shape.** The same skyline twice, but lower the second time:
@@ -2590,6 +2608,7 @@ component, and doesn't say how a second lesson uses the same toy.
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |
 | QUIZ-1434 | Name the lesson that a note links to in another subject | E110 A Boss Worth Fighting | P3 | No |
 | QUIZ-1435 | Let the mutation run start in the domain | E110 A Boss Worth Fighting | P3 | No |
+| QUIZ-1443 | Show a name in a fight's question without its backticks | E110 A Boss Worth Fighting | P3 | No |
 | QUIZ-1436 | Find the package that nobody published | E111 Six More Lessons You Play | P2 | No |
 | QUIZ-1437 | Count the answers that nobody could know | E111 Six More Lessons You Play | P2 | No |
 | QUIZ-1438 | Turn up how often the model read about your library | E111 Six More Lessons You Play | P2 | No |

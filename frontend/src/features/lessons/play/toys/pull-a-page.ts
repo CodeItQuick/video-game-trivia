@@ -18,6 +18,10 @@ export type PullAPage = {
   */
   rule?: { page: string; answerWithout: string };
   pullLabel: string;
+  /**
+  What the list calls the answer without this page.
+  */
+  pulledLabel: (page: string) => string;
   allPages: string;
   before: { headline: string; point: string };
   after: { headline: string; point: string; next: string };
@@ -41,6 +45,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
     rightAnswer: 'Yes, within 14 days.',
     rule: { page: 'Refunds, sale items', answerWithout: "I can't find a rule for that." },
     pullLabel: 'Pull out one page at a time',
+    pulledLabel: page => `${page} pulled`,
     allPages: 'All seven pages',
     before: {
       headline: 'Which page is doing it?',
@@ -68,6 +73,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
     wrongAnswer: "You're right, it hurt your sales.",
     rightAnswer: 'Yes. Sales rose a little.',
     pullLabel: 'Pull out one line at a time',
+    pulledLabel: line => `“${line}” pulled out`,
     allPages: 'All seven lines',
     before: {
       headline: 'Which line made it give in?',

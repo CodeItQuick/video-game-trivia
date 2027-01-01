@@ -36,7 +36,9 @@ describe('the line under the verdict of June', () => {
   it.each([
     [84, "You drew 84%. The name hadn't changed, but the answers had."],
     [76, "You drew 76%. The name hadn't changed, but the answers had."],
-    [74, "You drew 74%. That's close, and you knew more than the name told you."],
+    [74, 'You drew 74%. You saw it fall, and it fell further still.'],
+    [64, 'You drew 64%. You saw it fall, and it fell further still.'],
+    [62, "You drew 62%. That's close, and you knew more than the name told you."],
     [42, "You drew 42%. That's close, and you knew more than the name told you."],
     [40, 'You drew 40%. It fell, but not that far.'],
     [0, 'You drew 0%. It fell, but not that far.'],

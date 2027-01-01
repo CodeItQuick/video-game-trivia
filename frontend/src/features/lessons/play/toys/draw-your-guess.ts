@@ -40,6 +40,7 @@ How the guess stands against June. The line never says that the model got worse 
 export function primesLineFor(guess: number): string {
   const drew = `You drew ${guess}%.`;
   if (guess >= 76) {return `${drew} The name hadn't changed, but the answers had.`;}
+  if (guess >= 64) {return `${drew} You saw it fall, and it fell further still.`;}
   if (guess >= 42) {return `${drew} That's close, and you knew more than the name told you.`;}
   return `${drew} It fell, but not that far.`;
 }

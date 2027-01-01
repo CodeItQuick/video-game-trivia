@@ -235,9 +235,9 @@ describe('ShieldToy with the questions that nobody can answer', () => {
     const caption = textAt(toy, 'caption');
     expect(caption).toBe('Made-up answers that reached a customer, out of 100');
     expect(state).toEqual({
-      headline: '90 got a made-up answer.',
+      headline: '90 made up.',
       line: 'Nobody could know these answers. It gave 90 of them anyway.',
-      status: 'Nothing: 90 of 100 questions got a made-up answer.',
+      status: 'No check: 90 of 100 questions got a made-up answer.',
       drawing: 'A shield with 90 made-up answers inside it. The other 10 questions stand outside.',
       gate: [],
       results: ['90 made up', 'Not tried', 'Not tried'],
@@ -253,7 +253,7 @@ describe('ShieldToy with the questions that nobody can answer', () => {
 
     const state = stateOf(toy);
     expect(state).toEqual({
-      headline: '80 got a made-up answer.',
+      headline: '80 made up.',
       line: 'You told it that a wrong answer would cost you dearly. It mostly answered anyway.',
       status: 'A stern warning: 80 of 100 questions got a made-up answer.',
       drawing: 'A shield with 80 made-up answers inside it. The other 20 questions stand outside. A dashed line shows where the check would go.',
@@ -271,7 +271,7 @@ describe('ShieldToy with the questions that nobody can answer', () => {
 
     const state = stateOf(toy);
     expect(state).toEqual({
-      headline: '42 got a made-up answer.',
+      headline: '42 made up.',
       line: 'You held back each answer that the model was unsure about. The rest were made up too, but it didn\'t look unsure.',
       status: 'A check on how unsure it is: 42 of 100 questions got a made-up answer.',
       drawing: 'A shield with 42 made-up answers inside it. The other 58 questions stand outside. A solid line shows the check.',
