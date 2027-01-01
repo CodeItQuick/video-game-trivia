@@ -64,6 +64,28 @@ for (const height of [664, 700, 844]) {
             await expect.poll(() => gapBelowHeader(page, '19% slower.')).toBeGreaterThan(0);
         });
 
+        // QUIZ-1479.
+        test('both gaps and their captions are in sight with the verdict', async ({ page }) => {
+            await openToy(page, 'how-sure-a-model-says-it-is');
+            await page.getByRole('button', { name: 'Show me the gap' }).click();
+
+            await expect.poll(() => gapBelowHeader(page, '0.6 to 5.4 points.')).toBeGreaterThan(0);
+            await expect(page.locator('.draw__value').getByText('0.6 points', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.locator('.draw__value').getByText('5.4 points', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Smallest gap', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Largest gap', { exact: true })).toBeInViewport({ ratio: 1 });
+        });
+
+        test('the bar for tricks and its caption are in sight with the verdict', async ({ page }) => {
+            await openToy(page, 'what-makes-someone-good-at-prompting');
+            await page.getByRole('button', { name: 'Show me the tricks' }).click();
+
+            await expect.poll(() => gapBelowHeader(page, '1%.')).toBeGreaterThan(0);
+            await expect(page.locator('.draw__value').getByText('1%', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Tricks', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Clear requirements', { exact: true })).toBeInViewport({ ratio: 1 });
+        });
+
         test('the headline of a round at the shield is in sight after the press', async ({ page }) => {
             await openToy(page, 'orders-hidden-in-an-email');
             await page.getByRole('button', { name: 'Send 100 emails' }).click();

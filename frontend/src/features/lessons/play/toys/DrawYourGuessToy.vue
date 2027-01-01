@@ -43,10 +43,15 @@ const result = computed(() => drawing.resultFor(guess.value));
 
 // The button that was pressed goes away, so the focus moves to the headline that answers it.
 const headline = useTemplateRef<HTMLElement>('headline');
+const chart = useTemplateRef<HTMLElement>('chart');
 const reveal = async () => {
   done.value = true;
   await nextTick();
-  headline.value?.focus();
+  // The focus alone would put the headline in the middle of the screen, and the answers below it.
+  headline.value?.focus({ preventScroll: true });
+  const captions = drawing.fromGround ? chart.value!.querySelectorAll('.draw__caption') : [];
+  // The headline comes last, so it's the one in view when they don't all fit. jsdom has no scrollIntoView.
+  [...captions, headline.value].forEach(element => element?.scrollIntoView?.({ block: 'nearest' }));
 };
 </script>
 
@@ -65,7 +70,7 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart }" :style="{ '--above': drawing.slider.max }">
+      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
@@ -329,9 +334,21 @@ const reveal = async () => {
 }
 
 @media (max-width: 1023.98px) {
+  /* The verdict takes more room than the question, so the chart gives some up to keep its captions on the screen. */
+  .draw__chart--ground.draw__chart--done:not(.draw__chart--flat) {
+    --unit: calc(clamp(150px, 100svh - 494px, 300px) / var(--above));
+  }
+
   /* Under a guess of 25, and under the half of its handle that hangs below it. */
   .draw__column--lowered .draw__caption {
     top: calc(var(--zero) + 25 * var(--unit) + 18px);
+  }
+}
+
+/* The site header takes one more line here. */
+@media (max-width: 339.98px) {
+  .draw__headline {
+    scroll-margin-top: 9rem;
   }
 }
 
