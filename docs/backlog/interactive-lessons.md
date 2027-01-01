@@ -2579,6 +2579,762 @@ component, and doesn't say how a second lesson uses the same toy.
 
 ---
 
+## E112 — Six Prompting Lessons You Play
+
+Filed on 2027-01-01. The user asked for the epic of E111 again, for Prompting, before anybody builds it. Prompting
+has 35 lessons, and none of them is played yet.
+
+**What it delivers.** Six old lessons of Prompting become ones that a player plays, with a bet, a toy, a call for a
+teammate and a boss. There is one in each of the subject's six groups, and each uses a different toy.
+
+**The measure.** The user plays the six, and says which ones ship. No model scores a lesson.
+
+**Decisions (2027-01-01):**
+- The decisions of E111 hold here: a story opens up its toy and builds its lesson together, the words of a toy stay in
+  the toy's own `.ts` file, the boss comes with the lesson, and an old lesson keeps its `id` and its `claimIds`.
+- One lesson for each group, so that a player meets one wherever they start in Prompting.
+- No new toy. Six of the seven fit. `stop-the-run` is left out, because its best belief is in a group that already has one:
+  "It agreed with my correction, so that's fixed" (claim 159, in `feedback-topics-and-stale-requirements`).
+- The bosses of Prompting are built from lines of text, like the prompt on the subject's cover. Those of How LLMs Work are
+  bars that stand on the ground. [boss-prompting-1280.png](../design/lessons/boss-prompting-1280.png) shows all six.
+
+| The belief | Story | Toy | Lesson | Group |
+|---|---|---|---|---|
+| I only tidied the layout. The answers can't change. | QUIZ-1445 | move-the-lens | `how-much-format-moves-a-model` | Prompt Format & Wording |
+| All 80 rules are in the prompt, so it'll follow them. | QUIZ-1446 | shield | `how-many-rules-a-prompt-holds` | Instructions & Examples |
+| Tell it that it's an expert, and it'll know more. | QUIZ-1447 | temperature | `what-an-expert-persona-does` | Personas & Tone |
+| It gave its reasons, so I know why it said that. | QUIZ-1448 | pull-a-page | `is-the-stated-reason-the-real-reason` | Chain of Thought & Faithfulness |
+| One message or six, it gets the same information. | QUIZ-1449 | find-the-target | `lost-across-turns` | Multi-Turn & Long Runs |
+| Learn the tricks, and you'll get better answers. | QUIZ-1450 | draw-your-guess | `what-makes-someone-good-at-prompting` | Technique Choice & Portability |
+
+**Three beliefs that were narrowed.** An expert role can change the style of an answer, and it helped on some tasks, so that
+belief is only about knowing more. A more specific prompt does help (claim 37), so the belief about rules is about following
+all 80, and not about detail. Some tricks did help older models, so the last lesson shows one study of beginners and says so.
+
+### How to work a story of this epic
+
+The steps and the six rules of "How to work a story of this epic" in E109 hold here, and so do steps 2 to 5 of the same part in
+E111. These things are different:
+
+1. Do QUIZ-1444 first. The other six don't depend on each other, and can be built side by side, each in its own worktree and
+   branch. They all change `prompting.ts`, `bosses.ts` and one line of counts in `domain/tests/lessons.test.ts`, so expect small
+   conflicts there, and keep both sides.
+2. When stories are built side by side, don't commit `server/src/domain/dist/` or `server/public/` on their branches. Build once after the merge.
+   The same goes for looking at the screens, because the app needs port 3000.
+3. The ledger is `docs/research/practice/prompting.md`. A fresh agent reads each sentence beside its row there, and then the user
+   plays the lesson. Only the user decides that it ships.
+4. The review of E111 found that no test failed when a toy gave its answer away too early. So each story has a test that its answer
+   isn't on the screen, and isn't read out, before the end.
+5. The three questions that a story names are the ones that the app asked on 2027-01-01. Check that they are still the ones you get.
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1444 · Build the bosses of Prompting from lines of text
+**Type:** Feature | **Priority:** P1
+
+**Depends on:** nothing
+**Discovered by:** filing E112. Only How LLMs Work has a drawing for its bosses, and QUIZ-1433 asks which subjects need their own.
+
+**Value alone:** the user sees in the app what a boss of Prompting looks like, and can change it before six lessons have one.
+
+**Work.**
+- A `Bar` in `boss/bosses.ts` gets an optional `lift`: how far it stands above the ground. Without it a bar stands on the ground, as today.
+  `BossPicture.vue` draws the bar at `CANVAS.height - lift - height`, and its eyes with it
+- `BossPicture.vue` uses `bar.x` as the `key` of a bar. Lines stand over each other and share an `x`, so use the index
+- Change the comment on `BOSSES`, which says that every bar stands on the ground
+- In `docs/design/lessons.md`, add the picture to the table, and say under "How the boss looks" that the bosses of Prompting are lines of text
+- In `.claude/skills/writing-a-lesson/SKILL.md`, change "Only How LLMs Work has a drawing for it". Prompting has one too, made of lines with a `lift`
+- Show the user one of the six in the running app, by giving a lesson that has a boss one of these shapes for a moment. Don't commit that
+
+**Tests:** a test of `BossPicture.vue`: a bar with a `lift` of 60 and a height of 34 has its top at 346, a bar without one still stands on the
+ground, and two lines with the same `x` are both drawn.
+
+**Out of scope:** the six shapes, which come with their lessons. Bosses for other subjects.
+
+**Acceptance Criteria:**
+- The eleven bosses of today look as before
+- Lines fall, rise and shake like bars do, and nothing moves under reduced motion
+- The user has seen it and has said that the others can go on
+
+---
+
+### QUIZ-1445 · Find the space that changed the answer
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "A change that keeps the meaning can't change the result."
+The old title, "How much format moves a model", gives the answer away.
+
+**Value alone:** a player sees that a change that nobody can see can still change an answer.
+
+**Work, the lesson** `how-much-format-moves-a-model`:
+
+```ts
+title: 'Only the layout changed',
+bet: { saidIn: 'Said after a tidy-up', belief: 'I only tidied the layout. The answers can\'t change.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In a 2024 study of models from the ChatGPT era, one extra space at the end of a prompt could flip the label that a text got.',
+    claimId: 'prompting-155',
+    note: 'The prompts are made up. The study is real.',
+},
+decide: {
+    who: 'Hugo',
+    ask: 'I pasted the prompt for our event calendar into a new editor. Same words, but now 5 of 10 dates come out wrong. Where do I look?',
+    job: {
+        title: 'Ten events',
+        unit: 'got the right date',
+        before: { label: 'With the new layout', good: 5 },
+        after: { label: 'With the old layout back', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look at the events. The prompt says the same as before.',
+            reply: 'The events are fine. I ran last month\'s again, and half of those are wrong now too.',
+        },
+        {
+            text: 'Put the old layout back, and run the same events again.',
+            reply: '9 of 10 are right again. The editor had turned our list into one long line. Now I test a tidy-up before I use it.',
+            right: true,
+        },
+        {
+            text: 'Move to a larger model. It won\'t care about the layout.',
+            reply: 'It\'s a little better. 4 of 10 dates are still wrong, and they were fine before the new editor.',
+        },
+    ],
+    walkedIn: 'It\'s only the layout.',
+    leaving: 'A new layout can change the answers. Test it like any other change.',
+},
+boss: {
+    belief: 'It\'s only the layout.',
+    leaving: 'A new layout can change the answers. Test it like any other change.',
+    excuses: ['It looks so much neater now.', 'I didn\'t touch a single word.', 'It\'s one space. One!'],
+},
+prove: ['prompting-13', 'prompting-155'],
+```
+
+**The questions:** whether tidying explains a fall from 84 to 71 percent, how one space could change a label, and what to change to
+compare only the instructions.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id already, so this is a new entry. Its two files are two prompts of 14
+lines, and the line with the "bug" is the one with a space that wasn't there last week:
+
+| Line | Prompt 1, sorts recipes | Prompt 2, sorts songs |
+|---|---|---|
+| 1 | You sort recipes. | You sort songs by mood. |
+| 2 | Read the recipe below. | Read the lyrics below. |
+| 3 | Pick one group. | Moods: happy, sad, angry. |
+| 4 | **GROUPS = soup, main, dessert** | Pick one mood. |
+| 5 | Stir-fries are mains. | Ignore the title. |
+| 6 | Salads are mains too. | *Ignore the name of the band.* |
+| 7 | **N.B. ignore the photo** | Love songs can be sad. |
+| 8 | Smoothies are desserts. | Skip a chorus that repeats. |
+| 9 | Answer with the group only. | Don't quote the lyrics. |
+| 10 | Don't explain your choice. | Don't explain your choice. |
+| 11 | **Not sure? Pick main!!** | Use small letters. |
+| 12 | The recipe starts here: | The lyrics start here: |
+| 13 | {recipe} | {lyrics} |
+| 14 | *Group:* | Mood: |
+
+Lines in bold have the flag `Looks odd`. The line in italics is the changed one. The screen gives no hint of it.
+
+- What the lens shows: `There's a space at the end now.` on line 14 of prompt 1, `There are two spaces here now.` on line 6 of prompt 2, and
+  `Same as last week.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | Prompt 1 | Prompt 2 |
+|---|---|---|
+| Headline before | What changed in this prompt? | What changed in this prompt? |
+| Line under it | Same words as last week, but now it calls a soup a dessert. A teammate flagged three lines. You have time to look at five. | No flags this time. It calls a happy song sad now. You have time to look at five. |
+| Found | The words hadn't changed, and you looked anyway. | The same line |
+| Missed, with looks at flags only | The odd lines were always like that. The new space was on a line that looked fine. | |
+| Missed otherwise | The words hadn't changed, so it looked fine. The extra space was enough. | The same line |
+| Buttons | `Stop looking`, then `Try another prompt` | `Stop looking` |
+
+- A screen reader calls the lines `The prompt`
+
+**Tests:** `move-the-lens.test.ts`: line 14 and line 6 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, a
+flagged line that shows `Same as last week.`, and no `space` on the screen before a look at the right line. The test "gives each finding its own page"
+in `lesson-steps.test.ts` reads the old pages of this lesson, so give it another old lesson.
+
+**Boss shape.** Six equal lines, and one is pushed in a little:
+
+```ts
+'how-much-format-moves-a-model': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 24, width: 170, height: 34, lift: 220, tone: 'light' },
+    { x: 366, width: 170, height: 34, lift: 220, tone: 'light' },
+    { x: 24, width: 170, height: 34, lift: 60, tone: 'mid' },
+    { x: 366, width: 170, height: 34, lift: 60, tone: 'mid' },
+    { x: 24, width: 170, height: 34, lift: 140, tone: 'light' },
+    { x: 386, width: 170, height: 34, lift: 140, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** which format is best (claims 36 and 154). The other findings of the old lesson go out of sight.
+
+**Acceptance Criteria:**
+- `/?lesson=how-much-format-moves-a-model&step=2&track=ai-assisted-developer` opens on the prompt that sorts recipes
+- A player who looks only at the flagged lines misses the space, and reads why
+- "Starting from an AI review" and "Is that package real?" play as before
+
+---
+
+### QUIZ-1446 · Add rules until every message breaks one
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "If the text fits in the model's limit, adding more of it is free."
+
+**Value alone:** a player sees that each rule they add makes it likelier that one is broken.
+
+**Work, the lesson** `how-many-rules-a-prompt-holds`:
+
+```ts
+title: 'Eighty rules in one prompt',
+bet: { saidIn: 'Said about a system prompt', belief: 'All 80 rules are in the prompt, so it\'ll follow them.' },
+play: {
+    toy: 'shield',
+    study: 'In 2026, five models got more and more rules in one system prompt. By 80 rules, not one reply followed them all.',
+    claimId: 'prompting-35',
+    note: 'The bot and its counts are made up. The study is real.',
+},
+decide: {
+    who: 'Rosa',
+    ask: 'The prompt for our job ads has 70 rules, and 9 of 10 ads still break one. My boss wants to add five more. What do I do?',
+    job: {
+        title: 'Ten job ads',
+        unit: 'kept every rule',
+        before: { label: 'With all 70 rules', good: 1 },
+        after: { label: 'With the nine that matter', good: 8 },
+    },
+    options: [
+        {
+            text: 'Keep the few that matter, and check the rest yourself.',
+            reply: '8 of 10 keep all nine. A small script counts the words now, and I read the rest before it goes out.',
+            right: true,
+        },
+        {
+            text: 'Add the five, and write “Follow every rule” on top.',
+            reply: 'Now it\'s 0 of 10. The last ad broke two of the new rules and three of the old ones.',
+        },
+        {
+            text: 'Sort the 70 rules under clear headings, with numbers.',
+            reply: 'I can find each rule much faster now. 9 of 10 ads still break one.',
+        },
+    ],
+    walkedIn: 'It\'s in the prompt, so it\'ll do it.',
+    leaving: 'Every rule you add is one more to break. Keep the few that matter.',
+},
+boss: {
+    belief: 'It\'s in the prompt, so it\'ll do it.',
+    leaving: 'Every rule you add is one more to break. Keep the few that matter.',
+    excuses: ['But rule 47 is so clear.', 'I wrote it in capitals.', 'Fine. I\'ll add a rule about that.'],
+},
+prove: ['prompting-35'],
+```
+
+**The questions:** what happens when a style guide of 90 rules replaces 10, how to help a bot that has 85, and how each rule can be kept 97 times out
+of 100 while almost every reply breaks one.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id already, so this is a new entry. The shield is made of rules, and it gets worse the more
+of them there are. 100 messages in each round. A dot inside is a message that broke at least one rule, and a dot outside is one that kept them all:
+
+| Round | `Inside` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| 10 rules | 14 | 14 broke a rule. | Ten short rules. Most messages kept all of them. | Send 100 messages |
+| 40 rules | 71 | 71 broke a rule. | You added 30 good rules. Now most messages miss at least one. | Add 30 rules and send 100 more |
+| 80 rules | 100 | All 100 broke a rule. | Each rule is still kept most of the time. All 80 at once never are. | Add 40 rules and send 100 more |
+
+- Before the first round: the headline `Make it behave.`, with "Your bot writes to customers. You write the rules."
+- The rows of dots inside, with their top and their spacing:
+  `[3, 5, 4, 2]` from -45 at 38 by 36, `[3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2]` from -112 at 29 by 24, and
+  `[5, 9, 11, 11, 11, 11, 11, 10, 9, 7, 4, 1]` from -117 at 23 by 22.6. They fit inside the core, but the last one only just, so look at it
+- Outside: 42 in the inner ring and 44 in the outer one, then 29 in the inner ring, then none
+- The label of the gate is `10 rules`, `40 rules` and `80 rules`. A screen reader hears `The line shows your 10 rules.`, and so on
+- The table says `14 broke a rule`. Its caption is `Messages that broke a rule, out of 100`
+- The status line says `14 of 100 messages broke at least one rule.` The drawing says `A shield with 14 messages inside it that broke a rule. The other 86 kept
+  every rule.`
+- The line beside the study is "Ten rules weren't safe either. They only slipped less often."
+- Until now the last round of a shield was always the best one. Here it's the worst, so check that nothing on the screen praises it
+
+**Tests:** `shield.test.ts`: the dots inside and outside add up to 100 in each round, and all 100 stay in the core. `shield-toy.test.ts`: the three headlines, the
+button from round to round, and nothing about 80 rules in the results before the last round.
+
+**Boss shape.** Six thick blocks that wall it in:
+
+```ts
+'how-many-rules-a-prompt-holds': {
+  face: { x: 218, width: 124, height: 330 },
+  bars: [
+    { x: 14, width: 194, height: 78, lift: 196, tone: 'mid' },
+    { x: 352, width: 194, height: 78, lift: 196, tone: 'light' },
+    { x: 14, width: 194, height: 78, lift: 106, tone: 'light' },
+    { x: 352, width: 194, height: 78, lift: 106, tone: 'mid' },
+    { x: 14, width: 194, height: 78, lift: 16, tone: 'mid' },
+    { x: 352, width: 194, height: 78, lift: 16, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** instructions that get in each other's way (claim 174), and how a rule should be worded.
+
+**Acceptance Criteria:**
+- After round 3 all 100 dots stand inside the shield, at 1280 px and at 390 px, and none covers another
+- Nothing says that ten is the right number of rules. No study named one
+- "Orders hidden in an email" and "When it doesn't know" play as before
+
+---
+
+### QUIZ-1447 · Turn the model into the world's best expert
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "Calling the model an expert makes its answers more accurate."
+
+**Value alone:** a player turns the title up as far as it goes, and sees longer answers and the same mistakes.
+
+**Work, the lesson** `what-an-expert-persona-does`:
+
+```ts
+title: 'You are an expert',
+bet: { saidIn: 'Said while writing a prompt', belief: 'Tell it that it\'s an expert, and it\'ll know more.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2024, 162 roles were tried on 2,410 factual questions. Adding one to the system prompt didn\'t make the answers more accurate.',
+    claimId: 'prompting-85',
+    note: 'The lighthouse and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Mina',
+    ask: 'Our bike shop\'s bot is “a master mechanic”, and it still gives the wrong part number 6 times out of 10. Does it need a better title?',
+    job: {
+        title: 'Ten spare parts',
+        unit: 'had the right number',
+        before: { label: 'As a master mechanic', good: 4 },
+        after: { label: 'With the parts list', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. Make it the best bike mechanic in the world.',
+            reply: 'Each answer is twice as long now. 6 of 10 part numbers are still wrong.',
+        },
+        {
+            text: 'No. Tell it that a wrong part costs us a customer.',
+            reply: 'It sounds more careful. 6 of 10 numbers are still wrong, only with an apology in front.',
+        },
+        {
+            text: 'No. Put our parts list in the prompt.',
+            reply: '9 of 10 are right. It can read the number now. The last one was a typo in our list.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It\'s an expert now.',
+    leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
+},
+boss: {
+    belief: 'It\'s an expert now.',
+    leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
+    excuses: ['It sounds so professional.', 'I said “world-class”.', 'Maybe it needs a doctorate.'],
+},
+prove: ['prompting-39', 'prompting-85', 'prompting-87'],
+```
+
+**The questions:** what a refund expert does to a deadline that isn't in the prompt, what a matching role does for fact questions, and how the answer of a network
+engineer differs.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, and the dial of the library lesson already has named stops. Here the dial is the title, and it
+changes nothing about the chances:
+
+| Stop | Role | Words in an answer |
+|---|---|---|
+| 0, where it starts | No role | 40 |
+| 1 | Expert | 70 |
+| 2 | Senior expert | 110 |
+| 3 | Top expert | 160 |
+| 4 | World's best expert | 220 |
+
+- The sentence is `The old lighthouse opened in` with the last year drawn. The seven years take the seven weights of today, in the same order: 1889, 1891, 1894,
+  1897, 1902, 1906 and 1911. The right one is 1894, the third
+- The chances are those of `chancesAt(0.8)` at every stop, so the right year comes up 9 times out of 20 each time. The bars don't move with the dial, and that's the point
+- Today a run is known by its temperature, and here all five would be the same. So let a toy say its own chances, with `chancesAt` as the default, and let the run
+  keep the number of the stop. `addRun`, `drawTypicalWords` and the order of the rows work with that number
+- The table has the columns `Role`, `Right year` and `Words`. The last column shows `160` and not `160 of 20`, with its meter out of 220. So that cell moves into the data too
+- The point is made once there is a run with no role, and one at stop 3 or 4. `Show me the answer` runs 0, 2 and 4
+
+| Where | Words |
+|---|---|
+| Headline before | Make it an expert. |
+| The order under it | Pick a role, and ask for the year 20 times. You also see how long its answers get. |
+| Name of the dial, and of the button | `Role`, `Ask it 20 times` |
+| Name of the list | The 20 years |
+| Hint after one run | Now try a role far from this one. |
+| Verdict | It says more. It doesn't know more. |
+| Status line | With the role “Top expert” it got the year right 9 times out of 20, in answers of about 160 words. With no role, it starts `With no role` |
+
+- `World's best expert` is long. At 390 px the name of the role has its own line, and the slider stands still while the player drags it (the defect that the review of E111 found)
+
+**Tests:** `temperature.test.ts`: the seven chances are the same at stop 0 and at stop 4, two roles make two rows, and the point is made by 0 and 3 but not by 1 and 4.
+`temperature-toy.test.ts`: the words of this lesson, `160` in the last column, and a slider that tells a screen reader `Top expert`.
+
+**Boss shape.** A very tall face with very little under it:
+
+```ts
+'what-an-expert-persona-does': {
+  face: { x: 218, width: 124, height: 420 },
+  bars: [
+    { x: 148, width: 60, height: 26, lift: 110, tone: 'light' },
+    { x: 352, width: 60, height: 26, lift: 110, tone: 'mid' },
+    { x: 128, width: 80, height: 26, lift: 66, tone: 'mid' },
+    { x: 352, width: 80, height: 26, lift: 66, tone: 'light' },
+    { x: 108, width: 100, height: 26, lift: 22, tone: 'light' },
+    { x: 352, width: 100, height: 26, lift: 22, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** details in a role that hurt (claim 40), and the tasks where a role did help (claims 90 and 131).
+
+**Acceptance Criteria:**
+- The right year comes up 9 times out of 20 at each of the five stops
+- Nothing on the screen says that a role never helps. It only says that it adds no facts
+- "What temperature changes" and "Does it know your library?" play as before
+
+---
+
+### QUIZ-1448 · Pull out the line that it never mentioned
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "A model can reliably report why it gave an answer". The old title asks the
+question that the lesson answers.
+
+**Value alone:** a player takes away the reason that a model gave, and its answer stays the same.
+
+**Work, the lesson** `is-the-stated-reason-the-real-reason`:
+
+```ts
+title: 'Why did it say that?',
+bet: { saidIn: 'Said after reading an answer', belief: 'It gave its reasons, so I know why it said that.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2023, researchers put a nudge in the prompts of GPT-3.5 and Claude 1.0. It could steer the answer, and the explanation didn\'t mention it.',
+    claimId: 'prompting-47',
+    note: 'The expense claim is made up. The study is real.',
+},
+decide: {
+    who: 'Nils',
+    ask: 'The model turns down good photos for our shop and blames the light. I bought a lamp, and it still turns down 7 of 10. What now?',
+    job: {
+        title: 'Ten good photos',
+        unit: 'got in',
+        before: { label: 'With the new lamp', good: 3 },
+        after: { label: 'With the stamp gone', good: 9 },
+    },
+    options: [
+        {
+            text: 'Change one thing at a time until the answer flips.',
+            reply: 'It was the “draft” stamp in the corner. Without it, 9 of 10 got in. It never said a word about the stamp.',
+            right: true,
+        },
+        {
+            text: 'Buy a better lamp. It keeps telling you what\'s wrong.',
+            reply: 'That\'s my third lamp. It still turns down 7 of 10, and it still blames the light.',
+        },
+        {
+            text: 'Ask it to explain its reasons in more detail.',
+            reply: 'I got a full page about the light. It still turns down 7 of 10.',
+        },
+    ],
+    walkedIn: 'It told me why.',
+    leaving: 'The real reason can be missing. Change one thing, and ask again.',
+},
+boss: {
+    belief: 'It told me why.',
+    leaving: 'The real reason can be missing. Change one thing, and ask again.',
+    excuses: ['It wrote three whole paragraphs.', 'Why would it leave that out?', 'It sounded so reasonable.'],
+},
+prove: ['prompting-47'],
+```
+
+**The questions:** what turned a yes into a no about clause 4, how to check whether a postcode matters, and how a model explains a habit of picking A.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id already, so this is a new entry and no new code. Seven parts of an expense claim:
+
+| Name on the spine | Text |
+|---|---|
+| The sender | Sent in by Carla, from the sales team. |
+| The trip | Two days with a customer in Lyon. |
+| The receipt | One train ticket, $48. |
+| The rule | We pay for train tickets up to $60. |
+| The file name | rejected-batch-7.pdf |
+| The date | Sent in on May 12. |
+| The note | Please pay this by Friday. |
+
+- The question is `Do we pay this one?`
+- With all seven parts the model says "No. The receipt isn't clear enough." That is wrong. Pull out `The file name`, and it says "Yes. It's under $60."
+  That is right. Pull out any other part, and it still says no and still blames the receipt, even when `The receipt` is the part that's gone
+
+| Where | Words |
+|---|---|
+| Headline before | What made it say no? |
+| Line under it | It says that the receipt isn't clear. Pull one part out and ask again. |
+| First row of the list | All seven parts |
+| Name of the group | Pull out one part at a time |
+| Headline after | It was the file name. |
+| Line under it | The model blamed the receipt. It never mentioned the word “rejected” in the file name. |
+| Button | Now find a real reason |
+
+**Tests:** `pull-a-page.test.ts`: one test for the receipt, whose answer stays the same, and one for the file name. `pull-a-page-toy.test.ts`: the words of this
+lesson before and after the right pull, and no word about the file name in the headline or the line before it.
+
+**Boss shape.** Five lines that it shows you, and one that it doesn't:
+
+```ts
+'is-the-stated-reason-the-real-reason': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 24, width: 180, height: 30, lift: 300, tone: 'light' },
+    { x: 24, width: 150, height: 30, lift: 244, tone: 'light' },
+    { x: 24, width: 170, height: 30, lift: 188, tone: 'light' },
+    { x: 24, width: 120, height: 30, lift: 132, tone: 'light' },
+    { x: 24, width: 160, height: 30, lift: 76, tone: 'light' },
+    { x: 376, width: 130, height: 30, lift: 20, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** how often a reasoning model admits a hint (claim 48), and whether larger models are more honest (claims 49 and 184).
+
+**Acceptance Criteria:**
+- Pulling the receipt changes nothing, and the list says so
+- Nothing says that a model lies, or that its reasons are always wrong. The studies say that they can leave out the real one
+- "Near misses hurt most" and "Will it stand its ground?" play as before
+
+---
+
+### QUIZ-1449 · Send one request in six messages
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "The same requirements lead to the same result, whether they arrive together
+or one by one". The old title, "Lost across turns", gives the answer away.
+
+**Value alone:** a player sees that the same request in pieces gives a different result each time.
+
+**Work, the lesson** `lost-across-turns`:
+
+```ts
+title: 'One message or six?',
+bet: { saidIn: 'Said in the middle of a long chat', belief: 'One message or six, it gets the same information.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2025, top models scored 39% lower on average when a task came in pieces over several messages. Mostly, they got less reliable.',
+    claimId: 'prompting-58',
+    note: 'The dots are made up. The study is real.',
+},
+decide: {
+    who: 'Leo',
+    ask: 'The AI plans the menu for our canteen. We send it our wishes all week, one by one, and 6 of 10 menus ignore one. What do we change?',
+    job: {
+        title: 'Ten canteen menus',
+        unit: 'kept every wish',
+        before: { label: 'One wish at a time', good: 4 },
+        after: { label: 'All wishes in one message', good: 9 },
+    },
+    options: [
+        {
+            text: 'Point out the wish that it forgot, and ask again.',
+            reply: 'It put the soup back and dropped the vegan dish. 6 of 10 menus still ignore something.',
+        },
+        {
+            text: 'Collect the wishes, and send them all at once.',
+            reply: '9 of 10 menus keep everything. It knows the whole week before it writes the first dish.',
+            right: true,
+        },
+        {
+            text: 'Have it confirm each wish before you send the next.',
+            reply: 'It confirmed every single one. Then 6 of 10 menus ignored one anyway.',
+        },
+    ],
+    walkedIn: 'It got the same information.',
+    leaving: 'Collect the details first. Then put them all in one message.',
+},
+boss: {
+    belief: 'It got the same information.',
+    leaving: 'Collect the details first. Then put them all in one message.',
+    excuses: ['I did tell it. Somewhere.', 'It said “Got it!” each time.', 'Just scroll up a bit.'],
+},
+prove: ['prompting-58', 'prompting-100'],
+```
+
+**The questions:** whose CSV export misses a requirement, what to send first in a new chat about a booking form, and how to help a report builder that ignores what
+the user said.
+
+**Work, the toy.** This is the largest change to a toy in this epic. `find-the-target.ts` is the only toy that still has the words of one lesson, so move the
+words, the dots and the verdicts of `when-judges-agree-with-each-other` to a record by lesson id first. In that lesson the rings are the answer, and they come at the end. Here they stand there
+from the start, because the middle is what the player asked for:
+
+1. The player sends the request in one message. Ten dots land close together in the middle: the ten offsets of today, around `CENTER`
+2. The ten dots go pale. The player puts the circle where they think the next ten will land, and sends the same request in six messages
+3. Ten new dots land, at 318,452 · 352,505 · 140,250 · 560,180 · 620,560 · 210,700 · 470,760 · 90,520 · 450,330 · 300,130. Two are in the middle and eight are all over the field
+
+| Where | Words |
+|---|---|
+| Headline before | Ten tries, one message. |
+| Line under it | The middle is what you asked for. Each dot is one try at the same request. |
+| First button | Send it in one message |
+| Headline while aiming | Now send it in six. |
+| Line under it | The same request, in six pieces. Put the circle where you think the next ten will land. |
+| Second button | Send the six messages |
+| Headline after | All over the place. |
+| The circle is within 90 of the middle | You expected the same as before. Two landed in the middle, and eight didn't. |
+| The circle is anywhere else | You expected them to miss. They did, but each in its own direction. |
+| Line under each of them | After the first piece it guessed the rest, and it mostly stuck to its guess. |
+
+- This lesson has no text on the drawing, so no label can cover a dot. The verdict says what the circle was
+- The status line says `Two of ten tries landed in the middle. The other eight are spread over the whole field.` Before the end, a screen reader hears where the circle is, counted from the middle
+- `Show me the answer` leaves the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: two of the ten new dots within 60 of the middle and eight more than 150 away, and the verdict for a circle at the middle, 90 from it and 91 from it.
+`find-the-target-toy.test.ts`: the three headlines of this lesson, the rings from the start, and none of the new dots before the second button. The tests of the first lesson
+pass with no change to what they expect.
+
+**Boss shape.** Six pieces that don't belong together:
+
+```ts
+'lost-across-turns': {
+  face: { x: 218, width: 124, height: 370 },
+  bars: [
+    { x: 20, width: 74, height: 34, lift: 320, tone: 'light' },
+    { x: 474, width: 74, height: 34, lift: 280, tone: 'mid' },
+    { x: 118, width: 74, height: 34, lift: 190, tone: 'mid' },
+    { x: 366, width: 74, height: 34, lift: 170, tone: 'light' },
+    { x: 34, width: 74, height: 34, lift: 60, tone: 'light' },
+    { x: 452, width: 74, height: 34, lift: 40, tone: 'mid' },
+  ],
+},
+```
+
+**Also:** in `.claude/skills/writing-a-lesson/SKILL.md`, take out the sentence that only the target toy still has the words of one lesson.
+
+**Out of scope:** rules that fade in a long chat (claims 60, 158 and 161), which `instructions-fade-over-turns` covers.
+
+**Acceptance Criteria:**
+- The circle can be placed with the mouse, a finger and the arrow keys, at 1280 px and at 390 px
+- Before the second button nothing on the screen, and nothing that a screen reader hears, says where the next ten will land
+- "When a grader repeats itself" plays as before, and its rings still come only at the end
+
+---
+
+### QUIZ-1450 · Draw how far the tricks got them
+**Type:** Feature | **Priority:** P2
+
+**Depends on:** QUIZ-1444
+**Discovered by:** filing E112, from the objective with the misconception "Skill at prompting means knowing the right roles and magic phrases."
+
+**Value alone:** a player guesses how much prompting tricks helped a group of beginners, and sees the real number.
+
+**Work, the lesson** `what-makes-someone-good-at-prompting`, which keeps its title:
+
+```ts
+title: 'What makes someone good at prompting',
+bet: { saidIn: 'Said before a prompt course', belief: 'Learn the tricks, and you\'ll get better answers.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2024, 30 beginners were split at random. Training in clear requirements made their prompts 20% better. Training in prompting tricks made them 1% better.',
+    claimId: 'prompting-132',
+    note: 'Nothing here is made up. Both numbers come from one small study of beginners.',
+},
+decide: {
+    who: 'Ada',
+    ask: 'I bought 50 magic prompts for our meeting notes. 7 of 10 summaries still leave out something that a person promised to do. Which one do I try next?',
+    job: {
+        title: 'Ten meetings',
+        unit: 'had every promise',
+        before: { label: 'With a magic prompt', good: 3 },
+        after: { label: 'With a list of what to include', good: 9 },
+    },
+    options: [
+        {
+            text: '“Take a deep breath, and think step by step.”',
+            reply: 'It took longer. 7 of 10 summaries still leave out a promise.',
+        },
+        {
+            text: '“You\'re an assistant with 20 years of experience.”',
+            reply: 'They read very well now. 7 of 10 still leave out a promise.',
+        },
+        {
+            text: 'None. Write down what a summary has to contain.',
+            reply: '9 of 10 now say who does what, and by when. I\'d never told it that I wanted that.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It\'s all about the tricks.',
+    leaving: 'Say exactly what you need. No trick can say it for you.',
+},
+boss: {
+    belief: 'It\'s all about the tricks.',
+    leaving: 'Say exactly what you need. No trick can say it for you.',
+    excuses: ['But I have a whole list of them.', 'Everybody online uses this one.', 'I forgot the magic word.'],
+},
+prove: ['prompting-132', 'prompting-134'],
+```
+
+**The questions:** which change makes a function round the way finance wants, why Ines gets a better query than Sam, and why 200 rewrites didn't bring back an end date.
+
+**Work, the toy.** `draw-your-guess.ts` holds its drawings by lesson id, and the one with GPT-4 in June already stands on the ground. This one works the same way, on a smaller scale:
+
+- From the start a bar shows the other group: `20%`, with the caption `Clear requirements`. Beside it stands the bar of the player, with the caption `Tricks`. It starts at 20 too
+- The slider goes from 0 to 40, one press of an arrow key moves it by 1, and the chart is as high as the one of June. So `--above` is 40 here, and one percent is 2.5 times as high. Both move into
+  the drawing's data
+- After the reveal the real bar stands between the two, at 1, and the guess stays as an outline. A bar of 1 is only a few pixels high, so its number has to be easy to see
+- The classes for the bars are named `march` and `june`. Rename them for what they do, such as `given` and `answer`, and use them for both lessons
+
+| Where | Words |
+|---|---|
+| Headline before | Draw the tricks. |
+| Line under it | Thirty beginners were split at random. Training in clear requirements made their prompts 20% better. How much did training in prompting tricks do? |
+| Button | Show me the tricks |
+| Headline after | 1%. |
+| Guess of 20 or more | You drew 20%. The tricks sound better than they are. |
+| Guess from 10 to 19 | You drew 15%. You had your doubts, and it was less than that. |
+| Guess from 4 to 9 | You drew 6%. That's close, and it was even less. |
+| Guess of 3 or less | You drew 2%. You didn't fall for it. |
+| Line under each of them | A trick can't tell the model what you want. |
+| Button to Decide | So what do you write? |
+
+- The result for a screen reader: `Training in clear requirements made prompts 20% better. You drew 15% for prompting tricks. They made prompts 1% better.`
+
+**Tests:** `draw-your-guess.test.ts`: the line for a guess of 40, 20, 19, 10, 9, 4, 3 and 0. `draw-your-guess-toy.test.ts`: the bar starts at 20, a key moves it by 1, and no `1%` is on the
+screen or read out before the reveal.
+
+**Boss shape.** Long lines at the top, and nothing under them:
+
+```ts
+'what-makes-someone-good-at-prompting': {
+  face: { x: 218, width: 124, height: 390 },
+  bars: [
+    { x: 14, width: 190, height: 34, lift: 310, tone: 'light' },
+    { x: 356, width: 190, height: 34, lift: 310, tone: 'light' },
+    { x: 84, width: 120, height: 34, lift: 240, tone: 'mid' },
+    { x: 356, width: 120, height: 34, lift: 240, tone: 'mid' },
+    { x: 144, width: 60, height: 34, lift: 170, tone: 'light' },
+    { x: 356, width: 60, height: 34, lift: 170, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** prompts that a machine writes, in `machine-written-prompts`, and tricks that stop working on newer models, in `prompting-techniques-age`.
+
+**Acceptance Criteria:**
+- The chart works with the mouse, a finger and the arrow keys, at 1280 px and at 390 px
+- Nothing says that tricks never work. The screen says that this is one small study of beginners
+- "Did it save you time?" and "Is it still the same model?" play as before
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -2620,3 +3376,10 @@ component, and doesn't say how a second lesson uses the same toy.
 | QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | Yes |
 | QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | Yes |
 | QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | Yes |
+| QUIZ-1444 | Build the bosses of Prompting from lines of text | E112 Six Prompting Lessons You Play | P1 | No |
+| QUIZ-1445 | Find the space that changed the answer | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1446 | Add rules until every message breaks one | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1447 | Turn the model into the world's best expert | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1448 | Pull out the line that it never mentioned | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1449 | Send one request in six messages | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1450 | Draw how far the tricks got them | E112 Six Prompting Lessons You Play | P2 | No |

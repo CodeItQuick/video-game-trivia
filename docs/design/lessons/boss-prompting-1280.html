@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The six bosses of Prompting</title>
+<style>
+  body { margin: 0; width: 1280px; background: #1C2B63; color: white; font: 500 18px/1.3 system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; padding: 40px; }
+  figure { margin: 0; }
+  svg { display: block; width: 100%; border-bottom: 3px solid #34468F; }
+  figcaption { margin-top: 12px; }
+</style>
+<main></main>
+<script>
+  // The same shapes stand in the stories of E112. `lift` is how far a line stands above the ground.
+  const BOSSES = {
+    'It’s only the layout.': { face: 360, lines: [[24, 170, 34, 220, 'light'], [366, 170, 34, 220, 'light'], [24, 170, 34, 60, 'mid'], [366, 170, 34, 60, 'mid'], [24, 170, 34, 140, 'light'], [386, 170, 34, 140, 'light']] },
+    'It’s in the prompt, so it’ll do it.': { face: 330, lines: [[14, 194, 78, 196, 'mid'], [352, 194, 78, 196, 'light'], [14, 194, 78, 106, 'light'], [352, 194, 78, 106, 'mid'], [14, 194, 78, 16, 'mid'], [352, 194, 78, 16, 'light']] },
+    'It’s an expert now.': { face: 420, lines: [[148, 60, 26, 110, 'light'], [352, 60, 26, 110, 'mid'], [128, 80, 26, 66, 'mid'], [352, 80, 26, 66, 'light'], [108, 100, 26, 22, 'light'], [352, 100, 26, 22, 'mid']] },
+    'It told me why.': { face: 380, lines: [[24, 180, 30, 300, 'light'], [24, 150, 30, 244, 'light'], [24, 170, 30, 188, 'light'], [24, 120, 30, 132, 'light'], [24, 160, 30, 76, 'light'], [376, 130, 30, 20, 'mid']] },
+    'It got the same information.': { face: 370, lines: [[20, 74, 34, 320, 'light'], [474, 74, 34, 280, 'mid'], [118, 74, 34, 190, 'mid'], [366, 74, 34, 170, 'light'], [34, 74, 34, 60, 'light'], [452, 74, 34, 40, 'mid']] },
+    'It’s all about the tricks.': { face: 390, lines: [[14, 190, 34, 310, 'light'], [356, 190, 34, 310, 'light'], [84, 120, 34, 240, 'mid'], [356, 120, 34, 240, 'mid'], [144, 60, 34, 170, 'light'], [356, 60, 34, 170, 'light']] },
+  };
+  const TONES = { light: '#B4C1EE', mid: '#34468F' };
+  const face = top => `<g transform="translate(280 ${top + 92})" fill="none" stroke="#1b1b1f" stroke-width="7" stroke-linecap="round">
+    ${[-28, 28].map(x => `<circle cx="${x}" r="24" fill="white" stroke="none"/><circle cx="${x}" cy="5" r="11" fill="#1b1b1f" stroke="none"/><path d="M-25 1V-26H25V1Q0 -18 -25 1Z" fill="#F3B27C" stroke="none" transform="translate(${x} 0) rotate(${x < 0 ? 12 : -12})"/><path d="M${x - 24} ${x < 0 ? -8 : 4}L${x + 24} ${x < 0 ? 4 : -8}"/>`).join('')}
+    <path d="M-34 64Q6.8 76 34 50"/></g>`;
+  document.querySelector('main').innerHTML = Object.entries(BOSSES).map(([belief, boss]) => `<figure>
+    <svg viewBox="0 0 560 440" role="img" aria-label="The boss that says: ${belief}">
+      ${boss.lines.map(([x, width, height, lift, tone]) => `<rect x="${x}" y="${440 - lift - height}" width="${width}" height="${height}" fill="${TONES[tone]}"/>`).join('')}
+      <rect x="218" y="${440 - boss.face}" width="124" height="${boss.face}" rx="6" fill="#F3B27C"/>${face(440 - boss.face)}
+    </svg>
+    <figcaption>“${belief}”</figcaption></figure>`).join('');
+</script>
