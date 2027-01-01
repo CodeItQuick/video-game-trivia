@@ -39,7 +39,7 @@ const mood = computed(() => moodOf(fight.value, screen.value));
 const line = computed(() => lineOf(fight.value, screen.value, boss));
 const isRising = computed(() => screen.value === 'question' && fight.value.rounds.length === 0);
 // The tail points at the face, which stands at the left in one lesson.
-const tailPlace = computed(() => Math.round((faceMiddleOf(shape.value) / CANVAS.width) * 100));
+const tailPlace = computed(() => faceMiddleOf(shape.value) / CANVAS.width);
 const bubble = computed(() => {
   const isHit = screen.value === 'result';
   const wait = isRising.value ? 550 : 0;
@@ -47,7 +47,7 @@ const bubble = computed(() => {
     // A new key, so each new line pops.
     key: `${screen.value}-${roundIndex.value}`,
     isLoud: line.value === boss.belief,
-    motion: { '--say-delay': `${isHit ? 450 : wait}ms`, '--tail': `${tailPlace.value}%` },
+    motion: { '--say-delay': `${isHit ? 450 : wait}ms`, '--tail': tailPlace.value },
   };
 });
 const beliefLost = computed(() => fight.value.belief.before - fight.value.belief.left);
@@ -253,6 +253,7 @@ const fightAgain = () => {
     align-items: stretch;
     gap: 0;
     min-height: 0;
+    container-type: inline-size;
   }
 
   .fight__bubble {
@@ -272,7 +273,8 @@ const fightAgain = () => {
   .fight__bubble::after {
     right: auto;
     bottom: -17px;
-    left: var(--tail);
+    /* Along the stage, like the face, but never past the end of a short line. */
+    left: min(100cqi * var(--tail), 100% - 42px);
     border-width: 18px 20px 0 0;
     border-color: var(--color-bg) transparent transparent;
   }
