@@ -1746,6 +1746,8 @@ boss: {
 - Is winning too easy or too hard. The rules are a few numbers in `boss/fight.ts`
 - Which lessons are next: the six other played ones, whose belief and closing line already exist, or the
   other five groups of How LLMs Work
+- Where the focus goes after a hit, and whether the boss stops breathing. The review says why:
+  `docs/notes/2026-12-31-e110-adversarial-review.md`
 - Which subjects need a boss of their own. The mockup has a floor plan for Agent Specs & Planning and a
   magnifier for Reviewing AI-Generated Code. The other nine have no drawing yet
 
@@ -1754,6 +1756,41 @@ lessons get one.
 
 **Acceptance Criteria:**
 - The decision and its date stand here, and `NOW.md` names what is next
+
+---
+
+### QUIZ-1434 · Name the lesson that a note links to in another subject
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** building QUIZ-1432 on 2026-12-31. The note of `many-attempts-and-a-way-to-pick` links to
+"Sampling many chains" and says "Read that lesson". `loadSeeLessonTitle` in `LessonPage.vue` looks for the
+title in the lessons of the same subject, and that lesson is in Prompting. 27 lessons link to another subject.
+
+**Value alone:** the player sees where the link goes before they follow it.
+
+**Work.** Let `GET /api/lessons/:id` send the title with the `seeLessonId`, as it does for `nextLesson`, and
+take `loadSeeLessonTitle` out of the page.
+
+**Acceptance Criteria:**
+- The note of `many-attempts-and-a-way-to-pick` says "Sampling many chains"
+- The page doesn't ask for the list of lessons to find a title
+
+---
+
+### QUIZ-1435 · Let the mutation run start in the domain
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the review of E110 on 2026-12-31. `npm run mutate -- src/lessons/boss-fight.ts` in `domain/`
+stops in its first test run. `scripts/validate-objectives.mjs` imports `validate-ledger.mjs` from
+`.claude/skills/`, which isn't in the copy that Stryker makes, so `tests/validate-objectives.test.mjs` can't load.
+
+**Value alone:** a mutation run can check the domain logic again.
+
+**Work.** Leave that test file out of the mutation run, because it tests no file in `domain/src`.
+
+**Acceptance Criteria:**
+- `npm run mutate -- src/lessons/boss-fight.ts` gets to a score
+- `npm test` in `domain/` still runs that file
 
 ---
 
@@ -1788,3 +1825,5 @@ lessons get one.
 | QUIZ-1431 | Fight the boss of a lesson that is read | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1432 | Fight the last three beliefs of the group | E110 A Boss Worth Fighting | P2 | Yes |
 | QUIZ-1433 | Play the five fights and decide what comes next | E110 A Boss Worth Fighting | P1 | No |
+| QUIZ-1434 | Name the lesson that a note links to in another subject | E110 A Boss Worth Fighting | P3 | No |
+| QUIZ-1435 | Let the mutation run start in the domain | E110 A Boss Worth Fighting | P3 | No |
