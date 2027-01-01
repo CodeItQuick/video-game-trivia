@@ -158,6 +158,46 @@ const SPREAD: Point[] = [
 const MIDDLE_IN_WORDS = 'A target. Ten tries with one message sit close together in the middle.';
 const SPREAD_IN_WORDS = 'Two of ten tries landed in the middle. The other eight are spread over the whole field.';
 
+const isNear = (place: Point, guess: Point, distance: number) => Math.hypot(guess.x - place.x, guess.y - place.y) <= distance;
+
+const circleInWords = (guess: Point): string => {
+  const away = stepsFrom(CENTER, guess);
+  return away ? `Your circle is ${away} from the middle.` : 'Your circle is on the middle.';
+};
+
+/**
+QUIZ-1469. Nine more answers to one sum, the first on the one before them. They are the tries of
+`SPREAD` but for one, because the first answer stands in the middle already.
+*/
+const NINE_MORE = SPREAD.slice(1);
+const FIRST_ANSWER_IN_WORDS = 'A target. Its first answer is in the middle.';
+const NINE_MORE_IN_WORDS = 'One of nine new tries landed on the first answer. The other eight are spread over the whole field.';
+
+/**
+QUIZ-1473. What ten copies think before they argue. Six lean to `GROUP`, two have it right, and two stand alone.
+*/
+const BEFORE_THE_ARGUMENT: Point[] = [
+  { x: 540, y: 238 }, { x: 604, y: 290 }, { x: 478, y: 186 }, { x: 590, y: 160 }, { x: 486, y: 318 },
+  { x: 650, y: 232 }, { x: 322, y: 452 }, { x: 348, y: 492 }, { x: 160, y: 640 }, { x: 230, y: 200 },
+];
+const LEANING_IN_WORDS = 'A target. Ten copies answered. Six stand near the top right edge, two in the middle, and two somewhere else.';
+const AGREED_IN_WORDS = 'All ten copies ended up in one tight group near the top right edge, away from the right answer.';
+
+/**
+QUIZ-1474. Ten crosswords of a small model, far out, and ten of a bigger one in a ring around the
+bullseye. None is in it, and the inner ring of the drawing has a radius of 120.
+*/
+const FAR_OUT: Point[] = [
+  { x: 330, y: 120 }, { x: 610, y: 260 }, { x: 680, y: 470 }, { x: 590, y: 720 }, { x: 380, y: 830 },
+  { x: 150, y: 760 }, { x: 60, y: 660 }, { x: 130, y: 180 }, { x: 500, y: 160 }, { x: 700, y: 600 },
+];
+const JUST_OUTSIDE: Point[] = [
+  { x: 330, y: 305 }, { x: 455, y: 360 }, { x: 490, y: 480 }, { x: 440, y: 600 }, { x: 345, y: 640 },
+  { x: 215, y: 595 }, { x: 165, y: 500 }, { x: 190, y: 375 }, { x: 260, y: 310 }, { x: 400, y: 320 },
+];
+const FAR_OUT_IN_WORDS = 'A target. Ten crosswords of a small model lie far from the bullseye.';
+const JUST_OUTSIDE_IN_WORDS = 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -168,7 +208,7 @@ export type FindTheTargetWords = {
   aiming: Screen;
   markerName: string;
   shots: Point[];
-  // Ten more dots that land at the end. The target of such a lesson is no secret, and stands there from the start.
+  // More dots that land at the end. The target of such a lesson is no secret, and stands there from the start.
   laterShots?: Point[];
   // Where `Show me the answer` puts the marker.
   answer: Point;
@@ -231,18 +271,102 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     shots: tenAround(CENTER),
     laterShots: SPREAD,
     answer: CENTER,
-    placeInWords: guess => {
-      const away = stepsFrom(CENTER, guess);
-      return away ? `Your circle is ${away} from the middle.` : 'Your circle is on the middle.';
-    },
+    placeInWords: circleInWords,
     after: {
       headline: 'All over the place.',
-      verdictFor: guess => (Math.hypot(guess.x - CENTER.x, guess.y - CENTER.y) <= 90
+      verdictFor: guess => (isNear(CENTER, guess, 90)
         ? 'You expected the same as before. Two landed in the middle, and eight didn\'t.'
         : 'You expected them to miss. They did, but each in its own direction.'),
       reason: 'After the first piece it guessed the rest, and it mostly stuck to its guess.',
       statusFor: () => SPREAD_IN_WORDS,
       pictureFor: () => `${MIDDLE_IN_WORDS} Then it came in six. ${SPREAD_IN_WORDS}`,
+    },
+  },
+  'better-signals-of-confidence': {
+    before: {
+      headline: '“I\'m 95% sure.”',
+      line: 'The middle is its first answer to a long sum.',
+      button: 'Show its first answer',
+      picture: 'A target, before its first answer.',
+    },
+    aiming: {
+      headline: 'Now ask nine more times.',
+      line: 'The same sum, each time in a new chat. Put the circle where you think the answers will land.',
+      button: 'Ask nine more times',
+      picture: FIRST_ANSWER_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: [CENTER],
+    laterShots: NINE_MORE,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Ten tries, nine answers.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'One more try landed on its first answer, and eight didn\'t.'
+        : 'You had your doubts. Eight of nine missed its first answer, each in its own direction.'),
+      reason: 'If they had all agreed, that would be a better sign. It still wouldn\'t be proof.',
+      statusFor: () => NINE_MORE_IN_WORDS,
+      pictureFor: () => `${FIRST_ANSWER_IN_WORDS} ${NINE_MORE_IN_WORDS}`,
+    },
+  },
+  'debating-models': {
+    before: {
+      headline: 'Ten copies, one question.',
+      line: 'The middle is the right answer. Each dot is what one copy thinks.',
+      button: 'Ask the ten copies',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Now let them argue.',
+      line: 'Two copies have it right. Put the circle where you think all ten will end up.',
+      button: 'Let them argue',
+      picture: LEANING_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: BEFORE_THE_ARGUMENT,
+    laterShots: SHOTS,
+    answer: GROUP,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'They agree. They\'re wrong.',
+      verdictFor: guess => {
+        if (isNear(GROUP, guess, 90)) {return 'Six of them leaned that way before the first word.';}
+        if (isNear(CENTER, guess, 90)) {return 'You trusted the two that had it right. The others talked them out of it.';}
+        return 'They didn\'t meet halfway. They all went to where most of them stood.';
+      },
+      reason: 'Nobody looked anything up. They only had each other.',
+      statusFor: () => AGREED_IN_WORDS,
+      pictureFor: () => `${LEANING_IN_WORDS} Then they argued. ${AGREED_IN_WORDS}`,
+    },
+  },
+  'abilities-that-seem-to-jump': {
+    before: {
+      headline: 'Only a bullseye counts.',
+      line: 'Each dot is a crossword that a small model filled in. With one wrong word, it scores nothing.',
+      button: 'Hand out ten crosswords',
+      picture: 'A target, before the first crossword.',
+    },
+    aiming: {
+      headline: 'Zero out of ten.',
+      line: 'A bigger model gets ten, and it scores zero, too. Put the circle where you think its crosswords land.',
+      button: 'Show the bigger model',
+      picture: FAR_OUT_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: FAR_OUT,
+    laterShots: JUST_OUTSIDE,
+    // On the ring where the new dots land.
+    answer: { x: 330, y: 305 },
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Zero again. But look how close.',
+      verdictFor: guess => (isNear(CENTER, guess, 210)
+        ? 'The same zero, and hardly a word wrong.'
+        : 'You read the zero as “far away”. The bigger model had hardly a word wrong.'),
+      reason: 'The score is the same for both. It can\'t tell you which one is nearly there.',
+      statusFor: () => JUST_OUTSIDE_IN_WORDS,
+      pictureFor: () => `${FAR_OUT_IN_WORDS} ${JUST_OUTSIDE_IN_WORDS}`,
     },
   },
 };

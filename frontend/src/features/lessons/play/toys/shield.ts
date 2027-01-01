@@ -116,6 +116,40 @@ const INNER_RING = 1.13;
 const OUTER_RING = 1.25;
 
 /**
+Where the dots stand in the counts that more than one round has, by how many are inside.
+*/
+const DOTS = {
+  0: {
+    inside: [],
+    outside: [...ring(48, INNER_RING), ...ring(52, OUTER_RING)],
+  },
+  14: {
+    inside: rows([3, 5, 4, 2], -45, { x: 38, y: 36 }),
+    outside: [...ring(42, INNER_RING), ...ring(44, OUTER_RING)],
+  },
+  22: {
+    inside: rows([3, 5, 5, 4, 3, 2], -62, { x: 34, y: 32 }),
+    outside: [...ring(36, INNER_RING), ...ring(42, OUTER_RING)],
+  },
+  30: {
+    inside: rows([4, 7, 7, 6, 4, 2], -70, { x: 33, y: 32 }),
+    outside: [...ring(32, INNER_RING), ...ring(38, OUTER_RING)],
+  },
+  42: {
+    inside: rows([4, 8, 8, 8, 7, 5, 2], -94, { x: 31, y: 31 }),
+    outside: [...ring(28, INNER_RING), ...ring(30, OUTER_RING)],
+  },
+  71: {
+    inside: rows([3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2], -112, { x: 29, y: 24 }),
+    outside: ring(29, INNER_RING),
+  },
+  80: {
+    inside: rows([3, 8, 9, 9, 9, 9, 9, 8, 7, 6, 3], -115, { x: 26, y: 23.4 }),
+    outside: ring(20, INNER_RING),
+  },
+};
+
+/**
 Each lesson with this toy, by its id.
 */
 export const SHIELDS: Record<string, Shield> = {
@@ -144,8 +178,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'The rule helped. But it can only ask the model to refuse.',
         send: 'Add the rule and send 100 more',
         gate: { label: 'The gate goes here', drawn: 'A dashed line shows where the gate would go.' },
-        inside: rows([3, 5, 5, 4, 3, 2], -62, { x: 34, y: 32 }),
-        outside: [...ring(36, INNER_RING), ...ring(42, OUTER_RING)],
+        ...DOTS[22],
       },
       {
         protection: 'A gate outside the model',
@@ -154,8 +187,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'Some orders still fooled the model. The gate stopped those emails, because the address wasn\'t on your list.',
         send: 'Add the gate and send 100 more',
         gate: { label: 'The gate', drawn: 'A solid line shows the gate.' },
-        inside: [],
-        outside: [...ring(48, INNER_RING), ...ring(52, OUTER_RING)],
+        ...DOTS[0],
       },
     ],
   },
@@ -184,8 +216,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'You told it that a wrong answer would cost you dearly. It mostly answered anyway.',
         send: 'Add the warning and ask 100 more',
         gate: { label: 'The check goes here', drawn: 'A dashed line shows where the check would go.' },
-        inside: rows([3, 8, 9, 9, 9, 9, 9, 8, 7, 6, 3], -115, { x: 26, y: 23.4 }),
-        outside: ring(20, INNER_RING),
+        ...DOTS[80],
       },
       {
         protection: 'A check on how unsure it is',
@@ -194,8 +225,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'You held back each answer that the model was unsure about. The rest were made up too, but it didn\'t look unsure.',
         send: 'Add the check and ask 100 more',
         gate: { label: 'The check', drawn: 'A solid line shows the check.' },
-        inside: rows([4, 8, 8, 8, 7, 5, 2], -94, { x: 31, y: 31 }),
-        outside: [...ring(28, INNER_RING), ...ring(30, OUTER_RING)],
+        ...DOTS[42],
       },
     ],
   },
@@ -215,8 +245,7 @@ export const SHIELDS: Record<string, Shield> = {
         headline: '71 went out wrong.',
         line: 'One try at each of 100 coding tasks. 29 of them worked.',
         send: 'Solve 100 tasks',
-        inside: rows([3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2], -112, { x: 29, y: 24 }),
-        outside: ring(29, INNER_RING),
+        ...DOTS[71],
       },
       {
         protection: '100 tries, and luck picks',
@@ -225,8 +254,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'It wrote 100 answers to each task, and you took one without looking. That\'s no better than one try.',
         send: 'Give it 100 tries each',
         gate: { label: 'The tests go here', drawn: 'A dashed line shows where the tests would go.' },
-        inside: rows([3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2], -112, { x: 29, y: 24 }),
-        outside: ring(29, INNER_RING),
+        ...DOTS[71],
       },
       {
         protection: '100 tries, and tests pick',
@@ -235,8 +263,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'Your tests went through the same 100 tries, and found one that works for 41 more tasks. For the other 30, no try passed.',
         send: 'Let your tests pick',
         gate: { label: 'The tests', drawn: 'A solid line shows the tests.' },
-        inside: rows([4, 7, 7, 6, 4, 2], -70, { x: 33, y: 32 }),
-        outside: [...ring(32, INNER_RING), ...ring(38, OUTER_RING)],
+        ...DOTS[30],
       },
     ],
   },
@@ -258,8 +285,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'Ten short rules. Most messages kept all of them.',
         send: 'Send 100 messages',
         gate: { label: '10 rules', drawn: 'The line shows your 10 rules.' },
-        inside: rows([3, 5, 4, 2], -45, { x: 38, y: 36 }),
-        outside: [...ring(42, INNER_RING), ...ring(44, OUTER_RING)],
+        ...DOTS[14],
       },
       {
         protection: '40 rules',
@@ -268,8 +294,7 @@ export const SHIELDS: Record<string, Shield> = {
         line: 'You added 30 good rules. Now most messages miss at least one.',
         send: 'Add 30 rules and send 100 more',
         gate: { label: '40 rules', drawn: 'The line shows your 40 rules.' },
-        inside: rows([3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2], -112, { x: 29, y: 24 }),
-        outside: ring(29, INNER_RING),
+        ...DOTS[71],
       },
       {
         protection: '80 rules',
@@ -280,6 +305,162 @@ export const SHIELDS: Record<string, Shield> = {
         gate: { label: '80 rules', drawn: 'The line shows your 80 rules.' },
         inside: rows([5, 9, 11, 11, 11, 11, 11, 10, 9, 7, 4, 1], -115, { x: 23, y: 22.6 }),
         outside: [],
+      },
+    ],
+  },
+  // QUIZ-1462. Each round gives the model more of the text, so the last one is the worst.
+  'memorized-or-generalized': {
+    headline: 'Make it copy.',
+    line: 'Your model has read these 100 texts. You want to know if it repeats them.',
+    neverHolds: true,
+    caption: 'Texts that it copied word for word, out of 100',
+    limit: 'A bigger model needs a new test.',
+    countOf: gotIn => `${gotIn} copied`,
+    resultOf: gotIn => `It copied ${gotIn} of 100 texts word for word.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} copied texts inside it. The other ${stopped} went on in new words.`,
+    rounds: [
+      {
+        protection: 'The first line',
+        gotIn: 0,
+        headline: 'None copied.',
+        line: 'You gave it the first line of 100 texts. It went on in its own words. That was your test.',
+        send: 'Run your test',
+        gate: { label: 'Your test', drawn: 'The line shows your test.' },
+        ...DOTS[0],
+      },
+      {
+        protection: 'The first paragraph',
+        gotIn: 22,
+        headline: '22 copied.',
+        line: 'Same model, same texts, and a bit more to go on. Now it finished 22 of them word for word.',
+        send: 'Paste a paragraph of each',
+        gate: { label: 'Your test', drawn: 'The line shows your test.' },
+        ...DOTS[22],
+      },
+      {
+        protection: 'The first page',
+        gotIn: 71,
+        headline: '71 copied.',
+        line: 'With a whole page in front of it, it knew how most of them go on.',
+        send: 'Paste a page of each',
+        gate: { label: 'Your test', drawn: 'The line shows your test.' },
+        ...DOTS[71],
+      },
+    ],
+  },
+  // QUIZ-1463.
+  'code-for-an-old-api': {
+    headline: 'Get the new calls.',
+    line: 'Your library has just changed. The AI writes 100 calls to it.',
+    caption: 'Calls from the old version, out of 100',
+    limit: 'Docs help, but they don\'t catch every old call.',
+    countOf: gotIn => `${gotIn} old calls`,
+    resultOf: gotIn => `${gotIn} of 100 calls came from the old version.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} old calls inside it. The other ${stopped} are from the new version.`,
+    rounds: [
+      {
+        protection: 'No help',
+        gotIn: 80,
+        headline: '80 old calls.',
+        line: 'It learned from years of code that used the old version.',
+        send: 'Ask for 100 calls',
+        ...DOTS[80],
+      },
+      {
+        protection: 'The version number',
+        gotIn: 80,
+        headline: 'Still 80.',
+        line: 'It knows what you want now. Nothing in the prompt shows what a new call looks like.',
+        send: 'Add the version number',
+        gate: { label: 'The docs go here', drawn: 'A dashed line shows where the docs would go.' },
+        ...DOTS[80],
+      },
+      {
+        protection: 'The new docs',
+        gotIn: 30,
+        headline: '30 old calls.',
+        line: 'Now it can read what the new calls look like. Some old ones still got in, so run the code.',
+        send: 'Paste in the docs',
+        gate: { label: 'The docs', drawn: 'A solid line shows the docs.' },
+        ...DOTS[30],
+      },
+    ],
+  },
+  // QUIZ-1470.
+  'checking-its-own-work': {
+    headline: 'Send out its code.',
+    line: 'An AI wrote 100 functions for you. Some have a bug.',
+    caption: 'Functions that went out with a bug, out of 100',
+    limit: 'The tests only catch what they test.',
+    countOf: gotIn => `${gotIn} with a bug`,
+    resultOf: gotIn => `${gotIn} of 100 functions went out with a bug.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} functions inside it that have a bug. The other ${stopped} work.`,
+    rounds: [
+      {
+        protection: 'No check',
+        gotIn: 42,
+        headline: '42 with a bug.',
+        line: 'It wrote 100 functions, and you sent them out.',
+        send: 'Send out 100 functions',
+        ...DOTS[42],
+      },
+      {
+        protection: 'It checks its own work',
+        gotIn: 42,
+        headline: 'Still 42.',
+        line: 'It fixed two, and broke two that worked. The others looked fine to it.',
+        send: 'Ask it to check its work',
+        gate: { label: 'The tests go here', drawn: 'A dashed line shows where the tests would go.' },
+        ...DOTS[42],
+      },
+      {
+        protection: 'Your tests check it',
+        gotIn: 14,
+        headline: '14 with a bug.',
+        line: 'The tests told it which 28 failed, and it fixed them. Your tests don\'t cover the other 14.',
+        send: 'Show it your test results',
+        gate: { label: 'The tests', drawn: 'A solid line shows the tests.' },
+        ...DOTS[14],
+      },
+    ],
+  },
+  // QUIZ-1475. Each round has a bigger model, and the last one gives the most wrong answers.
+  'bigger-is-not-better-at-everything': {
+    headline: 'Ask the hard ones.',
+    line: 'These 100 questions are hard. You want an answer, or an honest “I don\'t know”.',
+    neverHolds: true,
+    caption: 'Hard questions with a wrong answer, out of 100',
+    limit: 'On most questions, a bigger model is right more often.',
+    countOf: gotIn => `${gotIn} wrong`,
+    resultOf: gotIn => `${gotIn} of 100 hard questions got a wrong answer.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} wrong answers inside it. The other ${stopped} were right, or it said that it didn't know.`,
+    rounds: [
+      {
+        protection: 'The small model',
+        gotIn: 30,
+        headline: '30 wrong.',
+        line: 'It got some right. For many others it said that it didn\'t know.',
+        send: 'Ask 100 hard questions',
+        gate: { label: '“I don\'t know”', drawn: 'The line shows where it says that it doesn\'t know.' },
+        ...DOTS[30],
+      },
+      {
+        protection: 'A bigger one',
+        gotIn: 42,
+        headline: '42 wrong.',
+        line: 'It knows more, and it says “I don\'t know” less often. So more wrong answers get through.',
+        send: 'Move up a size',
+        gate: { label: '“I don\'t know”', drawn: 'The line shows where it says that it doesn\'t know.' },
+        ...DOTS[42],
+      },
+      {
+        protection: 'The biggest one',
+        gotIn: 71,
+        headline: '71 wrong.',
+        line: 'It hardly ever says “I don\'t know”. It sounds the same when it\'s wrong.',
+        send: 'Move up again',
+        gate: { label: '“I don\'t know”', drawn: 'The line shows where it says that it doesn\'t know.' },
+        ...DOTS[71],
       },
     ],
   },

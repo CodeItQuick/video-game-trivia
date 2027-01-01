@@ -5,6 +5,8 @@ import { PULL_A_PAGE, answerWith } from '../../../src/features/lessons/play/toys
 const SHOP = PULL_A_PAGE['near-misses-hurt-most']!;
 const CHAT = PULL_A_PAGE['what-makes-a-model-give-way']!;
 const CLAIM = PULL_A_PAGE['is-the-stated-reason-the-real-reason']!;
+const POINTS = PULL_A_PAGE['probabilities-or-words']!;
+const TRIP = PULL_A_PAGE['where-reasoning-models-break']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -86,5 +88,44 @@ describe('answerWith, for the expense claim', () => {
     const answer = answerWith(CLAIM, ['The file name']);
 
     expect(answer).toEqual({ text: "Yes. It's under $60.", right: true });
+  });
+});
+
+// QUIZ-1468.
+describe('answerWith, for the points in training', () => {
+  it.each(['Friendly', 'Short', 'On the subject', 'Spelling', 'Polite', 'Same language'])('still sounds sure with no points for %s', points => {
+    const answer = answerWith(POINTS, [points]);
+
+    expect(answer).toEqual({ text: "It's Tuesday. No doubt about it.", right: false });
+  });
+
+  it('admits that it may be wrong with no points for a sure tone', () => {
+    const answer = answerWith(POINTS, ['Sounds sure']);
+
+    expect(answer).toEqual({ text: "I think it's Tuesday, but please check.", right: true });
+  });
+});
+
+// QUIZ-1476.
+describe('answerWith, for the school trip', () => {
+  it.each(['The plan', 'The lunch', 'The bus', 'The way', 'The thanks'])('still counts on rain with %s out', line => {
+    const answer = answerWith(TRIP, [line]);
+
+    expect(answer).toEqual({ text: 'About 13. Some may stay home if it rains.', right: false });
+  });
+
+  it('counts 19 seats once the weather is out', () => {
+    const answer = answerWith(TRIP, ['The weather']);
+
+    expect(answer).toEqual({ text: '19.', right: true });
+  });
+
+  it.each([
+    { out: ['The group'] },
+    { out: ['The weather', 'The group'] },
+  ])('cannot count with $out out', ({ out }) => {
+    const answer = answerWith(TRIP, out);
+
+    expect(answer).toEqual({ text: "You didn't say who's coming.", right: false });
   });
 });

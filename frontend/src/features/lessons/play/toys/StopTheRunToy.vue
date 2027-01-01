@@ -40,7 +40,7 @@ const status = computed(() => {
     return `${end.value.headline}${late} ${end.value.line}`;
   }
   const name = words.value.unit === 'word' ? 'Word' : 'Step';
-  return step.value === 0 ? '' : `${name} ${step.value}: ${run.value.steps[step.value - 1]}.`;
+  return step.value === 0 ? '' : `${name} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace('?.', '?');
 });
 
 /**
@@ -202,7 +202,7 @@ onUnmounted(() => {
       </div>
 
       <ol v-if="phase === 'running'" class="stop-run__steps">
-        <li v-for="text in run.steps.slice(0, step)" :key="text">{{ text }}</li>
+        <li v-for="(text, index) in run.steps.slice(0, step)" :key="index">{{ text }}</li>
       </ol>
       <AppButton v-if="isPointMade && !isCaught" class="stop-run__use stop-run__use--second panel-button panel-button--outlined" @click="emit('next')">Use it on a real job</AppButton>
       <AppButton v-if="!isPointMade" variant="text" class="stop-run__skip panel-skip" @click="showAnswer">Show me the answer</AppButton>

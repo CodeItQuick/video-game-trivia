@@ -22,11 +22,12 @@ const tried = ref<string[]>([]);
 
 const resultOf = (page?: string) => {
   const answer = answerWith(toy.value, page ? [page] : []);
+  const { right, wrong } = toy.value.verdicts ?? { right: 'Right', wrong: 'Wrong' };
   return {
     label: page ? toy.value.pulledLabel(page) : toy.value.allPages,
     answer: answer.text,
     right: answer.right,
-    verdict: answer.right ? 'Right' : 'Wrong',
+    verdict: answer.right ? right : wrong,
   };
 };
 

@@ -53,6 +53,11 @@ const RULES_LESSON: PlayedLessonView = {
   bet: { saidIn: 'Said about a system prompt', belief: 'All 80 rules are in the prompt, so it\'ll follow them.' },
 };
 
+const COPIES_LESSON: PlayedLessonView = { ...LESSON, id: 'memorized-or-generalized' };
+const OLD_CALLS_LESSON: PlayedLessonView = { ...LESSON, id: 'code-for-an-old-api' };
+const SELF_CHECK_LESSON: PlayedLessonView = { ...LESSON, id: 'checking-its-own-work' };
+const BIG_MODEL_LESSON: PlayedLessonView = { ...LESSON, id: 'bigger-is-not-better-at-everything' };
+
 enableAutoUnmount(afterEach);
 afterEach(() => {
   // jsdom has no scrollIntoView, so one test adds one.
@@ -494,5 +499,97 @@ describe('the headline of a round on a small screen', () => {
 
     expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
     expect(scrollIntoView.mock.contexts).toEqual([toy.get('h1').element]);
+  });
+});
+
+// QUIZ-1462, QUIZ-1463, QUIZ-1470 and QUIZ-1475.
+describe.each([
+  {
+    name: 'texts that it copies',
+    lesson: COPIES_LESSON,
+    opening: 'Make it copy.',
+    buttons: ['Run your test', 'Paste a paragraph of each', 'Paste a page of each'],
+    headlines: ['None copied.', '22 copied.', '71 copied.'],
+    results: ['0 copied', '22 copied', '71 copied'],
+    status: 'The first page: It copied 71 of 100 texts word for word.',
+    drawing: 'A shield with 71 copied texts inside it. The other 29 went on in new words. The line shows your test.',
+    gate: ['Your test'],
+    limit: 'A bigger model needs a new test.',
+    openGates: 1,
+  },
+  {
+    name: 'old calls',
+    lesson: OLD_CALLS_LESSON,
+    opening: 'Get the new calls.',
+    buttons: ['Ask for 100 calls', 'Add the version number', 'Paste in the docs'],
+    headlines: ['80 old calls.', 'Still 80.', '30 old calls.'],
+    results: ['80 old calls', '80 old calls', '30 old calls'],
+    status: 'The new docs: 30 of 100 calls came from the old version.',
+    drawing: 'A shield with 30 old calls inside it. The other 70 are from the new version. A solid line shows the docs.',
+    gate: ['The docs'],
+    limit: "Docs help, but they don't catch every old call.",
+    openGates: 0,
+  },
+  {
+    name: 'functions with a bug',
+    lesson: SELF_CHECK_LESSON,
+    opening: 'Send out its code.',
+    buttons: ['Send out 100 functions', 'Ask it to check its work', 'Show it your test results'],
+    headlines: ['42 with a bug.', 'Still 42.', '14 with a bug.'],
+    results: ['42 with a bug', '42 with a bug', '14 with a bug'],
+    status: 'Your tests check it: 14 of 100 functions went out with a bug.',
+    drawing: 'A shield with 14 functions inside it that have a bug. The other 86 work. A solid line shows the tests.',
+    gate: ['The tests'],
+    limit: 'The tests only catch what they test.',
+    openGates: 0,
+  },
+  {
+    name: 'bigger and bigger models',
+    lesson: BIG_MODEL_LESSON,
+    opening: 'Ask the hard ones.',
+    buttons: ['Ask 100 hard questions', 'Move up a size', 'Move up again'],
+    headlines: ['30 wrong.', '42 wrong.', '71 wrong.'],
+    results: ['30 wrong', '42 wrong', '71 wrong'],
+    status: 'The biggest one: 71 of 100 hard questions got a wrong answer.',
+    drawing: "A shield with 71 wrong answers inside it. The other 29 were right, or it said that it didn't know. The line shows where it says that it doesn't know.",
+    gate: ["“I don't know”"],
+    limit: 'On most questions, a bigger model is right more often.',
+    openGates: 1,
+  },
+])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
+  it('starts with an empty shield and gives nothing away', () => {
+    const toy = mountToy(lesson);
+
+    const state = stateOf(toy);
+
+    expect(state).toMatchObject({
+      headline: opening, status: '', drawing: 'An empty shield.', gate: [], results: [], study: [], buttons: [buttons[0], 'Show me the answer'],
+    });
+  });
+
+  it.each([
+    { sent: 1, shown: [results[0], 'Not tried', 'Not tried'] },
+    { sent: 2, shown: [results[0], results[1], 'Not tried'] },
+  ])('says after round $sent only what was tried so far', async ({ sent, shown }) => {
+    const toy = mountToy(lesson);
+
+    await sendRounds(toy, sent);
+
+    const state = stateOf(toy);
+    expect(state.headline).toBe(headlines[sent - 1]);
+    expect(state.results).toEqual(shown);
+    expect(state.study).toEqual([]);
+    expect(state.buttons).toEqual([buttons[sent], 'Show me the answer']);
+  });
+
+  it('ends with the last count, the study and the way on', async () => {
+    const toy = mountToy(lesson);
+
+    await sendRounds(toy, 3);
+
+    const state = stateOf(toy);
+    expect(state).toMatchObject({ headline: headlines[2], results, status, drawing, gate, buttons: ['Use it on a real job'] });
+    expect(state.study).toEqual(['A gate let none of 240 through.', limit, 'The study is real.']);
+    expect(toy.findAll('.shield__gate--open')).toHaveLength(openGates);
   });
 });

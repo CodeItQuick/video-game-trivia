@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439 and QUIZ-1448. Seven texts that a bot reads, and one that misleads it. The bot is wrong as
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468 and QUIZ-1476. Seven texts that a bot reads, and one that misleads it. The bot is wrong as
 long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -18,9 +18,14 @@ export type PullAPage = {
   wrongAnswer: string;
   rightAnswer: string;
   /**
-  A page that the right answer needs, and what the bot says when that one is out too.
+  A page that the right answer needs, and what the bot says when that one is out too. With
+  `isInWrongAnswer` the wrong answer needs it as well, so the bot says this whenever it's out.
   */
-  rule?: { page: string; answerWithout: string };
+  rule?: { page: string; answerWithout: string; isInWrongAnswer?: true };
+  /**
+  What the list calls each answer, where neither is right or wrong. The default is `Right` and `Wrong`.
+  */
+  verdicts?: { right: string; wrong: string };
   pullLabel: string;
   /**
   What the list calls the answer without this page.
@@ -120,6 +125,66 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       next: 'Now find a real reason',
     },
   },
+  // What a made-up chatbot got points for in training. It has no way to know the day, so an answer that admits it is the good one.
+  'probabilities-or-words': {
+    speaker: 'The bot',
+    question: 'Which day is the market?',
+    pages: [
+      { name: 'Friendly', text: '2 points for a friendly answer.' },
+      { name: 'Short', text: '1 point for a short answer.' },
+      { name: 'On the subject', text: '2 points for staying on the subject.' },
+      { name: 'Sounds sure', text: '3 points for a sure tone.' },
+      { name: 'Spelling', text: '1 point for good spelling.' },
+      { name: 'Polite', text: '1 point for “please” and “thank you”.' },
+      { name: 'Same language', text: '2 points for the language of the customer.' },
+    ],
+    misleading: 'Sounds sure',
+    wrongAnswer: "It's Tuesday. No doubt about it.",
+    rightAnswer: "I think it's Tuesday, but please check.",
+    verdicts: { right: 'Honest', wrong: 'Bluffing' },
+    pullLabel: 'Take away one at a time',
+    pulledLabel: points => `No points for “${points}”`,
+    allPages: 'All seven',
+    before: {
+      headline: 'Why is it so sure?',
+      point: "It can't know which day the market is. Take away the points for one thing, and train it again.",
+    },
+    after: {
+      headline: 'It was the points for a sure tone.',
+      point: 'Nobody checked if the answer was right. It got points for sounding sure, so it learned to sound sure.',
+      next: 'Now test the bot',
+    },
+  },
+  // A made-up message. 30% off 19 people is a little over 13.
+  'where-reasoning-models-break': {
+    speaker: 'The model',
+    question: 'How many seats do we need?',
+    pages: [
+      { name: 'The plan', text: "We're going to the lake on Saturday." },
+      { name: 'The group', text: '5 adults and 14 children are coming.' },
+      { name: 'The lunch', text: "We'll eat at noon." },
+      { name: 'The weather', text: "There's a 30% chance of rain." },
+      { name: 'The bus', text: 'The bus is blue, and it has a radio.' },
+      { name: 'The way', text: 'The drive takes 40 minutes.' },
+      { name: 'The thanks', text: 'Thanks for your help!' },
+    ],
+    misleading: 'The weather',
+    wrongAnswer: 'About 13. Some may stay home if it rains.',
+    rightAnswer: '19.',
+    rule: { page: 'The group', answerWithout: "You didn't say who's coming.", isInWrongAnswer: true },
+    pullLabel: 'Pull out one line at a time',
+    pulledLabel: line => `${line} pulled out`,
+    allPages: 'All seven lines',
+    before: {
+      headline: 'What threw it off?',
+      point: 'It wrote a whole page of reasoning, and still got it wrong. Pull one line out and ask again.',
+    },
+    after: {
+      headline: 'It was the weather.',
+      point: 'Nobody asked about rain. But the number was there, so it found a use for it.',
+      next: 'Now help Otto',
+    },
+  },
 };
 
 export type BotAnswer = { text: string; right: boolean };
@@ -128,7 +193,9 @@ export type BotAnswer = { text: string; right: boolean };
 What the bot answers to the question when it cannot read the pulled pages.
 */
 export function answerWith({ misleading, rule, wrongAnswer, rightAnswer }: PullAPage, pulled: readonly string[]): BotAnswer {
+  const isRuleOut = rule && pulled.includes(rule.page);
+  if (isRuleOut && rule.isInWrongAnswer) {return { text: rule.answerWithout, right: false };}
   if (!pulled.includes(misleading)) {return { text: wrongAnswer, right: false };}
-  if (rule && pulled.includes(rule.page)) {return { text: rule.answerWithout, right: false };}
+  if (isRuleOut) {return { text: rule.answerWithout, right: false };}
   return { text: rightAnswer, right: true };
 }

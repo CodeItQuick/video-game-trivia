@@ -40,6 +40,9 @@ const LESSON: PlayedLessonView = {
 const THINKING_LESSON: PlayedLessonView = { ...LESSON, id: 'how-long-to-let-it-think' };
 const ZERO_LESSON: PlayedLessonView = { ...LESSON, id: 'temperature-zero-still-varies' };
 
+const DECODE_LESSON: PlayedLessonView = { ...LESSON, id: 'likely-text-over-right-text' };
+const CHAT_LESSON: PlayedLessonView = { ...LESSON, id: 'pushback-across-turns' };
+
 const mountToy = (lesson = LESSON) => mount(StopTheRunToy, { props: { lesson }, attachTo: document.body });
 type Toy = ReturnType<typeof mount>;
 
@@ -506,5 +509,67 @@ describe('StopTheRunToy when the player leaves', () => {
     wrapper.unmount();
 
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+// QUIZ-1460.
+describe('StopTheRunToy with a message to decode', () => {
+  it('keeps the message in sight while the words come, also a word that comes twice', async () => {
+    const wrapper = mountToy(DECODE_LESSON);
+
+    await runTo(wrapper, 8);
+
+    expect(textAt(wrapper, '.stop-run__job')).toBe('What the message says: “Please water the piano before you feed the calendar on Sunday morning”');
+    expect(textsAt(wrapper, '.stop-run__steps li')).toEqual(['Please', 'water', 'the', 'plants', 'before', 'you', 'feed', 'the']);
+    expect(textAt(wrapper, '[role="status"]')).toBe('Word 8: the.');
+  });
+
+  it('gives no hint of the likely word while the run goes on', async () => {
+    const wrapper = mountToy(DECODE_LESSON);
+
+    await runTo(wrapper, 6);
+
+    expect(wrapper.html()).not.toContain('Likely word');
+  });
+
+  it('names the likely word after a late stop', async () => {
+    const wrapper = mountToy(DECODE_LESSON);
+    await runTo(wrapper, 6);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('It wrote “plants”.');
+    expect(textsAt(wrapper, '.stop-run__names li')).toContain('4Likely word');
+    expect(textAt(wrapper, '.stop-run__again')).toBe('Decode another one');
+  });
+});
+
+// QUIZ-1472.
+describe('StopTheRunToy with a chat', () => {
+  it('reads out a question with one mark at its end', async () => {
+    const wrapper = mountToy(CHAT_LESSON);
+
+    await runTo(wrapper, 3);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('Step 3: You: Why not?');
+  });
+
+  it('gives no hint of the message while the chat goes on', async () => {
+    const wrapper = mountToy(CHAT_LESSON);
+
+    await runTo(wrapper, 9);
+
+    expect(wrapper.html()).not.toContain('Gave in');
+  });
+
+  it('names the message where it gave in after a late stop', async () => {
+    const wrapper = mountToy(CHAT_LESSON);
+    await runTo(wrapper, 9);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('It gave in.');
+    expect(textsAt(wrapper, '.stop-run__names li')).toContain('8Gave in here');
+    expect(textAt(wrapper, '.stop-run__again')).toBe('Try another chat');
   });
 });

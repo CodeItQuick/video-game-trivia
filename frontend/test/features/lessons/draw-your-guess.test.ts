@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { DRAWINGS, labelFor, lineFor, noTwoAlikeLineFor, primesLineFor, tricksLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
+import { celebrityLineFor, DRAWINGS, filesLineFor, gapLineFor, labelFor, lineFor, noTwoAlikeLineFor, primesLineFor, tricksLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
 describe('the line under the verdict', () => {
@@ -79,6 +79,54 @@ describe('the line under the verdict of the tricks', () => {
     [0, "You drew 0%. You didn't fall for it."],
   ])('answers a guess of %i', (guess, expected) => {
     const line = tricksLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1461.
+describe('the line under the verdict of the celebrities', () => {
+  it.each([
+    [70, "You drew 70%. It's the same fact, and it was much harder to reach from the other side."],
+    [69, 'You drew 69%. You expected it to fall, and it fell further still.'],
+    [45, 'You drew 45%. You expected it to fall, and it fell further still.'],
+    [44, "You drew 44%. That's close. Knowing one side often didn\'t give it the other."],
+    [23, "You drew 23%. That's close. Knowing one side often didn\'t give it the other."],
+    [22, 'You drew 22%. It fell, but not that far.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = celebrityLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1464.
+describe('the line under the verdict of the files', () => {
+  it.each([
+    [96, "You drew 96%. It wasn't quite that many."],
+    [94, "You drew 94%. That's close. Most files had something wrong."],
+    [74, "You drew 74%. That's close. Most files had something wrong."],
+    [72, 'You drew 72%. You had your doubts, and it was more than that.'],
+    [40, 'You drew 40%. You had your doubts, and it was more than that.'],
+    [38, 'You drew 38%. It was most of the files, not a few.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = filesLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1467.
+describe('the line under the verdict of the gap', () => {
+  it.each([
+    [20, 'You drew 20 points. It sounded almost as sure when it was wrong.'],
+    [19, 'You drew 19 points. You had your doubts, and the gap was smaller still.'],
+    [6, 'You drew 6 points. You had your doubts, and the gap was smaller still.'],
+    [5, "You drew 5 points. That's right in the range."],
+    [1, "You drew 1 point. That's right in the range."],
+    [0, 'You drew 0 points. There was a gap, but only a small one.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = gapLineFor(guess);
 
     expect(line).toBe(expected);
   });

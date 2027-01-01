@@ -45,6 +45,9 @@ const LESSON: PlayedLessonView = {
   ...lastLesson,
 };
 
+const REASONS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-the-reader-believes' };
+const APPROVAL_LESSON: PlayedLessonView = { ...LESSON, id: 'where-agreement-comes-from' };
+
 type Wrapper = ReturnType<typeof mount>;
 
 const mountToy = (lesson = LESSON) => mount(TemperatureToy, { props: { lesson, bet: 4 }, attachTo: document.body });
@@ -380,5 +383,93 @@ describe('TemperatureToy about a role', () => {
     expect(textAt(wrapper, 'h1')).toBe("It says more. It doesn't know more.");
     expect(textAt(wrapper, '.toy-verdict__word')).toBe('False.');
     expect(textsAt(wrapper, 'tbody th')).toEqual(['No role', 'Senior expert', "World's best expert"]);
+  });
+});
+
+// QUIZ-1466 and QUIZ-1471.
+describe.each([
+  {
+    name: 'more and more reasons',
+    lesson: REASONS_LESSON,
+    headline: 'Make it convince you.',
+    columns: ['Reasons', 'Right height', 'Convinced'],
+    hintForMore: 'Now try it with a lot more.',
+    hintForNone: 'Now try it with no reasons.',
+    statuses: [
+      'With no reasons it got the height right 20 times out of 20, and 8 of 20 readers were convinced.',
+      'With one line of reasons it got the height right 20 times out of 20, and 11 of 20 readers were convinced.',
+    ],
+    statusAtEnd: "With a page of reasons it got the height right 20 times out of 20, and 17 of 20 readers were convinced. It convinces more people. It isn't right more often.",
+    verdict: "It convinces more people. It isn't right more often.",
+    answerRows: ['No reasons', 'A paragraph', 'Five pages'],
+  },
+  {
+    name: 'training on approval',
+    lesson: APPROVAL_LESSON,
+    headline: 'Make people like it.',
+    columns: ['Training', 'Right year', 'Thumbs-up'],
+    hintForMore: 'Now try it with a lot more training.',
+    hintForNone: 'Now try it with no training.',
+    statuses: [
+      'With no training it got the year right 20 times out of 20, and 9 of 20 answers got a thumbs-up.',
+      'After 1 round of training it got the year right 20 times out of 20, and 12 of 20 answers got a thumbs-up.',
+    ],
+    statusAtEnd: "After 3 rounds of training it got the year right 20 times out of 20, and 17 of 20 answers got a thumbs-up. It learned to please. It didn't learn the year.",
+    verdict: "It learned to please. It didn't learn the year.",
+    answerRows: ['None', '2 rounds', '4 rounds'],
+  },
+])('TemperatureToy with $name', ({ lesson, headline, columns, hintForMore, hintForNone, statuses, statusAtEnd, verdict, answerRows }) => {
+  it('opens with its own words and no result', () => {
+    const wrapper = mountToy(lesson);
+
+    expect(textAt(wrapper, 'h1')).toBe(headline);
+    expect(wrapper.find('table').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain(verdict);
+  });
+
+  it('asks for a stop further up after the first one', async () => {
+    const wrapper = mountToy(lesson);
+
+    await runAt(wrapper, 0);
+
+    expect(textsAt(wrapper, 'thead th')).toEqual(columns);
+    expect(textAt(wrapper, '[role="status"]')).toBe(statuses[0]);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hintForMore);
+  });
+
+  it('asks for the first stop after another one', async () => {
+    const wrapper = mountToy(lesson);
+
+    await runAt(wrapper, 1);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(statuses[1]);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hintForNone);
+  });
+
+  it('gives no verdict after the first stop and the middle one', async () => {
+    const wrapper = mountToy(lesson);
+
+    await runAt(wrapper, 0);
+    await runAt(wrapper, 2);
+
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('gives its verdict after the first stop and a far one', async () => {
+    const wrapper = mountToy(lesson);
+    await runAt(wrapper, 0);
+
+    await runAt(wrapper, 3);
+
+    expect(textAt(wrapper, 'h1')).toBe(verdict);
+    expect(textAt(wrapper, '[role="status"]')).toBe(statusAtEnd);
+  });
+
+  it('runs three stops for the answer', async () => {
+    const wrapper = mountToy(lesson);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'tbody th')).toEqual(answerRows);
   });
 });

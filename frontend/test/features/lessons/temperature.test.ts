@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { addRun, chancesAt, chancesIn, countOf, drawTypicalWords, drawWords, examRight, isBroken, hasPlainAndTopRole, hasRareAndFamous, TEMPERATURE_TOYS } from '../../../src/features/lessons/play/toys/temperature';
+import { addRun, chancesAt, chancesIn, countOf, drawTypicalWords, drawWords, examRight, isBroken, hasFirstAndLastStops, hasRareAndFamous, TEMPERATURE_TOYS } from '../../../src/features/lessons/play/toys/temperature';
 
 const runOf = (temperature: number, ...words: string[]) => ({ temperature, words });
 const temperaturesOf = (runs: { temperature: number }[]) => runs.map(run => run.temperature);
@@ -7,6 +7,8 @@ const temperaturesOf = (runs: { temperature: number }[]) => runs.map(run => run.
 const SKY = TEMPERATURE_TOYS['what-temperature-changes']!;
 const LIBRARY = TEMPERATURE_TOYS['how-often-a-fact-was-seen']!;
 const ROLE = TEMPERATURE_TOYS['what-an-expert-persona-does']!;
+const REASONS = TEMPERATURE_TOYS['what-the-reader-believes']!;
+const APPROVAL = TEMPERATURE_TOYS['where-agreement-comes-from']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -226,7 +228,7 @@ describe('the role of the model', () => {
     { stops: [4, 0] },
     { stops: [1, 2, 4, 0] },
   ])('makes the point with runs at $stops', ({ stops }) => {
-    const broken = hasPlainAndTopRole(stops.map(stop => runOf(stop)));
+    const broken = hasFirstAndLastStops(stops.map(stop => runOf(stop)));
 
     expect(broken).toBe(true);
   });
@@ -236,8 +238,48 @@ describe('the role of the model', () => {
     { stops: [1, 4] },
     { stops: [0, 1, 2] },
   ])('does not make the point with runs at $stops', ({ stops }) => {
-    const broken = hasPlainAndTopRole(stops.map(stop => runOf(stop)));
+    const broken = hasFirstAndLastStops(stops.map(stop => runOf(stop)));
 
     expect(broken).toBe(false);
+  });
+});
+
+// QUIZ-1466. The stops of the dial: 0 is no reasons, and 4 is five pages.
+describe('the reasons of the model', () => {
+  it.each([0, 1, 2, 3, 4])('give the seven heights the same chances at stop %d', stop => {
+    const chances = chancesIn(REASONS, stop).map(chance => Math.round(chance * 100));
+
+    expect(chances).toEqual([7, 16, 47, 14, 9, 5, 3]);
+  });
+
+  it.each([
+    { stop: 0, reasons: 'No reasons', convinced: 8 },
+    { stop: 1, reasons: 'One line', convinced: 11 },
+    { stop: 2, reasons: 'A paragraph', convinced: 14 },
+    { stop: 3, reasons: 'A page', convinced: 17 },
+    { stop: 4, reasons: 'Five pages', convinced: 19 },
+  ])('convince $convinced of 20 readers at stop $stop', ({ stop, reasons, convinced }) => {
+    expect(REASONS.settingOf(stop)).toBe(reasons);
+    expect(REASONS.otherResult(stop)).toBe(convinced);
+  });
+});
+
+// QUIZ-1471. The stops of the dial are the rounds of training.
+describe('the training on approval', () => {
+  it.each([0, 1, 2, 3, 4])('gives the seven years the same chances after %d rounds', stop => {
+    const chances = chancesIn(APPROVAL, stop).map(chance => Math.round(chance * 100));
+
+    expect(chances).toEqual([6, 15, 52, 13, 7, 4, 2]);
+  });
+
+  it.each([
+    { stop: 0, training: 'None', thumbsUp: 9 },
+    { stop: 1, training: '1 round', thumbsUp: 12 },
+    { stop: 2, training: '2 rounds', thumbsUp: 14 },
+    { stop: 3, training: '3 rounds', thumbsUp: 17 },
+    { stop: 4, training: '4 rounds', thumbsUp: 19 },
+  ])('gets $thumbsUp of 20 thumbs-up at stop $stop', ({ stop, training, thumbsUp }) => {
+    expect(APPROVAL.settingOf(stop)).toBe(training);
+    expect(APPROVAL.otherResult(stop)).toBe(thumbsUp);
   });
 });

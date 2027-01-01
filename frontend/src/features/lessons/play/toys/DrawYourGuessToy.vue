@@ -28,6 +28,8 @@ const isOverCaption = computed(() => guess.value === -20 || guess.value === -25)
 
 // A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
+// Such a bar is only a few pixels high, so its number is large.
+const isTiny = (percent: number) => drawing.fromGround && percent < drawing.slider.max * 0.15;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
   // A short screen can end above the handle of a chart that stands on the ground.
@@ -69,7 +71,7 @@ const reveal = async () => {
             v-for="bar in bars"
             :key="bar.kind"
             class="draw__column"
-            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption, 'draw__column--tiny': bar.kind === 'answer' && bar.percent < 5 }]"
+            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption, 'draw__column--tiny': isTiny(bar.percent) }]"
             :style="{ '--percent': Math.abs(bar.percent) }"
           >
             <div v-if="bar.percent < 0" class="draw__bar"><strong>{{ -bar.percent }}%</strong> slower</div>
@@ -418,7 +420,7 @@ const reveal = async () => {
   background-color: var(--cover-highlight);
 }
 
-/* A bar of 1% is only a few pixels high, so its number does the talking. */
+/* The number of such a bar does the talking. */
 .draw__column--tiny .draw__value {
   font-size: 1.75rem;
   line-height: 1;

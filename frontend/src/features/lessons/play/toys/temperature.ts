@@ -131,10 +131,35 @@ const ROLE_STOPS = [
 ];
 
 /**
-One run with no role, and one with either of the two biggest titles.
+How many of 20 readers an explanation convinces, by its length. QUIZ-1466.
 */
-export function hasPlainAndTopRole(runs: Run[]): boolean {
-  return runs.some(run => run.temperature === 0) && runs.some(run => run.temperature >= 3);
+const REASON_STOPS = [
+  { reasons: 'No reasons', convinced: 8 },
+  { reasons: 'One line', convinced: 11 },
+  { reasons: 'A paragraph', convinced: 14 },
+  { reasons: 'A page', convinced: 17 },
+  { reasons: 'Five pages', convinced: 19 },
+];
+
+/**
+How many of 20 answers get a thumbs-up, by how often the model was trained on them. QUIZ-1471.
+*/
+const TRAINING_STOPS = [
+  { training: 'None', thumbsUp: 9 },
+  { training: '1 round', thumbsUp: 12 },
+  { training: '2 rounds', thumbsUp: 14 },
+  { training: '3 rounds', thumbsUp: 17 },
+  { training: '4 rounds', thumbsUp: 19 },
+];
+
+const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
+
+/**
+One run at the first of five stops, and one at either of the last two: no role and a top role, no
+reasons and a page of them, or no training and a lot of it.
+*/
+export function hasFirstAndLastStops(runs: Run[]): boolean {
+  return hasFirstStop(runs) && runs.some(run => run.temperature >= 3);
 }
 
 const timesText = (count: number): string => `${count} ${count === 1 ? 'time' : 'times'}`;
@@ -268,10 +293,82 @@ const ROLE_TOY: Toy = {
     const role = setting === 'No role' ? 'With no role' : `With the role “${setting}”`;
     return `${role} it got the year right ${timesText(right)} out of ${DRAWS}, in answers of about ${answerWords} words.`;
   },
-  hint: (_role, runs) => (runs.some(run => run.temperature === 0) ? 'Now try a role far from this one.' : 'Now try it with no role.'),
+  hint: (_role, runs) => (hasFirstStop(runs) ? 'Now try a role far from this one.' : 'Now try it with no role.'),
   answer: [0, 2, 4],
-  isBroken: hasPlainAndTopRole,
+  isBroken: hasFirstAndLastStops,
   verdict: ['It says more.', "It doesn't know more."],
+};
+
+const REASONS_TOY: Toy = {
+  order: {
+    headline: 'Make it convince you.',
+    text: 'Pick how much it explains, and ask for the height 20 times. You also see how many of 20 readers believe it.',
+  },
+  sentence: 'The old tower is',
+  words: ['41 m', '47 m', '52 m', '58 m', '63 m', '66 m', '70 m'],
+  topWord: '52 m',
+  hasOwnLines: true,
+  // The same at every stop. Reasons add no facts.
+  chancesAt: () => chancesAt(0.8),
+  barsLabel: () => 'The chance of each height',
+  dial: {
+    label: 'Reasons',
+    min: 0,
+    max: REASON_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => REASON_STOPS[stop]!.reasons,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 heights',
+  columns: { setting: 'Reasons', top: 'Right height', other: { start: 'Convinced' } },
+  otherResult: stop => REASON_STOPS[stop]!.convinced,
+  resultText: (setting, right, convinced) => {
+    const reasons = setting === 'No reasons' ? 'no reasons' : `${setting.toLowerCase()} of reasons`;
+    return `With ${reasons} it got the height right ${timesText(right)} out of ${DRAWS}, and ${convinced} of ${DRAWS} readers were convinced.`;
+  },
+  hint: (_reasons, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more.' : 'Now try it with no reasons.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It convinces more people.', "It isn't right more often."],
+};
+
+const APPROVAL_TOY: Toy = {
+  order: {
+    headline: 'Make people like it.',
+    text: 'In each round it learns from the answers that got a thumbs-up. Then you ask for the year 20 times.',
+  },
+  sentence: 'The old mill closed in',
+  words: ['1921', '1924', '1928', '1931', '1935', '1938', '1942'],
+  topWord: '1928',
+  hasOwnLines: true,
+  // The same at every stop. A thumbs-up says nothing about the year.
+  chancesAt: () => chancesAt(0.7),
+  barsLabel: () => 'The chance of each year',
+  dial: {
+    label: 'Rounds of training',
+    min: 0,
+    max: TRAINING_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => TRAINING_STOPS[stop]!.training,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 years',
+  columns: { setting: 'Training', top: 'Right year', other: { start: 'Thumbs-up' } },
+  otherResult: stop => TRAINING_STOPS[stop]!.thumbsUp,
+  resultText: (setting, right, thumbsUp) => {
+    const training = setting === 'None' ? 'With no training' : `After ${setting} of training`;
+    return `${training} it got the year right ${timesText(right)} out of ${DRAWS}, and ${thumbsUp} of ${DRAWS} answers got a thumbs-up.`;
+  },
+  hint: (_training, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more training.' : 'Now try it with no training.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It learned to please.', "It didn't learn the year."],
 };
 
 /**
@@ -281,6 +378,8 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-temperature-changes': SKY_TOY,
   'how-often-a-fact-was-seen': LIBRARY_TOY,
   'what-an-expert-persona-does': ROLE_TOY,
+  'what-the-reader-believes': REASONS_TOY,
+  'where-agreement-comes-from': APPROVAL_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;
