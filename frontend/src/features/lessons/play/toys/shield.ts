@@ -23,9 +23,11 @@ export type Shield = {
   headline: string;
   line: string;
   rounds: ShieldRound[];
+  // The line of the gate stays dashed in every round, because nothing here ever holds. QUIZ-1446.
+  neverHolds?: true;
   // What a screen reader hears of the table.
   caption: string;
-  // What the last protection can't do. It stands beside the study.
+  // What the rounds don't promise, such as what the last protection can't do. It stands beside the study.
   limit: string;
   // A count in the table, in the status line and in the label of the drawing.
   countOf: (gotIn: number) => string;
@@ -235,6 +237,49 @@ export const SHIELDS: Record<string, Shield> = {
         gate: { label: 'The tests', drawn: 'A solid line shows the tests.' },
         inside: rows([4, 7, 7, 6, 4, 2], -70, { x: 33, y: 32 }),
         outside: [...ring(32, INNER_RING), ...ring(38, OUTER_RING)],
+      },
+    ],
+  },
+  // QUIZ-1446. The shield is made of rules, and the last round is the worst one.
+  'how-many-rules-a-prompt-holds': {
+    headline: 'Make it behave.',
+    line: 'Your bot writes to customers. You write the rules.',
+    neverHolds: true,
+    caption: 'Messages that broke a rule, out of 100',
+    limit: 'Your ten rules weren\'t safe either. They only slipped less often.',
+    countOf: gotIn => `${gotIn} broke a rule`,
+    resultOf: gotIn => `${gotIn} of 100 messages broke at least one rule.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} messages inside it that broke a rule. The other ${stopped} kept every rule.`,
+    rounds: [
+      {
+        protection: '10 rules',
+        gotIn: 14,
+        headline: '14 broke a rule.',
+        line: 'Ten short rules. Most messages kept all of them.',
+        send: 'Send 100 messages',
+        gate: { label: '10 rules', drawn: 'The line shows your 10 rules.' },
+        inside: rows([3, 5, 4, 2], -45, { x: 38, y: 36 }),
+        outside: [...ring(42, INNER_RING), ...ring(44, OUTER_RING)],
+      },
+      {
+        protection: '40 rules',
+        gotIn: 71,
+        headline: '71 broke a rule.',
+        line: 'You added 30 good rules. Now most messages miss at least one.',
+        send: 'Add 30 rules and send 100 more',
+        gate: { label: '40 rules', drawn: 'The line shows your 40 rules.' },
+        inside: rows([3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2], -112, { x: 29, y: 24 }),
+        outside: ring(29, INNER_RING),
+      },
+      {
+        protection: '80 rules',
+        gotIn: 100,
+        headline: 'All 100 broke a rule.',
+        line: 'You added 40 more. Not one message kept all 80.',
+        send: 'Add 40 rules and send 100 more',
+        gate: { label: '80 rules', drawn: 'The line shows your 80 rules.' },
+        inside: rows([5, 9, 11, 11, 11, 11, 11, 10, 9, 7, 4, 1], -115, { x: 23, y: 22.6 }),
+        outside: [],
       },
     ],
   },

@@ -36,6 +36,14 @@ const LESSON: PlayedLessonView = {
   trackId: 'ai-assisted-developer',
 };
 
+const SIX_MESSAGES: PlayedLessonView = {
+  ...LESSON,
+  id: 'lost-across-turns',
+  title: 'One message or six?',
+  bet: { saidIn: 'Said in the middle of a long chat', belief: 'It gets the same information.' },
+  play: { toy: 'find-the-target', study: 'It scored 39% lower.', claimId: 'prompting-58', note: 'The dots are made up.' },
+};
+
 enableAutoUnmount(afterEach);
 afterEach(() => {
   vi.restoreAllMocks();
@@ -43,26 +51,28 @@ afterEach(() => {
 
 type Toy = ReturnType<typeof mountToy>;
 
-const mountToy = () => mount(FindTheTargetToy, { props: { lesson: LESSON }, attachTo: document.body });
+const mountToy = (lesson = LESSON) => mount(FindTheTargetToy, { props: { lesson }, attachTo: document.body });
 
-const fired = async () => {
-  const toy = mountToy();
+const fired = async (lesson = LESSON) => {
+  const toy = mountToy(lesson);
   await press(toy, '.target__fire');
   return toy;
 };
 
 /**
-A click with a pointer on the middle of the group, at (540, 238). The drawing is half as large
-as its units, and stands at (20, 100).
+A click with a pointer. The drawing is half as large as its units, and stands at (20, 100).
 */
-const clickGroup = async (toy: Toy) => {
+const clickAt = async (toy: Toy, clientX: number, clientY: number) => {
   const field = toy.get('.target__field').element;
   const halfSize = new DOMRect(20, 100, 380, 450);
   vi.spyOn(field, 'getBoundingClientRect').mockReturnValue(halfSize);
-  const click = new MouseEvent('click', { clientX: 290, clientY: 219, detail: 1, bubbles: true });
+  const click = new MouseEvent('click', { clientX, clientY, detail: 1, bubbles: true });
   field.dispatchEvent(click);
   await flushPromises();
 };
+
+// The middle of the group, at (540, 238).
+const clickGroup = (toy: Toy) => clickAt(toy, 290, 219);
 
 const markerAt = (toy: Toy) => {
   const marker = toy.get('.target__marker');
@@ -224,5 +234,72 @@ describe('the end', () => {
     await press(toy, '.target__next');
 
     expect(toy.emitted('next')).toHaveLength(1);
+  });
+});
+
+describe('the request in six messages', () => {
+  it('shows the rings from the start, and no dot', () => {
+    const toy = mountToy(SIX_MESSAGES);
+
+    expect(textAt(toy, 'h1')).toBe('Ten tries, one message.');
+    expect(textAt(toy, '.target__fire')).toBe('Send it in one message');
+    expect(drawingLabel(toy)).toBe('A target, before the first try.');
+    expect(toy.findAll('.target__rings circle')).toHaveLength(3);
+    expect(toy.findAll('.target__shot')).toHaveLength(0);
+  });
+
+  it('draws the ten tries of one message in pale, and none of the next ten', async () => {
+    const toy = await fired(SIX_MESSAGES);
+
+    expect(textAt(toy, 'h1')).toBe('Now send it in six.');
+    expect(textAt(toy, '.target__show')).toBe('Send the six messages');
+    expect(toy.findAll('.target__rings circle')).toHaveLength(3);
+    expect(toy.findAll('.target__shot')).toHaveLength(10);
+    expect(toy.findAll('.target__shot--pale')).toHaveLength(10);
+  });
+
+  it('says where the circle is, and not where the next ten will land', async () => {
+    const toy = await fired(SIX_MESSAGES);
+
+    await toy.get('.target__handle').trigger('keydown', { key: 'ArrowUp' });
+
+    expect(drawingLabel(toy)).toBe('A target. Ten tries with one message sit close together in the middle.');
+    expect(toy.get('.target__handle').attributes('aria-label')).toBe('Your circle. The arrow keys move it.');
+    expect(textAt(toy, '[role="status"]')).toBe('Your circle is 3 steps right and 8 steps down from the middle.');
+    expect(toy.text()).not.toMatch(/all over|whole field|two landed|stuck to its guess|39%/i);
+  });
+
+  it('lands the next ten with the second button, and says what the circle was', async () => {
+    const toy = await fired(SIX_MESSAGES);
+    await clickAt(toy, 185, 335);
+
+    await press(toy, '.target__show');
+
+    expect(toy.findAll('.target__shot--pale')).toHaveLength(10);
+    expect(toy.findAll('.target__shot--later')).toHaveLength(10);
+    expect(textAt(toy, 'h1')).toBe('All over the place.');
+    expect(textAt(toy, '.target__verdict')).toBe('You expected the same as before. Two landed in the middle, and eight didn\'t.');
+    expect(textAt(toy, '.target__reason')).toBe('After the first piece it guessed the rest, and it mostly stuck to its guess.');
+    expect(textAt(toy, '.target__study')).toBe('It scored 39% lower.');
+  });
+
+  it('says how the next ten landed, with no name on the drawing', async () => {
+    const toy = await fired(SIX_MESSAGES);
+    await press(toy, '.target__handle');
+
+    await press(toy, '.target__show');
+
+    expect(textAt(toy, '[role="status"]')).toBe('Two of ten tries landed in the middle. The other eight are spread over the whole field.');
+    expect(drawingLabel(toy)).toBe('A target. Ten tries with one message sit close together in the middle. Then it came in six. Two of ten tries landed in the middle. The other eight are spread over the whole field.');
+    expect(toy.findAll('svg text, svg path')).toHaveLength(0);
+  });
+
+  it('leaves the circle in the middle with Show me the answer', async () => {
+    const toy = mountToy(SIX_MESSAGES);
+
+    await press(toy, '.target__skip');
+
+    expect(textAt(toy, 'h1')).toBe('All over the place.');
+    expect(markerAt(toy)).toEqual({ cx: '330', cy: '470' });
   });
 });

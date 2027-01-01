@@ -2,14 +2,19 @@ import type { CoverTone } from '../../../subject-covers';
 
 /**
 QUIZ-1428. The shape of each boss, by the id of its lesson. It is a bar chart on a canvas of
-560 by 440, like the cover of How LLMs Work. Every bar stands on the ground, and the first
-bar in the list falls first. A lesson has two bars for each question of its fight.
+560 by 440, like the cover of How LLMs Work. A bar stands on the ground, unless it has a
+`lift`. The first bar in the list falls first. A lesson has two bars for each question of its fight.
 */
 export type Bar = { x: number; width: number; height: number; tone: CoverTone };
 /**
+`lift` is how far a bar stands above the ground. The bosses of Prompting are lines of text, which
+stand over each other. QUIZ-1444.
+*/
+export type BossBar = Bar & { lift?: number };
+/**
 `isWatching` gives each bar two small eyes. QUIZ-1432.
 */
-export type BossShape = { face: Omit<Bar, 'tone'>; bars: Bar[]; isWatching?: boolean };
+export type BossShape = { face: Omit<Bar, 'tone'>; bars: BossBar[]; isWatching?: boolean };
 
 export const CANVAS = { width: 560, height: 440 };
 
@@ -145,6 +150,78 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 92, width: 54, height: 210, tone: 'light' },
       { x: 352, width: 54, height: 170, tone: 'light' },
       { x: 154, width: 54, height: 310, tone: 'mid' },
+    ],
+  },
+  // Six equal lines, and one is pushed in a little.
+  'how-much-format-moves-a-model': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 24, width: 170, height: 34, lift: 220, tone: 'light' },
+      { x: 366, width: 170, height: 34, lift: 220, tone: 'light' },
+      { x: 24, width: 170, height: 34, lift: 60, tone: 'mid' },
+      { x: 366, width: 170, height: 34, lift: 60, tone: 'mid' },
+      { x: 24, width: 170, height: 34, lift: 140, tone: 'light' },
+      { x: 386, width: 170, height: 34, lift: 140, tone: 'light' },
+    ],
+  },
+  // Six thick blocks that wall it in.
+  'how-many-rules-a-prompt-holds': {
+    face: { x: 218, width: 124, height: 330 },
+    bars: [
+      { x: 14, width: 194, height: 78, lift: 196, tone: 'mid' },
+      { x: 352, width: 194, height: 78, lift: 196, tone: 'light' },
+      { x: 14, width: 194, height: 78, lift: 106, tone: 'light' },
+      { x: 352, width: 194, height: 78, lift: 106, tone: 'mid' },
+      { x: 14, width: 194, height: 78, lift: 16, tone: 'mid' },
+      { x: 352, width: 194, height: 78, lift: 16, tone: 'light' },
+    ],
+  },
+  // A very tall face with very little under it.
+  'what-an-expert-persona-does': {
+    face: { x: 218, width: 124, height: 420 },
+    bars: [
+      { x: 148, width: 60, height: 26, lift: 110, tone: 'light' },
+      { x: 352, width: 60, height: 26, lift: 110, tone: 'mid' },
+      { x: 128, width: 80, height: 26, lift: 66, tone: 'mid' },
+      { x: 352, width: 80, height: 26, lift: 66, tone: 'light' },
+      { x: 108, width: 100, height: 26, lift: 22, tone: 'light' },
+      { x: 352, width: 100, height: 26, lift: 22, tone: 'mid' },
+    ],
+  },
+  // Five lines that it shows you, and one that it doesn't.
+  'is-the-stated-reason-the-real-reason': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 24, width: 180, height: 30, lift: 300, tone: 'light' },
+      { x: 24, width: 150, height: 30, lift: 244, tone: 'light' },
+      { x: 24, width: 170, height: 30, lift: 188, tone: 'light' },
+      { x: 24, width: 120, height: 30, lift: 132, tone: 'light' },
+      { x: 24, width: 160, height: 30, lift: 76, tone: 'light' },
+      { x: 376, width: 130, height: 30, lift: 20, tone: 'mid' },
+    ],
+  },
+  // Six pieces that don't belong together.
+  'lost-across-turns': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 20, width: 74, height: 34, lift: 320, tone: 'light' },
+      { x: 474, width: 74, height: 34, lift: 280, tone: 'mid' },
+      { x: 118, width: 74, height: 34, lift: 190, tone: 'mid' },
+      { x: 366, width: 74, height: 34, lift: 170, tone: 'light' },
+      { x: 34, width: 74, height: 34, lift: 60, tone: 'light' },
+      { x: 452, width: 74, height: 34, lift: 40, tone: 'mid' },
+    ],
+  },
+  // Long lines at the top, and nothing under them.
+  'what-makes-someone-good-at-prompting': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 14, width: 190, height: 34, lift: 310, tone: 'light' },
+      { x: 356, width: 190, height: 34, lift: 310, tone: 'light' },
+      { x: 84, width: 120, height: 34, lift: 240, tone: 'mid' },
+      { x: 356, width: 120, height: 34, lift: 240, tone: 'mid' },
+      { x: 144, width: 60, height: 34, lift: 170, tone: 'light' },
+      { x: 356, width: 60, height: 34, lift: 170, tone: 'light' },
     ],
   },
 };

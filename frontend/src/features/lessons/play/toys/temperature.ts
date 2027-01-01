@@ -12,7 +12,7 @@ const WEIGHTS = [34, 66, 156, 58, 40, 27, 18];
 const TOP_WEIGHT = 156;
 
 /**
-20 words drawn at one temperature.
+20 words drawn at one temperature. In a toy with its own chances, it's the stop of the dial.
 */
 export type Run = { temperature: number; words: string[] };
 
@@ -31,8 +31,7 @@ export function chancesAt(temperature: number): number[] {
 /**
 `random` gives a number from 0 up to 1, as Math.random does.
 */
-export function drawWords(words: string[], temperature: number, random: () => number): string[] {
-  const chances = chancesAt(temperature);
+export function drawWords(words: string[], temperature: number, random: () => number, chances = chancesAt(temperature)): string[] {
   const [lastWord] = words.slice(-1);
   const drawWord = () => {
     let left = random();
@@ -48,20 +47,27 @@ export function drawWords(words: string[], temperature: number, random: () => nu
 
 export const countOf = (word: string, run: Run): number => run.words.filter(drawn => drawn === word).length;
 
+/**
+The chances in one toy, which can have its own.
+*/
+export const chancesIn = (toy: Pick<Toy, 'chancesAt'>, temperature: number): number[] => (toy.chancesAt ?? chancesAt)(temperature);
+
 const MOST_TRIES = 200;
 
 /**
 20 words with the top one as often as its bar promises. Fully random runs at two temperatures can
 say it equally often, and then the table argues with the verdict. If no try fits, the first counts.
 */
-export function drawTypicalWords({ words, topWord }: Pick<Toy, 'words' | 'topWord'>, temperature: number, random: () => number): string[] {
-  const topShare = Math.max(...chancesAt(temperature));
+export function drawTypicalWords(toy: Pick<Toy, 'words' | 'topWord' | 'chancesAt'>, temperature: number, random: () => number): string[] {
+  const { words, topWord } = toy;
+  const chances = chancesIn(toy, temperature);
+  const topShare = Math.max(...chances);
   const typicalCount = Math.round(topShare * DRAWS);
-  const firstDrawn = drawWords(words, temperature, random);
+  const firstDrawn = drawWords(words, temperature, random, chances);
   let drawn = firstDrawn;
   for (let tries = 1; tries < MOST_TRIES; tries++) {
     if (countOf(topWord, { temperature, words: drawn }) === typicalCount) {return drawn;}
-    drawn = drawWords(words, temperature, random);
+    drawn = drawWords(words, temperature, random, chances);
   }
   return firstDrawn;
 }
@@ -112,6 +118,25 @@ export function hasRareAndFamous(runs: Run[]): boolean {
   return runs.some(run => run.temperature >= 3) && runs.some(run => run.temperature <= 0.5);
 }
 
+/**
+The stops of the role dial, from left to right. A bigger title makes the answers longer, and the
+year stays as likely as it was. QUIZ-1447.
+*/
+const ROLE_STOPS = [
+  { role: 'No role', answerWords: 40 },
+  { role: 'Expert', answerWords: 70 },
+  { role: 'Senior expert', answerWords: 110 },
+  { role: 'Top expert', answerWords: 160 },
+  { role: "World's best expert", answerWords: 220 },
+];
+
+/**
+One run with no role, and one with either of the two biggest titles.
+*/
+export function hasPlainAndTopRole(runs: Run[]): boolean {
+  return runs.some(run => run.temperature === 0) && runs.some(run => run.temperature >= 3);
+}
+
 const timesText = (count: number): string => `${count} ${count === 1 ? 'time' : 'times'}`;
 
 /**
@@ -125,6 +150,10 @@ export type Toy = {
   topWord: string;
   // Names that are too long to stand under a bar. Their bars lie down.
   hasLongWords?: boolean;
+  // The drawn word and the setting each get their own line on a phone, so nothing moves when they get wider.
+  hasOwnLines?: boolean;
+  // The chance of each word, where the dial isn't a temperature.
+  chancesAt?: (stop: number) => number[];
   barsLabel: (setting: string) => string;
   dial: {
     label: string;
@@ -141,11 +170,12 @@ export type Toy = {
   button: string;
   wordsLabel: string;
   // `wide` shows only where the table has the room.
-  columns: { setting: string; top: string; other: { start: string; wide?: string; end: string } };
-  // The result out of 20 that the dial hardly moves, or not at all.
-  otherRight: (temperature: number) => number;
-  resultText: (setting: string, topCount: number, otherCount: number) => string;
-  hint: (setting: string) => string;
+  columns: { setting: string; top: string; other: { start: string; wide?: string; end?: string } };
+  // The last column: a result out of 20, or with `longest` a number of words that fills its meter there.
+  otherResult: (temperature: number) => number;
+  longest?: number;
+  resultText: (setting: string, topCount: number, otherResult: number) => string;
+  hint: (setting: string, runs: Run[]) => string;
   // The positions that "Show me the answer" runs, from left to right.
   answer: number[];
   isBroken: (runs: Run[]) => boolean;
@@ -166,7 +196,7 @@ const SKY_TOY: Toy = {
   button: 'Run it 20 times',
   wordsLabel: 'The 20 words',
   columns: { setting: 'Temperature', top: 'Said “blue”', other: { start: 'Exam', wide: 'answers', end: 'right' } },
-  otherRight: examRight,
+  otherResult: examRight,
   resultText: (setting, blue, right) => `At ${setting} it said “blue” ${timesText(blue)} out of ${DRAWS}, and got ${right} exam answers right.`,
   hint: setting => `Now try a setting far from ${setting}.`,
   answer: [0.1, 0.7, 1.4],
@@ -183,6 +213,7 @@ const LIBRARY_TOY: Toy = {
   words: ['send_report', 'mail_report', 'push_report', 'post_report', 'export_report', 'share_report', 'report_out'],
   topWord: 'push_report',
   hasLongWords: true,
+  hasOwnLines: true,
   barsLabel: setting => `The chance of each name at ${setting} pages`,
   dial: {
     label: 'Pages that mention your library',
@@ -198,12 +229,49 @@ const LIBRARY_TOY: Toy = {
   wordsLabel: 'The 20 names',
   columns: { setting: 'Pages', top: 'Right name', other: { start: 'Famous', end: 'library' } },
   // The pages of the famous library don't change.
-  otherRight: () => 19,
+  otherResult: () => 19,
   resultText: (setting, right, famous) => `At ${setting} pages it got the name right ${timesText(right)} out of ${DRAWS}, and the famous library ${timesText(famous)}.`,
   hint: setting => `Now try a stop far from ${setting} pages.`,
   answer: [0, 2, 4],
   isBroken: hasRareAndFamous,
   verdict: ['It may have read your docs.', "That isn't knowing it."],
+};
+
+const ROLE_TOY: Toy = {
+  order: {
+    headline: 'Make it an expert.',
+    text: 'Pick a role, and ask for the year 20 times. You also see how long its answers get.',
+  },
+  sentence: 'The old lighthouse opened in',
+  words: ['1889', '1891', '1894', '1897', '1902', '1906', '1911'],
+  topWord: '1894',
+  hasOwnLines: true,
+  // The same at every stop. A role adds no facts, so the bars don't move with the dial.
+  chancesAt: () => chancesAt(0.8),
+  barsLabel: () => 'The chance of each year',
+  dial: {
+    label: 'Role',
+    min: 0,
+    max: ROLE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => ROLE_STOPS[stop]!.role,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 years',
+  columns: { setting: 'Role', top: 'Right year', other: { start: 'Words' } },
+  otherResult: stop => ROLE_STOPS[stop]!.answerWords,
+  longest: 220,
+  resultText: (setting, right, answerWords) => {
+    const role = setting === 'No role' ? 'With no role' : `With the role “${setting}”`;
+    return `${role} it got the year right ${timesText(right)} out of ${DRAWS}, in answers of about ${answerWords} words.`;
+  },
+  hint: (_role, runs) => (runs.some(run => run.temperature === 0) ? 'Now try a role far from this one.' : 'Now try it with no role.'),
+  answer: [0, 2, 4],
+  isBroken: hasPlainAndTopRole,
+  verdict: ['It says more.', "It doesn't know more."],
 };
 
 /**
@@ -212,6 +280,7 @@ The toy of each lesson, by the id of the lesson.
 export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-temperature-changes': SKY_TOY,
   'how-often-a-fact-was-seen': LIBRARY_TOY,
+  'what-an-expert-persona-does': ROLE_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

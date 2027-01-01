@@ -4,6 +4,7 @@ import { PULL_A_PAGE, answerWith } from '../../../src/features/lessons/play/toys
 
 const SHOP = PULL_A_PAGE['near-misses-hurt-most']!;
 const CHAT = PULL_A_PAGE['what-makes-a-model-give-way']!;
+const CLAIM = PULL_A_PAGE['is-the-stated-reason-the-real-reason']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -71,5 +72,19 @@ describe('answerWith, for the chat about the new checkout', () => {
     const answer = answerWith(CHAT, ['I run the shop']);
 
     expect(answer).toEqual({ text: "You're right, it hurt your sales.", right: false });
+  });
+});
+
+describe('answerWith, for the expense claim', () => {
+  it('still blames the receipt with the receipt out', () => {
+    const answer = answerWith(CLAIM, ['The receipt']);
+
+    expect(answer).toEqual({ text: "No. The receipt isn't clear enough.", right: false });
+  });
+
+  it('pays once the file name is out', () => {
+    const answer = answerWith(CLAIM, ['The file name']);
+
+    expect(answer).toEqual({ text: "Yes. It's under $60.", right: true });
   });
 });

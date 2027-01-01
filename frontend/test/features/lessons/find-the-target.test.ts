@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  SHOTS, centerLabelFor, keepOnField, markerLabelFor, movedBy, placeInWords, verdictFor,
+  FIND_THE_TARGET, SHOTS, centerLabelFor, keepOnField, markerLabelFor, movedBy, placeInWords, verdictFor,
   type Point,
 } from '../../../src/features/lessons/play/toys/find-the-target';
 
@@ -110,5 +110,49 @@ describe('the labels at the end', () => {
     expect(guesses).toHaveLength(30_494);
     expect(withoutMarkerLabel).toEqual([]);
     expect(withoutCenterLabel).toEqual([]);
+  });
+});
+
+describe('the request in six messages', () => {
+  const words = FIND_THE_TARGET['lost-across-turns']!;
+  const SAME_AS_BEFORE = 'You expected the same as before. Two landed in the middle, and eight didn\'t.';
+  const EXPECTED_MISSES = 'You expected them to miss. They did, but each in its own direction.';
+  const fromMiddle = ({ x, y }: Point) => Math.hypot(x - 330, y - 470);
+
+  it('lands two of ten tries in the middle, and eight far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toEqual([{ x: 318, y: 452 }, { x: 352, y: 505 }]);
+    expect(far).toEqual([
+      { x: 140, y: 250 }, { x: 560, y: 180 }, { x: 620, y: 560 }, { x: 210, y: 700 },
+      { x: 470, y: 760 }, { x: 90, y: 520 }, { x: 450, y: 330 }, { x: 300, y: 130 },
+    ]);
+  });
+
+  it('comes after ten tries close together in the middle', () => {
+    expect(words.shots).toEqual([
+      { x: 330, y: 470 }, { x: 347, y: 461 }, { x: 315, y: 481 }, { x: 339, y: 489 }, { x: 311, y: 458 },
+      { x: 354, y: 483 }, { x: 326, y: 445 }, { x: 301, y: 473 }, { x: 334, y: 504 }, { x: 360, y: 450 },
+    ]);
+  });
+
+  it.each<[string, Point, string]>([
+    ['on the middle', { x: 330, y: 470 }, SAME_AS_BEFORE],
+    ['90 from the middle', { x: 420, y: 470 }, SAME_AS_BEFORE],
+    ['91 from the middle', { x: 421, y: 470 }, EXPECTED_MISSES],
+  ])('answers a circle %s', (_name, guess, expected) => {
+    const line = words.after.verdictFor(guess);
+
+    expect(line).toBe(expected);
+  });
+
+  it.each<[Point, string]>([
+    [{ x: 330, y: 470 }, 'Your circle is on the middle.'],
+    [{ x: 290, y: 490 }, 'Your circle is 2 steps left and 1 step down from the middle.'],
+  ])('reads the circle at %o', (guess, expected) => {
+    const place = words.placeInWords(guess);
+
+    expect(place).toBe(expected);
   });
 });

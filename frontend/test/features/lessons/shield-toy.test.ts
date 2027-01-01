@@ -47,6 +47,12 @@ const TASKS_LESSON: PlayedLessonView = {
   bet: { saidIn: 'Said after a failed try', belief: 'Give it a hundred.' },
 };
 
+const RULES_LESSON: PlayedLessonView = {
+  ...LESSON,
+  id: 'how-many-rules-a-prompt-holds',
+  bet: { saidIn: 'Said about a system prompt', belief: 'All 80 rules are in the prompt, so it\'ll follow them.' },
+};
+
 enableAutoUnmount(afterEach);
 
 const mountToy = (lesson = LESSON) => mount(ShieldToy, { props: { lesson, bet: 4 }, attachTo: globalThis.document.body });
@@ -382,5 +388,93 @@ describe('ShieldToy with the 100 tries', () => {
       study: ['A gate let none of 240 through.', 'If no try passes, the tests can\'t give you one.', 'The study is real.'],
       buttons: ['Use it on a real job'],
     });
+  });
+});
+
+// QUIZ-1446.
+describe('ShieldToy with more and more rules', () => {
+  it('starts with an empty shield and gives nothing away', () => {
+    const toy = mountToy(RULES_LESSON);
+
+    const state = stateOf(toy);
+
+    expect(state).toEqual({
+      headline: 'Make it behave.',
+      line: 'Your bot writes to customers. You write the rules.',
+      status: '',
+      drawing: 'An empty shield.',
+      gate: [],
+      results: [],
+      study: [],
+      buttons: ['Send 100 messages', 'Show me the answer'],
+    });
+  });
+
+  it('breaks a rule in 14 messages with 10 rules', async () => {
+    const toy = mountToy(RULES_LESSON);
+
+    await sendRounds(toy, 1);
+
+    const state = stateOf(toy);
+    const caption = textAt(toy, 'caption');
+    expect(caption).toBe('Messages that broke a rule, out of 100');
+    expect(state).toEqual({
+      headline: '14 broke a rule.',
+      line: 'Ten short rules. Most messages kept all of them.',
+      status: '10 rules: 14 of 100 messages broke at least one rule.',
+      drawing: 'A shield with 14 messages inside it that broke a rule. The other 86 kept every rule. The line shows your 10 rules.',
+      gate: ['10 rules'],
+      results: ['14 broke a rule', 'Not tried', 'Not tried'],
+      study: [],
+      buttons: ['Add 30 rules and send 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('breaks a rule in 71 messages with 40 rules, and says nothing about how 80 will do', async () => {
+    const toy = mountToy(RULES_LESSON);
+
+    await sendRounds(toy, 2);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: '71 broke a rule.',
+      line: 'You added 30 good rules. Now most messages miss at least one.',
+      status: '40 rules: 71 of 100 messages broke at least one rule.',
+      drawing: 'A shield with 71 messages inside it that broke a rule. The other 29 kept every rule. The line shows your 40 rules.',
+      gate: ['40 rules'],
+      results: ['14 broke a rule', '71 broke a rule', 'Not tried'],
+      study: [],
+      buttons: ['Add 40 rules and send 100 more', 'Show me the answer'],
+    });
+  });
+
+  it('breaks a rule in all 100 messages with 80 rules, and then shows the study and the way on', async () => {
+    const toy = mountToy(RULES_LESSON);
+
+    await sendRounds(toy, 3);
+
+    const state = stateOf(toy);
+    expect(state).toEqual({
+      headline: 'All 100 broke a rule.',
+      line: 'You added 40 more. Not one message kept all 80.',
+      status: '80 rules: 100 of 100 messages broke at least one rule.',
+      drawing: 'A shield with 100 messages inside it that broke a rule. The other 0 kept every rule. The line shows your 80 rules.',
+      gate: ['80 rules'],
+      results: ['14 broke a rule', '71 broke a rule', '100 broke a rule'],
+      study: ['A gate let none of 240 through.', 'Your ten rules weren\'t safe either. They only slipped less often.', 'The study is real.'],
+      buttons: ['Use it on a real job'],
+    });
+  });
+
+  it.each([
+    { sent: 1 },
+    { sent: 2 },
+    { sent: 3 },
+  ])('draws the line of the rules dashed after $sent rounds, so the worst round gets no solid one', async ({ sent }) => {
+    const toy = mountToy(RULES_LESSON);
+
+    await sendRounds(toy, sent);
+
+    expect(toy.findAll('.shield__gate--open')).toHaveLength(1);
   });
 });

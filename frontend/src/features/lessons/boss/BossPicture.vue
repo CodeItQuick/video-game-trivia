@@ -46,6 +46,7 @@ const bars = computed(() => {
   const goneNow = life.full - life.left;
   const drawn = shape.bars.map((bar, index) => ({
     ...bar,
+    top: CANVAS.height - (bar.lift ?? 0) - bar.height,
     isGone: index < goneBefore,
     isFalling: index >= goneBefore && index < goneNow,
     motion: { '--way': index % 2 === 0 ? 1 : -1, '--fall-delay': `${(index - goneBefore) * FALL_APART}ms` },
@@ -68,15 +69,15 @@ const eyes = computed(() => (look === undefined ? {} : { '--look-x': '9px', '--l
   <svg class="fight-boss" :class="motion" :viewBox="`0 0 ${CANVAS.width} ${CANVAS.height}`" role="img" :aria-label="label" :style="eyes">
     <g class="fight-boss__all">
       <g
-        v-for="bar in bars"
-        :key="bar.x"
+        v-for="(bar, index) in bars"
+        :key="index"
         class="fight-boss__bar"
         :class="{ 'fight-boss__bar--gone': bar.isGone, 'fight-boss__bar--falls': bar.isFalling }"
         :style="bar.motion"
       >
-        <rect :x="bar.x" :y="CANVAS.height - bar.height" :width="bar.width" :height="bar.height" :fill="`var(--cover-${bar.tone})`" />
+        <rect :x="bar.x" :y="bar.top" :width="bar.width" :height="bar.height" :fill="`var(--cover-${bar.tone})`" />
         <template v-if="shape.isWatching">
-          <circle v-for="side in BAR_EYES" :key="side" :cx="bar.x + bar.width * side" :cy="CANVAS.height - bar.height + 26" r="4.5" class="fight-boss__eye" />
+          <circle v-for="side in BAR_EYES" :key="side" :cx="bar.x + bar.width * side" :cy="bar.top + 26" r="4.5" class="fight-boss__eye" />
         </template>
       </g>
       <g class="fight-boss__core" :style="{ '--feet': `${faceMiddle}px` }">

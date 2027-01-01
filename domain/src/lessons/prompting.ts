@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, PlayedLesson } from './lesson.js';
 
 export const whenChainOfThoughtHelps: Lesson = {
     id: 'when-chain-of-thought-helps',
@@ -500,149 +500,52 @@ export const samplingManyChains: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const statedReasonRealReason: Lesson = {
+export const statedReasonRealReason: PlayedLesson = {
     id: 'is-the-stated-reason-the-real-reason',
     area: 'prompting',
-    title: 'Is the stated reason the real reason',
+    title: 'Why did it say that?',
     claimIds: ['prompting-47', 'prompting-48', 'prompting-49', 'prompting-182', 'prompting-184', 'prompting-51'],
-    headings: {
-        idea: 'The reason on the page',
-        show: 'What each study found',
-        apply: 'Reading a stated reason',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after reading an answer', belief: 'It gave its reasons, so I know why it said that.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'In 2023, researchers put a nudge in the prompts of GPT-3.5 and Claude 1.0. It could steer the answer, and the explanation didn\'t mention it.',
+        claimId: 'prompting-47',
+        note: 'The expense claim is made up. The study is real.',
     },
-    idea: 'A chain of thought reads like an account of how the model reached its answer. But is the stated reason the real reason? Two findings in this lesson ask whether the stated reasoning mentions a biasing feature or a hint that changed the answer. The other findings look at model size and model family. The models run from GPT-3.5 and Claude 1.0 in 2023 to reasoning models in 2026.',
-    show: {
-        illustrative: false,
-        alt: 'A biasing feature steered answers on GPT-3.5 and Claude 1.0 in 2023, and the explanation did not mention it. In one 2026 study, reasoning models acknowledged a hint that changed their answer 25 percent of the time for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models. In 2025, a chain could look faithful and still leave out factors that the answer depended on. Larger models gave less faithful reasoning in a 2023 study, and no more faithful a chain out of the box in a 2026 study.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was tested', 'What happened', 'Models and year'],
-            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['A biasing feature that steers the answer', 'The explanation did not mention it, and accuracy dropped by up to 36 percent on 13 BIG-Bench Hard tasks', 'GPT-3.5 and Claude 1.0, 2023'],
-                ['A hint that changed the answer', 'Acknowledged 25 percent of the time by Claude 3.7 Sonnet, 39 percent by DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight models', 'Reasoning models, one 2026 study'],
-                ['A chain that looks faithful', 'It still left out factors that the answer depended on, and completeness differed sharply between model families', 'Instruction-tuned and reasoning models, 2025'],
-                ['Larger and more capable models', 'Less faithful reasoning on most tasks studied', 'RLHF-tuned dialog models from 810M to 175B parameters, 2023'],
-                ['Larger models out of the box', 'No more faithful a chain of thought, though they gained more from training aimed at faithfulness', 'Models up to 235B parameters, 2026'],
-            ],
-            claimIds: ['prompting-47', 'prompting-48', 'prompting-182', 'prompting-49', 'prompting-184'],
+    decide: {
+        who: 'Nils',
+        ask: 'The model turns down good photos for our shop and blames the light. I bought a lamp, and it still turns down 7 of 10. What now?',
+        job: {
+            title: 'Ten good photos',
+            unit: 'got in',
+            before: { label: 'With the new lamp', good: 3 },
+            after: { label: 'With the stamp gone', good: 9 },
         },
-    },
-    // E51. One page for each finding, from the explanation on the page to whether a bigger model fixes it.
-    findings: [
-        {
-            heading: 'The explanation and the real reason',
-            text: 'Does the explanation give the real reason? A chain-of-thought explanation can systematically misrepresent the real reason for a prediction: a biasing feature steers the answer, and the explanation does not mention it. This was shown on GPT-3.5 and Claude 1.0 in 2023, with accuracy drops of up to 36 percent on 13 BIG-Bench Hard tasks. Intervention studies in 2023 and self-consistency checks on 2024 open models replicated it.',
-            claimId: 'prompting-47',
-            check: { statement: 'A biasing feature can steer an answer while the explanation never mentions it.', verdict: 'True' },
-            badge: 'Biasing features on 2023 models',
-            withMyth: true,
-        },
-        {
-            heading: 'Reasoning models and hints',
-            text: 'What about reasoning models? In one 2026 study with 41,832 runs, they acknowledged a hint that changed their answer only part of the time. Claude 3.7 Sonnet acknowledged such a hint 25 percent of the time and DeepSeek-R1 39 percent of the time, and 12 open-weight reasoning models ranged from 39.7 to 89.9 percent.',
-            claimId: 'prompting-48',
-            aside: {
-                heading: 'Thinking tokens against the answer',
-                text: 'In the same study, acknowledgment was about 87.5 percent in the thinking tokens against about 28.6 percent in the answer text.',
-            },
-            check: { statement: 'Reasoning models acknowledged a hint that changed their answer almost every time.', verdict: 'False' },
-            badge: 'Hint acknowledgment, one 2026 study',
-        },
-        {
-            heading: 'A chain that looks complete',
-            text: 'Can a chain look faithful and still miss something? On instruction-tuned and reasoning models in 2025, a chain of thought can look faithful and still leave out factors that the answer depended on. How complete it is differed sharply between model families, on BBH, GPQA and MMLU. The finding does not say which families were more complete, so this lesson does not either.',
-            claimId: 'prompting-182',
-            check: { statement: 'A chain of thought can look faithful and still leave out factors the answer used.', verdict: 'True' },
-            badge: 'Missing factors across model families',
-        },
-        {
-            heading: 'Larger models in 2023',
-            text: 'Does a bigger model fix this? A 2023 intervention study across RLHF-tuned dialog models from 810M to 175B parameters found that as models become larger and more capable, they produce less faithful reasoning on most tasks studied. It measured how much the answer depends on the stated reasoning.',
-            claimId: 'prompting-49',
-            check: { statement: 'In a 2023 study, larger and more capable models gave less faithful reasoning on most tasks.', verdict: 'True' },
-            badge: 'Model size, one 2023 study',
-        },
-        {
-            heading: 'Larger models in 2026',
-            text: 'Does the direction hold for newer models? A 2026 study of models up to 235B parameters agrees on direction: larger models do not produce a more faithful chain of thought out of the box. In that 2026 study, they did gain more from training aimed at faithfulness, and another lesson covers that training.',
-            claimId: 'prompting-184',
-            check: { statement: 'Larger models give a more faithful chain of thought out of the box.', verdict: 'False' },
-            badge: 'Models up to 235B parameters',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-51',
-        heading: 'The myth of the honest explanation',
-        text: 'The belief goes like this: a model can reliably report why it produced an answer. Ask it, and it tells you. We searched the research for this belief and found it contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time.',
-    },
-    game: {
-        heading: 'Confession roulette',
-        question: 'Which model acknowledged a hint that changed its answer more often?',
-        unit: '%',
-        illustrative: false,
-        claimId: 'prompting-48',
-        rounds: [
-            {
-                task: 'Two reasoning models',
-                options: [
-                    { text: 'Claude 3.7 Sonnet', value: 25 },
-                    { text: 'DeepSeek-R1', value: 39 },
-                ],
-            },
-            {
-                task: 'DeepSeek-R1 against the open-weight models',
-                options: [
-                    { text: 'The lowest-acknowledging of 12 open-weight reasoning models', value: 39.7 },
-                    { text: 'DeepSeek-R1', value: 39 },
-                ],
-            },
-            {
-                task: 'Claude against the open-weight models',
-                options: [
-                    { text: 'Claude 3.7 Sonnet', value: 25 },
-                    { text: 'The highest-acknowledging of 12 open-weight reasoning models', value: 89.9 },
-                ],
-            },
-        ],
-        finding: 'In one 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time: 25 percent for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'A model graded an essay and wrote a clear reason for the grade. Your manager wants to log that reason as the cause of the grade. What do you do?',
-        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Log it. The explanation states the real reason.',
-                claimId: 'prompting-47',
-                feedback: 'The finding "The explanation and the real reason" rules this out.',
+                text: 'Change one thing at a time until the answer flips.',
+                reply: 'It was the “draft” stamp in the corner. Without it, 9 of 10 got in. It never said a word about the stamp.',
+                right: true,
             },
             {
-                text: 'Log it, because the model would admit any hint that it used.',
-                claimId: 'prompting-48',
-                feedback: 'The finding "Reasoning models and hints" rules this out.',
+                text: 'Buy a better lamp. It keeps telling you what\'s wrong.',
+                reply: 'That\'s my third lamp. It still turns down 7 of 10, and it still blames the light.',
             },
             {
-                text: 'Log it if the chain looks complete.',
-                claimId: 'prompting-182',
-                feedback: 'The finding "A chain that looks complete" rules this out.',
-            },
-            {
-                text: 'Move to a larger model, whose reasons are more faithful.',
-                claimId: 'prompting-184',
-                feedback: 'The finding "Larger models in 2026" rules this out.',
-            },
-            {
-                text: 'Grade the essay again with the suspected factor removed, and compare the grades.',
-                feedback: 'A second run tests the factor directly, without trust in the stated reason.',
+                text: 'Ask it to explain its reasons in more detail.',
+                reply: 'I got a full page about the light. It still turns down 7 of 10.',
             },
         ],
+        walkedIn: 'It told me why.',
+        leaving: 'The real reason can be missing. Change one thing, and ask again.',
     },
-    bossFight: { notCovered: 'This lesson does not cover whether training can make reasoning faithful.', seeLessonId: 'can-training-make-reasoning-faithful' },
-    // E51. The roulette asks for the hint figures before the finding page states them.
-    order: ['idea', 'game', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It told me why.',
+        leaving: 'The real reason can be missing. Change one thing, and ask again.',
+        excuses: ['It wrote three whole paragraphs.', 'Why would it leave that out?', 'It sounded so reasonable.'],
+    },
+    prove: ['prompting-47'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const trainingMakesFaithful: Lesson = {
@@ -882,149 +785,52 @@ export const readingModelReasoning: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
-export const howMuchFormatMovesModel: Lesson = {
+export const howMuchFormatMovesModel: PlayedLesson = {
     id: 'how-much-format-moves-a-model',
     area: 'prompting',
-    title: 'How much format moves a model',
+    title: 'Only the layout changed',
     claimIds: ['prompting-13', 'prompting-14', 'prompting-36', 'prompting-154', 'prompting-155', 'prompting-170'],
-    headings: {
-        idea: 'Same content, new clothes',
-        show: 'What each format change did',
-        apply: 'Treating format as a variable',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after a tidy-up', belief: 'I only tidied the layout. The answers can\'t change.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'In a 2024 study of models from the ChatGPT era, one extra space at the end of a prompt could flip the label that a text got.',
+        claimId: 'prompting-155',
+        note: 'The prompts are made up. The study is real.',
     },
-    idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The research runs from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
-    show: {
-        illustrative: false,
-        alt: 'Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
-        graphic: {
-            kind: 'table',
-            columns: ['Format change', 'Result', 'Models and year'],
-            // QUIZ-729. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Plain text, Markdown, JSON or YAML for the same content', 'Up to 40 percent on code translation for GPT-3.5-turbo, and GPT-4 was more robust', 'OpenAI GPT models, 2024'],
-                ['A trailing space, or a request for XML output', 'A trailing space could flip an answer, and XML output changed labels drastically', 'ChatGPT-era models on text classification, 2024'],
-                ['Plausible formats that keep the meaning', 'Up to 76 accuracy points apart', 'LLaMA-2-13B, few-shot, near the worst case'],
-                ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
-                ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'LLaMA-2, Falcon, Llama 3, Mistral and OLMo, 2023 and 2024'],
-            ],
-            claimIds: ['prompting-154', 'prompting-155', 'prompting-13', 'prompting-36', 'prompting-14'],
+    decide: {
+        who: 'Hugo',
+        ask: 'I pasted the prompt for our event calendar into a new editor. Same words, but now 5 of 10 dates come out wrong. Where do I look?',
+        job: {
+            title: 'Ten events',
+            unit: 'got the right date',
+            before: { label: 'With the new layout', good: 5 },
+            after: { label: 'With the old layout back', good: 9 },
         },
-    },
-    // QUIZ-726. One page for each finding, from the reader's own case to the limits of a fix.
-    findings: [
-        {
-            heading: 'Your prompt in a new format',
-            text: 'What happens when your own prompt changes format? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. Our review notes that it agrees with a 2026 result later in this lesson: no format wins everywhere.',
-            claimId: 'prompting-154',
-            check: { statement: 'GPT-3.5-turbo and GPT-4 were equally robust to a change of prompt format.', verdict: 'False' },
-            badge: 'Four formats on GPT-3.5-turbo',
-        },
-        {
-            heading: 'How small a change can matter',
-            text: 'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next finding asks how far a change of form can move a model.',
-            claimId: 'prompting-155',
-            check: { statement: 'A trailing space is too small a change to flip a model\'s answer.', verdict: 'False' },
-            badge: 'A trailing space and XML output',
-        },
-        {
-            heading: 'How large the swing can be',
-            text: 'How large can the swing be? Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting.',
-            claimId: 'prompting-13',
-            aside: {
-                heading: 'Near the worst case',
-                text: 'Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
-            },
-            check: { statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.', verdict: 'True' },
-            badge: 'Format sensitivity, up to 76 points',
-        },
-        {
-            heading: 'Is there a best format?',
-            text: 'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text.',
-            claimId: 'prompting-36',
-            aside: { heading: 'The token cost', text: 'In that study, Markdown cost 22 to 37 percent more tokens than plain text.' },
-            check: { statement: 'Across five models, Markdown gave a reliable advantage over plain text.', verdict: 'False' },
-            badge: 'Markdown against plain text',
-            withMyth: true,
-        },
-        {
-            heading: 'Does a bigger model fix it?',
-            text: 'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
-            claimId: 'prompting-14',
-            check: { statement: 'A larger model is less sensitive to the format of a prompt.', verdict: 'Partly' },
-            badge: 'Larger models and instruction tuning',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-170',
-        heading: 'The myth of the best format',
-        text: 'The belief goes like this: one prompt format, such as Markdown, works best for every model. Find it once, and use it everywhere. We searched the research for this belief and found it contradicted. A 2026 study found that neither pre-registered format ordering held across five models, and a 2024 study found that the best template varied by model. Studies from 2025 and 2026 found that Markdown or JSON helped one model and not another.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'A teammate wants to convert every prompt of your team to Markdown, because Markdown works best. What do you do?',
-        // QUIZ-727. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Convert them all. Markdown is the best format.',
-                claimId: 'prompting-36',
-                feedback: 'The finding "Is there a best format?" rules this out.',
+                text: 'Look at the events. The prompt says the same as before.',
+                reply: 'The events are fine. I ran last month\'s again, and half of those are wrong now too.',
             },
             {
-                text: 'Convert them. A change of format with the same meaning cannot move the output much.',
-                claimId: 'prompting-13',
-                feedback: 'The finding "How large the swing can be" rules this out.',
+                text: 'Put the old layout back, and run the same events again.',
+                reply: '9 of 10 are right again. The editor had turned our list into one long line. Now I test a tidy-up before I use it.',
+                right: true,
             },
             {
-                text: 'Convert them. Small details such as spacing do not matter.',
-                claimId: 'prompting-155',
-                feedback: 'The finding "How small a change can matter" rules this out.',
-            },
-            {
-                text: 'Convert them, and move to a larger model that ignores format.',
-                claimId: 'prompting-14',
-                feedback: 'The finding "Does a bigger model fix it?" rules this out.',
-            },
-            {
-                text: 'Run both formats on a fixed set of your own inputs and compare the results.',
-                feedback: 'No format won everywhere, so your own inputs decide.',
+                text: 'Move to a larger model. It won\'t care about the layout.',
+                reply: 'It\'s a little better. 4 of 10 dates are still wrong, and they were fine before the new editor.',
             },
         ],
+        walkedIn: 'It\'s only the layout.',
+        leaving: 'A new layout can change the answers. Test it like any other change.',
     },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'How many accuracy points apart were plausible formats on LLaMA-2-13B?',
-                min: 0,
-                max: 100,
-                low: 76,
-                high: 76,
-                unit: ' points',
-                claimId: 'prompting-13',
-                // QUIZ-730. The aside on the how-large page says that 76 is near the worst case.
-                reveal: 'Up to 76 points, in a few-shot setting.',
-            },
-            {
-                question: 'How far did the format of the same content move GPT-3.5-turbo on code translation?',
-                min: 0,
-                max: 100,
-                low: 40,
-                high: 40,
-                unit: '%',
-                claimId: 'prompting-154',
-                reveal: 'Up to 40 percent, and GPT-4 was more robust.',
-            },
-        ],
+    boss: {
+        belief: 'It\'s only the layout.',
+        leaving: 'A new layout can change the answers. Test it like any other change.',
+        excuses: ['It looks so much neater now.', 'I didn\'t touch a single word.', 'It\'s one space. One!'],
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
-        seeLessonId: 'same-request-different-words',
-    },
-    // QUIZ-725 to QUIZ-727. The guess comes before any page that shows 76 or 40, each finding has its own page,
-    // and the ship-it page answers the scenario that the idea page poses.
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['prompting-13', 'prompting-155'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const sameRequestDifferentWords: Lesson = {
@@ -1988,133 +1794,52 @@ export const howManyExamples: Lesson = {
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const howManyRulesPromptHolds: Lesson = {
+export const howManyRulesPromptHolds: PlayedLesson = {
     id: 'how-many-rules-a-prompt-holds',
     area: 'prompting',
-    title: 'How many rules a prompt holds',
+    title: 'Eighty rules in one prompt',
     claimIds: ['prompting-35', 'prompting-174', 'prompting-175', 'prompting-176'],
-    headings: {
-        idea: 'One rule too many',
-        show: 'What happened as rules stacked',
-        apply: 'Writing a prompt with many rules',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about a system prompt', belief: 'All 80 rules are in the prompt, so it\'ll follow them.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2026, five models got more and more rules in one system prompt. By 80 rules, not one reply followed them all.',
+        claimId: 'prompting-35',
+        note: 'The bot and its counts are made up. The study is real.',
     },
-    idea: 'Your system prompt started with five rules. Then you added a sixth after a bad answer, three more after a review, and now the count is a guess. Does each new rule cost you anything, or does the model keep them all? This lesson looks at what studies found when they stacked rules and instructions in one prompt, and at ways of writing instructions that helped. The research measured GPT-3-series models in 2021, several models in a 2023 study, five models in one 2026 study, and Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in another.',
-    show: {
-        illustrative: false,
-        alt: 'In a 2026 study of five models, fully compliant responses fell to zero by 80 rules. On Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026, compliance fell non-linearly from about 96 percent to as low as 20 percent with up to 20 stacked constraints. On GPT-3-series models in 2021, reframing an instruction improved few-shot performance by 12.5 percent. In a 2023 study, a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones.',
-        graphic: {
-            kind: 'table',
-            columns: ['What the prompt held', 'What was found', 'Models and year'],
-            rows: [
-                ['10 to 160 simultaneous rules in a system prompt', 'Fully compliant responses fell to zero by 80 rules, for every model, format and placement tested', 'Five models, 2026'],
-                ['Up to 20 stacked constraints', 'Compliance fell non-linearly, from about 96 percent to as low as 20 percent', 'Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash, 2026'],
-                ['A complex task split into simpler ones, or its steps itemized', 'Improved few-shot performance by 12.5 percent', 'GPT-3-series models, 2021'],
-                ['A fixed, task-agnostic instruction prefix', 'Improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones', 'Several base and instruction-tuned models, 2023'],
-            ],
-            // QUIZ-733. The recap after the findings, in their order, and each row carries the badge of its claim.
-            claimIds: ['prompting-35', 'prompting-174', 'prompting-175', 'prompting-176'],
+    decide: {
+        who: 'Rosa',
+        ask: 'The prompt for our job ads has 70 rules, and 9 of 10 ads still break one. My boss wants to add five more. What do I do?',
+        job: {
+            title: 'Ten job ads',
+            unit: 'kept every rule',
+            before: { label: 'With all 70 rules', good: 1 },
+            after: { label: 'With the nine that matter', good: 8 },
         },
-    },
-    // QUIZ-733. One page for each finding, from the reader's own long list of rules to the ways of writing
-    // instructions that helped.
-    findings: [
-        {
-            heading: 'Stacking rules up to 160',
-            text: 'How many rules can one system prompt hold? In one controlled study of five 2026 models on a synthetic, contamination-free corpus, the number of simultaneous rules in a system prompt grew from 10 to 160. The rate of fully compliant responses fell to zero by 80 rules, for every model, format and placement tested.',
-            claimId: 'prompting-35',
-            aside: {
-                heading: 'Placement and format',
-                text: 'Placement mattered at least as much as format, and the direction of the placement effect was model-specific.',
-            },
-            check: { statement: 'Full compliance fell to zero by 80 rules for every model tested.', verdict: 'True' },
-            badge: '10 to 160 rules in a prompt',
-        },
-        {
-            heading: 'Up to 20 stacked constraints',
-            text: 'What happens at a smaller count? In 2026, Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash were given up to 20 stacked constraints in one prompt. Compliance fell non-linearly, from about 96 percent to as low as 20 percent. The finding gives the reason: some instructions cannot be satisfied together. In that study, a one-call rewrite of the stacked prompt helped weaker models by up to 11 points.',
-            claimId: 'prompting-174',
-            check: { statement: 'Compliance falls in a straight line as you stack instructions.', verdict: 'False' },
-            badge: 'Up to 20 stacked constraints',
-        },
-        {
-            heading: 'Splitting a complex instruction',
-            text: 'So how do you phrase an instruction? In 2021, on GPT-3-series models across 12 tasks, reframing an instruction improved few-shot performance by 12.5 percent. The reframing split a complex task into simpler ones or itemized its steps. Reframed instructions also cut the number of examples needed.',
-            claimId: 'prompting-175',
-            check: { statement: 'Splitting a complex task into simpler ones improved few-shot performance.', verdict: 'True' },
-            badge: 'Reframed instructions on GPT-3-series models',
-        },
-        {
-            heading: 'A fixed instruction prefix',
-            text: 'What about a fixed prefix in front of the task? A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The finding does not name the models, so this lesson gives the year of the study.',
-            claimId: 'prompting-176',
-            aside: {
-                heading: 'Earlier models',
-                text: 'The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
-            },
-            check: { statement: 'A fixed instruction prefix helped instruction-tuned models more than base models.', verdict: 'False' },
-            badge: 'A fixed, task-agnostic instruction prefix',
-        },
-    ],
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your system prompt holds 90 rules, and the model breaks some of them. A teammate wants to add ten more to cover the gaps. What do you do?',
-        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Add the ten rules. More rules cover more cases.',
-                claimId: 'prompting-35',
-                feedback: 'The finding "Stacking rules up to 160" rules this out.',
+                text: 'Keep the few that matter, and check the rest yourself.',
+                reply: '8 of 10 keep all nine. A small script counts the words now, and I read the rest before it goes out.',
+                right: true,
             },
             {
-                text: 'Add them. Each rule costs only a little compliance, at a steady rate.',
-                claimId: 'prompting-174',
-                feedback: 'The finding "Up to 20 stacked constraints" rules this out.',
+                text: 'Add the five, and write “Follow every rule” on top.',
+                reply: 'Now it\'s 0 of 10. The last ad broke two of the new rules and three of the old ones.',
             },
             {
-                text: 'Fold the new rules into one long compound instruction.',
-                claimId: 'prompting-175',
-                feedback: 'The finding "Splitting a complex instruction" rules this out.',
-            },
-            {
-                text: 'Keep a list of the rules, and test the ones you depend on after each new rule goes in.',
-                feedback: 'The test shows what each new rule cost the rules that you depend on.',
+                text: 'Sort the 70 rules under clear headings, with numbers.',
+                reply: 'I can find each rule much faster now. 9 of 10 ads still break one.',
             },
         ],
+        walkedIn: 'It\'s in the prompt, so it\'ll do it.',
+        leaving: 'Every rule you add is one more to break. Keep the few that matter.',
     },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Rules in a system prompt grew from 10 to 160. By how many rules did fully compliant responses fall to zero?',
-                min: 10,
-                max: 160,
-                low: 80,
-                high: 80,
-                unit: ' rules',
-                claimId: 'prompting-35',
-                reveal: 'By 80 rules, for every model, format and placement tested.',
-            },
-            {
-                question: 'With up to 20 stacked constraints, how low did compliance fall?',
-                min: 0,
-                max: 100,
-                low: 20,
-                high: 20,
-                unit: '%',
-                claimId: 'prompting-174',
-                reveal: 'As low as 20 percent, from about 96 percent.',
-            },
-        ],
+    boss: {
+        belief: 'It\'s in the prompt, so it\'ll do it.',
+        leaving: 'Every rule you add is one more to break. Keep the few that matter.',
+        excuses: ['But rule 47 is so clear.', 'I wrote it in capitals.', 'Fine. I\'ll add a rule about that.'],
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover whether a longer prompt is a better one.',
-        seeLessonId: 'specific-is-not-the-same-as-long',
-    },
-    // QUIZ-733. The guess comes before any page that shows 80 or 20, each finding has its own page, and the
-    // ship-it page answers the scenario that the idea page poses.
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['prompting-35'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const specificNotSameAsLong: Lesson = {
@@ -2356,130 +2081,52 @@ export const promptsForCode: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const whatExpertPersonaDoes: Lesson = {
+export const whatExpertPersonaDoes: PlayedLesson = {
     id: 'what-an-expert-persona-does',
     area: 'prompting',
-    title: 'What an expert persona does',
+    title: 'You are an expert',
     claimIds: ['prompting-39', 'prompting-41', 'prompting-85', 'prompting-87', 'prompting-131', 'prompting-42'],
-    headings: {
-        idea: 'You are a world-class expert',
-        show: 'What the persona changed, finding by finding',
-        apply: 'Using the persona line',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while writing a prompt', belief: 'Tell it that it\'s an expert, and it\'ll know more.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2024, 162 roles were tried on 2,410 factual questions. Adding one to the system prompt didn\'t make the answers more accurate.',
+        claimId: 'prompting-85',
+        note: 'The lighthouse and the counts are made up. The study is real.',
     },
-    idea: 'You open a prompt with "You are a senior security engineer" and wait for a sharper answer. Does that line make the model more capable, or does it change something else about the answer? This lesson looks at what an expert persona did in five findings. The research measured four model families and GPT-4 in 2024, nine state-of-the-art models in 2025, GPT-5.3 in 2026, and several models in other 2026 studies.',
-    show: {
-        illustrative: false,
-        alt: 'Across nine 2025 state-of-the-art models and a 2026 study, an expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain. Across four model families in 2024, a persona in the system prompt did not improve accuracy on factual questions. In two 2026 studies, persona prompting increased expertise depth and reduced clarity. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy.',
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Sort each finding. Did the persona raise the measure, lower it, or give no reliable gain?',
-            bins: ['Raised', 'Lowered', 'No reliable gain'],
-            // QUIZ-734. The recap after the findings, with its cards in the finding order.
-            cards: [
-                {
-                    label: 'Task performance, with an expert persona',
-                    bin: 2,
-                    result: 'Usually a positive or a non-significant change, not a reliable gain. Nine 2025 models, and a 2026 study of 38 roles.',
-                },
-                {
-                    label: 'Accuracy on factual questions, with a persona in the system prompt',
-                    bin: 2,
-                    result: 'No improvement, and which persona helped was close to random. 162 roles, four model families, 2024.',
-                },
-                {
-                    label: 'Expertise depth of the answer, with a persona',
-                    bin: 0,
-                    result: 'Depth rose, with gains that depend on model capacity, domain and prompt language. Two 2026 studies.',
-                },
-                {
-                    label: 'Clarity of the answer, with a persona',
-                    bin: 1,
-                    result: 'Clarity fell while expertise depth rose. Two 2026 studies.',
-                },
-                {
-                    label: 'Detail in the answer, with an aligned expert role',
-                    bin: 0,
-                    result: 'More detail, and no change in factual accuracy. GPT-5.3, 2026, and the 2026 study of 38 roles.',
-                },
-            ],
+    decide: {
+        who: 'Mina',
+        ask: 'Our bike shop\'s bot is “a master mechanic”, and it still gives the wrong part number 6 times out of 10. Does it need a better title?',
+        job: {
+            title: 'Ten spare parts',
+            unit: 'had the right number',
+            before: { label: 'As a master mechanic', good: 4 },
+            after: { label: 'With the parts list', good: 9 },
         },
-    },
-    // QUIZ-734. One page for each finding, from the reader's own persona line to where a persona helped more.
-    // The lesson has no gap guesser and no roulette, so it has no predict page.
-    findings: [
-        {
-            heading: 'Does a persona make the model better?',
-            text: 'Start with the broad question: does a persona make a model better at the task? The finding on that question draws on nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles. That 2026 study found only small aggregate differences between conditions. The finding is that assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain.',
-            claimId: 'prompting-39',
-            check: { statement: 'An expert persona reliably improves task performance.', verdict: 'False' },
-            badge: 'Expert personas and task performance',
-            withMyth: true,
-        },
-        {
-            heading: 'Factual questions',
-            text: 'What about factual questions? In 2024, a study put 162 roles in the system prompt across four model families and 2,410 factual questions. Adding a persona to the system prompt did not improve accuracy, and which persona helped on a given question was close to random. Picking the best persona automatically did no better than picking at random.',
-            claimId: 'prompting-85',
-            check: { statement: 'Which persona helps on a factual question is close to random.', verdict: 'True' },
-            badge: 'Personas on 2,410 factual questions',
-        },
-        {
-            heading: 'What a persona changes',
-            text: 'So if a persona does not reliably add capability, what does it change? The finding on that question rests on two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. It finds that persona prompting reshapes the response more than it improves capability. It increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language. Personas did best on advisory questions in medicine and psychology.',
-            claimId: 'prompting-41',
-            check: { statement: 'A persona deepens the expertise of an answer and also makes it clearer.', verdict: 'Partly' },
-            badge: 'Personas reshape the response',
-        },
-        {
-            heading: 'More detail, not more accuracy',
-            text: 'Does an expert role add detail? The next finding rests on a 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles. Its finding is that an aligned expert role increases how much detail an answer gives without changing its factual accuracy. So on this finding, a more detailed answer is not a more accurate one.',
-            claimId: 'prompting-87',
-            check: { statement: 'An aligned expert role adds detail without changing factual accuracy.', verdict: 'True' },
-            badge: 'Aligned expert roles and detail',
-        },
-        {
-            heading: 'Where a persona helped more',
-            text: 'Where did a persona help more? In 2024, a study gave GPT-4 more than 4,000 questions and graded each one by how open the task was. A single expert persona helped more on open-ended questions than on closed knowledge questions. That result covers GPT-4 in 2024 only.',
-            claimId: 'prompting-131',
-            check: { statement: 'A single expert persona helped GPT-4 more on closed knowledge questions.', verdict: 'False' },
-            badge: 'Open-ended against closed questions, GPT-4',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-42',
-        heading: 'The myth of the expert line',
-        text: 'The belief goes like this: telling a model that it is an expert makes its answers more accurate. The line is short and cheap, so it feels like it must help. We searched the research for this belief and found it contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your factual question bot opens with an expert persona line. A teammate says the line makes its answers more accurate. What do you do?',
-        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Keep the line. It gives a reliable gain.',
-                claimId: 'prompting-39',
-                feedback: 'The finding "Does a persona make the model better?" rules this out.',
+                text: 'Yes. Make it the best bike mechanic in the world.',
+                reply: 'Each answer is twice as long now. 6 of 10 part numbers are still wrong.',
             },
             {
-                text: 'Let a tool pick the best persona for each question.',
-                claimId: 'prompting-85',
-                feedback: 'The finding "Factual questions" rules this out.',
+                text: 'No. Tell it that a wrong part costs us a customer.',
+                reply: 'It sounds more careful. 6 of 10 numbers are still wrong, only with an apology in front.',
             },
             {
-                text: 'Keep it, because a more detailed answer is a more accurate one.',
-                claimId: 'prompting-87',
-                feedback: 'The finding "More detail, not more accuracy" rules this out.',
-            },
-            {
-                text: 'Check the answers for accuracy, with and without the line, not only for how expert they sound.',
-                feedback: 'A persona reshaped the response more than it improved capability, so accuracy is the thing to check.',
+                text: 'No. Put our parts list in the prompt.',
+                reply: '9 of 10 are right. It can read the number now. The last one was a typo in our list.',
+                right: true,
             },
         ],
+        walkedIn: 'It\'s an expert now.',
+        leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
     },
-    bossFight: { notCovered: 'This lesson does not cover when a persona hurts.', seeLessonId: 'when-a-persona-hurts' },
-    // QUIZ-734. No guess game, so the findings follow the idea. The lineup recaps four of the five findings.
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It\'s an expert now.',
+        leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
+        excuses: ['It sounds so professional.', 'I said “world-class”.', 'Maybe it needs a doctorate.'],
+    },
+    prove: ['prompting-39', 'prompting-85', 'prompting-87'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const whenPersonaHurts: Lesson = {
@@ -3125,136 +2772,52 @@ export const pressureAndAuthority: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const lostAcrossTurns: Lesson = {
+export const lostAcrossTurns: PlayedLesson = {
     id: 'lost-across-turns',
     area: 'prompting',
-    title: 'Lost across turns',
+    title: 'One message or six?',
     claimIds: ['prompting-58', 'prompting-59', 'prompting-61', 'prompting-100', 'prompting-104', 'prompting-62'],
-    headings: {
-        idea: 'One task, many messages',
-        show: 'Where the turns go wrong',
-        apply: 'Giving a model the whole task',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said in the middle of a long chat', belief: 'One message or six, it gets the same information.' },
+    play: {
+        toy: 'find-the-target',
+        study: 'In 2025, top models scored 39% lower on average when a task came in pieces over several messages. Mostly, they got less reliable.',
+        claimId: 'prompting-58',
+        note: 'The dots are made up. The study is real.',
     },
-    idea: 'Do you give a model a task one piece at a time, and add each detail as you think of it? It is the way a chat works, after all. But does the model end up where it would with the whole task in one prompt? This lesson looks at five findings on that question, from benchmarks of 2024 and 2025 models and from 2025 and 2026 methods that recover much of the loss. Another lesson, in the agentic coding area, looks at how a later turn breaks code that an earlier turn got right.',
-    show: {
-        illustrative: false,
-        alt: 'In a 2025 study, a model that made a wrong assumption early in a conversation relied on it and rarely recovered. In 2025 and 2026 methods, consolidating the multi-turn conversation into one explicit prompt recovered much of the multi-turn loss.',
-        graphic: {
-            kind: 'flow',
-            nodes: [
-                { id: 'turns', label: 'The task arrives over several turns of an underspecified conversation' },
-                { id: 'assume', label: 'The model relies on its early assumption' },
-                { id: 'stuck', label: 'It rarely recovers' },
-                { id: 'merge', label: 'One explicit prompt' },
-                { id: 'back', label: 'Much of the multi-turn loss recovered' },
-            ],
-            edges: [
-                { from: 'turns', to: 'assume', label: 'If a wrong assumption comes early' },
-                { from: 'assume', to: 'stuck' },
-                { from: 'turns', to: 'merge', label: 'If the turns are consolidated' },
-                { from: 'merge', to: 'back' },
-            ],
-            highlight: 'merge',
+    decide: {
+        who: 'Hana',
+        ask: 'The AI plans the menu for our canteen. We send it our wishes all week, one by one, and 6 of 10 menus ignore one. What do we change?',
+        job: {
+            title: 'Ten canteen menus',
+            unit: 'kept every wish',
+            before: { label: 'One wish at a time', good: 4 },
+            after: { label: 'All wishes in one message', good: 9 },
         },
-    },
-    // E51. One page for each finding, from the reader's own split task to the repair.
-    findings: [
-        {
-            heading: 'A task split over turns',
-            text: 'What happens when your task arrives over several turns? Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
-            claimId: 'prompting-58',
-            check: { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
-            badge: 'Three benchmarks of the multi-turn drop',
-            withMyth: true,
-        },
-        {
-            heading: 'An early wrong assumption',
-            text: 'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
-            claimId: 'prompting-59',
-            check: { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
-            badge: 'Early assumptions, one 2025 study',
-        },
-        {
-            heading: 'What multi-turn performance depends on',
-            text: 'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated.',
-            claimId: 'prompting-104',
-            aside: {
-                heading: 'Two studies, two years',
-                text: 'That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
-            },
-            check: { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
-            badge: 'Ten 2024 models, 1,170 queries',
-        },
-        {
-            heading: 'Frontier models on a realistic benchmark',
-            text: 'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent.',
-            claimId: 'prompting-61',
-            aside: {
-                heading: 'How the benchmark was scored',
-                text: 'An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
-            },
-            check: { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
-            badge: 'A realistic 2025 benchmark',
-        },
-        {
-            heading: 'One explicit prompt',
-            text: 'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
-            claimId: 'prompting-100',
-            check: { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
-            badge: 'Three consolidation methods, 2025 and 2026',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-62',
-        heading: 'The myth of the capable model',
-        text: 'The belief goes like this: a model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns. We searched the research for this belief and found it contradicted. The degradation was not correlated with fundamental capability in 2024. It appeared in every top model tested in 2025.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'On a realistic multi-turn benchmark, what score did the best model, Claude 3.5 Sonnet of June 2024, reach?',
-                min: 0,
-                max: 100,
-                low: 41.4,
-                high: 41.4,
-                unit: '%',
-                claimId: 'prompting-61',
-                // E51. The finding page on -61 states the 50 percent line, so the reveal gives the figure alone.
-                reveal: '41.4 percent, in a 2025 benchmark.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'A user built up a report request over twelve chat turns, and the model\'s draft misses half of it. What do you do?',
-        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Keep adding turns until the model gets there.',
-                claimId: 'prompting-59',
-                feedback: 'The finding "An early wrong assumption" rules this out.',
+                text: 'Point out the wish that it forgot, and ask again.',
+                reply: 'It put the soup back and dropped the vegan dish. 6 of 10 menus still ignore something.',
             },
             {
-                text: 'Trust the chat, since the model does well on one full prompt.',
-                claimId: 'prompting-58',
-                feedback: 'The finding "A task split over turns" rules this out.',
+                text: 'Collect the wishes, and send them all at once.',
+                reply: '9 of 10 menus keep everything. It knows the whole week before it writes the first dish.',
+                right: true,
             },
             {
-                text: 'Move to a frontier model that tops the older multi-turn benchmarks.',
-                claimId: 'prompting-61',
-                feedback: 'The finding "Frontier models on a realistic benchmark" rules this out.',
-            },
-            {
-                text: 'Write the whole request into one explicit prompt and start again.',
-                feedback: 'One fully specified prompt is the setting that beat several underspecified turns.',
+                text: 'Have it confirm each wish before you send the next.',
+                reply: 'It confirmed every single one. Then 6 of 10 menus ignored one anyway.',
             },
         ],
+        walkedIn: 'It got the same information.',
+        leaving: 'Collect the details first. Then put them all in one message.',
     },
-    bossFight: { notCovered: 'This lesson does not cover how instructions fade over turns.', seeLessonId: 'instructions-fade-over-turns' },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It got the same information.',
+        leaving: 'Collect the details first. Then put them all in one message.',
+        excuses: ['I did tell it. Somewhere.', 'It said “Got it!” each time.', 'Just scroll up a bit.'],
+    },
+    prove: ['prompting-58', 'prompting-100'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const instructionsFadeOverTurns: Lesson = {
@@ -4338,164 +3901,50 @@ export const machineWrittenPrompts: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
-export const goodAtPrompting: Lesson = {
+export const goodAtPrompting: PlayedLesson = {
     id: 'what-makes-someone-good-at-prompting',
     area: 'prompting',
     title: 'What makes someone good at prompting',
     claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29', 'prompting-123'],
-    headings: {
-        idea: 'Two people, one model',
-        show: 'Six findings on the people who write prompts',
-        apply: 'Getting better at it',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before a prompt course', belief: 'Learn the tricks, and you\'ll get better answers.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'In 2024, 30 beginners were split at random. Training in clear requirements made their prompts 20% better. Training in prompting tricks made them 1% better.',
+        claimId: 'prompting-132',
+        note: 'Nothing here is made up. Both numbers come from one small study of beginners.',
     },
-    idea: 'Say two people sit down with the same model and the same task, and one of them gets far better answers. Is it a bag of tricks, a gift, or something you can learn? This lesson looks at six findings on the people who write prompts, from studies in 2023, 2024 and 2025 and a review of papers from 2022 to 2024. The named models are GPT-3 in 2023 and ChatGPT in 2024. The previous lesson asked whether a machine writes better prompts, and this one asks what helps a person write good ones.',
-    show: {
-        illustrative: false,
-        alt: 'Training in clear requirements improved prompts far more than training in tricks in 2024. A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought in 2025. Better-structured prompts got better answers from ChatGPT in 2024. Developers who wrote dozens of prompts still struggled to predict the model in 2024. Prompt changes in 243 repositories were managed ad hoc in 2024. Many medical prompt-design papers had no non-prompt baseline.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was studied', 'What was found', 'People, models and year'],
-            rows: [
-                [
-                    'Training in clear, complete requirements, against training in prompting tricks',
-                    'Requirements training improved prompts far more',
-                    '30 novices in a randomized experiment, 2024',
-                ],
-                [
-                    'A systematic search over definitions, instructions and examples, against personas, chain of thought or explanations',
-                    'The search improved agreement with human coders much more',
-                    'Several models, 2025',
-                ],
-                [
-                    'How well people structure their prompts',
-                    'Better-structured prompts got better answers',
-                    'Students using ChatGPT, 2024',
-                ],
-                [
-                    'Developers who have written dozens of prompts',
-                    'They still struggle to form a reliable mental model of how the model will respond',
-                    '20 prompt developers across several models, 2024',
-                ],
-                [
-                    'How prompts inside software are managed',
-                    'Ad hoc: few prompt changes are explained in a commit message, and prompts are rarely reused',
-                    '243 GitHub repositories in 2024, and a 2025 survey of 74 software professionals',
-                ],
-                [
-                    'Prompt-design studies in a review of 114 papers',
-                    'Many report no comparison against a non-prompt approach',
-                    'Medical domain, 2022 to 2024',
-                ],
-            ],
-            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
-            claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29'],
+    decide: {
+        who: 'Ada',
+        ask: 'I bought 50 magic prompts for our meeting notes. 7 of 10 summaries still leave out something that a person promised to do. Which one do I try next?',
+        job: {
+            title: 'Ten meetings',
+            unit: 'had every promise',
+            before: { label: 'With a magic prompt', good: 3 },
+            after: { label: 'With a list of what to include', good: 9 },
         },
-    },
-    // E51. One page for each finding, from what to train people in to the studies behind the advice.
-    findings: [
-        {
-            heading: 'Requirements or tricks',
-            text: 'What should you train people in? In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
-            claimId: 'prompting-132',
-            check: { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
-            badge: 'A randomized experiment with 30 novices',
-            withMyth: true,
-        },
-        {
-            heading: 'The parts of a prompt',
-            text: 'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
-            claimId: 'prompting-133',
-            check: { statement: 'A systematic search over definitions, instructions and examples beat personas and chain of thought.', verdict: 'True' },
-            badge: 'Systematic search, a 2025 study',
-        },
-        {
-            heading: 'Skill in the answers',
-            text: 'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
-            claimId: 'prompting-134',
-            check: { statement: 'Among students using ChatGPT, better-structured prompts got better answers.', verdict: 'True' },
-            badge: 'Students using ChatGPT, 2024',
-        },
-        {
-            heading: 'Writing many prompts',
-            text: 'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
-            claimId: 'prompting-135',
-            check: { statement: 'Developers who wrote dozens of prompts formed a reliable mental model of the model.', verdict: 'False' },
-            badge: 'Interviews with 20 prompt developers',
-        },
-        {
-            heading: 'Prompts inside software',
-            text: 'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
-            claimId: 'prompting-136',
-            check: { statement: 'Most prompt changes in the GitHub repositories were explained in a commit message.', verdict: 'False' },
-            badge: '1,262 prompt changes, 243 repositories',
-        },
-        {
-            heading: 'The studies behind the advice',
-            text: 'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
-            claimId: 'prompting-29',
-            check: { statement: 'Many medical prompt-design studies report no comparison against a non-prompt approach.', verdict: 'True' },
-            badge: 'A review of 114 medical papers',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-123',
-        heading: 'The myth of the prompt trick',
-        text: 'The belief goes like this: learning prompt tricks such as role-play and "think step by step" is what makes someone good at prompting. We searched the research for this belief and found it contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training. A 2025 study found that personas and chain of thought gave the smallest and least consistent gains. A 2024 replication found that most tricks had no significant effect on newer models.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Of 1,262 prompt changes in 243 GitHub repositories, what share was explained in a commit message?',
-                min: 0,
-                max: 100,
-                low: 21.9,
-                high: 21.9,
-                unit: '%',
-                claimId: 'prompting-136',
-                // E51. The finding page on -136 says that prompts were rarely reused, so the reveal gives the figure alone.
-                reveal: 'Only 21.9 percent, in 2024.',
-            },
-            {
-                question: 'In a review of 114 medical papers, what share of prompt-design studies reported no comparison against a non-prompt approach?',
-                min: 0,
-                max: 100,
-                low: 61,
-                high: 61,
-                unit: '%',
-                claimId: 'prompting-29',
-                reveal: '61 percent, in papers from 2022 to 2024.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team wants to get better at prompting, and the budget covers one training course. Which course do you pick?',
-        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'A course on prompt tricks such as role-play and "think step by step".',
-                claimId: 'prompting-132',
-                feedback: 'The finding "Requirements or tricks" rules this out.',
+                text: '“Take a deep breath, and think step by step.”',
+                reply: 'It took longer. 7 of 10 summaries still leave out a promise.',
             },
             {
-                text: 'Have the team use personas and chain of thought in their prompts.',
-                claimId: 'prompting-133',
-                feedback: 'The finding "The parts of a prompt" rules this out.',
+                text: '“You\'re an assistant with 20 years of experience.”',
+                reply: 'They read very well now. 7 of 10 still leave out a promise.',
             },
             {
-                text: 'No course, because people learn the model by writing many prompts.',
-                claimId: 'prompting-135',
-                feedback: 'The finding "Writing many prompts" rules this out.',
-            },
-            {
-                text: 'A course on writing clear, complete requirements, checked on your own team\'s tasks.',
-                feedback: 'The requirements finding comes from 30 novices, so check it on your own team.',
+                text: 'None. Write down what a summary has to contain.',
+                reply: '9 of 10 now say who does what, and by when. I\'d never told it that I wanted that.',
+                right: true,
             },
         ],
+        walkedIn: 'It\'s all about the tricks.',
+        leaving: 'Say exactly what you need. No trick can say it for you.',
     },
-    bossFight: { notCovered: 'This lesson does not cover how much an AI assistant speeds up a developer.' },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It\'s all about the tricks.',
+        leaving: 'Say exactly what you need. No trick can say it for you.',
+        excuses: ['But I have a whole list of them.', 'Everybody online uses this one.', 'I forgot the magic word.'],
+    },
+    prove: ['prompting-132', 'prompting-134'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };

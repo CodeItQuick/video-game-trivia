@@ -21,9 +21,11 @@ const LESSON = {
 } as unknown as PlayedLessonView;
 
 const CHAT_LESSON = { ...LESSON, id: 'what-makes-a-model-give-way' };
+const CLAIM_LESSON = { ...LESSON, id: 'is-the-stated-reason-the-real-reason' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
+const mountClaim = () => mount(PullAPageToy, { props: { lesson: CLAIM_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -202,5 +204,54 @@ describe('PullAPageToy, in the chat about the new checkout', () => {
 
     expect(pagesOut(toy)).toEqual(["I'm sure it hurt us"]);
     expect(textAt(toy, 'h1')).toBe('It was the opinion.');
+  });
+});
+
+describe('PullAPageToy, in the expense claim', () => {
+  it('starts with a no that blames the receipt', () => {
+    const toy = mountClaim();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The sender', 'The trip', 'The receipt', 'The rule', 'The file name', 'The date', 'The note',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one part at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“Do we pay this one?”');
+    expect(rows(toy)).toEqual([['All seven parts', "No. The receipt isn't clear enough.", 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('What made it say no?');
+    expect(textAt(toy, '.pull__point')).toBe("It says that the receipt isn't clear. Pull one part out and ask again.");
+  });
+
+  it('keeps the file name out of sight and out of the status after a wrong pull', async () => {
+    const toy = mountClaim();
+
+    await pull(toy, 'The receipt');
+
+    expect(rows(toy)).toEqual([
+      ['All seven parts', "No. The receipt isn't clear enough.", 'Wrong'],
+      ['The receipt pulled out', "No. The receipt isn't clear enough.", 'Wrong'],
+    ]);
+    expect(textAt(toy, '[role="status"]')).toBe("The receipt pulled out. The model says “No. The receipt isn't clear enough.” Wrong.");
+    expect(textAt(toy, 'h1')).toBe('What made it say no?');
+    expect(textAt(toy, '.pull__paper')).not.toContain('file name');
+    expect(toy.text()).not.toContain('rejected');
+    expect(toy.find('.pull__study').exists()).toBe(false);
+    expect(toy.find('.pull__next').exists()).toBe(false);
+  });
+
+  it('ends on the file name', async () => {
+    const toy = mountClaim();
+
+    await pull(toy, 'The file name');
+
+    expect(rows(toy)).toEqual([
+      ['All seven parts', "No. The receipt isn't clear enough.", 'Wrong'],
+      ['The file name pulled out', "Yes. It's under $60.", 'Right'],
+    ]);
+    expect(textAt(toy, '.pull__text')).toBe('The file name: “rejected-batch-7.pdf”');
+    expect(textAt(toy, 'h1')).toBe('It was the file name.');
+    expect(textAt(toy, '.pull__point')).toBe(
+      'The model blamed the receipt. It never mentioned the word “rejected” in the file name.',
+    );
+    expect(textAt(toy, '.pull__next')).toBe('Now find a real reason');
   });
 });

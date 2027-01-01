@@ -2,7 +2,8 @@
 /**
 QUIZ-1408. The toy with one dial, seven words and 20 draws. Its words and numbers stand in
 temperature.ts, by the id of the lesson. In "What temperature changes" the dial is the
-temperature, and in "Does it know your library?" the pages that mention a library (QUIZ-1438).
+temperature, in "Does it know your library?" the pages that mention a library (QUIZ-1438), and in
+"You are an expert" the role (QUIZ-1447).
 */
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -10,7 +11,7 @@ import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { addRun, chancesAt, countOf, DRAWS, drawTypicalWords, temperatureToyFor, type Run } from './temperature';
+import { addRun, chancesIn, countOf, DRAWS, drawTypicalWords, temperatureToyFor, type Run } from './temperature';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
@@ -32,7 +33,7 @@ const broken = ref(false);
 const announcement = ref('');
 
 const bars = computed(() => {
-  const chances = chancesAt(temperature.value);
+  const chances = chancesIn(toy.value, temperature.value);
   const highest = Math.max(...chances);
   return toy.value.words.map((word, index) => {
     const chance = chances[index]!;
@@ -51,17 +52,17 @@ const lastRun = computed(() => {
 const lastWord = computed(() => lastRun.value?.words[DRAWS - 1] ?? '…');
 const topCount = (run: Run) => countOf(toy.value.topWord, run);
 const rows = computed(() => {
-  const { dial, settingOf, otherRight } = toy.value;
+  const { dial, settingOf, otherResult } = toy.value;
   // The rows stand in the order of the dial, and that of the pages runs from hot to cold.
   const direction = Math.sign(dial.temperatureAt(dial.max) - dial.temperatureAt(dial.min));
   const sortedRuns = [...runs.value];
   sortedRuns.sort((first, second) => direction * (first.temperature - second.temperature));
-  return sortedRuns.map(run => ({ setting: settingOf(run.temperature), top: topCount(run), other: otherRight(run.temperature) }));
+  return sortedRuns.map(run => ({ setting: settingOf(run.temperature), top: topCount(run), other: otherResult(run.temperature) }));
 });
 
 const resultText = (run: Run) => {
-  const { settingOf, otherRight, resultText: textOf } = toy.value;
-  return textOf(settingOf(run.temperature), topCount(run), otherRight(run.temperature));
+  const { settingOf, otherResult, resultText: textOf } = toy.value;
+  return textOf(settingOf(run.temperature), topCount(run), otherResult(run.temperature));
 };
 
 const runIt = () => {
@@ -98,7 +99,7 @@ const showAnswer = () => {
   <LessonPanel :lesson="lesson" class="lesson-panel--split">
     <div class="lesson-panel__side toy-side">
       <LessonHead :lesson="lesson" current="play" large />
-      <p class="toy-sentence" :class="{ 'toy-sentence--long': toy.hasLongWords }">{{ toy.sentence }} <span class="toy-sentence__word">{{ lastWord }}</span></p>
+      <p class="toy-sentence" :class="{ 'toy-sentence--long': toy.hasOwnLines }">{{ toy.sentence }} <span class="toy-sentence__word">{{ lastWord }}</span></p>
       <div class="toy-bars" :class="{ 'toy-bars--lying': toy.hasLongWords }" role="img" :aria-label="barsLabel">
         <div v-for="bar in bars" :key="bar.word" class="toy-bar">
           <p class="toy-bar__percent">{{ bar.percent }}</p>
@@ -106,7 +107,7 @@ const showAnswer = () => {
           <p class="toy-bar__word">{{ bar.word }}</p>
         </div>
       </div>
-      <div class="toy-dial" :class="{ 'toy-dial--long': toy.hasLongWords }">
+      <div class="toy-dial" :class="{ 'toy-dial--long': toy.hasOwnLines }">
         <label :for="sliderId">{{ toy.dial.label }}</label>
         <!-- The slider says its own value. -->
         <span class="toy-dial__value" aria-hidden="true">{{ setting }}</span>
@@ -151,14 +152,14 @@ const showAnswer = () => {
             </td>
             <td>
               <div class="toy-result">
-                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill" :style="{ width: `${row.other / DRAWS * 100}%` }" /></span>
-                {{ row.other }} of {{ DRAWS }}
+                <span class="toy-meter" aria-hidden="true"><span class="toy-meter__fill" :style="{ width: `${row.other / (toy.longest ?? DRAWS) * 100}%` }" /></span>
+                {{ toy.longest ? row.other : `${row.other} of ${DRAWS}` }}
               </div>
             </td>
           </tr>
         </tbody>
       </table>
-      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">{{ toy.hint(toy.settingOf(lastRun.temperature)) }}</p>
+      <p v-if="lastRun && !broken" ref="outcome" class="toy-hint">{{ toy.hint(toy.settingOf(lastRun.temperature), runs) }}</p>
       <template v-if="broken">
         <div ref="outcome" class="toy-verdict">
           <p class="toy-verdict__word stamp-in">False.</p>

@@ -2,7 +2,7 @@
 /**
 QUIZ-1418. The player draws how much time AI saved, and then sees what the developers of a
 real trial expected, what they felt, and what the clock said. QUIZ-1440: or how often a model
-was right in June, in a chart that stands on the ground.
+was right in June, in a chart that stands on the ground. QUIZ-1450: or how far tricks got beginners.
 */
 import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -26,11 +26,12 @@ const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
 
-// A bar with no height is only its handle, at the foot of the chart, where a short screen ends above it.
+// A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
-  if (!isFlatAtStart) {return;}
+  // A short screen can end above the handle of a chart that stands on the ground.
+  if (!drawing.fromGround) {return;}
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
   requestAnimationFrame(() => guessColumn.value?.querySelector('.draw__caption')?.scrollIntoView?.({ block: 'nearest' }));
 });
@@ -62,13 +63,13 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart }">
+      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart }" :style="{ '--above': drawing.slider.max }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
             :key="bar.kind"
             class="draw__column"
-            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption }]"
+            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption, 'draw__column--tiny': bar.kind === 'answer' && bar.percent < 5 }]"
             :style="{ '--percent': Math.abs(bar.percent) }"
           >
             <div v-if="bar.percent < 0" class="draw__bar"><strong>{{ -bar.percent }}%</strong> slower</div>
@@ -183,10 +184,10 @@ const reveal = async () => {
 }
 
 /* `--unit` is the height of one percent, and `--zero` is how far down the line stands.
-   The slider goes `--above` percent up from the line and `--below` percent down from it. */
+   The slider goes `--above` percent up from the line, which the drawing sets, and `--below` percent
+   down from it. */
 .draw__chart {
   --unit: 4px;
-  --above: 40;
   --below: 40;
   --foot: 16px;
   --zero: calc(var(--above) * var(--unit) + 64px);
@@ -203,22 +204,23 @@ const reveal = async () => {
   text-align: center;
 }
 
-/* The captions stand under the ground, below a handle that is pulled all the way down. */
+/* The captions stand under the ground, below a handle that is pulled all the way down. Each of these
+   charts is as high as the others, whatever its highest percent is. On a short screen they are lower,
+   so the page header leaves the question in view. */
 .draw__chart--ground {
-  --unit: 3px;
-  --above: 100;
+  --unit: calc(clamp(200px, 100svh - 384px, 300px) / var(--above));
   --below: 0;
   --foot: 48px;
   --guess-width: 27%;
 }
 
-/* Lower on a short screen, so the handle at 0 is in view when the toy opens. The margin leaves room
-   for one more line of text above, because the page grows by that when its font arrives. */
+/* Lower on a short screen, so the handle at 0 is in view when the toy opens. */
 .draw__chart--flat {
   --unit: clamp(1.6px, calc((100svh - 684px) / 100), 3px);
 }
 
-.draw__chart--flat .draw__caption {
+/* The margin leaves room for one more line of text above, because the page grows by that when its font arrives. */
+.draw__chart--ground .draw__caption {
   scroll-margin-bottom: 40px;
 }
 
@@ -390,34 +392,40 @@ const reveal = async () => {
   left: calc(100% - var(--thumb) / 2);
 }
 
-/* March, June and the guess each have a column of their own, and their words wrap inside it. So no
-   guess covers the words of another bar. Before the answer the place of June is empty. */
-.draw__column--march,
-.draw__column--june,
+/* The given bar, the answer and the guess each have a column of their own, and their words wrap inside
+   it. So no guess covers the words of another bar. The place of the answer is empty until it comes. */
+.draw__column--given,
+.draw__column--answer,
 .draw__column--lowest,
 .draw__column--highest {
   width: var(--guess-width);
 }
 
-.draw__column--june,
+.draw__column--answer,
 .draw__column--highest {
   left: 30.5%;
 }
 
-.draw__column--march .draw__bar,
+.draw__column--given .draw__bar,
 .draw__column--lowest .draw__bar {
   background-color: var(--cover-light);
 }
 
-.draw__column--june .draw__bar,
+.draw__column--answer .draw__bar,
 .draw__column--highest .draw__bar {
   background-color: var(--cover-highlight);
 }
 
+/* A bar of 1% is only a few pixels high, so its number does the talking. */
+.draw__column--tiny .draw__value {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
 /* They stand there from the start, so they have no entrance. */
-.draw__column--march .draw__bar,
-.draw__column--march .draw__value,
-.draw__column--march .draw__caption,
+.draw__column--given .draw__bar,
+.draw__column--given .draw__value,
+.draw__column--given .draw__caption,
 .draw__column--guess .draw__caption {
   animation: none;
 }
@@ -532,7 +540,7 @@ const reveal = async () => {
   }
 
   .draw__chart--ground {
-    --unit: 5.5px;
+    --unit: calc(550px / var(--above));
     --guess-width: 24%;
   }
 
@@ -540,7 +548,7 @@ const reveal = async () => {
     --unit: clamp(4px, calc((100svh - 260px) / 100), 5.5px);
   }
 
-  .draw__chart--flat .draw__caption {
+  .draw__chart--ground .draw__caption {
     scroll-margin-bottom: 16px;
   }
 
@@ -557,13 +565,13 @@ const reveal = async () => {
     left: 32.5%;
   }
 
-  .draw__column--june,
+  .draw__column--answer,
   .draw__column--highest {
     left: 37.25%;
   }
 
-  .draw__column--march,
-  .draw__column--june,
+  .draw__column--given,
+  .draw__column--answer,
   .draw__column--lowest,
   .draw__column--highest {
     width: var(--guess-width);
@@ -582,6 +590,10 @@ const reveal = async () => {
 
   .draw__value {
     padding-inline: 0;
+  }
+
+  .draw__column--tiny .draw__value {
+    font-size: 2.875rem;
   }
 
   .draw__column--guess .draw__value {

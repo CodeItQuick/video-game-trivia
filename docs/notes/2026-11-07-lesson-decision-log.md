@@ -741,3 +741,11 @@ QUIZ-1451-1. Question: the reply about a fixed seed went from 4 mismatches to 3,
 QUIZ-1452-1. Question: the toy said that a request can pass once and fail the next time. Claim 10 counts tasks where no two tries had the same test results, and both tries can fail. Choice: "The same request can get different test results the next time." Reason: that's what the study counted.
 
 QUIZ-1453-1. Question: the last round said "30 went out wrong". Claim 11 keeps a try that passes the tests, so on those 30 tasks no try passed. Choice: the table and the last headline say "not solved". Reason: the tests let no wrong answer out, and the job in Decide says the same.
+
+QUIZ-1446-1. Question: the line under the study said "Ten rules weren't safe either", and claim 35 gives no rate for ten rules. Choice: "Your ten rules weren't safe either." Reason: it points at the made-up bot.
+
+QUIZ-1446-2. Question: the last round said that each rule is still kept most of the time. Claim 35 only counts replies that kept every rule. Choice: "You added 40 more. Not one message kept all 80." Reason: no row gives a rate for one rule.
+
+QUIZ-1446-3. Question: the line of the shield turns solid in the last round, and here that round is the worst. Choice: it stays dashed. Reason: a solid line says that the shield holds.
+
+QUIZ-1450-1. Question: the verdict judged the tricks, and claim 132 measured training in tricks. Choice: "The training sounded better than it was", and the spoken result says "training in prompting tricks". Reason: other rows show tricks that helped older models.

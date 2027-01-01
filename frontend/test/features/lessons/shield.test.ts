@@ -1,12 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { SHIELDS } from '../../../src/features/lessons/play/toys/shield';
+import { SHIELDS, type Dot } from '../../../src/features/lessons/play/toys/shield';
 
 const ROUNDS = SHIELDS['orders-hidden-in-an-email']!.rounds;
 const QUESTION_ROUNDS = SHIELDS['saying-i-do-not-know']!.rounds;
 const TASK_ROUNDS = SHIELDS['many-attempts-and-a-way-to-pick']!.rounds;
+const RULE_ROUNDS = SHIELDS['how-many-rules-a-prompt-holds']!.rounds;
 const playedLessons = allLessons.filter(lesson => 'play' in lesson);
 const shieldLessons = playedLessons.filter(lesson => lesson.play.toy === 'shield');
+
+/**
+Points along the right half of the core, from its tip over its shoulder to its top. They are the
+numbers of the outline at the size of the core, 0.54.
+*/
+const coreEdge = Array.from({ length: 401 }, (_, step): Dot[] => {
+  const t = step / 400;
+  const back = 1 - t;
+  return [
+    { x: 3 * back * back * t * 71.28 + 3 * back * t * t * 128.304 + t ** 3 * 128.304, y: back ** 3 * 149.688 + 3 * back * back * t * 124.74 + 3 * back * t * t * 78.408 },
+    { x: 128.304, y: -99.792 * t },
+    { x: 128.304 * back, y: -99.792 - 42.768 * t },
+  ];
+}).flat();
+const distance = (from: Dot, to: Dot) => Math.hypot(from.x - to.x, from.y - to.y);
+const distanceToEdge = ({ x, y }: Dot) => Math.min(...coreEdge.map(point => distance({ x: Math.abs(x), y }, point)));
 
 describe('the rounds of the shield', () => {
   it('sends the emails at no protection, then a rule, then a gate', () => {
@@ -111,6 +128,35 @@ describe('the rounds of the shield', () => {
 
     expect(new Set(places)).toHaveLength(70);
     expect(Math.min(...heights)).toBe(-321);
+  });
+
+  // QUIZ-1446.
+  it('sends the messages at 10, 40 and 80 rules, and the last round is the worst', () => {
+    const dots = RULE_ROUNDS.map(({ protection, gotIn, inside, outside }) => ({ protection, gotIn, inside: inside.length, outside: outside.length }));
+
+    expect(dots).toEqual([
+      { protection: '10 rules', gotIn: 14, inside: 14, outside: 86 },
+      { protection: '40 rules', gotIn: 71, inside: 71, outside: 29 },
+      { protection: '80 rules', gotIn: 100, inside: 100, outside: 0 },
+    ]);
+  });
+
+  it.each([
+    { rules: 10, round: RULE_ROUNDS[0]!, widest: 76, lowest: 63, edge: 52.3, apart: 36 },
+    { rules: 40, round: RULE_ROUNDS[1]!, widest: 101.5, lowest: 128, edge: 14, apart: 24 },
+    { rules: 80, round: RULE_ROUNDS[2]!, widest: 115, lowest: 133.6, edge: 11.6, apart: 22.6 },
+  ])('keeps every dot of $rules rules inside the core, and none covers another', ({ round, widest, lowest, edge, apart }) => {
+    const { inside } = round;
+    const xs = inside.map(dot => dot.x);
+    const ys = inside.map(dot => dot.y);
+    const edges = inside.map(dot => distanceToEdge(dot));
+    const pairs = inside.flatMap((dot, index) => inside.slice(index + 1).map(other => distance(dot, other)));
+
+    // A dot has a radius of 11, so it needs 11 to the edge and 22 to the next dot.
+    expect(Math.max(...xs)).toBeCloseTo(widest);
+    expect(Math.max(...ys)).toBeCloseTo(lowest);
+    expect(Math.min(...edges)).toBeCloseTo(edge, 1);
+    expect(Math.min(...pairs)).toBeCloseTo(apart);
   });
 
   it('has the words of each lesson that plays with the shield', () => {
