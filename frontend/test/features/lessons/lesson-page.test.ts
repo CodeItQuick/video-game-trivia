@@ -1152,6 +1152,29 @@ describe('a lesson with a boss', () => {
     expect(textAt(wrapper, '.lesson-step-count')).toBe(step);
   });
 
+  it('shows no fight without a question to ask', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss, questions: [] });
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.find('.fight').exists()).toBe(false);
+  });
+
+  it('keeps the fight where the player left it, and standing still', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+    await wrapper.findAll('.fight-option__radio')[1]!.setValue();
+    await press(wrapper, '.fight-force--1');
+    await press(wrapper, '.fight-next');
+    await press(wrapper, '.fight-leave');
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 5 of 5');
+
+    await press(wrapper, '.lesson-step-back');
+
+    expect(textAt(wrapper, '.fight h1')).toBe('Still up.');
+    expect(classesAt(wrapper, '.fight')).toContain('fight--settled');
+  });
+
   // A fight of one question: the belief has 2 and the player 3, so a poke wins nothing.
   it.each([
     ['won', 0, 2, 'Gone.'],

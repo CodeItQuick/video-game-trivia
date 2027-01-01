@@ -35,6 +35,27 @@ describe('strike', () => {
     expect(isOver(fight)).toBe(false);
   });
 
+  it('does not hold a belief that a hit takes to exactly 1', () => {
+    const fight = fightOf(5, [['right', 3], ['right', 3], ['right', 3]]);
+
+    expect(fight.belief.left).toBe(1);
+    expect(fight.isHeld).toBe(false);
+  });
+
+  it('holds a belief that already had 1 left', () => {
+    const fight = fightOf(5, [['right', 3], ['right', 3], ['right', 3], ['right', 1]]);
+
+    expect(fight.belief).toEqual({ full: 10, left: 1, before: 1 });
+    expect(fight.isHeld).toBe(true);
+  });
+
+  it('goes on while the player has 1 left', () => {
+    const fight = fightOf(3, [['wrong', 2], ['wrong', 2]]);
+
+    expect(fight.you.left).toBe(1);
+    expect(isOver(fight)).toBe(false);
+  });
+
   it('is won when the last hit ends the belief', () => {
     const fight = fightOf(3, [['right', 3], ['right', 3], ['right', 1]]);
 
@@ -103,6 +124,7 @@ describe('sureLine', () => {
     ['You went all in once, and you were wrong.', [['wrong', 3], ['right', 2]]],
     ['You went all in twice, and you were right every time.', [['right', 3], ['right', 3], ['wrong', 1]]],
     ['You went all in twice, and you were wrong every time.', [['wrong', 3], ['wrong', 3]]],
+    ['You went all in 3 times, and you were right every time.', [['right', 3], ['right', 3], ['right', 3]]],
     ['You went all in 3 times, and you were right once.', [['wrong', 3], ['right', 3], ['wrong', 3]]],
   ])('says %s', (line, hits) => {
     const { rounds } = fightOf(3, hits);
