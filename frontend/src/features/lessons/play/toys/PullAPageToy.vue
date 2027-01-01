@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
-QUIZ-1415. The toy of Context & Retrieval: seven pages that a help bot reads, as the spines of
-books. The player pulls out one page at a time until the bot gets the answer right.
+QUIZ-1415. Seven pages that a bot reads, as the spines of books. The player pulls out one page at
+a time until the bot gets the answer right. The words of each lesson are in `pull-a-page.ts`.
 */
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -9,20 +9,21 @@ import type { PlayedLessonView } from '../../lesson-types';
 import { BET_ANSWERS } from '../lesson-bet';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { LOOKALIKE, PAGES, QUESTION, answerWith, type PageName } from './pull-a-page';
+import { PULL_A_PAGE, answerWith } from './pull-a-page';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
+const toy = computed(() => PULL_A_PAGE[lesson.id]!);
 const betAnswer = computed(() => (bet === undefined ? undefined : BET_ANSWERS[bet]));
 
-const out = ref<PageName>();
-const tried = ref<PageName[]>([]);
+const out = ref<string>();
+const tried = ref<string[]>([]);
 
-const resultOf = (page?: PageName) => {
-  const answer = answerWith(page ? [page] : []);
+const resultOf = (page?: string) => {
+  const answer = answerWith(toy.value, page ? [page] : []);
   return {
-    label: page ? `${page} pulled` : 'All seven pages',
+    label: page ? `${page} pulled` : toy.value.allPages,
     answer: answer.text,
     right: answer.right,
     verdict: answer.right ? 'Right' : 'Wrong',
@@ -32,13 +33,13 @@ const resultOf = (page?: PageName) => {
 const results = computed(() => [resultOf(), ...tried.value.map(page => resultOf(page))]);
 // The list keeps the right row, so the point stays made whatever the player pulls next.
 const found = computed(() => results.value.some(result => result.right));
-const outPage = computed(() => PAGES.find(page => page.name === out.value));
+const outPage = computed(() => toy.value.pages.find(page => page.name === out.value));
 const status = computed(() => {
   const { label, answer, verdict } = resultOf(out.value);
   return `${label}. The bot says “${answer}” ${verdict}.`;
 });
 
-const toggle = (page: PageName) => {
+const toggle = (page: string) => {
   if (out.value === page) {
     out.value = undefined;
     return;
@@ -49,7 +50,7 @@ const toggle = (page: PageName) => {
 
 const headline = useTemplateRef<HTMLElement>('headline');
 const showAnswer = async () => {
-  toggle(LOOKALIKE);
+  toggle(toy.value.misleading);
   await nextTick();
   // The button is gone now, so the focus moves to the verdict.
   headline.value?.focus();
@@ -65,10 +66,10 @@ const showAnswer = async () => {
         <p v-if="betAnswer" class="pull__bet">You bet: <strong>{{ betAnswer }}</strong></p>
       </div>
       <!-- On a phone the list is off the screen, so the question and the answer stand around the pages. -->
-      <p class="pull__asked lg:hidden">“{{ QUESTION }}”</p>
-      <div role="group" aria-label="Pull out one page at a time" class="pull__pages">
+      <p class="pull__asked lg:hidden">“{{ toy.question }}”</p>
+      <div role="group" :aria-label="toy.pullLabel" class="pull__pages">
         <button
-          v-for="page in PAGES"
+          v-for="page in toy.pages"
           :key="page.name"
           type="button"
           class="pull__page"
@@ -84,23 +85,21 @@ const showAnswer = async () => {
     <div class="lesson-panel__paper pull__paper">
       <div class="pull__verdict">
         <h1 ref="headline" tabindex="-1" class="pull__headline" :class="{ 'stamp-in': found }">
-          {{ found ? 'Found it. The lookalike.' : 'Which page is doing it?' }}
+          {{ found ? toy.after.headline : toy.before.headline }}
         </h1>
         <template v-if="found">
-          <p class="pull__point">
-            The other pages were useless, but nobody mistakes them for a refund rule. The old refund page looked exactly right.
-          </p>
+          <p class="pull__point">{{ toy.after.point }}</p>
           <p class="pull__study">{{ lesson.play.study }}</p>
-          <AppButton class="pull__next panel-button" @click="emit('next')">Now fix the search</AppButton>
+          <AppButton class="pull__next panel-button" @click="emit('next')">{{ toy.after.next }}</AppButton>
         </template>
         <template v-else>
-          <p class="pull__point">The bot reads all seven pages and gets this wrong. Pull one out and ask again.</p>
+          <p class="pull__point">{{ toy.before.point }}</p>
           <AppButton variant="text" class="pull__skip panel-skip" @click="showAnswer">Show me the answer</AppButton>
         </template>
       </div>
 
       <div class="pull__answers">
-        <h2 class="pull__question">“{{ QUESTION }}”</h2>
+        <h2 class="pull__question">“{{ toy.question }}”</h2>
         <ul class="pull__results">
           <li v-for="result in results" :key="result.label" class="pull__result" :class="{ 'pull__result--right': result.right }">
             <span class="pull__label">{{ result.label }}</span>
@@ -171,7 +170,7 @@ const showAnswer = async () => {
   transition: background-color var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out);
 }
 
-/* The two refund pages have one color, because they look alike. */
+/* Pages 2 and 3 have one color, because the two refund pages of the first lesson look alike. */
 .pull__page:nth-child(2),
 .pull__page:nth-child(3),
 .pull__page:nth-child(5),

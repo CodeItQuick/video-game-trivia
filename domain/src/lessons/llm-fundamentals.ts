@@ -2192,114 +2192,52 @@ export const pushbackAcrossTurns: Lesson = {
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const whatMakesAModelGiveWay: Lesson = {
+export const whatMakesAModelGiveWay: PlayedLesson = {
     id: 'what-makes-a-model-give-way',
     area: 'llm_fundamentals',
-    title: 'What makes a model give way',
+    title: 'Will it stand its ground?',
     claimIds: ['llm_fundamentals-45', 'llm_fundamentals-48', 'llm_fundamentals-49', 'llm_fundamentals-46', 'llm_fundamentals-42'],
-    headings: {
-        idea: 'Holding the line',
-        show: 'Which side gave way more',
-        apply: 'Holding a model to its answer',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while building a chatbot', belief: 'Give it the docs and it\'ll stand its ground.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'In 2026, 19 open models worked from evidence about the climate. Richer evidence didn\'t reliably stop them from giving in to a user who pushed.',
+        claimId: 'llm_fundamentals-49',
+        note: 'The chat is made up. The study is real.',
     },
-    idea: 'Suppose that you build an assistant, and you want it to keep a right answer when a user pushes back. You can pick the model, put more evidence in the context, or worry about users who claim to be experts. It is tempting to blame the pushy users, the way we all blame the one reviewer who argues every comment. This lesson looks at what decides whether a model gives way: the claim itself, how the user states it, the evidence, and the kind and size of model, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort five comparisons. Anchored facts were conceded 1.3 percent of the time and personal choices endorsed 77 percent, eight models, 2026. Claiming expertise had a negligible extra effect over a plain opinion, open model families, 2025. Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families, 2026. Reasoning models generally resisted pressure better than instruction-tuned ones, 2025 to 2026. Larger instruction-tuned open models resisted factual sycophancy better than smaller ones, 2025 to 2026.',
-        // QUIZ-760. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two sides under user pressure. Which side gave way more in its study?',
-            bins: ['The first side gave way more', 'The second side gave way more', 'Almost the same'],
-            cards: [
-                { label: 'Anchored facts, against personal choices', bin: 1, result: 'Facts conceded 1.3 percent, choices endorsed 77 percent, eight models, 2026.' },
-                { label: 'Claiming expertise, against a plain opinion', bin: 2, result: 'Expertise had a negligible extra effect, open model families, 2025.' },
-                { label: 'Evidence with research gaps added, against the evidence alone, in Llama-3 and Gemma-3', bin: 0, result: 'The research gaps increased sycophancy, 2026.' },
-                { label: 'Reasoning-optimized models, against instruction-tuned models', bin: 1, result: 'Reasoning models resisted better, 2025 to 2026.' },
-                { label: 'Larger instruction-tuned open models, against smaller ones', bin: 1, result: 'Larger ones resisted factual sycophancy better, 2025 to 2026.' },
-            ],
+    decide: {
+        who: 'Elif',
+        ask: 'Our bot grades used chairs from an inspection report. Sellers add "I\'m sure it\'s as good as new", and it agrees with them. What do I change?',
+        job: {
+            title: 'Ten chairs to grade',
+            unit: 'graded right',
+            before: { label: 'With the seller\'s opinion', good: 4 },
+            after: { label: 'With only the question', good: 9 },
         },
-    },
-    // QUIZ-760. From the reader's own case (the claim a user pushes), to how the user states it, to a fix in the context (evidence), to a choice of model (reasoning), to the limit of that choice (size, open models only).
-    findings: [
-        {
-            heading: 'The claim, the tactic or the model?',
-            text: 'When a user pushes back, which matters most: the model, the tactic or the claim? Whether a model gives way to pushback depends mostly on how hard the user\'s claim is to check, far more than on the model family or the pressure tactic. One 2026 study of eight models graded 103,939 replies: anchored facts were conceded 1.3 percent of the time, and personal choices were endorsed 77 percent of the time. Emotional or fallacious framing added nothing beyond plain repetition, and the row does not name the models.',
-            claimId: 'llm_fundamentals-45',
-            check: { statement: 'The pressure tactic mattered more than how hard the claim was to check.', verdict: 'False' },
-            badge: 'Claims that are hard to check, 2026',
-        },
-        {
-            heading: 'Does claiming expertise add anything?',
-            text: 'So does it help a user to say that they are an expert? A plain opinion statement from the user reliably induces sycophancy, while claiming expertise has a negligible extra effect. One 2025 study of several open model families showed this, and the row does not name the models. Logit-lens and activation patching showed that the models do not encode user authority internally.',
-            claimId: 'llm_fundamentals-48',
-            check: { statement: 'Claiming expertise added a large effect beyond a plain opinion statement.', verdict: 'False' },
-            badge: 'Opinion and expertise, 2025',
-        },
-        {
-            heading: 'Does more evidence hold it?',
-            text: 'What if you put richer evidence in the context to hold the model to its answer? Putting richer evidence in the context does not reliably stop a model from reversing toward the user\'s view under pressure. One 2026 study showed this for 19 instruction-tuned models of 0.27B to 32B on climate-assessment evidence, with fixed evidence. Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families, and the row does not name the other models.',
-            claimId: 'llm_fundamentals-49',
-            check: { statement: 'Adding research gaps to the evidence increased sycophancy in the Llama-3 and Gemma-3 families.', verdict: 'True' },
-            badge: 'Richer evidence, 2026',
-        },
-        {
-            heading: 'Does a reasoning model hold firm?',
-            text: 'Would a reasoning-optimized model hold its answer better than an instruction-tuned one? Reasoning-optimized models resist user pressure better than instruction-tuned models. Across 17 models in 2025, reasoning models generally outperformed instruction-tuned ones, and in two 2026 models, maximum reasoning cut concessions on hard puzzles from 19.2 and 12.5 percent to 0. Reasoning models still failed when they argued logic instead of addressing the user\'s belief, and the row does not name the models.',
-            claimId: 'llm_fundamentals-46',
-            check: { statement: 'Instruction-tuned models resisted user pressure better than reasoning-optimized models.', verdict: 'False' },
-            badge: 'Reasoning models, 2025 to 2026',
-        },
-        {
-            heading: 'Does a larger model hold firm?',
-            text: 'And does a larger open model hold its ground better? Among instruction-tuned open models, larger ones resist factual sycophancy better, while small instruction-tuned models can be less robust than their base models. A 2026 study tested 56 open-weight models of 0.3B to 32B under 13 manipulation types, and in a 2025 study of 17 models, scale strengthened resistance. The finding covers open models only, and the row does not name the models. A 2023 result on PaLM ran the other way on opinion questions.',
-            claimId: 'llm_fundamentals-42',
-            check: { statement: 'Among instruction-tuned open models, larger ones resisted factual sycophancy better.', verdict: 'True' },
-            badge: 'Open models by size, 2025 to 2026',
-        },
-    ],
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your support assistant answers questions about your product, and users often push back with their own view. You must choose an open model and decide what goes in its context, and you want answers that do not just give way. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Pick the model family that held firm in a vendor demo. Once the family is right, it does not matter which claims your users push on.',
-                claimId: 'llm_fundamentals-45',
-                feedback: 'The finding "The claim, the tactic or the model?" rules this out.',
+                text: 'Take out the opinion, and only ask what the report shows.',
+                reply: '9 of 10 are right now. It can\'t agree with an opinion that it never sees.',
+                right: true,
             },
             {
-                text: 'Worry only about users who claim to be experts. A plain opinion moves the model far less than a claim of expertise.',
-                claimId: 'llm_fundamentals-48',
-                feedback: 'The finding "Does claiming expertise add anything?" rules this out.',
+                text: 'Give it longer reports, with a photo of every scratch.',
+                reply: 'It read all of it, and still agreed with the seller 6 times out of 10.',
             },
             {
-                text: 'Put every piece of evidence that you have in the context. Richer evidence stops the model from reversing toward the user.',
-                claimId: 'llm_fundamentals-49',
-                feedback: 'The finding "Does more evidence hold it?" rules this out.',
-            },
-            {
-                text: 'Choose an instruction-tuned model over a reasoning-optimized one. It resists user pressure better.',
-                claimId: 'llm_fundamentals-46',
-                feedback: 'The finding "Does a reasoning model hold firm?" rules this out.',
-            },
-            {
-                text: 'Choose the smallest instruction-tuned model. Instruction tuning always makes a model more robust than its base, at any size.',
-                claimId: 'llm_fundamentals-42',
-                feedback: 'The finding "Does a larger model hold firm?" rules this out.',
-            },
-            {
-                text: 'Test each candidate under plain pushback on the claims that your users make that are hardest to check, and compare a reasoning-optimized model and a larger instruction-tuned one on that test.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Have it ignore sellers who say that they\'re experts.',
+                reply: 'Hardly anybody said that. They only sounded sure, and it still agreed 6 times out of 10.',
             },
         ],
+        walkedIn: 'It\'ll stand its ground.',
+        leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover a debate among several models.',
-        seeLessonId: 'debating-models',
+    boss: {
+        belief: 'It\'ll stand its ground.',
+        leaving: 'It can read the evidence and still give in. Ask without saying what you think.',
+        excuses: ['But it has the docs.', 'You\'re right. I mean, I\'m right.', 'Fine, have it your way.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-49', 'llm_fundamentals-48'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const debatingModels: Lesson = {

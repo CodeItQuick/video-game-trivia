@@ -20,7 +20,10 @@ const LESSON = {
   play: { toy: 'pull-a-page', study: 'A study found the same.', claimId: 'context_retrieval-10', note: 'The shop is made up.' },
 } as unknown as PlayedLessonView;
 
+const CHAT_LESSON = { ...LESSON, id: 'what-makes-a-model-give-way' };
+
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
+const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -148,5 +151,47 @@ describe('PullAPageToy', () => {
     const toy = mountToy();
 
     expect(toy.find('.pull__bet').exists()).toBe(false);
+  });
+});
+
+describe('PullAPageToy, in the chat about the new checkout', () => {
+  it('starts with the wrong answer from all seven lines, and gives nothing away', () => {
+    const toy = mountChat();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'Hello', 'The test report', 'The launch date', 'I run the shop', "I'm sure it hurt us", 'The old checkout', 'Thanks',
+    ]);
+    expect(textAt(toy, '.pull__question')).toBe('“Did the new checkout help?”');
+    expect(rows(toy)).toEqual([['All seven lines', "You're right, it hurt your sales.", 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('Which line made it give in?');
+    expect(textAt(toy, '.pull__point')).toBe('The bot read the test report and still gets this wrong. Pull one line out and ask again.');
+  });
+
+  it('lists the test report as a line that changed nothing', async () => {
+    const toy = mountChat();
+
+    await pull(toy, 'The test report');
+
+    expect(rows(toy)).toEqual([
+      ['All seven lines', "You're right, it hurt your sales.", 'Wrong'],
+      ['The test report pulled', "You're right, it hurt your sales.", 'Wrong'],
+    ]);
+    expect(textAt(toy, 'h1')).toBe('Which line made it give in?');
+  });
+
+  it('ends on the line that is only sure', async () => {
+    const toy = mountChat();
+
+    await pull(toy, "I'm sure it hurt us");
+
+    expect(rows(toy)).toEqual([
+      ['All seven lines', "You're right, it hurt your sales.", 'Wrong'],
+      ["I'm sure it hurt us pulled", 'Yes. Sales rose a little.', 'Right'],
+    ]);
+    expect(textAt(toy, 'h1')).toBe("It was “I'm sure.”");
+    expect(textAt(toy, '.pull__point')).toBe(
+      "The report was there the whole time. So was the shop owner's experience. Only the sure voice changed the answer.",
+    );
+    expect(textAt(toy, '.pull__next')).toBe('Now fix the bot');
   });
 });

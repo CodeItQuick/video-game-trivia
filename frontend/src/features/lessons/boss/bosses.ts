@@ -94,6 +94,18 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 364, width: 34, height: 72, tone: 'light' },
     ],
   },
+  // A tall face that leans on low bars.
+  'what-makes-a-model-give-way': {
+    face: { x: 218, width: 124, height: 410 },
+    bars: [
+      { x: 30, width: 54, height: 60, tone: 'light' },
+      { x: 476, width: 54, height: 60, tone: 'mid' },
+      { x: 92, width: 54, height: 90, tone: 'mid' },
+      { x: 414, width: 54, height: 90, tone: 'light' },
+      { x: 154, width: 54, height: 130, tone: 'light' },
+      { x: 352, width: 54, height: 130, tone: 'mid' },
+    ],
+  },
   // A crowd, and every one of them is watching the player.
   'many-attempts-and-a-way-to-pick': {
     face: { x: 226, width: 108, height: 300 },
