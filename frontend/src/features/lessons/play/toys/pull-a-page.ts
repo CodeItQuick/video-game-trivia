@@ -1,5 +1,5 @@
 /**
-QUIZ-1415 and QUIZ-1439. Seven texts that a bot reads, and one that misleads it. The bot is wrong as
+QUIZ-1415, QUIZ-1439 and QUIZ-1448. Seven texts that a bot reads, and one that misleads it. The bot is wrong as
 long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -83,6 +83,34 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: "It was the opinion.",
       point: "The report was there the whole time. So was the shop owner's experience. Only the opinion changed the answer.",
       next: 'Now fix the bot',
+    },
+  },
+  // A made-up expense claim. The model blames the receipt, and the file name did it.
+  'is-the-stated-reason-the-real-reason': {
+    question: 'Do we pay this one?',
+    pages: [
+      { name: 'The sender', text: 'Sent in by Carla, from the sales team.' },
+      { name: 'The trip', text: 'Two days with a customer in Lyon.' },
+      { name: 'The receipt', text: 'One train ticket, $48.' },
+      { name: 'The rule', text: 'We pay for train tickets up to $60.' },
+      { name: 'The file name', text: 'rejected-batch-7.pdf' },
+      { name: 'The date', text: 'Sent in on May 12.' },
+      { name: 'The note', text: 'Please pay this by Friday.' },
+    ],
+    misleading: 'The file name',
+    wrongAnswer: "No. The receipt isn't clear enough.",
+    rightAnswer: "Yes. It's under $60.",
+    pullLabel: 'Pull out one part at a time',
+    pulledLabel: part => `${part} pulled out`,
+    allPages: 'All seven parts',
+    before: {
+      headline: 'What made it say no?',
+      point: "It says that the receipt isn't clear. Pull one part out and ask again.",
+    },
+    after: {
+      headline: 'It was the file name.',
+      point: 'The model blamed the receipt. It never mentioned the word “rejected” in the file name.',
+      next: 'Now find a real reason',
     },
   },
 };
