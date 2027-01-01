@@ -74,3 +74,23 @@ for (const height of [664, 700, 844]) {
         });
     });
 }
+
+// QUIZ-1477.
+for (const { lessonId, pages } of [
+    { lessonId: 'near-misses-hurt-most', pages: ['Shipping', 'Refunds, sale items'] },
+    { lessonId: 'where-reasoning-models-break', pages: ['The plan', 'The group'] },
+]) {
+    test(`the new answer is on the screen after each pull in ${lessonId}`, async ({ page }) => {
+        await openToy(page, lessonId);
+        const answer = page.locator('.pull__status');
+
+        await page.getByRole('button', { name: pages[0], exact: true }).click();
+        await expect(answer).toContainText(pages[0]!);
+        await expect(answer).toBeInViewport({ ratio: 1 });
+
+        // No scroll in between.
+        await page.getByRole('button', { name: pages[1], exact: true }).click();
+        await expect(answer).toContainText(pages[1]!);
+        await expect(answer).toBeInViewport({ ratio: 1 });
+    });
+}

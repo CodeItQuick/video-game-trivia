@@ -1345,7 +1345,7 @@ below. The code is right today. The user chose to fix what players see first, an
 ---
 
 ### QUIZ-1477 · Show what a pull did on a phone
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** looking at the screens of E114 on 2027-01-01. At 390 by 664 px, `PullAPageToy.vue` shows the parts on top and the answers about 850 px
 further down. A player who pulls a part out sees it move, and nothing else. The new answer and the headline are below the screen, and no scroll brings them up.
@@ -1358,6 +1358,10 @@ All five lessons with this toy have it, and three of them shipped with it.
 **Acceptance Criteria:**
 - At 390 by 664 px, the new answer and its mark are on the screen after a pull, in all five lessons with this toy
 - The player can pull a second part without a long scroll back
+
+**Shipped:** 2027-01-01. Below 1024 px, the last answer and its mark stay at the bottom edge of the screen while the parts are in view
+(`PullAPageToy.vue`). A scroll to the new row was the other choice. It takes the player away from the parts after each pull, so it fails the second
+criterion. The answer was on the screen after each of the seven pulls in all five lessons at 390 by 664 px. `e2e/phone-toys.spec.ts` checks two of them.
 
 ---
 
@@ -6061,5 +6065,5 @@ prove: ['llm_fundamentals-113'],
 | QUIZ-1474 | Score zero and come close | E114 The Rest Of How LLMs Work You Play | P2 | No |
 | QUIZ-1475 | Swap in the big model and lose "I don't know" | E114 The Rest Of How LLMs Work You Play | P2 | No |
 | QUIZ-1476 | Pull out the line that it thought about | E114 The Rest Of How LLMs Work You Play | P2 | No |
-| QUIZ-1477 | Show what a pull did on a phone | E109 Lessons You Play | P2 | No |
+| QUIZ-1477 | Show what a pull did on a phone | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1478 | Correct the base of one change in seven | E109 Lessons You Play | P2 | No |

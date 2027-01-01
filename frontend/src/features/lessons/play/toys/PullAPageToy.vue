@@ -298,6 +298,29 @@ const showAnswer = async () => {
   }
 }
 
+/* The pages reach below a small screen. So the last answer stays at the bottom edge until the player scrolls past it. */
+@media (max-width: 1023px) {
+  /* Nothing sticks inside "hidden". */
+  .pull {
+    overflow: clip;
+  }
+
+  .pull__status {
+    position: sticky;
+    bottom: 0;
+    margin: 0 -24px -28px;
+    padding: 14px 24px max(14px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--cover-mid);
+    background-color: var(--cover-base);
+    font-weight: 700;
+  }
+
+  /* A page that gets the focus isn't under the answer or the header. */
+  .pull__page {
+    scroll-margin-block: 7rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .pull__shelf {
     grid-template-columns: minmax(300px, 1fr) minmax(0, 676px);
