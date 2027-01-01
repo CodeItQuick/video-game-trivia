@@ -3388,6 +3388,8 @@ things are different:
 The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1451 · Stop it when a word changes
+
+**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The wrong reply about a fixed seed now says that 4 of 10 still don't match, because no claim says that a seed helps.
 **Type:** Feature | **Priority:** P2
 
 **Depends on:** nothing
@@ -3424,7 +3426,7 @@ decide: {
         },
         {
             text: 'Give it a fixed seed, so that it repeats itself.',
-            reply: 'It repeats itself a little more often. 3 of 10 still don\'t match.',
+            reply: 'It still doesn\'t repeat itself every time. 4 of 10 still don\'t match.',
         },
         {
             text: 'Ask three times, and take the answer that comes up most.',
@@ -3502,6 +3504,8 @@ words of this lesson, and no `New word` on the screen or in the label while the 
 ---
 
 ### QUIZ-1452 · Draw how often no two tries agreed
+
+**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The line under the verdict now says that the test results can differ. The study counted different results, not a pass that turned into a fail.
 **Type:** Feature | **Priority:** P2
 
 **Depends on:** nothing
@@ -3576,7 +3580,7 @@ steps of 2. The player's bar starts at 0, because the belief says that a second 
 | Guess from 20 to 46 | You drew 30%. You had your doubts, and it was more than that. |
 | Guess from 48 to 76 | You drew 60%. That's right in the range. |
 | Guess of 78 or more | You drew 90%. It wasn't quite that many. |
-| Line under each of them | The same request can pass once and fail the next time. |
+| Line under each of them | The same request can get different test results the next time. |
 | Button to Decide | So how do you test it? |
 
 - The result for a screen reader: `You drew 30%. On 48 to 76% of the coding tasks, depending on the set, no two tries had the same test results.`
@@ -3610,6 +3614,8 @@ screen or read out before the reveal. "Links a question keyed by a lesson claim 
 ---
 
 ### QUIZ-1453 · Give it a hundred tries and nothing to pick with
+
+**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The last 30 tasks are now "not solved", not "wrong". In the study no try passed on them, so the tests let no wrong answer out.
 **Type:** Feature | **Priority:** P2
 
 **Depends on:** nothing
@@ -3667,23 +3673,23 @@ prove: ['llm_fundamentals-11', 'llm_fundamentals-116', 'llm_fundamentals-75'],
 **The questions:** why 20 more tries can get you a working parser, how a small model with 16 tries can beat a large one, and what ten matching answers about a
 bridge show.
 
-**Work, the toy.** `shield.ts` holds its words by lesson id already, so this is a new entry and no new code. Each dot is one of 100 coding tasks, and a dot inside is a wrong
-answer that went out. Rounds 1 and 3 are the numbers of the study, rounded:
+**Work, the toy.** `shield.ts` holds its words by lesson id already, so this is a new entry and no new code. Each dot is one of 100 coding tasks, and a dot inside is a task
+with no working answer. Rounds 1 and 3 are the numbers of the study, rounded:
 
 | Round | `Inside` | Headline | Line | Button before it |
 |---|---|---|---|---|
 | One try | 71 | 71 went out wrong. | One try at each of 100 coding tasks. 29 of them worked. | Solve 100 tasks |
 | 100 tries, and luck picks | 71 | Still 71 wrong. | It wrote 100 answers to each task, and you took one without looking. That's no better than one try. | Give it 100 tries each |
-| 100 tries, and tests pick | 30 | 30 went out wrong. | The same 100 tries. This time your tests looked for one that works, and found one for 41 more tasks. | Let your tests pick |
+| 100 tries, and tests pick | 30 | 30 still not solved. | Your tests went through the same 100 tries, and found one that works for 41 more tasks. For the other 30, no try passed. | Let your tests pick |
 
 - Before the first round: the headline `Solve 100 tasks.`, with "You ask a model for code, and send out what it writes."
 - The rows of dots inside: `[3, 8, 8, 8, 8, 8, 8, 8, 6, 4, 2]` from -112 at 29 by 24 for both rounds of 71, and `[4, 7, 7, 6, 4, 2]` from -70 at 33 by 32 for the 30. They fit in
   the core
 - Outside: 29 in the inner ring twice, then 32 in the inner ring and 38 in the outer one
 - The label of the gate is `The tests go here` in round 2 and `The tests` in round 3
-- The table says `71 wrong`. Its caption is `Wrong answers that went out, out of 100 tasks`
-- The status line says `71 of 100 tasks got a wrong answer.` The drawing says `A shield with 71 wrong answers inside it. The other 29 tasks got one that works.`
-- The line beside the study is "The tests only find what they check for."
+- The table says `71 not solved`. Its caption is `Tasks with no working answer, out of 100`
+- The status line says `71 of 100 tasks got no working answer.` The drawing says `A shield with 71 unsolved tasks inside it. The other 29 tasks got one that works.`
+- The line beside the study is "If no try passes, the tests can't give you one."
 
 **Tests:** `shield.test.ts`: the dots add up to 100 in each round, the first two rounds have the same count, and all dots stay in the core. `shield-toy.test.ts`: the three headlines,
 and nothing that says how round 3 ends before it.
@@ -3715,6 +3721,8 @@ and nothing that says how round 3 ends before it.
 ---
 
 ### QUIZ-1454 · Find the line that it almost wrote another way
+
+**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships.
 **Type:** Feature | **Priority:** P2
 
 **Depends on:** nothing

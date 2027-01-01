@@ -735,3 +735,9 @@ QUIZ-1438-1. Question: the verdict "It read your page once" stood over a dial of
 QUIZ-1439-1. Question: the end of the toy gave the sure voice as the cause. Claim 47 says that certainty adds to it, and claim 48 that a plain opinion is enough. Choice: "It was the opinion." Reason: the player pulls out the whole opinion, so the toy shows no more than that.
 
 QUIZ-1441-1. Question: a player can stop on the step that loses the answer. Which name does the step get? Choice: only "Lost it here". Reason: a step has room for one name, and the count in the middle already says that the stop was late.
+
+QUIZ-1451-1. Question: the reply about a fixed seed went from 4 mismatches to 3, and no claim says that a seed helps. Choice: 4 of 10 still don't match. Reason: claim 60 says only that answers still varied with a fixed seed.
+
+QUIZ-1452-1. Question: the toy said that a request can pass once and fail the next time. Claim 10 counts tasks where no two tries had the same test results, and both tries can fail. Choice: "The same request can get different test results the next time." Reason: that's what the study counted.
+
+QUIZ-1453-1. Question: the last round said "30 went out wrong". Claim 11 keeps a try that passes the tests, so on those 30 tasks no try passed. Choice: the table and the last headline say "not solved". Reason: the tests let no wrong answer out, and the job in Decide says the same.
