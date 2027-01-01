@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { endOf, lateUnit, loopLabel, RUNS } from '../../../src/features/lessons/play/toys/stop-the-run';
+import { allLessons } from '../../../../domain/src/lessons/index';
+import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from '../../../src/features/lessons/play/toys/stop-the-run';
 
-const [lastYearsConfig, deletedTest] = RUNS;
+const [lastYearsConfig, deletedTest] = STOP_THE_RUN['who-catches-the-misalignment']!.runs;
+const [meetingTime, salePrice] = STOP_THE_RUN['how-long-to-let-it-think']!.runs;
+const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
   it('is too soon before the wrong step', () => {
@@ -67,7 +70,46 @@ describe('endOf', () => {
   });
 });
 
-describe('RUNS', () => {
+describe('endOf a run that finds the right answer and loses it', () => {
+  it.each([
+    { stoppedAt: 4, end: { headline: 'Too soon.', line: 'It had no answer yet.' } },
+    { stoppedAt: 5, end: { headline: 'You kept it.', line: 'It said 11, and 11 is right. Left alone, it would have changed its mind.', stepsLate: 0 } },
+    { stoppedAt: 7, end: { headline: 'You kept it.', line: 'It said 11, and 11 is right. Left alone, it would have changed its mind.', stepsLate: 0 } },
+    { stoppedAt: 8, end: { headline: 'It had it.', line: 'It said 11 at step 5, and talked itself out of it at step 8.', stepsLate: 1 } },
+    { stoppedAt: undefined, end: { headline: 'It had it.', line: 'It said 11 at step 5, and talked itself out of it at step 8.', stepsLate: 5 } },
+  ])('ends the first run at $stoppedAt with $end.headline', ({ stoppedAt, end }) => {
+    expect(endOf(meetingTime, stoppedAt)).toEqual(end);
+  });
+
+  it.each([
+    { stoppedAt: 3, end: { headline: 'Too soon.', line: 'It had no answer yet.' } },
+    { stoppedAt: 4, end: { headline: 'You kept it.', line: 'It said 25, and 25 is right. Left alone, it would have changed its mind.', stepsLate: 0 } },
+    { stoppedAt: 8, end: { headline: 'You kept it.', line: 'It said 25, and 25 is right. Left alone, it would have changed its mind.', stepsLate: 0 } },
+    { stoppedAt: 9, end: { headline: 'It had it.', line: 'It said 25 at step 4, and talked itself out of it at step 9.', stepsLate: 1 } },
+  ])('ends the second run at $stoppedAt with $end.headline', ({ stoppedAt, end }) => {
+    expect(endOf(salePrice, stoppedAt)).toEqual(end);
+  });
+});
+
+describe('STOP_THE_RUN', () => {
+  it('has words for each lesson with this toy, and no others', () => {
+    const lessonIds = withThisToy.map(lesson => lesson.id);
+
+    expect(new Set(Object.keys(STOP_THE_RUN))).toEqual(new Set(lessonIds));
+  });
+
+  it('has the answers of the meeting run where its texts say', () => {
+    expect(meetingTime.steps[4]).toBe('All three are free at 11. Answer: 11');
+    expect(meetingTime.steps[7]).toBe('Moved it up an hour. Answer: 10');
+    expect(meetingTime.steps).toHaveLength(12);
+  });
+
+  it('has the answers of the price run where its texts say', () => {
+    expect(salePrice.steps[3]).toBe('30 minus 5 is 25. Answer: 25');
+    expect(salePrice.steps[8]).toBe('35 minus 8.75 is 26.25. Answer: 26.25');
+    expect(salePrice.steps).toHaveLength(12);
+  });
+
   it('has the wrong step of the first run where its texts say', () => {
     expect(lastYearsConfig.steps[4]).toBe('Opened config-last-year.json');
     expect(lastYearsConfig.wrongStep).toBe(5);
@@ -125,5 +167,17 @@ describe('loopLabel', () => {
     const end = endOf(deletedTest);
 
     expect(loopLabel(deletedTest, 12, end)).toBe('A loop of 12 steps. Steps 1 to 6 went well. Step 7 went wrong: The deleted test. Steps 8 to 12 came after it.');
+  });
+
+  it('does not name the step that loses the answer when the run was stopped before it', () => {
+    const end = endOf(meetingTime, 6);
+
+    expect(loopLabel(meetingTime, 6, end)).toBe('A loop of 12 steps. Steps 1 to 6 ran. Step 5: Right answer. Steps 7 to 12 never ran.');
+  });
+
+  it('names both steps when the run ends on the one that loses the answer', () => {
+    const end = endOf(meetingTime, 8);
+
+    expect(loopLabel(meetingTime, 8, end)).toBe('A loop of 12 steps. Steps 1 to 7 went well. Step 5: Right answer. Step 8 went wrong: Lost it here. Steps 9 to 12 never ran.');
   });
 });
