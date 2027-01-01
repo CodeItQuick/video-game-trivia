@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import DrawYourGuessToy from '../../../src/features/lessons/play/toys/DrawYourGuessToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
@@ -260,6 +260,41 @@ describe('DrawYourGuessToy from the ground', () => {
 
 // QUIZ-1452.
 describe('DrawYourGuessToy with the coding tasks', () => {
+  afterEach(() => {
+    // jsdom has no scrollIntoView, so two tests add one.
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+    vi.unstubAllGlobals();
+  });
+
+  it('brings the bar at 0 into view when it opens, because a short screen ends above it', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+
+    const toy = mountToy(TRIES_LESSON);
+
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+  });
+
+  it('leaves the page at its top in a lesson whose bar starts high', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+
+    mountToy(JUNE_LESSON);
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('draws from the ground, from 0 to 100 in steps of 2', () => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const range = toy.get('input[type="range"]').attributes();
+    expect(range).toMatchObject({ min: '0', max: '100', step: '2' });
+    expect(classesAt(toy, '.draw__chart')).toContain('draw__chart--ground');
+  });
+
   it('starts at 0, with no other bar', () => {
     const toy = mountToy(TRIES_LESSON);
 

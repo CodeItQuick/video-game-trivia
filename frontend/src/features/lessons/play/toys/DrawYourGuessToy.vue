@@ -4,7 +4,7 @@ QUIZ-1418. The player draws how much time AI saved, and then sees what the devel
 real trial expected, what they felt, and what the clock said. QUIZ-1440: or how often a model
 was right in June, in a chart that stands on the ground.
 */
-import { computed, nextTick, ref, useTemplateRef } from 'vue';
+import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
@@ -25,6 +25,15 @@ const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed
 
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
+
+// A bar with no height is only its handle, at the foot of the chart, where a short screen ends above it.
+const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
+const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
+onMounted(() => {
+  if (!isFlatAtStart) {return;}
+  // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
+  requestAnimationFrame(() => guessColumn.value?.querySelector('.draw__caption')?.scrollIntoView?.({ block: 'nearest' }));
+});
 
 const label = computed(() => drawing.labelFor(guess.value));
 const result = computed(() => drawing.resultFor(guess.value));
@@ -53,7 +62,7 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround }">
+      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
@@ -71,6 +80,7 @@ const reveal = async () => {
           </div>
           <div class="draw__middle" />
           <div
+            ref="guessColumn"
             class="draw__column draw__column--guess"
             :class="{ 'draw__column--slower': guess < 0, 'draw__column--done': done }"
             :style="{ '--percent': Math.abs(guess) }"
@@ -200,6 +210,16 @@ const reveal = async () => {
   --below: 0;
   --foot: 48px;
   --guess-width: 27%;
+}
+
+/* Lower on a short screen, so the handle at 0 is in view when the toy opens. The margin leaves room
+   for one more line of text above, because the page grows by that when its font arrives. */
+.draw__chart--flat {
+  --unit: clamp(1.6px, calc((100svh - 684px) / 100), 3px);
+}
+
+.draw__chart--flat .draw__caption {
+  scroll-margin-bottom: 40px;
 }
 
 .draw__middle {
@@ -514,6 +534,14 @@ const reveal = async () => {
   .draw__chart--ground {
     --unit: 5.5px;
     --guess-width: 24%;
+  }
+
+  .draw__chart--flat {
+    --unit: clamp(4px, calc((100svh - 260px) / 100), 5.5px);
+  }
+
+  .draw__chart--flat .draw__caption {
+    scroll-margin-bottom: 16px;
   }
 
   .draw__middle {
