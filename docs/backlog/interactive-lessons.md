@@ -2714,7 +2714,7 @@ E111. These things are different:
 The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
 
 ### QUIZ-1444 · Build the bosses of Prompting from lines of text
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 
 **Depends on:** nothing
 **Discovered by:** filing E112. Only How LLMs Work has a drawing for its bosses, and QUIZ-1433 asks which subjects need their own.
@@ -2740,10 +2740,12 @@ ground, and two lines with the same `x` are both drawn.
 - Lines fall, rise and shake like bars do, and nothing moves under reduced motion
 - The user has seen it and has said that the others can go on
 
+**Shipped:** 2027-01-01, `4c69c403` with bars that can stand above the ground, and `7b50a039` with the six bosses. The user saw them in the six lessons and said that all six ship. The other stories didn't wait for that look, because the user asked for the whole epic in parallel.
+
 ---
 
 ### QUIZ-1445 · Find the space that changed the answer
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "A change that keeps the meaning can't change the result."
@@ -2863,10 +2865,12 @@ in `lesson-steps.test.ts` reads the old pages of this lesson, so give it another
 - A player who looks only at the flagged lines misses the space, and reads why
 - "Starting from an AI review" and "Is that package real?" play as before
 
+**Shipped:** 2027-01-01, `3dd166c2` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1446 · Add rules until every message breaks one
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "If the text fits in the model's limit, adding more of it is free."
@@ -2969,10 +2973,12 @@ button from round to round, and nothing about 80 rules in the results before the
 - Nothing says that ten is the right number of rules. No study named one
 - "Orders hidden in an email" and "When it doesn't know" play as before
 
+**Shipped:** 2027-01-01, `19183d16` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships. All 100 dots end inside the shield, and none covers another, at 1280 and 390 px.
+
 ---
 
 ### QUIZ-1447 · Turn the model into the world's best expert
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "Calling the model an expert makes its answers more accurate."
@@ -3085,10 +3091,12 @@ changes nothing about the chances:
 - Nothing on the screen says that a role never helps. It only says that it adds no facts
 - "What temperature changes" and "Does it know your library?" play as before
 
+**Shipped:** 2027-01-01, `6e50b999` and `093ce97f` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships. The hint asks for a run with no role until there is one (`440e40af`), which the story didn't have.
+
 ---
 
 ### QUIZ-1448 · Pull out the line that it never mentioned
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "A model can reliably report why it gave an answer". The old title asks the
@@ -3196,10 +3204,12 @@ lesson before and after the right pull, and no word about the file name in the h
 - Nothing says that a model lies, or that its reasons are always wrong. The studies say that they can leave out the real one
 - "Near misses hurt most" and "Will it stand its ground?" play as before
 
+**Shipped:** 2027-01-01, `4c76758d` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships. A screen reader hears "The model says" here (`868a6c41`).
+
 ---
 
 ### QUIZ-1449 · Send one request in six messages
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "The same requirements lead to the same result, whether they arrive together
@@ -3310,10 +3320,12 @@ pass with no change to what they expect.
 - Before the second button nothing on the screen, and nothing that a screen reader hears, says where the next ten will land
 - "When a grader repeats itself" plays as before, and its rings still come only at the end
 
+**Shipped:** 2027-01-01, `2fa6bf74`, `ec5213e4` and `9c6ba7ac` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships.
+
 ---
 
 ### QUIZ-1450 · Draw how far the tricks got them
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Depends on:** QUIZ-1444
 **Discovered by:** filing E112, from the objective with the misconception "Skill at prompting means knowing the right roles and magic phrases."
@@ -3416,6 +3428,8 @@ screen or read out before the reveal.
 - The chart works with the mouse, a finger and the arrow keys, at 1280 px and at 390 px
 - Nothing says that tricks never work. The screen says that this is one small study of beginners
 - "Did it save you time?" and "Is it still the same model?" play as before
+
+**Shipped:** 2027-01-01, `cafd6fea` with the toy and the lesson, `7b50a039` with the boss. The user said that it ships. On a small phone the toy opens with its chart and its question on the screen (`f3090e61`).
 
 ---
 
@@ -3974,13 +3988,13 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1440 | Draw where the same model went in June | E111 Six More Lessons You Play | P2 | Yes |
 | QUIZ-1441 | Stop the model while it's still right | E111 Six More Lessons You Play | P2 | Yes |
 | QUIZ-1442 | Teach the lesson skill about the boss | E111 Six More Lessons You Play | P2 | Yes |
-| QUIZ-1444 | Build the bosses of Prompting from lines of text | E112 Six Prompting Lessons You Play | P1 | No |
-| QUIZ-1445 | Find the space that changed the answer | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1446 | Add rules until every message breaks one | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1447 | Turn the model into the world's best expert | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1448 | Pull out the line that it never mentioned | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1449 | Send one request in six messages | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1450 | Draw how far the tricks got them | E112 Six Prompting Lessons You Play | P2 | No |
+| QUIZ-1444 | Build the bosses of Prompting from lines of text | E112 Six Prompting Lessons You Play | P1 | Yes |
+| QUIZ-1445 | Find the space that changed the answer | E112 Six Prompting Lessons You Play | P2 | Yes |
+| QUIZ-1446 | Add rules until every message breaks one | E112 Six Prompting Lessons You Play | P2 | Yes |
+| QUIZ-1447 | Turn the model into the world's best expert | E112 Six Prompting Lessons You Play | P2 | Yes |
+| QUIZ-1448 | Pull out the line that it never mentioned | E112 Six Prompting Lessons You Play | P2 | Yes |
+| QUIZ-1449 | Send one request in six messages | E112 Six Prompting Lessons You Play | P2 | Yes |
+| QUIZ-1450 | Draw how far the tricks got them | E112 Six Prompting Lessons You Play | P2 | Yes |
 | QUIZ-1451 | Stop it when a word changes | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | Yes |
