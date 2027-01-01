@@ -1,4 +1,4 @@
-import type { Lesson } from './lesson.js';
+import type { Lesson, PlayedLesson } from './lesson.js';
 
 export const whenChainOfThoughtHelps: Lesson = {
     id: 'when-chain-of-thought-helps',
@@ -2356,130 +2356,52 @@ export const promptsForCode: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const whatExpertPersonaDoes: Lesson = {
+export const whatExpertPersonaDoes: PlayedLesson = {
     id: 'what-an-expert-persona-does',
     area: 'prompting',
-    title: 'What an expert persona does',
+    title: 'You are an expert',
     claimIds: ['prompting-39', 'prompting-41', 'prompting-85', 'prompting-87', 'prompting-131', 'prompting-42'],
-    headings: {
-        idea: 'You are a world-class expert',
-        show: 'What the persona changed, finding by finding',
-        apply: 'Using the persona line',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while writing a prompt', belief: 'Tell it that it\'s an expert, and it\'ll know more.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2024, 162 roles were tried on 2,410 factual questions. Adding one to the system prompt didn\'t make the answers more accurate.',
+        claimId: 'prompting-85',
+        note: 'The lighthouse and the counts are made up. The study is real.',
     },
-    idea: 'You open a prompt with "You are a senior security engineer" and wait for a sharper answer. Does that line make the model more capable, or does it change something else about the answer? This lesson looks at what an expert persona did in five findings. The research measured four model families and GPT-4 in 2024, nine state-of-the-art models in 2025, GPT-5.3 in 2026, and several models in other 2026 studies.',
-    show: {
-        illustrative: false,
-        alt: 'Across nine 2025 state-of-the-art models and a 2026 study, an expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain. Across four model families in 2024, a persona in the system prompt did not improve accuracy on factual questions. In two 2026 studies, persona prompting increased expertise depth and reduced clarity. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy.',
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Sort each finding. Did the persona raise the measure, lower it, or give no reliable gain?',
-            bins: ['Raised', 'Lowered', 'No reliable gain'],
-            // QUIZ-734. The recap after the findings, with its cards in the finding order.
-            cards: [
-                {
-                    label: 'Task performance, with an expert persona',
-                    bin: 2,
-                    result: 'Usually a positive or a non-significant change, not a reliable gain. Nine 2025 models, and a 2026 study of 38 roles.',
-                },
-                {
-                    label: 'Accuracy on factual questions, with a persona in the system prompt',
-                    bin: 2,
-                    result: 'No improvement, and which persona helped was close to random. 162 roles, four model families, 2024.',
-                },
-                {
-                    label: 'Expertise depth of the answer, with a persona',
-                    bin: 0,
-                    result: 'Depth rose, with gains that depend on model capacity, domain and prompt language. Two 2026 studies.',
-                },
-                {
-                    label: 'Clarity of the answer, with a persona',
-                    bin: 1,
-                    result: 'Clarity fell while expertise depth rose. Two 2026 studies.',
-                },
-                {
-                    label: 'Detail in the answer, with an aligned expert role',
-                    bin: 0,
-                    result: 'More detail, and no change in factual accuracy. GPT-5.3, 2026, and the 2026 study of 38 roles.',
-                },
-            ],
+    decide: {
+        who: 'Mina',
+        ask: 'Our bike shop\'s bot is “a master mechanic”, and it still gives the wrong part number 6 times out of 10. Does it need a better title?',
+        job: {
+            title: 'Ten spare parts',
+            unit: 'had the right number',
+            before: { label: 'As a master mechanic', good: 4 },
+            after: { label: 'With the parts list', good: 9 },
         },
-    },
-    // QUIZ-734. One page for each finding, from the reader's own persona line to where a persona helped more.
-    // The lesson has no gap guesser and no roulette, so it has no predict page.
-    findings: [
-        {
-            heading: 'Does a persona make the model better?',
-            text: 'Start with the broad question: does a persona make a model better at the task? The finding on that question draws on nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles. That 2026 study found only small aggregate differences between conditions. The finding is that assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain.',
-            claimId: 'prompting-39',
-            check: { statement: 'An expert persona reliably improves task performance.', verdict: 'False' },
-            badge: 'Expert personas and task performance',
-            withMyth: true,
-        },
-        {
-            heading: 'Factual questions',
-            text: 'What about factual questions? In 2024, a study put 162 roles in the system prompt across four model families and 2,410 factual questions. Adding a persona to the system prompt did not improve accuracy, and which persona helped on a given question was close to random. Picking the best persona automatically did no better than picking at random.',
-            claimId: 'prompting-85',
-            check: { statement: 'Which persona helps on a factual question is close to random.', verdict: 'True' },
-            badge: 'Personas on 2,410 factual questions',
-        },
-        {
-            heading: 'What a persona changes',
-            text: 'So if a persona does not reliably add capability, what does it change? The finding on that question rests on two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. It finds that persona prompting reshapes the response more than it improves capability. It increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language. Personas did best on advisory questions in medicine and psychology.',
-            claimId: 'prompting-41',
-            check: { statement: 'A persona deepens the expertise of an answer and also makes it clearer.', verdict: 'Partly' },
-            badge: 'Personas reshape the response',
-        },
-        {
-            heading: 'More detail, not more accuracy',
-            text: 'Does an expert role add detail? The next finding rests on a 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles. Its finding is that an aligned expert role increases how much detail an answer gives without changing its factual accuracy. So on this finding, a more detailed answer is not a more accurate one.',
-            claimId: 'prompting-87',
-            check: { statement: 'An aligned expert role adds detail without changing factual accuracy.', verdict: 'True' },
-            badge: 'Aligned expert roles and detail',
-        },
-        {
-            heading: 'Where a persona helped more',
-            text: 'Where did a persona help more? In 2024, a study gave GPT-4 more than 4,000 questions and graded each one by how open the task was. A single expert persona helped more on open-ended questions than on closed knowledge questions. That result covers GPT-4 in 2024 only.',
-            claimId: 'prompting-131',
-            check: { statement: 'A single expert persona helped GPT-4 more on closed knowledge questions.', verdict: 'False' },
-            badge: 'Open-ended against closed questions, GPT-4',
-        },
-    ],
-    myth: {
-        claimId: 'prompting-42',
-        heading: 'The myth of the expert line',
-        text: 'The belief goes like this: telling a model that it is an expert makes its answers more accurate. The line is short and cheap, so it feels like it must help. We searched the research for this belief and found it contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your factual question bot opens with an expert persona line. A teammate says the line makes its answers more accurate. What do you do?',
-        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
-        hook: true,
         options: [
             {
-                text: 'Keep the line. It gives a reliable gain.',
-                claimId: 'prompting-39',
-                feedback: 'The finding "Does a persona make the model better?" rules this out.',
+                text: 'Yes. Make it the best bike mechanic in the world.',
+                reply: 'Each answer is twice as long now. 6 of 10 part numbers are still wrong.',
             },
             {
-                text: 'Let a tool pick the best persona for each question.',
-                claimId: 'prompting-85',
-                feedback: 'The finding "Factual questions" rules this out.',
+                text: 'No. Tell it that a wrong part costs us a customer.',
+                reply: 'It sounds more careful. 6 of 10 numbers are still wrong, only with an apology in front.',
             },
             {
-                text: 'Keep it, because a more detailed answer is a more accurate one.',
-                claimId: 'prompting-87',
-                feedback: 'The finding "More detail, not more accuracy" rules this out.',
-            },
-            {
-                text: 'Check the answers for accuracy, with and without the line, not only for how expert they sound.',
-                feedback: 'A persona reshaped the response more than it improved capability, so accuracy is the thing to check.',
+                text: 'No. Put our parts list in the prompt.',
+                reply: '9 of 10 are right. It can read the number now. The last one was a typo in our list.',
+                right: true,
             },
         ],
+        walkedIn: 'It\'s an expert now.',
+        leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
     },
-    bossFight: { notCovered: 'This lesson does not cover when a persona hurts.', seeLessonId: 'when-a-persona-hurts' },
-    // QUIZ-734. No guess game, so the findings follow the idea. The lineup recaps four of the five findings.
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    boss: {
+        belief: 'It\'s an expert now.',
+        leaving: 'A title doesn\'t add facts. Put the facts in the prompt.',
+        excuses: ['It sounds so professional.', 'I said “world-class”.', 'Maybe it needs a doctorate.'],
+    },
+    prove: ['prompting-39', 'prompting-85', 'prompting-87'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const whenPersonaHurts: Lesson = {
