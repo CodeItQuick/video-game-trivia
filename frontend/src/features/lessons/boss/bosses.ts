@@ -151,6 +151,18 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 131, width: 36, height: 312, tone: 'mid' },
     ],
   },
+  // It climbs to the face, and falls off behind it.
+  'how-long-to-let-it-think': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 476, width: 54, height: 50, tone: 'light' },
+      { x: 30, width: 54, height: 110, tone: 'mid' },
+      { x: 414, width: 54, height: 100, tone: 'mid' },
+      { x: 92, width: 54, height: 210, tone: 'light' },
+      { x: 352, width: 54, height: 170, tone: 'light' },
+      { x: 154, width: 54, height: 310, tone: 'mid' },
+    ],
+  },
 };
 
 /**

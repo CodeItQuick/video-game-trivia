@@ -2607,94 +2607,52 @@ export const quiz761Lessons: readonly Lesson[] = [theSameNameADifferentModel, ab
 
 // ---- QUIZ-762: lessons 28 and 29, Model Versions & Scale. ----
 
-export const howLongToLetItThink: Lesson = {
+export const howLongToLetItThink: PlayedLesson = {
     id: 'how-long-to-let-it-think',
     area: 'llm_fundamentals',
     title: 'How long to let it think',
     claimIds: ['llm_fundamentals-108', 'llm_fundamentals-109', 'llm_fundamentals-110', 'llm_fundamentals-114'],
-    headings: {
-        idea: 'A dial for thinking',
-        show: 'Which side did better',
-        apply: 'Setting a reasoning budget',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while changing a setting', belief: 'Give it more time to think. It can only help.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'Four studies gave reasoning models more and more room to think about math and puzzles. It helped less and less, and past a point they gave up answers that were right.',
+        claimId: 'llm_fundamentals-108',
+        note: 'The thinking is made up. The studies are real.',
     },
-    idea: 'Suppose that your reasoning model has a setting for how long it thinks, and its answer to your hardest bug report just came back wrong. It is tempting to treat that setting like the quality slider in a video game: push it all the way right, and everything looks better. But does more thinking keep buying a better answer? This lesson looks at the reasoning budget, the length of one chain, and what a newer model gains, in studies from 2025 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort three comparisons. Past a point, a longer reasoning budget lowered accuracy as models abandoned correct answers, in 2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models. For one question, shorter chains were more often correct than long ones, up to 34.5 percent more accurate than the longest sampled chain, in open reasoning models in 2025. On Omni-MATH in 2025, o3-mini was more accurate than o1-mini without longer chains.',
-        // QUIZ-762. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two sides on accuracy. Which side did better in its study?',
-            bins: ['The first one did better', 'The second one did better'],
-            cards: [
-                { label: 'Past a point: a longer reasoning budget, against a shorter one', bin: 1, result: 'Accuracy fell as models abandoned correct answers, reasoning models including Claude, OpenAI o-series and open distilled models, 2025 to 2026.' },
-                { label: 'One question: shorter reasoning chains, against long ones', bin: 0, result: 'Shorter chains were more often correct, up to 34.5 percent more accurate than the longest sampled chain, open reasoning models, 2025.' },
-                { label: 'Omni-MATH: o3-mini, against o1-mini', bin: 0, result: 'o3-mini was more accurate without longer chains, 2025.' },
-            ],
+    decide: {
+        who: 'Bea',
+        ask: 'We gave the model a big thinking budget for our delivery routes, and only 6 of 10 came out right. Do I give it more?',
+        job: {
+            title: 'Ten delivery routes',
+            unit: 'right',
+            before: { label: 'With the big budget', good: 6 },
+            after: { label: 'With the budget that won', good: 8 },
         },
-    },
-    // QUIZ-762. From the reader's own case (the budget setting, with the myth), to the smallest change (which chain to keep), to a choice of model.
-    findings: [
-        {
-            heading: 'Turn the budget all the way up?',
-            text: 'You can raise the reasoning budget of your model, so should you turn it all the way up? Longer reasoning does not keep improving accuracy: gains shrink as the budget grows, and past a point accuracy falls as models abandon correct answers. Four independent studies found this on math and puzzles, in 2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models. The row names Claude and the OpenAI o-series as families, and it names no single model.',
-            claimId: 'llm_fundamentals-108',
-            check: { statement: 'Past a point, a longer reasoning budget lowered accuracy.', verdict: 'True' },
-            badge: 'Four studies, 2025 to 2026',
-            withMyth: true,
-        },
-        {
-            heading: 'The short chain or the long one?',
-            text: 'When you sample several answers to one question, which chain do you keep? For one question, shorter reasoning chains are more often correct than long ones, and accuracy drops as chains grow even at equal difficulty. In open reasoning models in 2025, a shorter chain was up to 34.5 percent more accurate than the longest sampled chain, and the row does not name those models. The evidence also covers o1-mini and o3-mini on Omni-MATH in 2025.',
-            claimId: 'llm_fundamentals-109',
-            check: { statement: 'For one question, the longest sampled chain was most often correct.', verdict: 'False' },
-            badge: 'Shorter chains, 2025',
-        },
-        {
-            heading: 'A newer model or a longer chain?',
-            text: 'Then does a better reasoning model have to think longer to get there? A newer reasoning model can be more accurate without thinking longer: o3-mini beat o1-mini without longer chains. One 2025 study of o1-mini and o3-mini variants on Omni-MATH found this. In that study, the drop in accuracy with chain length was smaller in the more capable models.',
-            claimId: 'llm_fundamentals-110',
-            check: { statement: 'o3-mini beat o1-mini by thinking longer.', verdict: 'False' },
-            badge: 'o3-mini against o1-mini, 2025',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-114',
-        heading: 'The myth of the longer think',
-        text: 'The belief goes like this: letting a reasoning model think longer always improves its answer. More steps mean more checking, so the answer at the end ought to be better. We searched the research for this belief and found it named as a popular belief in a 2025 study. That study and three more contradicted it, on overthinking, inverse scaling in test-time compute and more hallucination on factual questions.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team runs a reasoning model on hard math and puzzle tasks, and its reasoning budget is a setting. The plan is to set the budget to the maximum, sample several answers for each question and keep the one with the longest chain, and pick the next model by how long it thinks. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Set the budget to the maximum. More reasoning keeps raising accuracy.',
-                claimId: 'llm_fundamentals-108',
-                feedback: 'The finding "Turn the budget all the way up?" rules this out.',
+                text: 'Yes, double it. The hard routes need more time.',
+                reply: 'Now it\'s 5 of 10. It had one of them right, and then talked itself out of it.',
             },
             {
-                text: 'Keep the answer with the longest chain. A longer chain for one question is more often correct.',
-                claimId: 'llm_fundamentals-109',
-                feedback: 'The finding "The short chain or the long one?" rules this out.',
+                text: 'Run each route three times and keep the longest thinking.',
+                reply: 'Still 6 of 10. The longest ones were mostly the ones where it got lost.',
             },
             {
-                text: 'Pick the next model by how long it thinks. A newer model is more accurate only when it thinks longer.',
-                claimId: 'llm_fundamentals-110',
-                feedback: 'The finding "A newer model or a longer chain?" rules this out.',
-            },
-            {
-                text: 'Try several budgets on your own tasks and keep the one where accuracy stops rising, prefer the shorter chain among your samples, and compare models on accuracy, not on chain length.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Try a few budgets on routes that you already know.',
+                reply: 'A smaller one won, with 8 of 10. I\'d never have tried less.',
+                right: true,
             },
         ],
+        walkedIn: 'More thinking can only help.',
+        leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the tasks on which a reasoning model breaks down.',
-        seeLessonId: 'where-reasoning-models-break',
+    boss: {
+        belief: 'More thinking can only help.',
+        leaving: 'Too much thinking can lose a right answer. Test a few budgets on your own work.',
+        excuses: ['Wait. Let me think.', 'No, wait. One more minute.', 'Actually, let me start over.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-108', 'llm_fundamentals-109'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const whereReasoningModelsBreak: Lesson = {

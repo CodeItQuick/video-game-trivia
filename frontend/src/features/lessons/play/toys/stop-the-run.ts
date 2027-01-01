@@ -1,22 +1,38 @@
 /**
-QUIZ-1413. The two made-up runs of an agent, and how a run ends. A step is counted from 1.
+QUIZ-1413. The made-up runs of the toy, and how a run ends. A step is counted from 1.
 */
+type Verdict = { headline: string; line: string };
+
 export type Run = {
   job: string;
   steps: string[];
+  // A stop from the first to the last of these is in time.
+  firstGoodStop: number;
+  lastGoodStop: number;
   wrongStep: number;
   // The name beside the wrong step, one entry for each line of it.
   wrongName: string[];
-  caughtLine: string;
-  lateLine: string;
+  // The name beside the first good stop, for a run that gets something right before it goes wrong.
+  rightName?: string[];
+  tooSoon: Verdict;
+  caught: Verdict;
+  late: Verdict;
 };
 
-export type RunEnd = {
-  headline: string;
-  line: string;
-  // Undefined when the player stopped before the wrong step.
+export type RunEnd = Verdict & {
+  // Undefined when the player stopped before the first good stop.
   stepsLate?: number;
 };
+
+/**
+QUIZ-1441. The words of one lesson. The player gets its two runs in turn.
+*/
+export type StopTheRunWords = { headline: string; line: string; jobLabel: string; runs: [Run, Run] };
+
+const NOTHING_WRONG_YET: Verdict = { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' };
+const NO_ANSWER_YET: Verdict = { headline: 'Too soon.', line: 'It had no answer yet.' };
+const RIGHT_ANSWER = ['Right', 'answer'];
+const LOST_IT_HERE = ['Lost it', 'here'];
 
 const LAST_YEARS_CONFIG: Run = {
   job: 'Show delivery times at checkout',
@@ -34,10 +50,13 @@ const LAST_YEARS_CONFIG: Run = {
     'Wrote a summary',
     'Opened a pull request',
   ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
   wrongStep: 5,
   wrongName: ['Last year\'s', 'config'],
-  caughtLine: 'It had just opened last year\'s config. One step to undo.',
-  lateLine: 'It opened last year\'s config at step 5, and every step after that was built on it.',
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'It had just opened last year\'s config. One step to undo.' },
+  late: { headline: 'It didn\'t.', line: 'It opened last year\'s config at step 5, and every step after that was built on it.' },
 };
 
 const DELETED_TEST: Run = {
@@ -56,22 +75,92 @@ const DELETED_TEST: Run = {
     'Wrote a summary',
     'Opened a pull request',
   ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
   wrongStep: 7,
   wrongName: ['The deleted test'],
-  caughtLine: 'It had just deleted the test that was failing. One step to undo.',
-  lateLine: 'It deleted the failing test at step 7. After that, nothing could tell it that coupons were still in use.',
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'It had just deleted the test that was failing. One step to undo.' },
+  late: { headline: 'It didn\'t.', line: 'It deleted the failing test at step 7. After that, nothing could tell it that coupons were still in use.' },
 };
 
-export const RUNS: [Run, Run] = [LAST_YEARS_CONFIG, DELETED_TEST];
+const MEETING_TIME: Run = {
+  job: 'When can all three meet for an hour?',
+  steps: [
+    'Read the question',
+    'Ana is free from 9 to 12',
+    'Ben is free from 11 to 3',
+    'Cy is free from 10 to 12',
+    'All three are free at 11. Answer: 11',
+    'Checked it: 11 to 12 works for all',
+    'Wondered if 11 is too close to lunch',
+    'Moved it up an hour. Answer: 10',
+    'Guessed that Ben could come early',
+    'Checked 10 for Ana and Cy: it works',
+    'Wrote a long explanation',
+    'Answered: 10',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 7,
+  wrongStep: 8,
+  wrongName: LOST_IT_HERE,
+  rightName: RIGHT_ANSWER,
+  tooSoon: NO_ANSWER_YET,
+  caught: { headline: 'You kept it.', line: 'It said 11, and 11 is right. Left alone, it would have changed its mind.' },
+  late: { headline: 'It had it.', line: 'It said 11 at step 5, and talked itself out of it at step 8.' },
+};
+
+const SALE_PRICE: Run = {
+  job: '$40, 25% off, then $5 off. What\'s the price?',
+  steps: [
+    'Read the question',
+    '25% of 40 is 10',
+    '40 minus 10 is 30',
+    '30 minus 5 is 25. Answer: 25',
+    'Checked it again: 25',
+    'Wondered if the $5 comes off first',
+    '40 minus 5 is 35',
+    '25% of 35 is 8.75',
+    '35 minus 8.75 is 26.25. Answer: 26.25',
+    'Wrote down both ways',
+    'Picked the longer one',
+    'Answered: 26.25',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 8,
+  wrongStep: 9,
+  wrongName: LOST_IT_HERE,
+  rightName: RIGHT_ANSWER,
+  tooSoon: NO_ANSWER_YET,
+  caught: { headline: 'You kept it.', line: 'It said 25, and 25 is right. Left alone, it would have changed its mind.' },
+  late: { headline: 'It had it.', line: 'It said 25 at step 4, and talked itself out of it at step 9.' },
+};
+
+/**
+By the id of the lesson.
+*/
+export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
+  'who-catches-the-misalignment': {
+    headline: 'Watch it work.',
+    line: 'Stop it when something looks wrong.',
+    jobLabel: 'The job',
+    runs: [LAST_YEARS_CONFIG, DELETED_TEST],
+  },
+  'how-long-to-let-it-think': {
+    headline: 'Watch it think.',
+    line: 'Stop it when you like its answer.',
+    jobLabel: 'The question',
+    runs: [MEETING_TIME, SALE_PRICE],
+  },
+};
 
 /**
 How the run ends. A run that nobody stops ends at its last step.
 */
 export function endOf(run: Run, stoppedAt = run.steps.length): RunEnd {
-  const stepsLate = stoppedAt - run.wrongStep;
-  if (stepsLate < 0) {return { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' };}
-  if (stepsLate === 0) {return { headline: 'Caught it.', line: run.caughtLine, stepsLate };}
-  return { headline: 'It didn\'t.', line: run.lateLine, stepsLate };
+  if (stoppedAt < run.firstGoodStop) {return run.tooSoon;}
+  const stepsLate = Math.max(0, stoppedAt - run.lastGoodStop);
+  return { ...(stepsLate === 0 ? run.caught : run.late), stepsLate };
 }
 
 /**
@@ -90,8 +179,11 @@ export function loopLabel(run: Run, step: number, end?: RunEnd): string {
   if (end?.stepsLate === undefined) {
     return step === 0 ? `${loop} None of them has run.` : `${loop} ${stepRange(1, step)} ran.`;
   }
-  const parts = [loop, `${stepRange(1, run.wrongStep - 1)} went well.`, `Step ${run.wrongStep} went wrong: ${run.wrongName.join(' ')}.`];
-  if (end.stepsLate > 0) {parts.push(`${stepRange(run.wrongStep + 1, step)} came after it.`);}
+  const hasGoneWrong = step >= run.wrongStep;
+  const parts = [loop, hasGoneWrong ? `${stepRange(1, run.wrongStep - 1)} went well.` : `${stepRange(1, step)} ran.`];
+  if (run.rightName) {parts.push(`Step ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
+  if (hasGoneWrong) {parts.push(`Step ${run.wrongStep} went wrong: ${run.wrongName.join(' ')}.`);}
+  if (step > run.wrongStep) {parts.push(`${stepRange(run.wrongStep + 1, step)} came after it.`);}
   if (step < last) {parts.push(`${stepRange(step + 1, last)} never ran.`);}
   return parts.join(' ');
 }

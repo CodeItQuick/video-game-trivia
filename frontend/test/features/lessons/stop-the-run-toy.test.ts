@@ -37,7 +37,9 @@ const LESSON: PlayedLessonView = {
   trackId: 'ai-assisted-developer',
 };
 
-const mountToy = () => mount(StopTheRunToy, { props: { lesson: LESSON }, attachTo: document.body });
+const THINKING_LESSON: PlayedLessonView = { ...LESSON, id: 'how-long-to-let-it-think' };
+
+const mountToy = (lesson = LESSON) => mount(StopTheRunToy, { props: { lesson }, attachTo: document.body });
 type Toy = ReturnType<typeof mount>;
 
 const press = (wrapper: Toy, selector: string) => wrapper.get(selector).trigger('click');
@@ -243,6 +245,58 @@ describe('StopTheRunToy', () => {
     expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Last year\'s config']);
     expect(textAt(wrapper, '.stop-run__study')).toBe('The developer had to speak up.');
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe('StopTheRunToy in the lesson on thinking time', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(THINKING_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Watch it think.');
+    expect(textAt(wrapper, '.stop-run__line')).toBe('Stop it when you like its answer.');
+    expect(textAt(wrapper, '.stop-run__job')).toBe('The question: When can all three meet for an hour?');
+    expect(textsAt(wrapper, 'button')).toEqual(['Start the run', 'Show me the answer']);
+  });
+
+  it('marks neither answer while the run goes on', async () => {
+    const wrapper = mountToy(THINKING_LESSON);
+
+    await runTo(wrapper, 9);
+
+    expect(wrapper.findAll('.loop-step--wrong')).toHaveLength(0);
+    expect(wrapper.findAll('.loop-name')).toHaveLength(0);
+  });
+
+  it('names only the right answer after a stop at step 6', async () => {
+    const wrapper = mountToy(THINKING_LESSON);
+    await runTo(wrapper, 6);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textAt(wrapper, 'h1')).toBe('You kept it.');
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Right answer']);
+    expect(wrapper.findAll('.loop-step--wrong')).toHaveLength(0);
+    expect(textsAt(wrapper, 'button')).toEqual(['Use it on a real job', 'Run it again']);
+  });
+
+  it('names the right answer and the step that lost it when nobody stops the run', async () => {
+    const wrapper = mountToy(THINKING_LESSON);
+    await runTo(wrapper, 12);
+
+    await waitForSteps(1);
+
+    expect(textAt(wrapper, '.stop-run__middle')).toBe('5steps late');
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Right answer', '8Lost it here']);
+    expect(textsAt(wrapper, '.loop-step--wrong')).toEqual(['8', '9', '10', '11', '12']);
+  });
+
+  it('gives one name to the step that lost the answer when the player stops there', async () => {
+    const wrapper = mountToy(THINKING_LESSON);
+    await runTo(wrapper, 8);
+
+    await press(wrapper, '.stop-run__stop');
+
+    expect(textsAt(wrapper, '.stop-run__names li')).toEqual(['5Right answer', '8Lost it here']);
   });
 });
 
