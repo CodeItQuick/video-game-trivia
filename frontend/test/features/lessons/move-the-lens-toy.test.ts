@@ -34,6 +34,7 @@ const LESSON: PlayedLessonView = {
 };
 
 const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
+const SCRIPTS: PlayedLessonView = { ...LESSON, id: 'choosing-each-token' };
 
 type Toy = ReturnType<typeof mountToy>;
 const mountToy = (lesson = LESSON) => mount(MoveTheLensToy, { props: { lesson }, attachTo: document.body });
@@ -254,5 +255,49 @@ describe('MoveTheLensToy with the packages', () => {
       'numpy', 'pandas', 'httpx', 'pydantic', 'excel-sheet-merge', 'sqlalchemy', 'redis', 'pytest', 'celery',
       'uvicorn', 'scipy', 'boto3', 'matplotlib', 'psycopg2',
     ]);
+  });
+});
+
+// QUIZ-1454.
+describe('MoveTheLensToy with the scripts', () => {
+  it('asks about a script, and does not say where the model had a choice', () => {
+    const toy = mountToy(SCRIPTS);
+
+    expect(textAt(toy, 'h1')).toBe('Was it sure of all this?');
+    expect(textAt(toy, '.lens__lead')).toBe('The AI wrote this script. A teammate flagged three lines that look hard. You have time to look at five.');
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe('The script');
+    expect(textsAt(toy, '.app-button')).toEqual(['Stop looking', 'Show me the answer']);
+    expect(toy.text()).not.toMatch(/loop|%/);
+  });
+
+  it('shows that a flagged line was easy for the model, and still hides the other one', async () => {
+    const toy = mountToy(SCRIPTS);
+
+    await lookAtLine(toy, 8);
+
+    expect(textAt(toy, '.lens__glass')).toBe('It was almost sure of each word.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 8: It was almost sure of each word. 4 looks left.');
+    expect(toy.text()).not.toMatch(/loop|%/);
+  });
+
+  it('tells a player who looked only at the flags where the choice was', async () => {
+    const toy = mountToy(SCRIPTS);
+    await lookAtLine(toy, 8);
+
+    await press(toy, 'Stop looking');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 6.');
+    expect(textAt(toy, '.lens__lead')).toBe('Those lines look hard, but it hardly had a choice there. Where the loop starts, it had two.');
+    expect(textAt(toy, '.lens__glass')).toBe('It almost loaded the whole file at once: 41% to 39%.');
+  });
+
+  it('opens a second script with no flags', async () => {
+    const toy = mountToy(SCRIPTS);
+    await press(toy, 'Show me the answer');
+
+    await press(toy, 'Try another script');
+
+    expect(textAt(toy, '.lens__lead')).toBe('No flags this time. You have time to look at five.');
+    expect(toy.findAll('.lens__flag')).toHaveLength(0);
   });
 });

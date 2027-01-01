@@ -4,6 +4,7 @@ import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from '../../../src/features/
 
 const [lastYearsConfig, deletedTest] = STOP_THE_RUN['who-catches-the-misalignment']!.runs;
 const [meetingTime, salePrice] = STOP_THE_RUN['how-long-to-let-it-think']!.runs;
+const [parcelAnswer, museumAnswer] = STOP_THE_RUN['temperature-zero-still-varies']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -203,5 +204,67 @@ describe('loopLabel', () => {
     const end = endOf(meetingTime, 8);
 
     expect(loopLabel(meetingTime, 8, end)).toBe('A loop of 12 steps. Steps 1 to 7 went well. Step 5: Right answer. Step 8 went wrong: Lost it here. Steps 9 to 12 never ran.');
+  });
+});
+
+// QUIZ-1451.
+describe('a run that is the second answer to a question', () => {
+  it('has the first answer about the parcel until word 8, and no word of it in its place after that', () => {
+    const firstAnswer = ['Your', 'parcel', 'left', 'Lyon', 'this', 'morning', 'and', 'should', 'reach', 'you', 'on', 'Friday'];
+    const changedWords = parcelAnswer.steps.filter((word, index) => word !== firstAnswer[index]);
+
+    expect(parcelAnswer.job).toBe('“Your parcel left Lyon this morning and should reach you on Friday”');
+    expect(parcelAnswer.steps).toHaveLength(12);
+    expect(changedWords).toEqual(['will', 'arrive', 'by', 'Friday', 'evening']);
+  });
+
+  it('has the first answer about the museum until word 7, and no word of it in its place after that', () => {
+    const firstAnswer = ['The', 'museum', 'opens', 'at', 'ten', 'and', 'closes', 'at', 'six', 'on', 'most', 'days'];
+    const changedWords = museumAnswer.steps.filter((word, index) => word !== firstAnswer[index]);
+
+    expect(museumAnswer.job).toBe('“The museum opens at ten and closes at six on most days”');
+    expect(museumAnswer.steps).toHaveLength(12);
+    expect(changedWords).toEqual(['stays', 'open', 'until', 'six', 'every', 'day']);
+  });
+
+  it.each([
+    { stoppedAt: 7, end: { headline: 'Too soon.', line: 'Every word was still the same.' } },
+    { stoppedAt: 8, end: { headline: 'Caught it.', line: 'It said “will”, and the first time it said “should”.', stepsLate: 0 } },
+    { stoppedAt: 9, end: { headline: 'It changed.', line: 'Word 8 was different, and so was every word after it.', stepsLate: 1 } },
+  ])('ends the answer about the parcel at word $stoppedAt with $end.headline', ({ stoppedAt, end }) => {
+    expect(endOf(parcelAnswer, stoppedAt)).toEqual(end);
+  });
+
+  it.each([
+    { stoppedAt: 6, end: { headline: 'Too soon.', line: 'Every word was still the same.' } },
+    { stoppedAt: 7, end: { headline: 'Caught it.', line: 'It said “stays”, and the first time it said “closes”.', stepsLate: 0 } },
+    { stoppedAt: 8, end: { headline: 'It changed.', line: 'Word 7 was different, and now it\'s open every day.', stepsLate: 1 } },
+  ])('ends the answer about the museum at word $stoppedAt with $end.headline', ({ stoppedAt, end }) => {
+    expect(endOf(museumAnswer, stoppedAt)).toEqual(end);
+  });
+
+  it.each([
+    [1, 'word late'],
+    [4, 'words late'],
+  ])('counts %i in words', (wordsLate, expected) => {
+    const unit = lateUnit(wordsLate, 'word');
+
+    expect(unit).toBe(expected);
+  });
+
+  it('gives no hint of the new word while the answer goes on', () => {
+    const before = loopLabel(parcelAnswer, 0, undefined, 'word');
+    const during = loopLabel(parcelAnswer, 10, undefined, 'word');
+
+    expect(before).toBe('A loop of 12 words. None of them has come.');
+    expect(during).toBe('A loop of 12 words. Words 1 to 10 came.');
+  });
+
+  it('says where the answer changed after the end', () => {
+    const end = endOf(parcelAnswer, 9);
+
+    const label = loopLabel(parcelAnswer, 9, end, 'word');
+
+    expect(label).toBe('A loop of 12 words. Words 1 to 7 were the same. Word 8 changed: New word. Word 9 came after it. Words 10 to 12 never came.');
   });
 });

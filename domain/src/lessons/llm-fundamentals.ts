@@ -53,452 +53,200 @@ export const whatTemperatureChanges: PlayedLesson = {
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const temperatureZeroStillVaries: Lesson = {
+export const temperatureZeroStillVaries: PlayedLesson = {
     id: 'temperature-zero-still-varies',
     area: 'llm_fundamentals',
-    title: 'Temperature zero still varies',
+    title: 'The same question, twice',
     claimIds: ['llm_fundamentals-08', 'llm_fundamentals-57', 'llm_fundamentals-62', 'llm_fundamentals-09'],
-    headings: {
-        idea: 'The same request, a different answer',
-        show: 'What temperature 0 leaves',
-        apply: 'Testing output at temperature 0',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about temperature 0', belief: 'It\'s at zero, so it\'ll say the same thing every time.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'Three studies from 2023 to 2026 sent models the same request again and again at temperature 0. The answers varied less, but they still varied.',
+        claimId: 'llm_fundamentals-08',
+        note: 'The answers here are made up. The studies are real.',
     },
-    idea: 'Suppose that you set temperature to 0 so that the same request gives the same answer every time. Then a test that passed yesterday fails today on the same input, and nobody changed a line. It feels as if the model is haunted. This lesson looks at what temperature 0 does and does not fix, and where the leftover variation comes from, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Temperature 0 reduced variation between runs but did not make output deterministic, for ChatGPT, the GPT-4 series, gpt-4o-mini and llama3.1-8b from 2023 to 2026. Under greedy decoding, output varied with batch size, GPU count and kernel reduction order, on open models served with vLLM and similar engines in 2025 to 2026. Serving nondeterminism flipped a small share of tokens, mostly where the top two candidates were close, in five open models in 2026.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-753. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Temperature 0', 'Less variation between runs, but not deterministic', 'ChatGPT, the GPT-4 series, gpt-4o-mini and llama3.1-8b, 2023 to 2026'],
-                ['Greedy decoding on a serving system', 'Output varies with batch size, GPU count and kernel reduction order', 'Open models on vLLM and similar engines, 2025 to 2026'],
-                ['Which tokens flip', 'A small share, mostly where the top two candidates are close', 'Five open models, 2026'],
-            ],
-            claimIds: ['llm_fundamentals-08', 'llm_fundamentals-57', 'llm_fundamentals-62'],
+    decide: {
+        who: 'Greta',
+        ask: 'When a customer complains about our bot, I ask it the same thing again at zero to see what they got. 4 of 10 times, it doesn\'t match. What do I do?',
+        job: {
+            title: 'Ten complaints',
+            unit: 'had the exact answer',
+            before: { label: 'Asked again at zero', good: 6 },
+            after: { label: 'Saved when it was sent', good: 9 },
         },
-    },
-    // QUIZ-753. From the reader's own case (the setting), to the cause, to how much of the output it touches.
-    findings: [
-        {
-            heading: 'Does temperature 0 fix the output?',
-            text: 'Does temperature 0 give you the same output every time? Setting temperature to 0 reduces variation between runs, but it does not make output deterministic. Three independent studies found this on three model generations: ChatGPT in 2023, the GPT-4 series in 2023 to 2024, and gpt-4o-mini and llama3.1-8b in 2026.',
-            claimId: 'llm_fundamentals-08',
-            check: { statement: 'Temperature 0 makes the output of a model deterministic.', verdict: 'False' },
-            badge: 'Temperature 0, three model generations',
-            withMyth: true,
-        },
-        {
-            heading: 'Where does the variation come from?',
-            text: 'So where does the variation come from? Under greedy decoding, outputs still vary because the serving system changes floating-point arithmetic. The batch size, the GPU count and the kernel reduction order all play a part. Four independent analyses from 2025 to 2026 found this on open models served with vLLM and similar engines.',
-            claimId: 'llm_fundamentals-57',
-            check: { statement: 'Under greedy decoding, batch size on the server can change the output.', verdict: 'True' },
-            badge: 'Serving-side arithmetic, 2025 to 2026',
-            aside: {
-                heading: 'How large it got',
-                text: 'A 7B reasoning model varied by up to 9 percent in accuracy and 9,000 tokens in length with the GPU count, the GPU type and the batch size.',
-            },
-        },
-        {
-            heading: 'How much of the output changes?',
-            text: 'Does that mean that every token is up for grabs? Serving nondeterminism flips only a small share of output tokens, mostly the ones whose top two candidates are close in probability. In 2026, five open models showed flips on 0.3 to 1.3 percent of decode steps, and a low margin between the top two logits predicted them. Small flips can still cascade.',
-            claimId: 'llm_fundamentals-62',
-            check: { statement: 'Serving nondeterminism flips most of the output tokens.', verdict: 'False' },
-            badge: 'Token flips, five open models, 2026',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-09',
-        heading: 'The myth of the fixed answer',
-        text: 'The belief goes like this: temperature 0 makes a model return the same output every time. Set it once, and your tests and your logs repeat. We searched the research for this belief and found it contradicted. Every study that repeated identical requests at temperature 0 found variation.',
-    },
-    detective: {
-        heading: 'Detective case',
-        case: 'Your nightly job sends the same prompt at temperature 0 to a model that you host with vLLM, and it stores the answer. On most nights the answer is the same, but on some nights a word or a whole paragraph differs. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The config history', text: 'Temperature was 0 on every run, and nobody changed the prompt.' },
-            { label: 'The weights', text: 'The model weights have the same checksum on every night.' },
-            { label: 'The traffic log', text: 'On the nights that differ, other jobs shared the server, so the requests ran in larger batches.' },
-            {
-                label: 'The temperature studies', claimId: 'llm_fundamentals-08',
-                text: 'Temperature 0 reduces variation between runs but does not make output deterministic. The cause is on the serving side, not hidden sampling.',
-            },
-            {
-                label: 'The serving analyses', claimId: 'llm_fundamentals-57',
-                text: 'Under greedy decoding, outputs still vary because the serving system changes floating-point arithmetic: batch size, GPU count and kernel reduction order.',
-            },
-        ],
-        suspects: ['Hidden sampling at temperature 0', 'A changed prompt', 'New model weights', 'The batch size on the server'],
-        culprit: 3,
-        solution: 'The batch size changed on the busy nights. The config rules out the prompt, the checksum rules out new weights, the studies rule out hidden sampling, and the serving analyses name batch size as a cause.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your regression test calls a model at temperature 0 and compares the output with a stored string, character for character. The test fails on some runs with no code change, and a teammate wants a fix today. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep the exact-match test. Temperature 0 gives the same output every time, so a failure is a real change.',
-                claimId: 'llm_fundamentals-08',
-                feedback: 'The finding "Does temperature 0 fix the output?" rules this out.',
+                text: 'Save each answer when the bot sends it.',
+                reply: 'Now I open the answer that the customer got. 9 of 10 were there, and the tenth was from before we saved them.',
+                right: true,
             },
             {
-                text: 'Hunt for a hidden sampling setting. Greedy decoding gives one fixed output on any server.',
-                claimId: 'llm_fundamentals-57',
-                feedback: 'The finding "Where does the variation come from?" rules this out.',
+                text: 'Give it a fixed seed, so that it repeats itself.',
+                reply: 'It still doesn\'t repeat itself every time. 4 of 10 still don\'t match.',
             },
             {
-                text: 'Drop the model call. If the output varies, every token is random.',
-                claimId: 'llm_fundamentals-62',
-                feedback: 'The finding "How much of the output changes?" rules this out.',
-            },
-            {
-                text: 'Check what the output means, not each character, and run the test more than once before you call it a failure.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Ask three times, and take the answer that comes up most.',
+                reply: 'All three often agree with each other. 4 of 10 still don\'t match what the customer got.',
             },
         ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not cover how much one run of a code task tells you.',
-        seeLessonId: 'one-run-is-one-draw',
+        walkedIn: 'Zero means the same answer every time.',
+        leaving: 'Zero makes it steadier, not identical. Save any answer that you\'ll need again.',
     },
     boss: {
         belief: 'Zero means the same answer every time.',
-        leaving: 'Zero makes it steadier, not identical. Check the facts, not the exact words.',
-        excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.', 'It worked on my machine.', 'Try turning it off and on again.'],
+        leaving: 'Zero makes it steadier, not identical. Save any answer that you\'ll need again.',
+        excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-62', 'llm_fundamentals-08'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const oneRunIsOneDraw: Lesson = {
+export const oneRunIsOneDraw: PlayedLesson = {
     id: 'one-run-is-one-draw',
     area: 'llm_fundamentals',
-    title: 'One run is one draw',
+    title: 'It passed the first time',
     claimIds: ['llm_fundamentals-10', 'llm_fundamentals-59', 'llm_fundamentals-60'],
-    headings: {
-        idea: 'One green run',
-        show: 'What one run leaves out',
-        apply: 'Measuring more than once',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after one good try', belief: 'It passed on the first try, so it can do this.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'In 2023, ChatGPT got 829 coding tasks from three sets, more than once each, at its default settings. On 48 to 76% of them, depending on the set, no two tries had the same test results.',
+        claimId: 'llm_fundamentals-10',
+        note: 'Nothing here is made up. The study is about ChatGPT in 2023, so your model will have other numbers.',
     },
-    idea: 'Suppose that you try a model on a coding task once, the tests pass, and you write it up as a result. One run feels like evidence, the way one green build feels like a working feature. This lesson asks how far one run of a model can carry a conclusion, and what else changes the number that you measure. The studies run from ChatGPT in 2023 to open-weight models in 2026.',
-    show: {
-        illustrative: false,
-        alt: 'At default settings, ChatGPT in 2023 gave no two runs with equal test output on 47.56 to 75.76 percent of code tasks. The inference engine alone shifted a benchmark score by up to 16.6 points on open-weight models in 2026. Exact reproduction of output through a proprietary API is generally not possible, in a 2024 study and a 2026 analysis.',
-        graphic: {
-            kind: 'table',
-            columns: ['What varied', 'Result', 'Models and year'],
-            // QUIZ-753. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Repeated runs of one code task', 'No two runs gave equal test output on 47.56 to 75.76 percent of tasks', 'ChatGPT, 2023'],
-                ['The inference engine alone', 'A benchmark score shifted by up to 16.6 points', 'Open-weight models, 2026'],
-                ['Output through a proprietary API', 'Exact reproduction is generally not possible', 'A 2024 study and a 2026 analysis'],
-            ],
-            claimIds: ['llm_fundamentals-10', 'llm_fundamentals-59', 'llm_fundamentals-60'],
+    decide: {
+        who: 'Felix',
+        ask: 'I tried two prompts for our recipe page, once each. The new one won, so I switched. Now 5 of 10 recipes are missing a step. How do I pick the better one?',
+        job: {
+            title: 'Ten recipes',
+            unit: 'had every step',
+            before: { label: 'The prompt that won once', good: 5 },
+            after: { label: 'The prompt that won most often', good: 9 },
         },
-    },
-    // QUIZ-753. From the reader's own case (one run), to the engine under it, to the limit of any rerun through an API.
-    findings: [
-        {
-            heading: 'How often do two runs agree?',
-            text: 'How often does the same code task give the same result twice? At default settings, ChatGPT in 2023 gave no two runs with equal test output on 47.56 to 75.76 percent of code tasks. That was 829 problems across CodeContests, APPS and HumanEval. So a single run is a poor basis for a conclusion, and the source argues that LLM-based research must account for this.',
-            claimId: 'llm_fundamentals-10',
-            check: { statement: 'At default settings, ChatGPT gave the same test output on every run of most code tasks.', verdict: 'False' },
-            badge: 'Repeated runs, ChatGPT, 2023',
-        },
-        {
-            heading: 'Does the engine matter?',
-            text: 'What if you run an open-weight model yourself, with the weights, the decoding settings and the hardware held fixed? The choice of inference engine alone can shift a benchmark score by up to 16.6 points. A 2026 study compared five engines, including vLLM, SGLang and llama.cpp, on open-weight models. Prefix caching, CUDA graphs and engine defaults drove the gap.',
-            claimId: 'llm_fundamentals-59',
-            check: { statement: 'With weights, settings and hardware fixed, the inference engine cannot change a score.', verdict: 'False' },
-            badge: 'Inference engines, open-weight models, 2026',
-            aside: {
-                heading: 'Who reports the engine',
-                text: 'Of 35,000 publications that the study surveyed, few reported the engine.',
-            },
-        },
-        {
-            heading: 'Can you reproduce it through an API?',
-            text: 'Can you pin down one exact output through a proprietary model API? Exact reproduction through such an API is generally not possible. So output that you use as research data must be treated as a draw from a distribution. A 2026 analysis of sentiment classification and a 2024 benchmark study back this, and the 2024 study found that temperature 0 with a fixed seed still varied. The row does not name the models.',
-            claimId: 'llm_fundamentals-60',
-            check: { statement: 'Through a proprietary API, temperature 0 and a fixed seed give an exact repeat.', verdict: 'False' },
-            badge: 'Proprietary APIs, 2024 and 2026',
-            aside: {
-                heading: 'The causes it names',
-                text: 'The sources name four causes: sampling, silent updates, rounding and expert routing.',
-            },
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'On what share of code tasks did no two ChatGPT runs give equal test output?',
-                min: 0, max: 100, low: 47.56, high: 75.76, unit: '%', claimId: 'llm_fundamentals-10',
-                reveal: '47.56 to 75.76 percent of code tasks, for ChatGPT at default settings in 2023.',
-            },
-            {
-                question: 'By up to how many points did the inference engine alone shift a benchmark score?',
-                min: 0, max: 50, low: 16.6, high: 16.6, unit: ' points', claimId: 'llm_fundamentals-59',
-                reveal: 'Up to 16.6 points, across five engines on open-weight models in 2026.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'You compare two prompts for a code assistant. Each prompt runs once on 20 tasks through a hosted API, and prompt B passes two more tasks. A colleague wants to confirm it on the open-weight version of the model, on another inference engine. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Pick prompt B. One run of each prompt is enough to compare them.',
-                claimId: 'llm_fundamentals-10',
-                feedback: 'The finding "How often do two runs agree?" rules this out.',
+                text: 'Try each one once more, and keep the winner.',
+                reply: 'The new one won again, so I kept it. 5 of 10 recipes are still missing a step.',
             },
             {
-                text: 'Trust the rerun. With the same weights, any inference engine gives the same score.',
-                claimId: 'llm_fundamentals-59',
-                feedback: 'The finding "Does the engine matter?" rules this out.',
+                text: 'Read both prompts, and keep the clearer one.',
+                reply: 'The new one is clearer, so I kept it. 5 of 10 recipes are still missing a step.',
             },
             {
-                text: 'Save the API settings, and rerun them later to reproduce the result exactly.',
-                claimId: 'llm_fundamentals-60',
-                feedback: 'The finding "Can you reproduce it through an API?" rules this out.',
-            },
-            {
-                text: 'Run each prompt several times, report the spread, and record the engine and the date with the result.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Run each one ten times, and count.',
+                reply: 'The old one won by a lot. It just had one bad try. I switched back, and 9 of 10 recipes have every step.',
+                right: true,
             },
         ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not cover how to pick the best of many attempts with a test.',
-        seeLessonId: 'many-attempts-and-a-way-to-pick',
+        walkedIn: 'One run tells you how good it is.',
+        leaving: 'One run is one draw. Run it a few times before you decide.',
     },
     boss: {
         belief: 'One run tells you how good it is.',
-        leaving: 'One run is one draw. Run it a few times, and note what it ran on.',
-        excuses: ['The demo went great.', 'I saw it work. Once.', 'Who has time for two runs?', 'The build was green.', 'Ship it and see.'],
+        leaving: 'One run is one draw. Run it a few times before you decide.',
+        excuses: ['The demo went great.', 'I saw it work. Once.', 'Who has time for two runs?'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-10', 'llm_fundamentals-60'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const quiz753Lessons: readonly Lesson[] = [whatTemperatureChanges, temperatureZeroStillVaries, oneRunIsOneDraw];
 
 // ---- QUIZ-754: lessons 4 and 5, Sampling & Reproducibility, and lesson 6, Tokens & Training. ----
 
-export const manyAttemptsAndAWayToPick: Lesson = {
+export const manyAttemptsAndAWayToPick: PlayedLesson = {
     id: 'many-attempts-and-a-way-to-pick',
     area: 'llm_fundamentals',
-    title: 'Many attempts and a way to pick',
+    title: 'One more try',
     claimIds: ['llm_fundamentals-11', 'llm_fundamentals-116', 'llm_fundamentals-75', 'llm_fundamentals-76'],
-    headings: {
-        idea: 'Ask again, and again',
-        show: 'What picked the answer',
-        apply: 'Picking among attempts',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after a failed try', belief: 'One try isn\'t enough? Give it a hundred. That\'s all it takes.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2021, a model called Codex solved 28.8% of a set of coding problems with one try. With 100 tries, and tests to find one that works, it solved 70.2%.',
+        claimId: 'llm_fundamentals-11',
+        note: 'The first and the last round use the numbers of the study. The round in the middle is made up.',
     },
-    idea: 'Suppose that one call to a model gets a problem wrong, so you ask again, and then again. Somewhere in the pile there may be a right answer, like a needle in a haystack that you paid for by the token. The question is how you find it, and whether more attempts help at all. This lesson looks at many attempts picked by a test, by a selection rule and by a plain vote, in studies from 2021 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Codex on HumanEval in 2021 solved 28.8 percent of problems with one sample and 70.2 percent with 100 samples, keeping one that passed the tests. With best-of-N selection, a small open model matched or beat a much larger one, such as GPT-4-Turbo, in a 2024 study. Without a verifier, a majority over many samples did not improve truthfulness, in a 2026 study.',
-        graphic: {
-            kind: 'table',
-            columns: ['How one answer was picked', 'Result', 'Models and year'],
-            // QUIZ-754. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Tests, from many samples', '28.8 percent of problems solved with one sample, 70.2 percent with 100', 'Codex on HumanEval, 2021'],
-                ['A selection rule, best of N', 'A small model matched or beat a much larger one, such as GPT-4-Turbo', 'Open models of several sizes, 2024'],
-                ['A majority, with no verifier', 'No gain in truthfulness', 'Several models on five benchmarks, 2026'],
-            ],
-            claimIds: ['llm_fundamentals-11', 'llm_fundamentals-116', 'llm_fundamentals-75'],
+    decide: {
+        who: 'Ines',
+        ask: 'The AI plans the shifts for our café. I ask for ten plans and take the last one, but 6 of 10 weeks still break a rule about days off. Do I ask for more?',
+        job: {
+            title: 'Ten weeks of shifts',
+            unit: 'kept every rule',
+            before: { label: 'Ten plans, and I take the last', good: 4 },
+            after: { label: 'Ten plans, and the rules pick', good: 9 },
         },
-    },
-    // QUIZ-754. From the reader's own case (a test picks), to a rule that lets a small model keep up, to the limit with no verifier.
-    findings: [
-        {
-            heading: 'How much do more attempts buy?',
-            text: 'If one attempt at a coding problem fails, how much does the hundredth attempt buy you? Sampling many attempts and keeping one that passes the tests solves far more problems than one attempt. Codex on HumanEval in 2021 solved 28.8 percent of problems with one sample and 70.2 percent with 100. The tests do the picking, and each sample costs one model call and one test run.',
-            claimId: 'llm_fundamentals-11',
-            check: { statement: 'One sample and 100 samples, picked by the tests, solved about the same share of problems.', verdict: 'False' },
-            badge: 'Picked by tests, Codex, 2021',
-        },
-        {
-            heading: 'Can a small model keep up?',
-            text: 'Do you need the biggest model, or can a small one keep up if it gets more tries? Sampling several answers and keeping the best by a selection rule lets a small model match or beat a much larger one, such as GPT-4-Turbo. One 2024 study found this for open models of several sizes with best-of-N selection. The selection rule is what makes it work.',
-            claimId: 'llm_fundamentals-116',
-            check: { statement: 'With a selection rule over several samples, a small model matched or beat a much larger one.', verdict: 'True' },
-            badge: 'Best of N, open models, 2024',
-        },
-        {
-            heading: 'What if nothing can check the answer?',
-            text: 'What if the answer is a fact, and no test can check it? Where no verifier exists, sampling many answers and taking the majority does not improve truthfulness, because different models and samples make correlated errors. One 2026 study found this on five benchmarks, at up to 25 times the cost of one sample. The row counts several models but does not name them.',
-            claimId: 'llm_fundamentals-75',
-            check: { statement: 'With no verifier, a majority over many samples made the answers more truthful.', verdict: 'False' },
-            badge: 'Majority with no verifier, 2026',
-            withMyth: true,
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-76',
-        heading: 'The myth of the wise crowd',
-        text: 'The belief goes like this: take the majority answer across several samples or several models, and you get a reliable signal of what is true. If most of the votes agree, the answer must be right. We searched the research for this belief and found it contradicted outside verifiable domains. Aggregation often amplified shared misconceptions, and confidence weighting did not help.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'With one sample for each problem, what share of HumanEval problems did Codex solve?',
-                min: 0, max: 100, low: 28.8, high: 28.8, unit: '%', claimId: 'llm_fundamentals-11',
-                reveal: '28.8 percent, for Codex on HumanEval in 2021.',
-            },
-            {
-                question: 'With 100 samples, keeping one that passed the tests, what share did Codex solve?',
-                min: 0, max: 100, low: 70.2, high: 70.2, unit: '%', claimId: 'llm_fundamentals-11',
-                reveal: '70.2 percent, for Codex on HumanEval in 2021.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team runs a small open model for two jobs: it writes functions that have unit tests, and it answers factual questions from customers. The answers are often wrong, and a teammate wants a fix before the next release. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep one attempt for each function. More samples do not solve many more problems.',
-                claimId: 'llm_fundamentals-11',
-                feedback: 'The finding "How much do more attempts buy?" rules this out.',
+                text: 'Yes. Ask for fifty, and take the last one.',
+                reply: 'That took all morning. 6 of 10 weeks still break a rule.',
             },
             {
-                text: 'Move to a much larger model. A small model cannot keep up, however you pick its answers.',
-                claimId: 'llm_fundamentals-116',
-                feedback: 'The finding "Can a small model keep up?" rules this out.',
+                text: 'No. Check each plan against the rules, and keep one that passes.',
+                reply: '9 of 10 weeks are fine now. In the tenth, no plan passed, so I did that one by hand.',
+                right: true,
             },
             {
-                text: 'Sample 20 answers to each customer question, and send the majority to make it more truthful.',
-                claimId: 'llm_fundamentals-75',
-                feedback: 'The finding "What if nothing can check the answer?" rules this out.',
-            },
-            {
-                text: 'Sample several functions and keep one that passes the tests, and look for a real check of the facts instead of a vote.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'No. Ask it which of the ten plans it likes best.',
+                reply: 'It liked one with nobody in on Sunday. 6 of 10 weeks still break a rule.',
             },
         ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not cover a majority vote over chains of reasoning.',
-        seeLessonId: 'sampling-many-chains',
+        walkedIn: 'More tries are all it takes.',
+        leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
     },
     boss: {
         belief: 'More tries are all it takes.',
         leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
-        excuses: ['Ten of them said the same thing.', 'Twenty more. I can feel it.', 'It was so close last time.', 'Tokens are cheap.', 'Fine. One more try.'],
+        excuses: ['Twenty more. I can feel it.', 'It was so close last time.', 'Ten of them said the same thing.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-11', 'llm_fundamentals-116', 'llm_fundamentals-75'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const choosingEachToken: Lesson = {
+export const choosingEachToken: PlayedLesson = {
     id: 'choosing-each-token',
     area: 'llm_fundamentals',
-    title: 'Choosing each token',
+    title: 'Was it sure of that line?',
     claimIds: ['llm_fundamentals-115', 'llm_fundamentals-118', 'llm_fundamentals-120', 'llm_fundamentals-119'],
-    headings: {
-        idea: 'One token at a time',
-        show: 'Which method did better',
-        apply: 'Choosing a decoding method',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about generated code', belief: 'It wrote that straight out, so it was sure.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'In a 2023 study of models that write code, most of the doubt was about a few tokens at the start of a block.',
+        claimId: 'llm_fundamentals-120',
+        note: 'The scripts and the percentages are made up. The study is real.',
     },
-    idea: 'Suppose that a model has a score for each possible next token, and something must pick one. That something is the decoding method, and it runs once for every token of every answer, with no applause. Most of us leave it at the default and touch only the temperature. This lesson looks at greedy decoding, nucleus sampling, adaptive cut-offs, a temperature for each token and contrastive decoding, in studies from 2023 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Sort four comparisons by which side did better. Greedy decoding generally beat sampling for a single answer, in 2024 and 2025. An adaptive cut-off such as min-p kept more quality than nucleus sampling at high temperature, in 2024 and 2025. A temperature adapted per token beat one fixed temperature in generated code, in 2023. Contrastive decoding beat greedy decoding on reasoning for LLaMA-65B, in 2023.',
-        // QUIZ-754. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two methods. Which one did better in its study?',
-            bins: ['The first one did better', 'The second one did better'],
-            cards: [
-                { label: 'Sampling, against greedy decoding, for a single answer', bin: 1, result: 'Greedy decoding generally did better, 2024 to 2025.' },
-                { label: 'An adaptive cut-off such as min-p, against nucleus sampling at high temperature', bin: 0, result: 'The adaptive cut-off kept more quality, 2024 to 2025.' },
-                { label: 'A temperature per token, against one fixed temperature, in generated code', bin: 0, result: 'The per-token temperature did better, code models, 2023.' },
-                { label: 'Contrastive decoding, against greedy decoding, on reasoning', bin: 0, result: 'Contrastive decoding did better, LLaMA-65B, 2023.' },
-            ],
+    decide: {
+        who: 'Pavel',
+        ask: 'The AI wrote our sales report script ten times. 6 of 10 load the whole file at once and run out of memory. The others go line by line. How do I get that every time?',
+        job: {
+            title: 'Ten report scripts',
+            unit: 'ran to the end',
+            before: { label: 'It chose how to start', good: 4 },
+            after: { label: 'We wrote the first line of the loop', good: 9 },
         },
-    },
-    // QUIZ-754. From the reader's own case (one answer), to sampling at a high temperature, to a temperature per token, to a second model.
-    findings: [
-        {
-            heading: 'Greedy or sampled?',
-            text: 'Do you want one answer, and should the model take its most likely token each time or sample one? For a single answer, greedy decoding generally beats sampling, and high-temperature top-p or min-p sampling hurts precise tasks such as math. In 2024, open and closed models of several sizes showed this on many benchmarks. In 2025 work on math reasoning, the errors came from sampling at a few sensitive positions.',
-            claimId: 'llm_fundamentals-115',
-            check: { statement: 'For a single answer to a math task, high-temperature top-p sampling beat greedy decoding.', verdict: 'False' },
-            badge: 'Greedy against sampling, 2024 to 2025',
-        },
-        {
-            heading: 'What breaks at a high temperature?',
-            text: 'What if you need sampling, and you turn the temperature up? Nucleus sampling grows incoherent at high temperature, and sampling methods that adapt the cut-off to the model\'s confidence keep more quality. In 2024, min-p showed this on the Mistral and Llama 3 families from 1B to 123B, and 2025 work on math reasoning with selective sampling backs it. Read it beside the first finding, because the comparison here is with nucleus sampling, not with greedy decoding.',
-            claimId: 'llm_fundamentals-118',
-            check: { statement: 'At high temperature, nucleus sampling stayed as coherent as an adaptive cut-off.', verdict: 'False' },
-            badge: 'Adaptive cut-off, Mistral and Llama 3, 2024',
-        },
-        {
-            heading: 'Does every token need one temperature?',
-            text: 'Does every token of generated code need the same temperature? In generated code, a few hard tokens at the start of a block carry most of the uncertainty, so a temperature adapted per token beats one fixed temperature. One 2023 study found this for code models of several sizes on two code datasets. The row does not name the models.',
-            claimId: 'llm_fundamentals-120',
-            check: { statement: 'In generated code, one fixed temperature beat a temperature adapted per token.', verdict: 'False' },
-            badge: 'Per-token temperature, code models, 2023',
-        },
-        {
-            heading: 'What can a weaker model add?',
-            text: 'Can a second, weaker model help a strong one choose its tokens? Choosing tokens by the gap between a strong and a weak model, called contrastive decoding, beats greedy decoding on reasoning. With it, LLaMA-65B outperformed GPT-3.5 on GSM8K. One 2023 study found this for LLaMA-65B on HellaSwag and GSM8K.',
-            claimId: 'llm_fundamentals-119',
-            check: { statement: 'Contrastive decoding beat greedy decoding on reasoning for LLaMA-65B.', verdict: 'True' },
-            badge: 'Contrastive decoding, LLaMA-65B, 2023',
-        },
-    ],
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your service asks a model for one answer to a math word problem, and it also generates code. Both calls use top-p sampling at a high temperature, and a teammate asks you to tune the decoding before release. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep high-temperature sampling for the math answer. Sampling beats greedy decoding for a single answer.',
-                claimId: 'llm_fundamentals-115',
-                feedback: 'The finding "Greedy or sampled?" rules this out.',
+                text: 'Turn the temperature down, so that it stops guessing.',
+                reply: 'They\'re nearly all the same now. 8 of 10 load the whole file.',
             },
             {
-                text: 'If you sample at a high temperature, keep nucleus sampling. It stays coherent at any temperature.',
-                claimId: 'llm_fundamentals-118',
-                feedback: 'The finding "What breaks at a high temperature?" rules this out.',
+                text: 'Turn the temperature up, so that it looks at more ways.',
+                reply: 'It found some new ways. Two of them didn\'t even start, and five still ran out of memory.',
             },
             {
-                text: 'Give every token of the code one fixed temperature. Each token carries the same uncertainty.',
-                claimId: 'llm_fundamentals-120',
-                feedback: 'The finding "Does every token need one temperature?" rules this out.',
-            },
-            {
-                text: 'Keep a second model out of the decoding. A weaker model can only drag the strong one down.',
-                claimId: 'llm_fundamentals-119',
-                feedback: 'The finding "What can a weaker model add?" rules this out.',
-            },
-            {
-                text: 'Use greedy decoding for the single math answer, and test an adaptive method before you sample the code at a high temperature.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Write the first line of the loop, and let it go on from there.',
+                reply: '9 of 10 ran. I made the one hard choice, and it did the rest. The tenth had the wrong column name.',
+                right: true,
             },
         ],
-    },
-    bossFight: {
-        notCovered: 'This lesson does not cover how text is split into tokens before the model sees it.',
-        seeLessonId: 'how-text-becomes-tokens',
+        walkedIn: 'It was sure of every line.',
+        leaving: 'In code, a lot of the doubt sits where a block starts. Make that choice yourself.',
     },
     boss: {
-        belief: 'How it picks a word doesn\'t matter.',
-        leaving: 'It matters. When you need one exact answer, don\'t leave the pick to luck.',
-        excuses: ['Nobody touches that setting.', 'It\'s one word. Relax.', 'The default was fine for me.', 'I\'ve never even opened that menu.', 'It all sounds the same to me.'],
+        belief: 'It was sure of every line.',
+        leaving: 'In code, a lot of the doubt sits where a block starts. Make that choice yourself.',
+        excuses: ['It didn\'t stop once.', 'I saw no question mark.', 'It even wrote a comment.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-120'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const howTextBecomesTokens: Lesson = {

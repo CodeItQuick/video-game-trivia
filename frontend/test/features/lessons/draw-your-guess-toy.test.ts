@@ -26,6 +26,8 @@ const JUNE_LESSON = {
   play: { toy: 'draw-your-guess', study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.', claimId: 'llm_fundamentals-28', note: 'Nothing here is made up.' },
 } as unknown as PlayedLessonView;
 
+const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
+
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
@@ -251,6 +253,58 @@ describe('DrawYourGuessToy from the ground', () => {
     await press(toy, 'Show me June');
 
     const expected = 'In March 2023, GPT-4 was right about prime numbers 84% of the time. You drew 60% for June 2023. It was right 51% of the time.';
+    expect(textAt(toy, '[role="status"]')).toBe(expected);
+    expect(drawingLabel(toy)).toBe(expected);
+  });
+});
+
+// QUIZ-1452.
+describe('DrawYourGuessToy with the coding tasks', () => {
+  it('starts at 0, with no other bar', () => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    expect(textAt(toy, 'h1')).toBe('Draw it.');
+    expect(textAt(toy, '#draw-question')).toBe('ChatGPT got the same coding task more than once, and each try was tested. On how many tasks did no two tries have the same test results?');
+    expect(textsAt(toy, '.draw__column')).toEqual(['0%No two alike']);
+    expect(slider.element.value).toBe('0');
+    expect(textsAt(toy, 'button')).toEqual(['Show me the tests', 'Show me the answer']);
+  });
+
+  it.each(['48', '76'])('does not give %s away before the end', figure => {
+    const toy = mountToy(TRIES_LESSON);
+
+    const shownText = toy.text();
+    const spokenText = drawingLabel(toy);
+
+    expect(shownText).not.toContain(figure);
+    expect(spokenText).not.toContain(figure);
+  });
+
+  it('brings the lowest and the highest set, and keeps the guess beside them', async () => {
+    const toy = mountToy(TRIES_LESSON);
+    await pull(toy, 30);
+
+    await press(toy, 'Show me the tests');
+
+    expect(textAt(toy, 'h1')).toBe('48 to 76%.');
+    expect(textsAt(toy, '.draw__column')).toEqual(['48%Lowest set', '76%Highest set', 'You drew 30%']);
+    expect(heightsOf(toy)).toEqual(['48', '76', '30']);
+    expect(textsAt(toy, '.draw__line')).toEqual([
+      'You drew 30%. You had your doubts, and it was more than that.',
+      'The same request can get different test results the next time.',
+    ]);
+  });
+
+  it('says the guess before the end and the result after it', async () => {
+    const toy = mountToy(TRIES_LESSON);
+    await pull(toy, 30);
+    const before = drawingLabel(toy);
+
+    await press(toy, 'Show me the tests');
+
+    const expected = 'You drew 30%. On 48 to 76% of the coding tasks, depending on the set, no two tries had the same test results.';
+    expect(before).toBe('Your bar for tasks where no two tries were alike: 30%.');
     expect(textAt(toy, '[role="status"]')).toBe(expected);
     expect(drawingLabel(toy)).toBe(expected);
   });

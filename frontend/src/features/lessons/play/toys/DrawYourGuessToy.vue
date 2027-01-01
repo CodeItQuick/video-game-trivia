@@ -373,19 +373,24 @@ const reveal = async () => {
 /* March, June and the guess each have a column of their own, and their words wrap inside it. So no
    guess covers the words of another bar. Before the answer the place of June is empty. */
 .draw__column--march,
-.draw__column--june {
+.draw__column--june,
+.draw__column--lowest,
+.draw__column--highest {
   width: var(--guess-width);
 }
 
-.draw__column--june {
+.draw__column--june,
+.draw__column--highest {
   left: 30.5%;
 }
 
-.draw__column--march .draw__bar {
+.draw__column--march .draw__bar,
+.draw__column--lowest .draw__bar {
   background-color: var(--cover-light);
 }
 
-.draw__column--june .draw__bar {
+.draw__column--june .draw__bar,
+.draw__column--highest .draw__bar {
   background-color: var(--cover-highlight);
 }
 
@@ -524,12 +529,15 @@ const reveal = async () => {
     left: 32.5%;
   }
 
-  .draw__column--june {
+  .draw__column--june,
+  .draw__column--highest {
     left: 37.25%;
   }
 
   .draw__column--march,
-  .draw__column--june {
+  .draw__column--june,
+  .draw__column--lowest,
+  .draw__column--highest {
     width: var(--guess-width);
   }
 

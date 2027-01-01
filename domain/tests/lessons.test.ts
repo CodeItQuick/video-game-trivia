@@ -58,7 +58,7 @@ describe('llm_fundamentals lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([3, 5, 5, 5, 5, 5, 5, 3, 5, 5, 3, 5, 5, 3, 5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 3, 5, 5, 3, 5]);
+        expect(counts).toEqual([3, 3, 3, 3, 3, 5, 5, 3, 5, 5, 3, 5, 5, 3, 5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 3, 5, 5, 3, 5]);
     });
 
     it('maps the How LLMs Work branch to the area', () => {
@@ -86,7 +86,7 @@ describe('llm_fundamentals lessons', () => {
 
         const lessonsForClaim = lessonIndex(allLessons)[keyed.claimId];
 
-        expect(lessonsForClaim).toEqual([{ id: 'one-run-is-one-draw', title: 'One run is one draw' }]);
+        expect(lessonsForClaim).toEqual([{ id: 'one-run-is-one-draw', title: 'It passed the first time' }]);
     });
 });
 
