@@ -26,6 +26,12 @@ const JUNE_LESSON = {
   play: { toy: 'draw-your-guess', study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.', claimId: 'llm_fundamentals-28', note: 'Nothing here is made up.' },
 } as unknown as PlayedLessonView;
 
+const TRICKS_LESSON = {
+  ...LESSON,
+  id: 'what-makes-someone-good-at-prompting',
+  play: { toy: 'draw-your-guess', study: 'In 2024, 30 beginners were split at random.', claimId: 'prompting-132', note: 'Both numbers come from one small study of beginners.' },
+} as unknown as PlayedLessonView;
+
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -342,5 +348,104 @@ describe('DrawYourGuessToy with the coding tasks', () => {
     expect(before).toBe('Your bar for tasks where no two tries were alike: 30%.');
     expect(textAt(toy, '[role="status"]')).toBe(expected);
     expect(drawingLabel(toy)).toBe(expected);
+  });
+});
+
+// QUIZ-1450.
+describe('DrawYourGuessToy with the prompting tricks', () => {
+  it('starts with the other group at 20%, and with the guess at the same height', () => {
+    const toy = mountToy(TRICKS_LESSON);
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    expect(textAt(toy, 'h1')).toBe('Draw the tricks.');
+    expect(textAt(toy, '#draw-question')).toBe('Thirty beginners were split at random. Training in clear requirements made their prompts 20% better. How much did training in prompting tricks do?');
+    expect(textsAt(toy, '.draw__column')).toEqual(['20%Clear requirements', '20%Tricks']);
+    expect(slider.element.value).toBe('20');
+    expect(textsAt(toy, 'button')).toEqual(['Show me the tricks', 'Show me the answer']);
+  });
+
+  // jsdom does not move a slider on a key. The browser moves it by `step`.
+  it('goes from 0 to 40, and a key moves it by 1', () => {
+    const toy = mountToy(TRICKS_LESSON);
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    slider.element.stepDown();
+
+    expect(slider.element.value).toBe('19');
+    expect(slider.attributes('min')).toBe('0');
+    expect(slider.attributes('max')).toBe('40');
+  });
+
+  it('has 1% nowhere in the page before the end', () => {
+    const toy = mountToy(TRICKS_LESSON);
+
+    // The ids of the scoped styles are in the HTML too, and they hold no percent sign.
+    const page = toy.html();
+
+    expect(page).not.toContain('1%');
+    expect(heightsOf(toy)).toEqual(['20', '20']);
+  });
+
+  it('follows the slider', async () => {
+    const toy = mountToy(TRICKS_LESSON);
+
+    await pull(toy, 15);
+
+    const slider = toy.get('input[type="range"]');
+    expect(textsAt(toy, '.draw__column')).toEqual(['20%Clear requirements', '15%Tricks']);
+    expect(slider.attributes('aria-valuetext')).toBe('15%');
+    expect(drawingLabel(toy)).toBe('Clear requirements: 20%. Your bar for tricks: 15%.');
+  });
+
+  it.each(['Show me the tricks', 'Show me the answer'])('takes the bar where it stands as the guess at "%s"', async name => {
+    const toy = mountToy(TRICKS_LESSON);
+
+    await press(toy, name);
+
+    expect(textAt(toy, 'h1')).toBe('1%.');
+    expect(textsAt(toy, '.draw__line')).toEqual([
+      'You drew 20%. The tricks sound better than they are.',
+      "A trick can't tell the model what you want.",
+    ]);
+    expect(textAt(toy, '.draw__note')).toBe('Both numbers come from one small study of beginners.');
+    expect(textsAt(toy, 'button')).toEqual(['So what do you write?']);
+  });
+
+  it('puts the real bar between the other group and the guess, with a large number', async () => {
+    const toy = mountToy(TRICKS_LESSON);
+    await pull(toy, 15);
+
+    await press(toy, 'Show me the tricks');
+
+    expect(textsAt(toy, '.draw__column')).toEqual(['20%Clear requirements', '1%Tricks', 'You drew 15%']);
+    expect(heightsOf(toy)).toEqual(['20', '1', '15']);
+    expect(textsAt(toy, '.draw__column--tiny')).toEqual(['1%Tricks']);
+  });
+
+  it('says the result in words, on the drawing and to a screen reader', async () => {
+    const toy = mountToy(TRICKS_LESSON);
+    await pull(toy, 15);
+
+    await press(toy, 'Show me the tricks');
+
+    const expected = 'Training in clear requirements made prompts 20% better. You drew 15% for prompting tricks. They made prompts 1% better.';
+    expect(textAt(toy, '[role="status"]')).toBe(expected);
+    expect(drawingLabel(toy)).toBe(expected);
+  });
+});
+
+// The CSS makes one percent higher in a chart that ends lower, so each chart on the ground is as high.
+describe('the top of the chart', () => {
+  it.each([
+    ['the developers', LESSON, '40'],
+    ['June', JUNE_LESSON, '100'],
+    ['the coding tasks', TRIES_LESSON, '100'],
+    ['the tricks', TRICKS_LESSON, '40'],
+  ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
+    const toy = mountToy(lesson);
+
+    const chart = toy.get<HTMLElement>('.draw__chart');
+
+    expect(chart.element.style.getPropertyValue('--above')).toBe(expected);
   });
 });

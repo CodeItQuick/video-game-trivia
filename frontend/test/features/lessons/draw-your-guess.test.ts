@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { DRAWINGS, labelFor, lineFor, noTwoAlikeLineFor, primesLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
+import { DRAWINGS, labelFor, lineFor, noTwoAlikeLineFor, primesLineFor, tricksLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
 describe('the line under the verdict', () => {
@@ -61,6 +61,24 @@ describe('the line under the verdict of the coding tasks', () => {
     [78, "You drew 78%. It wasn't quite that many."],
   ])('answers a guess of %i', (guess, expected) => {
     const line = noTwoAlikeLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1450.
+describe('the line under the verdict of the tricks', () => {
+  it.each([
+    [40, 'You drew 40%. The tricks sound better than they are.'],
+    [20, 'You drew 20%. The tricks sound better than they are.'],
+    [19, 'You drew 19%. You had your doubts, and it was less than that.'],
+    [10, 'You drew 10%. You had your doubts, and it was less than that.'],
+    [9, "You drew 9%. That's close, and it was even less."],
+    [4, "You drew 4%. That's close, and it was even less."],
+    [3, "You drew 3%. You didn't fall for it."],
+    [0, "You drew 0%. You didn't fall for it."],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = tricksLineFor(guess);
 
     expect(line).toBe(expected);
   });
