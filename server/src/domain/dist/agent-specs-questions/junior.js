@@ -1759,7 +1759,7 @@ const juniorQuestions = [
         e: 'A request for tests of the family plan',
         mmr: 100,
         tags: ['Acceptance Criteria & Tests', 'Regression Tests'],
-        explanation: 'To protect what works today, point the agent at the tests that already check it. They fail if a renewal changes by accident. Test-driven development means writing new tests first, and those cover the new plan, just like the tests in the last answer. A request for care checks nothing. In a 2026 study with one open model, Qwen3-Coder 30B, showing it which tests cover the changed code cut broken behavior from 6.08 to 1.82 percent, while instructions to work test-first raised it to 9.94 percent.',
+        explanation: 'To protect what works today, point the agent at the tests that already check it. They fail if a renewal changes by accident. Test-driven development means writing new tests first, and those cover the new plan. So do tests of the family plan. A request for care checks nothing. In a 2026 study with one open model, Qwen3-Coder 30B, showing it which tests cover the changed code cut broken behavior from 6.08 to 1.82 percent, while instructions to work test-first raised it to 9.94 percent.',
         intent: {
             learningObjective: 'Choose the existing tests that cover the changed code as the guard against breaking it',
             assessmentType: 'practical-application',

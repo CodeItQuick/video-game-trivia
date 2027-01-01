@@ -43,6 +43,11 @@ exports.whatTemperatureChanges = {
         walkedIn: 'Low means smarter.',
         leaving: 'Low means steadier. Use it where one odd pick breaks things.',
     },
+    boss: {
+        belief: 'Low means smarter.',
+        leaving: 'Low means steadier. Use it where one odd pick breaks things.',
+        excuses: ['Everybody sets it to 0.', 'It felt smarter to me.', 'A senior told me once.'],
+    },
     prove: ['llm_fundamentals-06', 'llm_fundamentals-07', 'llm_fundamentals-41'],
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
@@ -158,6 +163,11 @@ exports.temperatureZeroStillVaries = {
         notCovered: 'This lesson does not cover how much one run of a code task tells you.',
         seeLessonId: 'one-run-is-one-draw',
     },
+    boss: {
+        belief: 'Zero means the same answer every time.',
+        leaving: 'Zero makes it steadier, not identical. Check the facts, not the exact words.',
+        excuses: ['But zero means zero.', 'It passed all week.', 'Nobody changed a line.', 'It worked on my machine.', 'Try turning it off and on again.'],
+    },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.oneRunIsOneDraw = {
@@ -263,6 +273,11 @@ exports.oneRunIsOneDraw = {
     bossFight: {
         notCovered: 'This lesson does not cover how to pick the best of many attempts with a test.',
         seeLessonId: 'many-attempts-and-a-way-to-pick',
+    },
+    boss: {
+        belief: 'One run tells you how good it is.',
+        leaving: 'One run is one draw. Run it a few times, and note what it ran on.',
+        excuses: ['The demo went great.', 'I saw it work. Once.', 'Who has time for two runs?', 'The build was green.', 'Ship it and see.'],
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -370,6 +385,11 @@ exports.manyAttemptsAndAWayToPick = {
         notCovered: 'This lesson does not cover a majority vote over chains of reasoning.',
         seeLessonId: 'sampling-many-chains',
     },
+    boss: {
+        belief: 'More tries are all it takes.',
+        leaving: 'More tries aren\'t enough. You need a way to pick the good one.',
+        excuses: ['Ten of them said the same thing.', 'Twenty more. I can feel it.', 'It was so close last time.', 'Tokens are cheap.', 'Fine. One more try.'],
+    },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.choosingEachToken = {
@@ -465,6 +485,11 @@ exports.choosingEachToken = {
     bossFight: {
         notCovered: 'This lesson does not cover how text is split into tokens before the model sees it.',
         seeLessonId: 'how-text-becomes-tokens',
+    },
+    boss: {
+        belief: 'How it picks a word doesn\'t matter.',
+        leaving: 'It matters. When you need one exact answer, don\'t leave the pick to luck.',
+        excuses: ['Nobody touches that setting.', 'It\'s one word. Relax.', 'The default was fine for me.', 'I\'ve never even opened that menu.', 'It all sounds the same to me.'],
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };

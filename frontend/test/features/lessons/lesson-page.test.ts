@@ -4,7 +4,7 @@ import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
-import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, hrefAt, press, textAt, textsAt } from '../../support/lesson-wrapper';
 import absentValues from '../../../src/absent.json';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
@@ -1111,5 +1111,104 @@ describe('a lesson that the player plays', () => {
     await flushPromises();
 
     expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 1 of 5');
+  });
+});
+
+// QUIZ-1428. The same lesson with the belief as its boss.
+describe('a lesson with a boss', () => {
+  const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
+  const BOSS_LESSON = { ...PLAYED_LESSON, close: undefined, questions: [question] };
+  const boss = { belief: 'More is better.', leaving: 'Fewer is clearer.', excuses: ['It worked once.'] };
+
+  it('shows the fight in the panel, with no step buttons', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+
+    const wrapper = await mountLesson(4);
+
+    expect(textAt(wrapper, '.fight h1')).toBe('Which tool?');
+    expect(wrapper.findAll('h1')).toHaveLength(1);
+    expect(wrapper.find('nav[aria-label="Lesson steps"]').exists()).toBe(false);
+    expect(wrapper.find('.boss-fight').exists()).toBe(false);
+  });
+
+  it('keeps the fight of before without a boss', async () => {
+    mockFetchJson(BOSS_LESSON);
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.find('.boss-fight').exists()).toBe(true);
+    expect(wrapper.find('.fight').exists()).toBe(false);
+  });
+
+  it.each([
+    ['.fight-back', 'Step 3 of 5'],
+    ['.fight-skip', 'Step 5 of 5'],
+  ])('leads from %s to %s', async (control, step) => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+
+    await press(wrapper, control);
+
+    expect(textAt(wrapper, '.lesson-step-count')).toBe(step);
+  });
+
+  it('shows no fight without a question to ask', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss, questions: [] });
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.find('.fight').exists()).toBe(false);
+  });
+
+  it('keeps the fight where the player left it, and standing still', async () => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+    await wrapper.findAll('.fight-option__radio')[1]!.setValue();
+    await press(wrapper, '.fight-force--1');
+    await press(wrapper, '.fight-next');
+    await press(wrapper, '.fight-leave');
+    expect(textAt(wrapper, '.lesson-step-count')).toBe('Step 5 of 5');
+
+    await press(wrapper, '.lesson-step-back');
+
+    expect(textAt(wrapper, '.fight h1')).toBe('Still up.');
+    expect(classesAt(wrapper, '.fight')).toContain('fight--settled');
+  });
+
+  // A fight of one question: the belief has 2 and the player 3, so a poke wins nothing.
+  it.each([
+    ['won', 0, 2, 'Gone.'],
+    ['lost', 1, 3, 'It got you.'],
+  ])('is completed after a fight that was %s', async (_name, pick, force, heading) => {
+    mockFetchJson({ ...BOSS_LESSON, boss });
+    const wrapper = await mountLesson(4);
+
+    await wrapper.findAll('.fight-option__radio')[pick]!.setValue();
+    await press(wrapper, `.fight-force--${force}`);
+    await press(wrapper, '.fight-next');
+
+    expect(textAt(wrapper, 'h1')).toBe(heading);
+    expect(progressBodies()).toEqual(['{"completed":false,"step":4}', '{"completed":true,"step":4}']);
+  });
+
+  // QUIZ-1431. A lesson that is read keeps its note, at the end of the fight.
+  const READ_BOSS_LESSON = {
+    ...LESSON, close: undefined, boss, questions: [question],
+    bossFight: { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' },
+  };
+
+  it('shows the note of a lesson that is read at the end of the fight, and not before', async () => {
+    mockFetchJson(READ_BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+    expect(wrapper.find('.lesson-not-covered').exists()).toBe(false);
+
+    await wrapper.findAll('.fight-option__radio')[0]!.setValue();
+    await press(wrapper, '.fight-force--2');
+    await press(wrapper, '.fight-next');
+
+    expect(textAt(wrapper, '.fight .lesson-not-covered')).toBe('This lesson does not cover memory. Read that lesson');
+    expect(hrefAt(wrapper, '.lesson-not-covered a')).toBe('?lesson=agent-memory&track=ai-assisted-developer');
+    // The accent is navy, like the ground.
+    expect(classesAt(wrapper, '.lesson-not-covered a')).not.toContain('text-accent');
   });
 });

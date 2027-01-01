@@ -18,7 +18,8 @@ A lesson takes one wrong belief that a developer could say out loud, and breaks 
    that the belief is wrong. Then one real study says the same.
 3. **Decide.** A teammate has a problem on a real job and asks what to do. The right
    call ends with what the player walked in with and what they leave with.
-4. **Prove it.** Three questions from the bank, all about the same idea.
+4. **Prove it.** Three questions from the bank, all about the same idea. In E110 this
+   becomes the boss fight below.
 5. **Sources.** The page that lessons have today.
 
 | Picture | Shows |
@@ -34,6 +35,13 @@ A lesson takes one wrong belief that a developer could say out loud, and breaks 
 | [move-the-lens-1280.png](lessons/move-the-lens-1280.png) | The toy of Reviewing AI-Generated Code |
 | [draw-your-guess-1280.png](lessons/draw-your-guess-1280.png) | The toy of AI-Assisted Workflow |
 | [hold-the-shield-1280.png](lessons/hold-the-shield-1280.png) | The toy of AI Security |
+| [boss-ask-1280.png](lessons/boss-ask-1280.png), [boss-ask-390.png](lessons/boss-ask-390.png) | The boss fight, with an answer picked |
+| [boss-right-1280.png](lessons/boss-right-1280.png), [boss-right-390.png](lessons/boss-right-390.png) | After a right answer |
+| [boss-wrong-1280.png](lessons/boss-wrong-1280.png), [boss-wrong-390.png](lessons/boss-wrong-390.png) | After a wrong answer |
+| [boss-won-1280.png](lessons/boss-won-1280.png), [boss-won-390.png](lessons/boss-won-390.png) | The end of a fight that the player won |
+| [boss-lost-1280.png](lessons/boss-lost-1280.png) | The end of a fight that the player lost |
+| [boss-won-read-1280.png](lessons/boss-won-read-1280.png), [boss-won-read-390.png](lessons/boss-won-read-390.png) | The same end in a lesson that is read, with its note |
+| [boss-four-1280.png](lessons/boss-four-1280.png) | The other four bosses of How LLMs Work |
 
 ## The screen
 
@@ -121,6 +129,118 @@ The recap depends on the bet:
 | `I think so`, `Certain` | You changed your mind | the `walkedIn` text, struck through | the `leaving` text |
 | None kept | Take this with you | no line | the `leaving` text |
 
+## The boss fight
+
+The user called the fight of today "too plain looking and not entertaining enough", and
+chose this one on 2026-12-31. E110 builds it for the five lessons of Sampling &
+Reproducibility. Every other lesson keeps the fight in `BossFight.vue` for now.
+
+[boss-fight.html](lessons/boss-fight.html) is a mockup that you can play. Its CSS has
+the sizes, and its script has the drawings and the words. Where it differs from this
+page, this page wins. The bar at its top belongs to the mockup, and so do its last two
+lessons, which show that the idea works for other subjects.
+
+**The idea.** The wrong belief is the boss. It's built from the shapes on the cover of
+its subject, it has a face, and it says the belief out loud. The player answers a
+question, and says how sure they are by how hard they hit.
+
+**The rules.** In a fight of `n` questions the belief starts with `2 × n` and the player
+with `n + 2`.
+
+- The three hits are `Poke`, `Hit` and `All in`. They count 1, 2 and 3.
+- A right answer takes that much off the belief. A wrong one takes it off the player.
+  Neither falls below 0.
+- Before the last round the belief stops at 1, so every question is asked. When that rule
+  saves it, the screen says `It won’t go down before the last question.`
+- The fight ends after the last round, or as soon as the player has 0. The player won if
+  the belief has 0.
+
+**The panel.** The fight fills the same panel as Play and Decide, with the class
+`lesson-panel--split`: the boss on the colored side, and the player on the white side.
+The end fills the whole panel with color. Each side has its life as a row of cells, with
+the count in words above it, such as `3 of 6`. A round badge says `Round 1 of 3`.
+
+**The question.** The setup, the question as the `h1`, and four native radio buttons. The
+three hits stand under `How sure are you?`, and they're disabled until an answer is
+picked. `← Back` opens the step before the fight, and `Skip the fight` the sources.
+
+**The result.**
+
+| When | Heading |
+|---|---|
+| Right | `Right. 3 off it.` |
+| Right, and the belief already had 1 before the last round | `Right. It’s barely standing.` |
+| Wrong | `Wrong. 2 off you.` |
+| Wrong, and the player has 0 | `Wrong. That was your last one.` |
+
+Under it stand the question, the picked answer and the right one, each with its label:
+`Your answer`, `The right answer`, or `Your answer, and the right one`. After a wrong
+answer the explanation is open. After a right one it's behind `Why is that right?`. The
+button says `Next round`, and `See how it ended` once the fight is over.
+
+**The end.**
+
+| When | Heading | Under it | Filled button | Text button |
+|---|---|---|---|---|
+| The belief has 0 | `Gone.` | the `leaving` text of the boss | `See the sources` | `Fight it again` |
+| The last round is over, and both have some left | `Still up.` | `It has 2 left.`, then `You were right every time, so hit harder.` or `You can miss one, but not the last one.` | `Fight it again` | `Go on to the sources` |
+| The player has 0, in any round | `It got you.` | `It had 5 left.` | `Fight it again` | `Go on to the sources` |
+
+Before the last round the belief stops at 1, so nobody wins with a miss at the end.
+
+The belief stands above the heading, and it's struck through when it's gone. Beside it is
+one row for each round, with the hit and `Right` or `Wrong`. Under the rows, one line says
+how sure the player was:
+
+| All in | Line |
+|---|---|
+| Never, and every answer right | `You never went all in, and you were right every time. Trust yourself more.` |
+| Never | `You never went all in.` |
+| Once | `You went all in once, and you were right.` or `… and you were wrong.` |
+| More often, always right or always wrong | `You went all in twice, and you were right every time.` or `… wrong every time.` |
+| More often, and mixed | `You went all in 3 times, and you were right once.` |
+
+Counts read `once`, `twice`, `3 times`.
+
+**What the boss says.** The first line that fits:
+
+| When | Line |
+|---|---|
+| A question, and the belief has 1 left | `I’m fine. I’m still standing.` |
+| A question, and the player has 2 or less | `You look tired.` |
+| Any other question | the belief |
+| After a right answer | the next of its `excuses` |
+| After a wrong `All in` | `All in? On that?` |
+| After any other wrong answer | `See?` and the belief |
+
+**How the boss looks.** It's `smug` at a question, and `worried` once the belief has a
+third or less left. It's `hurt` after a right answer, the last one too, and it `laughs`
+after a wrong one and at the end of a fight that the player didn't win. At the end of a
+fight that the player won it lies flat, `out`. It has one bar for each point of its life, and a bar falls off for each
+point that it loses. Its eyes follow the answer that the player points at or picks,
+whichever one that is, so it gives nothing away.
+
+**Motion.** `docs/design/lessons/boss-fight.html` has each of these as a CSS animation,
+by the name in the first column. Nothing else moves.
+
+Each one but `breathe` plays once, right after the click that caused it. The page hides a
+step and shows it again, and a browser then starts every CSS animation over. So when the
+player leaves the step, the fight settles: it shows its end state, as under reduced motion,
+until the next click in it.
+
+| Name | What moves | How long |
+|---|---|---|
+| `rise` | The boss comes up from the ground when the fight starts | 700 ms |
+| `pop` | What it says | 350 ms |
+| `breathe` | The face, while it waits | 2.4 s, twice for each question and at the end |
+| `shake` | The boss, after a right answer | 450 ms |
+| `fall` | Each bar that it loses, 90 ms apart | 900 ms |
+| `blow` | The number that it lost, such as `−3` | 1.1 s, then gone |
+| `lunge` | The boss, after a wrong answer | 600 ms |
+| `drain`, `ouch` | The cells that the belief or the player just lost | 500 and 600 ms |
+| `squash` | The face, when the belief is gone | 700 ms |
+| `strike`, `stamp` | The line through the belief, then `Gone.` | 400 and 500 ms |
+
 ## Phone
 
 Below 1024 px every panel is one column. It runs to both edges of the screen, with no
@@ -147,6 +267,9 @@ Under `prefers-reduced-motion: reduce` each of these shows its end state at once
 - Everything works with the keyboard alone, and each control has a visible focus ring.
 - One `role="status"` line in each toy says the result of each move in words, such as
   `At 1.4 it said “blue” 6 times out of 20, and got 14 exam answers right.`
+- In a fight the focus goes after each hit to the heading of the result, such as `Right. 3
+  off it.`, then to the next question, and at the end to the heading. So the line says only the
+  rest: `The answer is “…”. The belief has 3 of 6 left. You have 5 of 5 left.`
 - A drawing is an `svg` with `role="img"` and an `aria-label` that says what it shows now.
 - `Step 2 of 5` stays on the page as `sr-only` text in `.lesson-step-count`, and takes the
   focus on a step change, as it does today.

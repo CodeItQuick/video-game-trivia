@@ -26,6 +26,7 @@ const pagesToRead = [
     { name: 'the chapter page', address: '/?lessons=llm_fundamentals&track=ai-assisted-developer', ready: 'main h1' },
     // "Lesson not found" has an h1 too, so the lesson waits for its step count.
     { name: 'the lesson page', address: '/?lesson=what-temperature-changes&track=ai-assisted-developer', ready: '.lesson-step-count' },
+    { name: 'the boss fight', address: '/?lesson=what-temperature-changes&step=4&track=ai-assisted-developer', ready: '.fight' },
     { name: 'the progress page', address: '/?progress=llm_fundamentals&track=ai-assisted-developer', ready: 'main h1' },
     { name: 'the mistakes page', address: '/?mistakes', ready: '.mistakes-empty' },
     { name: 'the reviews page', address: '/?reviews&track=ai-assisted-developer', ready: '.reviews-empty' },

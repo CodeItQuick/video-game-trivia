@@ -2,20 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import type { DOMWrapper } from '@vue/test-utils';
 import BossFight from '../../../src/features/lessons/BossFight.vue';
-import type { BossQuestion } from '../../../src/features/lessons/lesson-types';
+import { bossQuestion } from '../../support/boss-questions';
 import { focused } from '../../support/focus';
 import { textAt } from '../../support/lesson-wrapper';
 
-const question = (n: number): BossQuestion => ({
-  claimId: `p-${n}`,
-  setup: `Setup ${n}.`,
-  question: `Question ${n}?`,
-  options: ['Alpha', 'Beta', 'Gamma', 'Delta'],
-  answer: 1,
-  explanation: `Because ${n}.`,
-});
-const QUESTIONS = [question(1), question(2), question(3), question(4)];
-const ONE_QUESTION = [question(1)];
+const QUESTIONS = [bossQuestion(1), bossQuestion(2), bossQuestion(3), bossQuestion(4)];
+const ONE_QUESTION = [bossQuestion(1)];
 
 const mountFight = () => mount(BossFight, { props: { questions: QUESTIONS } });
 const answer = async (wrapper: ReturnType<typeof mount>, option: number) => {
@@ -207,7 +199,7 @@ describe('BossFight', () => {
 
   // QUIZ-701.
   it('moves the focus to the next control after each action', async () => {
-    const questions = [question(1), question(2)];
+    const questions = [bossQuestion(1), bossQuestion(2)];
     const wrapper = mount(BossFight, { props: { questions }, attachTo: document.body });
 
     await answer(wrapper, 0);

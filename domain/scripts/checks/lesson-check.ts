@@ -151,9 +151,10 @@ export function lessonProblems(
         const quotedStems = stemProblems(lesson, stems);
         const order = orderProblems(lesson);
         const bet = betProblems(lesson);
+        const boss = bossProblems(lesson);
         const earlierLessons = lessons.slice(0, index);
         const repeatedClaims = repeatedClaimProblems(lesson, earlierLessons, byId);
-        problems.push(...claimGrade, ...ofKind, ...quotedStems, ...order, ...bet, ...repeatedClaims);
+        problems.push(...claimGrade, ...ofKind, ...quotedStems, ...order, ...bet, ...boss, ...repeatedClaims);
     }
 
     const groupIssues = groupProblems(lessons, groups);
@@ -512,6 +513,34 @@ function betProblems(lesson: Lesson): string[] {
     if (!('decide' in lesson)) {return [];}
     const words = wordCount([lesson.bet.belief]);
     return words > MAX_BELIEF_WORDS ? [`${id}: belief has ${words} words, over ${MAX_BELIEF_WORDS}`] : [];
+}
+
+/**
+The boss says the belief out loud, and says the same as the recap of Decide. QUIZ-1428.
+*/
+function bossProblems(lesson: Lesson): string[] {
+    const { id, boss } = lesson;
+    if (!boss) {return [];}
+    const problems: string[] = [];
+    const words = wordCount([boss.belief]);
+    if (words > MAX_BELIEF_WORDS) {
+        const message = `${id}: boss belief has ${words} words, over ${MAX_BELIEF_WORDS}`;
+        problems.push(message);
+    }
+    if ('decide' in lesson) {
+        const { walkedIn, leaving } = lesson.decide;
+        const isSame = boss.belief === walkedIn && boss.leaving === leaving;
+        if (!isSame) {
+            const message = `${id}: the boss and decide say different things`;
+            problems.push(message);
+        }
+        return problems;
+    }
+    if (!lesson.bossFight) {
+        const message = `${id}: has a boss, so it needs bossFight`;
+        problems.push(message);
+    }
+    return problems;
 }
 
 /**
