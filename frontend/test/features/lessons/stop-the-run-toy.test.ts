@@ -622,7 +622,7 @@ describe.each([
     status: 'Step 11: Example 11 added: 36 of 50.',
     atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
     secrets: /Did harm|went wrong/,
-    late: { headline: 'It went on falling.', middle: '4steps late', names: ['7Did harm', '11You hit stop here'] },
+    late: { headline: 'It never got back.', middle: '4steps late', names: ['7Did harm', '11You hit stop here'] },
     againButton: 'Try another prompt',
     secondJob: 'The prompt: Turns notes into tasks',
     secondNames: ['3Did harm'],

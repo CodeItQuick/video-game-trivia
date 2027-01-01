@@ -434,6 +434,7 @@ const WINNER_TOY: Toy = {
   sentence: 'The best model is',
   words: ['Model A', 'Model B', 'Model C', 'Model D', 'Model E', 'Model F', 'Model G'],
   topWord: 'Model C',
+  hasOwnLines: true,
   barsLabel: () => 'The chance that each model wins',
   dial: {
     label: 'Prompts in the test',
@@ -465,6 +466,7 @@ const LABELS_TOY: Toy = {
   sentence: 'This story is about',
   words: ['sport', 'music', 'food', 'travel', 'health', 'money', 'film'],
   topWord: 'food',
+  hasOwnLines: true,
   // The same at every stop. The samples still show the topics and the kind of text.
   chancesAt: () => chancesAt(0.8),
   barsLabel: () => 'The chance of each topic',
@@ -480,7 +482,7 @@ const LABELS_TOY: Toy = {
   settingOf: stop => LABEL_STOPS[stop]!.labels,
   button: 'Sort it 20 times',
   wordsLabel: 'The 20 topics',
-  columns: { setting: 'Labels', top: 'Right topic', other: { start: 'From the list' } },
+  columns: { setting: 'Labels', top: 'Right topic', other: { start: 'From the list' }, isTight: true },
   otherResult: () => DRAWS,
   resultText: (setting, right) => `With ${spokenLabels(setting)} it got the topic right ${timesText(right)} out of ${DRAWS}, and it always picked a topic from the list.`,
   hint: (_labels, runs) => (hasFirstStop(runs) ? 'Now try it with far more random labels.' : 'Now try it with every label right.'),

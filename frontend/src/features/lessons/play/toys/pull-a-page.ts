@@ -196,7 +196,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       { name: 'The hobby', text: 'You love surfing and old films.' },
       { name: 'The length', text: 'Keep it to one sentence.' },
       { name: 'The desk', text: 'The front desk opens at 7.' },
-      { name: 'The goodbye', text: 'End with “See you soon!”' },
+      { name: 'The goodbye', text: 'End with a friendly goodbye.' },
     ],
     misleading: 'The hobby',
     wrongAnswer: 'Five nights. See you soon!',

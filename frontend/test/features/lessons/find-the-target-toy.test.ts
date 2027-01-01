@@ -447,3 +447,53 @@ describe.each([
     expect(markerAt(toy)).toEqual(answer);
   });
 });
+
+describe.each([
+  {
+    name: 'ten orders of six examples',
+    lesson: TEN_ORDERS,
+    hints: ['Each dot is one test of your prompt. The closer to the middle, the better the score.', 'The same six examples, in ten new orders. Put the circle where you think the ten scores will land.'],
+    reason: 'The same six examples, and all of them correct.',
+    picture: 'A target. Ten tests with the examples in one order sit close together in the middle. Then the order changed. Two of ten orders landed in the middle. The other eight are spread over the whole field.',
+  },
+  {
+    name: 'ten polite tries',
+    lesson: POLITE,
+    hints: ['The middle is the right answer. Each dot is one try.', 'The same question, with “please” and “thank you”. Put the circle where you think the next ten will land.'],
+    reason: 'The question had the same facts in it. Only the tone was new.',
+    picture: 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer. All ten polite tries landed near the top right edge, where the first ten are.',
+  },
+  {
+    name: 'a rule for its thinking',
+    lesson: THINKING,
+    hints: ['The middle is your rule. Each dot is one final answer.', 'You gave its thinking the same rule. Put the circle where you think those ten will land.'],
+    reason: "It's the same model and the same rule.",
+    picture: "A target. Six of ten answers are in the middle. The other four are far from it. None of the ten thoughts landed in the middle. They're spread over the whole field.",
+  },
+  {
+    name: 'the best prompt on a new model',
+    lesson: NEW_MODEL,
+    hints: ['The middle is the right answer. Each dot is one answer from your old model.', 'It gets the same prompt, word for word. Put the circle where you think its ten answers will land.'],
+    reason: 'Nobody had changed a word. The prompt was tuned to another model.',
+    picture: 'A target. Ten answers of the old model sit close together in the middle. All ten answers of the new model landed near the top right edge, away from the right answer.',
+  },
+])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
+  it('explains the dots, and then the circle', async () => {
+    const toy = mountToy(lesson);
+    expect(textAt(toy, '.target__hint')).toBe(hints[0]);
+
+    await press(toy, '.target__fire');
+
+    expect(textAt(toy, '.target__hint')).toBe(hints[1]);
+    expect(toy.get('.target__handle').attributes('aria-label')).toBe('Your circle. The arrow keys move it.');
+  });
+
+  it('ends with the reason, and with the whole drawing in words', async () => {
+    const toy = mountToy(lesson);
+
+    await press(toy, '.target__skip');
+
+    expect(textAt(toy, '.target__reason')).toBe(reason);
+    expect(drawingLabel(toy)).toBe(picture);
+  });
+});

@@ -634,6 +634,29 @@ describe.each([
   });
 });
 
+describe.each([
+  { name: 'the wordings', lesson: WORDINGS_LESSON, button: 'Show me the worst', step: '1', heights: ['55', '9'] },
+  { name: 'the test cases', lesson: TEST_CASES_LESSON, button: 'Show me the count', step: '1', heights: ['16'] },
+  { name: 'the facts about a person', lesson: FACTS_LESSON, button: 'Show me how much', step: '2', heights: ['10'] },
+  { name: 'the tricks that a model kept quiet', lesson: NOT_MENTIONED_LESSON, button: 'Show me how often', step: '2', heights: ['88'] },
+  { name: 'reply 16', lesson: RULE_LESSON, button: 'Show me reply 16', step: '1', heights: ['73', '33'] },
+])('the drawing of $name', ({ lesson, button, step, heights }) => {
+  it('moves in the steps of its slider', () => {
+    const toy = mountToy(lesson);
+
+    expect(toy.get('input[type="range"]').attributes('step')).toBe(step);
+  });
+
+  it('ends with bars as high as their numbers', async () => {
+    const toy = mountToy(lesson);
+
+    await press(toy, button);
+
+    const drawn = toy.findAll<HTMLElement>('.draw__column').map(bar => bar.element.style.getPropertyValue('--percent'));
+    expect(drawn.slice(0, heights.length)).toEqual(heights);
+  });
+});
+
 describe('the number of a very low bar', () => {
   it('is large on both bars of the gap', async () => {
     const toy = mountToy(GAP_LESSON);

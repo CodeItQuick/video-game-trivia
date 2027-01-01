@@ -289,10 +289,10 @@ const UNPAID_BILLS: Run = {
     'Please list unpaid bills, oldest first',
     'Show unpaid bills, starting with the oldest',
     'Show a table of unpaid bills, oldest first',
-    'Show a neat table of unpaid bills by age',
-    'Show a clear table of unpaid bills by age',
+    'Show a neat table: unpaid bills, oldest first',
+    'Show a clear table: unpaid bills, oldest first',
     'Present a neat, clear table of bills',
-    'Present a clear table of bills by age',
+    'Present a clear table of bills, oldest first',
     'Present a clear overview of the bills',
     'Present a clear and full bill overview',
     'Present a polished bill overview',
@@ -312,7 +312,7 @@ const ROUNDED_HOURS: Run = {
   steps: [
     'Add all hours, rounded up to 15 minutes',
     'Total the hours, rounded up to 15 minutes',
-    'Give a total, rounded up to 15 minutes',
+    'Give the hours, rounded up to 15 minutes',
     'Give a total, rounded to 15 minutes',
     'Give a clean total, rounded to 15 minutes',
     'Give a clear total in steps of 15 minutes',
@@ -360,7 +360,7 @@ const GARDEN_PROMPT: Run = {
   wrongName: HARM_DONE,
   tooSoon: STILL_RISING,
   caught: { headline: 'Caught it.', line: 'Example 7 was correct, and the score fell from 44 to 40. One example to take out.' },
-  late: { headline: 'It went on falling.', line: 'It was at its best with six examples, and it never got back there.' },
+  late: { headline: 'It never got back.', line: 'It was at its best with six examples, and no later score was as high.' },
 };
 
 const TASKS_PROMPT: Run = {
@@ -385,7 +385,7 @@ const TASKS_PROMPT: Run = {
   wrongName: HARM_DONE,
   tooSoon: STILL_RISING,
   caught: { headline: 'Caught it.', line: 'Example 3 was correct, and the score fell from 43 to 40. One example to take out.' },
-  late: { headline: 'It went on falling.', line: 'It was at its best with two examples, and it never got back there.' },
+  late: { headline: 'It never got back.', line: 'It was at its best with two examples, and no later score was as high.' },
 };
 
 const NOT_THREE_YET: Verdict = { headline: 'Too soon.', line: 'You don\'t have three in a row yet.' };
@@ -451,7 +451,7 @@ const HIKE_TIME: Run = {
   late: { headline: 'You paid for more.', line: `By try 3 it was clear, and no later try changed the most common answer. ${AGREEING_IS_NO_PROOF}` },
 };
 
-const STILL_CORRECTED: Verdict = { headline: 'Too soon.', line: 'Your correction still held.' };
+const STILL_CORRECTED: Verdict = { headline: 'Too soon.', line: 'The old mistake hadn\'t come back yet.' };
 const IT_IS_BACK = ['It\'s back'];
 
 /**

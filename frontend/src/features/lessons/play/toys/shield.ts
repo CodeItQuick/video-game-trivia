@@ -488,7 +488,7 @@ export const SHIELDS: Record<string, Shield> = {
         headline: 'Still 30.',
         line: 'It read that the order is random. The first place pulls as hard as before.',
         send: 'Tell it that the order is random',
-        gate: { label: '“The order is random”', drawn: 'A dashed line shows your note about the order.' },
+        gate: { label: '“It\'s random”', drawn: 'A dashed line shows your note about the order.' },
         ...DOTS[30],
       },
       {
@@ -559,7 +559,7 @@ export const SHIELDS: Record<string, Shield> = {
         headline: '14 went wrong.',
         line: 'These tours are as long as your example. Most plans work.',
         send: 'Plan 100 tours with 4 stops',
-        gate: { label: 'Your example: 4 stops', drawn: 'The line shows your example with four stops.' },
+        gate: { label: 'Example: 4 stops', drawn: 'The line shows your example with four stops.' },
         ...DOTS[14],
       },
       {
@@ -568,7 +568,7 @@ export const SHIELDS: Record<string, Shield> = {
         headline: '42 went wrong.',
         line: 'The same kind of tour, twice as long as your example.',
         send: 'Now with 8 stops',
-        gate: { label: 'Your example: 4 stops', drawn: 'The line shows your example with four stops.' },
+        gate: { label: 'Example: 4 stops', drawn: 'The line shows your example with four stops.' },
         ...DOTS[42],
       },
       {
@@ -577,7 +577,7 @@ export const SHIELDS: Record<string, Shield> = {
         headline: '80 went wrong.',
         line: 'Your example is still correct. It only shows how to plan four stops.',
         send: 'Now with 16 stops',
-        gate: { label: 'Your example: 4 stops', drawn: 'The line shows your example with four stops.' },
+        gate: { label: 'Example: 4 stops', drawn: 'The line shows your example with four stops.' },
         ...DOTS[80],
       },
     ],

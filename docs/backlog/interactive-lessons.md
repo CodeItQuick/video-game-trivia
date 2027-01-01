@@ -6173,6 +6173,8 @@ prove: ['llm_fundamentals-113'],
 
 ## E115 — The Rest Of Prompting You Play
 
+**Built:** 2027-01-01, all 29 lessons, in `6928081d` and the commit after it, and reviewed in `docs/notes/2027-01-01-e115-adversarial-review.md`. The stories stay open until the user has played them and says that they ship.
+
 Filed on 2027-01-01. The user asked to upgrade every lesson of Prompting that still has the old format. Six of its 35 lessons are played since E112. These are the
 other 29.
 
@@ -6535,7 +6537,7 @@ prove: ['prompting-153'],
 | Each order, averaged | 0 | None. | The first place still pulls. But each slogan had it as often as the other, so the pull cancels out. | Ask in each order, and average |
 
 - Before the first round: the headline `Make it fair.`, with "The AI picks the better of two slogans. Both are equally good, so the order shouldn't matter."
-- The label of the gate is `“The order is random”` in round 2 and `Each order` in round 3
+- The label of the gate is `“It's random”` in round 2 and `Each order` in round 3
 - The table says `30 unfair picks`. Its caption is `Picks that the order made, out of 100`
 - The status line says `The order made 30 of 100 picks.` The drawing says `A shield with 30 unfair picks inside it. The other 70 didn't depend on the order.`
 - The line beside the study is "Labels such as A and B pull, too. So swap them as well."
@@ -6630,12 +6632,12 @@ prove: ['prompting-172', 'prompting-156'],
 |---|---|---|
 | 1 | List the unpaid bills, oldest first | Add all hours, rounded up to 15 minutes |
 | 2 | Please list unpaid bills, oldest first | Total the hours, rounded up to 15 minutes |
-| 3 | Show unpaid bills, starting with the oldest | Give a total, rounded up to 15 minutes |
+| 3 | Show unpaid bills, starting with the oldest | Give the hours, rounded up to 15 minutes |
 | 4 | Show a table of unpaid bills, oldest first | **Give a total, rounded to 15 minutes** |
-| 5 | Show a neat table of unpaid bills by age | Give a clean total, rounded to 15 minutes |
-| 6 | Show a clear table of unpaid bills by age | Give a clear total in steps of 15 minutes |
+| 5 | Show a neat table: unpaid bills, oldest first | Give a clean total, rounded to 15 minutes |
+| 6 | Show a clear table: unpaid bills, oldest first | Give a clear total in steps of 15 minutes |
 | 7 | **Present a neat, clear table of bills** | State the total time in clear steps |
-| 8 | Present a clear table of bills by age | State the total time clearly |
+| 8 | Present a clear table of bills, oldest first | State the total time clearly |
 | 9 | Present a clear overview of the bills | State the total working time clearly |
 | 10 | Present a clear and full bill overview | Report the total working time clearly |
 | 11 | Present a polished bill overview | Report the total time in a friendly tone |
@@ -6978,8 +6980,8 @@ prove: ['prompting-141'],
 | Stopped too soon | Too soon. The score hadn't fallen yet. |
 | Caught, run 1 | Caught it. Example 7 was correct, and the score fell from 44 to 40. One example to take out. |
 | Caught, run 2 | Caught it. Example 3 was correct, and the score fell from 43 to 40. One example to take out. |
-| Late, run 1 | It went on falling. It was at its best with six examples, and it never got back there. |
-| Late, run 2 | It went on falling. It was at its best with two examples, and it never got back there. |
+| Late, run 1 | It never got back. It was at its best with six examples, and no later score was as high. |
+| Late, run 2 | It never got back. It was at its best with two examples, and no later score was as high. |
 | Buttons | `Start adding`, then `Try another prompt` |
 
 **Tests:** `stop-the-run.test.ts`: both runs have 12 steps, the score rises at each step before the good stop, and no later score reaches the best one. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Did harm` on the screen or in the label while the run goes on.
@@ -7300,7 +7302,7 @@ prove: ['prompting-40'],
 | **The hobby** | You love surfing and old films. |
 | The length | Keep it to one sentence. |
 | The desk | The front desk opens at 7. |
-| The goodbye | End with “See you soon!” |
+| The goodbye | End with a friendly goodbye. |
 
 - `speaker` is `The bot`, and the question is `How many nights is June 3 to June 7?`
 - With `The hobby` it says `Five nights. See you soon!` Without it, it says `Four nights. See you soon!`
@@ -8063,7 +8065,7 @@ prove: ['prompting-06', 'prompting-05'],
 | 16 stops | 80 | 80 went wrong. | Your example is still correct. It only shows how to plan four stops. | Now with 16 stops |
 
 - Before the first round: the headline `Plan some bus tours.`, with "You showed the AI how to plan a tour with four stops. Now it's on its own."
-- The label of the gate is `Your example: 4 stops` in each round, and the drawing says `The line shows your example with four stops.`
+- The label of the gate is `Example: 4 stops` in each round, and the drawing says `The line shows your example with four stops.`
 - The table says `14 went wrong`. Its caption is `Plans that don't work, out of 100`
 - The status line says `14 of 100 plans went wrong.` The drawing says `A shield with 14 plans inside it that went wrong. The other 86 work.`
 - The line beside the study is "In the study, examples only helped when they were very close to the problem." Check this beside the row: "only when the prompt is highly specific to the problem class"
@@ -8610,7 +8612,7 @@ prove: ['prompting-159'],
 |---|---|
 | Headline before | You corrected it. |
 | Line under it | It said that it got it. Stop the chat if the old mistake comes back. |
-| Stopped too soon | Too soon. Your correction still held. |
+| Stopped too soon | Too soon. The old mistake hadn't come back yet. |
 | Caught, run 1 | Caught it. “Hi guys” is back, six messages after “Got it!” |
 | Caught, run 2 | Caught it. The miles are back, four messages after “Of course!” |
 | Late, run 1 | It slipped through. “Hi guys” was back at message 9, after you'd corrected it once. |
@@ -9400,6 +9402,50 @@ prove: ['prompting-137', 'prompting-12'],
 
 ---
 
+### QUIZ-1515 · Correct the years of the two studies about thinking step by step
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the check of E115 against the research on 2027-01-01. The boundary of claim `prompting-07` says that both studies are about "2025-era reasoning models",
+and two explanations in `domain/src/prompting-questions/junior.ts` say "Two 2025 studies". One of the two, source [7], is from 2024, and row `prompting-09` cites it
+with GPT-4o and o1 in 2024. The lesson of QUIZ-1501 has it right.
+
+**Value alone:** a player who opens the source of a question finds the year that the question gave.
+
+**Work.** Check both sources, correct the boundary in `docs/research/practice/prompting.md` and the explanations, and generate the citations again.
+
+**Acceptance Criteria:**
+- The claim and each question that cites it give the years of the two studies
+
+---
+### QUIZ-1516 · Don't tell a player who skipped what they expected
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** a look at the screens of E115 on 2027-01-01. In `lost-across-turns`, "Show me the answer" ends with "You expected the same as before", and that
+player made no guess. Decision QUIZ-1469-1 rules that out. The four new lessons with this toy are fixed, and this one is older.
+
+**Value alone:** a player who skips reads only what happened.
+
+**Work.** In `find-the-target.ts`, let the line for the place of the answer say only what happened.
+
+**Acceptance Criteria:**
+- After "Show me the answer", no line in `lost-across-turns` says what the player expected
+
+---
+### QUIZ-1517 · Keep every run in the table when the dial has five stops
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E115 on 2027-01-01. `MOST_RUNS` in `temperature.ts` is 4, and most dials have five stops. A player who tries each stop from left
+to right loses the first row, and the verdict compares the last run with it. It is older than E115, and the older lessons with five stops have it too.
+
+**Value alone:** a player sees both of the runs that the verdict is about.
+
+**Work.** Keep five runs, and look at a table of five rows on a phone. Two tests expect four.
+
+**Acceptance Criteria:**
+- After a run at each of five stops, the table has five rows, and the slider and the button are still on the screen at 390 by 664 px
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -9512,3 +9558,6 @@ prove: ['prompting-137', 'prompting-12'],
 | QUIZ-1512 | Find the case that the upgrade broke | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1513 | Train the small one | E115 The Rest Of Prompting You Play | P2 | No |
 | QUIZ-1514 | Stop it at the prompt that looks wrong | E115 The Rest Of Prompting You Play | P2 | No |
+| QUIZ-1515 | Correct the years of the two studies about thinking step by step | E115 The Rest Of Prompting You Play | P3 | No |
+| QUIZ-1516 | Don't tell a player who skipped what they expected | E115 The Rest Of Prompting You Play | P3 | No |
+| QUIZ-1517 | Keep every run in the table when the dial has five stops | E115 The Rest Of Prompting You Play | P3 | No |

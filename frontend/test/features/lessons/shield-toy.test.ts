@@ -596,7 +596,7 @@ describe.each([
     results: ['14 went wrong', '42 went wrong', '80 went wrong'],
     status: '16 stops: 80 of 100 plans went wrong.',
     drawing: 'A shield with 80 plans inside it that went wrong. The other 20 work. The line shows your example with four stops.',
-    gate: ['Your example: 4 stops'],
+    gate: ['Example: 4 stops'],
     limit: 'In the study, examples only helped when they were very close to the problem.',
     openGates: 1,
   },
@@ -675,7 +675,7 @@ it.each([
       'It read that the order is random. The first place pulls as hard as before.',
       'The first place still pulls. But each slogan had it as often as the other, so the pull cancels out.',
     ],
-    gates: [[], [], ['“The order is random”'], ['Each order']],
+    gates: [[], [], ["“It's random”"], ['Each order']],
   },
   {
     lesson: TIP_LESSON,
@@ -697,7 +697,7 @@ it.each([
       'The same kind of tour, twice as long as your example.',
       'Your example is still correct. It only shows how to plan four stops.',
     ],
-    gates: [[], ['Your example: 4 stops'], ['Your example: 4 stops'], ['Your example: 4 stops']],
+    gates: [[], ['Example: 4 stops'], ['Example: 4 stops'], ['Example: 4 stops']],
   },
   {
     lesson: LONG_JOBS_LESSON,

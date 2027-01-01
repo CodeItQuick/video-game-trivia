@@ -367,7 +367,7 @@ const scoresOf = (run: Run, score: RegExp) => run.steps.map(text => Number(score
 describe('a prompt that gets nicer with each version', () => {
   it.each([
     ['“unpaid”', unpaidBills, /unpaid/, [1, 2, 3, 4, 5, 6]],
-    ['the order of the bills', unpaidBills, /oldest|by age/, [1, 2, 3, 4, 5, 6, 8]],
+    ['the order of the bills', unpaidBills, /oldest/, [1, 2, 3, 4, 5, 6, 8]],
     ['“up”', roundedHours, /\bup\b/, [1, 2, 3]],
   ])('has %s only in the versions that its texts say', (_word, run, wanted, expected) => {
     const versions = stepsWith(run, wanted);
@@ -476,20 +476,20 @@ describe('the ends of the runs about prompts', () => {
     ['the rounded hours', roundedHours, 5, { headline: 'It got away.', line: "“Up” was gone at version 4. It's one short word, and it changes the total.", stepsLate: 1 }],
     ['the garden prompt', gardenPrompt, 6, { headline: 'Too soon.', line: "The score hadn't fallen yet." }],
     ['the garden prompt', gardenPrompt, 7, { headline: 'Caught it.', line: 'Example 7 was correct, and the score fell from 44 to 40. One example to take out.', stepsLate: 0 }],
-    ['the garden prompt', gardenPrompt, 8, { headline: 'It went on falling.', line: 'It was at its best with six examples, and it never got back there.', stepsLate: 1 }],
+    ['the garden prompt', gardenPrompt, 8, { headline: 'It never got back.', line: 'It was at its best with six examples, and no later score was as high.', stepsLate: 1 }],
     ['the tasks prompt', tasksPrompt, 2, { headline: 'Too soon.', line: "The score hadn't fallen yet." }],
     ['the tasks prompt', tasksPrompt, 3, { headline: 'Caught it.', line: 'Example 3 was correct, and the score fell from 43 to 40. One example to take out.', stepsLate: 0 }],
-    ['the tasks prompt', tasksPrompt, 4, { headline: 'It went on falling.', line: 'It was at its best with two examples, and it never got back there.', stepsLate: 1 }],
+    ['the tasks prompt', tasksPrompt, 4, { headline: 'It never got back.', line: 'It was at its best with two examples, and no later score was as high.', stepsLate: 1 }],
     ['the price of the roof', roofPrice, 4, { headline: 'Too soon.', line: "You don't have three in a row yet." }],
     ['the price of the roof', roofPrice, 5, { headline: 'Well stopped.', line: "Three in a row said $4,200. That saved you seven tries. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 0 }],
     ['the price of the roof', roofPrice, 6, { headline: 'You paid for more.', line: "By try 5 it was clear, and no later try changed the most common answer. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 1 }],
     ['the time of the hike', hikeTime, 2, { headline: 'Too soon.', line: "You don't have three in a row yet." }],
     ['the time of the hike', hikeTime, 3, { headline: 'Well stopped.', line: "The first three agreed. That saved you nine tries. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 0 }],
     ['the time of the hike', hikeTime, 4, { headline: 'You paid for more.', line: "By try 3 it was clear, and no later try changed the most common answer. That they agree doesn't prove that they're right. It only means that asking again probably won't tell you more.", stepsLate: 1 }],
-    ['the party', helloAll, 8, { headline: 'Too soon.', line: 'Your correction still held.' }],
+    ['the party', helloAll, 8, { headline: 'Too soon.', line: "The old mistake hadn't come back yet." }],
     ['the party', helloAll, 9, { headline: 'Caught it.', line: '“Hi guys” is back, six messages after “Got it!”', stepsLate: 0 }],
     ['the party', helloAll, 10, { headline: 'It slipped through.', line: "“Hi guys” was back at message 9, after you'd corrected it once.", stepsLate: 1 }],
-    ['the walks', kilometers, 6, { headline: 'Too soon.', line: 'Your correction still held.' }],
+    ['the walks', kilometers, 6, { headline: 'Too soon.', line: "The old mistake hadn't come back yet." }],
     ['the walks', kilometers, 7, { headline: 'Caught it.', line: 'The miles are back, four messages after “Of course!”', stepsLate: 0 }],
     ['the walks', kilometers, 8, { headline: 'It slipped through.', line: "The miles were back at message 7, and you'd asked for kilometers.", stepsLate: 1 }],
     ['the voice mails', voiceMails, 8, { headline: 'Too soon.', line: "That one may read well, but it didn't get to 45." }],
