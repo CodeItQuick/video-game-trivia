@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, REPORT_SCRIPT, SIGN_UP } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, RECIPE_PROMPT, REPORT_SCRIPT, SIGN_UP, SONG_PROMPT } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -143,5 +143,47 @@ describe('the scripts with one line of doubt', () => {
     const shown = lookAt(file, lineNumber);
 
     expect(shown).toBe(expected);
+  });
+});
+
+// QUIZ-1445.
+describe('the prompts with one new space', () => {
+  it.each([
+    ['the recipes', RECIPE_PROMPT, [4, 14], 'You found line 14.'],
+    ['the songs', SONG_PROMPT, [6], 'You found line 6.'],
+  ])('says that the player found the space in the prompt for %s', (_prompt, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'The words hadn\'t changed, and you looked anyway.' });
+  });
+
+  it('says that the odd lines were always like that when the player looked only at those', () => {
+    const verdict = endOf(RECIPE_PROMPT, [4, 7, 11]);
+
+    expect(verdict).toEqual({
+      headline: 'You missed line 14.',
+      reason: 'The odd lines were always like that. The new space was on a line that looked fine.',
+    });
+  });
+
+  it.each([
+    ['the recipes', RECIPE_PROMPT, [4, 13], 'You missed line 14.'],
+    ['the songs', SONG_PROMPT, [1, 2, 3, 4, 5], 'You missed line 6.'],
+  ])('says that the space was enough when the player missed it in the prompt for %s', (_prompt, file, looked, headline) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason: 'The words hadn\'t changed, so it looked fine. The extra space was enough.' });
+  });
+
+  it.each([
+    ['the recipes', RECIPE_PROMPT, '14: There\'s a space at the end now.'],
+    ['the songs', SONG_PROMPT, '6: There are two spaces here now.'],
+  ])('shows one changed line in the prompt for %s, and that every other line is the same', (_prompt, file, expected) => {
+    const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
+
+    const changed = shown.filter(words => !words.endsWith(': Same as last week.'));
+
+    expect(shown).toHaveLength(14);
+    expect(changed).toEqual([expected]);
   });
 });

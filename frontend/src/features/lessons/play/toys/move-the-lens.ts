@@ -195,11 +195,67 @@ export const ORDERS_SCRIPT: LensFile = {
   ],
 };
 
+// QUIZ-1445. Two prompts that somebody tidied. The "bug" is the line with a space that wasn't there last week.
+export const RECIPE_PROMPT: LensFile = {
+  name: 'The prompt',
+  question: 'What changed in this prompt?',
+  lead: 'Same words as last week, but now it calls a soup a dessert. A teammate flagged three lines. You have time to look at five.',
+  clean: 'Same as last week.',
+  isFlagEmpty: true,
+  found: 'The words hadn\'t changed, and you looked anyway.',
+  missed: 'The words hadn\'t changed, so it looked fine. The extra space was enough.',
+  missedOnFlags: 'The odd lines were always like that. The new space was on a line that looked fine.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'You sort recipes.' },
+    { text: 'Read the recipe below.' },
+    { text: 'Pick one group.' },
+    { text: 'GROUPS = soup, main, dessert', flag: 'Looks odd' },
+    { text: 'Stir-fries are mains.' },
+    { text: 'Salads are mains too.' },
+    { text: 'N.B. ignore the photo', flag: 'Looks odd' },
+    { text: 'Smoothies are desserts.' },
+    { text: 'Answer with the group only.' },
+    { text: 'Don\'t explain your choice.' },
+    { text: 'Not sure? Pick main!!', flag: 'Looks odd' },
+    { text: 'The recipe starts here:' },
+    { text: '{recipe}' },
+    { text: 'Group:', bug: 'There\'s a space at the end now.' },
+  ],
+};
+
+export const SONG_PROMPT: LensFile = {
+  name: 'The prompt',
+  question: 'What changed in this prompt?',
+  lead: 'No flags this time. It calls a happy song sad now. You have time to look at five.',
+  clean: 'Same as last week.',
+  found: 'The words hadn\'t changed, and you looked anyway.',
+  missed: 'The words hadn\'t changed, so it looked fine. The extra space was enough.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'You sort songs by mood.' },
+    { text: 'Read the lyrics below.' },
+    { text: 'Moods: happy, sad, angry.' },
+    { text: 'Pick one mood.' },
+    { text: 'Ignore the title.' },
+    { text: 'Ignore the name of the band.', bug: 'There are two spaces here now.' },
+    { text: 'Love songs can be sad.' },
+    { text: 'Skip a chorus that repeats.' },
+    { text: 'Don\'t quote the lyrics.' },
+    { text: 'Don\'t explain your choice.' },
+    { text: 'Use small letters.' },
+    { text: 'The lyrics start here:' },
+    { text: '{lyrics}' },
+    { text: 'Mood:' },
+  ],
+};
+
 /**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
   'choosing-each-token': { first: REPORT_SCRIPT, second: ORDERS_SCRIPT, secondButton: 'Try another script' },
+  'how-much-format-moves-a-model': { first: RECIPE_PROMPT, second: SONG_PROMPT, secondButton: 'Try another prompt' },
   'packages-that-do-not-exist': { first: FLAGGED_PACKAGES, second: PLAIN_PACKAGES, secondButton: 'Try another list' },
   'starting-from-an-ai-review': { first: CHECKOUT, second: SIGN_UP, secondButton: 'Try it without the flags' },
 };

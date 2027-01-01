@@ -35,6 +35,7 @@ const LESSON: PlayedLessonView = {
 
 const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
 const SCRIPTS: PlayedLessonView = { ...LESSON, id: 'choosing-each-token' };
+const PROMPTS: PlayedLessonView = { ...LESSON, id: 'how-much-format-moves-a-model' };
 
 type Toy = ReturnType<typeof mountToy>;
 const mountToy = (lesson = LESSON) => mount(MoveTheLensToy, { props: { lesson }, attachTo: document.body });
@@ -335,6 +336,108 @@ describe('MoveTheLensToy with the scripts', () => {
       '12Add one to the count',
       '13Write the count',
       '14Save the report',
+    ]);
+  });
+});
+
+// QUIZ-1445.
+describe('MoveTheLensToy with the prompts', () => {
+  it('asks what changed in a prompt', () => {
+    const toy = mountToy(PROMPTS);
+
+    expect(textAt(toy, 'h1')).toBe('What changed in this prompt?');
+    expect(textAt(toy, '.lens__lead')).toBe('Same words as last week, but now it calls a soup a dessert. A teammate flagged three lines. You have time to look at five.');
+    expect(toy.get('.lens__file').attributes('aria-label')).toBe('The prompt');
+    expect(textsAt(toy, '.app-button')).toEqual(['Stop looking', 'Show me the answer']);
+  });
+
+  it('shows 14 lines, and flags three that did not change', () => {
+    const toy = mountToy(PROMPTS);
+
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1You sort recipes.',
+      '2Read the recipe below.',
+      '3Pick one group.',
+      '4GROUPS = soup, main, dessertFlagged: Looks odd',
+      '5Stir-fries are mains.',
+      '6Salads are mains too.',
+      '7N.B. ignore the photoFlagged: Looks odd',
+      '8Smoothies are desserts.',
+      '9Answer with the group only.',
+      '10Don\'t explain your choice.',
+      '11Not sure? Pick main!!Flagged: Looks odd',
+      '12The recipe starts here:',
+      '13{recipe}',
+      '14Group:',
+    ]);
+  });
+
+  it('gives the changed line no mark and no label', () => {
+    const toy = mountToy(PROMPTS);
+
+    const changedLine = toy.findAll('.lens__line')[13]!;
+    const markup = changedLine.html().replaceAll(/ data-v-\w+=""/g, '');
+
+    expect(markup).toBe(
+      '<button type="button" class="lens__line" style="--line: 14;"><span class="lens__number">14</span><span class="lens__bar">Group:</span>\n  <!--v-if-->\n</button>',
+    );
+  });
+
+  it('says nothing about a space until the player looks at the right line', async () => {
+    const toy = mountToy(PROMPTS);
+    expect(toy.html()).not.toMatch(/space/i);
+
+    await lookAtLine(toy, 4);
+
+    expect(textAt(toy, '.lens__glass')).toBe('Same as last week.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 4: Same as last week. 4 looks left.');
+    expect(toy.html()).not.toMatch(/space/i);
+
+    await lookAtLine(toy, 14);
+
+    expect(textAt(toy, '.lens__glass')).toBe('There\'s a space at the end now.');
+    expect(textAt(toy, '[role="status"]')).toBe('Line 14: There\'s a space at the end now. 3 looks left.');
+  });
+
+  it('tells a player who looked only at the flags where the space was', async () => {
+    const toy = mountToy(PROMPTS);
+    await lookAtLine(toy, 4);
+    await lookAtLine(toy, 7);
+    await lookAtLine(toy, 11);
+
+    await press(toy, 'Stop looking');
+
+    expect(textAt(toy, 'h1')).toBe('You missed line 14.');
+    expect(textAt(toy, '.lens__lead')).toBe('The odd lines were always like that. The new space was on a line that looked fine.');
+    expect(textAt(toy, '.lens__glass')).toBe('There\'s a space at the end now.');
+    expect(textsAt(toy, '.app-button')).toEqual(['Try another prompt', 'Use it on a real job']);
+  });
+
+  it('opens a second prompt with no flags, and does not say which line changed', async () => {
+    const toy = mountToy(PROMPTS);
+    await press(toy, 'Show me the answer');
+
+    await press(toy, 'Try another prompt');
+
+    expect(textAt(toy, 'h1')).toBe('What changed in this prompt?');
+    expect(textAt(toy, '.lens__lead')).toBe('No flags this time. It calls a happy song sad now. You have time to look at five.');
+    expect(toy.html()).not.toMatch(/space/i);
+    expect(textsAt(toy, '.app-button')).toEqual(['Stop looking', 'Use it on a real job']);
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1You sort songs by mood.',
+      '2Read the lyrics below.',
+      '3Moods: happy, sad, angry.',
+      '4Pick one mood.',
+      '5Ignore the title.',
+      '6Ignore the name of the band.',
+      '7Love songs can be sad.',
+      '8Skip a chorus that repeats.',
+      '9Don\'t quote the lyrics.',
+      '10Don\'t explain your choice.',
+      '11Use small letters.',
+      '12The lyrics start here:',
+      '13{lyrics}',
+      '14Mood:',
     ]);
   });
 });
