@@ -196,3 +196,30 @@ describe('the rounds of the shield', () => {
     expect(top.y).toBeCloseTo(-298.32);
   });
 });
+
+// QUIZ-1462, QUIZ-1463, QUIZ-1470 and QUIZ-1475.
+describe.each([
+  { lessonId: 'memorized-or-generalized', inside: [0, 22, 71], outside: [100, 78, 29] },
+  { lessonId: 'code-for-an-old-api', inside: [80, 80, 30], outside: [20, 20, 70] },
+  { lessonId: 'checking-its-own-work', inside: [42, 42, 14], outside: [58, 58, 86] },
+  { lessonId: 'bigger-is-not-better-at-everything', inside: [30, 42, 71], outside: [70, 58, 29] },
+])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
+  const { rounds } = SHIELDS[lessonId]!;
+
+  it('draw one dot for each of the 100 tries', () => {
+    const counts = rounds.map(round => round.gotIn);
+    const dotsInside = rounds.map(round => round.inside.length);
+    const dotsOutside = rounds.map(round => round.outside.length);
+
+    expect(counts).toEqual(inside);
+    expect(dotsInside).toEqual(inside);
+    expect(dotsOutside).toEqual(outside);
+  });
+
+  it('keep the dots inside clear of the edge of the core', () => {
+    const edges = rounds.flatMap(round => round.inside).map(dot => distanceToEdge(dot));
+
+    // A dot inside has a radius of 11.
+    expect(Math.min(...edges)).toBeGreaterThan(11);
+  });
+});

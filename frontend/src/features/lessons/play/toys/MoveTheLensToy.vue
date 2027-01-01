@@ -33,6 +33,10 @@ const looksLeft = computed(() => {
 });
 const inTheGlass = computed(() =>
   openLine.value === 0 ? 'You have five looks. Press a line to use one.' : lookAt(file.value, openLine.value));
+const missedLine = computed(() => {
+  const bugLine = bugLineOf(file.value);
+  return isOver.value && !looked.value.includes(bugLine) ? file.value.lines[bugLine - 1]!.text : undefined;
+});
 const isBugOpen = computed(() => openLine.value === bugLineOf(file.value));
 const status = computed(() => {
   if (openLine.value === 0) {return '';}
@@ -106,6 +110,11 @@ const openSecondFile = async () => {
     <div class="lens__words">
       <p class="lens__belief">“{{ lesson.bet.belief }}”</p>
       <h1 ref="headlineElement" tabindex="-1" class="lens__headline" :class="{ 'stamp-in': isOver }">{{ headline }}</h1>
+      <!-- On a phone the line itself can be far above the screen. The status line says the same in words. -->
+      <div v-if="missedLine" class="lens__missed" aria-hidden="true">
+        <span class="lens__bar">{{ missedLine }}</span>
+        <p class="lens__found lens__found--bug">{{ inTheGlass }}</p>
+      </div>
       <p id="lens-lead" class="lens__lead">{{ lead }}</p>
       <p v-if="!isOver" class="lens__looks tabular-nums">{{ looksLeft }}</p>
       <p v-if="isPointMade" class="lens__study">{{ lesson.play.study }}</p>
@@ -249,6 +258,14 @@ const openSecondFile = async () => {
   text-wrap: balance;
 }
 
+.lens__missed {
+  margin-top: 16px;
+}
+
+.lens__missed .lens__found {
+  margin-top: 8px;
+}
+
 .lens__lead {
   margin-top: 16px;
   font-size: 1.25rem;
@@ -299,6 +316,11 @@ const openSecondFile = async () => {
 }
 
 @media (min-width: 1024px) {
+  /* Not `lg:hidden`: that counts in rem, and with a large font it starts later than this layout. */
+  .lens__missed {
+    display: none;
+  }
+
   .lens {
     --row: clamp(3rem, calc((100dvh - 13rem) / 14), 3.5rem);
 

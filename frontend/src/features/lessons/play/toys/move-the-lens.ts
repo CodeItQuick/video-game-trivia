@@ -250,6 +250,116 @@ export const SONG_PROMPT: LensFile = {
   ],
 };
 
+// QUIZ-1459. Two lists of words, and the "bug" is the one with a letter that comes back. In every other word the letter comes once.
+export const RARE_WORDS: LensFile = {
+  name: 'The list',
+  question: 'Which one did it miscount?',
+  lead: 'You typed each word with a space between its letters. A teammate flagged three rare words. You have time to check five.',
+  clean: 'It counted right.',
+  isFlagEmpty: true,
+  found: 'The letter comes back again and again, and it lost count.',
+  missed: 'It\'s an ordinary word. But the letter comes back five times, and it lost count.',
+  missedOnFlags: 'It counted the rare words right. It lost count where a letter comes back.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'garden, the d’s' },
+    { text: 'market, the k’s' },
+    { text: 'zephyr, the z’s', flag: 'Rare word' },
+    { text: 'planet, the p’s' },
+    { text: 'lemon, the l’s' },
+    { text: 'quixotic, the o’s', flag: 'Rare word' },
+    { text: 'basket, the b’s' },
+    { text: 'forest, the f’s' },
+    { text: 'candle, the c’s' },
+    { text: 'beekeeper, the e’s', bug: 'It says 4. There are 5.' },
+    { text: 'gherkin, the k’s', flag: 'Rare word' },
+    { text: 'north, the t’s' },
+    { text: 'doctor, the d’s' },
+    { text: 'winter, the w’s' },
+  ],
+};
+
+export const PLAIN_WORDS: LensFile = {
+  name: 'The list',
+  question: 'Which one did it miscount?',
+  lead: 'No flags this time. You have time to check five.',
+  clean: 'It counted right.',
+  found: 'The letter comes back again and again, and it lost count.',
+  missed: 'It\'s an ordinary word. But the letter comes back five times, and it lost count.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: 'kitchen, the k’s' },
+    { text: 'orange, the g’s' },
+    { text: 'purple, the l’s' },
+    { text: 'assessments, the s’s', bug: 'It says 4. There are 5.' },
+    { text: 'silver, the v’s' },
+    { text: 'button, the b’s' },
+    { text: 'castle, the c’s' },
+    { text: 'monday, the m’s' },
+    { text: 'island, the d’s' },
+    { text: 'rocket, the k’s' },
+    { text: 'pencil, the n’s' },
+    { text: 'yellow, the y’s' },
+    { text: 'tunnel, the t’s' },
+    { text: 'blanket, the b’s' },
+  ],
+};
+
+// QUIZ-1465. All papers and authors are made up. The "bug" is the paper that nobody wrote, by an author with another paper on the list.
+export const SLEEP_PAPERS: LensFile = {
+  name: 'The list',
+  question: 'Are all of these real?',
+  lead: 'Eleven of these papers have a DOI. A teammate flagged the three that don\'t. You have time to look up five.',
+  clean: 'The journal has it.',
+  isFlagEmpty: true,
+  found: 'It has a DOI and a real author, and you looked it up anyway.',
+  missed: 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.',
+  missedOnFlags: 'The ones with no DOI were real. The made-up one had a DOI and a real author.',
+  endButton: 'Hand it out',
+  lines: [
+    { text: 'Abara 2009, Light and sleep' },
+    { text: 'Lindqvist 2016, Coffee after lunch' },
+    { text: 'Moreau 2004, Our dreams', flag: 'No DOI' },
+    { text: 'Tanaka 2013, Naps at work' },
+    { text: 'Varga 2011, Sleep on night shifts' },
+    { text: 'Osei 2018, Phones in the bedroom' },
+    { text: 'Brandt 1998, Why we yawn', flag: 'No DOI' },
+    { text: 'Rossi 2015, Noise and sleep' },
+    { text: 'Varga 2014, Naps on night shifts', bug: 'The journal never printed this.' },
+    { text: 'Dubois 2010, Sleep and memory' },
+    { text: 'Yilmaz 2017, Teenagers and mornings' },
+    { text: 'Keller 2001, Snoring and work', flag: 'No DOI' },
+    { text: 'Santos 2012, Warm rooms and sleep' },
+    { text: 'Novak 2019, Sleep on long trips' },
+  ],
+};
+
+export const CITY_PAPERS: LensFile = {
+  name: 'The list',
+  question: 'Are all of these real?',
+  lead: 'All of them have a DOI this time. You have time to look up five.',
+  clean: 'The journal has it.',
+  found: 'It has a DOI and a real author, and you looked it up anyway.',
+  missed: 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.',
+  endButton: 'Hand it out',
+  lines: [
+    { text: 'Costa 2012, Bees in the city' },
+    { text: 'Okoro 2018, Roof gardens and rain' },
+    { text: 'Haas 2015, Bees on roof gardens', bug: 'The journal never printed this.' },
+    { text: 'Petrov 2007, Trees along busy roads' },
+    { text: 'Haas 2013, Wild flowers on roofs' },
+    { text: 'Silva 2019, Birds and street lights' },
+    { text: 'Novak 2010, Moss on north walls' },
+    { text: 'Adeyemi 2016, Ponds in small parks' },
+    { text: 'Larsen 2014, Foxes at night' },
+    { text: 'Kim 2017, Shade in school yards' },
+    { text: 'Weber 2009, Worms in city soil' },
+    { text: 'Rahman 2011, Street trees and heat' },
+    { text: 'Ivanova 2015, Hedgehogs in gardens' },
+    { text: 'Moreno 2018, Bats under bridges' },
+  ],
+};
+
 /**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
@@ -258,6 +368,8 @@ export const LENSES: Record<string, Lens> = {
   'how-much-format-moves-a-model': { first: RECIPE_PROMPT, second: SONG_PROMPT, secondButton: 'Try another prompt' },
   'packages-that-do-not-exist': { first: FLAGGED_PACKAGES, second: PLAIN_PACKAGES, secondButton: 'Try another list' },
   'starting-from-an-ai-review': { first: CHECKOUT, second: SIGN_UP, secondButton: 'Try it without the flags' },
+  'how-text-becomes-tokens': { first: RARE_WORDS, second: PLAIN_WORDS, secondButton: 'Try another list' },
+  'references-that-do-not-exist': { first: SLEEP_PAPERS, second: CITY_PAPERS, secondButton: 'Try another list' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

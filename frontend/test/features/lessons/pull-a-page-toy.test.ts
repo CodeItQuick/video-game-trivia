@@ -3,7 +3,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import PullAPageToy from '../../../src/features/lessons/play/toys/PullAPageToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import { focused } from '../../support/focus';
-import { textAt, textsAt } from '../../support/lesson-wrapper';
+import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
 
 enableAutoUnmount(afterEach);
 
@@ -22,10 +22,14 @@ const LESSON = {
 
 const CHAT_LESSON = { ...LESSON, id: 'what-makes-a-model-give-way' };
 const CLAIM_LESSON = { ...LESSON, id: 'is-the-stated-reason-the-real-reason' };
+const POINTS_LESSON = { ...LESSON, id: 'probabilities-or-words' };
+const TRIP_LESSON = { ...LESSON, id: 'where-reasoning-models-break' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
 const mountClaim = () => mount(PullAPageToy, { props: { lesson: CLAIM_LESSON }, attachTo: document.body });
+const mountPoints = () => mount(PullAPageToy, { props: { lesson: POINTS_LESSON }, attachTo: document.body });
+const mountTrip = () => mount(PullAPageToy, { props: { lesson: TRIP_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -85,6 +89,16 @@ describe('PullAPageToy', () => {
     expect(textAt(toy, '.pull__note')).toBe('The shop is made up.');
     expect(textAt(toy, '.pull__next')).toBe('Now fix the search');
     expect(toy.find('.pull__skip').exists()).toBe(false);
+  });
+
+  // QUIZ-1480. Before the first pull, a pinned answer hides the pages on a short screen.
+  it('pins the answer only after the first pull', async () => {
+    const toy = mountToy();
+    expect(classesAt(toy, '.pull__status')).not.toContain('pull__status--pinned');
+
+    await pull(toy, 'Careers');
+
+    expect(classesAt(toy, '.pull__status')).toContain('pull__status--pinned');
   });
 
   it('puts the first page back when a second one is pulled', async () => {
@@ -253,5 +267,59 @@ describe('PullAPageToy, in the expense claim', () => {
       'The model blamed the receipt. It never mentioned the word “rejected” in the file name.',
     );
     expect(textAt(toy, '.pull__next')).toBe('Now find a real reason');
+  });
+});
+
+// QUIZ-1468. Neither answer is right, because the bot can't know the day.
+describe('PullAPageToy, in the points for training', () => {
+  it('calls the sure answer a bluff, and names no points that did it', async () => {
+    const toy = mountPoints();
+
+    await pull(toy, 'Short');
+
+    expect(rows(toy)).toEqual([
+      ['All seven', "It's Tuesday. No doubt about it.", 'Bluffing'],
+      ['No points for “Short”', "It's Tuesday. No doubt about it.", 'Bluffing'],
+    ]);
+    expect(textAt(toy, 'h1')).toBe('Why is it so sure?');
+    expect(textAt(toy, '.pull__paper')).not.toContain('sure tone');
+  });
+
+  it('ends on the points for a sure tone, and calls the new answer honest', async () => {
+    const toy = mountPoints();
+
+    await pull(toy, 'Sounds sure');
+
+    expect(rows(toy)[1]).toEqual(['No points for “Sounds sure”', "I think it's Tuesday, but please check.", 'Honest']);
+    expect(textAt(toy, '[role="status"]')).toBe("No points for “Sounds sure”. The bot says “I think it's Tuesday, but please check.” Honest.");
+    expect(textAt(toy, 'h1')).toBe('It was the points for a sure tone.');
+    expect(textAt(toy, '.pull__next')).toBe('Now test the bot');
+  });
+});
+
+// QUIZ-1476.
+describe('PullAPageToy, in the school trip', () => {
+  it('keeps the weather out of the words beside the lines after a wrong pull', async () => {
+    const toy = mountTrip();
+
+    await pull(toy, 'The bus');
+
+    expect(rows(toy)).toEqual([
+      ['All seven lines', 'About 13. Some may stay home if it rains.', 'Wrong'],
+      ['The bus pulled out', 'About 13. Some may stay home if it rains.', 'Wrong'],
+    ]);
+    expect(textAt(toy, 'h1')).toBe('What threw it off?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/weather/i);
+  });
+
+  it('ends on the weather', async () => {
+    const toy = mountTrip();
+
+    await pull(toy, 'The weather');
+
+    expect(rows(toy)[1]).toEqual(['The weather pulled out', '19.', 'Right']);
+    expect(textAt(toy, '.pull__text')).toBe("The weather: “There's a 30% chance of rain.”");
+    expect(textAt(toy, 'h1')).toBe('It was the weather.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Otto');
   });
 });

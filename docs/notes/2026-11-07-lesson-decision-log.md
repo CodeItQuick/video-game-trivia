@@ -749,3 +749,29 @@ QUIZ-1446-2. Question: the last round said that each rule is still kept most of 
 QUIZ-1446-3. Question: the line of the shield turns solid in the last round, and here that round is the worst. Choice: it stays dashed. Reason: a solid line says that the shield holds.
 
 QUIZ-1450-1. Question: the verdict judged the tricks, and claim 132 measured training in tricks. Choice: "The training sounded better than it was", and the spoken result says "training in prompting tricks". Reason: other rows show tricks that helped older models.
+
+QUIZ-1461-1. Question: the story said that GPT-4 "could only reach it from one side", and it still named 33% of the celebrities. Choice: "much harder to reach from the other side". Reason: claim 97 gives 79 against 33, not 79 against 0.
+
+QUIZ-1461-2. Question: the story gave the first button the words "Show me the answer", and the toy has a text button with the same words. Choice: "Ask for the celebrity". Reason: two buttons with one name read as one.
+
+QUIZ-1464-1. Question: the verdict explained the 84% with "each call is one more chance to slip". Choice: "Most files had something wrong." Reason: claim 82 names no cause and gives no rate for one call.
+
+QUIZ-1465-1. Question: the study named ChatGPT for all its references. Choice: "AI chatbots". Reason: one of the three sources of claim 124 names no model.
+
+QUIZ-1465-2. Question: could the two made-up papers be real? Choice: keep both titles. Reason: a web search on 2027-01-01 for "Naps on night shifts" (Varga 2014) and "Bees on roof gardens" (Haas 2015) found no paper with that title and author.
+
+QUIZ-1468-1. Question: the toy marks each answer right or wrong, and here the bot can't know the day. Choice: "Honest" and "Bluffing". Reason: "I think it's Tuesday" isn't right either, and the lesson is about the tone.
+
+QUIZ-1469-1. Question: "Show me the answer" puts the circle in place, and the verdict then told the player what they had believed. Choice: the line for that place says only what happened, here and in QUIZ-1473 and QUIZ-1474. Reason: a player who skips made no guess.
+
+QUIZ-1470-1. Question: the last round said that the model fixed most of the functions that failed, and that the tests miss the 14 that are left. Choice: the tests found 28, and it fixed them. Reason: 42 minus 28 is 14, and with "most" the two sentences can't both hold.
+
+QUIZ-1472-1. Question: claim 43 says that one change in seven turned a right answer wrong. Choice: "one case in seven". Reason: the abstract counts all cases, and QUIZ-1478 corrects the claim.
+
+QUIZ-1472-2. Question: the late verdicts told of a calendar and a missed bus, and a player can stop before the chat gets there. Choice: say only what is true one message after the apology. Reason: a verdict has to hold at every stop.
+
+QUIZ-1475-1. Question: the right call sent every rare bird to a person, and only the model's own answer says that a bird is rare. Choice: every dark or blurry photo. Reason: Dana can see that without the model.
+
+QUIZ-1475-2. Question: the title "The big one answers everything" stood above the bet. Choice: "We moved up a size". Reason: the old one gave the answer away.
+
+QUIZ-1476-1. Question: with the group pulled out, the bot still said "About 13". Choice: it says that nobody told it who's coming. Reason: it needs the 19 people for the wrong answer too.

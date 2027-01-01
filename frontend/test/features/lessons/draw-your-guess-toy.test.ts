@@ -32,6 +32,10 @@ const TRICKS_LESSON = {
   play: { toy: 'draw-your-guess', study: 'In 2024, 30 beginners were split at random.', claimId: 'prompting-132', note: 'Both numbers come from one small study of beginners.' },
 } as unknown as PlayedLessonView;
 
+const CELEBRITY_LESSON = { ...LESSON, id: 'a-is-b-but-not-b-is-a' } as unknown as PlayedLessonView;
+const FILES_LESSON = { ...LESSON, id: 'apis-your-project-does-not-have' } as unknown as PlayedLessonView;
+const GAP_LESSON = { ...LESSON, id: 'how-sure-a-model-says-it-is' } as unknown as PlayedLessonView;
+
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -442,11 +446,113 @@ describe('the top of the chart', () => {
     ['June', JUNE_LESSON, '100'],
     ['the coding tasks', TRIES_LESSON, '100'],
     ['the tricks', TRICKS_LESSON, '40'],
+    ['the celebrities', CELEBRITY_LESSON, '100'],
+    ['the files', FILES_LESSON, '100'],
+    ['the gap', GAP_LESSON, '50'],
   ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
     const toy = mountToy(lesson);
 
     const chart = toy.get<HTMLElement>('.draw__chart');
 
     expect(chart.element.style.getPropertyValue('--above')).toBe(expected);
+  });
+});
+
+// QUIZ-1461, QUIZ-1464 and QUIZ-1467.
+describe.each([
+  {
+    name: 'the celebrities',
+    lesson: CELEBRITY_LESSON,
+    order: 'Turn it around.',
+    start: '79',
+    before: ['79%Asked for the parent', '79%Asked for the celebrity'],
+    picture: 'Asked for the parent: 79%. Your bar for the celebrity: 79%.',
+    button: 'Ask for the celebrity',
+    secrets: ['33'],
+    verdict: '33%.',
+    after: ['79%Asked for the parent', '33%Asked for the celebrity', 'You drew 79%'],
+    lines: ["You drew 79%. It's the same fact, and it was much harder to reach from the other side.", 'It had learned many of these facts from one side only.'],
+    result: 'GPT-4 named the parent 79% of the time. You drew 79% for the celebrity. It named the celebrity 33% of the time.',
+    wayOn: 'So how do you ask?',
+  },
+  {
+    name: 'the files',
+    lesson: FILES_LESSON,
+    order: 'Draw it.',
+    start: '4',
+    before: ['4%Files with a mistake'],
+    picture: 'Your bar for files with a mistake: 4%.',
+    button: 'Show me the files',
+    secrets: ['84'],
+    verdict: '84%.',
+    after: ['84%Files with a mistake', 'You drew 4%'],
+    lines: ['You drew 4%. It was most of the files, not a few.', 'One wrong call is enough to spoil a file.'],
+    result: 'You drew 4%. Of 100 files, 84 had at least one mistake with a library.',
+    wayOn: 'So how do you catch it?',
+  },
+  {
+    name: 'the gap',
+    lesson: GAP_LESSON,
+    order: 'Draw the gap.',
+    start: '40',
+    before: ['40 pointsSurer when right'],
+    picture: 'Your bar for how much surer they were when right: 40 points.',
+    button: 'Show me the gap',
+    secrets: ['5.4', '0.6'],
+    verdict: '0.6 to 5.4 points.',
+    after: ['0.6 pointsSmallest gap', '5.4 pointsLargest gap', 'You drew 40 points'],
+    lines: ['You drew 40 points. It sounded almost as sure when it was wrong.', 'The number hardly tells a right answer from a wrong one.'],
+    result: 'You drew 40 points. Depending on the model, the gap was 0.6 to 5.4 points.',
+    wayOn: 'So what do you check?',
+  },
+])('DrawYourGuessToy with $name', ({ lesson, order, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
+  it('starts where the belief puts the bar', () => {
+    const toy = mountToy(lesson);
+
+    const slider = toy.get<HTMLInputElement>('input[type="range"]');
+    expect(textAt(toy, 'h1')).toBe(order);
+    expect(slider.element.value).toBe(start);
+    expect(textsAt(toy, '.draw__column')).toEqual(before);
+    expect(drawingLabel(toy)).toBe(picture);
+    expect(textsAt(toy, 'button')).toContain(button);
+  });
+
+  it.each(secrets)('has %s nowhere before the button', secret => {
+    const toy = mountToy(lesson);
+
+    const spoken = drawingLabel(toy);
+
+    expect(toy.text()).not.toContain(secret);
+    expect(spoken).not.toContain(secret);
+  });
+
+  it('brings the answer, and says it to a screen reader too', async () => {
+    const toy = mountToy(lesson);
+
+    await press(toy, button);
+
+    expect(textAt(toy, 'h1')).toBe(verdict);
+    expect(textsAt(toy, '.draw__column')).toEqual(after);
+    expect(textsAt(toy, '.draw__line')).toEqual(lines);
+    expect(textAt(toy, '[role="status"]')).toBe(result);
+    expect(textsAt(toy, 'button')).toEqual([wayOn]);
+  });
+});
+
+describe('the number of a very low bar', () => {
+  it('is large on both bars of the gap', async () => {
+    const toy = mountToy(GAP_LESSON);
+
+    await press(toy, 'Show me the gap');
+
+    expect(textsAt(toy, '.draw__column--tiny')).toEqual(['0.6 pointsSmallest gap', '5.4 pointsLargest gap']);
+  });
+
+  it('is as large as the others on a bar of 33%', async () => {
+    const toy = mountToy(CELEBRITY_LESSON);
+
+    await press(toy, 'Ask for the celebrity');
+
+    expect(toy.findAll('.draw__column--tiny')).toHaveLength(0);
   });
 });

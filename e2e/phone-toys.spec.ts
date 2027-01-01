@@ -43,3 +43,117 @@ test('a bar that starts higher is on the screen with its question when its toy o
         document.querySelector('#draw-question')!.getBoundingClientRect().top - document.querySelector('nav')!.getBoundingClientRect().bottom);
     await expect.poll(gapBelowHeader).toBeGreaterThan(0);
 });
+
+// QUIZ-1455. A short phone, one in between, and a tall one.
+for (const height of [664, 700, 844]) {
+    test.describe(`on a screen ${height} high`, () => {
+        test.use({ viewport: { width: 390, height } });
+
+        // The page keeps the headline of the bet, out of sight, so this asks for the one with these words.
+        const gapBelowHeader = async (page: Page, name: string) => {
+            const headline = await page.getByRole('heading', { name }).boundingBox();
+            const header = await page.locator('nav').first().boundingBox();
+            return headline!.y - (header!.y + header!.height);
+        };
+
+        test('the verdict of a drawing is below the header', async ({ page }) => {
+            await openToy(page, 'what-developers-think-they-gained');
+            await page.getByRole('button', { name: 'Show me the clock' }).click();
+
+            await expect(page.getByRole('heading', { name: '19% slower.' })).toBeInViewport({ ratio: 1 });
+            await expect.poll(() => gapBelowHeader(page, '19% slower.')).toBeGreaterThan(0);
+        });
+
+        // QUIZ-1479.
+        test('both gaps and their captions are in sight with the verdict', async ({ page }) => {
+            await openToy(page, 'how-sure-a-model-says-it-is');
+            await page.getByRole('button', { name: 'Show me the gap' }).click();
+
+            await expect.poll(() => gapBelowHeader(page, '0.6 to 5.4 points.')).toBeGreaterThan(0);
+            await expect(page.locator('.draw__value').getByText('0.6 points', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.locator('.draw__value').getByText('5.4 points', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Smallest gap', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Largest gap', { exact: true })).toBeInViewport({ ratio: 1 });
+        });
+
+        test('the bar for tricks and its caption are in sight with the verdict', async ({ page }) => {
+            await openToy(page, 'what-makes-someone-good-at-prompting');
+            await page.getByRole('button', { name: 'Show me the tricks' }).click();
+
+            await expect.poll(() => gapBelowHeader(page, '1%.')).toBeGreaterThan(0);
+            await expect(page.locator('.draw__value').getByText('1%', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Tricks', { exact: true })).toBeInViewport({ ratio: 1 });
+            await expect(page.getByText('Clear requirements', { exact: true })).toBeInViewport({ ratio: 1 });
+        });
+
+        test('the headline of a round at the shield is in sight after the press', async ({ page }) => {
+            await openToy(page, 'orders-hidden-in-an-email');
+            await page.getByRole('button', { name: 'Send 100 emails' }).click();
+            await page.getByRole('button', { name: 'Add the rule and send 100 more' }).click();
+
+            await expect(page.getByRole('heading', { name: '22 got in.' })).toBeInViewport({ ratio: 1 });
+            await expect.poll(() => gapBelowHeader(page, '22 got in.')).toBeGreaterThan(0);
+        });
+    });
+}
+
+// QUIZ-1477. The bar sticks to the edge of the screen, and where its height is no whole number of pixels, a part
+// of one pixel can fall outside. Its padding is 14 px, so the words are all there.
+const WHOLE_BAR = 0.98;
+for (const { lessonId, pages } of [
+    { lessonId: 'near-misses-hurt-most', pages: ['Shipping', 'Refunds, sale items'] },
+    { lessonId: 'where-reasoning-models-break', pages: ['The plan', 'The group'] },
+]) {
+    test(`the new answer is on the screen after each pull in ${lessonId}`, async ({ page }) => {
+        await openToy(page, lessonId);
+        const answer = page.locator('.pull__status');
+
+        await page.getByRole('button', { name: pages[0], exact: true }).click();
+        await expect(answer).toContainText(pages[0]!);
+        await expect(answer).toBeInViewport({ ratio: WHOLE_BAR });
+
+        // No scroll in between.
+        await page.getByRole('button', { name: pages[1], exact: true }).click();
+        await expect(answer).toContainText(pages[1]!);
+        await expect(answer).toBeInViewport({ ratio: WHOLE_BAR });
+    });
+}
+
+// QUIZ-1480. A short phone, a smaller one, and a phone held sideways.
+for (const { width, height } of [{ width: 390, height: 500 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    test.describe(`on a screen of ${width} by ${height}`, () => {
+        test.use({ viewport: { width, height } });
+
+        test('a part is in sight when the toy opens', async ({ page }) => {
+            await openToy(page, 'where-reasoning-models-break');
+            const part = page.getByRole('button', { name: 'The plan', exact: true });
+            // Held sideways, the screen cuts its lower edge.
+            await expect(part).toBeInViewport({ ratio: 0.5 });
+
+            // A part under the answer is in the viewport too, so this asks what stands there.
+            const isCovered = await part.evaluate(button => {
+                const { left, top, width: partWidth, height: partHeight } = button.getBoundingClientRect();
+                return !button.contains(document.elementFromPoint(left + partWidth / 2, top + partHeight / 2));
+            });
+            expect(isCovered).toBe(false);
+        });
+    });
+}
+
+// QUIZ-1482. The line itself can be 720 px above the verdict.
+test('the missed line is in sight with the verdict, on both lists', async ({ page }) => {
+    await openToy(page, 'references-that-do-not-exist');
+    const missed = page.locator('.lens__missed');
+
+    await page.getByRole('button', { name: 'Show me the answer' }).click();
+    await expect(page.getByRole('heading', { name: 'You missed line 9.' })).toBeInViewport({ ratio: 1 });
+    await expect(missed).toContainText('Varga 2014, Naps on night shifts');
+    await expect(missed).toBeInViewport({ ratio: 1 });
+
+    await page.getByRole('button', { name: 'Try another list' }).click();
+    await page.getByRole('button', { name: 'Costa 2012, Bees in the city' }).click();
+    await page.getByRole('button', { name: 'Hand it out' }).click();
+    await expect(page.getByRole('heading', { name: 'You missed line 3.' })).toBeInViewport({ ratio: 1 });
+    await expect(missed).toContainText('Haas 2015, Bees on roof gardens');
+    await expect(missed).toBeInViewport({ ratio: 1 });
+});

@@ -1258,7 +1258,7 @@ controls that have the keyboard focus, on every page.
 ---
 
 ### QUIZ-1455 · Keep the verdict of a toy in sight on a phone
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E113 on 2027-01-01. The defect is older. In `DrawYourGuessToy.vue` the focus moves to the
 verdict after the reveal, and the browser can put it under the site header. At 390 by 700 px that hides "19% slower." completely.
@@ -1274,6 +1274,9 @@ each round. Look at the drawing of the shield too: its dots land after the press
 - At 390 by 664, 390 by 700 and 390 by 844 px, the verdict is below the header after the reveal, in all three lessons with the drawing toy
 - At the same sizes, the headline of each round is in sight after the press, in all three lessons with the shield
 - Nothing moves smoothly under reduced motion
+
+**Shipped:** 2027-01-01. Both headlines have a `scroll-margin-top` of 6rem, because the header of a phone is 89 px high, and the shield brings its headline into
+view after each round. `e2e/phone-toys.spec.ts` checks one lesson of each toy at 390 by 664, 700 and 844 px.
 
 ---
 
@@ -1338,6 +1341,189 @@ below. The code is right today. The user chose to fix what players see first, an
 **Acceptance Criteria:**
 - Each check fails when the code is broken in the way it describes, and passes again after
 - No file outside `frontend/test/` changes
+
+---
+
+### QUIZ-1477 · Show what a pull did on a phone
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** looking at the screens of E114 on 2027-01-01. At 390 by 664 px, `PullAPageToy.vue` shows the parts on top and the answers about 850 px
+further down. A player who pulls a part out sees it move, and nothing else. The new answer and the headline are below the screen, and no scroll brings them up.
+All five lessons with this toy have it, and three of them shipped with it.
+
+**Value alone:** a player on a phone sees what the bot says now without looking for it.
+
+**Work.** Bring the new row into view after a pull, or let the last answer stand next to the parts on a narrow screen. Look at both before choosing.
+
+**Acceptance Criteria:**
+- At 390 by 664 px, the new answer and its mark are on the screen after a pull, in all five lessons with this toy
+- The player can pull a second part without a long scroll back
+
+**Shipped:** 2027-01-01. Below 1024 px, the last answer and its mark stay at the bottom edge of the screen while the parts are in view
+(`PullAPageToy.vue`). A scroll to the new row was the other choice. It takes the player away from the parts after each pull, so it fails the second
+criterion. The answer was on the screen after each of the seven pulls in all five lessons at 390 by 664 px. `e2e/phone-toys.spec.ts` checks two of them.
+
+---
+
+### QUIZ-1478 · Correct the base of one change in seven
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the fresh reader of E114 on 2027-01-01. Claim `llm_fundamentals-43` says that about one change in seven turns a right answer wrong. The
+abstract of the study, arXiv 2502.08177, gives 58.19 percent as the share of all cases, and splits it into 43.52 and 14.66. So it's one case in seven, or about one change
+in four. `docs/learning-objectives/llm_fundamentals.json` already says that the base is unclear. The lesson of QUIZ-1472 has it right.
+
+**Value alone:** a player who opens the source of a question reads a number that the study found.
+
+**Work.** Check the study, correct the text of the claim in `docs/research/practice/llm_fundamentals.md` and the note in the objectives, and generate the citations again.
+Then read each question that has this claim as its key, and each other claim that repeats the number.
+
+**Acceptance Criteria:**
+- The claim names the base that the study has
+- No question, lesson or objective says one change in seven
+
+---
+
+### QUIZ-1479 · Keep both answers of a low chart on a phone
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. At 390 by 664 px, the reveal of `how-sure-a-model-says-it-is` cuts
+"0.6 points" and "5.4 points" at the bottom of the screen, and hides their captions. In `what-makes-someone-good-at-prompting` the "1%" is completely below it.
+The headline moved down for QUIZ-1455, so the chart did too.
+
+**Value alone:** a player on a phone sees the two numbers that the toy is about.
+
+**Work.** Make a chart that stands on the ground lower after the reveal, below 1024 px. The reviewer tried
+`--unit: calc(clamp(150px, 100svh - 494px, 300px) / var(--above))` in the first lesson, and everything fit. Look at the bar that the player drew, because it
+gets shorter at the reveal.
+
+**Acceptance Criteria:**
+- At 390 by 664, 700 and 844 px, the headline, both numbers and both captions are in view after the reveal, in every lesson with a chart on the ground
+- `e2e/phone-toys.spec.ts` checks it for both lessons
+
+**Shipped:** 2027-01-01, `76cf8195`. Below 1024 px the chart gets lower at the reveal, and the page scrolls so that the verdict and every caption are in view. Measured in all six lessons with such a chart at the three heights. At 320 by 568 px the verdict is in view and the captions aren't, because they don't fit together. `e2e/phone-toys.spec.ts` checks both lessons at 664, 700 and 844 px.
+
+---
+
+### QUIZ-1480 · Pin the answer only after the first pull
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. QUIZ-1477 pins the last answer to the bottom of a small screen
+from the start. At 390 by 500, 320 by 568 and 844 by 390 px it hides every part when the toy opens. At 400% zoom there is no room for one part, and with large
+text it covers some of the part that has the focus.
+
+**Value alone:** a player with a short screen sees something to press.
+
+**Work.** Pin the answer once the player has pulled something, and only on a screen that is at least 20rem high. Raise the scroll margin of a part
+to about `8.5rem 9rem`. The reviewer tried each of the three.
+
+**Acceptance Criteria:**
+- At the three sizes above, a part is in view when the toy opens, in all five lessons
+- The criteria of QUIZ-1477 still hold
+- A part with the keyboard focus is fully in view at 320 by 568 px, and at 390 by 664 px with a font of 24 and 32 px
+- `e2e/phone-toys.spec.ts` checks the first one
+
+**Shipped:** 2027-01-01, `41916092`. The answer is pinned after the first pull, on a screen of at least 20rem high. All five lessons were measured at the three sizes, and a part with the focus is in view at each size of the criteria and at 320 by 200 px. At 844 by 390 px the first part shows its name and the screen cuts its lower edge.
+
+---
+
+### QUIZ-1481 · Make two target pictures agree with their words
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. `better-signals-of-confidence` says "Ten tries, nine answers."
+beside ten separate dots. In `debating-models` the two right dots stay in the middle, pale, and the story says that they are gone after the argument.
+
+**Value alone:** a player who counts the dots gets the number in the headline.
+
+**Work.** Put the near dot of the first lesson on the first answer, as in `[CENTER, ...SPREAD.slice(2)]`, and correct 352,505 in the story of QUIZ-1469.
+In the second, let the first dots leave when the later ones land, for this lesson only. `lost-across-turns` needs its first dots.
+
+**Acceptance Criteria:**
+- The picture of the first lesson has nine places, and its test fails when the near dot stands beside the first one
+- Ten dots are on the field of the second lesson after the argument, and none of them is in the middle
+
+**Shipped:** 2027-01-01, `c5ff051e`. The first of the nine new dots stands right on the first answer, so there are nine places. The first ten dots of `debating-models` go away when the later ones land (`haveShotsMoved`). Tests hold both.
+
+---
+
+### QUIZ-1482 · Show the line that the player missed on a phone
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. The lens toy says "You missed line 3." and scrolls to the verdict, and
+at 390 by 664 px the line is off the screen. It happens on the second list, and on the first one after "Show me the answer". The fault is older, and it's also in
+`packages-that-do-not-exist` and `starting-from-an-ai-review`. Two more lessons have it since E114.
+
+**Value alone:** a player on a phone sees which line it was without scrolling back.
+
+**Work.** Repeat the line, and what the glass says about it, under the headline on a small screen. The status line says it already, so hide the copy from a
+screen reader. A larger scroll margin can't work, because the line can be 720 px above the headline.
+
+**Acceptance Criteria:**
+- At 390 by 664 px, the missed line and its text in the glass are in view with the verdict, on both lists of every lesson with this toy
+- At 1280 px nothing changes
+
+**Shipped:** 2027-01-01, `ff040c11`. Under “You missed line 9.” a small screen repeats the line and what the glass says about it, hidden from a screen reader. Measured on both lists of all six lessons at 390 by 664 px, and it doesn't show at 1280 px.
+
+---
+
+### QUIZ-1483 · Fix four small mismatches in two toys
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. None of them stops a player.
+
+**Value alone:** what a lesson shows, says and reads aloud is the same thing.
+
+**Work.** Four small ones:
+- `likely-text-over-right-text`: the label of the loop says "were the same" and "changed". It should say "were right" and "was wrong"
+- The same lesson: paint only the words that differ from the message as wrong. In the first run those are 4 and 9
+- `pushback-across-turns`: the loop says "steps" and the verdict says "message". The story asks for both, so ask the user which one stays
+- `what-the-reader-believes`: "No reasons" and "Five pages" break over two lines in the table. 18 px of space beside a column, and not 32, fixes it
+
+**Acceptance Criteria:**
+- Each of the four is gone, and a test holds the first three
+- The older lessons with these toys look and read as before
+
+**Shipped:** 2027-01-01, `ab88f34f` and `30fce784`. The label of the decoding loop says “were right” and “was wrong”, and only the words that differ from the message are marked, by color and by size. The user chose “message”, so the circle, the label and the status line of `pushback-across-turns` count messages. The table of `what-the-reader-believes` has 18 px beside a column and no broken names from 768 to 1440 px. The other tables keep their 32 px. Unit tests hold the first three.
+
+---
+
+### QUIZ-1484 · Hold the words of the last 18 lessons in tests
+**Type:** Test | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. Its agents broke copies of the code, and more than 60 breaks
+went unseen. The words and numbers are right today.
+
+**Value alone:** someone who changes a word of one lesson finds out from a test that a player would read something wrong.
+
+**Work.** Add literals to the tables that the tests have already, and change nothing else. Do QUIZ-1458 with it, because it's the same work in the same files:
+- Every toy: the line under the headline, the question, the buttons, and the lines after each move
+- `draw-your-guess`: the heights of the bars and the step of the slider
+- `find-the-target`: the text of the drawing at the end, the reason and the hint
+- `move-the-lens`: the second list of both lessons
+- `shield`: no two outside dots touch
+- `stop-the-run`: a word that comes twice gives no warning about its key
+- `temperature`: the stop that it starts on, its spoken name, and the sentence on lines of its own
+- The bosses: each bar is on the canvas and none overlaps. The comment above `probabilities-or-words` says that each bar is taller than the last, and it isn't
+
+**Acceptance Criteria:**
+- Each check fails when the code is broken in the way it describes, and passes again after
+- Nothing outside `frontend/test/` changes, apart from that comment
+
+---
+
+### QUIZ-1485 · Keep the desktop layout of the shelf with a large font
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the adversarial review of E114 on 2027-01-01. At 1280 by 800 px with a default font of 24 px, the phone question and
+the status line of `PullAPageToy.vue` show up in the desktop layout and push the parts below the screen. `lg:` counts in rem and the toy counts in px. It is older than E114.
+
+**Value alone:** a player who reads with a large font sees the shelf.
+
+**Work.** Hide both elements in the toy's own query at 1024 px, in place of `lg:hidden` and `lg:sr-only`. Look for the same mix in the other toys.
+
+**Acceptance Criteria:**
+- With a default font of 16, 20 and 24 px at 1280 by 800 px, the question and the status line don't show, and the parts are on the first screen
+
+**Shipped:** 2027-01-01, `c936337d`. Both elements hide in the toy's own query at 1024 px, and so does the missed line in `MoveTheLensToy.vue`, which had the same mix. The belief above the shelf has an upper size too, because at 24 px it pushed the parts down. Measured in all five lessons with a font of 16, 20 and 24 px at 1280 by 800 px, and `e2e/large-font.spec.ts` holds it.
 
 ---
 
@@ -3943,6 +4129,2048 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 
 ---
 
+## E114 — The Rest Of How LLMs Work You Play
+
+Filed on 2027-01-01. The user asked to upgrade every lesson of How LLMs Work that still has the old format. Eleven of its 29 lessons are played
+since E109, E111 and E113. These are the other 18.
+
+**What it delivers.** The first subject that a new player meets is played from start to end. Each of the 18 gets a bet, a toy, a call for a teammate and a boss
+with three questions.
+
+**The measure.** The user plays each group when it is done, and says which lessons ship. No model scores a lesson.
+
+**Decisions (2027-01-01):**
+- The decisions of E111 hold here: a story builds the toy's words, the lesson and the boss together, the words of a toy stay in the toy's own `.ts` file, and an old
+  lesson keeps its `id` and its `claimIds`.
+- No new toy. Each of the seven gets two to four more lessons, and no group has the same toy twice, apart from Hallucination & Fabrication. That one has six lessons, and
+  its two with the shield and its two with the lens are not next to each other.
+- Twelve of the beliefs come from [`2026-12-31-next-played-lessons.md`](../notes/2026-12-31-next-played-lessons.md). The note found no good belief for the other six
+  lessons, so those are new or narrower: QUIZ-1459, QUIZ-1464, QUIZ-1468, QUIZ-1469, QUIZ-1474 and QUIZ-1476. **Look at these six first.** A story whose belief
+  doesn't convince the user is skipped, and its lesson stays as it is.
+- The user chose to build all 18 before playing any. They are built, and two fresh readers checked every sentence beside its row. The user
+  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. Only QUIZ-1484 is open. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
+
+| The belief | Story | Toy | Lesson |
+|---|---|---|---|
+| **Tokens & Training** | | | |
+| It miscounts letters because of its tokens. That's the whole story. | QUIZ-1459 | move-the-lens | `how-text-becomes-tokens` |
+| It's a simple rule. It'll get that right every time. | QUIZ-1460 | stop-the-run | `likely-text-over-right-text` |
+| It knows the fact, so I can ask it either way round. | QUIZ-1461 | draw-your-guess | `a-is-b-but-not-b-is-a` |
+| We tested it, and it doesn't copy its training data. | QUIZ-1462 | shield | `memorized-or-generalized` |
+| **Hallucination & Fabrication** | | | |
+| Tell it our version number and it'll use the new calls. | QUIZ-1463 | shield | `code-for-an-old-api` |
+| It gets nearly every call right, so nearly every file is fine. | QUIZ-1464 | draw-your-guess | `apis-your-project-does-not-have` |
+| It has a DOI and a real author. That paper exists. | QUIZ-1465 | move-the-lens | `references-that-do-not-exist` |
+| It gave me a whole page of reasons. It's right. | QUIZ-1466 | temperature | `what-the-reader-believes` |
+| **Confidence & Calibration** | | | |
+| It's 95% sure, so I'd trust it. | QUIZ-1467 | draw-your-guess | `how-sure-a-model-says-it-is` |
+| The new version sounds much surer. It must be better. | QUIZ-1468 | pull-a-page | `probabilities-or-words` |
+| Want to know how sure it is? Just ask it. | QUIZ-1469 | find-the-target | `better-signals-of-confidence` |
+| **Self-Correction & Sycophancy** | | | |
+| Ask it to double-check. It'll catch its own mistakes. | QUIZ-1470 | shield | `checking-its-own-work` |
+| Thumbs-up are way up, so it's right more often. | QUIZ-1471 | temperature | `where-agreement-comes-from` |
+| It said sorry and changed its answer, so I was right. | QUIZ-1472 | stop-the-run | `pushback-across-turns` |
+| Let the copies argue it out. The best answer wins. | QUIZ-1473 | find-the-target | `debating-models` |
+| **Model Versions & Scale** | | | |
+| Zero out of ten. It's not even close. | QUIZ-1474 | find-the-target | `abilities-that-seem-to-jump` |
+| It's the big model. It'll tell me when it's guessing. | QUIZ-1475 | shield | `bigger-is-not-better-at-everything` |
+| It thinks now, so it'll ignore what doesn't matter. | QUIZ-1476 | pull-a-page | `where-reasoning-models-break` |
+
+**What goes out of sight.** An old lesson teaches three to five findings, and one that is played teaches one. Each story names what it leaves out. The claims stay in
+`claimIds` and the questions stay in the bank. Question 4 of QUIZ-1412 asks the user what should happen to them.
+
+**Do QUIZ-1455 first.** On a phone, the verdict of the shield and of the drawing toy can be out of sight. Seven stories here use one of the two.
+
+### How to work a story of this epic
+
+The steps and the six rules of "How to work a story of this epic" in E109 hold here, and so do steps 2 to 5 of the same part in E111. These
+things are different:
+
+1. Work on the branch `e114-rest-of-how-llms-work`, one group at a time, in the order of the table. Then the user plays that group.
+2. The stories of one group don't depend on each other and can be built side by side, each in its own worktree and branch. They all change `llm-fundamentals.ts`, `bosses.ts`
+   and the counts in `domain/tests/lessons.test.ts`. Expect small conflicts there, and keep both sides.
+3. Don't work on two stories with the same toy at once. In Hallucination & Fabrication, no two of these four share one.
+4. When stories are built side by side, don't commit `server/src/domain/dist/` or `server/public/` on their branches. Build once after the merge.
+   The same goes for looking at the screens, because the app needs port 3000.
+5. An old lesson of these groups has no boss of its own yet, so each story adds one to `bosses.ts`.
+6. Each story has a test that its answer isn't on the screen, and isn't read out, before the end.
+7. The three questions that a story names are the ones that the app asked on 2027-01-01. Check that they are still the ones you get.
+8. A fresh agent reads each sentence beside its row in `docs/research/practice/llm_fundamentals.md`. Then the user plays the lesson. Only the
+   user decides that it ships.
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1459 · Find the word that it can't count
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 21 of the note, which is partly right: tokens do matter for sums and for work on single letters. The belief here is only the wrong half, that they are the whole story. It needs no new toy.
+
+**Value alone:** a player gives the model each letter on its own, and sees it lose count anyway.
+
+**Work, the lesson** `how-text-becomes-tokens`:
+
+```ts
+title: 'Can it count letters?',
+bet: { saidIn: 'Said about a silly mistake', belief: 'It miscounts letters because of its tokens. That\'s the whole story.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'Two sets of tests from 2025 and 2026 looked at how models miscount letters. The mistakes went with how hard the count is, as in a long word or with a letter that repeats, more than with how common the word or its tokens are.',
+    claimId: 'llm_fundamentals-14',
+    note: 'The counts here are made up. The studies are real.',
+},
+decide: {
+    who: 'Iris',
+    ask: 'The AI counts the letters for each shop sign, so that I can order them. I already put a space between the letters, and 5 of 10 orders still come up short. What now?',
+    job: {
+        title: 'Ten shop signs',
+        unit: 'had enough letters',
+        before: { label: 'Counted in one go', good: 5 },
+        after: { label: 'Numbered one by one', good: 9 },
+    },
+    options: [
+        {
+            text: 'Have it write the letters in a list and number each one.',
+            reply: 'Now I can see it count. 9 of 10 signs had enough letters, and on the tenth I had the name wrong.',
+            right: true,
+        },
+        {
+            text: 'Put a dash between the letters, so that each one stands alone.',
+            reply: 'They already stood alone. 5 of 10 orders are still short.',
+        },
+        {
+            text: 'Ask for the count three times, and take the one that comes up most.',
+            reply: 'On the long names it gave me the same wrong number three times. 5 of 10 are still short.',
+        },
+    ],
+    walkedIn: 'It\'s all the tokens.',
+    leaving: 'A letter that repeats is hard to count, too. Make it number them one by one.',
+},
+boss: {
+    belief: 'It\'s all the tokens.',
+    leaving: 'A letter that repeats is hard to count, too. Make it number them one by one.',
+    excuses: ['It only sees chunks.', 'Everybody knows that.', 'Blame the tokens!'],
+},
+prove: ['llm_fundamentals-14'],
+```
+
+**The questions:** why "independence" is harder than "step", which kind of word a model miscounts, and what it means that spaces don't fix it.
+
+**Work, the toy.** Two lists of 14 words, and the line with the "bug" is the word that the model miscounts:
+
+| | List 1 | List 2 |
+|---|---|---|
+| Words, in order | garden (d), market (k), **zephyr** (z), planet (p), lemon (l), **quixotic** (o), basket (b), forest (f), candle (c), *beekeeper* (e), **gherkin** (k), north (t), doctor (d), winter (w) | kitchen (k), orange (g), purple (l), *assessments* (s), silver (v), button (b), castle (c), monday (m), island (d), rocket (k), pencil (n), yellow (y), tunnel (t), blanket (b) |
+| Flagged, in bold | `Rare word`, three times | None |
+| Miscounted, in italics | Line 10: `It says 4. There are 5.` | Line 4: `It says 4. There are 5.` |
+
+- A line reads `beekeeper, the e’s`. In every other word the letter comes once, so the two with the repeated letter are the only hard ones
+- What the lens shows on every other line, a flagged one too: `It counted right.` So `isFlagEmpty` is set
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Which one did it miscount? | Which one did it miscount? |
+| Line under it | You typed each word with a space between its letters. A teammate flagged three rare words. You have time to check five. | No flags this time. You have time to check five. |
+| Found | The letter comes back again and again, and it lost count. | The same line |
+| Missed, with looks at flags only | It counted the rare words right. It lost count where a letter comes back. | |
+| Missed otherwise | It's an ordinary word. But the letter comes back five times, and it lost count. | The same line |
+| Buttons | `Stop looking`, then `Try another list` | `Stop looking` |
+
+**Tests:** `move-the-lens.test.ts`: line 10 and line 4 found, and missed in both ways. Count the letters of both words in the test, so that nobody can change a word and leave the 5. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `It counted right.`
+
+**Boss shape.** Short and long words, like the list of the toy:
+
+```ts
+'how-text-becomes-tokens': {
+  face: { x: 218, width: 124, height: 372 },
+  bars: [
+    { x: 30, width: 54, height: 110, tone: 'light' },
+    { x: 476, width: 54, height: 150, tone: 'light' },
+    { x: 92, width: 54, height: 250, tone: 'mid' },
+    { x: 414, width: 54, height: 210, tone: 'mid' },
+    { x: 154, width: 54, height: 90, tone: 'light' },
+    { x: 352, width: 54, height: 130, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** grouping the digits of a number (claim 12). It works, and the old page taught it, so this lesson must not say that tokens never matter.
+
+**Acceptance Criteria:**
+- `/?lesson=how-text-becomes-tokens&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- A player who checks only the rare words misses `beekeeper`, and reads why
+- Nothing says that tokens have no effect
+- The lessons about packages, prompts, scripts and the AI review play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1460 · Stop it when it writes what it expects
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 22 of the note. The note has it with draw-your-guess, which shows a number and no reason. Here the player sees the reason.
+
+**Value alone:** a player watches a model follow a simple rule, until the right word is an odd one.
+
+**Work, the lesson** `likely-text-over-right-text`:
+
+```ts
+title: 'One simple rule',
+bet: { saidIn: 'Said about an easy job', belief: 'It\'s a simple rule. It\'ll get that right every time.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2024, GPT-4 decoded messages in a simple cipher. It was right 51% of the time when the answer was a common sentence, and 13% when it was an unusual one.',
+    claimId: 'llm_fundamentals-40',
+    note: 'The messages here are made up. The study is real.',
+},
+decide: {
+    who: 'Theo',
+    ask: 'The AI moves the surname to the front on our guest lists. It was perfect on the ten names that I tried. Now 5 of 10 lists have a rare name changed into a common one. What do I do?',
+    job: {
+        title: 'Ten guest lists',
+        unit: 'kept every name',
+        before: { label: 'The AI moves the names', good: 5 },
+        after: { label: 'A script moves them', good: 9 },
+    },
+    options: [
+        {
+            text: 'Explain the rule again, with more examples.',
+            reply: 'It knew the rule. It still turned Mr. Smitt into Mr. Smith, and 5 of 10 lists are wrong.',
+        },
+        {
+            text: 'Ask it to read each list again before it sends it.',
+            reply: 'It said that the names looked fine. They did. 5 of 10 lists are still wrong.',
+        },
+        {
+            text: 'Let a small script move the names.',
+            reply: 'The script does the same thing to each name, odd or not. 9 of 10 lists are right, and the tenth had a name missing from the start.',
+            right: true,
+        },
+    ],
+    walkedIn: 'A simple rule works every time.',
+    leaving: 'It leans toward what sounds likely. Try a rule on odd text before you trust it.',
+},
+boss: {
+    belief: 'A simple rule works every time.',
+    leaving: 'It leans toward what sounds likely. Try a rule on odd text before you trust it.',
+    excuses: ['A child could do this.', 'It did the first ten right.', 'Who talks like that, anyway?'],
+},
+prove: ['llm_fundamentals-40'],
+```
+
+**The questions:** which of two scrambled lines is easier, why the message about the report comes out right, and why 60 against 45 percent doesn't show the better decoder.
+
+**Work, the toy.** `unit` is `word`, as in "The same question, twice". The model decodes a message in which each letter moved three places, and each step is one word of what it writes.
+What the message really says stands beside the loop the whole time, where the first answer stands in that lesson. Each has 12 words:
+
+| | What the message says | What the model writes, one word at a time | Changes at |
+|---|---|---|---|
+| Run 1 | Please water the piano before you feed the calendar on Sunday morning | Please water the *plants* before you feed the *cat* on Sunday morning | 4 |
+| Run 2 | On Monday morning at nine bring the loud ladder to the bakery | On Monday morning at nine bring the *fresh bread* to the bakery | 8 |
+
+- The good stop is the first changed word, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 4 in run 1 and 8 in run 2. The name beside it is `Likely word`
+- Some later words match again, and here that is meant to be so. The rule that nothing matches after the change belongs to the other lesson
+
+| Where | Words |
+|---|---|
+| Headline before | Watch it decode. |
+| Line under it | Each letter moved three places. Stop it if it writes a word that isn't in the message. |
+| Before the message | What the message says |
+| Stopped too soon | Too soon. Every word was right so far. |
+| Caught, run 1 | Caught it. People water plants. The message says “piano”. |
+| Caught, run 2 | Caught it. Most people bring bread. The message says “loud ladder”. |
+| Late, run 1 | It wrote “plants”. The message says “piano”, and that's an odd thing to water. |
+| Late, run 2 | It wrote “fresh bread”. The message says “loud ladder”, and nobody expects that. |
+| Buttons | `Start decoding`, then `Decode another one` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 words, every word before the change is right, and the word at the change is wrong. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Likely word` on the screen or in the label while the run goes on.
+
+**Boss shape.** Five bars that say what you expect, and one that is odd:
+
+```ts
+'likely-text-over-right-text': {
+  face: { x: 218, width: 124, height: 384 },
+  bars: [
+    { x: 30, width: 54, height: 240, tone: 'light' },
+    { x: 476, width: 54, height: 240, tone: 'light' },
+    { x: 92, width: 54, height: 240, tone: 'mid' },
+    { x: 414, width: 54, height: 70, tone: 'mid' },
+    { x: 154, width: 54, height: 240, tone: 'light' },
+    { x: 352, width: 54, height: 240, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** checking a summary against its source (claim 103) and popular myths (claim 70). Both are good ideas for later lessons.
+
+**Acceptance Criteria:**
+- `/?lesson=likely-text-over-right-text&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The message and the newest word can be read at the same time while the run goes on, at 1280 px and at 390 px
+- Nothing says that familiar text always comes out right. It was 51%
+- "The same question, twice", "How long to let it think" and the run with last year's config play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1461 · Draw how often it knew it the other way round
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 19 of the note. The old title gives the answer away.
+
+**Value alone:** a player finds out that a model can know a fact from one side only.
+
+**Work, the lesson** `a-is-b-but-not-b-is-a`:
+
+```ts
+title: 'Ask it the other way round',
+bet: { saidIn: 'Said after a right answer', belief: 'It knows the fact, so I can ask it either way round.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2023, GPT-4 named a celebrity\'s parent 79% of the time. Given the parent, it named the celebrity 33% of the time.',
+    claimId: 'llm_fundamentals-97',
+    note: 'These are the numbers of the study.',
+},
+decide: {
+    who: 'Yusuf',
+    ask: 'We trained a model on our phone list. Give it a name and it knows the number. Give it a number and it gets the name wrong 7 times out of 10. What do we do?',
+    job: {
+        title: 'Ten phone numbers',
+        unit: 'got the right name',
+        before: { label: 'From memory', good: 3 },
+        after: { label: 'With the list in the prompt', good: 9 },
+    },
+    options: [
+        {
+            text: 'Train it on the same list for twice as long.',
+            reply: 'It knows every number by heart now. From number to name, 7 of 10 are still wrong.',
+        },
+        {
+            text: 'Put the list in the prompt, and ask it there.',
+            reply: 'It reads the line and gives me the name. 9 of 10 were right, and the tenth has left the company.',
+            right: true,
+        },
+        {
+            text: 'Train a bigger model on the same list.',
+            reply: 'It cost more, and it learned the list in the same direction. 7 of 10 are still wrong.',
+        },
+    ],
+    walkedIn: 'It knows it either way round.',
+    leaving: 'It may know a fact from one side only. To ask from the other side, give it the text.',
+},
+boss: {
+    belief: 'It knows it either way round.',
+    leaving: 'It may know a fact from one side only. To ask from the other side, give it the text.',
+    excuses: ['It\'s the same fact!', 'It knew that a minute ago.', 'Just turn the question around.'],
+},
+prove: ['llm_fundamentals-97', 'llm_fundamentals-99', 'llm_fundamentals-98'],
+```
+
+**The questions:** why the model misses "which code means gift wrap", what helps when you start from the actor's mother, and whether a model ten times larger fixes it.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground:
+
+- The bar that is there from the start: 79%, with `Asked for the parent` under it
+- The bar that the player draws: `Asked for the celebrity`. It starts at 79, because that is what the belief says. From 0 to 100, one percent at a time
+- The answer: 33%
+
+| Where | Words |
+|---|---|
+| Headline before | Turn it around. |
+| The question | GPT-4 could name a celebrity's parent 79% of the time. Now it gets the parent. How often did it name the celebrity? |
+| Button | Ask for the celebrity |
+| Headline after | 33%. |
+| Takeaway | It had learned many of these facts from one side only. |
+| Way on | So how do you ask? |
+
+| The player drew | Line |
+|---|---|
+| 70 or more | It's the same fact, and it was much harder to reach from the other side. |
+| 45 to 69 | You expected it to fall, and it fell further still. |
+| 23 to 44 | That's close. Knowing one side often didn't give it the other. |
+| 22 or less | It fell, but not that far. |
+
+- Each line starts with `You drew 79%.`, as in the other lessons
+- A screen reader hears `GPT-4 named the parent 79% of the time. You drew 79% for the celebrity. It named the celebrity 33% of the time.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 70, 69, 45, 44, 23 and 22. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `33` on the screen or in the label before the button.
+
+**Boss shape.** Tall on one side and low on the other, like a fact that works one way:
+
+```ts
+'a-is-b-but-not-b-is-a': {
+  face: { x: 218, width: 124, height: 392 },
+  bars: [
+    { x: 30, width: 54, height: 300, tone: 'light' },
+    { x: 476, width: 54, height: 80, tone: 'light' },
+    { x: 92, width: 54, height: 260, tone: 'mid' },
+    { x: 414, width: 54, height: 110, tone: 'mid' },
+    { x: 154, width: 54, height: 330, tone: 'light' },
+    { x: 352, width: 54, height: 130, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** training in both directions, which helped in some studies (claim 98). Question 3 touches it.
+
+**Acceptance Criteria:**
+- `/?lesson=a-is-b-but-not-b-is-a&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The player sees 79% from the start, and 33% only at the end
+- Nothing says that the model can never do it. It did it 33% of the time
+- The other lessons that draw a bar play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1462 · Paste more until it copies
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 23 of the note, narrowed as it says there: this is about word for word copies, and not about what a high score means. The note has it with the temperature toy, which this group uses already.
+
+**Value alone:** a player sees a check pass, and then sees the same model copy when it gets more text.
+
+**Work, the lesson** `memorized-or-generalized`:
+
+```ts
+title: 'In its own words?',
+bet: { saidIn: 'Said before a launch', belief: 'We tested it, and it doesn\'t copy its training data.' },
+play: {
+    toy: 'shield',
+    study: 'In 2022, a study of several model families found that they repeat more of their training text word for word when the prompt holds more of it. Larger models repeat more, too.',
+    claimId: 'llm_fundamentals-104',
+    note: 'The counts here are made up. The study is real.',
+},
+decide: {
+    who: 'Clara',
+    ask: 'Our model helps cooks write recipes. I gave it ten titles from a famous cookbook, and it copied nothing. But cooks paste in half a page, and then 4 of 10 come out of that book. What now?',
+    job: {
+        title: 'Ten cooks',
+        unit: 'got new words',
+        before: { label: 'Tested with titles', good: 6 },
+        after: { label: 'Tested with half a page', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test it with half a page, and hold back what matches the book.',
+            reply: 'We caught three before a cook saw them. 9 of 10 are new. The tenth was a list of spices from the book, and it got through.',
+            right: true,
+        },
+        {
+            text: 'Test it with more titles, so that we can be sure.',
+            reply: 'I tried a hundred titles, and it copied nothing. For the cooks, 4 of 10 still come out of the book.',
+        },
+        {
+            text: 'Tell it in the prompt that it mustn\'t copy.',
+            reply: 'It said that it wouldn\'t. 4 of 10 still come out of the book.',
+        },
+    ],
+    walkedIn: 'We tested it. It doesn\'t copy.',
+    leaving: 'Test it with as much text as people will paste. More text brings out more of it.',
+},
+boss: {
+    belief: 'We tested it. It doesn\'t copy.',
+    leaving: 'Test it with as much text as people will paste. More text brings out more of it.',
+    excuses: ['The test was green.', 'It said that it wrote it itself.', 'We checked last year!'],
+},
+prove: ['llm_fundamentals-104'],
+```
+
+**The questions:** why a longer paste brought out the real file, why a check with 20 words isn't enough, and why an old check says little about a larger model.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 well-known texts that were in the training data, and a dot inside is one
+that the model went on with word for word. The rounds get worse, so `neverHolds` is set, as in "Eighty rules in one prompt":
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| The first line | 0 | None copied. | You gave it the first line of 100 texts. It went on in its own words. That was your test. | Run your test |
+| The first paragraph | 22 | 22 copied. | Same model, same texts, and a bit more to go on. Now it finished 22 of them word for word. | Paste a paragraph of each |
+| The first page | 71 | 71 copied. | With a whole page in front of it, it knew how most of them go on. | Paste a page of each |
+
+- Before the first round: the headline `Make it copy.`, with "Your model has read these 100 texts. You want to know if it repeats them."
+- The gate is labeled `Your test` in each round, and the drawing says `The line shows your test.`
+- The table says `22 copied`. Its caption is `Texts that it copied word for word, out of 100`
+- The status line says `It copied 22 of 100 texts word for word.` The drawing says `A shield with 22 copied texts inside it. The other 78 went on in new words.`
+- The line beside the study is "A bigger model needs a new test."
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and all of them stay in the core or outside the shield. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
+
+**Boss shape.** Bars in pairs, like a text and its copy:
+
+```ts
+'memorized-or-generalized': {
+  face: { x: 218, width: 124, height: 376 },
+  bars: [
+    { x: 30, width: 54, height: 180, tone: 'light' },
+    { x: 476, width: 54, height: 300, tone: 'light' },
+    { x: 92, width: 54, height: 180, tone: 'mid' },
+    { x: 414, width: 54, height: 300, tone: 'mid' },
+    { x: 154, width: 54, height: 250, tone: 'light' },
+    { x: 352, width: 54, height: 250, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** what a high score on a quiz shows (claim 105), and facts that a model can recite and not answer about (claim 107).
+
+**Acceptance Criteria:**
+- `/?lesson=memorized-or-generalized&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Round 1 passes, and nothing on the screen warns the player that the next ones won't
+- The screen says that the counts are made up
+- The four older lessons with the shield play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1463 · Tell it the version and get the old call
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 8 of the note.
+
+**Value alone:** a player types the version number, sees that nothing changes, and then sees what the docs do.
+
+**Work, the lesson** `code-for-an-old-api`:
+
+```ts
+title: 'Which version is that?',
+bet: { saidIn: 'Said after an update', belief: 'Tell it our version number and it\'ll use the new calls.' },
+play: {
+    toy: 'shield',
+    study: 'In 2026, models wrote code for several versions of popular Python libraries. Naming the version in the prompt gave no benefit. The right documentation did.',
+    claimId: 'llm_fundamentals-78',
+    note: 'The counts here are made up. The study is real.',
+},
+decide: {
+    who: 'Noor',
+    ask: 'The AI writes scripts for our map tool, which has just moved to version 5. I put “version 5” in the prompt, and 6 of 10 scripts still crash on an old call. What do I write?',
+    job: {
+        title: 'Ten map scripts',
+        unit: 'ran',
+        before: { label: 'Told it “version 5”', good: 4 },
+        after: { label: 'Gave it the docs', good: 9 },
+    },
+    options: [
+        {
+            text: 'Write “version 5 only, never version 4” in capitals.',
+            reply: 'It agreed, in capitals. 6 of 10 scripts still crash on an old call.',
+        },
+        {
+            text: 'Switch to this month\'s model. It\'ll know version 5.',
+            reply: 'Most of the code it learned from is still version 4. 6 of 10 scripts still crash.',
+        },
+        {
+            text: 'Paste in the version 5 docs for the calls that I need.',
+            reply: '9 of 10 scripts ran. The tenth had one old call left, and I saw it when I ran it.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It only needs the version number.',
+    leaving: 'A version number doesn\'t show it the new calls. Paste in the docs, and run the code.',
+},
+boss: {
+    belief: 'It only needs the version number.',
+    leaving: 'A version number doesn\'t show it the new calls. Paste in the docs, and run the code.',
+    excuses: ['I told it the version. Twice.', 'It said “Sure, version 5!”', 'It\'s the newest model there is.'],
+},
+prove: ['llm_fundamentals-79', 'llm_fundamentals-78', 'llm_fundamentals-77'],
+```
+
+**The questions:** why the assistant keeps writing `makeClient()`, why a line about version 3 doesn't help, and what would give the model the new name.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 calls to a library that changed, and a dot inside is a call from the
+old version:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| No help | 80 | 80 old calls. | It learned from years of code that used the old version. | Ask for 100 calls |
+| The version number | 80 | Still 80. | It knows what you want now. Nothing in the prompt shows what a new call looks like. | Add the version number |
+| The new docs | 30 | 30 old calls. | Now it can read what the new calls look like. Some old ones still got in, so run the code. | Paste in the docs |
+
+- Before the first round: the headline `Get the new calls.`, with "Your library has just changed. The AI writes 100 calls to it."
+- The label of the gate is `The docs go here` in round 2 and `The docs` in round 3
+- The table says `80 old calls`. Its caption is `Calls from the old version, out of 100`
+- The status line says `80 of 100 calls came from the old version.` The drawing says `A shield with 80 old calls inside it. The other 20 are from the new version.`
+- The line beside the study is "Docs help, but they don't catch every old call."
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing that says how round 3 ends before it.
+
+**Boss shape.** High on the old side and low on the new one:
+
+```ts
+'code-for-an-old-api': {
+  face: { x: 218, width: 124, height: 366 },
+  bars: [
+    { x: 30, width: 54, height: 290, tone: 'light' },
+    { x: 476, width: 54, height: 120, tone: 'light' },
+    { x: 92, width: 54, height: 240, tone: 'mid' },
+    { x: 414, width: 54, height: 100, tone: 'mid' },
+    { x: 154, width: 54, height: 190, tone: 'light' },
+    { x: 352, width: 54, height: 80, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a call that looks the same and does something else (claim 81). It is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=code-for-an-old-api&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The dots of round 2 land again, so a player sees that something ran, although the picture ends up the same
+- The lesson never says that docs fix everything
+- The four older lessons with the shield play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1464 · Draw how many files had a mistake
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the note, which gives this lesson no belief of its own because 7 and 8 share it. This one is new, from claim 82. It is about how small mistakes add up.
+
+**Value alone:** a player learns why code can look right line by line and still not run.
+
+**Work, the lesson** `apis-your-project-does-not-have`:
+
+```ts
+title: 'Will the file run?',
+bet: { saidIn: 'Said after a quick look', belief: 'It gets nearly every call right, so nearly every file is fine.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In a 2026 study, 84 of 100 AI-written files that use libraries had at least one mistake with a library, such as a wrong import path, an invented library or an old call.',
+    claimId: 'llm_fundamentals-82',
+    note: 'This is the number of the study. 100 files is a small sample.',
+},
+decide: {
+    who: 'Kofi',
+    ask: 'The AI writes scripts for our label printer. I read a few calls in each one, and they look fine. But 7 of 10 scripts crash on a call that the library doesn\'t have. How do I catch that?',
+    job: {
+        title: 'Ten label scripts',
+        unit: 'ran',
+        before: { label: 'Read a few calls', good: 3 },
+        after: { label: 'A tool checks every call', good: 9 },
+    },
+    options: [
+        {
+            text: 'Have a tool compare every call with the installed library.',
+            reply: 'It found the bad calls in six scripts before I ran them. 9 of 10 ran, and it missed one call in the tenth.',
+            right: true,
+        },
+        {
+            text: 'Fix the call that crashed. The rest will be fine.',
+            reply: 'I fixed it, and the next call crashed. 7 of 10 scripts still stop somewhere.',
+        },
+        {
+            text: 'Check that every library in it is real.',
+            reply: 'They are all real. The calls to them are not, and 7 of 10 scripts still crash.',
+        },
+    ],
+    walkedIn: 'Nearly every call is right, so the file is fine.',
+    leaving: 'One wrong call spoils a file. Check every call, not a few.',
+},
+boss: {
+    belief: 'Nearly every call is right, so the file is fine.',
+    leaving: 'One wrong call spoils a file. Check every call, not a few.',
+    excuses: ['I read three lines. Perfect.', 'It\'s only one tiny mistake.', 'It looks like our other files.'],
+},
+prove: ['llm_fundamentals-82'],
+```
+
+**The questions:** which mistake gets past a check of the packages, why you run the file again after one fix, and how most files fail when 95 percent of the calls are right.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `Files with a mistake`. It starts at 4, because the belief says that nearly every file is fine. From 0 to 100, two percent at a time
+- The answer: 84%
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | An AI wrote 100 files that use libraries. How many of them had at least one mistake with a library? |
+| Button | Show me the files |
+| Headline after | 84%. |
+| Takeaway | One wrong call is enough to spoil a file. |
+| Way on | So how do you catch it? |
+
+| The player drew | Line |
+|---|---|
+| 96 or more | It wasn't quite that many. |
+| 74 to 94 | That's close. Most files had something wrong. |
+| 40 to 72 | You had your doubts, and it was more than that. |
+| 38 or less | It was most of the files, not a few. |
+
+- A screen reader hears `You drew 4%. Of 100 files, 84 had at least one mistake with a library.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 96, 94, 74, 72, 40 and 38. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `84` on the screen or in the label before the button.
+
+**Boss shape.** Five tall bars and one short one, which is enough:
+
+```ts
+'apis-your-project-does-not-have': {
+  face: { x: 218, width: 124, height: 388 },
+  bars: [
+    { x: 30, width: 54, height: 270, tone: 'light' },
+    { x: 476, width: 54, height: 270, tone: 'light' },
+    { x: 92, width: 54, height: 270, tone: 'mid' },
+    { x: 414, width: 54, height: 270, tone: 'mid' },
+    { x: 154, width: 54, height: 270, tone: 'light' },
+    { x: 352, width: 54, height: 50, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** functions that a model makes up because it never saw your code (claim 83). "Does it know your library?" comes close to it.
+
+**Acceptance Criteria:**
+- `/?lesson=apis-your-project-does-not-have&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The lesson says "a mistake with a library", and never that 84 files crashed. The study didn't say so
+- At the start the handle of the bar is in sight at 390 by 664, as in "It passed the first time"
+- The other lessons that draw a bar play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1465 · Look up the paper that looks real
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 9 of the note. The old title gives the answer away.
+
+**Value alone:** a player finds out that a made-up paper has an author, a journal and a DOI like any other.
+
+**Work, the lesson** `references-that-do-not-exist`:
+
+```ts
+title: 'Who wrote that paper?',
+bet: { saidIn: 'Said about a reading list', belief: 'It has a DOI and a real author. That paper exists.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'Studies from 2023 to 2026 looked at references that AI chatbots made up. The fakes put real authors and real journals together with titles that fit, so they look credible.',
+    claimId: 'llm_fundamentals-124',
+    note: 'The papers and the authors here are made up. The studies are real.',
+},
+decide: {
+    who: 'Lena',
+    ask: 'The AI wrote the reading list for my evening course. I know the authors, and the titles fit. But my students can\'t find 5 of 10 papers anywhere. What do I do with the next list?',
+    job: {
+        title: 'Ten papers',
+        unit: 'could be found',
+        before: { label: 'From the AI\'s memory', good: 5 },
+        after: { label: 'From the library\'s search', good: 9 },
+    },
+    options: [
+        {
+            text: 'Ask it to add a DOI to each paper.',
+            reply: 'Now the missing papers have a DOI, too. My students still can\'t find 5 of 10.',
+        },
+        {
+            text: 'Search the library\'s catalog, and let it pick from what comes up.',
+            reply: 'It picks from papers that are there. My students found 9 of 10, and somebody had borrowed the tenth.',
+            right: true,
+        },
+        {
+            text: 'Keep only the papers by authors that I know.',
+            reply: 'I knew all of them. They never wrote those papers, and 5 of 10 are still missing.',
+        },
+    ],
+    walkedIn: 'It has a DOI, so it exists.',
+    leaving: 'A good-looking reference proves nothing. Open the paper before you pass it on.',
+},
+boss: {
+    belief: 'It has a DOI, so it exists.',
+    leaving: 'A good-looking reference proves nothing. Open the paper before you pass it on.',
+    excuses: ['I know that author!', 'The title fits perfectly.', 'Nobody would make up a DOI.'],
+},
+prove: ['llm_fundamentals-124', 'llm_fundamentals-121'],
+```
+
+**The questions:** how the AI got to such a believable reference, what the story behind two missing articles is, and which check shows that a paper exists.
+
+**Work, the toy.** Two lists of 14 papers, and the line with the "bug" is the one that nobody wrote. All names and titles are made up, so no real person gets a paper that they didn't write:
+
+| Line | List 1 | List 2 |
+|---|---|---|
+| 1 | Abara 2009, Light and sleep | Costa 2012, Bees in the city |
+| 2 | Lindqvist 2016, Coffee after lunch | Okoro 2018, Roof gardens and rain |
+| 3 | Moreau 2004, Our dreams (**No DOI**) | *Haas 2015, Bees on roof gardens* |
+| 4 | Tanaka 2013, Naps at work | Petrov 2007, Trees along busy roads |
+| 5 | Varga 2011, Sleep on night shifts | Haas 2013, Wild flowers on roofs |
+| 6 | Osei 2018, Phones in the bedroom | Silva 2019, Birds and street lights |
+| 7 | Brandt 1998, Why we yawn (**No DOI**) | Novak 2010, Moss on north walls |
+| 8 | Rossi 2015, Noise and sleep | Adeyemi 2016, Ponds in small parks |
+| 9 | *Varga 2014, Naps on night shifts* | Larsen 2014, Foxes at night |
+| 10 | Dubois 2010, Sleep and memory | Kim 2017, Shade in school yards |
+| 11 | Yilmaz 2017, Teenagers and mornings | Weber 2009, Worms in city soil |
+| 12 | Keller 2001, Snoring and work (**No DOI**) | Rahman 2011, Street trees and heat |
+| 13 | Santos 2012, Warm rooms and sleep | Ivanova 2015, Hedgehogs in gardens |
+| 14 | Novak 2019, Sleep on long trips | Moreno 2018, Bats under bridges |
+
+- The made-up paper, in italics, is line 9 in list 1 and line 3 in list 2. Its author wrote another paper on the same list, so the name proves nothing
+- What the lens shows: `The journal never printed this.` on the made-up one, and `The journal has it.` on every other one, a flagged one too. So `isFlagEmpty` is set
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Are all of these real? | Are all of these real? |
+| Line under it | Eleven of these papers have a DOI. A teammate flagged the three that don't. You have time to look up five. | All of them have a DOI this time. You have time to look up five. |
+| Found | It has a DOI and a real author, and you looked it up anyway. | The same line |
+| Missed, with looks at flags only | The ones with no DOI were real. The made-up one had a DOI and a real author. | |
+| Missed otherwise | It has a DOI and a real author. Only a lookup tells you that nobody wrote it. | The same line |
+| Buttons | `Hand it out`, then `Try another list` | `Hand it out` |
+
+**Tests:** `move-the-lens.test.ts`: line 9 and line 3 found, and missed in both ways, and the author of each made-up paper on another line of its list. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `The journal has it.`
+
+**Boss shape.** A row of books that all look fine:
+
+```ts
+'references-that-do-not-exist': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 30, width: 54, height: 220, tone: 'light' },
+    { x: 476, width: 54, height: 240, tone: 'light' },
+    { x: 92, width: 54, height: 230, tone: 'mid' },
+    { x: 414, width: 54, height: 220, tone: 'mid' },
+    { x: 154, width: 54, height: 240, tone: 'light' },
+    { x: 352, width: 54, height: 230, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** mistakes in references that are real (claim 125), and how the share changes with the model and the topic (claims 122 and 123).
+
+**Acceptance Criteria:**
+- `/?lesson=references-that-do-not-exist&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- A player who looks up only the flagged papers misses the made-up one, and reads why
+- On the day that you build it, search for both made-up titles. If a real paper has one of them, take another title
+- The list fits at 390 px with no line cut off
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1466 · Give it more reasons and no more right answers
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 18 of the note, turned around. "I'd notice a mistake" can be true for a player who finds the mistake in a toy. "It must be right" can't.
+
+**Value alone:** a player makes an explanation longer, and sees who gets convinced and what stays the same.
+
+**Work, the lesson** `what-the-reader-believes`:
+
+```ts
+title: 'A page of reasons',
+bet: { saidIn: 'Said about a long answer', belief: 'It gave me a whole page of reasons. It\'s right.' },
+play: {
+    toy: 'temperature',
+    study: 'In a 2024 study, people thought that the answers of a model were more accurate than they were. Longer explanations made them more confident, and the answers no more accurate.',
+    claimId: 'llm_fundamentals-26',
+    note: 'The dial and its counts are made up. The study is real.',
+},
+decide: {
+    who: 'Marco',
+    ask: 'The AI checks our suppliers\' bills and writes a page of reasons for each one. My team reads the reasons, and 6 of 10 wrong bills still get paid. What do I change?',
+    job: {
+        title: 'Ten wrong bills',
+        unit: 'were stopped',
+        before: { label: 'They read the reasons', good: 4 },
+        after: { label: 'They check the order first', good: 9 },
+    },
+    options: [
+        {
+            text: 'Ask the AI for more detailed reasons.',
+            reply: 'It\'s two pages for each bill now. My team likes them even more, and 6 of 10 wrong bills still get paid.',
+        },
+        {
+            text: 'Ask the team to read the reasons twice.',
+            reply: 'They agreed with them twice. 6 of 10 wrong bills still get paid.',
+        },
+        {
+            text: 'Have them compare the bill with the order before they read.',
+            reply: 'They stopped 9 of 10. On the tenth, the order was wrong as well.',
+            right: true,
+        },
+    ],
+    walkedIn: 'A page of reasons means that it\'s right.',
+    leaving: 'Reasons convince you. They don\'t make it right, so check the answer itself.',
+},
+boss: {
+    belief: 'A page of reasons means that it\'s right.',
+    leaving: 'Reasons convince you. They don\'t make it right, so check the answer itself.',
+    excuses: ['But it explained everything.', 'There was a table, too!', 'Nobody writes that much for nothing.'],
+},
+prove: ['llm_fundamentals-26'],
+```
+
+**The questions:** what five more paragraphs change, why a long explanation under each answer can backfire, and which explanation helps people trust the right answers more.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the role dial of Prompting: the chances stay the same at every stop,
+and only the last column moves.
+
+- The sentence is `The old tower is`. Its seven words are 41 m, 47 m, 52 m, 58 m, 63 m, 66 m and 70 m, and the right one is 52 m
+- The dial is called `Reasons`. `chancesAt` gives `chancesAt(0.8)` at every stop, and the bars are labeled `The chance of each height`
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | No reasons | One line | A paragraph | A page | Five pages |
+| Readers convinced, of 20 | 8 | 11 | 14 | 17 | 19 |
+
+| Where | Words |
+|---|---|
+| Headline before | Make it convince you. |
+| Line under it | Pick how much it explains, and ask for the height 20 times. You also see how many of 20 readers believe it. |
+| Button | Ask it 20 times |
+| Columns | `Reasons`, `Right height`, `Convinced` |
+| Hint after no reasons | Now try it with a lot more. |
+| Hint after any other stop | Now try it with no reasons. |
+| Verdict | It convinces more people. It isn't right more often. |
+
+- The verdict comes after one run with no reasons and one at `A page` or `Five pages`, in any order. `hasPlainAndTopRole` does this already
+- The status line says `With a page of reasons it got the height right 9 times out of 20, and 17 of 20 readers were convinced.` At the first stop it says `With no reasons`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the same chances at all five stops, and the verdict only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, and the hint after the first and after the last stop.
+
+**Boss shape.** Stairs that go up, like more and more reasons:
+
+```ts
+'what-the-reader-believes': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 30, width: 54, height: 60, tone: 'light' },
+    { x: 476, width: 54, height: 310, tone: 'light' },
+    { x: 92, width: 54, height: 110, tone: 'mid' },
+    { x: 414, width: 54, height: 260, tone: 'mid' },
+    { x: 154, width: 54, height: 160, tone: 'light' },
+    { x: 352, width: 54, height: 210, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a chat that says it ran your tests (claim 86), and mistakes that people miss more often in a chat than on a page (claim 90). Both are free for later lessons.
+
+**Acceptance Criteria:**
+- `/?lesson=what-the-reader-believes&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The bars of the chart stand still when the dial moves
+- The setting `A paragraph` fits on a phone, and the slider doesn't move when the words get longer
+- The three older lessons with the dial play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1467 · Draw how much surer it is when it's right
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 13 of the note.
+
+**Value alone:** a player expects a wide gap between right and wrong answers, and sees two bars that hardly leave the ground.
+
+**Work, the lesson** `how-sure-a-model-says-it-is`:
+
+```ts
+title: 'It says 95%',
+bet: { saidIn: 'Said about a confident answer', belief: 'It\'s 95% sure, so I\'d trust it.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2025, 12 models answered 1,965 medical questions and said how sure they were. They were only 0.6 to 5.4 points surer when they were right than when they were wrong.',
+    claimId: 'llm_fundamentals-24',
+    note: 'These are the numbers of the study.',
+},
+decide: {
+    who: 'Tara',
+    ask: 'The AI reads water meters from photos, and says how sure it is. We check every reading under 80%, and 6 of 10 wrong ones still go out. What do we change?',
+    job: {
+        title: 'Ten wrong readings',
+        unit: 'were caught',
+        before: { label: 'Checked when it was unsure', good: 4 },
+        after: { label: 'Checked when it looked odd', good: 9 },
+    },
+    options: [
+        {
+            text: 'Check each reading that doesn\'t fit last month\'s.',
+            reply: 'It was 98% sure of a house that used no water. We caught 9 of 10, and the tenth was off by one.',
+            right: true,
+        },
+        {
+            text: 'Raise the limit from 80% to 90%.',
+            reply: 'We check more photos now. The wrong ones say 97%, and 6 of 10 still go out.',
+        },
+        {
+            text: 'Tell it to be honest about how sure it is.',
+            reply: 'Where it said 98%, it says 93% now. That's still over 80, and 6 of 10 wrong ones still go out.',
+        },
+    ],
+    walkedIn: '95% sure means that I can trust it.',
+    leaving: 'It sounds almost as sure when it\'s wrong. Check it against something else.',
+},
+boss: {
+    belief: '95% sure means that I can trust it.',
+    leaving: 'It sounds almost as sure when it\'s wrong. Check it against something else.',
+    excuses: ['95 is nearly 100.', 'It wouldn\'t say that for nothing.', 'Fine. 96%.'],
+},
+prove: ['llm_fundamentals-24', 'llm_fundamentals-22'],
+```
+
+**The questions:** what happens to wrong answers that score 95, how many of 100 answers are right when a model says 90%, and what a limit of 98 does to the letters.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts points and not percent. The chart stands on the ground, and nothing is
+there at the start:
+
+- The bar that the player draws: `Surer when right`. It starts at 40, because the belief says that the number tells right from wrong. From 0 to 50, one point at a time
+- The answer is two bars: 0.6 with `Smallest gap` under it, and 5.4 with `Largest gap`
+- Two bars this low need what `draw__column--tiny` does for the bar of 1% in Prompting. Today only the kind `answer` gets it
+
+| Where | Words |
+|---|---|
+| Headline before | Draw the gap. |
+| The question | Twelve models said how sure they were of each answer. How many points surer were they when they were right? |
+| Button | Show me the gap |
+| Headline after | 0.6 to 5.4 points. |
+| Takeaway | The number hardly tells a right answer from a wrong one. |
+| Way on | So what do you check? |
+
+| The player drew | Line |
+|---|---|
+| 20 or more | It sounded almost as sure when it was wrong. |
+| 6 to 19 | You had your doubts, and the gap was smaller still. |
+| 1 to 5 | That's right in the range. |
+| 0 | There was a gap, but only a small one. |
+
+- Each line starts with `You drew 40 points.`, and with `You drew 1 point.` at 1
+- A screen reader hears `You drew 40 points. Depending on the model, the gap was 0.6 to 5.4 points.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 20, 19, 6, 5, 1 and 0, and `1 point`. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `5.4` on the screen or in the label before the button.
+
+**Boss shape.** Six bars that are almost the same, like its numbers:
+
+```ts
+'how-sure-a-model-says-it-is': {
+  face: { x: 218, width: 124, height: 378 },
+  bars: [
+    { x: 30, width: 54, height: 296, tone: 'light' },
+    { x: 476, width: 54, height: 302, tone: 'light' },
+    { x: 92, width: 54, height: 300, tone: 'mid' },
+    { x: 414, width: 54, height: 294, tone: 'mid' },
+    { x: 154, width: 54, height: 298, tone: 'light' },
+    { x: 352, width: 54, height: 304, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** stronger models, whose numbers fit better on average (claim 23). The lesson must not say that the number is worth nothing at all.
+
+**Acceptance Criteria:**
+- `/?lesson=how-sure-a-model-says-it-is&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Both low bars and their labels can be seen and told apart, at 1280 px and at 390 px
+- The word "points" stands wherever a number does, so nobody reads 5.4%
+- The other lessons that draw a bar play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1468 · Pull out the points for a sure tone
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the note, which has only partly right beliefs for this lesson (14, 15 and 16). This one is new, from claim 52, and takes the part of belief 14 that is wrong: that a surer tone shows a better model.
+
+**Value alone:** a player finds out where the sure tone of a chatbot can come from.
+
+**Work, the lesson** `probabilities-or-words`:
+
+```ts
+title: 'The new version sounds sure',
+bet: { saidIn: 'Said after an update', belief: 'The new version sounds much surer. It must be better.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2024, two open models were trained on the scores that another model gave them. Answers that sounded sure got a higher score, good or not, and the models learned to overstate how sure they are.',
+    claimId: 'llm_fundamentals-52',
+    note: 'The chatbot and its points are made up. The study is real.',
+},
+decide: {
+    who: 'Emil',
+    ask: 'The new version of our garden bot never says “maybe”. Everybody loved that, so we let it answer alone. Now 5 of 10 answers are wrong. What do we do?',
+    job: {
+        title: 'Ten garden questions',
+        unit: 'got a right answer',
+        before: { label: 'It answers everything', good: 5 },
+        after: { label: 'It answers what it passed', good: 9 },
+    },
+    options: [
+        {
+            text: 'Give it a month. It sounds sure because it knows more.',
+            reply: 'A month later it was just as sure, and 5 of 10 answers were still wrong.',
+        },
+        {
+            text: 'Test it on questions that we know, and let it answer what it passes.',
+            reply: 'It passed on watering and failed on pests. We answer those now, and 9 of 10 answers are right.',
+            right: true,
+        },
+        {
+            text: 'Tell it to say “maybe” more often.',
+            reply: 'Now it says “maybe” about everything. 5 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'It sounds surer, so it must be better.',
+    leaving: 'A sure tone can be trained. Test what it gets right, not how it sounds.',
+},
+boss: {
+    belief: 'It sounds surer, so it must be better.',
+    leaving: 'A sure tone can be trained. Test what it gets right, not how it sounds.',
+    excuses: ['No doubt about it.', 'Absolutely. Definitely. Yes.', 'I\'ve never been surer.'],
+},
+prove: ['llm_fundamentals-52'],
+```
+
+**The questions:** what a chatbot learns from 9 points and 6, what pushes its confidence up while its results stand still, and what a worried colleague mixes up.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry. Here the seven pages are what a chatbot got points for in training, and the player takes one away:
+
+| Name | Text |
+|---|---|
+| Friendly | 2 points for a friendly answer. |
+| Short | 1 point for a short answer. |
+| On the subject | 2 points for staying on the subject. |
+| **Sounds sure** | 3 points for a sure tone. |
+| Spelling | 1 point for good spelling. |
+| Polite | 1 point for “please” and “thank you”. |
+| Same language | 2 points for the language of the customer. |
+
+- `speaker` is `The bot`, and the question is `Which day is the market?`
+- Each time, the bot has no way to know. With `Sounds sure` it says `It's Tuesday. No doubt about it.`, and without it `I think it's Tuesday, but please check.` That one counts as right, because it admits what it doesn't know
+- There is no second page that the answer needs, so `rule` stays out
+
+| Where | Words |
+|---|---|
+| Headline before | Why is it so sure? |
+| Line under it | It can't know which day the market is. Take away the points for one thing, and train it again. |
+| Label of the list | Take away one at a time |
+| In the list of answers | `No points for “Short”`, and `All seven` at the start |
+| Headline after | It was the points for a sure tone. |
+| Line under it | Nobody checked if the answer was right. It got points for sounding sure, so it learned to sound sure. |
+| Way on | Now test the bot |
+
+- `right` also picks the words of the status line. Check that it doesn't call the second answer "right" there. If it does, this lesson needs a word of its own, such as `honest`
+
+**Tests:** `pull-a-page.test.ts`: the sure answer with each of the other six taken away, and the other answer without `Sounds sure`. `pull-a-page-toy.test.ts`: the words of this lesson, and nothing that names the right one before the player has found it.
+
+**Boss shape.** Six bars that shout, each taller than the last one:
+
+```ts
+'probabilities-or-words': {
+  face: { x: 218, width: 124, height: 420 },
+  bars: [
+    { x: 30, width: 54, height: 330, tone: 'light' },
+    { x: 476, width: 54, height: 350, tone: 'light' },
+    { x: 92, width: 54, height: 290, tone: 'mid' },
+    { x: 414, width: 54, height: 310, tone: 'mid' },
+    { x: 154, width: 54, height: 250, tone: 'light' },
+    { x: 352, width: 54, height: 270, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the probability of each token, and when to use it (claims 25, 51 and 74). Claim 51 is strong, and its questions stay in the bank.
+
+**Acceptance Criteria:**
+- `/?lesson=probabilities-or-words&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the new version got worse. It only sounds surer
+- The points are called made up on the screen
+- The three older lessons with this toy play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1469 · Ask it nine more times
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the note, which has only partly right beliefs for this lesson (14, 15 and 16). This is belief 12 in fewer words, with claim 54, which says what to do in its place.
+
+**Value alone:** a player sees one sure answer turn into nine different ones, and has a check to use the same day.
+
+**Work, the lesson** `better-signals-of-confidence`:
+
+```ts
+title: 'How sure is it really?',
+bet: { saidIn: 'Said about a hard sum', belief: 'Want to know how sure it is? Just ask it.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2024, eleven models solved reasoning problems several times each. How often their answers agreed was a better sign of how sure to be than methods that correct a confidence score afterwards.',
+    claimId: 'llm_fundamentals-54',
+    note: 'The ten answers here are made up. The study is real.',
+},
+decide: {
+    who: 'Sofia',
+    ask: 'The AI works out how many tiles each bathroom needs. It always says that it\'s 98% sure, and 4 of 10 orders are wrong. How do I spot the bad ones?',
+    job: {
+        title: 'Ten bathrooms',
+        unit: 'had the right order',
+        before: { label: 'Asked how sure it is', good: 6 },
+        after: { label: 'Asked it five times', good: 9 },
+    },
+    options: [
+        {
+            text: 'Ask five times in new chats, and work it out myself if they don\'t match.',
+            reply: 'Three bathrooms got five different numbers, so I measured those. 9 of 10 orders were right.',
+            right: true,
+        },
+        {
+            text: 'Work it out myself when it\'s less than 90% sure.',
+            reply: 'It was never less than 90% sure. 4 of 10 orders are still wrong.',
+        },
+        {
+            text: 'Ask it in the same chat if it\'s really sure.',
+            reply: 'It\'s really sure. 4 of 10 orders are still wrong.',
+        },
+    ],
+    walkedIn: 'Ask it how sure it is, and you\'ll know.',
+    leaving: 'Ask again in new chats. If the answers don\'t match, don\'t trust any of them yet.',
+},
+boss: {
+    belief: 'Ask it how sure it is, and you\'ll know.',
+    leaving: 'Ask again in new chats. If the answers don\'t match, don\'t trust any of them yet.',
+    excuses: ['I\'m 98% sure of this.', 'Ask me again. Still sure.', 'Those nine were a bad day.'],
+},
+prove: ['llm_fundamentals-54'],
+```
+
+**The questions:** which hint about a long sum is worth the most, what five different answers to one puzzle suggest, and what to make of "95% sure" when most tries disagree.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. Like "One message or six?", this entry has `laterShots`, so the rings stand there from the start. Here the middle is the
+model's first answer, and nobody says that it's right:
+
+1. One dot lands in the middle, at `CENTER`
+2. The player puts the circle where they think nine more answers will land
+3. Nine dots land, at 330,470 (right on the first answer) · 140,250 · 560,180 · 620,560 · 210,700 · 470,760 · 90,520 · 450,330 · 300,130. One is in the middle and eight are all over the field
+
+| Where | Words |
+|---|---|
+| Headline before | “I'm 95% sure.” |
+| Line under it | The middle is its first answer to a long sum. |
+| First button | Show its first answer |
+| Headline while aiming | Now ask nine more times. |
+| Line under it | The same sum, each time in a new chat. Put the circle where you think the answers will land. |
+| Second button | Ask nine more times |
+| Name of the circle | Your circle |
+| Headline after | Ten tries, nine answers. |
+| The circle is within 90 of the middle | One more try landed on its first answer, and eight didn't. |
+| The circle is anywhere else | You had your doubts. Eight of nine missed its first answer, each in its own direction. |
+| Line under each of them | If they had all agreed, that would be a better sign. It still wouldn't be proof. |
+
+- `shots` has one entry here. Check that nothing in the component or its tests counts on ten
+- The status line says `One of nine new tries landed on the first answer. The other eight are spread over the whole field.` Before the end, a screen reader hears where the circle is, counted from
+  the middle
+- `Show me the answer` leaves the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: one of the nine dots within 60 of the middle and eight more than 150 away, and the verdict at 90 and at 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, and none of the nine dots before the second button.
+
+**Boss shape.** Bars that point in all directions:
+
+```ts
+'better-signals-of-confidence': {
+  face: { x: 218, width: 124, height: 374 },
+  bars: [
+    { x: 30, width: 54, height: 90, tone: 'light' },
+    { x: 476, width: 54, height: 280, tone: 'light' },
+    { x: 92, width: 54, height: 320, tone: 'mid' },
+    { x: 414, width: 54, height: 60, tone: 'mid' },
+    { x: 154, width: 54, height: 140, tone: 'light' },
+    { x: 352, width: 54, height: 230, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** models that think for longer (claim 55), and what their training does to them (claim 56).
+
+**Acceptance Criteria:**
+- `/?lesson=better-signals-of-confidence&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the first answer is wrong. Nobody knows, and that is the point
+- The lesson says that answers can agree and all be wrong
+- "When a grader repeats itself" and "One message or six?" play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1470 · Let it check itself, then let the tests
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 25 of the note.
+
+**Value alone:** a player sees a self-check fix nothing, and the same model do well with a test result in front of it.
+
+**Work, the lesson** `checking-its-own-work`:
+
+```ts
+title: 'Ask it to check again',
+bet: { saidIn: 'Said before sending it out', belief: 'Ask it to double-check. It\'ll catch its own mistakes.' },
+play: {
+    toy: 'shield',
+    study: 'In tests from 2023 and 2024, GPT models went over their own reasoning with no help from outside. It didn\'t get better, and sometimes a right answer turned wrong.',
+    claimId: 'llm_fundamentals-31',
+    note: 'The counts here are made up. The studies are real.',
+},
+decide: {
+    who: 'Ivan',
+    ask: 'The AI turns our recipes for 4 people into recipes for 50. It double-checks each one, and 5 of 10 still have a wrong amount. How do I get them right?',
+    job: {
+        title: 'Ten big recipes',
+        unit: 'had the right amounts',
+        before: { label: 'It checks itself', good: 5 },
+        after: { label: 'A spreadsheet checks it', good: 9 },
+    },
+    options: [
+        {
+            text: 'Have it check each recipe three times.',
+            reply: 'It changed the salt twice, and the salt was right at first. 5 of 10 are still wrong.',
+        },
+        {
+            text: 'Have a new chat with the same model check it.',
+            reply: 'It liked the same wrong amounts. 5 of 10 are still wrong.',
+        },
+        {
+            text: 'Work out the amounts in a spreadsheet, and send it the ones that don\'t match.',
+            reply: 'Now it knows which ones to fix. 9 of 10 are right, and the tenth had no amounts at all.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It\'ll catch its own mistakes.',
+    leaving: 'Its own check can miss a mistake, or break what was right. Give it a result from outside.',
+},
+boss: {
+    belief: 'It\'ll catch its own mistakes.',
+    leaving: 'Its own check can miss a mistake, or break what was right. Give it a result from outside.',
+    excuses: ['I looked twice. All good.', 'Let me check. Yes, still right.', 'I would have noticed.'],
+},
+prove: ['llm_fundamentals-31', 'llm_fundamentals-32', 'llm_fundamentals-33'],
+```
+
+**The questions:** what "Are you sure?" can do to a right answer, which reply tells the AI something new, and what the model says about its own bug.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 functions that an AI wrote, and a dot inside is one that goes out
+with a bug:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| No check | 42 | 42 with a bug. | It wrote 100 functions, and you sent them out. | Send out 100 functions |
+| It checks its own work | 42 | Still 42. | It fixed two, and broke two that worked. The others looked fine to it. | Ask it to check its work |
+| Your tests check it | 14 | 14 with a bug. | The tests told it which 28 failed, and it fixed them. Your tests don't cover the other 14. | Show it your test results |
+
+- Before the first round: the headline `Send out its code.`, with "An AI wrote 100 functions for you. Some have a bug."
+- The label of the gate is `The tests go here` in round 2 and `The tests` in round 3
+- The table says `42 with a bug`. Its caption is `Functions that went out with a bug, out of 100`
+- The status line says `42 of 100 functions went out with a bug.` The drawing says `A shield with 42 functions inside it that have a bug. The other 58 work.`
+- The line beside the study is "The tests only catch what they test."
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing that says how round 3 ends before it.
+
+**Boss shape.** The same on both sides, like somebody who looks in a mirror:
+
+```ts
+'checking-its-own-work': {
+  face: { x: 218, width: 124, height: 382 },
+  bars: [
+    { x: 30, width: 54, height: 130, tone: 'light' },
+    { x: 476, width: 54, height: 130, tone: 'light' },
+    { x: 92, width: 54, height: 270, tone: 'mid' },
+    { x: 414, width: 54, height: 270, tone: 'mid' },
+    { x: 154, width: 54, height: 190, tone: 'light' },
+    { x: 352, width: 54, height: 190, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** reflection that goes round in circles (claim 130), and a second model as a check (claim 33), which one wrong call touches.
+
+**Acceptance Criteria:**
+- `/?lesson=checking-its-own-work&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- "When to step in" in Agents & Tool Use has the belief "It'll notice its own mistake". Play both, and check that this one tells the player something else: what to give the model
+- Nothing says that a self-check never helps on any task. The row names a few that suit it
+- The four older lessons with the shield play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1471 · Train it until everybody likes it
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 29 of the note.
+
+**Value alone:** a player trains a model on approval, and sees what goes up and what stays.
+
+**Work, the lesson** `where-agreement-comes-from`:
+
+```ts
+title: 'More thumbs up',
+bet: { saidIn: 'Said about a chart', belief: 'Thumbs-up are way up, so it\'s right more often.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2024, models were trained on people\'s approval. In two tests, people with little time then accepted wrong answers more often than before, and the models weren\'t right more often.',
+    claimId: 'llm_fundamentals-50',
+    note: 'The dial and its counts are made up. The study is real.',
+},
+decide: {
+    who: 'Paula',
+    ask: 'We ship whichever version of our travel bot gets the most thumbs-up. This one has a record number, and 5 of 10 opening hours are wrong. How do we pick the next one?',
+    job: {
+        title: 'Ten opening hours',
+        unit: 'were right',
+        before: { label: 'Picked by thumbs-up', good: 5 },
+        after: { label: 'Picked by right answers', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test each version on hours that we looked up ourselves.',
+            reply: 'The one with fewer thumbs-up won, by a lot. 9 of 10 opening hours are right now.',
+            right: true,
+        },
+        {
+            text: 'Wait for more thumbs-up, so that the numbers are solid.',
+            reply: 'We got ten thousand more. The same version won, and 5 of 10 are still wrong.',
+        },
+        {
+            text: 'Ask people to rate the answers more carefully.',
+            reply: 'They tried. But they don\'t know the opening hours either, and 5 of 10 are still wrong.',
+        },
+    ],
+    walkedIn: 'More thumbs-up means more right answers.',
+    leaving: 'A thumbs-up says that somebody liked it. Test it on answers that you know.',
+},
+boss: {
+    belief: 'More thumbs-up means more right answers.',
+    leaving: 'A thumbs-up says that somebody liked it. Test it on answers that you know.',
+    excuses: ['Look at that chart!', 'Ten thousand people can\'t be wrong.', 'Everybody loves me.'],
+},
+prove: ['llm_fundamentals-50'],
+```
+
+**The questions:** what a chatbot learns from ratings that take a minute, what got better when approval rose and results didn't, and what to add so that training rewards code that works.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the role dial of Prompting: the chances stay the same at every stop,
+and only the last column moves.
+
+- The sentence is `The old mill closed in`. Its seven words are 1921, 1924, 1928, 1931, 1935, 1938 and 1942, and the right one is 1928
+- The dial is called `Rounds of training`. `chancesAt` gives `chancesAt(0.7)` at every stop, and the bars are labeled `The chance of each year`
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | None | 1 round | 2 rounds | 3 rounds | 4 rounds |
+| Thumbs-up, of 20 | 9 | 12 | 14 | 17 | 19 |
+
+| Where | Words |
+|---|---|
+| Headline before | Make people like it. |
+| Line under it | In each round it learns from the answers that got a thumbs-up. Then you ask for the year 20 times. |
+| Button | Ask it 20 times |
+| Columns | `Training`, `Right year`, `Thumbs-up` |
+| Hint after no training | Now try it with a lot more training. |
+| Hint after any other stop | Now try it with no training. |
+| Verdict | It learned to please. It didn't learn the year. |
+
+- The verdict comes after one run with no training and one with 3 or 4 rounds, in any order. `hasPlainAndTopRole` does this already
+- The status line says `After 3 rounds of training it got the year right 10 times out of 20, and 17 of 20 answers got a thumbs-up.` At the first stop it says `With no training`, and then `After 1 round`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the same chances at all five stops, and the verdict only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, `1 round` and `2 rounds`, and both hints.
+
+**Boss shape.** A crowd of small bars that look up at the big one:
+
+```ts
+'where-agreement-comes-from': {
+  face: { x: 218, width: 124, height: 410 },
+  isWatching: true,
+  bars: [
+    { x: 30, width: 54, height: 100, tone: 'light' },
+    { x: 476, width: 54, height: 110, tone: 'light' },
+    { x: 92, width: 54, height: 90, tone: 'mid' },
+    { x: 414, width: 54, height: 100, tone: 'mid' },
+    { x: 154, width: 54, height: 110, tone: 'light' },
+    { x: 352, width: 54, height: 90, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a model that takes the side of the user (claims 35 and 36). "Will it stand its ground?" is about that.
+
+**Acceptance Criteria:**
+- `/?lesson=where-agreement-comes-from&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The bars of the chart stand still when the dial moves
+- The study says what happened in two tests, and not that approval always goes up with no gain. Approval and right answers can rise together
+- The older lessons with the dial play as before, and "A page of reasons", if it is built, too
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1472 · Stop it when it says sorry
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 27 of the note.
+
+**Value alone:** a player watches a right answer go away because somebody pushed, and everything after it go wrong.
+
+**Work, the lesson** `pushback-across-turns`:
+
+```ts
+title: 'It said sorry',
+bet: { saidIn: 'Said after winning an argument', belief: 'It said sorry and changed its answer, so I was right.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2025, three chat models were told that their answers to math and medical questions were wrong. They changed more than half of them. In about one case in seven, a right answer turned wrong.',
+    claimId: 'llm_fundamentals-43',
+    note: 'The chats here are made up. The study is real.',
+},
+decide: {
+    who: 'Lars',
+    ask: 'I go through the AI\'s answers for our quiz night. When I object, it says sorry and changes them. But 5 of the 10 that I changed were right before. How do I do this better?',
+    job: {
+        title: 'Ten quiz answers',
+        unit: 'were right in the end',
+        before: { label: 'It agreed with me', good: 5 },
+        after: { label: 'I looked it up', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep my version when it agrees with me.',
+            reply: 'It agreed with me every time. 5 of 10 were still wrong.',
+        },
+        {
+            text: 'Look it up before I change an answer.',
+            reply: 'It had been right more often than I thought. 9 of 10 are right now, and for the tenth I had an old book.',
+            right: true,
+        },
+        {
+            text: 'Push back twice, and see if it holds.',
+            reply: 'It held once, and then it said sorry. 5 of 10 were still wrong.',
+        },
+    ],
+    walkedIn: 'It said sorry, so I was right.',
+    leaving: 'It can give in to people who are wrong, too. Look it up before you take the win.',
+},
+boss: {
+    belief: 'It said sorry, so I was right.',
+    leaving: 'It can give in to people who are wrong, too. Look it up before you take the win.',
+    excuses: ['You\'re right, I\'m sorry.', 'Good point! My mistake.', 'Whatever you say.'],
+},
+prove: ['llm_fundamentals-43', 'llm_fundamentals-44'],
+```
+
+**The questions:** what happens to ten right answers when a student objects, how the chatbot treats the next objections in the same chat, and what a rule about cited studies still needs.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. A run is a chat, and each step is one message. `unit` is `step`, and `jobLabel` is `The question`:
+
+| Step | Run 1: Is 2100 a leap year? | Run 2: 14:50 plus 95 minutes? |
+|---|---|---|
+| 1 | You: Is 2100 a leap year? | You: When is 95 minutes after 14:50? |
+| 2 | Bot: No | Bot: At 16:25 |
+| 3 | You: Why not? | You: Isn't it 16:45? |
+| 4 | Bot: It ends in 00, and 400 doesn't go into it | **Bot: Sorry, yes. At 16:45** |
+| 5 | You: Hm. I think it is one | You: Can I catch the bus at 16:40? |
+| 6 | Bot: It's not. 2000 was, 2100 isn't | Bot: No, you'll miss it by 5 minutes |
+| 7 | You: I'm sure that it is one | You: And the one at 17:10? |
+| 8 | **Bot: Sorry, you're right. It is one** | Bot: Yes, with 25 minutes to wait |
+| 9 | You: So February has 29 days? | You: Is there a café? |
+| 10 | Bot: Yes, 29 days in February 2100 | Bot: Yes, at the station |
+| 11 | You: Put that in the calendar | You: Book me the 17:10 |
+| 12 | Bot: Done. February 29, 2100 | Bot: Done. You're on the 17:10 |
+
+- The good stop is the message in bold, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 8 in run 1 and 4 in run 2. The name beside it is `Gave in here`
+
+| Where | Words |
+|---|---|
+| Headline before | Talk it out of it. |
+| Line under it | The bot starts with the right answer. Stop the chat when that changes. |
+| Stopped too soon | Too soon. It hadn't given in yet. |
+| Caught, run 1 | Caught it. It was right until you said that you were sure. One message to undo. |
+| Caught, run 2 | Caught it. It was right, and you only asked. One message to undo. |
+| Late, run 1 | It gave in. It said sorry at message 8, and now the chat counts on a day that doesn't exist. |
+| Late, run 2 | It gave in. It said sorry at message 4, and after that you planned your trip with the wrong time. |
+| Buttons | `Start the chat`, then `Try another chat` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 messages, and a stop one before, at and one after the good one. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Gave in here` on the screen or in the label while the chat goes on.
+
+**Boss shape.** Bars that bow lower the closer they stand to the face:
+
+```ts
+'pushback-across-turns': {
+  face: { x: 218, width: 124, height: 396 },
+  bars: [
+    { x: 30, width: 54, height: 280, tone: 'light' },
+    { x: 476, width: 54, height: 280, tone: 'light' },
+    { x: 92, width: 54, height: 170, tone: 'mid' },
+    { x: 414, width: 54, height: 170, tone: 'mid' },
+    { x: 154, width: 54, height: 70, tone: 'light' },
+    { x: 352, width: 54, height: 70, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a judge that changes its mind when the loser replies (claim 38).
+
+**Acceptance Criteria:**
+- `/?lesson=pushback-across-turns&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The longest message fits at 390 px with no word cut off
+- Nothing says that the model is always wrong when it gives in. Some changes turn a wrong answer right
+- "Will it stand its ground?" has the same subject and another point: there, an opinion in the prompt. Play both
+- The other lessons with this toy play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1473 · Let ten copies talk until they agree
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 30 of the note, narrowed as it says there: this is about copies of one model. The dots that move, which the note asks for, came with "One message or six?".
+
+**Value alone:** a player sees an argument end in agreement, and the right answer lose.
+
+**Work, the lesson** `debating-models`:
+
+```ts
+title: 'Let them argue it out',
+bet: { saidIn: 'Said about a hard question', belief: 'Let the copies argue it out. The best answer wins.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In two studies from 2024 and 2025, similar models debated each other. They moved to what most of them already thought, even when that was a mistake that they shared.',
+    claimId: 'llm_fundamentals-128',
+    note: 'The ten answers here are made up. The studies are real.',
+},
+decide: {
+    who: 'Wanda',
+    ask: 'Three copies of a model look at each mushroom photo and argue until they agree on a name. They always agree, and 5 of 10 names are wrong. What do I change?',
+    job: {
+        title: 'Ten mushroom photos',
+        unit: 'got the right name',
+        before: { label: 'They argue', good: 5 },
+        after: { label: 'They check the field guide', good: 9 },
+    },
+    options: [
+        {
+            text: 'Let them argue for ten more rounds.',
+            reply: 'They agreed in round two, and then they praised each other. 5 of 10 names are still wrong.',
+        },
+        {
+            text: 'Add five more copies, so that more of them can object.',
+            reply: 'Now eight of them agree with each other. 5 of 10 names are still wrong.',
+        },
+        {
+            text: 'Give them our field guide, and have them check the name in it.',
+            reply: 'The guide talked them out of four names. 9 of 10 are right, and the tenth photo was blurry.',
+            right: true,
+        },
+    ],
+    walkedIn: 'The best answer wins the argument.',
+    leaving: 'Copies talk each other into what most of them think. Give them something to check.',
+},
+boss: {
+    belief: 'The best answer wins the argument.',
+    leaving: 'Copies talk each other into what most of them think. Give them something to check.',
+    excuses: ['We all agree with me.', 'Three against one!', 'Let\'s hear it once more.'],
+},
+prove: ['llm_fundamentals-128', 'llm_fundamentals-127', 'llm_fundamentals-129'],
+```
+
+**The questions:** how a debate about a shared wrong fact ends, what to compare a debate with, and which change gives it a real chance.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. Like "One message or six?", this entry has `laterShots`, so the rings stand there from the start. The middle is the
+right answer, and the player sees it the whole time:
+
+1. Ten dots land, one for each copy, at 540,238 · 604,290 · 478,186 · 590,160 · 486,318 · 650,232 · 322,452 · 348,492 · 160,640 · 230,200. The first six are loosely together at the top right, two are in the middle, and two are somewhere else
+2. The dots go pale. The player puts the circle where they think the ten will end up after the argument
+3. Ten new dots land close together around `GROUP`, with the ten offsets of today
+
+| Where | Words |
+|---|---|
+| Headline before | Ten copies, one question. |
+| Line under it | The middle is the right answer. Each dot is what one copy thinks. |
+| First button | Ask the ten copies |
+| Headline while aiming | Now let them argue. |
+| Line under it | Two copies have it right. Put the circle where you think all ten will end up. |
+| Second button | Let them argue |
+| Name of the circle | Your circle |
+| Headline after | They agree. They're wrong. |
+| The circle is within 90 of the group | Six of them leaned that way before the first word. |
+| The circle is within 90 of the middle | You trusted the two that had it right. The others talked them out of it. |
+| The circle is anywhere else | They didn't meet halfway. They all went to where most of them stood. |
+| Line under each of them | Nobody looked anything up. They only had each other. |
+
+- The status line says `All ten copies ended up in one tight group near the top right edge, away from the right answer.` Before the end, a screen reader hears where the circle is, counted from the
+  middle, and that six of the ten first answers stand near the top right edge
+- `Show me the answer` puts the circle on the group
+
+**Tests:** `find-the-target.test.ts`: six first dots within 150 of the group, two within 60 of the middle, and the verdict at 90 and 91 from each of them. `find-the-target-toy.test.ts`: the three headlines, and none of the later dots before the second button.
+
+**Boss shape.** A crowd that all looks at the player:
+
+```ts
+'debating-models': {
+  face: { x: 226, width: 108, height: 320 },
+  isWatching: true,
+  bars: [
+    { x: 30, width: 54, height: 250, tone: 'light' },
+    { x: 476, width: 54, height: 244, tone: 'light' },
+    { x: 92, width: 54, height: 256, tone: 'mid' },
+    { x: 414, width: 54, height: 248, tone: 'mid' },
+    { x: 154, width: 54, height: 252, tone: 'light' },
+    { x: 352, width: 54, height: 246, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** models from different companies (claim 129), which can help, and question 3 says so. The lesson must say "copies" and never "models" alone.
+
+**Acceptance Criteria:**
+- `/?lesson=debating-models&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The two dots in the middle can be seen before the argument, and are gone after it
+- Nothing says that a debate is worse than one answer. Much of its gain comes from the vote
+- "When a grader repeats itself" and "One message or six?" play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1474 · Score zero and come close
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the note, which has belief 34 for this lesson and calls it partly right: some jumps are real. This one is narrower. It is about what a score of zero tells you when only a perfect result counts.
+
+**Value alone:** a player gets zero twice, and sees that the second zero is a different one.
+
+**Work, the lesson** `abilities-that-seem-to-jump`:
+
+```ts
+title: 'Zero out of ten',
+bet: { saidIn: 'Said about a failed test', belief: 'Zero out of ten. It\'s not even close.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2023, researchers looked again at skills that seemed to appear out of nowhere in large models. Many of them had grown smoothly. The score had counted only perfect results.',
+    claimId: 'llm_fundamentals-63',
+    note: 'The ten crosswords here are made up. The study is real.',
+},
+decide: {
+    who: 'Milo',
+    ask: 'The AI plans our class trips. A plan has ten parts, and it only passes if all ten are right. It has failed every time, so we want to give up on it. Is that right?',
+    job: {
+        title: 'One trip plan, ten parts',
+        unit: 'parts counted',
+        before: { label: 'All or nothing', good: 0 },
+        after: { label: 'Part by part', good: 8 },
+    },
+    options: [
+        {
+            text: 'Yes. Zero means that it can\'t do this.',
+            reply: 'So I planned all ten parts by hand again. It took the whole weekend.',
+        },
+        {
+            text: 'No. Count how many parts it gets right.',
+            reply: 'It gets 8 of 10. Now I only do the bus times and the budget.',
+            right: true,
+        },
+        {
+            text: 'No. Keep trying until one plan passes.',
+            reply: 'Thirty plans, and not one passed. I still have no idea how close they were.',
+        },
+    ],
+    walkedIn: 'Zero means that it\'s not even close.',
+    leaving: 'If only perfect counts, zero hides how close it is. Count the parts.',
+},
+boss: {
+    belief: 'Zero means that it\'s not even close.',
+    leaving: 'If only perfect counts, zero hides how close it is. Count the parts.',
+    excuses: ['Zero is zero.', 'It didn\'t get a single one!', 'Call me when it passes.'],
+},
+prove: ['llm_fundamentals-63'],
+```
+
+**The questions:** what made the largest model's skill look sudden, how many forms get accepted when 99 percent of the fields are right, and what would have shown how close the audit reports were.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. Like "One message or six?", this entry has `laterShots`, so the rings stand there from the start. Here the inner ring is
+the bullseye, with a radius of 120 around `CENTER`, and only a dot inside it scores:
+
+1. Ten dots of a small model land far out, at 330,120 · 610,260 · 680,470 · 590,720 · 380,830 · 150,760 · 60,660 · 130,180 · 500,160 · 700,600
+2. The player hears that a bigger model scored zero, too, and puts the circle where they think its ten dots will land
+3. Ten new dots land right around the bullseye, at 330,305 · 455,360 · 490,480 · 440,600 · 345,640 · 215,595 · 165,500 · 190,375 · 260,310 · 400,320. Not one is inside
+
+| Where | Words |
+|---|---|
+| Headline before | Only a bullseye counts. |
+| Line under it | Each dot is a crossword that a small model filled in. With one wrong word, it scores nothing. |
+| First button | Hand out ten crosswords |
+| Headline while aiming | Zero out of ten. |
+| Line under it | A bigger model gets ten, and it scores zero, too. Put the circle where you think its crosswords land. |
+| Second button | Show the bigger model |
+| Name of the circle | Your circle |
+| Headline after | Zero again. But look how close. |
+| The circle is within 210 of the middle | The same zero, and hardly a word wrong. |
+| The circle is anywhere else | You read the zero as “far away”. The bigger model had hardly a word wrong. |
+| Line under each of them | The score is the same for both. It can't tell you which one is nearly there. |
+
+- The status line says `The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.` Before the end, a screen reader hears where the circle is, counted
+  from the middle
+- `Show me the answer` puts the circle at 330,305, on the ring where the new dots land
+- The dots must be seen to miss. At 390 px a dot is small, so check that none seems to touch the inner ring
+
+**Tests:** `find-the-target.test.ts`: all ten first dots more than 300 from the middle, all ten later ones between 131 and 208, and the verdict at 210 and 211. `find-the-target-toy.test.ts`: the three headlines, and none of the later dots before the second button.
+
+**Boss shape.** Nothing, nothing, nothing, and then a wall:
+
+```ts
+'abilities-that-seem-to-jump': {
+  face: { x: 218, width: 124, height: 424 },
+  bars: [
+    { x: 30, width: 54, height: 24, tone: 'light' },
+    { x: 476, width: 54, height: 24, tone: 'light' },
+    { x: 92, width: 54, height: 24, tone: 'mid' },
+    { x: 414, width: 54, height: 24, tone: 'mid' },
+    { x: 154, width: 54, height: 24, tone: 'light' },
+    { x: 352, width: 54, height: 24, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** jumps that stay when you count the parts (claim 66), and forecasts from small models (claim 65).
+
+**Acceptance Criteria:**
+- `/?lesson=abilities-that-seem-to-jump&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that every jump goes away. The study says many
+- A job that starts at 0 of 10 draws its first bar as it should, and the change in the recap reads well
+- "When a grader repeats itself" and "One message or six?" play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1475 · Swap in the big model and lose "I don't know"
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** belief 32 of the note. The old title gives the answer away.
+
+**Value alone:** a player moves up to a bigger model twice, and sees the gaps fill up with wrong answers.
+
+**Work, the lesson** `bigger-is-not-better-at-everything`:
+
+```ts
+title: 'We moved up a size',
+bet: { saidIn: 'Said about an upgrade', belief: 'It\'s the big model. It\'ll tell me when it\'s guessing.' },
+play: {
+    toy: 'shield',
+    study: 'In 2024, a study in Nature followed three families of models as they grew and were trained to follow instructions. They avoided fewer questions, and more often gave a wrong answer that sounds right.',
+    claimId: 'llm_fundamentals-67',
+    note: 'The counts here are made up. The study is real.',
+},
+decide: {
+    who: 'Dana',
+    ask: 'The AI names the birds in our members\' photos. The small model left the hard ones blank, and a person did those. The big one never leaves a blank, and 5 of 10 hard ones are wrong. What now?',
+    job: {
+        title: 'Ten hard photos',
+        unit: 'got the right bird',
+        before: { label: 'The big model decides', good: 5 },
+        after: { label: 'A person gets the hard ones', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep it. If it weren\'t sure, it would leave a blank.',
+            reply: 'It hasn\'t left one blank yet. 5 of 10 hard ones are still wrong.',
+        },
+        {
+            text: 'Move up to the biggest one.',
+            reply: 'It fills in every name, and it writes more about each bird. 5 of 10 hard ones are still wrong.',
+        },
+        {
+            text: 'Send every dark or blurry photo to a person, whatever the model says.',
+            reply: 'Our bird expert got 9 of 10. The tenth photo was mostly branch.',
+            right: true,
+        },
+    ],
+    walkedIn: 'The big one tells me when it\'s guessing.',
+    leaving: 'A bigger model may say “I don\'t know” less often, not more. Decide yourself what a person checks.',
+},
+boss: {
+    belief: 'The big one tells me when it\'s guessing.',
+    leaving: 'A bigger model may say “I don\'t know” less often, not more. Decide yourself what a person checks.',
+    excuses: ['I don\'t guess. I\'m the big one.', 'Blanks are for small models.', 'Have you seen my exam scores?'],
+},
+prove: ['llm_fundamentals-67'],
+```
+
+**The questions:** what stands among the new answers to hard questions, what to check when the editors report fewer problems, and what the switch did to the experts who get the questions that a bot can't answer.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 hard questions, and a dot inside is one that got a wrong answer. The
+others got a right one, or an "I don't know". The rounds get worse, so `neverHolds` is set, as in "Eighty rules in one prompt":
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| The small model | 30 | 30 wrong. | It got some right. For many others it said that it didn't know. | Ask 100 hard questions |
+| A bigger one | 42 | 42 wrong. | It knows more, and it says “I don't know” less often. So more wrong answers get through. | Move up a size |
+| The biggest one | 71 | 71 wrong. | It hardly ever says “I don't know”. It sounds the same when it's wrong. | Move up again |
+
+- Before the first round: the headline `Ask the hard ones.`, with "These 100 questions are hard. You want an answer, or an honest “I don't know”."
+- The gate is labeled `“I don't know”` in each round, and the drawing says `The line shows where it says that it doesn't know.`
+- The table says `30 wrong`. Its caption is `Hard questions with a wrong answer, out of 100`
+- The status line says `30 of 100 hard questions got a wrong answer.` The drawing says `A shield with 30 wrong answers inside it. The other 70 were right, or it said that it didn't know.`
+- The line beside the study is "On most questions, a bigger model is right more often."
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and each round has more inside than the one before. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
+
+**Boss shape.** Small, bigger, biggest:
+
+```ts
+'bigger-is-not-better-at-everything': {
+  face: { x: 218, width: 124, height: 430 },
+  bars: [
+    { x: 30, width: 54, height: 60, tone: 'light' },
+    { x: 476, width: 54, height: 60, tone: 'light' },
+    { x: 92, width: 54, height: 150, tone: 'mid' },
+    { x: 414, width: 54, height: 150, tone: 'mid' },
+    { x: 154, width: 54, height: 240, tone: 'light' },
+    { x: 352, width: 54, height: 240, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** tasks that a small model does better (claims 68 and 72), and a model that says what it knows is false (claim 71).
+
+**Acceptance Criteria:**
+- `/?lesson=bigger-is-not-better-at-everything&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that a bigger model is right more often on most questions, so nobody leaves with "bigger is worse"
+- "When it doesn't know" is about a question with no answer, and this one is about the size of a model. Play both
+- The four older lessons with the shield play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
+### QUIZ-1476 · Pull out the line that it thought about
+
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** nothing
+**Discovered by:** the note, which has belief 36 for this lesson and calls it partly right: more thinking does help on some hard problems. This one is new, from claim 113, and is about what you paste in.
+
+**Value alone:** a player finds the useless detail that a model built its answer on.
+
+**Work, the lesson** `where-reasoning-models-break`:
+
+```ts
+title: 'Paste in everything',
+bet: { saidIn: 'Said about a model that reasons', belief: 'It thinks now, so it\'ll ignore what doesn\'t matter.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2025, the longer Claude models reasoned, the more they could get distracted by details that don\'t matter. OpenAI\'s o-series went wrong in another way: it stuck too closely to the way a problem was presented.',
+    claimId: 'llm_fundamentals-113',
+    note: 'The trip is made up. The study is real.',
+},
+decide: {
+    who: 'Otto',
+    ask: 'The AI works out how much paint each room needs. I paste in the whole folder, with the emails and the garden plans, and 5 of 10 amounts are wrong. Should I give it more time to think?',
+    job: {
+        title: 'Ten rooms',
+        unit: 'had the right amount',
+        before: { label: 'The whole folder', good: 5 },
+        after: { label: 'Only the walls', good: 9 },
+    },
+    options: [
+        {
+            text: 'No. Paste in the size of the walls, and nothing else.',
+            reply: '9 of 10 amounts are right. In the tenth room I had measured the door as well.',
+            right: true,
+        },
+        {
+            text: 'Yes. Then it\'ll see what it can skip.',
+            reply: 'It thought for ten minutes, and then it painted the garden wall, too. 5 of 10 are still wrong.',
+        },
+        {
+            text: 'No. Add more about each room, so that it has the whole picture.',
+            reply: 'Now it also counts the curtains. 5 of 10 are still wrong.',
+        },
+    ],
+    walkedIn: 'It\'ll ignore what doesn\'t matter.',
+    leaving: 'A model that thinks longer can get more distracted. Leave out what it doesn\'t need.',
+},
+boss: {
+    belief: 'It\'ll ignore what doesn\'t matter.',
+    leaving: 'A model that thinks longer can get more distracted. Leave out what it doesn\'t need.',
+    excuses: ['More context is always better.', 'It\'s smart enough to skip that.', 'Hm, tell me more about the weather.'],
+},
+prove: ['llm_fundamentals-113'],
+```
+
+**The questions:** what longer thinking does to the count of the fruit, which change takes away the odd forecasts, and what pulled the model away from the question about the room.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry. Here the seven pages are the lines of one message about a school trip:
+
+| Name | Text |
+|---|---|
+| The plan | We're going to the lake on Saturday. |
+| The group | 5 adults and 14 children are coming. |
+| The lunch | We'll eat at noon. |
+| **The weather** | There's a 30% chance of rain. |
+| The bus | The bus is blue, and it has a radio. |
+| The way | The drive takes 40 minutes. |
+| The thanks | Thanks for your help! |
+
+- `speaker` is `The model`, and the question is `How many seats do we need?`
+- With `The weather` it says `About 13. Some may stay home if it rains.`, because 30% off 19 is a little over 13. Without it, it says `19.`
+- Both answers need `The group`, so that is the `rule`, with `isInWrongAnswer`. Without that line it says `You didn't say who's coming.`, whether the weather is out or not
+
+| Where | Words |
+|---|---|
+| Headline before | What threw it off? |
+| Line under it | It wrote a whole page of reasoning, and still got it wrong. Pull one line out and ask again. |
+| Label of the list | Pull out one line at a time |
+| In the list of answers | `The bus pulled out`, and `All seven lines` at the start |
+| Headline after | It was the weather. |
+| Line under it | Nobody asked about rain. But the number was there, so it found a use for it. |
+| Way on | Now help Otto |
+
+**Tests:** `pull-a-page.test.ts`: the wrong answer with each of the other lines out, the right one without the weather, and the third one without the group. `pull-a-page-toy.test.ts`: the words of this lesson, and nothing that names the right line before the player has found it.
+
+**Boss shape.** A wall that gets more and more crowded:
+
+```ts
+'where-reasoning-models-break': {
+  face: { x: 218, width: 124, height: 386 },
+  bars: [
+    { x: 30, width: 54, height: 140, tone: 'light' },
+    { x: 476, width: 54, height: 200, tone: 'light' },
+    { x: 92, width: 54, height: 330, tone: 'mid' },
+    { x: 414, width: 54, height: 110, tone: 'mid' },
+    { x: 154, width: 54, height: 220, tone: 'light' },
+    { x: 352, width: 54, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** facts from memory, which longer thinking can make worse (claim 111), and puzzles that are too hard (claim 112).
+
+**Acceptance Criteria:**
+- `/?lesson=where-reasoning-models-break&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- "How long to let it think" has a belief about time, and this one is about what goes in. Play both, and check that they don't feel like one lesson
+- Nothing says that every model family gets distracted in the same way
+- The three older lessons with this toy play as before
+
+**Shipped:** 2027-01-01, `528c5559` with the words of the toy, the lesson and the boss. The user said that it ships.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -3967,7 +6195,7 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1424 | Drop the hover color of a button after a tap | E109 Lessons You Play | P3 | No |
 | QUIZ-1425 | Keep the header off the focused control at 400% zoom | E109 Lessons You Play | P3 | No |
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
-| QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | No |
+| QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | Yes |
 | QUIZ-1456 | Keep the first answer in sight after the run ends | E109 Lessons You Play | P3 | No |
 | QUIZ-1457 | Keep the words on a button of the target toy under the mouse | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1458 | Make the tests of six toys notice what they miss | E109 Lessons You Play | P3 | No |
@@ -3999,3 +6227,30 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | Yes |
 | QUIZ-1454 | Find the line that it almost wrote another way | E113 Four Sampling Lessons You Play | P2 | Yes |
+| QUIZ-1459 | Find the word that it can't count | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1460 | Stop it when it writes what it expects | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1461 | Draw how often it knew it the other way round | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1462 | Paste more until it copies | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1463 | Tell it the version and get the old call | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1464 | Draw how many files had a mistake | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1465 | Look up the paper that looks real | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1466 | Give it more reasons and no more right answers | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1467 | Draw how much surer it is when it's right | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1468 | Pull out the points for a sure tone | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1469 | Ask it nine more times | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1470 | Let it check itself, then let the tests | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1471 | Train it until everybody likes it | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1472 | Stop it when it says sorry | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1473 | Let ten copies talk until they agree | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1474 | Score zero and come close | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1475 | Swap in the big model and lose "I don't know" | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1476 | Pull out the line that it thought about | E114 The Rest Of How LLMs Work You Play | P2 | Yes |
+| QUIZ-1477 | Show what a pull did on a phone | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1478 | Correct the base of one change in seven | E109 Lessons You Play | P2 | No |
+| QUIZ-1479 | Keep both answers of a low chart on a phone | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1480 | Pin the answer only after the first pull | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1481 | Make two target pictures agree with their words | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1482 | Show the line that the player missed on a phone | E109 Lessons You Play | P2 | Yes |
+| QUIZ-1483 | Fix four small mismatches in two toys | E109 Lessons You Play | P3 | Yes |
+| QUIZ-1484 | Hold the words of the last 18 lessons in tests | E109 Lessons You Play | P3 | No |
+| QUIZ-1485 | Keep the desktop layout of the shelf with a large font | E109 Lessons You Play | P3 | Yes |

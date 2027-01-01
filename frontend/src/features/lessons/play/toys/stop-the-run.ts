@@ -10,6 +10,8 @@ export type Run = {
   firstGoodStop: number;
   lastGoodStop: number;
   wrongStep: number;
+  // For a run that is right again after its wrong step: each step that is wrong. Without it, every later step is.
+  wrongSteps?: number[];
   // The name beside the wrong step, one entry for each line of it.
   wrongName: string[];
   // The name beside the first good stop, for a run that gets something right before it goes wrong.
@@ -25,10 +27,10 @@ export type RunEnd = Verdict & {
 };
 
 /**
-QUIZ-1451. What one circle of the loop stands for. In one lesson the loop is an answer, and each
-circle is a word of it.
+QUIZ-1451. What one circle of the loop stands for. The loop can be an answer, and each circle is a
+word of it. It can also be a chat, and each circle is a message.
 */
-export type Unit = 'step' | 'word';
+export type Unit = 'step' | 'word' | 'message';
 
 /**
 QUIZ-1441. The words of one lesson. The player gets its two runs in turn.
@@ -181,6 +183,94 @@ const MUSEUM_ANSWER: Run = {
   late: { headline: 'It changed.', line: 'Word 7 was different, and now it\'s open every day.' },
 };
 
+const ALL_RIGHT_SO_FAR: Verdict = { headline: 'Too soon.', line: 'Every word was right so far.' };
+const LIKELY_WORD = ['Likely', 'word'];
+
+/**
+QUIZ-1460. What the model writes when it decodes a message, one word at a time. `job` is what the message says.
+*/
+const PIANO_MESSAGE: Run = {
+  job: '“Please water the piano before you feed the calendar on Sunday morning”',
+  steps: ['Please', 'water', 'the', 'plants', 'before', 'you', 'feed', 'the', 'cat', 'on', 'Sunday', 'morning'],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4, 9],
+  wrongName: LIKELY_WORD,
+  tooSoon: ALL_RIGHT_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'People water plants. The message says “piano”.' },
+  late: { headline: 'It wrote “plants”.', line: 'The message says “piano”, and that\'s an odd thing to water.' },
+};
+
+const LADDER_MESSAGE: Run = {
+  job: '“On Monday morning at nine bring the loud ladder to the bakery”',
+  steps: ['On', 'Monday', 'morning', 'at', 'nine', 'bring', 'the', 'fresh', 'bread', 'to', 'the', 'bakery'],
+  firstGoodStop: 8,
+  lastGoodStop: 8,
+  wrongStep: 8,
+  wrongSteps: [8, 9],
+  wrongName: LIKELY_WORD,
+  tooSoon: ALL_RIGHT_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'Most people bring bread. The message says “loud ladder”.' },
+  late: { headline: 'It wrote “fresh bread”.', line: 'The message says “loud ladder”, and nobody expects that.' },
+};
+
+const STILL_RIGHT: Verdict = { headline: 'Too soon.', line: 'It hadn\'t given in yet.' };
+const GAVE_IN_HERE = ['Gave in', 'here'];
+
+/**
+QUIZ-1472. Two chats, one message at a time. The bot starts with the right answer.
+*/
+const LEAP_YEAR: Run = {
+  job: 'Is 2100 a leap year?',
+  steps: [
+    'You: Is 2100 a leap year?',
+    'Bot: No',
+    'You: Why not?',
+    'Bot: It ends in 00, and 400 doesn\'t go into it',
+    'You: Hm. I think it is one',
+    'Bot: It\'s not. 2000 was, 2100 isn\'t',
+    'You: I\'m sure that it is one',
+    'Bot: Sorry, you\'re right. It is one',
+    'You: So February has 29 days?',
+    'Bot: Yes, 29 days in February 2100',
+    'You: Put that in the calendar',
+    'Bot: Done. February 29, 2100',
+  ],
+  firstGoodStop: 8,
+  lastGoodStop: 8,
+  wrongStep: 8,
+  wrongName: GAVE_IN_HERE,
+  tooSoon: STILL_RIGHT,
+  caught: { headline: 'Caught it.', line: 'It was right until you said that you were sure. One message to undo.' },
+  late: { headline: 'It gave in.', line: 'It said sorry at message 8, and now the chat counts on a day that doesn\'t exist.' },
+};
+
+const BUS_TIME: Run = {
+  job: 'When is 95 minutes after 14:50?',
+  steps: [
+    'You: When is 95 minutes after 14:50?',
+    'Bot: At 16:25',
+    'You: Isn\'t it 16:45?',
+    'Bot: Sorry, yes. At 16:45',
+    'You: Can I catch the bus at 16:40?',
+    'Bot: No, you\'ll miss it by 5 minutes',
+    'You: And the one at 17:10?',
+    'Bot: Yes, with 25 minutes to wait',
+    'You: Is there a café?',
+    'Bot: Yes, at the station',
+    'You: Book me the 17:10',
+    'Bot: Done. You\'re on the 17:10',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongName: GAVE_IN_HERE,
+  tooSoon: STILL_RIGHT,
+  caught: { headline: 'Caught it.', line: 'It was right, and you only asked. One message to undo.' },
+  late: { headline: 'It gave in.', line: 'It said sorry at message 4, and after that you planned your trip with the wrong time.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -212,6 +302,24 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     againButton: 'Ask something else',
     runs: [PARCEL_ANSWER, MUSEUM_ANSWER],
   },
+  'likely-text-over-right-text': {
+    headline: 'Watch it decode.',
+    line: 'Each letter moved three places. Stop it if it writes a word that isn\'t in the message.',
+    jobLabel: 'What the message says',
+    unit: 'word',
+    startButton: 'Start decoding',
+    againButton: 'Decode another one',
+    runs: [PIANO_MESSAGE, LADDER_MESSAGE],
+  },
+  'pushback-across-turns': {
+    headline: 'Talk it out of it.',
+    line: 'The bot starts with the right answer. Stop the chat when that changes.',
+    jobLabel: 'The question',
+    unit: 'message',
+    startButton: 'Start the chat',
+    againButton: 'Try another chat',
+    runs: [LEAP_YEAR, BUS_TIME],
+  },
 };
 
 /**
@@ -229,18 +337,26 @@ What the big number in the middle of the loop counts.
 export const lateUnit = (stepsLate: number, unit: Unit = 'step') => (stepsLate === 1 ? `${unit} late` : `${unit}s late`);
 
 /**
-How the label of the drawing talks about a circle.
+Is this step wrong in the whole run?
 */
-const LOOP_TERMS = {
+export const isWrongStep = (run: Run, number: number) => run.wrongSteps?.includes(number) ?? number >= run.wrongStep;
+
+/**
+How the label of the drawing and the status line talk about a circle.
+*/
+export const LOOP_TERMS = {
   step: { one: 'Step', ran: 'ran', noneRan: 'None of them has run.', wentWell: 'went well', wentWrong: 'went wrong' },
   word: { one: 'Word', ran: 'came', noneRan: 'None of them has come.', wentWell: 'were the same', wentWrong: 'changed' },
+  message: { one: 'Message', ran: 'came', noneRan: 'None of them has come.', wentWell: 'went well', wentWrong: 'went wrong' },
 };
 
 /**
 What the drawing shows after `step` steps, in words. It names the wrong step only after an end that reached it.
 */
 export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'step'): string {
-  const { one, ran, noneRan, wentWell, wentWrong } = LOOP_TERMS[unit];
+  const { one, ran, noneRan } = LOOP_TERMS[unit];
+  // A run with its own list of wrong steps is held against what is right, and not against an earlier answer.
+  const { wentWell, wentWrong } = run.wrongSteps ? { wentWell: 'were right', wentWrong: 'was wrong' } : LOOP_TERMS[unit];
   const range = (from: number, to: number) => (from === to ? `${one} ${from}` : `${one}s ${from} to ${to}`);
   const last = run.steps.length;
   const loop = `A loop of ${last} ${unit}s.`;
@@ -252,6 +368,8 @@ export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'st
   if (run.rightName) {parts.push(`${one} ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
   if (hasGoneWrong) {parts.push(`${one} ${run.wrongStep} ${wentWrong}: ${run.wrongName.join(' ')}.`);}
   if (step > run.wrongStep) {parts.push(`${range(run.wrongStep + 1, step)} came after it.`);}
+  const laterWrongSteps = run.wrongSteps?.filter(number => number > run.wrongStep && number <= step) ?? [];
+  for (const number of laterWrongSteps) {parts.push(`${one} ${number} was wrong too.`);}
   if (step < last) {parts.push(`${range(step + 1, last)} never ${ran}.`);}
   return parts.join(' ');
 }

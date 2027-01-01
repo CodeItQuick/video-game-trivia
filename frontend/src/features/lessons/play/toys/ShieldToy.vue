@@ -33,7 +33,9 @@ const drawing = computed(() => {
   return gate ? `${dots} ${gate.drawn}` : dots;
 });
 
-const goOn = (event: MouseEvent) => {
+const headlineElement = useTemplateRef<HTMLElement>('headlineElement');
+
+const goOn = async (event: MouseEvent) => {
   // The second click of a double-click would send a round before the player sees the last one.
   if (event.detail > 1) {return;}
   if (isMade.value) {
@@ -41,9 +43,11 @@ const goOn = (event: MouseEvent) => {
     return;
   }
   played.value += 1;
+  await nextTick();
+  // On a phone the button is under the drawing, so the headline of the round can be off the screen. jsdom has no scrollIntoView.
+  headlineElement.value?.scrollIntoView?.({ block: 'nearest' });
 };
 
-const headlineElement = useTemplateRef<HTMLElement>('headlineElement');
 // The text button goes away with the press, so the focus moves to the verdict.
 const showAnswer = async () => {
   played.value = rounds.value.length;
@@ -111,6 +115,8 @@ const showAnswer = async () => {
 }
 
 .shield__headline {
+  /* The sticky header does not cover it. */
+  scroll-margin-top: 6rem;
   margin-bottom: 14px;
   font-size: 3.5rem;
   font-weight: 700;

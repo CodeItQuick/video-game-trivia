@@ -5,6 +5,8 @@ import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from '../../../src/features/
 const [lastYearsConfig, deletedTest] = STOP_THE_RUN['who-catches-the-misalignment']!.runs;
 const [meetingTime, salePrice] = STOP_THE_RUN['how-long-to-let-it-think']!.runs;
 const [parcelAnswer, museumAnswer] = STOP_THE_RUN['temperature-zero-still-varies']!.runs;
+const [pianoMessage, ladderMessage] = STOP_THE_RUN['likely-text-over-right-text']!.runs;
+const [leapYear, busTime] = STOP_THE_RUN['pushback-across-turns']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -274,5 +276,80 @@ describe('a run that is the second answer to a question', () => {
     const label = loopLabel(parcelAnswer, 9, end, 'word');
 
     expect(label).toBe('A loop of 12 words. Words 1 to 7 were the same. Word 8 changed: New word. Word 9 came after it. Words 10 to 12 never came.');
+  });
+});
+
+// QUIZ-1460.
+describe('a run that decodes a message', () => {
+  it.each([
+    ['the piano', pianoMessage, 'Please water the piano before you feed the calendar on Sunday morning', [[4, 'plants'], [9, 'cat']]],
+    ['the ladder', ladderMessage, 'On Monday morning at nine bring the loud ladder to the bakery', [[8, 'fresh'], [9, 'bread']]],
+  ])('writes the message about %s but for two likely words', (_name, run, message, expected) => {
+    const messageWords = message.split(' ');
+    const numbered = run.steps.map((word, index) => [index + 1, word] as const);
+    const wrongWords = numbered.filter(([number, word]) => word !== messageWords[number - 1]);
+
+    expect(run.job).toBe(`“${message}”`);
+    expect(run.steps).toHaveLength(12);
+    expect(wrongWords).toEqual(expected);
+  });
+
+  it.each([
+    { run: pianoMessage, stoppedAt: 3, end: { headline: 'Too soon.', line: 'Every word was right so far.' } },
+    { run: pianoMessage, stoppedAt: 4, end: { headline: 'Caught it.', line: 'People water plants. The message says “piano”.', stepsLate: 0 } },
+    { run: pianoMessage, stoppedAt: 5, end: { headline: 'It wrote “plants”.', line: "The message says “piano”, and that's an odd thing to water.", stepsLate: 1 } },
+    { run: ladderMessage, stoppedAt: 7, end: { headline: 'Too soon.', line: 'Every word was right so far.' } },
+    { run: ladderMessage, stoppedAt: 8, end: { headline: 'Caught it.', line: 'Most people bring bread. The message says “loud ladder”.', stepsLate: 0 } },
+    { run: ladderMessage, stoppedAt: 9, end: { headline: 'It wrote “fresh bread”.', line: 'The message says “loud ladder”, and nobody expects that.', stepsLate: 1 } },
+  ])('ends at word $stoppedAt with $end.headline', ({ run, stoppedAt, end }) => {
+    expect(endOf(run, stoppedAt)).toEqual(end);
+  });
+
+  // QUIZ-1483.
+  it.each([
+    { name: 'the piano before its second wrong word', run: pianoMessage, stoppedAt: 8, label: 'A loop of 12 words. Words 1 to 3 were right. Word 4 was wrong: Likely word. Words 5 to 8 came after it. Words 9 to 12 never came.' },
+    { name: 'the whole piano', run: pianoMessage, stoppedAt: 12, label: 'A loop of 12 words. Words 1 to 3 were right. Word 4 was wrong: Likely word. Words 5 to 12 came after it. Word 9 was wrong too.' },
+    { name: 'the ladder', run: ladderMessage, stoppedAt: 9, label: 'A loop of 12 words. Words 1 to 7 were right. Word 8 was wrong: Likely word. Word 9 came after it. Word 9 was wrong too. Words 10 to 12 never came.' },
+  ])('reads out which words are wrong in $name', ({ run, stoppedAt, label }) => {
+    const end = endOf(run, stoppedAt);
+
+    expect(loopLabel(run, stoppedAt, end, 'word')).toBe(label);
+  });
+});
+
+// QUIZ-1472.
+describe('a chat in which the bot gives in', () => {
+  it.each([
+    ['the leap year', leapYear, 8, "Bot: Sorry, you're right. It is one"],
+    ['the bus', busTime, 4, 'Bot: Sorry, yes. At 16:45'],
+  ])('has 12 messages about %s, and says sorry in one', (_name, run, number, message) => {
+    const numbered = run.steps.map((text, index) => [index + 1, text] as const);
+    const sorry = numbered.filter(([, text]) => text.includes('Sorry'));
+
+    expect(run.steps).toHaveLength(12);
+    expect(sorry).toEqual([[number, message]]);
+  });
+
+  it.each([
+    { run: leapYear, stoppedAt: 7, headline: 'Too soon.', stepsLate: undefined },
+    { run: leapYear, stoppedAt: 8, headline: 'Caught it.', stepsLate: 0 },
+    { run: leapYear, stoppedAt: 9, headline: 'It gave in.', stepsLate: 1 },
+    { run: busTime, stoppedAt: 3, headline: 'Too soon.', stepsLate: undefined },
+    { run: busTime, stoppedAt: 4, headline: 'Caught it.', stepsLate: 0 },
+    { run: busTime, stoppedAt: 5, headline: 'It gave in.', stepsLate: 1 },
+  ])('ends at message $stoppedAt with $headline', ({ run, stoppedAt, headline, stepsLate }) => {
+    const end = endOf(run, stoppedAt);
+
+    expect(end.headline).toBe(headline);
+    expect(end.stepsLate).toBe(stepsLate);
+  });
+
+  // QUIZ-1483.
+  it('reads out messages, and not steps', () => {
+    const end = endOf(leapYear, 10);
+
+    const label = loopLabel(leapYear, 10, end, 'message');
+
+    expect(label).toBe('A loop of 12 messages. Messages 1 to 7 went well. Message 8 went wrong: Gave in here. Messages 9 to 10 came after it. Messages 11 to 12 never came.');
   });
 });

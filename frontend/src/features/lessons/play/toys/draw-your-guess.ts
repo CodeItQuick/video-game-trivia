@@ -73,6 +73,49 @@ export function tricksLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1461. How often GPT-4 named a celebrity's parent, and how often it named the celebrity from the
+parent, in percent. Claim llm_fundamentals-97.
+*/
+export const PARENTS = { parent: 79, celebrity: 33 };
+
+export function celebrityLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 70) {return `${drew} It's the same fact, and it was much harder to reach from the other side.`;}
+  if (guess >= 45) {return `${drew} You expected it to fall, and it fell further still.`;}
+  if (guess >= 23) {return `${drew} That's close. Knowing one side often didn\'t give it the other.`;}
+  return `${drew} It fell, but not that far.`;
+}
+
+/**
+QUIZ-1464. How many of 100 AI-written files had at least one mistake with a library. Claim llm_fundamentals-82.
+*/
+export const FILES_WITH_A_MISTAKE = 84;
+
+export function filesLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 96) {return `${drew} It wasn't quite that many.`;}
+  if (guess >= 74) {return `${drew} That's close. Most files had something wrong.`;}
+  if (guess >= 40) {return `${drew} You had your doubts, and it was more than that.`;}
+  return `${drew} It was most of the files, not a few.`;
+}
+
+/**
+QUIZ-1467. How many points surer 12 models were when they were right than when they were wrong: the
+smallest gap of a model and the largest. Claim llm_fundamentals-24.
+*/
+export const SURER_WHEN_RIGHT = { smallest: 0.6, largest: 5.4 };
+
+const pointsText = (points: number): string => `${points} ${points === 1 ? 'point' : 'points'}`;
+
+export function gapLineFor(guess: number): string {
+  const drew = `You drew ${pointsText(guess)}.`;
+  if (guess >= 20) {return `${drew} It sounded almost as sure when it was wrong.`;}
+  if (guess >= 6) {return `${drew} You had your doubts, and the gap was smaller still.`;}
+  if (guess >= 1) {return `${drew} That's right in the range.`;}
+  return `${drew} There was a gap, but only a small one.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -190,5 +233,66 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: tricksLineFor,
     pictureFor: guess => `Clear requirements: ${TRAINING.requirements}%. Your bar for tricks: ${guess}%.`,
     resultFor: guess => `Training in clear requirements made prompts ${TRAINING.requirements}% better. You drew ${guess}% for training in prompting tricks. It made prompts ${TRAINING.tricks}% better.`,
+  },
+  'a-is-b-but-not-b-is-a': {
+    fromGround: true,
+    // It starts as high as the other way round, because that is what the belief says.
+    slider: { start: PARENTS.parent, min: 0, max: 100, step: 1 },
+    order: 'Turn it around.',
+    question: `GPT-4 could name a celebrity's parent ${PARENTS.parent}% of the time. Now it gets the parent. How often did it name the celebrity?`,
+    button: 'Ask for the celebrity',
+    verdict: `${PARENTS.celebrity}%.`,
+    takeaway: 'It had learned many of these facts from one side only.',
+    wayOn: 'So how do you ask?',
+    given: [{ kind: 'given', percent: PARENTS.parent, label: `${PARENTS.parent}%`, caption: 'Asked for the parent' }],
+    revealed: [{ kind: 'answer', percent: PARENTS.celebrity, label: `${PARENTS.celebrity}%`, caption: 'Asked for the celebrity' }],
+    guessCaption: 'Asked for the celebrity',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: celebrityLineFor,
+    pictureFor: guess => `Asked for the parent: ${PARENTS.parent}%. Your bar for the celebrity: ${guess}%.`,
+    resultFor: guess => `GPT-4 named the parent ${PARENTS.parent}% of the time. You drew ${guess}% for the celebrity. It named the celebrity ${PARENTS.celebrity}% of the time.`,
+  },
+  'apis-your-project-does-not-have': {
+    fromGround: true,
+    // It starts low, because the belief says that nearly every file is fine.
+    slider: { start: 4, min: 0, max: 100, step: 2 },
+    order: 'Draw it.',
+    question: 'An AI wrote 100 files that use libraries. How many of them had at least one mistake with a library?',
+    button: 'Show me the files',
+    verdict: `${FILES_WITH_A_MISTAKE}%.`,
+    takeaway: 'One wrong call is enough to spoil a file.',
+    wayOn: 'So how do you catch it?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: FILES_WITH_A_MISTAKE, label: `${FILES_WITH_A_MISTAKE}%`, caption: 'Files with a mistake' }],
+    guessCaption: 'Files with a mistake',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: filesLineFor,
+    pictureFor: guess => `Your bar for files with a mistake: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. Of 100 files, ${FILES_WITH_A_MISTAKE} had at least one mistake with a library.`,
+  },
+  // The only chart that counts points and not percent.
+  'how-sure-a-model-says-it-is': {
+    fromGround: true,
+    // It starts high, because the belief says that the number tells right from wrong.
+    slider: { start: 40, min: 0, max: 50, step: 1 },
+    order: 'Draw the gap.',
+    question: 'Twelve models said how sure they were of each answer. How many points surer were they when they were right?',
+    button: 'Show me the gap',
+    verdict: `${SURER_WHEN_RIGHT.smallest} to ${SURER_WHEN_RIGHT.largest} points.`,
+    takeaway: 'The number hardly tells a right answer from a wrong one.',
+    wayOn: 'So what do you check?',
+    given: [],
+    revealed: [
+      { kind: 'lowest', percent: SURER_WHEN_RIGHT.smallest, label: pointsText(SURER_WHEN_RIGHT.smallest), caption: 'Smallest gap' },
+      { kind: 'highest', percent: SURER_WHEN_RIGHT.largest, label: pointsText(SURER_WHEN_RIGHT.largest), caption: 'Largest gap' },
+    ],
+    guessCaption: 'Surer when right',
+    labelFor: pointsText,
+    drewFor: guess => `You drew ${pointsText(guess)}`,
+    lineFor: gapLineFor,
+    pictureFor: guess => `Your bar for how much surer they were when right: ${pointsText(guess)}.`,
+    resultFor: guess => `You drew ${pointsText(guess)}. Depending on the model, the gap was ${SURER_WHEN_RIGHT.smallest} to ${SURER_WHEN_RIGHT.largest} points.`,
   },
 };

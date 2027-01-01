@@ -28,6 +28,8 @@ const isOverCaption = computed(() => guess.value === -20 || guess.value === -25)
 
 // A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
+// Such a bar is only a few pixels high, so its number is large.
+const isTiny = (percent: number) => drawing.fromGround && percent < drawing.slider.max * 0.15;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
   // A short screen can end above the handle of a chart that stands on the ground.
@@ -41,10 +43,15 @@ const result = computed(() => drawing.resultFor(guess.value));
 
 // The button that was pressed goes away, so the focus moves to the headline that answers it.
 const headline = useTemplateRef<HTMLElement>('headline');
+const chart = useTemplateRef<HTMLElement>('chart');
 const reveal = async () => {
   done.value = true;
   await nextTick();
-  headline.value?.focus();
+  // The focus alone would put the headline in the middle of the screen, and the answers below it.
+  headline.value?.focus({ preventScroll: true });
+  const captions = drawing.fromGround ? chart.value!.querySelectorAll('.draw__caption') : [];
+  // The headline comes last, so it's the one in view when they don't all fit. jsdom has no scrollIntoView.
+  for (const element of [...captions, headline.value]) {element?.scrollIntoView?.({ block: 'nearest' });}
 };
 </script>
 
@@ -63,13 +70,13 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart }" :style="{ '--above': drawing.slider.max }">
+      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
             :key="bar.kind"
             class="draw__column"
-            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption, 'draw__column--tiny': bar.kind === 'answer' && bar.percent < 5 }]"
+            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption, 'draw__column--tiny': isTiny(bar.percent) }]"
             :style="{ '--percent': Math.abs(bar.percent) }"
           >
             <div v-if="bar.percent < 0" class="draw__bar"><strong>{{ -bar.percent }}%</strong> slower</div>
@@ -138,6 +145,8 @@ const reveal = async () => {
 }
 
 .draw__headline {
+  /* The sticky header does not cover it. */
+  scroll-margin-top: 6rem;
   margin: 16px 0 10px;
   font-size: 3.25rem;
   font-weight: 700;
@@ -325,9 +334,21 @@ const reveal = async () => {
 }
 
 @media (max-width: 1023.98px) {
+  /* The verdict takes more room than the question, so the chart gives some up to keep its captions on the screen. */
+  .draw__chart--ground.draw__chart--done:not(.draw__chart--flat) {
+    --unit: calc(clamp(150px, 100svh - 494px, 300px) / var(--above));
+  }
+
   /* Under a guess of 25, and under the half of its handle that hangs below it. */
   .draw__column--lowered .draw__caption {
     top: calc(var(--zero) + 25 * var(--unit) + 18px);
+  }
+}
+
+/* The site header takes one more line here. */
+@media (max-width: 339.98px) {
+  .draw__headline {
+    scroll-margin-top: 9rem;
   }
 }
 
@@ -416,7 +437,7 @@ const reveal = async () => {
   background-color: var(--cover-highlight);
 }
 
-/* A bar of 1% is only a few pixels high, so its number does the talking. */
+/* The number of such a bar does the talking. */
 .draw__column--tiny .draw__value {
   font-size: 1.75rem;
   line-height: 1;

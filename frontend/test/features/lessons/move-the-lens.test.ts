@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { CHECKOUT, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, RECIPE_PROMPT, REPORT_SCRIPT, SIGN_UP, SONG_PROMPT } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { CHECKOUT, CITY_PAPERS, endOf, FLAGGED_PACKAGES, LENSES, lookAt, ORDERS_SCRIPT, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -134,16 +134,6 @@ describe('the scripts with one line of doubt', () => {
 
     expect(verdict).toEqual({ headline, reason: 'The loop starts here. It had two good ways to go on, and nothing in the script shows it.' });
   });
-
-  it.each([
-    ['a flagged line', REPORT_SCRIPT, 8, 'It was almost sure of each word.'],
-    ['the loop of the report', REPORT_SCRIPT, 6, 'It almost loaded the whole file at once: 41% to 39%.'],
-    ['the loop of the orders', ORDERS_SCRIPT, 9, 'It almost wrote “For each order”: 38% to 36%.'],
-  ])('shows on %s how sure the model was', (_line, file, lineNumber, expected) => {
-    const shown = lookAt(file, lineNumber);
-
-    expect(shown).toBe(expected);
-  });
 });
 
 // QUIZ-1445.
@@ -185,5 +175,77 @@ describe('the prompts with one new space', () => {
 
     expect(shown).toHaveLength(14);
     expect(changed).toEqual([expected]);
+  });
+});
+
+// How often the letter of a line is in its word, as in “beekeeper, the e’s”.
+const lettersOf = (text: string) => {
+  const [word, rest] = text.split(', the ', 2);
+  const letter = rest!.replace('’s', '');
+  return word!.split(letter).length - 1;
+};
+
+// QUIZ-1459.
+describe('the lists of words with one that it miscounted', () => {
+  it.each([
+    ['the first list', RARE_WORDS, [1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1]],
+    ['the second list', PLAIN_WORDS, [1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  ])('has one word in %s whose letter comes back', (_list, file, expected) => {
+    const counts = file.lines.map(line => lettersOf(line.text));
+
+    expect(counts).toEqual(expected);
+  });
+});
+
+// QUIZ-1465.
+describe('the reading lists with one made-up paper', () => {
+  it.each([
+    ['the first list', SLEEP_PAPERS, ['Varga 2011, Sleep on night shifts', 'Varga 2014, Naps on night shifts']],
+    ['the second list', CITY_PAPERS, ['Haas 2015, Bees on roof gardens', 'Haas 2013, Wild flowers on roofs']],
+  ])('has two papers in %s by the author of the made-up one', (_list, file, expected) => {
+    const made = file.lines.find(line => line.bug)!;
+    const [author] = made.text.split(' ', 1);
+    const byAuthor = file.lines.map(line => line.text).filter(text => text.startsWith(author!));
+
+    expect(byAuthor).toEqual(expected);
+  });
+});
+
+// QUIZ-1459 and QUIZ-1465.
+describe('the two lists of each lesson', () => {
+  it.each([
+    ['found in the first words', RARE_WORDS, [3, 10], 'You found line 10.', 'The letter comes back again and again, and it lost count.'],
+    ['found in the second words', PLAIN_WORDS, [4], 'You found line 4.', 'The letter comes back again and again, and it lost count.'],
+    ['missed with looks at rare words only', RARE_WORDS, [3, 6, 11], 'You missed line 10.', 'It counted the rare words right. It lost count where a letter comes back.'],
+    ['missed with other looks at words', RARE_WORDS, [3, 1], 'You missed line 10.', "It's an ordinary word. But the letter comes back five times, and it lost count."],
+    ['missed in the second words', PLAIN_WORDS, [1], 'You missed line 4.', "It's an ordinary word. But the letter comes back five times, and it lost count."],
+    ['found in the first list', SLEEP_PAPERS, [9], 'You found line 9.', 'It has a DOI and a real author, and you looked it up anyway.'],
+    ['found in the second list', CITY_PAPERS, [1, 3], 'You found line 3.', 'It has a DOI and a real author, and you looked it up anyway.'],
+    ['missed with looks at papers with no DOI only', SLEEP_PAPERS, [3, 7, 12], 'You missed line 9.', 'The ones with no DOI were real. The made-up one had a DOI and a real author.'],
+    ['missed with other looks', SLEEP_PAPERS, [3, 5], 'You missed line 9.', 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.'],
+    ['missed in the second list', CITY_PAPERS, [5], 'You missed line 3.', 'It has a DOI and a real author. Only a lookup tells you that nobody wrote it.'],
+  ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
+    const verdict = endOf(file, looked);
+
+    expect(verdict).toEqual({ headline, reason });
+  });
+});
+
+// QUIZ-1417, QUIZ-1459 and QUIZ-1465.
+describe('a look at one line', () => {
+  it.each([
+    ['a flagged line', REPORT_SCRIPT, 8, 'It was almost sure of each word.'],
+    ['the loop of the report', REPORT_SCRIPT, 6, 'It almost loaded the whole file at once: 41% to 39%.'],
+    ['the loop of the orders', ORDERS_SCRIPT, 9, 'It almost wrote “For each order”: 38% to 36%.'],
+    ['beekeeper', RARE_WORDS, 10, 'It says 4. There are 5.'],
+    ['a rare word', RARE_WORDS, 3, 'It counted right.'],
+    ['assessments', PLAIN_WORDS, 4, 'It says 4. There are 5.'],
+    ['a paper with no DOI', SLEEP_PAPERS, 3, 'The journal has it.'],
+    ['the made-up paper', SLEEP_PAPERS, 9, 'The journal never printed this.'],
+    ['the made-up paper of the second list', CITY_PAPERS, 3, 'The journal never printed this.'],
+  ])('shows what is behind %s', (_line, file, lineNumber, expected) => {
+    const shown = lookAt(file, lineNumber);
+
+    expect(shown).toBe(expected);
   });
 });

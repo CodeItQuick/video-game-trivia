@@ -8,6 +8,9 @@ const ON_THE_GROUP = 'You put the bullseye on the group. Matching grades show yo
 const LUCKY = 'Lucky guess. Nothing in those ten grades told you to look there.';
 const NOT_FOOLED = 'You didn\'t trust the group, and that was right. But the grades couldn\'t tell you where to look instead.';
 
+// How far a dot is from the middle of the bullseye.
+const fromMiddle = ({ x, y }: Point) => Math.hypot(x - 330, y - 470);
+
 describe('the line under the headline', () => {
   it.each<[string, Point, string]>([
     ['on the group', { x: 540, y: 238 }, ON_THE_GROUP],
@@ -117,7 +120,6 @@ describe('the request in six messages', () => {
   const words = FIND_THE_TARGET['lost-across-turns']!;
   const SAME_AS_BEFORE = 'You expected the same as before. Two landed in the middle, and eight didn\'t.';
   const EXPECTED_MISSES = 'You expected them to miss. They did, but each in its own direction.';
-  const fromMiddle = ({ x, y }: Point) => Math.hypot(x - 330, y - 470);
 
   it('lands two of ten tries in the middle, and eight far from it', () => {
     const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
@@ -154,5 +156,86 @@ describe('the request in six messages', () => {
     const place = words.placeInWords(guess);
 
     expect(place).toBe(expected);
+  });
+});
+
+// QUIZ-1469.
+describe('the same sum nine more times', () => {
+  const words = FIND_THE_TARGET['better-signals-of-confidence']!;
+
+  it('has one first answer in the middle, and lands one of nine more on it', () => {
+    const far = words.laterShots!.filter(({ x, y }) => Math.hypot(x - 330, y - 470) > 150);
+
+    expect(words.shots).toEqual([{ x: 330, y: 470 }]);
+    expect(words.laterShots).toHaveLength(9);
+    expect(words.laterShots![0]).toEqual({ x: 330, y: 470 });
+    expect(far).toHaveLength(8);
+  });
+});
+
+// QUIZ-1473. The group is around (540, 238).
+describe('the ten copies that argue', () => {
+  const words = FIND_THE_TARGET['debating-models']!;
+
+  it('has six first answers near the group, and two in the middle', () => {
+    const nearGroup = words.shots.filter(({ x, y }) => Math.hypot(x - 540, y - 238) < 150);
+    const nearMiddle = words.shots.filter(({ x, y }) => Math.hypot(x - 330, y - 470) < 60);
+
+    expect(words.shots).toHaveLength(10);
+    expect(nearGroup).toHaveLength(6);
+    expect(nearMiddle).toHaveLength(2);
+  });
+
+  it('ends with all ten in the group', () => {
+    const farthest = Math.max(...words.laterShots!.map(({ x, y }) => Math.hypot(x - 540, y - 238)));
+
+    expect(words.laterShots).toHaveLength(10);
+    expect(farthest).toBeLessThan(40);
+  });
+});
+
+// QUIZ-1474. The bullseye has a radius of 120, and a dot one of 11.
+describe('the crosswords that score zero', () => {
+  const words = FIND_THE_TARGET['abilities-that-seem-to-jump']!;
+
+  it('land far out from the small model', () => {
+    const nearest = Math.min(...words.shots.map(shot => fromMiddle(shot)));
+
+    expect(words.shots).toHaveLength(10);
+    expect(nearest).toBeGreaterThan(300);
+  });
+
+  it('land right around the bullseye from the bigger one, and none touches it', () => {
+    const distances = words.laterShots!.map(shot => fromMiddle(shot));
+
+    expect(distances).toHaveLength(10);
+    expect(Math.min(...distances)).toBeGreaterThan(131);
+    expect(Math.max(...distances)).toBeLessThan(208);
+  });
+});
+
+// QUIZ-1469, QUIZ-1473 and QUIZ-1474.
+describe('the line for a circle of the player', () => {
+  const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
+  const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
+  const LEANED_THAT_WAY = 'Six of them leaned that way before the first word.';
+  const TRUSTED_TWO = 'You trusted the two that had it right. The others talked them out of it.';
+  const HALFWAY = 'They didn\'t meet halfway. They all went to where most of them stood.';
+
+  it.each<[string, string, Point, string]>([
+    ['better-signals-of-confidence', '90 from the middle', { x: 420, y: 470 }, ONE_LANDED],
+    ['better-signals-of-confidence', '91 from the middle', { x: 421, y: 470 }, HAD_DOUBTS],
+    ['debating-models', '90 from the group', { x: 630, y: 238 }, LEANED_THAT_WAY],
+    ['debating-models', '91 from the group', { x: 631, y: 238 }, HALFWAY],
+    ['debating-models', '90 from the middle', { x: 240, y: 470 }, TRUSTED_TWO],
+    ['debating-models', '91 from the middle', { x: 239, y: 470 }, HALFWAY],
+    ['abilities-that-seem-to-jump', '210 from the middle', { x: 540, y: 470 }, 'The same zero, and hardly a word wrong.'],
+    ['abilities-that-seem-to-jump', '211 from the middle', { x: 541, y: 470 }, 'You read the zero as “far away”. The bigger model had hardly a word wrong.'],
+  ])('of %s, %s', (lessonId, _place, guess, expected) => {
+    const { after } = FIND_THE_TARGET[lessonId]!;
+
+    const line = after.verdictFor(guess);
+
+    expect(line).toBe(expected);
   });
 });

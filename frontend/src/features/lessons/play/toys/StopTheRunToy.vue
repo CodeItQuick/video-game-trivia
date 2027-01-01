@@ -9,7 +9,7 @@ import AppButton from '../../../../components/AppButton.vue';
 import type { PlayedLessonView } from '../../lesson-types';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { endOf, lateUnit, loopLabel, STOP_THE_RUN } from './stop-the-run';
+import { endOf, isWrongStep, lateUnit, LOOP_TERMS, loopLabel, STOP_THE_RUN } from './stop-the-run';
 
 // The bet is not on this screen, because a toy with no white side shows only the belief.
 const { lesson } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
@@ -39,8 +39,7 @@ const status = computed(() => {
     const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value, words.value.unit)}.`;
     return `${end.value.headline}${late} ${end.value.line}`;
   }
-  const name = words.value.unit === 'word' ? 'Word' : 'Step';
-  return step.value === 0 ? '' : `${name} ${step.value}: ${run.value.steps[step.value - 1]}.`;
+  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace('?.', '?');
 });
 
 /**
@@ -53,7 +52,7 @@ const placeOf = (number: number) => {
 const toneOf = (number: number) => {
   if (number > step.value) {return 'waiting';}
   if (stepsLate.value === undefined) {return number === step.value ? 'now' : 'done';}
-  return number < run.value.wrongStep ? 'done' : 'wrong';
+  return isWrongStep(run.value, number) ? 'wrong' : 'done';
 };
 const names = computed(() => {
   if (stepsLate.value === undefined) {return [];}
@@ -70,8 +69,10 @@ const circles = computed(() => run.value.steps.map((_text, index) => {
   const tone = toneOf(number);
   const place = placeOf(number);
   const before = placeOf(index);
-  const isLarge = tone === 'now' || names.value.some(name => name.number === number);
-  const isPathWrong = tone === 'wrong' && number > run.value.wrongStep;
+  // A wrong step among right ones has more than its color to show it.
+  const isWrongAmongRight = tone === 'wrong' && run.value.wrongSteps !== undefined;
+  const isLarge = tone === 'now' || isWrongAmongRight || names.value.some(name => name.number === number);
+  const isPathWrong = tone === 'wrong' && toneOf(index) === 'wrong';
   return {
     number,
     tone,
@@ -202,7 +203,7 @@ onUnmounted(() => {
       </div>
 
       <ol v-if="phase === 'running'" class="stop-run__steps">
-        <li v-for="text in run.steps.slice(0, step)" :key="text">{{ text }}</li>
+        <li v-for="(text, index) in run.steps.slice(0, step)" :key="index">{{ text }}</li>
       </ol>
       <AppButton v-if="isPointMade && !isCaught" class="stop-run__use stop-run__use--second panel-button panel-button--outlined" @click="emit('next')">Use it on a real job</AppButton>
       <AppButton v-if="!isPointMade" variant="text" class="stop-run__skip panel-skip" @click="showAnswer">Show me the answer</AppButton>

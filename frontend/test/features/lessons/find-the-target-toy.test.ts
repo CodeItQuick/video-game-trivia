@@ -44,6 +44,10 @@ const SIX_MESSAGES: PlayedLessonView = {
   play: { toy: 'find-the-target', study: 'It scored 39% lower.', claimId: 'prompting-58', note: 'The dots are made up.' },
 };
 
+const NINE_MORE: PlayedLessonView = { ...LESSON, id: 'better-signals-of-confidence' };
+const COPIES: PlayedLessonView = { ...LESSON, id: 'debating-models' };
+const CROSSWORDS: PlayedLessonView = { ...LESSON, id: 'abilities-that-seem-to-jump' };
+
 enableAutoUnmount(afterEach);
 afterEach(() => {
   vi.restoreAllMocks();
@@ -301,5 +305,89 @@ describe('the request in six messages', () => {
 
     expect(textAt(toy, 'h1')).toBe('All over the place.');
     expect(markerAt(toy)).toEqual({ cx: '330', cy: '470' });
+  });
+});
+
+// QUIZ-1469, QUIZ-1473 and QUIZ-1474.
+describe.each([
+  {
+    name: 'the same sum nine more times',
+    lesson: NINE_MORE,
+    headlines: ['“I\'m 95% sure.”', 'Now ask nine more times.', 'Ten tries, nine answers.'],
+    buttons: ['Show its first answer', 'Ask nine more times'],
+    firstShots: 1,
+    laterShots: 9,
+    shotsAtTheEnd: 10,
+    picture: 'A target. Its first answer is in the middle.',
+    secrets: /spread over|each in its own direction|eight didn/,
+    status: 'One of nine new tries landed on the first answer. The other eight are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'ten copies that argue',
+    lesson: COPIES,
+    headlines: ['Ten copies, one question.', 'Now let them argue.', 'They agree. They\'re wrong.'],
+    buttons: ['Ask the ten copies', 'Let them argue'],
+    firstShots: 10,
+    laterShots: 10,
+    // QUIZ-1481. The copies moved, so the first ten are gone.
+    shotsAtTheEnd: 10,
+    picture: 'A target. Ten copies answered. Six stand near the top right edge, two in the middle, and two somewhere else.',
+    secrets: /tight group|talked them out|leaned that way/,
+    status: 'All ten copies ended up in one tight group near the top right edge, away from the right answer.',
+    answer: { cx: '540', cy: '238' },
+  },
+  {
+    name: 'crosswords that score zero',
+    lesson: CROSSWORDS,
+    headlines: ['Only a bullseye counts.', 'Zero out of ten.', 'Zero again. But look how close.'],
+    buttons: ['Hand out ten crosswords', 'Show the bigger model'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten crosswords of a small model lie far from the bullseye.',
+    secrets: /ring right around|hardly a word wrong|nearly there/,
+    status: 'The ten crosswords of the bigger model landed in a ring right around the bullseye. None of them is in it.',
+    answer: { cx: '330', cy: '305' },
+  },
+])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
+  it('opens with the rings and no dot', () => {
+    const toy = mountToy(lesson);
+
+    expect(textAt(toy, 'h1')).toBe(headlines[0]);
+    expect(textAt(toy, '.target__fire')).toBe(buttons[0]);
+    expect(toy.findAll('.target__rings circle')).toHaveLength(3);
+    expect(toy.findAll('.target__shot')).toHaveLength(0);
+  });
+
+  it('shows the first dots, and nothing of the later ones', async () => {
+    const toy = await fired(lesson);
+
+    expect(textAt(toy, 'h1')).toBe(headlines[1]);
+    expect(textAt(toy, '.target__show')).toBe(buttons[1]);
+    expect(toy.findAll('.target__shot')).toHaveLength(firstShots);
+    expect(toy.findAll('.target__shot--later')).toHaveLength(0);
+    expect(drawingLabel(toy)).toBe(picture);
+    expect(toy.html()).not.toMatch(secrets);
+  });
+
+  it('lands the later dots with the second button, and says how they landed', async () => {
+    const toy = await fired(lesson);
+    await press(toy, '.target__handle');
+
+    await press(toy, '.target__show');
+
+    expect(textAt(toy, 'h1')).toBe(headlines[2]);
+    expect(toy.findAll('.target__shot--later')).toHaveLength(laterShots);
+    expect(toy.findAll('.target__shot')).toHaveLength(shotsAtTheEnd);
+    expect(textAt(toy, '[role="status"]')).toBe(status);
+  });
+
+  it('puts the circle on the answer with Show me the answer', async () => {
+    const toy = mountToy(lesson);
+
+    await press(toy, '.target__skip');
+
+    expect(markerAt(toy)).toEqual(answer);
   });
 });

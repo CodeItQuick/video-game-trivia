@@ -36,6 +36,8 @@ const LESSON: PlayedLessonView = {
 const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
 const SCRIPTS: PlayedLessonView = { ...LESSON, id: 'choosing-each-token' };
 const PROMPTS: PlayedLessonView = { ...LESSON, id: 'how-much-format-moves-a-model' };
+const WORDS: PlayedLessonView = { ...LESSON, id: 'how-text-becomes-tokens' };
+const PAPERS: PlayedLessonView = { ...LESSON, id: 'references-that-do-not-exist' };
 
 type Toy = ReturnType<typeof mountToy>;
 const mountToy = (lesson = LESSON) => mount(MoveTheLensToy, { props: { lesson }, attachTo: document.body });
@@ -150,6 +152,26 @@ describe('MoveTheLensToy', () => {
       'Flagged: Missing commentYou looked here',
       'Flagged: Unused importYou looked here',
     ]);
+  });
+
+  // QUIZ-1482.
+  it('repeats the missed line under the verdict, for the eye only', async () => {
+    const toy = mountToy();
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, '.lens__missed .lens__bar')).toBe('Charge the card');
+    expect(textAt(toy, '.lens__missed .lens__found')).toBe('Charges the card twice if the page reloads');
+    expect(toy.get('.lens__missed').attributes('aria-hidden')).toBe('true');
+  });
+
+  it('repeats no line that the player found', async () => {
+    const toy = mountToy();
+    await lookAtLine(toy, 8);
+
+    await press(toy, 'Merge it');
+
+    expect(toy.find('.lens__missed').exists()).toBe(false);
   });
 
   it('keeps the looks of a player who asks for the answer halfway', async () => {
@@ -439,5 +461,55 @@ describe('MoveTheLensToy with the prompts', () => {
       '13{lyrics}',
       '14Mood:',
     ]);
+  });
+});
+
+// QUIZ-1459 and QUIZ-1465.
+describe.each([
+  {
+    name: 'the words that it counted',
+    lesson: WORDS,
+    question: 'Which one did it miscount?',
+    flaggedLine: 3,
+    flaggedText: '3zephyr, the z’sFlagged: Rare wordYou looked here',
+    atFlag: 'It counted right.',
+    secrets: /It says 4|lost count|comes back/,
+    stop: 'Stop looking',
+    missed: 'You missed line 10.',
+    atMissed: 'It says 4. There are 5.',
+  },
+  {
+    name: 'the reading list',
+    lesson: PAPERS,
+    question: 'Are all of these real?',
+    flaggedLine: 7,
+    flaggedText: '7Brandt 1998, Why we yawnFlagged: No DOIYou looked here',
+    atFlag: 'The journal has it.',
+    secrets: /never printed|nobody wrote|made-up one/,
+    stop: 'Hand it out',
+    missed: 'You missed line 9.',
+    atMissed: 'The journal never printed this.',
+  },
+])('MoveTheLensToy with $name', ({ lesson, question, flaggedLine, flaggedText, atFlag, secrets, stop, missed, atMissed }) => {
+  it('shows that a flagged line is fine, and gives nothing away', async () => {
+    const toy = mountToy(lesson);
+
+    await lookAtLine(toy, flaggedLine);
+
+    expect(textAt(toy, 'h1')).toBe(question);
+    expect(textsAt(toy, '.lens__line')[flaggedLine - 1]).toBe(flaggedText);
+    expect(textAt(toy, '.lens__glass')).toBe(atFlag);
+    expect(toy.html()).not.toMatch(secrets);
+  });
+
+  it('says where it was when the player stops, and offers a second list', async () => {
+    const toy = mountToy(lesson);
+    await lookAtLine(toy, flaggedLine);
+
+    await press(toy, stop);
+
+    expect(textAt(toy, 'h1')).toBe(missed);
+    expect(textAt(toy, '.lens__glass')).toBe(atMissed);
+    expect(textsAt(toy, '.app-button')).toEqual(['Try another list', 'Use it on a real job']);
   });
 });

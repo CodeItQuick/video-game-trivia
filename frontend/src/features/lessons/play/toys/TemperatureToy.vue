@@ -133,7 +133,7 @@ const showAnswer = () => {
         <template v-else>{{ toy.order.headline }}</template>
       </h1>
       <p v-if="!lastRun" class="toy-order">{{ toy.order.text }}</p>
-      <table v-else class="toy-table">
+      <table v-else class="toy-table" :class="{ 'toy-table--tight': toy.columns.isTight }">
         <thead>
           <tr>
             <th scope="col">{{ toy.columns.setting }}</th>
@@ -445,6 +445,10 @@ const showAnswer = () => {
 
   .toy-table :is(th, td):not(:last-child) {
     padding-right: 32px;
+  }
+
+  .toy-table--tight :is(th, td):not(:last-child) {
+    padding-right: 18px;
   }
 
   .toy-table__wide {

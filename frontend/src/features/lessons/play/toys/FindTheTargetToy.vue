@@ -82,6 +82,7 @@ const showAnswer = () => {
   void showTarget();
 };
 
+const firstShots = computed(() => (phase.value === 'shown' && words.value.haveShotsMoved ? [] : words.value.shots));
 const markerLabel = computed(() => markerLabelFor(guess.value));
 const centerLabel = computed(() => centerLabelFor(guess.value));
 
@@ -115,7 +116,7 @@ const status = computed(() => {
           <template v-if="phase !== 'waiting'">
             <circle class="target__marker" :cx="guess.x" :cy="guess.y" :r="MARKER_RADIUS" />
             <circle
-              v-for="(shot, index) in words.shots"
+              v-for="(shot, index) in firstShots"
               :key="index"
               class="target__shot"
               :class="{ 'target__shot--pale': words.laterShots }"
