@@ -60,13 +60,27 @@ export function noTwoAlikeLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1450. How much better the prompts of 30 beginners got after each training, in percent. Claim prompting-132.
+*/
+export const TRAINING = { requirements: 20, tricks: 1 };
+
+export function tricksLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= TRAINING.requirements) {return `${drew} The tricks sound better than they are.`;}
+  if (guess >= 10) {return `${drew} You had your doubts, and it was less than that.`;}
+  if (guess >= 4) {return `${drew} That's close, and it was even less.`;}
+  return `${drew} You didn't fall for it.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
-export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'march' | 'june' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
+export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
 
 /**
 The words and the numbers of the toy in one lesson. `fromGround` is for a chart whose bars all
-stand on the ground, and the others go up and down from a middle line.
+stand on the ground, and the others go up and down from a middle line. The chart reaches up to the
+`max` of the slider.
 */
 export type Drawing = {
   fromGround: boolean;
@@ -127,8 +141,8 @@ export const DRAWINGS: Record<string, Drawing> = {
     verdict: `${PRIMES.june}%.`,
     takeaway: 'A provider can change the model and keep its name.',
     wayOn: 'So how would you notice?',
-    given: [{ kind: 'march', percent: PRIMES.march, label: `${PRIMES.march}%`, caption: 'March 2023' }],
-    revealed: [{ kind: 'june', percent: PRIMES.june, label: `${PRIMES.june}%`, caption: 'June 2023' }],
+    given: [{ kind: 'given', percent: PRIMES.march, label: `${PRIMES.march}%`, caption: 'March 2023' }],
+    revealed: [{ kind: 'answer', percent: PRIMES.june, label: `${PRIMES.june}%`, caption: 'June 2023' }],
     guessCaption: 'June 2023',
     labelFor: guess => `${guess}%`,
     drewFor: guess => `You drew ${guess}%`,
@@ -157,5 +171,24 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: noTwoAlikeLineFor,
     pictureFor: guess => `Your bar for tasks where no two tries were alike: ${guess}%.`,
     resultFor: guess => `You drew ${guess}%. On ${NO_TWO_ALIKE.lowest} to ${NO_TWO_ALIKE.highest}% of the coding tasks, depending on the set, no two tries had the same test results.`,
+  },
+  'what-makes-someone-good-at-prompting': {
+    fromGround: true,
+    // It starts as high as the other group, because the belief says that tricks are what you learn.
+    slider: { start: TRAINING.requirements, min: 0, max: 40, step: 1 },
+    order: 'Draw the tricks.',
+    question: `Thirty beginners were split at random. Training in clear requirements made their prompts ${TRAINING.requirements}% better. How much did training in prompting tricks do?`,
+    button: 'Show me the tricks',
+    verdict: `${TRAINING.tricks}%.`,
+    takeaway: "A trick can't tell the model what you want.",
+    wayOn: 'So what do you write?',
+    given: [{ kind: 'given', percent: TRAINING.requirements, label: `${TRAINING.requirements}%`, caption: 'Clear requirements' }],
+    revealed: [{ kind: 'answer', percent: TRAINING.tricks, label: `${TRAINING.tricks}%`, caption: 'Tricks' }],
+    guessCaption: 'Tricks',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: tricksLineFor,
+    pictureFor: guess => `Clear requirements: ${TRAINING.requirements}%. Your bar for tricks: ${guess}%.`,
+    resultFor: guess => `Training in clear requirements made prompts ${TRAINING.requirements}% better. You drew ${guess}% for prompting tricks. They made prompts ${TRAINING.tricks}% better.`,
   },
 };
