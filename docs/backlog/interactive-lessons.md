@@ -3389,8 +3389,8 @@ The epic closes after its stories are done or skipped, and after an `adversarial
 
 ### QUIZ-1451 · Stop it when a word changes
 
-**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The wrong reply about a fixed seed now says that 4 of 10 still don't match, because no claim says that a seed helps.
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `57ffa129` with the toy, the lesson and the boss. The user said that it ships. The wrong reply about a fixed seed now says that 4 of 10 still don't match, because no claim says that a seed helps.
 
 **Depends on:** nothing
 **Discovered by:** the user, who asked for the rest of this group. The belief is number 1 of the note. The old title, "Temperature zero still varies", gives the
@@ -3505,8 +3505,8 @@ words of this lesson, and no `New word` on the screen or in the label while the 
 
 ### QUIZ-1452 · Draw how often no two tries agreed
 
-**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The line under the verdict now says that the test results can differ. The study counted different results, not a pass that turned into a fail.
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `57ffa129` with the toy, the lesson and the boss. The user said that it ships. The line under the verdict now says that the test results can differ. The study counted different results, not a pass that turned into a fail.
 
 **Depends on:** nothing
 **Discovered by:** the user, who asked for the rest of this group. The belief is number 2 of the note. The old title, "One run is one draw", gives the
@@ -3615,8 +3615,8 @@ screen or read out before the reveal. "Links a question keyed by a lesson claim 
 
 ### QUIZ-1453 · Give it a hundred tries and nothing to pick with
 
-**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships. The last 30 tasks are now "not solved", not "wrong". In the study no try passed on them, so the tests let no wrong answer out.
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `57ffa129` with the toy, the lesson and the boss. The user said that it ships. The last 30 tasks are now "not solved", not "wrong". In the study no try passed on them, so the tests let no wrong answer out.
 
 **Depends on:** nothing
 **Discovered by:** the user, who asked for the rest of this group. The belief is the one of the boss that E110 drew for this lesson. The old title, "Many attempts and a way
@@ -3722,8 +3722,8 @@ and nothing that says how round 3 ends before it.
 
 ### QUIZ-1454 · Find the line that it almost wrote another way
 
-**Built:** 2027-01-01 on `e113-four-sampling-lessons`. It waits for the user to play it and say that it ships.
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2027-01-01, `57ffa129` with the toy, the lesson and the boss. The user said that it ships.
 
 **Depends on:** nothing
 **Discovered by:** the user, who asked for the rest of this group. The belief behind "Choosing each token" in E110, "How it picks a word doesn't matter", leads to the same advice
@@ -3893,7 +3893,7 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1448 | Pull out the line that it never mentioned | E112 Six Prompting Lessons You Play | P2 | No |
 | QUIZ-1449 | Send one request in six messages | E112 Six Prompting Lessons You Play | P2 | No |
 | QUIZ-1450 | Draw how far the tricks got them | E112 Six Prompting Lessons You Play | P2 | No |
-| QUIZ-1451 | Stop it when a word changes | E113 Four Sampling Lessons You Play | P2 | No |
-| QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | No |
-| QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | No |
-| QUIZ-1454 | Find the line that it almost wrote another way | E113 Four Sampling Lessons You Play | P2 | No |
+| QUIZ-1451 | Stop it when a word changes | E113 Four Sampling Lessons You Play | P2 | Yes |
+| QUIZ-1452 | Draw how often no two tries agreed | E113 Four Sampling Lessons You Play | P2 | Yes |
+| QUIZ-1453 | Give it a hundred tries and nothing to pick with | E113 Four Sampling Lessons You Play | P2 | Yes |
+| QUIZ-1454 | Find the line that it almost wrote another way | E113 Four Sampling Lessons You Play | P2 | Yes |
