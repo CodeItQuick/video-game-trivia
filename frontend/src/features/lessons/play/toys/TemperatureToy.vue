@@ -106,7 +106,7 @@ const showAnswer = () => {
           <p class="toy-bar__word">{{ bar.word }}</p>
         </div>
       </div>
-      <div class="toy-dial">
+      <div class="toy-dial" :class="{ 'toy-dial--long': toy.hasLongWords }">
         <label :for="sliderId">{{ toy.dial.label }}</label>
         <!-- The slider says its own value. -->
         <span class="toy-dial__value" aria-hidden="true">{{ setting }}</span>
@@ -263,6 +263,13 @@ const showAnswer = () => {
   align-items: baseline;
   margin-top: 26px;
   font-weight: 600;
+}
+
+/* A long label and a wide value don't always fit on one line of a phone, so there the value
+   always has its own. The slider would move under the finger if it wrapped halfway. */
+.toy-dial--long {
+  flex-direction: column;
+  gap: 0;
 }
 
 .toy-dial__value {
@@ -506,6 +513,11 @@ const showAnswer = () => {
 
     min-height: 250px;
     font-size: 0.9375rem;
+  }
+
+  .toy-dial--long {
+    flex-direction: row;
+    gap: 16px;
   }
 
   .toy-words {
