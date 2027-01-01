@@ -1295,6 +1295,24 @@ QUIZ-1451 asks for that answer the whole time.
 
 ---
 
+### QUIZ-1457 · Keep the words on a button of the target toy under the mouse
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** looking at the screens of E112 on 2027-01-01. Under the mouse, the buttons of `FindTheTargetToy.vue` turn dark blue and
+their words nearly black, `rgb(23, 27, 46)` on `rgb(28, 43, 99)`, so the words disappear. `when-judges-agree-with-each-other` has had this
+since QUIZ-1416, and `lost-across-turns` shows it too. The hover rule of the toy sets the ground but not the color of the words, and the rule
+in `LessonPanel.vue` wins with a dark one.
+
+**Value alone:** a player with a mouse can read the button that they're about to press.
+
+**Work.** Add `color: white` to `.target .panel-button:hover:not(:disabled)`.
+
+**Acceptance Criteria:**
+- Under the mouse, each button of both lessons with this toy has white words on dark blue at 1280 px
+- `e2e/contrast.spec.ts` checks one of these buttons under the mouse
+
+---
+
 ### QUIZ-1426 · Let the mutation run start in the frontend
 **Type:** Bug | **Priority:** P3
 **Depends on:** nothing
@@ -3909,6 +3927,7 @@ word.`, and no `loop` and no percentage on the screen before the end or a look a
 | QUIZ-1426 | Let the mutation run start in the frontend | E109 Lessons You Play | P3 | No |
 | QUIZ-1455 | Keep the verdict of a toy in sight on a phone | E109 Lessons You Play | P3 | No |
 | QUIZ-1456 | Keep the first answer in sight after the run ends | E109 Lessons You Play | P3 | No |
+| QUIZ-1457 | Keep the words on a button of the target toy under the mouse | E109 Lessons You Play | P2 | No |
 | QUIZ-1427 | Don't put every right answer of the first lesson on top | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1428 | Fight the belief of the first lesson | E110 A Boss Worth Fighting | P1 | Yes |
 | QUIZ-1429 | Make the boss react | E110 A Boss Worth Fighting | P1 | Yes |
