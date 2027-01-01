@@ -2614,102 +2614,52 @@ export const quiz760Lessons: readonly Lesson[] = [pushbackAcrossTurns, whatMakes
 
 // ---- QUIZ-761: lessons 25 to 27, Model Versions & Scale. ----
 
-export const theSameNameADifferentModel: Lesson = {
+export const theSameNameADifferentModel: PlayedLesson = {
     id: 'the-same-name-a-different-model',
     area: 'llm_fundamentals',
-    title: 'The same name, a different model',
+    title: 'Is it still the same model?',
     claimIds: ['llm_fundamentals-28', 'llm_fundamentals-29', 'llm_fundamentals-30'],
-    headings: {
-        idea: 'A name you can pin',
-        show: 'What the studies found',
-        apply: 'Tracking a model under its name',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said when an answer changed', belief: 'Same model name, so it\'s the same model.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'GPT-4 was right about prime numbers 84% of the time in March 2023, and 51% in June. Both times its name was GPT-4.',
+        claimId: 'llm_fundamentals-28',
+        note: 'Nothing here is made up. Both numbers come from one study of one task.',
     },
-    idea: 'Suppose that you picked a hosted model last spring, tested it on your task, and put its name in your config. Nothing in your code has changed since, so it is tempting to treat the model like a pinned dependency, the kind that never pages you at 3 a.m. But the name points to a model service, and the behavior behind it can change. This lesson looks at how a model behind one name changes over time, and what one update does to different behaviors, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Behind an unchanged name, the behavior of a model service changed over time, sometimes sharply: GPT-4 fell from 84 to 51 percent on prime identification from March to June 2023, the GPT-4 series drifted across days in 2023 to 2024, and one of three families degraded in a 2026 study. One update improved some behaviors and degraded others in GPT-3.5, GPT-4, GPT-4o, Llama and Qwen versions from 2023 to 2026.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            // QUIZ-761. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['One model name over time', 'Behavior changed, sometimes sharply: prime identification fell from 84 to 51 percent', 'GPT-4, March to June 2023, the GPT-4 series, 2023 to 2024, and three families, 2026'],
-                ['One update across behaviors', 'Some behaviors improved and others degraded in the same release', 'GPT-3.5, GPT-4, GPT-4o, Llama and Qwen, 2023 to 2026'],
-            ],
-            claimIds: ['llm_fundamentals-28', 'llm_fundamentals-29'],
+    decide: {
+        who: 'Ken',
+        ask: 'Our invoice reader started to mix up dates, and a customer told us. Same code, same model name. How do we find the next one first?',
+        job: {
+            title: 'Ten times the reader got worse',
+            unit: 'found before a customer did',
+            before: { label: 'Tested once, at launch', good: 2 },
+            after: { label: 'Tested every week', good: 9 },
         },
-    },
-    // QUIZ-761. From the reader's own case (one name over time), to the limit of a check on one behavior (an update moves several).
-    findings: [
-        {
-            heading: 'Does the name pin the model?',
-            text: 'If the name in your config has not changed, do you still call the model that you tested? The behavior of a model service behind an unchanged name changes over time, sometimes sharply. GPT-4 fell from 84 to 51 percent on prime identification between March and June 2023, and the GPT-4 series drifted across days in 2023 to 2024. A 2026 ten-week study found one of three families degrading mid-study, and the row does not name the families.',
-            claimId: 'llm_fundamentals-28',
-            check: { statement: 'Behind an unchanged name, the behavior of a model service stayed the same over time.', verdict: 'False' },
-            badge: 'One name over time, 2023 to 2026',
-        },
-        {
-            heading: 'Better here, worse there?',
-            text: 'So when a provider ships an update, does everything get a little better? A model update can improve some behaviors and degrade others in the same release. A later GPT-3.5 resisted jailbreaks better and hallucinated more. GPT-4 in June 2023 improved on multi-hop questions and declined on primes. The evidence covers GPT-3.5, GPT-4, GPT-4o, Llama and Qwen versions from 2023 to 2026.',
-            claimId: 'llm_fundamentals-29',
-            check: { statement: 'In June 2023, GPT-4 improved on multi-hop questions and declined on primes.', verdict: 'True' },
-            badge: 'One update, both directions, 2023 to 2026',
-            withMyth: true,
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-30',
-        heading: 'The myth of the fixed name',
-        text: 'The belief goes like this: a named model behaves the same over time, and a newer version is better at everything. The name did not change, so the model did not either, and a version number only goes up. We searched the research for this belief and found it contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions.',
-    },
-    detective: {
-        heading: 'Detective case',
-        case: 'A team\'s code-review bot has called one hosted model by the same name for six months. In June, it started to miss date-handling bugs that it used to flag, while its comments on naming got sharper. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The commits', text: 'The commits that the bot reviewed in June look like the commits of the months before.' },
-            { label: 'The config', text: 'The prompt file and the model name in the config have not changed since January.' },
-            { label: 'The call log', text: 'Every review call in June returned a full review, with no errors.' },
-            {
-                label: 'The drift study', claimId: 'llm_fundamentals-28',
-                text: 'The behavior of a model service behind an unchanged name changes over time, sometimes sharply.',
-            },
-            {
-                label: 'The update study', claimId: 'llm_fundamentals-29',
-                text: 'A model update can improve some behaviors and degrade others in the same release.',
-            },
-        ],
-        suspects: ['The June commits were harder to review', 'Someone changed the prompt or the model name', 'The provider had an outage', 'The behavior behind the name changed, better in one place and worse in another'],
-        culprit: 3,
-        solution: 'The behavior behind the name changed, better in one place and worse in another. The commits rule out harder code, the config rules out a changed prompt or name, and the call log rules out an outage. The studies say that the behavior of a model service behind an unchanged name changes over time, and that one update can improve some behaviors and degrade others.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your service calls a hosted model by its name. You tested it on your task once, when you picked it. The provider now announces an update under the same name, and its notes say that one behavior improved. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep the old test result. The name has not changed, so the behavior behind it has not changed either.',
-                claimId: 'llm_fundamentals-28',
-                feedback: 'The finding "Does the name pin the model?" rules this out.',
+                text: 'You don\'t have to. It\'s the same model, so that was bad luck.',
+                reply: 'Three weeks later it dropped the tax from our invoices. A customer found that one too.',
             },
             {
-                text: 'Check the one behavior that the notes name, and ship. An update that improves one behavior makes the rest better too.',
-                claimId: 'llm_fundamentals-29',
-                feedback: 'The finding "Better here, worse there?" rules this out.',
+                text: 'Run the tests from the launch again every week.',
+                reply: 'They failed on Monday, and we fixed it before anybody noticed. The model still has the same name.',
+                right: true,
             },
             {
-                text: 'Run your own task tests on a schedule, not only once, and after an update rerun every behavior that you rely on.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Read the notes each time the provider announces an update.',
+                reply: 'I did. They said that it got better at math. They said nothing about our dates.',
             },
         ],
+        walkedIn: 'Same name, same model.',
+        leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover an evaluation score that goes stale when the model changes under its name.',
-        seeLessonId: 'the-model-changes-under-its-name',
+    boss: {
+        belief: 'Same name, same model.',
+        leaving: 'The name can stay while the model changes. Run your tests on a schedule.',
+        excuses: ['We didn\'t touch a thing.', 'It worked in spring.', 'The name is right there!'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-28', 'llm_fundamentals-29'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const abilitiesThatSeemToJump: Lesson = {

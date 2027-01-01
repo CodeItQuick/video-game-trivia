@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
 QUIZ-1418. The player draws how much time AI saved, and then sees what the developers of a
-real trial expected, what they felt, and what the clock said.
+real trial expected, what they felt, and what the clock said. QUIZ-1440: or how often a model
+was right in June, in a chart that stands on the ground.
 */
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import AppButton from '../../../../components/AppButton.vue';
@@ -9,21 +10,24 @@ import type { PlayedLessonView } from '../../lesson-types';
 import BeliefStrip from '../BeliefStrip.vue';
 import LessonHead from '../LessonHead.vue';
 import LessonPanel from '../LessonPanel.vue';
-import { drewFor, GUESS_LIMIT, GUESS_STEP, labelFor, lineFor, TRIAL } from './draw-your-guess';
+import { DRAWINGS } from './draw-your-guess';
 
 const { lesson, bet } = defineProps<{ lesson: PlayedLessonView; bet?: number }>();
 const emit = defineEmits<{ next: [] }>();
 
-const guess = ref(0);
+// PlayScreen gives this toy only to a lesson that names it, and a test checks that each has a drawing.
+const drawing = DRAWINGS[lesson.id]!;
+
+const guess = ref(drawing.slider.start);
 const done = ref(false);
+
+const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed] : drawing.given));
 
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
 
-const label = computed(() => labelFor(guess.value));
-const result = computed(() => (
-  `Developers expected to be ${labelFor(TRIAL.expected)}, and afterwards felt ${labelFor(TRIAL.felt)}. ${drewFor(guess.value)}. The clock said ${labelFor(TRIAL.clock)}.`
-));
+const label = computed(() => drawing.labelFor(guess.value));
+const result = computed(() => drawing.resultFor(guess.value));
 
 // The button that was pressed goes away, so the focus moves to the headline that answers it.
 const headline = useTemplateRef<HTMLElement>('headline');
@@ -41,39 +45,39 @@ const reveal = async () => {
     <div class="lesson-panel__paper draw__words">
       <LessonHead :lesson="lesson" current="play" ground="light" />
       <BeliefStrip :belief="lesson.bet.belief" :bet="bet" class="draw__strip" />
-      <h1 ref="headline" tabindex="-1" class="draw__headline" :class="{ 'stamp-in': done }">{{ done ? `${labelFor(TRIAL.clock)}.` : 'Draw it.' }}</h1>
-      <p v-if="done" class="draw__line">{{ lineFor(guess) }}</p>
-      <p v-else id="draw-question" class="draw__line">Experienced developers did real tasks, some with AI and some without. How much faster were they with it?</p>
+      <h1 ref="headline" tabindex="-1" class="draw__headline" :class="{ 'stamp-in': done }">{{ done ? drawing.verdict : drawing.order }}</h1>
+      <p v-if="done" class="draw__line">{{ drawing.lineFor(guess) }}</p>
+      <p v-else id="draw-question" class="draw__line">{{ drawing.question }}</p>
+      <p v-if="done && drawing.takeaway" class="draw__line draw__takeaway">{{ drawing.takeaway }}</p>
       <p class="sr-only" role="status">{{ done ? result : '' }}</p>
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div class="draw__chart">
-        <div role="img" :aria-label="done ? result : `Your bar: ${label}.`">
-          <template v-if="done">
-            <div class="draw__column draw__column--expected" :style="{ '--percent': TRIAL.expected }">
-              <span class="draw__value">{{ labelFor(TRIAL.expected) }}</span>
+      <div class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround }">
+        <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
+          <div
+            v-for="bar in bars"
+            :key="bar.kind"
+            class="draw__column"
+            :class="[`draw__column--${bar.kind}`, { 'draw__column--lowered': bar.kind === 'clock' && isOverCaption }]"
+            :style="{ '--percent': Math.abs(bar.percent) }"
+          >
+            <div v-if="bar.percent < 0" class="draw__bar"><strong>{{ -bar.percent }}%</strong> slower</div>
+            <template v-else>
+              <span class="draw__value">{{ bar.label }}</span>
               <div class="draw__bar" />
-              <span class="draw__caption">They expected</span>
-            </div>
-            <div class="draw__column draw__column--felt" :style="{ '--percent': TRIAL.felt }">
-              <span class="draw__value">{{ labelFor(TRIAL.felt) }}</span>
-              <div class="draw__bar" />
-              <span class="draw__caption">They felt, after</span>
-            </div>
-            <div class="draw__column draw__column--clock" :class="{ 'draw__column--lowered': isOverCaption }" :style="{ '--percent': -TRIAL.clock }">
-              <div class="draw__bar"><strong>{{ -TRIAL.clock }}%</strong> slower</div>
-              <span class="draw__caption">The stopwatch</span>
-            </div>
-          </template>
+            </template>
+            <span class="draw__caption">{{ bar.caption }}</span>
+          </div>
           <div class="draw__middle" />
           <div
             class="draw__column draw__column--guess"
             :class="{ 'draw__column--slower': guess < 0, 'draw__column--done': done }"
             :style="{ '--percent': Math.abs(guess) }"
           >
-            <span class="draw__value">{{ done ? drewFor(guess) : label }}</span>
+            <span class="draw__value">{{ done ? drawing.drewFor(guess) : label }}</span>
             <div class="draw__bar"><span class="draw__handle" /></div>
+            <span v-if="!done && drawing.guessCaption" class="draw__caption">{{ drawing.guessCaption }}</span>
           </div>
         </div>
         <!-- It reaches over the drawn bar too, so the player can pull the bar itself. -->
@@ -82,9 +86,9 @@ const reveal = async () => {
           v-model.number="guess"
           type="range"
           class="draw__slider"
-          :min="-GUESS_LIMIT"
-          :max="GUESS_LIMIT"
-          :step="GUESS_STEP"
+          :min="drawing.slider.min"
+          :max="drawing.slider.max"
+          :step="drawing.slider.step"
           aria-label="Your guess"
           aria-orientation="vertical"
           aria-describedby="draw-question"
@@ -97,10 +101,10 @@ const reveal = async () => {
       <template v-if="done">
         <p class="draw__study">{{ lesson.play.study }}</p>
         <p class="draw__note">{{ lesson.play.note }}</p>
-        <AppButton class="panel-button" @click="emit('next')">So how would you check?</AppButton>
+        <AppButton class="panel-button" @click="emit('next')">{{ drawing.wayOn }}</AppButton>
       </template>
       <template v-else>
-        <AppButton class="panel-button" @click="reveal">Show me the clock</AppButton>
+        <AppButton class="panel-button" @click="reveal">{{ drawing.button }}</AppButton>
         <AppButton variant="text" class="panel-skip" @click="reveal">Show me the answer</AppButton>
       </template>
     </div>
@@ -142,6 +146,10 @@ const reveal = async () => {
   text-wrap: pretty;
 }
 
+.draw__takeaway {
+  margin-top: 10px;
+}
+
 .draw__way-on {
   display: flex;
   flex-direction: column;
@@ -164,21 +172,34 @@ const reveal = async () => {
   forced-color-adjust: none;
 }
 
-/* `--unit` is the height of one percent, and `--zero` is how far down the middle line stands. */
+/* `--unit` is the height of one percent, and `--zero` is how far down the line stands.
+   The slider goes `--above` percent up from the line and `--below` percent down from it. */
 .draw__chart {
   --unit: 4px;
-  --zero: calc(40 * var(--unit) + 64px);
+  --above: 40;
+  --below: 40;
+  --foot: 16px;
+  --zero: calc(var(--above) * var(--unit) + 64px);
   --strip: 44px;
   --guess-width: 31%;
   --thumb: 30px;
   --outset: 16px;
 
   position: relative;
-  height: calc(var(--zero) + 40 * var(--unit) + 16px);
+  height: calc(var(--zero) + var(--below) * var(--unit) + var(--foot));
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
+}
+
+/* The captions stand under the ground, below a handle that is pulled all the way down. */
+.draw__chart--ground {
+  --unit: 3px;
+  --above: 100;
+  --below: 0;
+  --foot: 48px;
+  --guess-width: 27%;
 }
 
 .draw__middle {
@@ -349,15 +370,46 @@ const reveal = async () => {
   left: calc(100% - var(--thumb) / 2);
 }
 
+/* March, June and the guess each have a column of their own, and their words wrap inside it. So no
+   guess covers the words of another bar. Before the answer the place of June is empty. */
+.draw__column--march,
+.draw__column--june {
+  width: var(--guess-width);
+}
+
+.draw__column--june {
+  left: 30.5%;
+}
+
+.draw__column--march .draw__bar {
+  background-color: var(--cover-light);
+}
+
+.draw__column--june .draw__bar {
+  background-color: var(--cover-highlight);
+}
+
+/* They stand there from the start, so they have no entrance. */
+.draw__column--march .draw__bar,
+.draw__column--march .draw__value,
+.draw__column--march .draw__caption,
+.draw__column--guess .draw__caption {
+  animation: none;
+}
+
+.draw__chart--ground .draw__caption {
+  top: calc(var(--zero) + 24px);
+}
+
 /* A vertical native range over the drawn bar and the strip beside it. The middle of its thumb is
    level with the edge of the bar, and the thumb is drawn in the strip only. */
 .draw__slider {
   position: absolute;
   z-index: 3;
-  top: calc(var(--zero) - 40 * var(--unit) - var(--thumb) / 2);
+  top: calc(var(--zero) - var(--above) * var(--unit) - var(--thumb) / 2);
   right: 0;
   width: calc(var(--guess-width) + var(--strip));
-  height: calc(80 * var(--unit) + var(--thumb));
+  height: calc((var(--above) + var(--below)) * var(--unit) + var(--thumb));
   margin: 0;
   appearance: none;
   background: none;
@@ -454,6 +506,11 @@ const reveal = async () => {
     font-size: 1.25rem;
   }
 
+  .draw__chart--ground {
+    --unit: 5.5px;
+    --guess-width: 24%;
+  }
+
   .draw__middle {
     left: 4.5%;
   }
@@ -465,6 +522,15 @@ const reveal = async () => {
 
   .draw__column--felt {
     left: 32.5%;
+  }
+
+  .draw__column--june {
+    left: 37.25%;
+  }
+
+  .draw__column--march,
+  .draw__column--june {
+    width: var(--guess-width);
   }
 
   .draw__column--clock,
