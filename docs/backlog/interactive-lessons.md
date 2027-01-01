@@ -1819,6 +1819,10 @@ Filed on 2027-01-01. The user asked what it takes to use the new pages for every
 beliefs 7, 17, 20, 28, 31 and 35 of
 [`2026-12-31-next-played-lessons.md`](../notes/2026-12-31-next-played-lessons.md).
 
+**Closed on 2027-01-01.** The user played the six lessons and said that all of them ship. The review is in
+[`2027-01-01-e111-adversarial-review.md`](../notes/2027-01-01-e111-adversarial-review.md). Its two defects are fixed, and it
+has no open story.
+
 **What it delivers.** Six old lessons become ones that a player plays, with a bet, a toy, a call for a
 teammate and a boss. Each uses one of the seven toys a second time, with other words.
 

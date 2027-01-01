@@ -15,13 +15,16 @@ files for lessons and contrast. Both builds pass, and the domain linter gives 0 
 
 | Severity | Place | Finding | Result |
 |---|---|---|---|
-| minor | `TemperatureToy.vue`, `.toy-dial` | In `how-often-a-fact-was-seen` the label wraps when the number gets wide, and the slider moves 21 px while the player drags. Measured at 390 px and 360 px. 430 px and 1280 px are fine | Waits for the user |
-| minor | `draw-your-guess.ts`, `resultFor` | A screen reader hears that GPT-4 was right 84% and then 51% of the time, without "about prime numbers" | Waits for the user |
-| minor | Tests of `draw-your-guess`, `move-the-lens` and `stop-the-run` | No test fails when one of these toys gives its answer away before the end | Waits for the user |
-| minor | Tests of `pull-a-page` | No test fails when a lesson names this toy and has no words in it, or when "Show me the answer" takes the wrong line in the chat | Waits for the user |
-| minor | Tests of `stop-the-run` | In the second run nothing checks which step loses the answer, or its name | Waits for the user |
-| minor | Tests of `draw-your-guess`, `shield` and `temperature` | No test fails when the chart leaves the ground, its bars lose their height, a dot leaves the shield's core, the highlighted name is lost, or the stop of 1,000 pages gets other odds | Waits for the user |
-| minor | Tests of all six toys | Most of the words that moved into data are in no test. A test would mostly repeat the text | Waits for the user |
+| minor | `TemperatureToy.vue`, `.toy-dial` | In `how-often-a-fact-was-seen` the label wraps when the number gets wide, and the slider moves 21 px while the player drags. Measured at 390 px and 360 px. 430 px and 1280 px are fine | Fixed. The number has its own line below 1024 px, and the slider stands still at eight widths from 320 to 1280 px |
+| minor | `draw-your-guess.ts`, `resultFor` | A screen reader hears that GPT-4 was right 84% and then 51% of the time, without "about prime numbers" | Fixed. It says "right about prime numbers" |
+| minor | Tests of `draw-your-guess`, `move-the-lens` and `stop-the-run` | No test fails when one of these toys gives its answer away before the end | Tests added |
+| minor | Tests of `pull-a-page` | No test fails when a lesson names this toy and has no words in it, or when "Show me the answer" takes the wrong line in the chat | Tests added |
+| minor | Tests of `stop-the-run` | In the second run nothing checks which step loses the answer, or its name | Tests added |
+| minor | Tests of `draw-your-guess`, `shield` and `temperature` | No test fails when the chart leaves the ground, its bars lose their height, a dot leaves the shield's core, the highlighted name is lost, or the stop of 1,000 pages gets other odds | Tests added for each of these |
+| minor | Tests of all six toys | Most of the words that moved into data are in no test. A test would mostly repeat the text | Left as they are, apart from the sums of the price run. The user agreed to add only the tests that matter |
+
+The user chose to fix both defects and add the tests that matter. Eighteen deliberate breaks in a copy each fail a test
+now. After the fixes 2259 of 2259 frontend tests pass.
 
 ## Refuted, or meant to be so
 
@@ -31,6 +34,7 @@ files for lessons and contrast. Both builds pass, and the domain linter gives 0 
 
 ## Limits
 
+- No fresh agent reviewed the fixes.
 - The agents use the same model as the author.
 - Eight of the ten agents read more changed lines than the 150 that the skill asks for, up to 226.
 - Nobody tried a real screen reader, a real phone, Firefox or Safari.
