@@ -1466,7 +1466,7 @@ screen reader. A larger scroll margin can't work, because the line can be 720 px
 ---
 
 ### QUIZ-1483 · Fix four small mismatches in two toys
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. None of them stops a player.
 
@@ -1481,6 +1481,8 @@ screen reader. A larger scroll margin can't work, because the line can be 720 px
 **Acceptance Criteria:**
 - Each of the four is gone, and a test holds the first three
 - The older lessons with these toys look and read as before
+
+**Shipped:** 2027-01-01, `ab88f34f` and `30fce784`. The label of the decoding loop says “were right” and “was wrong”, and only the words that differ from the message are marked, by color and by size. The user chose “message”, so the circle, the label and the status line of `pushback-across-turns` count messages. The table of `what-the-reader-believes` has 18 px beside a column and no broken names from 768 to 1440 px. The other tables keep their 32 px. Unit tests hold the first three.
 
 ---
 
@@ -1509,7 +1511,7 @@ went unseen. The words and numbers are right today.
 ---
 
 ### QUIZ-1485 · Keep the desktop layout of the shelf with a large font
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of E114 on 2027-01-01. At 1280 by 800 px with a default font of 24 px, the phone question and
 the status line of `PullAPageToy.vue` show up in the desktop layout and push the parts below the screen. `lg:` counts in rem and the toy counts in px. It is older than E114.
@@ -1520,6 +1522,8 @@ the status line of `PullAPageToy.vue` show up in the desktop layout and push the
 
 **Acceptance Criteria:**
 - With a default font of 16, 20 and 24 px at 1280 by 800 px, the question and the status line don't show, and the parts are on the first screen
+
+**Shipped:** 2027-01-01, `c936337d`. Both elements hide in the toy's own query at 1024 px, and so does the missed line in `MoveTheLensToy.vue`, which had the same mix. The belief above the shelf has an upper size too, because at 24 px it pushed the parts down. Measured in all five lessons with a font of 16, 20 and 24 px at 1280 by 800 px, and `e2e/large-font.spec.ts` holds it.
 
 ---
 
@@ -4144,7 +4148,7 @@ with three questions.
   lessons, so those are new or narrower: QUIZ-1459, QUIZ-1464, QUIZ-1468, QUIZ-1469, QUIZ-1474 and QUIZ-1476. **Look at these six first.** A story whose belief
   doesn't convince the user is skipped, and its lesson stays as it is.
 - The user chose to build all 18 before playing any. They are built, and two fresh readers checked every sentence beside its row. The user
-  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. The first four are fixed. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
+  said on 2027-01-01 that all 18 ship. The [review](../notes/2027-01-01-e114-adversarial-review.md) found no blocker, and QUIZ-1479 to QUIZ-1485 hold its findings. Only QUIZ-1484 is open. The log has the words that changed, under QUIZ-1461 to QUIZ-1476.
 
 | The belief | Story | Toy | Lesson |
 |---|---|---|---|
@@ -6247,6 +6251,6 @@ prove: ['llm_fundamentals-113'],
 | QUIZ-1480 | Pin the answer only after the first pull | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1481 | Make two target pictures agree with their words | E109 Lessons You Play | P2 | Yes |
 | QUIZ-1482 | Show the line that the player missed on a phone | E109 Lessons You Play | P2 | Yes |
-| QUIZ-1483 | Fix four small mismatches in two toys | E109 Lessons You Play | P3 | No |
+| QUIZ-1483 | Fix four small mismatches in two toys | E109 Lessons You Play | P3 | Yes |
 | QUIZ-1484 | Hold the words of the last 18 lessons in tests | E109 Lessons You Play | P3 | No |
-| QUIZ-1485 | Keep the desktop layout of the shelf with a large font | E109 Lessons You Play | P3 | No |
+| QUIZ-1485 | Keep the desktop layout of the shelf with a large font | E109 Lessons You Play | P3 | Yes |
