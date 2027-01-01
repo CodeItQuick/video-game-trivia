@@ -34,7 +34,8 @@ const lose = (life: Life, force: number, floor: number): Life => {
 export const strike = (fight: Fight, round: Round): Fight => {
   const rounds = [...fight.rounds, round];
   // It stands until the last round, so every question is asked.
-  const floor = rounds.length < fight.questionCount ? 1 : 0;
+  const isLast = rounds.length === fight.questionCount;
+  const floor = isLast ? 0 : 1;
   const beliefForce = round.isRight ? round.force : 0;
   const yourForce = round.isRight ? 0 : round.force;
   return {
@@ -42,7 +43,7 @@ export const strike = (fight: Fight, round: Round): Fight => {
     rounds,
     belief: lose(fight.belief, beliefForce, floor),
     you: lose(fight.you, yourForce, 0),
-    isHeld: fight.belief.left - beliefForce < floor,
+    isHeld: !isLast && fight.belief.left - beliefForce < floor,
   };
 };
 

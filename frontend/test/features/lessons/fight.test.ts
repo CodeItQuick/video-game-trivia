@@ -44,6 +44,13 @@ describe('strike', () => {
     expect(isWon(fight)).toBe(true);
   });
 
+  it('does not hold a last hit that is bigger than what is left', () => {
+    const fight = fightOf(3, [['right', 3], ['right', 3], ['right', 3]]);
+
+    expect(fight.belief).toEqual({ full: 6, left: 0, before: 1 });
+    expect(fight.isHeld).toBe(false);
+  });
+
   it('can still be won after a miss', () => {
     const fight = fightOf(3, [['wrong', 1], ['right', 3], ['right', 3]]);
 
