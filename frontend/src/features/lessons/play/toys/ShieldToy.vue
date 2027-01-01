@@ -64,7 +64,7 @@ const showAnswer = async () => {
       <path class="shield__edge" :d="SHIELD_OUTLINE" />
       <path class="shield__core" :d="SHIELD_OUTLINE" :transform="`scale(${CORE_SCALE})`" />
       <template v-if="round?.gate">
-        <path class="shield__gate" :class="{ 'shield__gate--open': !isMade }" :d="SHIELD_OUTLINE" :transform="`scale(${GATE_SCALE})`" />
+        <path class="shield__gate" :class="{ 'shield__gate--open': !isMade || shield.neverHolds }" :d="SHIELD_OUTLINE" :transform="`scale(${GATE_SCALE})`" />
         <text class="shield__gate-label" y="-152">{{ round.gate.label }}</text>
       </template>
       <g v-if="round" :key="played">
