@@ -270,6 +270,27 @@ describe('MoveTheLensToy with the scripts', () => {
     expect(toy.text()).not.toMatch(/loop|%/);
   });
 
+  it('shows 14 lines, and flags three that are not the answer', () => {
+    const toy = mountToy(SCRIPTS);
+
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1Take the name of the file',
+      '2Open the file',
+      '3Make an empty list',
+      '4Set the total to zero',
+      '5Skip the first line',
+      '6For each line in the file',
+      '7Cut the line at the commas',
+      '8Turn the price into a numberFlagged: Looks hard',
+      '9Add the price to the total',
+      '10Put the line in the list',
+      '11Close the file',
+      '12Round to two decimalsFlagged: Looks hard',
+      '13Sort the list by dateFlagged: Looks hard',
+      '14Show the total',
+    ]);
+  });
+
   it('shows that a flagged line was easy for the model, and still hides the other one', async () => {
     const toy = mountToy(SCRIPTS);
 
@@ -299,5 +320,21 @@ describe('MoveTheLensToy with the scripts', () => {
 
     expect(textAt(toy, '.lens__lead')).toBe('No flags this time. You have time to look at five.');
     expect(toy.findAll('.lens__flag')).toHaveLength(0);
+    expect(textsAt(toy, '.lens__line')).toEqual([
+      '1Take the list of orders',
+      '2Copy the list',
+      '3Look up today\'s date',
+      '4Set the count to zero',
+      '5Open a new report',
+      '6Write the title',
+      '7Write the date',
+      '8Leave a line empty',
+      '9While there are orders left',
+      '10Take the first order',
+      '11Write down its number',
+      '12Add one to the count',
+      '13Write the count',
+      '14Save the report',
+    ]);
   });
 });

@@ -252,6 +252,14 @@ describe('a run that is the second answer to a question', () => {
     expect(unit).toBe(expected);
   });
 
+  it('names the new word of the answer about the museum', () => {
+    const end = endOf(museumAnswer, 8);
+
+    const label = loopLabel(museumAnswer, 8, end, 'word');
+
+    expect(label).toBe('A loop of 12 words. Words 1 to 6 were the same. Word 7 changed: New word. Word 8 came after it. Words 9 to 12 never came.');
+  });
+
   it('gives no hint of the new word while the answer goes on', () => {
     const before = loopLabel(parcelAnswer, 0, undefined, 'word');
     const during = loopLabel(parcelAnswer, 10, undefined, 'word');

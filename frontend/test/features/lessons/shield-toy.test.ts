@@ -346,6 +346,15 @@ describe('ShieldToy with the 100 tries', () => {
     });
   });
 
+  it('names every way to pick in the table, and marks the one that was just played', async () => {
+    const toy = mountToy(TASKS_LESSON);
+
+    await sendRounds(toy, 2);
+
+    expect(textsAt(toy, 'th')).toEqual(['One try', '100 tries, and luck picks', '100 tries, and tests pick']);
+    expect(textsAt(toy, '.shield__row--current th')).toEqual(['100 tries, and luck picks']);
+  });
+
   it('draws the dots of the second round anew, although they end up in the same places', async () => {
     const toy = mountToy(TASKS_LESSON);
     await sendRounds(toy, 1);

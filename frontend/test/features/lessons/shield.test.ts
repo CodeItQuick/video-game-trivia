@@ -94,6 +94,25 @@ describe('the rounds of the shield', () => {
     ]);
   });
 
+  // The core gets narrow towards its tip, so the rows of dots do too.
+  it('draws the 30 tasks that are left in rows that get shorter towards the tip', () => {
+    const { inside } = TASK_ROUNDS[2]!;
+    const heights = [-70, -38, -6, 26, 58, 90];
+
+    const lengths = heights.map(height => inside.filter(dot => dot.y === height).length);
+
+    expect(lengths).toEqual([4, 7, 7, 6, 4, 2]);
+  });
+
+  it('draws the 70 solved tasks in two rings outside the shield', () => {
+    const { outside } = TASK_ROUNDS[2]!;
+    const places = outside.map(({ x, y }) => `${Math.round(x)},${Math.round(y)}`);
+    const heights = outside.map(({ y }) => Math.round(y));
+
+    expect(new Set(places)).toHaveLength(70);
+    expect(Math.min(...heights)).toBe(-321);
+  });
+
   it('has the words of each lesson that plays with the shield', () => {
     const lessonIds = shieldLessons.map(lesson => lesson.id);
     const wordIds = Object.keys(SHIELDS);
