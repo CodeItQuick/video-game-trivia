@@ -53,6 +53,21 @@ describe('the rounds of the shield', () => {
     ]);
   });
 
+  // The core is 128 wide on each side, and a dot has a radius of 11.
+  it('keeps the dots of the questions inside the core', () => {
+    const edges = QUESTION_ROUNDS.map(({ inside }) => {
+      const widest = Math.max(...inside.map(dot => dot.x));
+      const lowest = Math.max(...inside.map(dot => dot.y));
+      return { widest, lowest: Math.round(lowest) };
+    });
+
+    expect(edges).toEqual([
+      { widest: 112.5, lowest: 117 },
+      { widest: 104, lowest: 119 },
+      { widest: 108.5, lowest: 92 },
+    ]);
+  });
+
   it('has the words of each lesson that plays with the shield', () => {
     const lessonIds = shieldLessons.map(lesson => lesson.id);
     const wordIds = Object.keys(SHIELDS);

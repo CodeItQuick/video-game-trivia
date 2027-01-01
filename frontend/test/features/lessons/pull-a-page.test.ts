@@ -1,8 +1,20 @@
 import { describe, it, expect } from 'vitest';
+import { allLessons } from '../../../../domain/src/lessons/index';
 import { PULL_A_PAGE, answerWith } from '../../../src/features/lessons/play/toys/pull-a-page';
 
 const SHOP = PULL_A_PAGE['near-misses-hurt-most']!;
 const CHAT = PULL_A_PAGE['what-makes-a-model-give-way']!;
+
+describe('PULL_A_PAGE', () => {
+  it('has words for each lesson with this toy, and no others', () => {
+    const played = allLessons.filter(lesson => 'play' in lesson);
+    const withToy = played.filter(lesson => lesson.play.toy === 'pull-a-page');
+    const lessonIds = withToy.map(lesson => lesson.id);
+    const wordIds = Object.keys(PULL_A_PAGE);
+
+    expect(new Set(wordIds)).toEqual(new Set(lessonIds));
+  });
+});
 
 describe('answerWith, for the help bot of the shop', () => {
   it('quotes the old refund page while the bot can read every page', () => {

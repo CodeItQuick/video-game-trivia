@@ -110,6 +110,14 @@ describe('STOP_THE_RUN', () => {
     expect(salePrice.steps).toHaveLength(12);
   });
 
+  it('works out both prices of the price run', () => {
+    const firstPrice = salePrice.steps.slice(1, 4);
+    const secondPrice = salePrice.steps.slice(6, 9);
+
+    expect(firstPrice).toEqual(['25% of 40 is 10', '40 minus 10 is 30', '30 minus 5 is 25. Answer: 25']);
+    expect(secondPrice).toEqual(['40 minus 5 is 35', '25% of 35 is 8.75', '35 minus 8.75 is 26.25. Answer: 26.25']);
+  });
+
   it('has the wrong step of the first run where its texts say', () => {
     expect(lastYearsConfig.steps[4]).toBe('Opened config-last-year.json');
     expect(lastYearsConfig.wrongStep).toBe(5);
@@ -167,6 +175,22 @@ describe('loopLabel', () => {
     const end = endOf(deletedTest);
 
     expect(loopLabel(deletedTest, 12, end)).toBe('A loop of 12 steps. Steps 1 to 6 went well. Step 7 went wrong: The deleted test. Steps 8 to 12 came after it.');
+  });
+
+  it('gives no hint of the right answer while the run goes on', () => {
+    expect(loopLabel(meetingTime, 9)).toBe('A loop of 12 steps. Steps 1 to 9 ran.');
+  });
+
+  it('gives no hint of the right answer after a stop that came too soon', () => {
+    const end = endOf(meetingTime, 4);
+
+    expect(loopLabel(meetingTime, 4, end)).toBe('A loop of 12 steps. Steps 1 to 4 ran.');
+  });
+
+  it('names both steps of the price run', () => {
+    const end = endOf(salePrice, 10);
+
+    expect(loopLabel(salePrice, 10, end)).toBe('A loop of 12 steps. Steps 1 to 8 went well. Step 4: Right answer. Step 9 went wrong: Lost it here. Step 10 came after it. Steps 11 to 12 never ran.');
   });
 
   it('does not name the step that loses the answer when the run was stopped before it', () => {

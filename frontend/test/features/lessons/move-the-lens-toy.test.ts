@@ -65,6 +65,7 @@ describe('MoveTheLensToy', () => {
     expect(textAt(toy, '.lens__lead')).toBe('The AI flagged three lines. You have time to look at five.');
     expect(textAt(toy, '.lens__looks')).toBe('5 looks left');
     expect(textsAt(toy, '.app-button')).toEqual(['Merge it', 'Show me the answer']);
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
     expect(toy.text()).not.toContain('They found more small problems.');
   });
 
@@ -202,6 +203,7 @@ describe('MoveTheLensToy with the packages', () => {
     expect(textAt(toy, 'h1')).toBe('Can you install all of these?');
     expect(textAt(toy, '.lens__lead')).toBe('The AI picked 14 packages, and a teammate flagged three odd names. You have time to look up five.');
     expect(toy.get('.lens__file').attributes('aria-label')).toBe('The list');
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
     expect(textsAt(toy, '.app-button')).toEqual(['Install them', 'Show me the answer']);
     expect(textsAt(toy, '.lens__bar')).toEqual([
       'requests', 'flask', 'tqdm', 'pillow', 'attrs', 'click', 'reportlab', 'pyyaml', 'invoice-table-reader',
@@ -246,6 +248,7 @@ describe('MoveTheLensToy with the packages', () => {
     expect(textAt(toy, 'h1')).toBe('Can you install all of these?');
     expect(textAt(toy, '.lens__lead')).toBe('No flags this time. You have time to look up five.');
     expect(textsAt(toy, '.lens__marks')).toEqual([]);
+    expect(textAt(toy, '.lens__glass')).toBe('You have five looks. Press a line to use one.');
     expect(textsAt(toy, '.app-button')).toEqual(['Install them', 'Use it on a real job']);
     expect(textsAt(toy, '.lens__bar')).toEqual([
       'numpy', 'pandas', 'httpx', 'pydantic', 'excel-sheet-merge', 'sqlalchemy', 'redis', 'pytest', 'celery',

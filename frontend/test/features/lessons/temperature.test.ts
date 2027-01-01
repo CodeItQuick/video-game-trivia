@@ -153,6 +153,7 @@ describe('breaking the belief', () => {
 describe('the pages that mention a library', () => {
   it.each([
     { pages: '10', position: 0, percents: [14, 15, 17, 15, 14, 13, 12] },
+    { pages: '1,000', position: 2, percents: [10, 17, 34, 15, 11, 8, 6] },
     { pages: '100,000', position: 4, percents: [0, 1, 98, 1, 0, 0, 0] },
   ])('gives the seven names their chances at $pages pages', ({ pages, position, percents }) => {
     const temperature = LIBRARY.dial.temperatureAt(position);

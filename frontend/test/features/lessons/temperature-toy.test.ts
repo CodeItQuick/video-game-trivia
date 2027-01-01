@@ -259,6 +259,18 @@ describe('TemperatureToy about a library', () => {
     expect(textAt(wrapper, '[role="status"]')).toBe('At 100 pages it got the name right 4 times out of 20, and the famous library 19 times.');
   });
 
+  it('highlights the right name, in the bars and in the list', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0).mockReturnValueOnce(0.3);
+    const wrapper = mountToy(LIBRARY_LESSON);
+
+    await runAt(wrapper, 1);
+
+    const highlighted = wrapper.findAll('.toy-bar').filter(bar => bar.find('.toy-bar__fill--top').exists());
+    const names = highlighted.map(bar => bar.get('.toy-bar__word').text());
+    expect(names).toEqual(['push_report']);
+    expect(textsAt(wrapper, '.toy-word--top')).toEqual(['push_report']);
+  });
+
   it('shows its verdict after the answer is asked for, with the fewest pages first', async () => {
     const wrapper = mountToy(LIBRARY_LESSON);
 

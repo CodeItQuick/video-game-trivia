@@ -194,4 +194,13 @@ describe('PullAPageToy, in the chat about the new checkout', () => {
     );
     expect(textAt(toy, '.pull__next')).toBe('Now fix the bot');
   });
+
+  it('pulls out the opinion when the answer is asked for', async () => {
+    const toy = mountChat();
+
+    await toy.get('.pull__skip').trigger('click');
+
+    expect(pagesOut(toy)).toEqual(["I'm sure it hurt us"]);
+    expect(textAt(toy, 'h1')).toBe('It was the opinion.');
+  });
 });
