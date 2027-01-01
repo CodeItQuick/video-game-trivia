@@ -20,6 +20,22 @@ test('secondary text clears 4.5:1 on the page background', async ({ page }) => {
     await expect.poll(() => ratioOn('.track-subtitle')).toBeGreaterThanOrEqual(4.5);
 });
 
+// QUIZ-1457.
+test('a button of the target toy keeps its words under the mouse', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/?lesson=lost-across-turns&step=2&track=ai-assisted-developer');
+    const button = page.getByRole('button', { name: 'Send it in one message' });
+    await button.hover();
+
+    const ratioUnderTheMouse = async () => {
+        const style = await button.evaluate(el => ({ words: getComputedStyle(el).color, ground: getComputedStyle(el).backgroundColor }));
+        return contrastRatio(style.words, style.ground);
+    };
+
+    await expect(button).toHaveCSS('background-color', 'rgb(28, 43, 99)');
+    await expect.poll(ratioUnderTheMouse).toBeGreaterThanOrEqual(4.5);
+});
+
 // An h1 that shows during the load would let a page pass before its content came.
 const pagesToRead = [
     { name: 'the track page', address: '/?track=ai-assisted-developer', ready: '.shelf' },

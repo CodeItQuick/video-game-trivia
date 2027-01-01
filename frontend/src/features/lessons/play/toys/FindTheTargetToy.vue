@@ -361,6 +361,7 @@ const status = computed(() => {
 
 .target .panel-button:hover:not(:disabled) {
   background-color: var(--cover-base);
+  color: white;
 }
 
 .target__skip {
