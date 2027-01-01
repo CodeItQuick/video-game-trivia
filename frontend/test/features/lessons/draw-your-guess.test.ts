@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { labelFor, lineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
+import { allLessons } from '../../../../domain/src/lessons/index';
+import { DRAWINGS, labelFor, lineFor, primesLineFor } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
 describe('the line under the verdict', () => {
@@ -27,5 +28,32 @@ describe('the label of a bar', () => {
     const label = labelFor(percent);
 
     expect(label).toBe(expected);
+  });
+});
+
+// QUIZ-1440.
+describe('the line under the verdict of June', () => {
+  it.each([
+    [84, "You drew 84%. The name hadn't changed, but the answers had."],
+    [76, "You drew 76%. The name hadn't changed, but the answers had."],
+    [74, "You drew 74%. That's close, and you knew more than the name told you."],
+    [42, "You drew 42%. That's close, and you knew more than the name told you."],
+    [40, 'You drew 40%. It fell, but not that far.'],
+    [0, 'You drew 0%. It fell, but not that far.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = primesLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+describe('DRAWINGS', () => {
+  it('has a drawing for each lesson that names this toy, and no others', () => {
+    const played = allLessons.filter(lesson => 'play' in lesson);
+    const withToy = played.filter(lesson => lesson.play.toy === 'draw-your-guess');
+    const lessonIds = withToy.map(lesson => lesson.id);
+    const drawingIds = Object.keys(DRAWINGS);
+
+    expect(new Set(drawingIds)).toEqual(new Set(lessonIds));
   });
 });

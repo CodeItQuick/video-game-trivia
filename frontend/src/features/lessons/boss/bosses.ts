@@ -123,6 +123,18 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 342, width: 36, height: 238, tone: 'light' },
     ],
   },
+  // The same skyline twice, but lower the second time.
+  'the-same-name-a-different-model': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 476, width: 54, height: 70, tone: 'mid' },
+      { x: 414, width: 54, height: 150, tone: 'light' },
+      { x: 352, width: 54, height: 110, tone: 'mid' },
+      { x: 154, width: 54, height: 200, tone: 'light' },
+      { x: 92, width: 54, height: 280, tone: 'mid' },
+      { x: 30, width: 54, height: 160, tone: 'light' },
+    ],
+  },
   // The likeliest word first, and the others in their order. The least likely one falls first.
   'choosing-each-token': {
     face: { x: 6, width: 116, height: 400 },
