@@ -2,14 +2,19 @@ import type { CoverTone } from '../../../subject-covers';
 
 /**
 QUIZ-1428. The shape of each boss, by the id of its lesson. It is a bar chart on a canvas of
-560 by 440, like the cover of How LLMs Work. Every bar stands on the ground, and the first
-bar in the list falls first. A lesson has two bars for each question of its fight.
+560 by 440, like the cover of How LLMs Work. A bar stands on the ground, unless it has a
+`lift`. The first bar in the list falls first. A lesson has two bars for each question of its fight.
 */
 export type Bar = { x: number; width: number; height: number; tone: CoverTone };
 /**
+`lift` is how far a bar stands above the ground. The bosses of Prompting are lines of text, which
+stand over each other. QUIZ-1444.
+*/
+export type BossBar = Bar & { lift?: number };
+/**
 `isWatching` gives each bar two small eyes. QUIZ-1432.
 */
-export type BossShape = { face: Omit<Bar, 'tone'>; bars: Bar[]; isWatching?: boolean };
+export type BossShape = { face: Omit<Bar, 'tone'>; bars: BossBar[]; isWatching?: boolean };
 
 export const CANVAS = { width: 560, height: 440 };
 

@@ -42,6 +42,7 @@ A lesson takes one wrong belief that a developer could say out loud, and breaks 
 | [boss-lost-1280.png](lessons/boss-lost-1280.png) | The end of a fight that the player lost |
 | [boss-won-read-1280.png](lessons/boss-won-read-1280.png), [boss-won-read-390.png](lessons/boss-won-read-390.png) | The same end in a lesson that is read, with its note |
 | [boss-four-1280.png](lessons/boss-four-1280.png) | The other four bosses of How LLMs Work |
+| [boss-prompting-1280.png](lessons/boss-prompting-1280.png) | The six bosses of Prompting, made of lines of text |
 
 ## The screen
 
@@ -218,7 +219,9 @@ third or less left. It's `hurt` after a right answer, the last one too, and it `
 after a wrong one and at the end of a fight that the player didn't win. At the end of a
 fight that the player won it lies flat, `out`. It has one bar for each point of its life, and a bar falls off for each
 point that it loses. Its eyes follow the answer that the player points at or picks,
-whichever one that is, so it gives nothing away.
+whichever one that is, so it gives nothing away. The bars of How LLMs Work stand on the
+ground. The bosses of Prompting are built from lines of text, like the prompt on the cover
+of that subject, so each line has a `lift` above the ground.
 
 **Motion.** `docs/design/lessons/boss-fight.html` has each of these as a CSS animation,
 by the name in the first column. Nothing else moves.
