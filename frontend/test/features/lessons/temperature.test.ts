@@ -1,8 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
-import { addRun, blueCount, chancesAt, drawTypicalWords, drawWords, examRight, isBroken } from '../../../src/features/lessons/play/toys/temperature';
+import { addRun, chancesAt, countOf, drawTypicalWords, drawWords, examRight, isBroken, hasRareAndFamous, TEMPERATURE_TOYS } from '../../../src/features/lessons/play/toys/temperature';
 
 const runOf = (temperature: number, ...words: string[]) => ({ temperature, words });
 const temperaturesOf = (runs: { temperature: number }[]) => runs.map(run => run.temperature);
+
+const SKY = TEMPERATURE_TOYS['what-temperature-changes']!;
+const LIBRARY = TEMPERATURE_TOYS['how-often-a-fact-was-seen']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -30,7 +33,7 @@ describe('the chance of each word', () => {
 
 describe('drawing 20 words', () => {
   it.each([0, 0.5, 0.999])('gives blue 20 times at 0, for a draw of %d', draw => {
-    const words = drawWords(0, () => draw);
+    const words = drawWords(SKY.words, 0, () => draw);
 
     expect(words).toEqual(TWENTY_BLUE);
   });
@@ -50,7 +53,7 @@ describe('drawing 20 words', () => {
     { draw: 0.94, word: 'soup' },
     { draw: HIGHEST_DRAW, word: 'soup' },
   ])('gives $word for a draw of $draw at 1.4', ({ draw, word }) => {
-    const [firstWord] = drawWords(1.4, () => draw);
+    const [firstWord] = drawWords(SKY.words, 1.4, () => draw);
 
     expect(firstWord).toBe(word);
   });
@@ -58,7 +61,7 @@ describe('drawing 20 words', () => {
   it('draws each word on its own', () => {
     const random = vi.fn(() => 0.3).mockReturnValueOnce(0).mockReturnValueOnce(0.3).mockReturnValueOnce(0.999);
 
-    const words = drawWords(1.4, random);
+    const words = drawWords(SKY.words, 1.4, random);
 
     expect(words).toHaveLength(20);
     expect(words.slice(0, 4)).toEqual(['full', 'blue', 'soup', 'blue']);
@@ -72,13 +75,13 @@ describe('drawing words that fit the bars', () => {
     const draws = [...allBlue, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     const random = () => draws.shift()!;
 
-    const words = drawTypicalWords(1.4, random);
+    const words = drawTypicalWords(SKY, 1.4, random);
 
-    expect(blueCount({ temperature: 1.4, words })).toBe(6);
+    expect(countOf('blue', { temperature: 1.4, words })).toBe(6);
   });
 
   it('keeps the first words when no try fits', () => {
-    const words = drawTypicalWords(1.4, () => 0.3);
+    const words = drawTypicalWords(SKY, 1.4, () => 0.3);
 
     expect(words).toEqual(TWENTY_BLUE);
   });
@@ -86,7 +89,7 @@ describe('drawing words that fit the bars', () => {
 
 describe('the results of a run', () => {
   it('counts the blue words that were drawn', () => {
-    const count = blueCount(runOf(0.7, 'blue', 'soup', 'blue'));
+    const count = countOf('blue', runOf(0.7, 'blue', 'soup', 'blue'));
 
     expect(count).toBe(2);
   });
@@ -141,6 +144,46 @@ describe('breaking the belief', () => {
     { temperatures: [0.7, 0.9, 1.1] },
   ])('does not happen with $temperatures', ({ temperatures }) => {
     const broken = isBroken(temperatures.map(temperature => runOf(temperature)));
+
+    expect(broken).toBe(false);
+  });
+});
+
+// QUIZ-1438. The stops of the page dial, by their place from left to right.
+describe('the pages that mention a library', () => {
+  it.each([
+    { pages: '10', position: 0, percents: [14, 15, 17, 15, 14, 13, 12] },
+    { pages: '100,000', position: 4, percents: [0, 1, 98, 1, 0, 0, 0] },
+  ])('gives the seven names their chances at $pages pages', ({ pages, position, percents }) => {
+    const temperature = LIBRARY.dial.temperatureAt(position);
+
+    const chances = chancesAt(temperature).map(chance => Math.round(chance * 100));
+
+    expect(LIBRARY.settingOf(temperature)).toBe(pages);
+    expect(chances).toEqual(percents);
+  });
+
+  it.each([
+    { positions: [1, 3], stops: '100 and 10,000' },
+    { positions: [4, 0], stops: '100,000 and 10' },
+    { positions: [2, 3, 1], stops: '1,000, 10,000 and 100' },
+  ])('makes the point with runs at $stops', ({ positions }) => {
+    const runs = positions.map(position => runOf(LIBRARY.dial.temperatureAt(position)));
+
+    const broken = hasRareAndFamous(runs);
+
+    expect(broken).toBe(true);
+  });
+
+  it.each([
+    { positions: [2, 3], stops: '1,000 and 10,000' },
+    { positions: [1, 2], stops: '100 and 1,000' },
+    { positions: [0, 1], stops: '10 and 100' },
+    { positions: [3, 4], stops: '10,000 and 100,000' },
+  ])('does not make the point with runs at $stops', ({ positions }) => {
+    const runs = positions.map(position => runOf(LIBRARY.dial.temperatureAt(position)));
+
+    const broken = hasRareAndFamous(runs);
 
     expect(broken).toBe(false);
   });

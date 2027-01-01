@@ -709,104 +709,52 @@ export const likelyTextOverRightText: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const howOftenAFactWasSeen: Lesson = {
+export const howOftenAFactWasSeen: PlayedLesson = {
     id: 'how-often-a-fact-was-seen',
     area: 'llm_fundamentals',
-    title: 'How often a fact was seen',
+    title: 'Does it know your library?',
     claimIds: ['llm_fundamentals-100', 'llm_fundamentals-102', 'llm_fundamentals-101', 'llm_fundamentals-106'],
-    headings: {
-        idea: 'The facts it rarely read',
-        show: 'What frequency changed',
-        apply: 'Asking about rare facts',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about an in-house library', belief: 'It read the whole internet, so it knows our library.' },
+    play: {
+        toy: 'temperature',
+        study: 'In studies from 2022 to 2025, the fewer training documents mentioned a fact, the worse models did on questions about it.',
+        claimId: 'llm_fundamentals-100',
+        note: 'The dial is a toy. The studies are real.',
     },
-    idea: 'Suppose that you ask a model about a small library, a minor historical figure or an odd unit, and the answer is wrong. It answered the famous version of the same question without trouble a minute ago. It is tempting to think that a model remembers everything in its training data, like that one colleague who never forgets a meeting. This lesson looks at how often a fact or a number appeared in training data, and what scale did about it, in studies from 2022 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Accuracy on factual questions tracked how many pretraining documents mention the fact, for models up to 176B and OLMo-7B from 2022 to 2025. Few-shot arithmetic was far more accurate on frequent numbers, for GPT models trained on the Pile in 2022. Scaling up mainly improved recall of popular facts and barely improved the long tail, for models up to 176B in 2022.',
-        graphic: {
-            kind: 'table',
-            columns: ['What was asked', 'Result', 'Models and year'],
-            // QUIZ-755. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Factual questions', 'Accuracy tracks how many pretraining documents mention the fact', 'Models up to 176B and OLMo-7B, 2022 to 2025'],
-                ['Few-shot arithmetic', 'Far more accurate on numbers that are frequent in pretraining data', 'GPT models trained on the Pile, 2022'],
-                ['A larger model', 'Mainly better on popular facts, barely better on the long tail', 'Models up to 176B, 2022'],
-            ],
-            claimIds: ['llm_fundamentals-100', 'llm_fundamentals-102', 'llm_fundamentals-101'],
+    decide: {
+        who: 'Jonas',
+        ask: 'The AI keeps calling functions that our date library doesn\'t have. The code is public, so it must have read it. What do I do?',
+        job: {
+            title: 'Ten calls to our library',
+            unit: 'worked',
+            before: { label: 'From memory', good: 3 },
+            after: { label: 'With our docs in the prompt', good: 8 },
         },
-    },
-    // QUIZ-755. From the reader's own case (a factual question), to numbers, to the limit of a fix (scale).
-    findings: [
-        {
-            heading: 'Does it know every fact it read?',
-            text: 'Why did the famous question work and the obscure one fail? How well a model answers a factual question tracks how many pretraining documents mention it, so models do worst on long-tail facts. The evidence covers models up to 176B on several corpora and PopQA\'s 14,000 long-tail questions in 2022, Pile-trained GPT models in 2022, and OLMo-7B across languages in 2025. The evidence is both correlational and causal.',
-            claimId: 'llm_fundamentals-100',
-            check: { statement: 'Models did worst on facts that few pretraining documents mention.', verdict: 'True' },
-            badge: 'Long-tail facts, 2022 to 2025',
-            withMyth: true,
-        },
-        {
-            heading: 'Do numbers work the same way?',
-            text: 'Does the same pull hold for numbers? Few-shot arithmetic is far more accurate on numbers that are frequent in pretraining data, by over 70 points in some cases. One 2022 study found this for GPT models trained on the Pile, on arithmetic and unit conversion. These are open models with known training data.',
-            claimId: 'llm_fundamentals-102',
-            check: { statement: 'Few-shot arithmetic was as accurate on rare numbers as on frequent ones.', verdict: 'False' },
-            badge: 'Arithmetic, Pile-trained GPT models, 2022',
-        },
-        {
-            heading: 'Will a bigger model fix the long tail?',
-            text: 'So will a bigger model fix the long tail? Scaling a model up mainly improves its recall of popular facts and barely improves the long tail. A 2022 study of models up to 176B estimated that many orders of magnitude more scale would be needed. A 2022 probe of long-tail entities backs it.',
-            claimId: 'llm_fundamentals-101',
-            check: { statement: 'Scaling a model up mainly improved its recall of long-tail facts.', verdict: 'False' },
-            badge: 'Scale and the long tail, 2022',
-        },
-    ],
-    myth: {
-        claimId: 'llm_fundamentals-106',
-        heading: 'The myth of perfect recall',
-        text: 'The belief goes like this: a model can reliably recall any fact that appeared in its training data. If the fact was in the data, the model knows it. We searched the research for this belief and found it contradicted. Recall tracks how often a fact appeared, and long-tail facts stay weak at any practical scale. A fact seen in one phrasing can be stored and still not be extractable.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'In some cases, by over how many points was few-shot arithmetic more accurate on frequent numbers?',
-                min: 0, max: 100, low: 70, high: 70, unit: ' points', claimId: 'llm_fundamentals-102',
-                reveal: 'Over 70 points in some cases, for GPT models trained on the Pile, 2022.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your support bot answers questions about a niche product, converts units in price quotes, and runs on a mid-size model. Its answers on rare product facts are often wrong, and a teammate wants a fix before launch. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Trust the bot on any product fact that appears somewhere in its training data.',
-                claimId: 'llm_fundamentals-100',
-                feedback: 'The finding "Does it know every fact it read?" rules this out.',
+                text: 'Remind it that the code is public, and ask again.',
+                reply: 'It said sorry, and called another function that we don\'t have.',
             },
             {
-                text: 'Test the unit conversions on a few round numbers. Rare numbers convert just as well.',
-                claimId: 'llm_fundamentals-102',
-                feedback: 'The finding "Do numbers work the same way?" rules this out.',
+                text: 'Move to the largest model. It has read even more.',
+                reply: 'It\'s great with the famous libraries. With ours, 6 of 10 calls still failed.',
             },
             {
-                text: 'Move to a model ten times larger. Scale fixes the rare facts first.',
-                claimId: 'llm_fundamentals-101',
-                feedback: 'The finding "Will a bigger model fix the long tail?" rules this out.',
-            },
-            {
-                text: 'Expect the rare facts to fail, check them against your own documents, and test the conversions on the numbers that your quotes use.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Put our docs in the prompt, and ask again.',
+                reply: '8 of 10 worked. Now it reads our page, and doesn\'t have to remember it. I still run each call.',
+                right: true,
             },
         ],
+        walkedIn: 'It knows our library.',
+        leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover why a model that learned "A is B" can fail to answer "B is A".',
-        seeLessonId: 'a-is-b-but-not-b-is-a',
+    boss: {
+        belief: 'It knows our library.',
+        leaving: 'If few pages mention it, don\'t count on the model\'s memory. Give it the docs.',
+        excuses: ['It\'s all on GitHub.', 'It read everything. Everything!', 'That function should exist.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['llm_fundamentals-100', 'llm_fundamentals-101'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const aIsBButNotBIsA: Lesson = {
