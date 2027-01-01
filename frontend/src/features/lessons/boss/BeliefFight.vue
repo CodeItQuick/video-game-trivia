@@ -322,4 +322,15 @@ const fightAgain = () => {
     transition: none !important;
   }
 }
+
+/* High contrast mode paints the whole box of the tail, and drops the ground that shows the bubble. */
+@media (forced-colors: active) {
+  .fight__bubble {
+    border: 1px solid;
+  }
+
+  .fight__bubble::after {
+    display: none;
+  }
+}
 </style>

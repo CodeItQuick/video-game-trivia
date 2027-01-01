@@ -226,4 +226,16 @@ const words = computed(() => endWords(fight));
     width: auto;
   }
 }
+
+/* High contrast mode drops the drawn line, and paints the heading over the bottom of the belief. */
+@media (forced-colors: active) {
+  .fight-end__belief {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fight-end__struck {
+    text-decoration: line-through;
+  }
+}
 </style>

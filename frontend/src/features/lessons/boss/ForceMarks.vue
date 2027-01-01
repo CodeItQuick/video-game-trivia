@@ -23,4 +23,11 @@ const { size } = defineProps<{ size: number }>();
   border-radius: 3px;
   background-color: currentcolor;
 }
+
+/* High contrast mode drops the background. Two borders as wide as half a mark fill it with the color of the text. */
+@media (forced-colors: active) {
+  .fight-marks__mark {
+    border: 4.5px solid;
+  }
+}
 </style>
