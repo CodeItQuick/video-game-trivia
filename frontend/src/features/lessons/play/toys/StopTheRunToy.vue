@@ -69,7 +69,9 @@ const circles = computed(() => run.value.steps.map((_text, index) => {
   const tone = toneOf(number);
   const place = placeOf(number);
   const before = placeOf(index);
-  const isLarge = tone === 'now' || names.value.some(name => name.number === number);
+  // A wrong step among right ones has more than its color to show it.
+  const isWrongAmongRight = tone === 'wrong' && run.value.wrongSteps !== undefined;
+  const isLarge = tone === 'now' || isWrongAmongRight || names.value.some(name => name.number === number);
   const isPathWrong = tone === 'wrong' && toneOf(index) === 'wrong';
   return {
     number,

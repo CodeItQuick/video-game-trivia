@@ -368,9 +368,8 @@ export function loopLabel(run: Run, step: number, end?: RunEnd, unit: Unit = 'st
   if (run.rightName) {parts.push(`${one} ${run.firstGoodStop}: ${run.rightName.join(' ')}.`);}
   if (hasGoneWrong) {parts.push(`${one} ${run.wrongStep} ${wentWrong}: ${run.wrongName.join(' ')}.`);}
   if (step > run.wrongStep) {parts.push(`${range(run.wrongStep + 1, step)} came after it.`);}
-  for (const number of run.wrongSteps ?? []) {
-    if (number > run.wrongStep && number <= step) {parts.push(`${one} ${number} was wrong too.`);}
-  }
+  const laterWrongSteps = run.wrongSteps?.filter(number => number > run.wrongStep && number <= step) ?? [];
+  for (const number of laterWrongSteps) {parts.push(`${one} ${number} was wrong too.`);}
   if (step < last) {parts.push(`${range(step + 1, last)} never ${ran}.`);}
   return parts.join(' ');
 }

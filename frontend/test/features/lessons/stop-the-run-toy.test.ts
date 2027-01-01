@@ -550,6 +550,7 @@ describe('StopTheRunToy with a message to decode', () => {
     await press(wrapper, '.stop-run__skip');
 
     expect(textsAt(wrapper, '.loop-step--wrong text')).toEqual(['4', '9']);
+    expect(wrapper.findAll('.loop-step--wrong circle').map(circle => circle.attributes('r'))).toEqual(['42', '42']);
     expect(wrapper.findAll('.loop-arc--wrong')).toHaveLength(0);
   });
 });
