@@ -286,13 +286,6 @@ describe('a rule for the answer and for the thinking', () => {
 describe('the best prompt on a new model', () => {
   const words = FIND_THE_TARGET['prompts-do-not-travel-between-models']!;
 
-  it('has all ten answers of the old model in the middle', () => {
-    const farthest = Math.max(...words.shots.map(shot => fromMiddle(shot)));
-
-    expect(words.shots).toHaveLength(10);
-    expect(farthest).toBeLessThan(60);
-  });
-
   it('lands all ten answers of the new model in the group', () => {
     const farthest = Math.max(...words.laterShots!.map(shot => fromGroup(shot)));
 
@@ -375,7 +368,63 @@ it('has six answers still in the middle after the four other pages moved, and fo
   expect(far).toHaveLength(4);
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511, QUIZ-1525, QUIZ-1532, QUIZ-1537 and QUIZ-1546.
+// QUIZ-1565.
+describe('the same model for ten weeks', () => {
+  const words = FIND_THE_TARGET['the-model-changes-under-its-name']!;
+
+  it('lands each week further from the middle than the one before, and ends on the group', () => {
+    const distances = words.laterShots!.map(shot => Math.round(fromMiddle(shot)));
+
+    expect(distances).toEqual([17, 38, 55, 83, 109, 142, 173, 213, 256, 313]);
+    expect(words.laterShots![9]).toEqual({ x: 540, y: 238 });
+  });
+});
+
+// QUIZ-1569.
+describe('ten famous problems in other words', () => {
+  const words = FIND_THE_TARGET['fresh-and-rewritten-test-items']!;
+
+  it('lands six in the middle again, and four far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toHaveLength(6);
+    expect(far).toEqual([{ x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 }]);
+  });
+});
+
+// QUIZ-1511, QUIZ-1565 and QUIZ-1569.
+it.each([
+  ['answers of the old model', 'prompts-do-not-travel-between-models'],
+  ['answers from March', 'the-model-changes-under-its-name'],
+  ['famous problems', 'fresh-and-rewritten-test-items'],
+])('has all ten %s in the middle at first', (_dots, lessonId) => {
+  const { shots } = FIND_THE_TARGET[lessonId]!;
+
+  const farthest = Math.max(...shots.map(shot => fromMiddle(shot)));
+
+  expect(shots).toHaveLength(10);
+  expect(farthest).toBeLessThan(60);
+});
+
+// QUIZ-1570.
+describe('ten jobs for the winner', () => {
+  const words = FIND_THE_TARGET['what-a-benchmark-measures']!;
+
+  it('has one dot in the middle, and lands three of the ten jobs there', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(words.shots).toEqual([{ x: 330, y: 470 }]);
+    expect(near).toEqual([{ x: 348, y: 452 }, { x: 306, y: 486 }, { x: 322, y: 514 }]);
+    expect(far).toEqual([
+      { x: 560, y: 180 }, { x: 620, y: 560 }, { x: 210, y: 700 }, { x: 470, y: 760 },
+      { x: 90, y: 520 }, { x: 300, y: 130 }, { x: 150, y: 250 },
+    ]);
+  });
+});
+
+// From QUIZ-1469 to QUIZ-1570.
 describe('the line for a circle of the player', () => {
   const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
   const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
@@ -399,6 +448,13 @@ describe('the line for a circle of the player', () => {
   const ABOUT_AS_MUCH = 'Some landed a bit closer, and some a bit further out. Together, they found about as much.';
   const SIX_STAYED = 'Six stayed right, and four didn\'t.';
   const FOUR_LEFT = 'Six stayed in the middle, and four landed far from it.';
+  const RIGHT_THERE = 'In March it was right there. Then it moved, a little further each week.';
+  const BY_WEEK_TEN = 'That\'s where it was by week ten, a long way from March.';
+  const EACH_WEEK = 'It moved a little further each week, toward the top right edge.';
+  const SIX_AGAIN = 'Six landed in the middle again, and four didn\'t.';
+  const FOUR_OF_TEN = 'You had your doubts. Four of ten missed, and six didn\'t.';
+  const THREE_JOBS = 'Three jobs landed in the middle, like the test. Seven didn\'t.';
+  const SEVEN_MISSED = 'You had your doubts. Seven of ten missed, each in its own way.';
   const A_MISS = 'You expected a miss, and it was one. All ten are off in the same way.';
 
   it.each<[string, string, Point, string]>([
@@ -430,6 +486,14 @@ describe('the line for a circle of the player', () => {
     ['is-semantic-chunking-worth-it', '91 from the middle', { x: 421, y: 470 }, ABOUT_AS_MUCH],
     ['placement-in-a-real-pipeline', '90 from the middle', { x: 420, y: 470 }, SIX_STAYED],
     ['placement-in-a-real-pipeline', '91 from the middle', { x: 421, y: 470 }, FOUR_LEFT],
+    ['the-model-changes-under-its-name', '90 from the middle', { x: 240, y: 470 }, RIGHT_THERE],
+    ['the-model-changes-under-its-name', '91 from the middle', { x: 239, y: 470 }, EACH_WEEK],
+    ['the-model-changes-under-its-name', '90 from the group', { x: 630, y: 238 }, BY_WEEK_TEN],
+    ['the-model-changes-under-its-name', '91 from the group', { x: 631, y: 238 }, EACH_WEEK],
+    ['fresh-and-rewritten-test-items', '90 from the middle', { x: 420, y: 470 }, SIX_AGAIN],
+    ['fresh-and-rewritten-test-items', '91 from the middle', { x: 421, y: 470 }, FOUR_OF_TEN],
+    ['what-a-benchmark-measures', '90 from the middle', { x: 420, y: 470 }, THREE_JOBS],
+    ['what-a-benchmark-measures', '91 from the middle', { x: 421, y: 470 }, SEVEN_MISSED],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

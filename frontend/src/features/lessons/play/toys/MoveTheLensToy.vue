@@ -40,7 +40,7 @@ const missedLine = computed(() => {
 const isBugOpen = computed(() => openLine.value === bugLineOf(file.value));
 const status = computed(() => {
   if (openLine.value === 0) {return '';}
-  const hasPeriod = /\.”?$/.test(inTheGlass.value);
+  const hasPeriod = /[.?!]”?$/.test(inTheGlass.value);
   const result = `Line ${openLine.value}: ${inTheGlass.value}${hasPeriod ? '' : '.'}`;
   return isOver.value ? result : `${result} ${looksLeft.value}.`;
 });
@@ -95,7 +95,7 @@ const openSecondFile = async () => {
           @click="look(index + 1)"
         >
           <span class="lens__number">{{ index + 1 }}</span>
-          <span class="lens__bar">{{ line.text }}</span>
+          <span class="lens__bar" :lang="line.lang">{{ line.text }}</span>
           <span v-if="line.flag || looked.includes(index + 1)" class="lens__marks">
             <span v-if="line.flag" class="lens__flag"><span class="sr-only">Flagged: </span>{{ line.flag }}</span>
             <span v-if="looked.includes(index + 1)" class="lens__looked">You looked here</span>

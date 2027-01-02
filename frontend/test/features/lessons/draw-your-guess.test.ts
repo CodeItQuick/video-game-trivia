@@ -3,6 +3,7 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import {
   allFilesLineFor, betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, keptHalfLineFor, labelFor, lessTextLineFor, lineFor,
   notMentionedLineFor, noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tracedLineFor, tricksLineFor, wordingsLineFor,
+  adviceLineFor, badOnesLineFor, detectorLineFor, moveLineFor, orderLineFor, rankLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
@@ -329,6 +330,108 @@ describe('the line under the verdict of the hidden file', () => {
     [27, 'You drew 27%. It did better than that, but it still failed more often than not.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = allFilesLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1555.
+describe('the line under the verdict of the wins by order', () => {
+  it.each([
+    [76, "You drew 76. It wasn't quite that many."],
+    [75, "You drew 75. That's close. The order did all of that."],
+    [56, "You drew 56. That's close. The order did all of that."],
+    [55, 'You drew 55. You had your doubts, and it was more than that.'],
+    [20, 'You drew 20. You had your doubts, and it was more than that.'],
+    [19, 'You drew 19. The order alone was enough to win most of them.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = orderLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1561.
+describe('the line under the verdict of the bad programs', () => {
+  it.each([
+    [86, 'You drew 86%. They let most of the bad through, too.'],
+    [84, 'You drew 84%. You had your doubts, and it was fewer than that.'],
+    [50, 'You drew 50%. You had your doubts, and it was fewer than that.'],
+    [48, 'You drew 48%. You expected them to miss a lot, and they missed more.'],
+    [26, 'You drew 26%. You expected them to miss a lot, and they missed more.'],
+    [24, "You drew 24%. That's in the range."],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = badOnesLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1564.
+describe('the line under the verdict of the parts with another order', () => {
+  it.each([
+    [12, "You drew 12. It wasn't quite all of them."],
+    [11, "You drew 11. That's close. One run mixed up somebody in most of the parts."],
+    [9, "You drew 9. That's close. One run mixed up somebody in most of the parts."],
+    [8, 'You drew 8. You had your doubts, and it was more than that.'],
+    [5, 'You drew 5. You had your doubts, and it was more than that.'],
+    [4, 'You drew 4. In most parts, a single run had at least two models the wrong way round.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = rankLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1568.
+describe('the line under the verdict of the detector', () => {
+  it.each([
+    [95, 'You drew 95. It was right about half the time.'],
+    [80, 'You drew 80. It was right about half the time.'],
+    [79, 'You drew 79. You had your doubts, and it did worse than that.'],
+    [60, 'You drew 60. You had your doubts, and it did worse than that.'],
+    [59, "You drew 59. That's close. A coin does about as well."],
+    [41, "You drew 41. That's close. A coin does about as well."],
+    [40, "You drew 40. It wasn't that bad. A coin gets about 50, and so did the detector."],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = detectorLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1571.
+describe('the line under the verdict of the biggest move', () => {
+  it.each([
+    [10, "You drew 10 places. It wasn't quite that far."],
+    [9, "You drew 9 places. It wasn't quite that far."],
+    [8, "You drew 8 places. That's the biggest move they saw."],
+    [7, "You drew 7 places. That's close to the biggest move."],
+    [6, "You drew 6 places. That's close to the biggest move."],
+    [5, 'You drew 5 places. The biggest move was wider than that.'],
+    [2, 'You drew 2 places. The biggest move was wider than that.'],
+    [1, "You drew 1 place. The questions stayed the same, and the ranking didn't."],
+    [0, "You drew 0 places. The questions stayed the same, and the ranking didn't."],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = moveLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1577.
+describe('the line under the verdict of the general advice', () => {
+  it.each([
+    [30, 'You drew 30. It got 17 fewer right.'],
+    [26, 'You drew 26. It got 17 fewer right.'],
+    [23, 'You drew 23. It got 17 fewer right.'],
+    [22, 'You drew 22. You expected some harm, and there was more of it.'],
+    [14, 'You drew 14. You expected some harm, and there was more of it.'],
+    [13, "You drew 13. That's close. Most of the right answers were gone."],
+    [5, "You drew 5. That's close. Most of the right answers were gone."],
+    [4, 'You drew 4. It was bad, but not that bad.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = adviceLineFor(guess);
 
     expect(line).toBe(expected);
   });

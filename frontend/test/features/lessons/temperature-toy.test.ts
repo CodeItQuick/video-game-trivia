@@ -57,6 +57,11 @@ const PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'no-best-chunk-size' };
 const SENT_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'more-passages-then-worse-answers' };
 const RULE_PAGE_LESSON: PlayedLessonView = { ...LESSON, id: 'lost-in-the-middle' };
 const CODE_PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'cutting-and-ordering-code-context' };
+const PANEL_LESSON: PlayedLessonView = { ...LESSON, id: 'fixes-for-judge-bias' };
+const ALL_FINE_LESSON: PlayedLessonView = { ...LESSON, id: 'a-judge-against-human-labels' };
+const TRIES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-pass-rate-counts' };
+const LEAK_LESSON: PlayedLessonView = { ...LESSON, id: 'what-contamination-does-to-a-score' };
+const OWN_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'where-the-items-come-from' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -548,6 +553,51 @@ describe.each([
     verdict: 'The neat cut was never ahead. More code helped both.',
     answerRows: ['2,000', '4,000', '8,000'],
   },
+  {
+    name: 'more and more graders',
+    lesson: PANEL_LESSON,
+    headline: 'Add some graders.',
+    columns: ['Graders', 'Picked 60 m', 'Votes'],
+    hintForMore: 'Now try it with a lot more graders.',
+    hintForNone: 'Now try it with one grader.',
+    statuses: [
+      'With 1 grader, the wrong answer 60 m won 20 times out of 20, and it took 20 votes.',
+      'With 3 graders, the wrong answer 60 m won 20 times out of 20, and it took 60 votes.',
+    ],
+    statusAtEnd: 'With 7 graders, the wrong answer 60 m won 20 times out of 20, and it took 140 votes. You paid for more votes. The same wrong answer won.',
+    verdict: 'You paid for more votes. The same wrong answer won.',
+    answerRows: ['1', '5', '9'],
+  },
+  {
+    name: 'more and more bad answers',
+    lesson: ALL_FINE_LESSON,
+    headline: 'Test your grader.',
+    columns: ['Bad ones', 'Agreed', 'Said “fine”'],
+    hintForMore: 'Now try it with a lot more bad ones.',
+    hintForNone: 'Now try it with only one bad one.',
+    statuses: [
+      'With 1 bad answer, it agreed with people 20 times out of 20, and it said “fine” 20 times.',
+      'With 3 bad answers, it agreed with people 20 times out of 20, and it said “fine” 20 times.',
+    ],
+    statusAtEnd: 'With 8 bad answers, it agreed with people 20 times out of 20, and it said “fine” 20 times. It calls everything fine. That looks good when few are bad.',
+    verdict: 'It calls everything fine. That looks good when few are bad.',
+    answerRows: ['1', '5', '10'],
+  },
+  {
+    name: 'more and more tries',
+    lesson: TRIES_LESSON,
+    headline: 'Give it more tries.',
+    columns: ['Tries', 'First try', 'Any try'],
+    hintForMore: 'Now give it a lot more tries.',
+    hintForNone: 'Now give it only one try.',
+    statuses: [
+      'With 1 try each time, it was right 20 times out of 20.',
+      'With 3 tries each time, the first one was right 20 times out of 20, and at least one was right 7 times.',
+    ],
+    statusAtEnd: 'With 20 tries each time, the first one was right 20 times out of 20, and at least one was right 19 times. It never knew the day. It only got more guesses.',
+    verdict: 'It never knew the day. It only got more guesses.',
+    answerRows: ['1', '10', '30'],
+  },
 ])('TemperatureToy with $name', ({ lesson, headline, columns, hintForMore, hintForNone, statuses, statusAtEnd, verdict, answerRows }) => {
   it('opens with its own words and no result', () => {
     const wrapper = mountToy(lesson);
@@ -894,5 +944,233 @@ describe('TemperatureToy with one rule in 100 pages', () => {
     expect(textsAt(wrapper, 'thead th')).toEqual(['Rule on', 'Right time', 'Pages it got']);
     expect(textsAt(wrapper, 'tbody th')).toEqual(['Page 1', 'Page 50', 'Page 100']);
     expect(textsAt(wrapper, 'td:last-child')).toEqual(['100', '100', '100']);
+  });
+});
+
+// QUIZ-1558, QUIZ-1560, QUIZ-1563, QUIZ-1567 and QUIZ-1576.
+describe('TemperatureToy in the lessons about evaluating output', () => {
+  it.each([
+    {
+      lesson: PANEL_LESSON,
+      order: 'Seven answers say how tall a tower is. The right one is 64 meters. Pick how many AI graders vote, and let them choose an answer 20 times.',
+      sentence: 'The panel picks …',
+      dial: 'Graders who vote1',
+      spoken: '1 grader',
+      button: 'Let them vote 20 times',
+      bars: 'The chance of each answer: 48 m 7%, 52 m 16%, 60 m 47%, 64 m 14%, 71 m 9%, 75 m 5%, 80 m 3%',
+    },
+    {
+      lesson: ALL_FINE_LESSON,
+      order: 'It says if an answer is fine or bad, and so do people. Pick how many of 20 answers are bad, and see how often the two agree.',
+      sentence: 'People call this answer …',
+      dial: 'Bad answers, of 201',
+      spoken: '1 bad answer',
+      button: 'Grade 20 answers',
+      bars: 'What people say about the answers: rude 1%, vague 1%, fine 95%, wrong 1%, silly 1%, empty 1%, unsafe 1%',
+    },
+    {
+      lesson: TRIES_LESSON,
+      order: 'On which day did the bridge open? It was a Wednesday. Pick how many tries the AI gets each time, and ask it 20 times.',
+      sentence: 'The old bridge opened on …',
+      dial: 'Tries per question1',
+      spoken: '1 try',
+      button: 'Ask it 20 times',
+      bars: 'The chance of each day: Mon 14%, Tue 14%, Wed 14%, Thu 14%, Fri 14%, Sat 14%, Sun 14%',
+    },
+    {
+      lesson: LEAK_LESSON,
+      order: 'Pick the size of a model. It has seen 20 tests, and you see how many points the leak added on each.',
+      sentence: 'Points the leak added: …',
+      dial: 'Size of the modelMedium',
+      spoken: 'Medium',
+      button: 'Leak it 20 tests',
+      bars: 'The chance of each number of points: 0 5%, 2 10%, 5 25%, 10 35%, 15 15%, 20 5%, 25 5%',
+    },
+    {
+      lesson: OWN_TEST_LESSON,
+      order: 'Seven models take a test. Pick how much of it Model B writes, and run 20 such tests.',
+      sentence: 'The test was won by …',
+      dial: 'Questions that Model B wroteNone',
+      spoken: 'None',
+      button: 'Run 20 tests',
+      bars: 'The chance that each model wins: Model A 10%, Model B 15%, Model C 10%, Model D 10%, Model E 35%, Model F 10%, Model G 10%',
+    },
+  ])('opens $lesson.id with its words, where its dial starts', ({ lesson, order, sentence, dial, spoken, button, bars }) => {
+    const wrapper = mountToy(lesson);
+
+    expect(textAt(wrapper, '.toy-order')).toBe(order);
+    expect(textAt(wrapper, '.toy-sentence')).toBe(sentence);
+    expect(textAt(wrapper, '.toy-dial')).toBe(dial);
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe(spoken);
+    expect(textAt(wrapper, '.toy-run')).toBe(button);
+    expect(wrapper.get('[role="img"]').attributes('aria-label')).toBe(bars);
+  });
+
+  it.each([
+    { lesson: PANEL_LESSON, spoken: '3 graders' },
+    { lesson: ALL_FINE_LESSON, spoken: '3 bad answers' },
+    { lesson: TRIES_LESSON, spoken: '3 tries' },
+  ])('says $spoken at the second stop', async ({ lesson, spoken }) => {
+    const wrapper = mountToy(lesson);
+
+    await wrapper.get('input[type="range"]').setValue(1);
+
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe(spoken);
+  });
+
+  // The HTML holds the aria labels, too.
+  it.each([
+    {
+      lesson: PANEL_LESSON,
+      answer: /same wrong answer|paid for|fall for|they share/i,
+      verdict: 'You paid for more votes. The same wrong answer won.',
+      line: "They all fall for the same answer. A vote can't take out what they share.",
+    },
+    {
+      lesson: ALL_FINE_LESSON,
+      answer: /everything|looks good|95% of the time|caught/i,
+      verdict: 'It calls everything fine. That looks good when few are bad.',
+      line: "With one bad answer in 20, it agrees 95% of the time, and it hasn't caught a thing.",
+    },
+    {
+      lesson: TRIES_LESSON,
+      answer: /guess|never knew|nearly always/i,
+      verdict: 'It never knew the day. It only got more guesses.',
+      line: 'There are seven days. With 30 guesses, one of them is nearly always right.',
+    },
+    {
+      lesson: LEAK_LESSON,
+      answer: /guess|gains more|depends on|hardly moves/i,
+      verdict: 'Ten is only a guess. Here, the big models gained more.',
+      line: 'It depends on the test, too. One can jump, and another hardly moves.',
+    },
+    {
+      lesson: OWN_TEST_LESSON,
+      answer: /wrote the test|won it|same model|only the questions/i,
+      verdict: 'Model B wrote the tests. Model B won most of them.',
+      line: 'It was the same model at each stop. Only the questions changed.',
+    },
+  ])('keeps the answer of $lesson.id off the screen and out of the labels until the end', async ({ lesson, answer, verdict, line }) => {
+    const wrapper = mountToy(lesson);
+    const htmlAtStart = wrapper.html();
+    await runAt(wrapper, 0);
+    await runAt(wrapper, 2);
+    const htmlAfterTwoRuns = wrapper.html();
+
+    await runAt(wrapper, 4);
+
+    expect(htmlAtStart).not.toMatch(answer);
+    expect(htmlAfterTwoRuns).not.toMatch(answer);
+    expect(textAt(wrapper, 'h1')).toBe(verdict);
+    expect(textAt(wrapper, '.toy-order--verdict')).toBe(line);
+  });
+
+  it('fills the meter of the votes for nine graders', async () => {
+    const wrapper = mountToy(PANEL_LESSON);
+
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, 'td:last-child')).toBe('180');
+    expect(wrapper.get('td:last-child .toy-meter__fill').attributes('style')).toBe('width: 100%;');
+  });
+});
+
+// QUIZ-1567. Ten points is the fourth word, and other numbers are likelier at most stops.
+describe('TemperatureToy with a leak into models of five sizes', () => {
+  it('says 1 time for a tiny model', async () => {
+    // One draw of ten points, and 19 of none.
+    vi.spyOn(Math, 'random').mockReturnValue(0).mockReturnValueOnce(0.92);
+    const wrapper = mountToy(LEAK_LESSON);
+
+    await runAt(wrapper, 0);
+
+    expect(textsAt(wrapper, 'thead th')).toEqual(['Size', 'Ten was right', 'Likeliest']);
+    expect(textsAt(wrapper, 'tbody th, tbody td')).toEqual(['Tiny', '1 of 20', '2']);
+    expect(textAt(wrapper, '[role="status"]')).toBe('With a tiny model, ten points was right 1 time out of 20. The likeliest number was 2.');
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try a far smaller model, or a far bigger one.');
+  });
+
+  it('says 4 times for a big model', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+      .mockReturnValueOnce(0.3).mockReturnValueOnce(0.3).mockReturnValueOnce(0.3).mockReturnValueOnce(0.3);
+    const wrapper = mountToy(LEAK_LESSON);
+
+    await runAt(wrapper, 3);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('With a big model, ten points was right 4 times out of 20. The likeliest number was 15.');
+  });
+
+  it.each([0, 1, 2, 3, 4])('highlights the bar for ten at stop %d', async stop => {
+    const wrapper = mountToy(LEAK_LESSON);
+
+    await wrapper.get('input[type="range"]').setValue(stop);
+
+    const highlighted = wrapper.findAll('.toy-bar').filter(bar => bar.find('.toy-bar__fill--top').exists());
+    const points = highlighted.map(bar => bar.get('.toy-bar__word').text());
+    expect(points).toEqual(['10']);
+  });
+
+  it.each([
+    { first: 0, second: 1 },
+    { first: 3, second: 4 },
+  ])('gives no verdict after two runs at one end: $first and $second', async ({ first, second }) => {
+    const wrapper = mountToy(LEAK_LESSON);
+
+    await runAt(wrapper, first);
+    await runAt(wrapper, second);
+
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('runs a tiny, a medium and a huge model for the answer', async () => {
+    const wrapper = mountToy(LEAK_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['Tiny', 'Medium', 'Huge']);
+    expect(textsAt(wrapper, 'td:last-child')).toEqual(['2', '10', '20']);
+  });
+});
+
+// QUIZ-1576. A draw of 0.2 is Model B at each stop.
+describe('TemperatureToy with a test that Model B writes', () => {
+  beforeEach(() => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.2);
+  });
+
+  it.each([
+    { stop: 0, part: 'none', hint: 'Now let Model B write a lot more.' },
+    { stop: 1, part: 'a quarter', hint: 'Now try it with none from Model B.' },
+    { stop: 2, part: 'half', hint: 'Now try it with none from Model B.' },
+    { stop: 4, part: 'all', hint: 'Now try it with none from Model B.' },
+  ])('says that Model B wrote $part of the questions, and asks for the other end', async ({ stop, part, hint }) => {
+    const wrapper = mountToy(OWN_TEST_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(`When Model B wrote ${part} of the questions, it won 20 times out of 20. On a test that people wrote, it won 3 times.`);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+
+  it.each([
+    { first: 0, second: 1 },
+    { first: 3, second: 4 },
+  ])('gives no verdict after two runs at one end: $first and $second', async ({ first, second }) => {
+    const wrapper = mountToy(OWN_TEST_LESSON);
+
+    await runAt(wrapper, first);
+    await runAt(wrapper, second);
+
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('runs none, half and all for the answer', async () => {
+    const wrapper = mountToy(OWN_TEST_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'thead th')).toEqual(['B wrote', 'B won', "People's test"]);
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['None', 'Half', 'All']);
+    expect(textsAt(wrapper, 'td:last-child')).toEqual(['3 of 20', '3 of 20', '3 of 20']);
   });
 });

@@ -30,6 +30,7 @@ const CAMPSITE_LESSON = { ...LESSON, id: 'when-the-sources-cannot-answer' };
 const TOWN_LESSON = { ...LESSON, id: 'the-index-sets-speed-not-quality' };
 const NEEDLE_LESSON = { ...LESSON, id: 'what-a-needle-test-misses' };
 const TICKET_SHOP_LESSON = { ...LESSON, id: 'structure-over-similar-code' };
+const CINEMA_LESSON = { ...LESSON, id: 'how-teams-evaluate-today' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
@@ -42,6 +43,7 @@ const mountCampsite = () => mount(PullAPageToy, { props: { lesson: CAMPSITE_LESS
 const mountTown = () => mount(PullAPageToy, { props: { lesson: TOWN_LESSON }, attachTo: document.body });
 const mountNeedle = () => mount(PullAPageToy, { props: { lesson: NEEDLE_LESSON }, attachTo: document.body });
 const mountTicketShop = () => mount(PullAPageToy, { props: { lesson: TICKET_SHOP_LESSON }, attachTo: document.body });
+const mountCinema = () => mount(PullAPageToy, { props: { lesson: CINEMA_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -585,5 +587,45 @@ describe('PullAPageToy, in the code of a ticket shop', () => {
     expect(textAt(toy, 'h1')).toBe('It was printReceipt.');
     expect(textAt(toy, '.pull__point')).toBe('It looks almost like the function you want, and it uses another printer. The right call was there the whole time.');
     expect(textAt(toy, '.pull__next')).toBe('Now help Karim');
+  });
+});
+
+// QUIZ-1574.
+describe('PullAPageToy, in the tests of a cinema bot', () => {
+  it('starts with green tests, and does not say what the saved reply is for', () => {
+    const toy = mountCinema();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The film list', 'The time limit', 'The greeting', 'The length', 'The saved reply', 'The language', 'The log',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one part at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“Does the bot name the right film?”');
+    expect(rows(toy)).toEqual([['All seven parts', 'Yes. All 40 tests are green.', 'Not true']]);
+    expect(textAt(toy, 'h1')).toBe('Green, and still wrong.');
+    expect(textAt(toy, '.pull__point')).toBe('Guests are told the wrong film, and all 40 tests are green. Pull one part out and run them again.');
+    expect(toy.html()).not.toMatch(/instead of the AI|real AI|It was the saved reply|12 of 40/);
+  });
+
+  it('stays green without the film list, and does not point at the saved reply', async () => {
+    const toy = mountCinema();
+
+    await pull(toy, 'The film list');
+
+    expect(rows(toy)[1]).toEqual(['The film list pulled out', 'Yes. All 40 tests are green.', 'Not true']);
+    expect(textAt(toy, '[role="status"]')).toBe('The film list pulled out. The test report says “Yes. All 40 tests are green.” Not true.');
+    expect(textAt(toy, 'h1')).toBe('Green, and still wrong.');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/saved reply|instead of the AI|real AI|12 of 40/);
+  });
+
+  it('ends on the saved reply', async () => {
+    const toy = mountCinema();
+
+    await pull(toy, 'The saved reply');
+
+    expect(rows(toy)[1]).toEqual(['The saved reply pulled out', 'No. 12 of 40 tests are red.', 'True']);
+    expect(textAt(toy, '.pull__text')).toBe('The saved reply: “It\'s used instead of the AI, to save time and money.”');
+    expect(textAt(toy, 'h1')).toBe('It was the saved reply.');
+    expect(textAt(toy, '.pull__point')).toBe('The tests had read the same saved reply each time. Now they ask the real AI, and some of them fail.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Zeynep');
   });
 });

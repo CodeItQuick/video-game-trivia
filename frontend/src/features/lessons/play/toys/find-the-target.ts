@@ -222,9 +222,9 @@ const POLITE_IN_WORDS = 'All ten polite tries landed near the top right edge, wh
 
 /**
 QUIZ-1505. Ten final answers, of which six kept the rule, and ten texts of thinking, of which none did.
-QUIZ-1546 has its ten answers at the places of `FINAL_ANSWERS`, too, after four pages changed places.
+QUIZ-1546 and QUIZ-1569 have their later dots at the places of `SIX_OF_TEN`, too.
 */
-const FINAL_ANSWERS: Point[] = [
+const SIX_OF_TEN: Point[] = [
   ...tenAround(CENTER).slice(0, 6),
   { x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 },
 ];
@@ -242,9 +242,9 @@ const OLD_MODEL_IN_WORDS = 'A target. Ten answers of the old model sit close tog
 const NEW_MODEL_IN_WORDS = 'All ten answers of the new model landed near the top right edge, away from the right answer.';
 
 /**
-QUIZ-1525. Ten answers for real users. Six land where the tests did, and four at the far places of `FINAL_ANSWERS`.
+QUIZ-1525. Ten answers for real users. Six land where the tests did, and four at the far places of `SIX_OF_TEN`.
 */
-const REAL_USERS: Point[] = [...mirroredAround(CENTER).slice(0, 6), ...FINAL_ANSWERS.slice(6)];
+const REAL_USERS: Point[] = [...mirroredAround(CENTER).slice(0, 6), ...SIX_OF_TEN.slice(6)];
 const TESTS_IN_WORDS = 'A target. Ten test questions sit close together in the middle.';
 const REAL_USERS_IN_WORDS = 'Six of ten answers for real users landed in the middle. The other four are far from it.';
 
@@ -263,6 +263,32 @@ const SAME_RING: Point[] = [
 ];
 const PLAIN_CUTS_IN_WORDS = 'A target. Ten tests with plain cuts landed in a ring around the middle.';
 const SMART_CUTS_IN_WORDS = 'The ten new tests landed in the same ring as the first ten, about as far from the middle.';
+
+/**
+QUIZ-1565. One answer a week, for ten weeks. Each lies further from the middle than the one before.
+*/
+const DRIFT: Point[] = [
+  { x: 340, y: 456 }, { x: 346, y: 436 }, { x: 366, y: 428 }, { x: 374, y: 400 }, { x: 402, y: 388 },
+  { x: 414, y: 356 }, { x: 444, y: 340 }, { x: 464, y: 304 }, { x: 506, y: 284 }, GROUP,
+];
+const MARCH_IN_WORDS = 'A target. Ten answers from March sit close together in the middle.';
+const DRIFT_IN_WORDS = 'The ten weekly answers left the middle step by step. The last one landed near the top right edge, away from the right answer.';
+
+/**
+QUIZ-1569. Ten famous problems, and the same ten in other words at the places of `SIX_OF_TEN`.
+*/
+const FAMOUS_IN_WORDS = 'A target. Ten famous problems sit close together in the middle.';
+const REWORDED_IN_WORDS = 'Six of the ten problems landed in the middle again. The other four are far from it.';
+
+/**
+QUIZ-1570. Ten different jobs for the top model. Three are in the middle, and seven are all over the field.
+*/
+const TEN_JOBS: Point[] = [
+  { x: 348, y: 452 }, { x: 306, y: 486 }, { x: 322, y: 514 }, { x: 560, y: 180 }, { x: 620, y: 560 },
+  { x: 210, y: 700 }, { x: 470, y: 760 }, { x: 90, y: 520 }, { x: 300, y: 130 }, { x: 150, y: 250 },
+];
+const WINNER_IN_WORDS = 'A target. The top model is in the middle.';
+const TEN_JOBS_IN_WORDS = 'Three of ten jobs landed in the middle. The other seven are spread over the whole field.';
 
 type Screen = { headline: string; line: string; button: string; picture: string };
 
@@ -512,7 +538,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       picture: FINAL_ANSWERS_IN_WORDS,
     },
     markerName: 'Your circle',
-    shots: FINAL_ANSWERS,
+    shots: SIX_OF_TEN,
     laterShots: THOUGHTS,
     answer: CENTER,
     placeInWords: circleInWords,
@@ -656,7 +682,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     },
     markerName: 'Your circle',
     shots: tenAround(CENTER),
-    laterShots: FINAL_ANSWERS,
+    laterShots: SIX_OF_TEN,
     // The later dots are the same ten questions.
     haveShotsMoved: true,
     answer: CENTER,
@@ -669,6 +695,92 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'The right page was on top each time. Only the four under it had changed places.',
       statusFor: () => STILL_RIGHT_IN_WORDS,
       pictureFor: () => `A target. ${STILL_RIGHT_IN_WORDS}`,
+    },
+  },
+  'the-model-changes-under-its-name': {
+    before: {
+      headline: 'Your test in March.',
+      line: 'The middle is the right answer. Each dot is one answer from the AI.',
+      button: 'Ask it ten times',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Now ten weeks go by.',
+      line: 'The same name and the same prompt, and one question a week. Put the circle where you think the answer of week ten will land.',
+      button: 'Show the ten weeks',
+      picture: MARCH_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: DRIFT,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'It wandered off.',
+      verdictFor: guess => {
+        if (isNear(CENTER, guess, 90)) {return 'In March it was right there. Then it moved, a little further each week.';}
+        if (isNear(GROUP, guess, 90)) {return 'That\'s where it was by week ten, a long way from March.';}
+        return 'It moved a little further each week, toward the top right edge.';
+      },
+      reason: 'The name and the prompt were the same all along. Nobody told you that anything had changed.',
+      statusFor: () => DRIFT_IN_WORDS,
+      pictureFor: () => `${MARCH_IN_WORDS} ${DRIFT_IN_WORDS}`,
+    },
+  },
+  'fresh-and-rewritten-test-items': {
+    before: {
+      headline: 'Ten famous problems.',
+      line: 'The middle is the right answer. Each dot is one problem that everybody tests with.',
+      button: 'Hand them out',
+      picture: 'A target, before the first problem.',
+    },
+    aiming: {
+      headline: 'Now in other words.',
+      line: 'The same ten problems, with new names and a new story. Put the circle where you think they will land.',
+      button: 'Hand them out again',
+      picture: FAMOUS_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SIX_OF_TEN,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Four of them missed.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Six landed in the middle again, and four didn\'t.'
+        : 'You had your doubts. Four of ten missed, and six didn\'t.'),
+      reason: 'They were the same ten problems. Only the words were new.',
+      statusFor: () => REWORDED_IN_WORDS,
+      pictureFor: () => `${FAMOUS_IN_WORDS} ${REWORDED_IN_WORDS}`,
+    },
+  },
+  'what-a-benchmark-measures': {
+    before: {
+      headline: 'The winner.',
+      line: 'The middle is a perfect score. The dot is the top model on a public test.',
+      button: 'Show the winner',
+      picture: 'A target, before the winner.',
+    },
+    aiming: {
+      headline: 'Now your own work.',
+      line: 'It gets ten different jobs from your company. Put the circle where you think they will land.',
+      button: 'Give it ten jobs',
+      picture: WINNER_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: [CENTER],
+    laterShots: TEN_JOBS,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Three of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Three jobs landed in the middle, like the test. Seven didn\'t.'
+        : 'You had your doubts. Seven of ten missed, each in its own way.'),
+      reason: 'The test had asked about things like those three. It had never asked about the rest.',
+      statusFor: () => TEN_JOBS_IN_WORDS,
+      pictureFor: () => `${WINNER_IN_WORDS} ${TEN_JOBS_IN_WORDS}`,
     },
   },
 };

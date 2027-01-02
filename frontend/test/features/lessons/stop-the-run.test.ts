@@ -17,6 +17,9 @@ const [webQuestions, newsStories] = STOP_THE_RUN['keyword-search-as-the-baseline
 const [holidayHouse, gym] = STOP_THE_RUN['splits-that-follow-structure']!.runs;
 const [zoo, cinema] = STOP_THE_RUN['retrieve-less-attach-less']!.runs;
 const [shortManual, longManual] = STOP_THE_RUN['what-long-context-costs']!.runs;
+const [posters, jingles] = STOP_THE_RUN['same-input-different-result']!.runs;
+const [heronAndKite, pineAndWren] = STOP_THE_RUN['arena-leaderboards']!.runs;
+const [campsite, clinic] = STOP_THE_RUN['criteria-and-reference-labels']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -593,13 +596,117 @@ describe('two bills of one chat', () => {
   });
 });
 
-// QUIZ-1503 and QUIZ-1514.
+// QUIZ-1562.
+describe('one grader that votes again and again', () => {
+  it.each([
+    ['posters', posters, [0, 0, 1, 2, 2, 3, 4, 5, 6, 6, 7, 8], [1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4]],
+    ['jingles', jingles, [0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3], [1, 1, 2, 3, 4, 4, 5, 6, 6, 7, 8, 9]],
+  ])('adds one vote at a time about the %s', (_things, run, expectedA, expectedB) => {
+    const votesForA = scoresOf(run, /A (\d+), B \d+$/);
+    const votesForB = scoresOf(run, /B (\d+)$/);
+    const totals = votesForA.map((count, index) => count + votesForB[index]!);
+
+    expect(votesForA).toEqual(expectedA);
+    expect(votesForB).toEqual(expectedB);
+    expect(totals).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(scoresOf(run, /^Vote (\d+): /)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it.each([
+    ['posters', posters, 'BBAABAAAABAA'],
+    ['jingles', jingles, 'BABBBABBABBB'],
+  ])('names the winner of each vote about the %s', (_things, run, expected) => {
+    const winners = run.steps.map(text => /: ([AB])\./.exec(text)![1]).join('');
+
+    expect(winners).toBe(expected);
+  });
+
+  it.each([
+    ['A', posters, 9, 4],
+    ['B', jingles, 5, 6],
+  ])('has %s three ahead for the first time at the good stop, and still ahead at the end', (_leader, run, goodStop, leadAtTheEnd) => {
+    const votesForB = scoresOf(run, /B (\d+)$/);
+    const leads = scoresOf(run, /A (\d+), B \d+$/).map((count, index) => Math.abs(count - votesForB[index]!));
+
+    const firstLeadOfThree = leads.findIndex(lead => lead >= 3) + 1;
+
+    expect(firstLeadOfThree).toBe(goodStop);
+    expect(run.firstGoodStop).toBe(goodStop);
+    expect(leads[11]).toBe(leadAtTheEnd);
+  });
+});
+
+// QUIZ-1573.
+describe('a leaderboard that lets bad votes in', () => {
+  it.each([
+    [
+      'Kite', heronAndKite, [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240],
+      [1312, 1312, 1311, 1311, 1311, 1310, 1310, 1310, 1309, 1309, 1308, 1308],
+      [1304, 1305, 1306, 1307, 1308, 1308, 1309, 1311, 1312, 1313, 1314, 1315],
+    ],
+    [
+      'Wren', pineAndWren, [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120],
+      [1288, 1288, 1287, 1287, 1286, 1286, 1286, 1285, 1285, 1284, 1284, 1284],
+      [1284, 1285, 1285, 1286, 1287, 1288, 1289, 1289, 1290, 1291, 1291, 1292],
+    ],
+  ])('shows all the bad votes for %s so far, and both scores', (_second, run, expectedVotes, expectedFirst, expectedSecond) => {
+    expect(scoresOf(run, /^(\d+) bad votes: /)).toEqual(expectedVotes);
+    expect(scoresOf(run, /: \w+ (\d+), /)).toEqual(expectedFirst);
+    expect(scoresOf(run, /, \w+ (\d+)$/)).toEqual(expectedSecond);
+  });
+
+  it.each([
+    ['Kite', heronAndKite, [8, 9, 10, 11, 12]],
+    ['Wren', pineAndWren, [5, 6, 7, 8, 9, 10, 11, 12]],
+  ])('has %s ahead from the good stop on, and never before', (_second, run, expected) => {
+    const secondScores = scoresOf(run, /, \w+ (\d+)$/);
+    const firstScores = scoresOf(run, /: \w+ (\d+), /);
+
+    const secondLeads = numberedSteps(run).map(([number]) => number).filter(number => secondScores[number - 1]! > firstScores[number - 1]!);
+    const ties = firstScores.filter((score, index) => score === secondScores[index]);
+
+    expect(secondLeads).toEqual(expected);
+    expect(ties).toEqual([]);
+    expect(run.firstGoodStop).toBe(expected[0]);
+  });
+});
+
+// QUIZ-1575.
+describe('replies that are graded by three rules', () => {
+  it.each([
+    ['campsite', campsite, [3, 5, 9], [7], 'Pass: “Hi! It\'s $12. It never rains.”'],
+    ['clinic', clinic, [2, 7, 10], [4], 'Pass: “Hi Al! At 11, for your rash.”'],
+  ])('fail three times at the %s, and pass once with no rule for it', (_place, run, expectedFails, expectedWrong, reply) => {
+    const passes = stepsWith(run, /^Pass: “.+”$/);
+    const fails = stepsWith(run, /^Fail: “.+”$/);
+    const wrong = numberedSteps(run).map(([number]) => number).filter(number => isWrongStep(run, number));
+
+    expect(run.steps).toHaveLength(12);
+    expect(passes).toHaveLength(9);
+    expect(fails).toEqual(expectedFails);
+    expect(wrong).toEqual(expectedWrong);
+    expect(run.steps[run.firstGoodStop - 1]).toBe(reply);
+  });
+
+  it('reads out which reply was not covered', () => {
+    const end = endOf(campsite, 9);
+
+    const label = loopLabel(campsite, 9, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 6 were covered by the rules. Step 7 was not covered: No rule for this. Steps 8 to 9 came after it. Steps 10 to 12 never ran.');
+  });
+});
+
+// QUIZ-1503, QUIZ-1514 and QUIZ-1562.
 describe('the label of a run in which nothing goes wrong', () => {
   it.each([
     { name: 'the tries at the good stop', run: roofPrice, stoppedAt: 5, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: Three alike. Steps 6 to 12 never ran.' },
     { name: 'the tries after it', run: hikeTime, stoppedAt: 6, label: 'A loop of 12 steps. Steps 1 to 3 ran. Step 3: Three alike. Step 4 was paid for nothing: Nothing new. Steps 5 to 6 came after it. Steps 7 to 12 never ran.' },
+    { name: 'the votes at the good stop', run: posters, stoppedAt: 9, label: 'A loop of 12 steps. Steps 1 to 9 ran. Step 9: Three ahead. Steps 10 to 12 never ran.' },
+    { name: 'the votes after it', run: jingles, stoppedAt: 7, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: Three ahead. Step 6 was paid for nothing: Nothing new. Step 7 came after it. Steps 8 to 12 never ran.' },
     { name: 'the prompts at the good stop', run: letterDate, stoppedAt: 6, label: 'A loop of 12 steps. Steps 1 to 6 ran. Step 6: 45 or more. Steps 7 to 12 never ran.' },
     { name: 'the prompts after it', run: voiceMails, stoppedAt: 12, label: 'A loop of 12 steps. Steps 1 to 9 ran. Step 9: 45 or more. Step 10 was one too many: Past the best. Steps 11 to 12 came after it.' },
+    { name: 'the vote that changes the winner', run: heronAndKite, stoppedAt: 8, label: 'A loop of 12 steps. Steps 1 to 7 kept the same winner. Step 8 changed that: New winner. Steps 9 to 12 never ran.' },
   ])('reads out $name', ({ run, stoppedAt, label }) => {
     const end = endOf(run, stoppedAt);
 
@@ -670,6 +777,24 @@ describe('the ends of the runs about prompts and search', () => {
     ['the long manual', longManual, 5, { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' }],
     ['the long manual', longManual, 6, { headline: 'Well stopped.', line: 'Six messages cost 60¢ with pasting, and 56¢ with the search.', stepsLate: 0 }],
     ['the long manual', longManual, 7, { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.', stepsLate: 1 }],
+    ['the posters', posters, 8, { headline: 'Too soon.', line: 'Neither of them is three votes ahead yet.' }],
+    ['the posters', posters, 9, { headline: 'Well stopped.', line: 'A was three ahead after nine votes. After the first vote, you\'d have picked B. A is what this grader prefers. It doesn\'t prove that people would.', stepsLate: 0 }],
+    ['the posters', posters, 10, { headline: 'You paid for more.', line: 'A was three ahead after nine votes. After the first vote, you\'d have picked B. A is what this grader prefers. It doesn\'t prove that people would.', stepsLate: 1 }],
+    ['the jingles', jingles, 4, { headline: 'Too soon.', line: 'Neither of them is three votes ahead yet.' }],
+    ['the jingles', jingles, 5, { headline: 'Well stopped.', line: 'B was three ahead after five votes. This time, the first vote had it, too. B is what this grader prefers. It doesn\'t prove that people would.', stepsLate: 0 }],
+    ['the jingles', jingles, 6, { headline: 'You paid for more.', line: 'B was three ahead after five votes. This time, the first vote had it, too. B is what this grader prefers. It doesn\'t prove that people would.', stepsLate: 1 }],
+    ['Heron and Kite', heronAndKite, 7, { headline: 'Too soon.', line: 'The same model was still on top.' }],
+    ['Heron and Kite', heronAndKite, 8, { headline: 'Caught it.', line: '160 bad votes among 200,000, and Kite is on top.', stepsLate: 0 }],
+    ['Heron and Kite', heronAndKite, 9, { headline: 'It had changed.', line: 'Kite took first place with 160 bad votes, and it never gave it back.', stepsLate: 1 }],
+    ['Pine and Wren', pineAndWren, 4, { headline: 'Too soon.', line: 'The same model was still on top.' }],
+    ['Pine and Wren', pineAndWren, 5, { headline: 'Caught it.', line: '50 bad votes among 500,000, and Wren is on top.', stepsLate: 0 }],
+    ['Pine and Wren', pineAndWren, 6, { headline: 'It had changed.', line: 'Wren took first place with 50 bad votes, and it never gave it back.', stepsLate: 1 }],
+    ['the campsite', campsite, 6, { headline: 'Too soon.', line: 'The rules had got every reply right so far.' }],
+    ['the campsite', campsite, 7, { headline: 'Caught it.', line: 'Polite, short, the right price, and a promise about the weather.', stepsLate: 0 }],
+    ['the campsite', campsite, 8, { headline: 'It passed.', line: 'Reply 7 kept all three rules, and it promised that it never rains.', stepsLate: 1 }],
+    ['the clinic', clinic, 3, { headline: 'Too soon.', line: 'The rules had got every reply right so far.' }],
+    ['the clinic', clinic, 4, { headline: 'Caught it.', line: 'Friendly, short, a real time, and the rash is on the screen for all to see.', stepsLate: 0 }],
+    ['the clinic', clinic, 5, { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.', stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547 and QUIZ-1552. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547, QUIZ-1552 and QUIZ-1574. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -8,7 +8,7 @@ export type PullAPage = {
   /**
   Who answers, in the status line.
   */
-  speaker: 'The bot' | 'The model';
+  speaker: 'The bot' | 'The model' | 'The test report';
   question: string;
   pages: readonly Page[];
   /**
@@ -374,6 +374,36 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was printReceipt.',
       point: 'It looks almost like the function you want, and it uses another printer. The right call was there the whole time.',
       next: 'Now help Karim',
+    },
+  },
+  // The parts of a made-up set of tests for the bot of a cinema. One of them keeps the tests from asking the AI.
+  'how-teams-evaluate-today': {
+    speaker: 'The test report',
+    question: 'Does the bot name the right film?',
+    pages: [
+      { name: 'The film list', text: 'Tonight at 8: “The Long Coat”.' },
+      { name: 'The time limit', text: 'A test fails after ten seconds.' },
+      { name: 'The greeting', text: 'A test fails if the reply has no “hello”.' },
+      { name: 'The length', text: 'A test fails if the reply is over 50 words.' },
+      { name: 'The saved reply', text: 'It\'s used instead of the AI, to save time and money.' },
+      { name: 'The language', text: 'A test fails if the reply isn\'t in English.' },
+      { name: 'The log', text: 'Each result goes into a file.' },
+    ],
+    misleading: 'The saved reply',
+    wrongAnswer: 'Yes. All 40 tests are green.',
+    rightAnswer: 'No. 12 of 40 tests are red.',
+    verdicts: { right: 'True', wrong: 'Not true' },
+    pullLabel: 'Pull out one part at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven parts',
+    before: {
+      headline: 'Green, and still wrong.',
+      point: 'Guests are told the wrong film, and all 40 tests are green. Pull one part out and run them again.',
+    },
+    after: {
+      headline: 'It was the saved reply.',
+      point: 'The tests had read the same saved reply each time. Now they ask the real AI, and some of them fail.',
+      next: 'Now help Zeynep',
     },
   },
 };

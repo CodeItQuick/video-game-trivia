@@ -61,6 +61,9 @@ const REAL_USERS: PlayedLessonView = { ...LESSON, id: 'how-to-judge-a-retrieval-
 const NEAREST: PlayedLessonView = { ...LESSON, id: 'reading-a-vector-search-benchmark' };
 const SMART_CUTS: PlayedLessonView = { ...LESSON, id: 'is-semantic-chunking-worth-it' };
 const FOUR_OTHER_PAGES: PlayedLessonView = { ...LESSON, id: 'placement-in-a-real-pipeline' };
+const TEN_WEEKS: PlayedLessonView = { ...LESSON, id: 'the-model-changes-under-its-name' };
+const OTHER_WORDS: PlayedLessonView = { ...LESSON, id: 'fresh-and-rewritten-test-items' };
+const TEN_JOBS: PlayedLessonView = { ...LESSON, id: 'what-a-benchmark-measures' };
 
 type Toy = ReturnType<typeof mountToy>;
 
@@ -317,7 +320,7 @@ describe('the request in six messages', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511 and QUIZ-1525.
+// From QUIZ-1469 to QUIZ-1570.
 describe.each([
   {
     name: 'the same sum nine more times',
@@ -464,6 +467,45 @@ describe.each([
     status: 'Six of ten answers are still in the middle. The other four are far from it.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'the same model for ten weeks',
+    lesson: TEN_WEEKS,
+    headlines: ['Your test in March.', 'Now ten weeks go by.', 'It wandered off.'],
+    buttons: ['Ask it ten times', 'Show the ten weeks'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten answers from March sit close together in the middle.',
+    secrets: /wandered|top right edge|each week|left the middle|had changed/,
+    status: 'The ten weekly answers left the middle step by step. The last one landed near the top right edge, away from the right answer.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'famous problems in other words',
+    lesson: OTHER_WORDS,
+    headlines: ['Ten famous problems.', 'Now in other words.', 'Four of them missed.'],
+    buttons: ['Hand them out', 'Hand them out again'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten famous problems sit close together in the middle.',
+    secrets: /missed|four didn|far from it|Only the words/,
+    status: 'Six of the ten problems landed in the middle again. The other four are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'ten jobs for the winner',
+    lesson: TEN_JOBS,
+    headlines: ['The winner.', 'Now your own work.', 'Three of ten.'],
+    buttons: ['Show the winner', 'Give it ten jobs'],
+    firstShots: 1,
+    laterShots: 10,
+    shotsAtTheEnd: 11,
+    picture: 'A target. The top model is in the middle.',
+    secrets: /Three of ten|Three jobs|Seven|spread over|never asked/,
+    status: 'Three of ten jobs landed in the middle. The other seven are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -562,6 +604,27 @@ describe.each([
     hints: ['Each dot is the answer to one question. The middle is right. The bot gets five pages each time, with the right one on top.', 'The right page stays on top. The questions stay the same. Put the circle where you think the ten answers will land.'],
     reason: 'The right page was on top each time. Only the four under it had changed places.',
     picture: 'A target. Six of ten answers are still in the middle. The other four are far from it.',
+  },
+  {
+    name: 'the same model for ten weeks',
+    lesson: TEN_WEEKS,
+    hints: ['The middle is the right answer. Each dot is one answer from the AI.', 'The same name and the same prompt, and one question a week. Put the circle where you think the answer of week ten will land.'],
+    reason: 'The name and the prompt were the same all along. Nobody told you that anything had changed.',
+    picture: 'A target. Ten answers from March sit close together in the middle. The ten weekly answers left the middle step by step. The last one landed near the top right edge, away from the right answer.',
+  },
+  {
+    name: 'famous problems in other words',
+    lesson: OTHER_WORDS,
+    hints: ['The middle is the right answer. Each dot is one problem that everybody tests with.', 'The same ten problems, with new names and a new story. Put the circle where you think they will land.'],
+    reason: 'They were the same ten problems. Only the words were new.',
+    picture: 'A target. Ten famous problems sit close together in the middle. Six of the ten problems landed in the middle again. The other four are far from it.',
+  },
+  {
+    name: 'ten jobs for the winner',
+    lesson: TEN_JOBS,
+    hints: ['The middle is a perfect score. The dot is the top model on a public test.', 'It gets ten different jobs from your company. Put the circle where you think they will land.'],
+    reason: 'The test had asked about things like those three. It had never asked about the rest.',
+    picture: 'A target. The top model is in the middle. Three of ten jobs landed in the middle. The other seven are spread over the whole field.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

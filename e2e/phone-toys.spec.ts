@@ -52,6 +52,19 @@ test('a bar that hangs is on the screen when its toy opens', async ({ page }) =>
     await expect(page.locator('#draw-question')).toBeInViewport({ ratio: 1 });
 });
 
+// QUIZ-1561. Its question is long, and the bar is on the screen together with it.
+for (const width of [320, 390]) {
+    test(`a long question starts below the header on a screen ${width} wide`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 664 });
+        await openToy(page, 'can-a-judge-grade-correctness');
+
+        const gapBelowHeader = () => page.evaluate(() =>
+            document.querySelector('#draw-question')!.getBoundingClientRect().top - document.querySelector('nav')!.getBoundingClientRect().bottom);
+        await expect.poll(gapBelowHeader).toBeGreaterThan(0);
+        await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
+    });
+}
+
 // QUIZ-1455. A short phone, one in between, and a tall one.
 for (const height of [664, 700, 844]) {
     test.describe(`on a screen ${height} high`, () => {
