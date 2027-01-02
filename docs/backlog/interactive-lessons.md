@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left. All 23 lessons of Evaluating LLM Output (QUIZ-1555 to QUIZ-1577) are built and reviewed, also on 2027-01-02 (`docs/notes/2027-01-02-e116-second-half-adversarial-review.md`). None of them is done until the user has played them and says that they ship. QUIZ-1581 and QUIZ-1582 hold two faults in the bank and its ledger.
+**Built:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left. All 23 lessons of Evaluating LLM Output (QUIZ-1555 to QUIZ-1577) are built and reviewed, also on 2027-01-02 (`docs/notes/2027-01-02-e116-second-half-adversarial-review.md`). The user said on the same day that all 23 ship, so all 59 lessons are done and the epic is complete. QUIZ-1581 and QUIZ-1582 hold two faults in the bank and its ledger.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -13705,9 +13705,11 @@ Lines in bold have the flag `Odd name`. The line in italics is the one that's us
 
 ### QUIZ-1555 · Draw how many wins the order handed out
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A lean toward one place is random noise that more comparisons will even out.” The belief is what somebody says who hasn't heard of the lean yet.
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `order-template-and-baseline` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how many wins came from the order alone, and sees that it was most of them.
 
@@ -13813,9 +13815,11 @@ prove: ['llm_evaluation-65', 'llm_evaluation-04'],
 
 ### QUIZ-1556 · Find the grade that rests on nothing
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A convincing critique, a cited source or agreement with people proves that the grade rests on the content.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `surface-over-substance` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player looks under 14 grades, and finds a top mark that was paid for a book that doesn't exist.
 
@@ -13931,9 +13935,11 @@ Lines in bold have the flag `Low grade`. The line in italics is the one whose gr
 
 ### QUIZ-1557 · Hide the names from the grader
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “Hiding the names of the models makes any judge neutral.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `what-a-judge-knows-about-the-author` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player hides the names, sees the favors go on, and then asks somebody who has nothing to win.
 
@@ -14030,9 +14036,11 @@ prove: ['llm_evaluation-66', 'llm_evaluation-05'],
 
 ### QUIZ-1558 · Add graders until they can't be wrong
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “Several judges voting, or one expensive judge, cancels bias.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `fixes-for-judge-bias` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player adds one grader after another, and the same wrong answer keeps winning.
 
@@ -14140,9 +14148,11 @@ prove: ['llm_evaluation-13'],
 
 ### QUIZ-1559 · Find the wrong answer among the good matches
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “More words in common with a good answer means a better answer.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `a-judge-or-an-overlap-metric` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player reads the answers that match least, and the wrong one turns out to be one that matches nearly word for word.
 
@@ -14259,9 +14269,11 @@ Lines in bold have the flag `Low score`. The line in italics is the wrong one.
 
 ### QUIZ-1560 · Give the grader more bad answers
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A high percentage of matching grades proves that the grader can make decisions.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `a-judge-against-human-labels` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player tests a grader that agrees 95% of the time, and finds out that it says the same thing about everything.
 
@@ -14370,9 +14382,11 @@ prove: ['llm_evaluation-03'],
 
 ### QUIZ-1561 · Draw how many broken programs it caught
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 10, which the objective with the misconception “A high percentage of matching grades proves that the grader can make decisions” uses. The misconception “A strong model can recognize a correct answer without knowing the answer” is the nearest to the belief.
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `can-a-judge-grade-correctness` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player sees graders pass nearly all good programs, and then finds out what they did with the broken ones.
 
@@ -14479,9 +14493,11 @@ prove: ['llm_evaluation-10', 'llm_evaluation-11'],
 
 ### QUIZ-1562 · Stop the vote when you'd trust the lead
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 80, which the objective with the misconception “Fixed settings make a model's output or verdict reproducible” uses. The belief is what people do with one verdict.
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `same-input-different-result` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player watches one grader change its mind about the same two posters, and sees the first winner lose.
 
@@ -14596,9 +14612,11 @@ prove: ['llm_evaluation-80'],
 
 ### QUIZ-1563 · Give a guesser thirty tries
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “Solving a question at least once in many tries shows that the model can answer it.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `what-a-pass-rate-counts` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives a model more and more tries, and watches a perfect score grow out of pure luck.
 
@@ -14708,9 +14726,11 @@ prove: ['llm_evaluation-114', 'llm_evaluation-24'],
 
 ### QUIZ-1564 · Draw how often one run got the order wrong
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “The higher score of two single runs belongs to the better model or method.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `how-to-rank-close-models` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how often a single test ranks two models the wrong way round, and sees that it happened nearly everywhere.
 
@@ -14816,9 +14836,11 @@ prove: ['llm_evaluation-49'],
 
 ### QUIZ-1565 · Follow the same model for ten weeks
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “The same model name, or a better overall score, means your feature still works.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `the-model-changes-under-its-name` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player trusts a test from March, and sees the answers move a little further away each week.
 
@@ -14927,9 +14949,11 @@ The ten weeks are a new list, `DRIFT`: (340, 456), (346, 436), (366, 428), (374,
 
 ### QUIZ-1566 · Find the question that the search missed
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “If no test sentence appears in the training data, the test is clean.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `how-test-items-leak-into-training` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player sees a test question in other words, right where a search found nothing.
 
@@ -15047,9 +15071,11 @@ The bold lines have the flags `Says “sun”`, `Says “planet”` and `Says �
 
 ### QUIZ-1567 · Look for a model where ten points is right
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “Every leaked test is inflated by the same amount, so one correction fits all.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `what-contamination-does-to-a-score` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player takes ten points off models of five sizes, and sees how seldom that fits.
 
@@ -15164,9 +15190,11 @@ prove: ['llm_evaluation-27', 'llm_evaluation-28'],
 
 ### QUIZ-1568 · Draw how often the detector is right
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A tool that says a question was or wasn't in the training data has settled the matter.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `how-to-detect-a-leak-in-a-trained-model` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how good a leak detector is, and sees that a coin does about as well.
 
@@ -15273,9 +15301,11 @@ prove: ['llm_evaluation-86', 'llm_evaluation-117'],
 
 ### QUIZ-1569 · Hand out the same problems in other words
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 89, in the objective with the misconception “Any fall on new or rewritten problems is the share of the old score that was memorised.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `fresh-and-rewritten-test-items` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives a model ten problems that it solved, in new words, and sees some of them miss.
 
@@ -15382,9 +15412,11 @@ prove: ['llm_evaluation-89', 'llm_evaluation-31'],
 
 ### QUIZ-1570 · Give the winner ten jobs of your own
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A high general score or a benchmark's name tells you how well a model does your task.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `what-a-benchmark-measures` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives the top model ten jobs, and sees that its place on the list says little about most of them.
 
@@ -15491,9 +15523,11 @@ prove: ['llm_evaluation-37', 'llm_evaluation-36'],
 
 ### QUIZ-1571 · Draw how far a model can move
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A score is a fixed property of a model, so any two published numbers can be compared.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `what-a-reported-gap-says` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how much the order of the answer choices matters, and sees a model move up to eight places.
 
@@ -15603,9 +15637,11 @@ prove: ['llm_evaluation-35'],
 
 ### QUIZ-1572 · Catch the mistake in the answer key
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “The answer key is the truth, so every mismatch is the model's mistake.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `errors-in-the-answer-key` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player checks what a model got wrong, and finds that the key did.
 
@@ -15722,9 +15758,11 @@ Lines in bold have the flag `Hard question`. The line in italics is the mistake 
 
 ### QUIZ-1573 · Stop the votes when the winner changes
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “Either the votes are worthless because the voters aren't experts, or the ranking is safe because there are so many votes.” The belief takes the second half.
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `arena-leaderboards` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player lets a few bad votes into a huge pile, and watches first place change hands.
 
@@ -15837,9 +15875,11 @@ prove: ['llm_evaluation-58', 'llm_evaluation-59'],
 
 ### QUIZ-1574 · Find out why the tests are green
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 39, in the objective with the misconception “A passing suite or a single score tells a team all it needs.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `how-teams-evaluate-today` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player takes one part out of a green set of tests, and hears what the real AI says.
 
@@ -15949,9 +15989,11 @@ prove: ['llm_evaluation-39'],
 
 ### QUIZ-1575 · Stop at the reply that no rule covers
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 74, in the objective with the misconception “Good graders with fixed rules agree, so disagreement is noise to remove.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `criteria-and-reference-labels` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player grades by three good rules, until a reply passes that nobody would send.
 
@@ -16066,9 +16108,11 @@ prove: ['llm_evaluation-74'],
 
 ### QUIZ-1576 · Let one model write the test
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from the objective with the misconception “A test written by a model is a neutral replacement for one written by people.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `where-the-items-come-from` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player lets Model B write more and more of a test, and sees Model B win it.
 
@@ -16183,9 +16227,11 @@ prove: ['llm_evaluation-76'],
 
 ### QUIZ-1577 · Draw what some good advice did
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1518
 **Discovered by:** filing E116, from claim 112, in the objective with the misconception “A score, a rank or a printed error range is exact once a computer has worked it out.”
+
+**Shipped:** 2027-01-02 in `e3ee9ffd`, with the fixes of the review in `2232fbaf`: `how-many-items-and-how-sure` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses what some general advice in a prompt can break, and sees two thirds of the right answers go.
 
@@ -16515,29 +16561,29 @@ of `references-that-do-not-exist`.
 | QUIZ-1552 | Pull out the code that looks just like it | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1553 | Give two ways to cut the same room | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1554 | Find the call that's used the wrong way | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
-| QUIZ-1555 | Draw how many wins the order handed out | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1556 | Find the grade that rests on nothing | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1557 | Hide the names from the grader | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1558 | Add graders until they can't be wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1559 | Find the wrong answer among the good matches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1560 | Give the grader more bad answers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1561 | Draw how many broken programs it caught | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1562 | Stop the vote when you'd trust the lead | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1563 | Give a guesser thirty tries | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1564 | Draw how often one run got the order wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1565 | Follow the same model for ten weeks | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1566 | Find the question that the search missed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1567 | Look for a model where ten points is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1568 | Draw how often the detector is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1569 | Hand out the same problems in other words | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1570 | Give the winner ten jobs of your own | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1571 | Draw how far a model can move | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1572 | Catch the mistake in the answer key | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1573 | Stop the votes when the winner changes | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1574 | Find out why the tests are green | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1575 | Stop at the reply that no rule covers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1555 | Draw how many wins the order handed out | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1556 | Find the grade that rests on nothing | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1557 | Hide the names from the grader | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1558 | Add graders until they can't be wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1559 | Find the wrong answer among the good matches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1560 | Give the grader more bad answers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1561 | Draw how many broken programs it caught | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1562 | Stop the vote when you'd trust the lead | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1563 | Give a guesser thirty tries | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1564 | Draw how often one run got the order wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1565 | Follow the same model for ten weeks | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1566 | Find the question that the search missed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1567 | Look for a model where ten points is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1568 | Draw how often the detector is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1569 | Hand out the same problems in other words | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1570 | Give the winner ten jobs of your own | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1571 | Draw how far a model can move | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1572 | Catch the mistake in the answer key | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1573 | Stop the votes when the winner changes | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1574 | Find out why the tests are green | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1575 | Stop at the reply that no rule covers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
 | QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
 | QUIZ-1581 | Say in the bank what the 14 graders graded | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
