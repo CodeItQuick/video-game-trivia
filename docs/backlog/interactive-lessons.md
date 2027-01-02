@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), were built on the same day, and wait for the user to play them. Evaluating LLM Output, from QUIZ-1555, has not started.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. Evaluating LLM Output, from QUIZ-1555, has not started.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -12476,9 +12476,11 @@ prove: ['context_retrieval-68', 'context_retrieval-128'],
 
 ### QUIZ-1544 · Move one rule through 100 pages
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Everything inside the context window gets used equally well”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `lost-in-the-middle` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player moves one rule from the first page to the last, and sees an older model miss it in the middle.
 
@@ -12587,9 +12589,11 @@ prove: ['context_retrieval-15'],
 
 ### QUIZ-1545 · Draw how many kept half their score
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `the-advertised-window-and-the-real-one` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how 13 models do with a quarter of the text that they promise to take, and sees 11 of them lose more than half of their score.
 
@@ -12698,9 +12702,11 @@ prove: ['context_retrieval-17', 'context_retrieval-19'],
 
 ### QUIZ-1546 · Shuffle the four pages under the best one
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Putting the best passage in a favored place settles the question of order”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `placement-in-a-real-pipeline` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player leaves the right page on top, shuffles the other four, and sees some of the answers move away.
 
@@ -12807,9 +12813,11 @@ prove: ['context_retrieval-85'],
 
 ### QUIZ-1547 · Take the help out of the test
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right”, and from claim 50, the folklore that a near-perfect score on a hidden sentence shows that a model handles long texts
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `what-a-needle-test-misses` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player finds the one thing that made a test easy, and sees the model miss without it.
 
@@ -12919,9 +12927,11 @@ prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
 
 ### QUIZ-1548 · Fill a huge window, then search
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A large context window makes search unnecessary”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `long-context-or-retrieval` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player pastes in one booklet, then 500 of them, and sees when a huge window isn't enough.
 
@@ -13018,9 +13028,11 @@ prove: ['context_retrieval-24', 'context_retrieval-25'],
 
 ### QUIZ-1549 · Stop when searching gets cheaper
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A large context window makes search unnecessary”. The belief is about the bill.
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `what-long-context-costs` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player watches two bills grow, message by message, and catches the moment when the cached one costs more.
 
@@ -13134,9 +13146,11 @@ prove: ['context_retrieval-115'],
 
 ### QUIZ-1550 · Give the small model more files
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A capable or large enough model can work out private project code from the current file”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `context-from-the-rest-of-the-repository` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player asks a small model and a far larger one, and sees that other files help more than size.
 
@@ -13233,9 +13247,11 @@ prove: ['context_retrieval-38', 'context_retrieval-103'],
 
 ### QUIZ-1551 · Draw how often the whole project was enough
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “More code, or neater pieces, always gives better results”. The belief takes the first half.
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `the-whole-repository-is-too-much` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how well a strong model does with a whole project in front of it, and sees it fail more often than not.
 
@@ -13340,9 +13356,11 @@ prove: ['context_retrieval-101'],
 
 ### QUIZ-1552 · Pull out the code that looks just like it
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “The most similar code in the repository is the best thing to show the model”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `structure-over-similar-code` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player takes the lookalike away from a model, and its next line of code comes out right.
 
@@ -13451,9 +13469,11 @@ prove: ['context_retrieval-88', 'context_retrieval-89', 'context_retrieval-124']
 
 ### QUIZ-1553 · Give two ways to cut the same room
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “More code, or neater pieces, always gives better results”. The belief takes the second half, and claim 52 is the same belief as folklore.
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `cutting-and-ordering-code-context` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives a code assistant more and more room, and sees that the neat pieces never come out ahead.
 
@@ -13563,9 +13583,11 @@ prove: ['context_retrieval-37'],
 
 ### QUIZ-1554 · Find the call that's used the wrong way
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Once the right documentation is in the prompt, the model will use the library correctly”
+
+**Shipped:** 2027-01-02 in `c9c64c40`: `documentation-for-an-unfamiliar-library` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player checks a script in which every call is in the docs, and finds the one that does the wrong thing.
 
@@ -16433,17 +16455,17 @@ prove: ['llm_evaluation-112'],
 | QUIZ-1541 | Find what the summary lost | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1542 | Ask five pages that agree | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1543 | Catch the search that did harm | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
-| QUIZ-1544 | Move one rule through 100 pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1545 | Draw how many kept half their score | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1546 | Shuffle the four pages under the best one | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1547 | Take the help out of the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1548 | Fill a huge window, then search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1549 | Stop when searching gets cheaper | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1550 | Give the small model more files | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1551 | Draw how often the whole project was enough | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1552 | Pull out the code that looks just like it | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1553 | Give two ways to cut the same room | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1554 | Find the call that's used the wrong way | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1544 | Move one rule through 100 pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1545 | Draw how many kept half their score | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1546 | Shuffle the four pages under the best one | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1547 | Take the help out of the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1548 | Fill a huge window, then search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1549 | Stop when searching gets cheaper | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1550 | Give the small model more files | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1551 | Draw how often the whole project was enough | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1552 | Pull out the code that looks just like it | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1553 | Give two ways to cut the same room | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1554 | Find the call that's used the wrong way | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1555 | Draw how many wins the order handed out | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1556 | Find the grade that rests on nothing | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1557 | Hide the names from the grader | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
