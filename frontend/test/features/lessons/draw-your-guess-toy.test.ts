@@ -295,15 +295,15 @@ describe('DrawYourGuessToy with the coding tasks', () => {
     vi.unstubAllGlobals();
   });
 
-  it('brings the bar at 0 into view when it opens, because a short screen ends above it', () => {
+  it('brings the bar at 0 into view when it opens, and then the question above it', () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
 
     const toy = mountToy(TRIES_LESSON);
 
-    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element, toy.get('#draw-question').element]);
   });
 
   it('brings a bar that starts higher into view too', () => {
@@ -313,8 +313,8 @@ describe('DrawYourGuessToy with the coding tasks', () => {
 
     const toy = mountToy(JUNE_LESSON);
 
-    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element, toy.get('#draw-question').element]);
   });
 
   it('draws from the ground, from 0 to 100 in steps of 2', () => {
