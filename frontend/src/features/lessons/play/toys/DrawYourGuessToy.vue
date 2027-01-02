@@ -458,6 +458,14 @@ const reveal = async () => {
   line-height: 1;
 }
 
+/* The column is narrower than such a number here. */
+@media (max-width: 359.98px) {
+  .draw__column--tiny .draw__value {
+    padding-inline: 0;
+    font-size: 1.25rem;
+  }
+}
+
 /* They stand there from the start, so they have no entrance. */
 .draw__column--given .draw__bar,
 .draw__column--given .draw__value,
