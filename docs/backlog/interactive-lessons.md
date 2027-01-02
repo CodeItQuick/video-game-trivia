@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. Evaluating LLM Output, from QUIZ-1555, has not started.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. Evaluating LLM Output, from QUIZ-1555, has not started. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -12933,7 +12933,7 @@ prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
 
 **Shipped:** 2027-01-02 in `c9c64c40`: `long-context-or-retrieval` is a played lesson with its own toy words and boss. The user said that it ships.
 
-**Value alone:** a player pastes in one booklet, then 500 of them, and sees when a huge window isn't enough.
+**Value alone:** a player pastes in one booklet, then 400 of them, and sees when a huge window isn't enough.
 
 **Work, the lesson** `long-context-or-retrieval`:
 
@@ -16316,6 +16316,22 @@ prove: ['llm_evaluation-112'],
 
 ---
 
+### QUIZ-1580 · Keep the glass off the marks in two older lists
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the fix for the adversarial review of the first half of E116 on 2027-01-02. At the end of the toy with the lens the glass grows and moves to the left. It
+grows less now, which clears the new lesson. On a computer it still covers 13 to 19 px of "You looked here" beside line 8 of the first list of `when-chain-of-thought-helps` and line 4 of the second list
+of `references-that-do-not-exist`.
+
+**Value alone:** a player can read which lines they looked at, on every list.
+
+**Work.** `.lens__glass--end` in `MoveTheLensToy.vue`. A scale of 1.05 and a shift of 4 px clears every list, and the glass hardly grows then. Shorter words on the mark would do it, too.
+
+**Acceptance Criteria:**
+- At 1280 px the glass covers no "You looked here" on any list, also when the player looked at the longest lines
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -16492,3 +16508,4 @@ prove: ['llm_evaluation-112'],
 | QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
+| QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |

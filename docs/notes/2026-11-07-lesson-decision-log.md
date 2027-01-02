@@ -871,3 +871,9 @@ QUIZ-1553-1. Question: a good developer could defend both wrong calls, half a fu
 QUIZ-1554-1. Question: a fresh reader found other lines of the two scripts that looked as wrong as the planted one, such as rolls that go into a closed oven. Choice: both scripts are in a working order now, and the planted lines are the same. Reason: a player may only lose to the line that the toy is about. The oven opens twice, so the toy no longer uses the text of a line as its key.
 
 QUIZ-1554-2. Question: one wrong call moved the docs closer to the request, which QUIZ-1544 recommends. Choice: a line that says "Follow the docs exactly." Reason: two lessons should not argue with each other.
+
+QUIZ-1538-2. Question: the table named the move that wins before the player had tried it. Choice: its row comes with its button, here and in QUIZ-1542. Reason: the name is the answer in these two lessons, and the older ones give nothing away with it.
+
+QUIZ-1532-1. Question: two pages that helped were near the middle and on none of the nearest ten. Choice: they land on two of those ten dots. Reason: the verdict says that they were among the nearest.
+
+QUIZ-1544-2. Question: the status line repeated the headline of the verdict. Choice: "with all 100 pages in front of it". Reason: a screen reader reads the two one after the other.
