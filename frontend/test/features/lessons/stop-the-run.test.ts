@@ -538,13 +538,14 @@ describe('a tool that cuts after 1,000 characters', () => {
 // QUIZ-1543.
 describe('a bot that searches before each answer', () => {
   it.each([
-    ['zoo', zoo, [6, 10]],
-    ['cinema', cinema, [4, 9]],
-  ])('spoils two of 12 answers at the %s', (_place, run, expected) => {
+    ['zoo', zoo, /^(Legs on a spider|Hours in a day)\?/, [6, 10]],
+    ['cinema', cinema, /^(Days in a week|Colors of a rainbow)\?/, [4, 9]],
+  ])('spoils two of 12 answers at the %s', (_place, run, spoiledQuestions, expected) => {
     const spoiled = numberedSteps(run).map(([number]) => number).filter(number => isWrongStep(run, number));
 
     expect(run.steps).toHaveLength(12);
     expect(spoiled).toEqual(expected);
+    expect(stepsWith(run, spoiledQuestions)).toEqual(expected);
     expect(run.firstGoodStop).toBe(expected[0]);
   });
 
