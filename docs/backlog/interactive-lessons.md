@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) are built too. Their 18 stories stay open until the user has played them and says that they ship.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The next group, from QUIZ-1544, has not started.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -10447,9 +10447,11 @@ prove: ['context_retrieval-42'],
 
 ### QUIZ-1526 · Take the new search away from home
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Embedding search is newer and reads meaning, so it always beats keyword search.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `keyword-search-as-the-baseline` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player takes two searches to one new place after another, and sees the newer one fall behind.
 
@@ -10562,9 +10564,11 @@ prove: ['context_retrieval-29', 'context_retrieval-27'],
 
 ### QUIZ-1527 · Keep only the better search
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 30, in the objective with the misconception “Embedding search is newer and reads meaning, so it always beats keyword search.” The belief is what somebody says after testing one search against the other. The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `keyword-and-dense-together` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player tries each search alone, and then finds out what the worse one was good for.
 
@@ -10662,9 +10666,11 @@ prove: ['context_retrieval-30'],
 
 ### QUIZ-1528 · Draw where the answers went wrong
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A wrong answer means the language model is too weak.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `where-retrieval-effort-pays` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how much came down to the search, and sees that it was most of it.
 
@@ -10768,9 +10774,11 @@ prove: ['context_retrieval-08', 'context_retrieval-73'],
 
 ### QUIZ-1529 · Find the hit that says the opposite
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A high similarity score means that the text says what the searcher wants.” The belief is the folklore of claim 51. The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `what-an-embedding-misses` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player checks the hits for “without stairs”, and finds 40 stairs behind a high score.
 
@@ -10887,9 +10895,11 @@ Lines in bold have the flag `Lowest scores`. The line in italics is the one that
 
 ### QUIZ-1530 · Train it for the hard searches
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 96, in the objective with the misconception “A high similarity score means that the text says what the searcher wants.” The belief is a part of the folklore in claim 95. The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `the-limit-of-one-vector` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives a search more and more training, and sees how little it buys.
 
@@ -10998,9 +11008,11 @@ prove: ['context_retrieval-96'],
 
 ### QUIZ-1531 · Pull out the index
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A better index or a dedicated vector database gives more relevant results.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `the-index-sets-speed-not-quality` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player pulls out the part that a vector database is for, and the wrong answer only takes longer.
 
@@ -11109,9 +11121,11 @@ prove: ['context_retrieval-72', 'context_retrieval-09'],
 
 ### QUIZ-1532 · Look for the pages that helped
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 98, in the objective with the misconception “A better index or a dedicated vector database gives more relevant results.” The belief is what stands behind the folklore of claim 97.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `reading-a-vector-search-benchmark` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player sees a search score ten out of ten, and then finds the useful pages somewhere else.
 
@@ -11216,9 +11230,11 @@ prove: ['context_retrieval-98'],
 
 ### QUIZ-1533 · Hold the saved text beside the page
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A good search step or a strong model makes up for badly extracted text.” The belief is what somebody says before there is any saved text to look at.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `preparation-before-the-chunker` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player finds a price that went wrong on its way out of a PDF, in a line that looks fine.
 
@@ -11334,9 +11350,11 @@ Lines in bold have the flag `Looks odd`. The line in italics is the one that wen
 
 ### QUIZ-1534 · Look for the best size
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “There is one best piece size, and smaller or larger is simply better.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `no-best-chunk-size` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player turns one dial, and each step that helps one kind of question costs the other.
 
@@ -11448,9 +11466,11 @@ prove: ['context_retrieval-35'],
 
 ### QUIZ-1535 · Draw what new cuts did
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 56, in the objective with the misconception “A smarter, costlier or better-reading option can be trusted to win without a test.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `chunking-moves-the-score` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses what happened when only the cuts changed, and sees a jump of 37 points.
 
@@ -11558,9 +11578,11 @@ prove: ['context_retrieval-56'],
 
 ### QUIZ-1536 · Stop the cutter at the wrong place
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “The search tool puts divided text back together, or overlap repairs every cut.” The belief is about what comes before that, the cuts themselves. The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `splits-that-follow-structure` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player watches a tool cut a page by counting, until it parts a rule from its exception.
 
@@ -11673,9 +11695,11 @@ prove: ['context_retrieval-36'],
 
 ### QUIZ-1537 · Pay for the smart cuts
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A smarter, costlier or better-reading option can be trusted to win without a test.” The old title is already a question, and it only asks whether.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `is-semantic-chunking-worth-it` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player pays for a smarter tool, and its ten tests land where the plain ones did.
 
@@ -11781,9 +11805,11 @@ prove: ['context_retrieval-57'],
 
 ### QUIZ-1538 · Let the pieces overlap
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “The search tool puts divided text back together, or overlap repairs every cut.” The belief takes the overlap. The answer comes from the objective “The search step already knows which document and section a piece came from.”
+
+**Shipped:** 2027-01-02 in `89b274e5`: `what-each-chunk-carries` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player lets the pieces overlap, sees nothing change, and then writes the name of its building on each one.
 
@@ -11881,9 +11907,11 @@ prove: ['context_retrieval-132', 'context_retrieval-131'],
 
 ### QUIZ-1539 · Find the page, and lose the answer
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right.” “Which page did the damage” is about the page that misleads. This one is about a page that is found and not used. The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `more-passages-then-worse-answers` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player sends more and more pages, and sees the right page come in while the right answer goes.
 
@@ -11994,9 +12022,11 @@ prove: ['context_retrieval-13'],
 
 ### QUIZ-1540 · Draw what less text does
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 22, in the objective with the misconception “Shortening is judged by the size of the cut or by how well the result reads.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `fewer-tokens-better-answers` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses what a model loses with a quarter of the text, and sees it gain.
 
@@ -12106,9 +12136,11 @@ prove: ['context_retrieval-22'],
 
 ### QUIZ-1541 · Find what the summary lost
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Shortening is judged by the size of the cut or by how well the result reads.” The belief takes the reading.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `compressing-what-you-retrieved` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player holds a summary beside the original, and finds the sentence that lost its second half.
 
@@ -12224,9 +12256,11 @@ Lines in bold have the flag `Reads badly`. The line in italics is the one that l
 
 ### QUIZ-1542 · Ask five pages that agree
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A bigger library or a repeated passage makes the answers better.” The belief takes the repeated passage.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `duplicates-and-diversity` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player adds four pages that say the same and gets nothing for them, and then adds four of other kinds.
 
@@ -12325,9 +12359,11 @@ prove: ['context_retrieval-125'],
 
 ### QUIZ-1543 · Catch the search that did harm
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” The old title gives the answer away.
+
+**Shipped:** 2027-01-02 in `89b274e5`: `retrieve-less-attach-less` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player watches a bot search before each answer, until a search spoils something that it knew.
 
@@ -16379,24 +16415,24 @@ prove: ['llm_evaluation-112'],
 | QUIZ-1523 | Open the sources | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1524 | Stop the checker at the half-true sentence | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1525 | Let the real users in | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
-| QUIZ-1526 | Take the new search away from home | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1527 | Keep only the better search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1528 | Draw where the answers went wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1529 | Find the hit that says the opposite | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1530 | Train it for the hard searches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1531 | Pull out the index | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1532 | Look for the pages that helped | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1533 | Hold the saved text beside the page | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1534 | Look for the best size | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1535 | Draw what new cuts did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1536 | Stop the cutter at the wrong place | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1537 | Pay for the smart cuts | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1538 | Let the pieces overlap | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1539 | Find the page, and lose the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1540 | Draw what less text does | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1541 | Find what the summary lost | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1542 | Ask five pages that agree | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1543 | Catch the search that did harm | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1526 | Take the new search away from home | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1527 | Keep only the better search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1528 | Draw where the answers went wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1529 | Find the hit that says the opposite | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1530 | Train it for the hard searches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1531 | Pull out the index | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1532 | Look for the pages that helped | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1533 | Hold the saved text beside the page | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1534 | Look for the best size | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1535 | Draw what new cuts did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1536 | Stop the cutter at the wrong place | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1537 | Pay for the smart cuts | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1538 | Let the pieces overlap | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1539 | Find the page, and lose the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1540 | Draw what less text does | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1541 | Find what the summary lost | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1542 | Ask five pages that agree | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1543 | Catch the search that did harm | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1544 | Move one rule through 100 pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1545 | Draw how many kept half their score | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1546 | Shuffle the four pages under the best one | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
