@@ -795,8 +795,9 @@ const RULE_PAGE_TOY: Toy = {
     text: 'An older model gets all 100 pages of a campsite\'s rules. Pick the page with the rule on quiet time, and ask for it 20 times.',
   },
   sentence: 'Quiet time starts at',
-  words: ['8 pm', '9 pm', '10 pm', '11 pm', '12 am', '1 am', '2 am'],
-  topWord: '10 pm',
+  // The no-break spaces keep each time on one line on a narrow phone, so that all the bars stand on one line.
+  words: ['8\u{A0}pm', '9\u{A0}pm', '10\u{A0}pm', '11\u{A0}pm', '12\u{A0}am', '1\u{A0}am', '2\u{A0}am'],
+  topWord: '10\u{A0}pm',
   hasOwnLines: true,
   chancesAt: stop => chancesAt(RULE_PAGE_STOPS[stop]!.temperature),
   barsLabel: () => 'The chance of each time',

@@ -691,11 +691,11 @@ describe('TemperatureToy in the lessons about prompting and search', () => {
       lesson: RULE_PAGE_LESSON,
       order: "An older model gets all 100 pages of a campsite's rules. Pick the page with the rule on quiet time, and ask for it 20 times.",
       sentence: 'Quiet time starts at …',
-      words: ['8 pm', '9 pm', '10 pm', '11 pm', '12 am', '1 am', '2 am'],
+      words: ['8\u{A0}pm', '9\u{A0}pm', '10\u{A0}pm', '11\u{A0}pm', '12\u{A0}am', '1\u{A0}am', '2\u{A0}am'],
       dial: 'The page with the rulePage 1',
       spoken: 'Page 1',
       button: 'Ask it 20 times',
-      bars: 'The chance of each time: 8 pm 3%, 9 pm 12%, 10 pm 68%, 11 pm 9%, 12 am 4%, 1 am 2%, 2 am 1%',
+      bars: 'The chance of each time: 8\u{A0}pm 3%, 9\u{A0}pm 12%, 10\u{A0}pm 68%, 11\u{A0}pm 9%, 12\u{A0}am 4%, 1\u{A0}am 2%, 2\u{A0}am 1%',
     },
     {
       lesson: CODE_PIECES_LESSON,
