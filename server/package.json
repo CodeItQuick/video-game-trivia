@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CodeItQuick/video-game-trivia.git"
+    "url": "git+https://github.com/CodeItQuick/dev-drills.git"
   },
   "keywords": [
     "trivia",
@@ -28,9 +28,9 @@
   "author": "Evan",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/CodeItQuick/video-game-trivia/issues"
+    "url": "https://github.com/CodeItQuick/dev-drills/issues"
   },
-  "homepage": "https://github.com/CodeItQuick/video-game-trivia#readme",
+  "homepage": "https://github.com/CodeItQuick/dev-drills#readme",
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "@fastify/static": "^9.0.0",

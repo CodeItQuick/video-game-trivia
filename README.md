@@ -1,6 +1,6 @@
 ﻿# Developer Skills Quiz
 
-A quiz and assessment app for the evaluation of developer skills. The repository name is historical. The app is not a game.
+A quiz and assessment app for the evaluation of developer skills. The app is not a game.
 
 Candidates sign in, pick a quiz or a role track, and answer timed questions. The app records results and shows strengths, weaknesses, and a difficulty breakdown per topic.
 

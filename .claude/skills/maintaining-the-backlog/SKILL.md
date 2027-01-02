@@ -120,7 +120,7 @@ Check with `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog
   rather than as a follow-up chore.
 - **The markdown is the source, and GitHub issues are a mirror of it.**
   `scripts/sync-issues.mjs` copies tickets one way to
-  `CodeItQuick/video-game-trivia` and the Dev Drills project. Never change a
+  `CodeItQuick/dev-drills` and the Dev Drills project. Never change a
   status on an issue: the next sync does not read it, and the backlog stays wrong.
 
 ## Statuses

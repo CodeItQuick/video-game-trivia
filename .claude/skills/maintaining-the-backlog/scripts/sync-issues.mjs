@@ -28,7 +28,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { parseTickets, readFolder } from './validate-backlog.mjs';
 
-const REPO = 'CodeItQuick/video-game-trivia';
+const REPO = 'CodeItQuick/dev-drills';
 // ponytail: ids of one project, read once with `gh project field-list 2 --owner CodeItQuick`.
 // Look them up at run time if a second project is ever synced.
 const PROJECT = {
