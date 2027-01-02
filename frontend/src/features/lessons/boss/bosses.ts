@@ -1115,6 +1115,138 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 420, width: 58, height: 250, tone: 'light' },
     ],
   },
+  // Books that get shorter toward the middle.
+  'lost-in-the-middle': {
+    face: { x: 218, width: 124, height: 384 },
+    bars: [
+      { x: 20, width: 60, height: 330, tone: 'light' },
+      { x: 480, width: 60, height: 330, tone: 'light' },
+      { x: 84, width: 60, height: 240, tone: 'mid' },
+      { x: 416, width: 60, height: 240, tone: 'mid' },
+      { x: 148, width: 60, height: 150, tone: 'light' },
+      { x: 352, width: 60, height: 150, tone: 'light' },
+    ],
+  },
+  // Each tall promise has a short book beside it.
+  'the-advertised-window-and-the-real-one': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 42, width: 44, height: 320, tone: 'light' },
+      { x: 474, width: 44, height: 320, tone: 'light' },
+      { x: 92, width: 56, height: 150, tone: 'mid' },
+      { x: 412, width: 56, height: 150, tone: 'mid' },
+      { x: 154, width: 54, height: 310, tone: 'light' },
+      { x: 352, width: 54, height: 310, tone: 'light' },
+    ],
+  },
+  // Books in no order, each of another height.
+  'placement-in-a-real-pipeline': {
+    face: { x: 218, width: 124, height: 396 },
+    bars: [
+      { x: 30, width: 48, height: 210, tone: 'light' },
+      { x: 358, width: 62, height: 320, tone: 'mid' },
+      { x: 84, width: 62, height: 300, tone: 'mid' },
+      { x: 426, width: 40, height: 180, tone: 'light' },
+      { x: 152, width: 50, height: 250, tone: 'light' },
+      { x: 472, width: 56, height: 270, tone: 'mid' },
+    ],
+  },
+  // A row of thick books, and one thin one on each side that sticks out.
+  'what-a-needle-test-misses': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 40, width: 62, height: 220, tone: 'light' },
+      { x: 458, width: 62, height: 220, tone: 'light' },
+      { x: 146, width: 62, height: 220, tone: 'light' },
+      { x: 352, width: 62, height: 220, tone: 'light' },
+      { x: 107, width: 34, height: 330, tone: 'mid' },
+      { x: 419, width: 34, height: 330, tone: 'mid' },
+    ],
+  },
+  // A huge pile on one side, and a few books that somebody picked on the other.
+  'long-context-or-retrieval': {
+    face: { x: 218, width: 124, height: 376 },
+    bars: [
+      { x: 12, width: 196, height: 44, lift: 96, tone: 'light' },
+      { x: 482, width: 38, height: 230, tone: 'light' },
+      { x: 12, width: 196, height: 44, lift: 48, tone: 'mid' },
+      { x: 438, width: 38, height: 210, tone: 'mid' },
+      { x: 12, width: 196, height: 44, lift: 0, tone: 'light' },
+      { x: 394, width: 38, height: 250, tone: 'light' },
+    ],
+  },
+  // Books that get taller from one end of the shelf to the other.
+  'what-long-context-costs': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 32, width: 54, height: 150, tone: 'light' },
+      { x: 92, width: 54, height: 185, tone: 'mid' },
+      { x: 152, width: 54, height: 220, tone: 'light' },
+      { x: 354, width: 54, height: 255, tone: 'mid' },
+      { x: 414, width: 54, height: 290, tone: 'light' },
+      { x: 474, width: 54, height: 325, tone: 'mid' },
+    ],
+  },
+  // One book stands close, and the others are out of reach.
+  'context-from-the-rest-of-the-repository': {
+    face: { x: 218, width: 124, height: 392 },
+    bars: [
+      { x: 8, width: 44, height: 280, tone: 'light' },
+      { x: 508, width: 44, height: 280, tone: 'light' },
+      { x: 56, width: 40, height: 240, tone: 'mid' },
+      { x: 464, width: 40, height: 240, tone: 'mid' },
+      { x: 172, width: 38, height: 310, tone: 'light' },
+      { x: 350, width: 38, height: 310, tone: 'light' },
+    ],
+  },
+  // Everything piled up on both sides, as high as it goes.
+  'the-whole-repository-is-too-much': {
+    face: { x: 218, width: 124, height: 344 },
+    bars: [
+      { x: 26, width: 176, height: 44, lift: 260, tone: 'light' },
+      { x: 358, width: 176, height: 44, lift: 260, tone: 'light' },
+      { x: 8, width: 200, height: 44, lift: 130, tone: 'mid' },
+      { x: 352, width: 200, height: 44, lift: 130, tone: 'mid' },
+      { x: 20, width: 188, height: 44, lift: 0, tone: 'light' },
+      { x: 352, width: 188, height: 44, lift: 0, tone: 'light' },
+    ],
+  },
+  // Six books that look exactly alike.
+  'structure-over-similar-code': {
+    face: { x: 218, width: 124, height: 388 },
+    bars: [
+      { x: 24, width: 58, height: 290, tone: 'light' },
+      { x: 478, width: 58, height: 290, tone: 'light' },
+      { x: 86, width: 58, height: 290, tone: 'light' },
+      { x: 416, width: 58, height: 290, tone: 'light' },
+      { x: 148, width: 58, height: 290, tone: 'light' },
+      { x: 354, width: 58, height: 290, tone: 'light' },
+    ],
+  },
+  // Six small books, all cut to one size, with the same gap between them.
+  'cutting-and-ordering-code-context': {
+    face: { x: 218, width: 124, height: 352 },
+    bars: [
+      { x: 86, width: 36, height: 160, tone: 'light' },
+      { x: 438, width: 36, height: 160, tone: 'light' },
+      { x: 130, width: 36, height: 160, tone: 'mid' },
+      { x: 394, width: 36, height: 160, tone: 'mid' },
+      { x: 174, width: 36, height: 160, tone: 'light' },
+      { x: 350, width: 36, height: 160, tone: 'light' },
+    ],
+  },
+  // Two books on each side, and a third one that lies on top of them the wrong way.
+  'documentation-for-an-unfamiliar-library': {
+    face: { x: 218, width: 124, height: 364 },
+    bars: [
+      { x: 70, width: 138, height: 38, lift: 224, tone: 'mid' },
+      { x: 352, width: 138, height: 38, lift: 224, tone: 'mid' },
+      { x: 78, width: 60, height: 220, tone: 'light' },
+      { x: 422, width: 60, height: 220, tone: 'light' },
+      { x: 144, width: 60, height: 220, tone: 'light' },
+      { x: 356, width: 60, height: 220, tone: 'light' },
+    ],
+  },
 };
 
 /**

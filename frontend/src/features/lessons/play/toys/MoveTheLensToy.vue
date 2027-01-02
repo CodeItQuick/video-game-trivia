@@ -85,7 +85,7 @@ const openSecondFile = async () => {
       <div class="lens__lines">
         <button
           v-for="(line, index) in file.lines"
-          :key="line.text"
+          :key="`${index} ${line.text}`"
           type="button"
           class="lens__line"
           :class="{ 'lens__line--flagged': line.flag, 'lens__line--open': openLine === index + 1 }"

@@ -55,6 +55,8 @@ const WRONG_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'when-retrieval-ma
 const TENTS_LESSON: PlayedLessonView = { ...LESSON, id: 'the-limit-of-one-vector' };
 const PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'no-best-chunk-size' };
 const SENT_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'more-passages-then-worse-answers' };
+const RULE_PAGE_LESSON: PlayedLessonView = { ...LESSON, id: 'lost-in-the-middle' };
+const CODE_PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'cutting-and-ordering-code-context' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -531,6 +533,21 @@ describe.each([
     verdict: 'Short pieces won one job. Long ones won the other.',
     answerRows: ['50', '200', '1,000'],
   },
+  {
+    name: 'more and more code from other files',
+    lesson: CODE_PIECES_LESSON,
+    headline: 'Cut it two ways.',
+    columns: ['Tokens', 'Functions', 'Blocks'],
+    hintForMore: 'Now give it a lot more code.',
+    hintForNone: 'Now try it with 2,000 tokens.',
+    statuses: [
+      'With 2,000 tokens, whole functions got the call right 20 times out of 20, and equal blocks 9 times.',
+      'With 3,000 tokens, whole functions got the call right 20 times out of 20, and equal blocks 9 times.',
+    ],
+    statusAtEnd: 'With 6,000 tokens, whole functions got the call right 20 times out of 20, and equal blocks 10 times. The neat cut was never ahead. More code helped both.',
+    verdict: 'The neat cut was never ahead. More code helped both.',
+    answerRows: ['2,000', '4,000', '8,000'],
+  },
 ])('TemperatureToy with $name', ({ lesson, headline, columns, hintForMore, hintForNone, statuses, statusAtEnd, verdict, answerRows }) => {
   it('opens with its own words and no result', () => {
     const wrapper = mountToy(lesson);
@@ -587,7 +604,7 @@ describe.each([
   });
 });
 
-// QUIZ-1487, QUIZ-1491, QUIZ-1501, QUIZ-1513, QUIZ-1521, QUIZ-1530, QUIZ-1534 and QUIZ-1539.
+// QUIZ-1487, QUIZ-1491, QUIZ-1501, QUIZ-1513, QUIZ-1521, QUIZ-1530, QUIZ-1534, QUIZ-1539, QUIZ-1544 and QUIZ-1553.
 describe('TemperatureToy in the lessons about prompting and search', () => {
   it.each([
     {
@@ -670,6 +687,26 @@ describe('TemperatureToy in the lessons about prompting and search', () => {
       button: 'Ask it 20 times',
       bars: 'The chance of each time: 4:00 13%, 4:30 16%, 5:00 21%, 5:30 15%, 6:00 13%, 6:30 12%, 7:00 10%',
     },
+    {
+      lesson: RULE_PAGE_LESSON,
+      order: "An older model gets all 100 pages of a campsite's rules. Pick the page with the rule on quiet time, and ask for it 20 times.",
+      sentence: 'Quiet time starts at …',
+      words: ['8 pm', '9 pm', '10 pm', '11 pm', '12 am', '1 am', '2 am'],
+      dial: 'The page with the rulePage 1',
+      spoken: 'Page 1',
+      button: 'Ask it 20 times',
+      bars: 'The chance of each time: 8 pm 3%, 9 pm 12%, 10 pm 68%, 11 pm 9%, 12 am 4%, 1 am 2%, 2 am 1%',
+    },
+    {
+      lesson: CODE_PIECES_LESSON,
+      order: 'The model gets code from your other files: once as whole functions, and once as equal blocks of lines. Pick how much it gets, and have it finish a line 20 times each way.',
+      sentence: 'The next call is …',
+      words: ['getDay', 'getName', 'getPrice', 'getSize', 'getTax', 'getCode', 'getBox'],
+      dial: 'Tokens from other files2,000',
+      spoken: '2,000 tokens',
+      button: 'Run both 20 times',
+      bars: 'The chance of each call, with one function per piece: getDay 9%, getName 17%, getPrice 39%, getSize 15%, getTax 10%, getCode 7%, getBox 5%',
+    },
   ])('opens $lesson.id with its words, where its dial starts', ({ lesson, order, sentence, words, dial, spoken, button, bars }) => {
     const wrapper = mountToy(lesson);
 
@@ -750,6 +787,7 @@ describe('TemperatureToy in the lessons about prompting and search', () => {
     { lesson: WRONG_PAGES_LESSON, line: 'With mostly wrong pages, it was right less often than with no search.' },
     { lesson: TENTS_LESSON, line: 'All three wishes still have to fit into one list of numbers.' },
     { lesson: PIECES_LESSON, line: 'Longer pieces helped the plans, and made the closing time less sure.' },
+    { lesson: CODE_PIECES_LESSON, line: 'The gaps are small: about one line in 20.' },
   ])('keeps the line under the verdict of $lesson.id for the end', async ({ lesson, line }) => {
     const wrapper = mountToy(lesson);
     await runAt(wrapper, 0);
@@ -812,5 +850,49 @@ describe('TemperatureToy with more and more pages', () => {
 
     expect(textsAt(wrapper, 'tbody th')).toEqual(['1', '10', '100']);
     expect(textsAt(wrapper, 'td:last-child')).toEqual(['6 of 20', '17 of 20', '20 of 20']);
+  });
+});
+
+// QUIZ-1544. Both ends of its dial do well, so the verdict needs a run with the rule in the middle.
+describe('TemperatureToy with one rule in 100 pages', () => {
+  it('asks for page 50 after the first page and the last one', async () => {
+    const wrapper = mountToy(RULE_PAGE_LESSON);
+    await runAt(wrapper, 0);
+
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe('With the rule on page 100 it got the time right 20 times out of 20. It got all 100 pages.');
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try it on page 50.');
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+    expect(wrapper.text()).not.toMatch(/still mattered|newer models/);
+  });
+
+  it('asks for the first or the last page after page 50', async () => {
+    const wrapper = mountToy(RULE_PAGE_LESSON);
+
+    await runAt(wrapper, 2);
+
+    expect(textAt(wrapper, '.toy-hint')).toBe('Now try it on the first or the last page.');
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('gives its verdict after page 50 and page 100', async () => {
+    const wrapper = mountToy(RULE_PAGE_LESSON);
+    await runAt(wrapper, 2);
+
+    await runAt(wrapper, 4);
+
+    expect(textAt(wrapper, 'h1')).toBe('It got all 100 pages. The place still mattered.');
+    expect(textAt(wrapper, '.toy-order--verdict')).toBe('Many newer models find a single rule in the middle without trouble.');
+  });
+
+  it('has 100 pages in each row of its answer', async () => {
+    const wrapper = mountToy(RULE_PAGE_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'thead th')).toEqual(['Rule on', 'Right time', 'Pages it got']);
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['Page 1', 'Page 50', 'Page 100']);
+    expect(textsAt(wrapper, 'td:last-child')).toEqual(['100', '100', '100']);
   });
 });

@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The next group, from QUIZ-1544, has not started.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), were built on the same day, and wait for the user to play them. Evaluating LLM Output, from QUIZ-1555, has not started.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -12518,11 +12518,11 @@ decide: {
         },
     ],
     walkedIn: 'It read it all.',
-    leaving: 'Where a rule stands can matter. Put it at the start or the end, and test it.',
+    leaving: 'Where a rule stands can matter. Try it at the start or the end, and test it.',
 },
 boss: {
     belief: 'It read it all.',
-    leaving: 'Where a rule stands can matter. Put it at the start or the end, and test it.',
+    leaving: 'Where a rule stands can matter. Try it at the start or the end, and test it.',
     excuses: ['I read every single word!', 'A rule is a rule on any page.', 'You never said which page.'],
 },
 prove: ['context_retrieval-15'],
@@ -12650,10 +12650,10 @@ prove: ['context_retrieval-17', 'context_retrieval-19'],
 | Where | Words |
 |---|---|
 | Headline before | Draw how many. |
-| The question | 13 models claim room for 128K tokens. Now they get 32K, a quarter of that. How many keep more than half of their score on short texts? |
+| The question | 13 models claim room for 128K tokens. Now they get 32K, and questions that share few words with the text. How many keep more than half of their score on short texts? |
 | Button | Show me how many |
 | Headline after | 2 of 13. |
-| Takeaway | The text fit into all 13 of them. Eleven lost half of their score on it, or more. |
+| Takeaway | The text fit into all 13 of them. On these questions, eleven lost half of their score or more. |
 | Way on | So how much do you give it? |
 
 | The player drew | Line |
@@ -12711,7 +12711,7 @@ title: 'The best page on top',
 bet: { saidIn: 'Said while setting up a search', belief: 'Put the best page first, and the order is settled.' },
 play: {
     toy: 'find-the-target',
-    study: 'In 2026, researchers gave models five pages that a search had found, with the right one always first. They changed only the order of the other four, and the answers still changed a lot.',
+    study: 'In 2026, researchers gave open models five pages that a search had found, with the right one always first. They changed only the order of the other four, and the answers still changed a lot.',
     claimId: 'context_retrieval-85',
     note: 'The dots are made up. The study is real.',
 },
@@ -12727,7 +12727,7 @@ decide: {
     options: [
         {
             text: 'The four pages under it. Compare their order.',
-            reply: 'Each screen had them in another order. I took one that works, and 9 of 10 get it right.',
+            reply: 'Each screen had them in another order. For this question I found one that works, and 9 of 10 get it right.',
             right: true,
         },
         {
@@ -12831,7 +12831,7 @@ decide: {
         title: 'Ten visitors',
         unit: 'found their letter',
         before: { label: 'After the hidden line', good: 5 },
-        after: { label: 'After a test with real questions', good: 9 },
+        after: { label: 'Fixed after a real test', good: 9 },
     },
     options: [
         {
@@ -12978,7 +12978,7 @@ prove: ['context_retrieval-24', 'context_retrieval-25'],
 | Round | `gotIn` | Headline | Line | Button before it |
 |---|---|---|---|---|
 | One booklet | 14 | 14 wrong. | It has 20 pages, and all of them fit. There's nothing to search for. | Paste in one booklet |
-| What fits | 80 | 80 wrong. | You have 10,000 pages now, and 2,000 fit. Most of the answers are in the rest. | Now with 500 booklets |
+| What fits | 80 | 80 wrong. | You have 8,000 pages now, and 2,000 fit. Most of the answers are in the rest. | Now with 400 booklets |
 | With search | 22 | 22 wrong. | It looks up the pages for each question. Now and then it finds the wrong ones. | Switch the search back on |
 
 - Before the first round: the headline `A new model is in.`, with "It has room for 2,000 pages, so you switch off the search. Now send it 100 questions."
@@ -13060,11 +13060,11 @@ decide: {
         },
     ],
     walkedIn: 'It\'s cached.',
-    leaving: 'Cached text is cheaper, and not free. For a long chat, work out what a search would cost.',
+    leaving: 'Cached text is cheaper, and not free. For a long chat, compare a search on cost and on answers.',
 },
 boss: {
     belief: 'It\'s cached.',
-    leaving: 'Cached text is cheaper, and not free. For a long chat, work out what a search would cost.',
+    leaving: 'Cached text is cheaper, and not free. For a long chat, compare a search on cost and on answers.',
     excuses: ['But I got a discount!', 'It\'s only a few cents.', 'You won\'t even notice.'],
 },
 prove: ['context_retrieval-115'],
@@ -13176,11 +13176,11 @@ decide: {
         },
     ],
     walkedIn: 'It\'s a big model.',
-    leaving: 'Even a big model can\'t see your other files. Show it the ones that this code needs.',
+    leaving: 'Even a big model has to guess at files it didn\'t get. Show it the ones that this code needs.',
 },
 boss: {
     belief: 'It\'s a big model.',
-    leaving: 'Even a big model can\'t see your other files. Show it the ones that this code needs.',
+    leaving: 'Even a big model has to guess at files it didn\'t get. Show it the ones that this code needs.',
     excuses: ['I\'m 73 times larger!', 'I can guess the rest.', 'I\'ve seen a million files like it.'],
 },
 prove: ['context_retrieval-38', 'context_retrieval-103'],
@@ -13193,7 +13193,7 @@ prove: ['context_retrieval-38', 'context_retrieval-103'],
 | Round | `gotIn` | Headline | Line | Button before it |
 |---|---|---|---|---|
 | Small, one file | 80 | 80 wrong. | The lines call your own functions. It can see their names, and has to guess the rest. | Ask a small model |
-| Huge, one file | 71 | 71 wrong. | It's 70 times larger, and it has the same open file. It has to guess, too. | Ask a huge one |
+| Huge, one file | 71 | 71 wrong. | It's 73 times larger, and it has the same open file. It has to guess, too. | Ask a huge one |
 | Small, more files | 42 | 42 wrong. | It was trained to use the other files of a project. Here it could look your functions up. | Ask the small one, with more files |
 
 - Before the first round: the headline `Finish 100 lines.`, with "You have one file of your project open. An AI finishes 100 lines for you."
@@ -13275,11 +13275,11 @@ decide: {
         },
     ],
     walkedIn: 'It has all it needs.',
-    leaving: 'Having every file isn\'t enough. Pick the ones that matter, and check what it writes.',
+    leaving: 'Having every file isn\'t enough. Try just the ones that matter, and check what it writes.',
 },
 boss: {
     belief: 'It has all it needs.',
-    leaving: 'Having every file isn\'t enough. Pick the ones that matter, and check what it writes.',
+    leaving: 'Having every file isn\'t enough. Try just the ones that matter, and check what it writes.',
     excuses: ['I have every single file!', 'More is more.', 'Maybe one more folder?'],
 },
 prove: ['context_retrieval-101'],
@@ -13355,7 +13355,7 @@ play: {
     toy: 'pull-a-page',
     study: 'In a 2025 study, models wrote code for real projects. Code that looked similar often got in the way, and cut results by up to 15%. The open file helped, and so did facts about the functions to call.',
     claimId: 'context_retrieval-88',
-    note: 'The ticket shop is made up. The study is real. Similar code can still help: one company did better when it showed both kinds.',
+    note: 'The ticket shop is made up. The study is real.',
 },
 decide: {
     who: 'Karim',
@@ -13464,7 +13464,7 @@ title: 'Where do you cut?',
 bet: { saidIn: 'Said while setting up a code search', belief: 'One function per piece. That\'s the natural cut.' },
 play: {
     toy: 'temperature',
-    study: 'In 2026, researchers tried 864 setups for finishing code. Cutting it by function came out 3.57 to 5.64 points behind the other ways. Four times as much code from other files added up to 4.2 points.',
+    study: 'In 2026, researchers tried 864 setups for finishing code. Cutting it by function came out 3.57 to 5.64 points behind the other ways. Going from about 2,000 to 8,000 tokens of code from other files added up to 4.2 points.',
     claimId: 'context_retrieval-37',
     note: 'The lines and the counts are made up, and rounded to whole lines. The study is real.',
 },
@@ -13479,8 +13479,8 @@ decide: {
     },
     options: [
         {
-            text: 'Something else. A function is the right piece.',
-            reply: 'I tried three other things. 5 of 10 lines still come out wrong.',
+            text: 'Nothing. A function is the right piece.',
+            reply: 'I left it as it was. 5 of 10 lines still come out wrong.',
         },
         {
             text: 'Equal blocks of lines, and compare the two.',
@@ -13488,16 +13488,16 @@ decide: {
             right: true,
         },
         {
-            text: 'Half a function per piece, so they\'re smaller.',
-            reply: 'They\'re very neat and very small. 5 of 10 lines still come out wrong.',
+            text: 'The same pieces, with a comment on top of each.',
+            reply: 'They\'re all nicely labeled now. 5 of 10 lines still come out wrong.',
         },
     ],
     walkedIn: 'It\'s the natural cut.',
-    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and try sending more code.',
+    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and test a bit more code.',
 },
 boss: {
     belief: 'It\'s the natural cut.',
-    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and try sending more code.',
+    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and test a bit more code.',
     excuses: ['Each piece is a whole idea!', 'Who cuts through the middle?', 'It looks so tidy.'],
 },
 prove: ['context_retrieval-37'],
@@ -13600,8 +13600,8 @@ decide: {
             reply: 'I tried ten more times. 6 of 10 still light the wrong side.',
         },
         {
-            text: 'The docs again, right above the request.',
-            reply: 'It has them twice now. 6 of 10 still light the wrong side.',
+            text: 'A line that says “Follow the docs exactly.”',
+            reply: 'It says that it did. 6 of 10 still light the wrong side.',
         },
     ],
     walkedIn: 'It has the docs now.',
@@ -13622,19 +13622,19 @@ prove: ['context_retrieval-122'],
 | Line | List 1, sell a ferry ticket | List 2, bake the rolls |
 |---|---|---|
 | 1 | harbor.open() | oven.find("big") |
-| 2 | harbor.today() | oven.light(true) |
-| 3 | **harbor.zline()** | oven.heat(220) |
-| 4 | trip.find("noon") | oven.isHot() |
-| 5 | trip.seats() | tray.load("rolls") |
-| 6 | **trip.qhold(1)** | tray.slideIn() |
+| 2 | harbor.login() | oven.heatC(220) |
+| 3 | **harbor.zline()** | tray.load("rolls") |
+| 4 | trip.find(harbor.today()) | oven.waitUntilHot() |
+| 5 | trip.seats() | oven.open() |
+| 6 | **trip.qhold(14)** | tray.slideIn() |
 | 7 | ticket.name("Ada") | oven.shut() |
 | 8 | ticket.seat(14) | *timer.set(18)* |
 | 9 | *ticket.pay(trip.price())* | timer.start() |
-| 10 | ticket.save() | timer.isDone() |
+| 10 | ticket.save() | timer.wait() |
 | 11 | ticket.print() | oven.open() |
 | 12 | **ticket.xsend()** | tray.takeOut() |
-| 13 | trip.close() | oven.off() |
-| 14 | harbor.close() | log.write("rolls") |
+| 13 | trip.close() | oven.shut() |
+| 14 | harbor.close() | oven.off() |
 
 Lines in bold have the flag `Odd name`. The line in italics is the one that's used the wrong way.
 

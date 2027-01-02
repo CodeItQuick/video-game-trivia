@@ -725,6 +725,20 @@ describe.each([
     secondJob: 'The bot: Helps guests of a cinema',
     secondNames: ['4Search spoiled it'],
   },
+  {
+    id: 'what-long-context-costs',
+    headline: 'Watch both bills.',
+    line: 'One bot gets the whole manual each time, from the cache. The other one searches it, and that took work to set up. Stop when the search is cheaper in all.',
+    job: 'The text: A manual of 250 pages',
+    startButton: 'Start the chat',
+    status: 'Message 11: Paste 50¢, search 46¢.',
+    atEleven: 'A loop of 12 messages. Messages 1 to 11 came.',
+    secrets: /Search is|bill went on|was cheaper|were cheaper/,
+    late: { headline: 'The bill went on.', middle: '1message late', names: ['10Search is cheaper', '11You hit stop here'] },
+    againButton: 'Try another manual',
+    secondJob: 'The text: A manual of 600 pages',
+    secondNames: ['6Search is cheaper'],
+  },
 ])('StopTheRunToy in $id', ({ id, headline, line, job, startButton, status, atEleven, secrets, late, againButton, secondJob, secondNames }) => {
   const lesson: PlayedLessonView = { ...LESSON, id };
 

@@ -254,6 +254,40 @@ export function hasFewAndManyPages(runs: Run[]): boolean {
   return hasFewPages(runs) && runs.some(run => run.temperature >= 3);
 }
 
+/**
+How sure an older model is of a rule, by the page that the rule stands on. It gets all the pages each time. QUIZ-1544.
+*/
+const RULE_PAGE_STOPS = [
+  { page: 'Page 1', temperature: 0.5 },
+  { page: 'Page 25', temperature: 0.7 },
+  { page: 'Page 50', temperature: 1.2 },
+  { page: 'Page 75', temperature: 0.7 },
+  { page: 'Page 100', temperature: 0.5 },
+];
+
+const ALL_PAGES = 100;
+
+const hasEnd = (runs: Run[]): boolean => runs.some(run => run.temperature === 0 || run.temperature === 4);
+
+/**
+One run with the rule on the first or the last page, and one with it on the page in the middle.
+*/
+export function hasEndAndMiddle(runs: Run[]): boolean {
+  return hasEnd(runs) && runs.some(run => run.temperature === 2);
+}
+
+/**
+How much code from other files a model gets, and how many of 20 lines it finishes right when that code
+is cut into equal blocks. One line in 20 is the gap of the study. QUIZ-1553.
+*/
+const TOKEN_STOPS = [
+  { tokens: '2,000', temperature: 1, blocksRight: 9 },
+  { tokens: '3,000', temperature: 1, blocksRight: 9 },
+  { tokens: '4,000', temperature: 0.8, blocksRight: 10 },
+  { tokens: '6,000', temperature: 0.8, blocksRight: 10 },
+  { tokens: '8,000', temperature: 0.8, blocksRight: 10 },
+];
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -755,6 +789,76 @@ const SENT_PAGES_TOY: Toy = {
   verdictLine: 'Some of the extra pages look right, and aren\'t.',
 };
 
+const RULE_PAGE_TOY: Toy = {
+  order: {
+    headline: 'Hide one rule.',
+    text: 'An older model gets all 100 pages of a campsite\'s rules. Pick the page with the rule on quiet time, and ask for it 20 times.',
+  },
+  sentence: 'Quiet time starts at',
+  words: ['8 pm', '9 pm', '10 pm', '11 pm', '12 am', '1 am', '2 am'],
+  topWord: '10 pm',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(RULE_PAGE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'The page with the rule',
+    min: 0,
+    max: RULE_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => RULE_PAGE_STOPS[stop]!.page,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Rule on', top: 'Right time', other: { start: 'Pages it got' } },
+  otherResult: () => ALL_PAGES,
+  longest: ALL_PAGES,
+  resultText: (setting, right, pages) =>
+    `With the rule on ${setting.toLowerCase()} it got the time right ${timesText(right)} out of ${DRAWS}. It got all ${pages} pages.`,
+  hint: (_setting, runs) => (hasEnd(runs) ? 'Now try it on page 50.' : 'Now try it on the first or the last page.'),
+  answer: [0, 2, 4],
+  isBroken: hasEndAndMiddle,
+  verdict: ['It got all 100 pages.', 'The place still mattered.'],
+  verdictLine: 'Many newer models find a single rule in the middle without trouble.',
+};
+
+const CODE_PIECES_TOY: Toy = {
+  order: {
+    headline: 'Cut it two ways.',
+    text: 'The model gets code from your other files: once as whole functions, and once as equal blocks of lines. Pick how much it gets, and have it finish a line 20 times each way.',
+  },
+  sentence: 'The next call is',
+  words: ['getDay', 'getName', 'getPrice', 'getSize', 'getTax', 'getCode', 'getBox'],
+  topWord: 'getPrice',
+  hasLongWords: true,
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(TOKEN_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each call, with one function per piece',
+  dial: {
+    label: 'Tokens from other files',
+    min: 0,
+    max: TOKEN_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => `${setting} tokens`,
+  },
+  settingOf: stop => TOKEN_STOPS[stop]!.tokens,
+  button: 'Run both 20 times',
+  wordsLabel: 'The 20 calls, with one function per piece',
+  columns: { setting: 'Tokens', top: 'Functions', other: { start: 'Blocks' } },
+  otherResult: stop => TOKEN_STOPS[stop]!.blocksRight,
+  resultText: (setting, byFunction, blocksRight) =>
+    `With ${setting} tokens, whole functions got the call right ${timesText(byFunction)} out of ${DRAWS}, and equal blocks ${timesText(blocksRight)}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now give it a lot more code.' : 'Now try it with 2,000 tokens.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['The neat cut was never ahead.', 'More code helped both.'],
+  verdictLine: 'The gaps are small: about one line in 20.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -772,6 +876,8 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'the-limit-of-one-vector': TENT_TOY,
   'no-best-chunk-size': PIECES_TOY,
   'more-passages-then-worse-answers': SENT_PAGES_TOY,
+  'lost-in-the-middle': RULE_PAGE_TOY,
+  'cutting-and-ordering-code-context': CODE_PIECES_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

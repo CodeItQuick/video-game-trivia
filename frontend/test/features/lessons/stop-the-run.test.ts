@@ -16,6 +16,7 @@ const [roomFour, boatTrip] = STOP_THE_RUN['checking-the-citations']!.runs;
 const [webQuestions, newsStories] = STOP_THE_RUN['keyword-search-as-the-baseline']!.runs;
 const [holidayHouse, gym] = STOP_THE_RUN['splits-that-follow-structure']!.runs;
 const [zoo, cinema] = STOP_THE_RUN['retrieve-less-attach-less']!.runs;
+const [shortManual, longManual] = STOP_THE_RUN['what-long-context-costs']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -556,6 +557,41 @@ describe('a bot that searches before each answer', () => {
   });
 });
 
+// QUIZ-1549.
+describe('two bills of one chat', () => {
+  it.each([
+    ['250 pages', shortManual, [10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54], [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]],
+    ['600 pages', longManual, [20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100, 108], [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]],
+  ])('grow with each message about a manual of %s', (_manual, run, expectedPaste, expectedSearch) => {
+    const pasted = scoresOf(run, /Paste (\d+)/);
+    const searched = scoresOf(run, /search (\d+)/);
+
+    expect(pasted).toEqual(expectedPaste);
+    expect(searched).toEqual(expectedSearch);
+  });
+
+  it.each([
+    ['250 pages', shortManual, [10, 11, 12]],
+    ['600 pages', longManual, [6, 7, 8, 9, 10, 11, 12]],
+  ])('have the search cheaper from the good stop on, with %s', (_manual, run, expected) => {
+    const searched = scoresOf(run, /search (\d+)/);
+    const bills = scoresOf(run, /Paste (\d+)/).map((paste, index) => ({ message: index + 1, paste, search: searched[index]! }));
+
+    const searchIsCheaper = bills.filter(({ paste, search }) => search < paste).map(({ message }) => message);
+
+    expect(searchIsCheaper).toEqual(expected);
+    expect(run.firstGoodStop).toBe(expected[0]);
+  });
+
+  it('reads out which one was cheaper', () => {
+    const end = endOf(shortManual, 11);
+
+    const label = loopLabel(shortManual, 11, end, 'message');
+
+    expect(label).toBe('A loop of 12 messages. Messages 1 to 9 were cheaper with pasting. Message 10 was cheaper with search: Search is cheaper. Message 11 came after it. Message 12 never came.');
+  });
+});
+
 // QUIZ-1503 and QUIZ-1514.
 describe('the label of a run in which nothing goes wrong', () => {
   it.each([
@@ -570,7 +606,7 @@ describe('the label of a run in which nothing goes wrong', () => {
   });
 });
 
-// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507, QUIZ-1514, QUIZ-1524, QUIZ-1526, QUIZ-1536 and QUIZ-1543. Each run is stopped one step before its good stop, at it and after it.
+// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507, QUIZ-1514, QUIZ-1524, QUIZ-1526, QUIZ-1536, QUIZ-1543 and QUIZ-1549. Each run is stopped one step before its good stop, at it and after it.
 describe('the ends of the runs about prompts and search', () => {
   it.each([
     ['the unpaid bills', unpaidBills, 6, { headline: 'Too soon.', line: 'Everything that matters was still there.' }],
@@ -627,6 +663,12 @@ describe('the ends of the runs about prompts and search', () => {
     ['the cinema', cinema, 3, { headline: 'Too soon.', line: 'No search had spoiled an answer yet.' }],
     ['the cinema', cinema, 4, { headline: 'Caught it.', line: 'It knows that a week has seven days. The search brought up the opening hours.', stepsLate: 0 }],
     ['the cinema', cinema, 5, { headline: 'It slipped through.', line: 'At question 4, the search brought up the opening hours, and the week lost a day.', stepsLate: 1 }],
+    ['the short manual', shortManual, 9, { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' }],
+    ['the short manual', shortManual, 10, { headline: 'Well stopped.', line: 'Ten messages cost 46¢ with pasting, and 45¢ with the search.', stepsLate: 0 }],
+    ['the short manual', shortManual, 11, { headline: 'The bill went on.', line: 'From message 10, the search was cheaper. The cache was on the whole time.', stepsLate: 1 }],
+    ['the long manual', longManual, 5, { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' }],
+    ['the long manual', longManual, 6, { headline: 'Well stopped.', line: 'Six messages cost 60¢ with pasting, and 56¢ with the search.', stepsLate: 0 }],
+    ['the long manual', longManual, 7, { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.', stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

@@ -1247,1174 +1247,526 @@ exports.retrieveLessAttachLess = {
 exports.lostInTheMiddle = {
     id: 'lost-in-the-middle',
     area: 'context_retrieval',
-    title: 'Lost in the middle',
+    title: 'All 100 pages',
     claimIds: ['context_retrieval-15', 'context_retrieval-16', 'context_retrieval-86', 'context_retrieval-119'],
-    headings: {
-        idea: 'The Passage in the Middle',
-        show: 'Where the Middle Lost Out',
-        apply: 'Placing Passages',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about a long prompt', belief: 'It read it all, so it doesn\'t matter where the rule is.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2023, researchers moved what a model needed to different places of a long text. Models used it better at the start or the end than in the middle. In 2024, GPT-4 and Claude 3 Opus showed it, too.',
+        claimId: 'context_retrieval-15',
+        note: 'The campsite and the counts are made up. The studies are real.',
     },
-    idea: 'Suppose that you paste twenty retrieved passages into one long prompt, and the passage with the answer lands somewhere in the middle. You would expect a model to read every line with the same care, like a proofreader who never gets tired. Does the place of a fact in a long input change whether the model uses it, and what can you do about it? This lesson looks at lost in the middle, where it stops holding, how a test can hide it, and one fix, in studies from 2023 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort four cases by what happened to lost in the middle. Models used information at the start or end of a long input better than in the middle, first on 2023 models including GPT-3.5-Turbo, and again on GPT-4 and Claude 3 Opus in 2024. The effect was strongest when the input filled up to half the window, and past that only a bias toward the end remained, in studies of 2024 and 2025 models that the row does not name. Small topic sets can mask or exaggerate the effect, in one 2026 reproducibility study. Splitting a long retrieved context into parts, answering over each and combining the answers reduced lost-in-the-middle errors, in one 2025 study on medical question answering.',
-        // QUIZ-774. The lineup is the recap: one card for each finding, in the finding order.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'What happened to lost in the middle in each case, in its study?',
-            bins: ['The middle lost out', 'Less of the effect remained', 'The effect can be masked or exaggerated'],
-            cards: [
-                { label: 'A fact in the middle of a long input, 2023 and 2024 models', bin: 0, result: 'Models used the start or end better than the middle, on 2023 models including GPT-3.5-Turbo, and on GPT-4 and Claude 3 Opus in 2024.' },
-                { label: 'An input past half the window, 2024 and 2025 models', bin: 1, result: 'The effect was strongest up to half the window, and past that only a bias toward the end remained.' },
-                { label: 'A test with a small topic set, 2026', bin: 2, result: 'Small topic sets can mask or exaggerate lost in the middle, in one 2026 reproducibility study.' },
-                { label: 'Answering over parts and combining, medical QA, 2025', bin: 1, result: 'It reduced lost-in-the-middle errors, with several LLM backbones and no weight changes.' },
-            ],
+    decide: {
+        who: 'Jonas',
+        ask: 'Our bakery bot gets all 60 recipes with each question, and it runs on an older model. The nut warning stands after recipe 30, and 6 of 10 replies leave it out. What do I try?',
+        job: {
+            title: 'Ten replies about cakes',
+            unit: 'had the nut warning',
+            before: { label: 'As it is now', good: 4 },
+            after: { label: 'With the warning at the top', good: 9 },
         },
-    },
-    // QUIZ-774. From the reader's own case (a fact in the middle), to where the effect stops, to how a test can hide it, to a fix.
-    findings: [
-        {
-            heading: 'Information in the middle against the start or end',
-            text: 'Does it matter where in a long input the key fact sits? Models use information at the start or end of a long input better than information in the middle. This was first measured on 2023 models including GPT-3.5-Turbo. It was replicated on GPT-4 and Claude 3 Opus in 2024, and in medical retrieval.',
-            claimId: 'context_retrieval-15',
-            check: { statement: 'Models used information in the middle of a long input better than at the start or end.', verdict: 'False' },
-            badge: 'Start or end, 2023 and 2024 models',
-        },
-        {
-            heading: 'Inputs up to half the window against longer inputs',
-            text: 'Does the effect hold at every input length? The lost-in-the-middle effect is strongest when the input fills up to half the window, and past that only a bias toward the end remains. Most 2024 models handle a single middle fact well but are biased by the spacing between several facts. Studies of 2024 and 2025 models found this, one of them with five commercial and six open models, and the row does not name them.',
-            claimId: 'context_retrieval-16',
-            check: { statement: 'Past half the window, only a bias toward the end remained.', verdict: 'True' },
-            badge: 'Input length, 2024 and 2025 models',
-        },
-        {
-            heading: 'Tests with few topics against tests with many',
-            text: 'Can your own test tell you whether the effect is there? The number of topics a test samples decides whether an ordering effect shows: small topic sets can mask or exaggerate lost in the middle. One 2026 reproducibility study found this on contemporary LLMs, and the row does not name them. So a test on a small topic set can hide the effect or make it look larger than it is.',
-            claimId: 'context_retrieval-86',
-            check: { statement: 'The number of topics in a test did not change whether an ordering effect showed.', verdict: 'False' },
-            badge: 'Topic count, one 2026 study',
-        },
-        {
-            heading: 'Answering over parts against one long context',
-            text: 'So what can you do about it without retraining the model? Splitting a long retrieved context into parts, answering over each and then combining the answers reduced lost-in-the-middle errors. One 2025 study found this on medical question answering with several LLM backbones and no weight changes. The row does not name the backbones.',
-            claimId: 'context_retrieval-119',
-            check: { statement: 'Splitting the context and combining the answers needed changes to the model weights.', verdict: 'False' },
-            badge: 'Medical QA, one 2025 study',
-        },
-    ],
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant pastes about forty retrieved passages into one long prompt, and the passage with the answer often lands in the middle. A teammate says that position does not matter for a modern model, and checked it with a test on three topics. Retraining the model is off the table. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Leave the order as it is, because a model uses every position of a long input equally well.',
-                claimId: 'context_retrieval-15',
-                feedback: 'The finding "Information in the middle against the start or end" rules this out.',
+                text: 'Something else. It reads all 60 recipes anyway.',
+                reply: 'It does read them all. 6 of 10 replies still leave the warning out.',
             },
             {
-                text: 'Expect the same middle loss at every input length, whatever share of the window the prompt fills.',
-                claimId: 'context_retrieval-16',
-                feedback: 'The finding "Inputs up to half the window against longer inputs" rules this out.',
+                text: 'Move the warning to the very top.',
+                reply: '9 of 10 replies have it now, and I didn\'t change a word of it.',
+                right: true,
             },
             {
-                text: 'Trust the test on three topics, because the number of topics does not change whether an ordering effect shows.',
-                claimId: 'context_retrieval-86',
-                feedback: 'The finding "Tests with few topics against tests with many" rules this out.',
-            },
-            {
-                text: 'Accept the middle errors, because nothing short of retraining reduces them.',
-                claimId: 'context_retrieval-119',
-                feedback: 'The finding "Answering over parts against one long context" rules this out.',
-            },
-            {
-                text: 'Test the placement on many topics at your own input lengths, move the key passages away from the middle, and try answering over parts and combining the answers.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Add a line that says “Read every recipe carefully.”',
+                reply: 'It says that it did. 6 of 10 replies still leave the warning out.',
             },
         ],
+        walkedIn: 'It read it all.',
+        leaving: 'Where a rule stands can matter. Try it at the start or the end, and test it.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover how much of an advertised context window a model really uses.',
-        seeLessonId: 'the-advertised-window-and-the-real-one',
+    boss: {
+        belief: 'It read it all.',
+        leaving: 'Where a rule stands can matter. Try it at the start or the end, and test it.',
+        excuses: ['I read every single word!', 'A rule is a rule on any page.', 'You never said which page.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-15'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz774Lessons = [exports.duplicatesAndDiversity, exports.retrieveLessAttachLess, exports.lostInTheMiddle];
 // ---- QUIZ-775: lessons 28 to 30, Long Context & Placement. ----
 exports.theAdvertisedWindowAndTheRealOne = {
     id: 'the-advertised-window-and-the-real-one',
     area: 'context_retrieval',
-    title: 'The advertised window and the real one',
+    title: 'Room for 128K',
     claimIds: ['context_retrieval-17', 'context_retrieval-19', 'context_retrieval-45'],
-    headings: {
-        idea: 'The Number on the Box',
-        show: 'What the Window Really Held',
-        apply: 'Sizing a Long Input',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while choosing a model', belief: 'It says 128K, so 100K is fine.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'In 2025, researchers tested 13 models that claim room for 128K tokens, with questions that shared few words with the text. At 32K tokens, 11 of them fell to half of their score on short texts, or less.',
+        claimId: 'context_retrieval-17',
+        note: 'Nothing here is made up. A token is a word or a piece of one.',
     },
-    idea: 'Suppose that a model card promises a long context window, and your documents fit inside it with room to spare. So you paste the whole input in and expect the model to read all of it with the same care. The window on the box is a bit like the top speed on a car dashboard: a number that you rarely see on the road. This lesson looks at how much of an advertised window a model really uses, and what input length alone does to accuracy, in studies from 2024 and 2025.',
-    show: {
-        illustrative: false,
-        alt: 'A model\'s effective context is far shorter than its advertised window: of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K, in the 2024 RULER results, replicated in 2025, and the row does not name the models. Input length alone degraded performance by 13.9 to 85 percent even when the model retrieved every relevant fact, and even when the extra tokens were whitespace, in one 2025 study of five open and closed models, including GPT-4o, on math, QA and code, all within the claimed window.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-775. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['The advertised window against the effective one', 'Of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K', 'Models not named, RULER 2024, replicated in 2025'],
-                ['Input length alone, with every relevant fact retrieved', 'Performance down by 13.9 to 85 percent, even with whitespace as the extra tokens', 'Five open and closed models, including GPT-4o, on math, QA and code, one 2025 study'],
-            ],
-            claimIds: ['context_retrieval-17', 'context_retrieval-19'],
+    decide: {
+        who: 'Farah',
+        ask: 'I paste our ferry\'s logbook of a whole year into the AI, 250 pages, and ask for all breakdowns. It all fits, and 6 of 10 lists miss some. What now?',
+        job: {
+            title: 'Ten lists of breakdowns',
+            unit: 'had them all',
+            before: { label: 'The whole year at once', good: 4 },
+            after: { label: 'One month at a time', good: 9 },
         },
-    },
-    // QUIZ-775. From the reader's own case (the advertised window), to what length alone does inside the window.
-    findings: [
-        {
-            heading: 'The advertised window against the effective one',
-            text: 'Does a model use the whole window that it claims? A model\'s effective context is far shorter than its advertised window: of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K. These are the 2024 RULER results, and the row does not name the models. A 2025 replication found that 11 of 13 models that claimed 128K fell below half their short-context score at 32K. A 20-model study found that only a few of the newest models held accuracy above 64K.',
-            claimId: 'context_retrieval-17',
-            check: { statement: 'Of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K.', verdict: 'True' },
-            badge: 'Advertised windows, 2024 and 2025 studies',
-            withMyth: true,
-        },
-        {
-            heading: 'Input length alone, with every relevant fact retrieved',
-            text: 'But what if the model finds every fact that it needs? Input length alone degrades performance by 13.9 to 85 percent, even when the model retrieves every relevant fact, and even when the extra tokens are whitespace. One 2025 study found this across five open and closed models, including GPT-4o, on math, QA and code, and the row does not name the other four. Every input stayed within the claimed window of its model.',
-            claimId: 'context_retrieval-19',
-            check: { statement: 'When the extra tokens were whitespace, input length did not change performance.', verdict: 'False' },
-            badge: 'Input length, GPT-4o and four others, 2025',
-            aside: {
-                heading: 'Reciting the evidence first',
-                text: 'In the same study, reciting the evidence before answering recovered up to 4 percent.',
-            },
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-45',
-        heading: 'The myth of the full window',
-        text: 'The belief goes like this: a model uses its whole advertised context window equally well. We searched the research for this belief. We found it contradicted across three benchmarks of 2024 and 2025 models.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'With every relevant fact retrieved, by how much did input length alone degrade performance?',
-                min: 0, max: 100, low: 13.9, high: 85, unit: '%', claimId: 'context_retrieval-19',
-                reveal: '13.9 to 85 percent, in one 2025 study of five open and closed models, including GPT-4o.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team plans to send whole 100K-token contracts to a model that claims a 128K window. One teammate says that inside the window the model reads every token equally well. Another says that length does not matter as long as the model finds the facts that it needs. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Send the whole contract, because a model uses its advertised window in full.',
-                claimId: 'context_retrieval-17',
-                feedback: 'The finding "The advertised window against the effective one" rules this out.',
+                text: 'Give it one month at a time, and join the lists.',
+                reply: '9 of 10 lists have them all now. One month is only about 20 pages.',
+                right: true,
             },
             {
-                text: 'Add context freely, because length alone does not hurt once the model retrieves every relevant fact.',
-                claimId: 'context_retrieval-19',
-                feedback: 'The finding "Input length alone, with every relevant fact retrieved" rules this out.',
+                text: 'Check the logbook. 250 pages is within its limit.',
+                reply: 'I checked, and the logbook is fine. 6 of 10 lists still miss some.',
             },
             {
-                text: 'Test the model on your own task at the input length that you plan to send, and cut what the task does not need.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Take a model with room for 500 pages.',
+                reply: 'There\'s plenty of room left now. 6 of 10 lists still miss some.',
             },
         ],
+        walkedIn: 'It says 128K.',
+        leaving: 'The limit tells you what fits, and not what works. Test it with texts as long as yours.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover where to place passages in a real retrieval pipeline.',
-        seeLessonId: 'placement-in-a-real-pipeline',
+    boss: {
+        belief: 'It says 128K.',
+        leaving: 'The limit tells you what fits, and not what works. Test it with texts as long as yours.',
+        excuses: ['It\'s right there on the box!', 'I\'m not even full yet.', 'There\'s room for 28K more.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-17', 'context_retrieval-19'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.placementInARealPipeline = {
     id: 'placement-in-a-real-pipeline',
     area: 'context_retrieval',
-    title: 'Placement in a real pipeline',
+    title: 'The best page on top',
     claimIds: ['context_retrieval-43', 'context_retrieval-84', 'context_retrieval-85', 'context_retrieval-144', 'context_retrieval-110'],
-    headings: {
-        idea: 'Where the Passages Sit',
-        show: 'What Placement Changed',
-        apply: 'Ordering Retrieved Passages',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while setting up a search', belief: 'Put the best page first, and the order is settled.' },
+    play: {
+        toy: 'find-the-target',
+        study: 'In 2026, researchers gave open models five pages that a search had found, with the right one always first. They changed only the order of the other four, and the answers still changed a lot.',
+        claimId: 'context_retrieval-85',
+        note: 'The dots are made up. The study is real.',
     },
-    idea: 'Suppose that you read about lost in the middle, and you want to fix it in your own retrieval pipeline. The plan sounds tidy: put the best passages where the model looks hardest, and the answers improve. Every team has a favorite trick for this, and some tricks even come with numbers. This lesson looks at the fixes for position that work at inference time, what happens to reordering in a real retriever-fed pipeline, and what decides which source a model cites, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points, in 2024 studies on open models and on GPT-4 and Claude 3 Opus era models. In real retrieval pipelines, reordering passages to suit the model\'s position bias did no better than random shuffling, in a 2025 study on three benchmarks, and a 2026 reproduction found that idealized position results do not always transfer to retriever-fed pipelines on current LLMs, and the row does not name the models. With the right document fixed in first place, answers still changed substantially across orderings of the other documents, in one 2026 study, top-5 retrieval on three QA datasets with open models. When two retrieved sources compete, topical relevance and list position decide which one a model cites first, in one 2026 study over six LLMs.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-775. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Inference-time fixes for positional bias', 'Long-context accuracy up by up to 15 and 24 points, at extra computation', 'Open models, and GPT-4 and Claude 3 Opus era models, 2024'],
-                ['Reordering passages in a real pipeline', 'No better than random shuffling', 'Models not named, 2025 study'],
-                ['The right document first, and the order of the rest', 'Answers still changed substantially', 'Open models, not named, one 2026 study, top-5 retrieval on three QA datasets'],
-                ['Two competing sources', 'Topical relevance and list position decide which one is cited first, formatting edits little', 'Six LLMs, not named, one 2026 study'],
-            ],
-            claimIds: ['context_retrieval-43', 'context_retrieval-84', 'context_retrieval-85', 'context_retrieval-144'],
+    decide: {
+        who: 'Linus',
+        ask: 'Ten screens in our museum run the same bot. Each puts the right page on top, with four more under it. Asked the same thing, 5 of 10 screens get it wrong. What do I look at?',
+        job: {
+            title: 'Ten museum screens',
+            unit: 'got it right',
+            before: { label: 'With the right page on top', good: 5 },
+            after: { label: 'With one tested order for all', good: 9 },
         },
-    },
-    // QUIZ-775. From the reader's own case (a fix for position), to the limit of that fix in a real pipeline, to the order of the rest, to which source gets cited.
-    findings: [
-        {
-            heading: 'Inference-time fixes for positional bias',
-            text: 'Can you cut positional bias without retraining the model? Positional bias can be reduced at inference time: calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points. The 2024 studies behind this tested open models and GPT-4 and Claude 3 Opus era models. Both methods cost extra computation.',
-            claimId: 'context_retrieval-43',
-            check: { statement: 'In 2024 studies, calibrating attention or permuting documents and voting improved long-context accuracy.', verdict: 'True' },
-            badge: 'Inference-time fixes, 2024 studies',
-        },
-        {
-            heading: 'Reordering passages against random shuffling in a real pipeline',
-            text: 'So does reordering the passages for position hold up once a real retriever feeds the model? In real retrieval pipelines, reordering passages to suit the model\'s position bias did no better than random shuffling, because distracting passages also sit at the favored ranks. A 2025 study found this on three benchmarks, and a 2026 reproduction found that idealized position results do not always transfer to retriever-fed pipelines on current LLMs. The row does not name the models.',
-            claimId: 'context_retrieval-84',
-            check: { statement: 'In real retrieval pipelines, reordering passages for position bias beat random shuffling.', verdict: 'False' },
-            badge: 'Real pipelines, a 2025 study',
-            withMyth: true,
-        },
-        {
-            heading: 'The right document first, and the order of the rest',
-            text: 'What if you just put the right document in first place? With the right document fixed in first place, answers still changed substantially across orderings of the other retrieved documents. One 2026 study found this with top-5 retrieval on three QA datasets, with open models that the row does not name. So the order of the other passages still moved the answer.',
-            claimId: 'context_retrieval-85',
-            check: { statement: 'With the right document fixed first, the order of the other documents did not change the answers.', verdict: 'False' },
-            badge: 'Right document first, open models, 2026',
-        },
-        {
-            heading: 'Topical relevance and list position against formatting edits',
-            text: 'And when two retrieved sources compete, which one does the model cite? When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect. One 2026 study ran 252,000 trials over six LLMs, with the source order counterbalanced. The row does not name the six models.',
-            claimId: 'context_retrieval-144',
-            check: { statement: 'When two retrieved sources competed, formatting edits decided which one a model cited first.', verdict: 'False' },
-            badge: 'Competing sources, six LLMs, 2026',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-110',
-        heading: 'The myth of the middle as the main problem',
-        text: 'The belief goes like this: lost in the middle is the main problem to fix in a production retrieval pipeline. We searched the research for this belief and found it contradicted. A 2025 study names the effect as prominent in controlled settings and finds it marginal in real pipelines.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Two inference-time fixes for positional bias improved long-context accuracy. Up to how many points was the larger gain?',
-                min: 0, max: 50, low: 24, high: 24, unit: 'points', claimId: 'context_retrieval-43',
-                reveal: 'Up to 24 points, in 2024 studies on open models and on GPT-4 and Claude 3 Opus era models.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your pipeline retrieves the top five passages for each question, and the answers are uneven. One teammate says that nothing at inference time reduces positional bias, and another wants to reorder the passages so that the best ones sit where the model looks hardest. A third says that once the right document is first, the rest does not matter, and a fourth wants to bold the source that the model must cite. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Accept the uneven answers, because no inference-time method reduces positional bias.',
-                claimId: 'context_retrieval-43',
-                feedback: 'The finding "Inference-time fixes for positional bias" rules this out.',
+                text: 'The four pages under it. Compare their order.',
+                reply: 'Each screen had them in another order. For this question I found one that works, and 9 of 10 get it right.',
+                right: true,
             },
             {
-                text: 'Reorder the passages to suit the model\'s position bias, and call the problem solved.',
-                claimId: 'context_retrieval-84',
-                feedback: 'The finding "Reordering passages against random shuffling in a real pipeline" rules this out.',
+                text: 'The top page. It can\'t be the right one.',
+                reply: 'It is, and the answer is in its first line. 5 of 10 screens still get it wrong.',
             },
             {
-                text: 'Put the right document first, and stop testing the order of the rest.',
-                claimId: 'context_retrieval-85',
-                feedback: 'The finding "The right document first, and the order of the rest" rules this out.',
-            },
-            {
-                text: 'Bold the source that the model must cite, so that it cites that one first.',
-                claimId: 'context_retrieval-144',
-                feedback: 'The finding "Topical relevance and list position against formatting edits" rules this out.',
-            },
-            {
-                text: 'Measure the answers across several orderings of your own retrieved passages, and find the passages that distract the model before you tune positions.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'The question. Ask it in clearer words.',
+                reply: 'A child could understand it now. 5 of 10 screens still get it wrong.',
             },
         ],
+        walkedIn: 'The best one is on top.',
+        leaving: 'A good first page isn\'t enough. Shuffle the rest, and see if the answer holds.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover why a near-perfect needle test score can overstate long-context ability.',
-        seeLessonId: 'what-a-needle-test-misses',
+    boss: {
+        belief: 'The best one is on top.',
+        leaving: 'A good first page isn\'t enough. Shuffle the rest, and see if the answer holds.',
+        excuses: ['I got the top one right!', 'Who reads page four anyway?', 'The others are only extras.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-85'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.whatANeedleTestMisses = {
     id: 'what-a-needle-test-misses',
     area: 'context_retrieval',
-    title: 'What a needle test misses',
+    title: 'The hidden sentence',
     claimIds: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21', 'context_retrieval-50'],
-    headings: {
-        idea: 'A Sea of Green',
-        show: 'What the Needle Test Missed',
-        apply: 'Testing Long-Context Ability',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after a perfect test', belief: 'It found the hidden sentence every time. It can read long documents.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'In 2025, researchers made sure that the question and the hidden sentence shared few words. GPT-4o found it 99.3% of the time in short texts, and 69.7% of the time in a text of 32K tokens.',
+        claimId: 'context_retrieval-18',
+        note: 'The book and its pianist are made up. The study is real.',
     },
-    idea: 'Suppose that a vendor shows you a needle-in-a-haystack chart for its model: a sea of green, near perfect at every length. You plan to give that model long contracts and ask it questions about them. If the model can find one odd sentence in a huge input, surely it can read your contract? This lesson looks at what a needle score overstates, and whether reasoning or sampling more answers rescues a long input, in studies from 2024 and 2025.',
-    show: {
-        illustrative: false,
-        alt: 'A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally, in two independent 2024 and 2025 benchmarks, and GPT-4o fell from 99.3 to 69.7 percent at 32K once the lexical overlap was removed. Reasoning models and chain-of-thought prompting did not rescue long-context retrieval, and reasoning models were more easily distracted, in two 2025 benchmarks of 2024 and 2025 reasoning models. Self-consistency degraded performance on long-context tasks instead of improving it, in one 2024 study across several models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-775. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['A near-perfect needle score', 'Overstates long-context ability, because the test lets the model match the needle literally', 'Two 2024 and 2025 benchmarks, GPT-4o for the figure'],
-                ['Reasoning models and chain-of-thought', 'Do not rescue long-context retrieval, and reasoning models were more easily distracted', '2024 and 2025 reasoning models, not named, two 2025 benchmarks'],
-                ['Self-consistency on long-context tasks', 'Degrades performance instead of improving it', 'Several models, not named, one 2024 study'],
-            ],
-            claimIds: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
+    decide: {
+        who: 'Edda',
+        ask: 'I hid a line in our town\'s old letters, and the AI found it ten times out of ten. Now visitors look for their families, and 5 of 10 find nothing. What do I do?',
+        job: {
+            title: 'Ten visitors',
+            unit: 'found their letter',
+            before: { label: 'After the hidden line', good: 5 },
+            after: { label: 'Fixed after a real test', good: 9 },
         },
-    },
-    // QUIZ-775. From the reader's own case (the needle score), to the usual fix (reasoning), to the next fix (sampling more answers).
-    findings: [
-        {
-            heading: 'A near-perfect needle score against literal matching',
-            text: 'What does a near-perfect needle score tell you? A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally. Two independent benchmarks from 2024 and 2025 found this. GPT-4o fell from 99.3 to 69.7 percent at 32K once the lexical overlap was removed.',
-            claimId: 'context_retrieval-18',
-            check: { statement: 'GPT-4o kept its needle score at 32K once the lexical overlap was removed.', verdict: 'False' },
-            badge: 'Needle tests, 2024 and 2025 benchmarks',
-            withMyth: true,
-        },
-        {
-            heading: 'Reasoning models and chain-of-thought on long-context retrieval',
-            text: 'Can a model that thinks before it answers fix the problem? Reasoning models and chain-of-thought prompting do not rescue long-context retrieval, and reasoning models were more easily distracted. Two 2025 benchmarks found this, across 2024 and 2025 reasoning models. The row does not name the models.',
-            claimId: 'context_retrieval-20',
-            check: { statement: 'Chain-of-thought prompting rescued long-context retrieval.', verdict: 'False' },
-            badge: 'Reasoning models, two 2025 benchmarks',
-        },
-        {
-            heading: 'Self-consistency on long-context tasks',
-            text: 'What about sampling several answers and taking the most common one? Self-consistency, sampling several answers and taking the most common, degrades performance on long-context tasks instead of improving it. One 2024 study found this across several models, and the row does not name them. The degradation grew with context length and with smaller models, and it did not depend on prompt format.',
-            claimId: 'context_retrieval-21',
-            check: { statement: 'On long-context tasks, self-consistency degraded performance instead of improving it.', verdict: 'True' },
-            badge: 'Self-consistency, several models, 2024',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-50',
-        heading: 'The myth of the passed needle test',
-        text: 'The belief goes like this: a near-perfect needle-in-a-haystack score shows that a model handles long context. We searched the research for this belief. We found it contradicted by two benchmarks built to test exactly this.',
-    },
-    detective: {
-        heading: 'Detective case',
-        case: 'Your team picked a model for long contract review because its needle-in-a-haystack scores were near perfect. On real contracts, its answers miss facts that sit deep in the text. The team then switched on chain-of-thought, and tried sampling five answers and taking the most common one, and neither helped. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The prompt log', text: 'The team tried three prompt formats, and the answers missed the same facts in each one.' },
-            { label: 'The vendor test', text: 'In the vendor needle test, the needle uses the same words as the question.' },
-            {
-                label: 'The needle benchmarks', claimId: 'context_retrieval-18',
-                text: 'A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally, in two 2024 and 2025 benchmarks.',
-            },
-            {
-                label: 'The reasoning benchmarks', claimId: 'context_retrieval-20',
-                text: 'Reasoning models and chain-of-thought prompting do not rescue long-context retrieval, in two 2025 benchmarks of 2024 and 2025 reasoning models.',
-            },
-            {
-                label: 'The self-consistency study', claimId: 'context_retrieval-21',
-                text: 'Self-consistency degrades performance on long-context tasks instead of improving it, in one 2024 study.',
-            },
-        ],
-        suspects: ['The prompt format', 'Too few sampled answers', 'No reasoning step', 'A needle score that the model earned by literal matching'],
-        culprit: 3,
-        solution: 'A needle score that the model earned by literal matching. The prompt log rules out the prompt format. The self-consistency study rules out sampling as the fix, because self-consistency degraded long-context performance instead of improving it, and the reasoning benchmarks rule out a missing reasoning step. The vendor needle repeats the words of the question, and the needle benchmarks show that such a test overstates long-context ability.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'You choose a model for questions about long contracts, and the vendor shows a near-perfect needle-in-a-haystack score. One teammate says that if retrieval from the long input is weak, a reasoning model with chain-of-thought will fix it. Another wants to sample several answers and keep the most common one. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Choose the model on its needle score, because a near-perfect score shows real long-context ability.',
-                claimId: 'context_retrieval-18',
-                feedback: 'The finding "A near-perfect needle score against literal matching" rules this out.',
+                text: 'Nothing. It passed, so the letters aren\'t there.',
+                reply: 'I looked, and they are there. 5 of 10 visitors still find nothing.',
             },
             {
-                text: 'Move to a reasoning model with chain-of-thought, so that it rescues retrieval from the long contracts.',
-                claimId: 'context_retrieval-20',
-                feedback: 'The finding "Reasoning models and chain-of-thought on long-context retrieval" rules this out.',
+                text: 'Hide the line deeper, and test it again.',
+                reply: 'It found the line there, too. 5 of 10 visitors still find nothing.',
             },
             {
-                text: 'Sample several answers and keep the most common one, so that the long-context answers improve.',
-                claimId: 'context_retrieval-21',
-                feedback: 'The finding "Self-consistency on long-context tasks" rules this out.',
-            },
-            {
-                text: 'Test the model on your own long contracts, with questions whose words do not repeat the text of the answer.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Test it with what the visitors really ask.',
+                reply: 'It missed letters that used other words. I added a line to each about who\'s in it, and 9 of 10 find theirs.',
+                right: true,
             },
         ],
+        walkedIn: 'It found it every time.',
+        leaving: 'A hidden sentence can be too easy to find. Test with questions like the real ones.',
     },
-    // QUIZ-775. The plan Overlap link to sampling-many-chains wins over the chain to long-context-or-retrieval.
-    bossFight: {
-        notCovered: 'This lesson does not cover self-consistency on reasoning tasks.',
-        seeLessonId: 'sampling-many-chains',
+    boss: {
+        belief: 'It found it every time.',
+        leaving: 'A hidden sentence can be too easy to find. Test with questions like the real ones.',
+        excuses: ['Ten out of ten!', 'I never missed one.', 'Go on, hide another one.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz775Lessons = [exports.theAdvertisedWindowAndTheRealOne, exports.placementInARealPipeline, exports.whatANeedleTestMisses];
 // ---- QUIZ-776: lessons 31 and 32, Long Context & Placement, and lesson 33, Code & Repository Context. ----
 exports.longContextOrRetrieval = {
     id: 'long-context-or-retrieval',
     area: 'context_retrieval',
-    title: 'Long context or retrieval',
+    title: 'Room for 2,000 pages',
     claimIds: ['context_retrieval-23', 'context_retrieval-24', 'context_retrieval-25', 'context_retrieval-118', 'context_retrieval-47'],
-    headings: {
-        idea: 'A Window Big Enough for Everything',
-        show: 'Which Side Came Out Ahead',
-        apply: 'Choosing Long Context or Retrieval',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said when a new model comes out', belief: 'The window is huge now. We don\'t need search anymore.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2025, researchers compared two ways with 11 models: paste in the long text, or search it and paste in the best pieces. Neither way was the best one everywhere.',
+        claimId: 'context_retrieval-24',
+        note: 'The booklets and the counts are made up. The study is real.',
     },
-    idea: 'Suppose that your new model takes a context window of 128K tokens, and a teammate asks why you still run a search step at all. Just paste everything in, the argument goes, and let the model sort it out. It sounds like the end of retrieval, the way every new phone sounds like the end of the camera. This lesson looks at long context against retrieval, at different window sizes, and on a task where all the extra context is relevant, in studies from 2023 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Sort four comparisons by which side did better. With enough resources, a long-context model beat retrieval on average for question answering, while retrieval cost far less, in 2024 comparisons on Gemini-1.5 and GPT-4. Neither long context nor retrieval won in general across 2023 to 2025 models: the choice depended on model size, long-context ability, context length, task type and the retrieved chunks. Retrieval improved the results at each window size tested, for Llama2-70B at 4K and 32K in 2023 and Llama3-70B-based models at 32K and 128K in 2024. For text-to-SQL, extra schema, examples and hints raised the accuracy of Gemini 1.5 Pro, with a latency cost, in one 2025 study.',
-        // QUIZ-776. The lineup is the recap: one card for each finding, in the finding order.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Which side did better in its studies?',
-            bins: ['The first one did better', 'The second one did better', 'Neither won in general'],
-            cards: [
-                { label: 'Retrieval, against long context with enough resources, on average for question answering, Gemini-1.5 and GPT-4, 2024', bin: 1, result: 'Long context did better on average, and retrieval cost far less.' },
-                { label: 'Long context, against retrieval, across 2023 to 2025 models', bin: 2, result: 'Neither won in general: the choice depended on model size, long-context ability, context length, task type and the retrieved chunks.' },
-                { label: 'Retrieval, against no retrieval, at 4K, 32K and 128K windows, Llama2-70B and Llama3-70B-based models', bin: 0, result: 'Retrieval improved the results at each window size tested, in 2023 and 2024.' },
-                { label: 'Extra schema, examples and hints, against the prompt without them, for text-to-SQL on Gemini 1.5 Pro, 2025', bin: 0, result: 'The added context raised accuracy, with a latency cost, in one 2025 study.' },
-            ],
+    decide: {
+        who: 'Mateo',
+        ask: 'Our new AI has room for our clinic\'s whole 800-page handbook. So I switched off the search and paste it all in. Now 6 of 10 answers are wrong. What do I do?',
+        job: {
+            title: 'Ten questions from nurses',
+            unit: 'got a right answer',
+            before: { label: 'With the whole handbook', good: 4 },
+            after: { label: 'With the way that tested best', good: 9 },
         },
-    },
-    // QUIZ-776. From the reader's own case (long context or retrieval), to the general answer, to the window size, to a task where all the extra context is relevant.
-    findings: [
-        {
-            heading: 'Long context against retrieval, on average, with enough resources',
-            text: 'Which one answers better when the budget is no object? Given enough resources, a long-context model outperforms retrieval augmentation on average for question answering, while retrieval costs far less. Comparisons in 2024 on Gemini-1.5 and GPT-4 found this. The advantage was largest on Wikipedia-based questions, and retrieval did better on dialogue queries.',
-            claimId: 'context_retrieval-23',
-            check: { statement: 'With enough resources, a long-context model beat retrieval on average for question answering, in 2024 comparisons on Gemini-1.5 and GPT-4.', verdict: 'True' },
-            badge: 'On average, Gemini-1.5 and GPT-4, 2024',
-        },
-        {
-            heading: 'Long context against retrieval across models and tasks',
-            text: 'So does long context win in general? Neither long context nor retrieval wins in general: the better choice depends on model size, long-context ability, context length, task type and the retrieved chunks. In 2023, a 4K model with retrieval matched a 16K model. In 2024, retrieval with many chunks beat direct long context on the same 70B models at 32K and 128K, and in 2025, 11 LLMs showed no single winner. The row does not name the models.',
-            claimId: 'context_retrieval-24',
-            check: { statement: 'Across 2023 to 2025 models, one of long context and retrieval won in general.', verdict: 'False' },
-            badge: 'No general winner, 2023 to 2025 models',
-            withMyth: true,
-        },
-        {
-            heading: 'Retrieval against no retrieval at each window size',
-            text: 'Does a bigger window make retrieval pointless? Retrieval improves a model\'s results regardless of its context window size. This held for Llama2-70B at 4K and 32K in 2023, and for Llama3-70B-based models at 32K and 128K in 2024. The windows tested were 4K, 32K and 128K tokens, on these 70B models.',
-            claimId: 'context_retrieval-25',
-            check: { statement: 'In 2024, at a 128K window, retrieval added nothing for the Llama3-70B-based models.', verdict: 'False' },
-            badge: 'Window size, Llama2-70B and Llama3-70B-based, 2023-24',
-        },
-        {
-            heading: 'Extra relevant context against less, for text-to-SQL',
-            text: 'And what if all the extra context is relevant? For text-to-SQL, a long-context model did not get lost in extra schema, examples and hints, and the added context raised accuracy. One 2025 study found this on Gemini 1.5 Pro across several benchmarks, with a latency cost. It is a task where the extra context is all relevant, so read it as a result for that kind of task.',
-            claimId: 'context_retrieval-118',
-            check: { statement: 'In one 2025 study on text-to-SQL, Gemini 1.5 Pro got lost in the extra schema, examples and hints.', verdict: 'False' },
-            badge: 'Text-to-SQL, Gemini 1.5 Pro, 2025',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-47',
-        heading: 'The myth of the window that replaces search',
-        text: 'The belief goes like this: long-context models make retrieval augmentation unnecessary. We searched the research for this belief and found it contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team moved its documentation assistant to a model with a 128K window, and the same model also writes SQL from questions. One teammate wants to drop retrieval and paste the whole documentation into every call. Another wants to cut the schema, examples and hints from the SQL prompt, though all of them are relevant to the queries. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Rule out long context, because it never beats retrieval on question answering, whatever the resources.',
-                claimId: 'context_retrieval-23',
-                feedback: 'The finding "Long context against retrieval, on average, with enough resources" rules this out.',
+                text: 'Keep it. Everything is in there now.',
+                reply: 'It is all in there. 6 of 10 answers are still wrong.',
             },
             {
-                text: 'Paste the whole documentation into every call, because long context wins over retrieval in general.',
-                claimId: 'context_retrieval-24',
-                feedback: 'The finding "Long context against retrieval across models and tasks" rules this out.',
+                text: 'Test it with and without the search.',
+                reply: 'The search won, with 9 of 10 right. For our two-page menu, pasting it in did just as well.',
+                right: true,
             },
             {
-                text: 'Drop retrieval, because it stops improving the results once the window is large.',
-                claimId: 'context_retrieval-25',
-                feedback: 'The finding "Retrieval against no retrieval at each window size" rules this out.',
-            },
-            {
-                text: 'Cut the schema, examples and hints, because the model gets lost in extra context even when all of it is relevant.',
-                claimId: 'context_retrieval-118',
-                feedback: 'The finding "Extra relevant context against less, for text-to-SQL" rules this out.',
-            },
-            {
-                text: 'Compare retrieval and long context on your own questions and model, with their cost, and keep the relevant schema, examples and hints in the SQL prompt.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Wait for a model with even more room.',
+                reply: 'Now there\'s room for three handbooks. 6 of 10 answers are still wrong.',
             },
         ],
+        walkedIn: 'The window is huge now.',
+        leaving: 'A big window doesn\'t settle it. Try your own questions with and without search.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover what a long context costs on each call.',
-        seeLessonId: 'what-long-context-costs',
+    boss: {
+        belief: 'The window is huge now.',
+        leaving: 'A big window doesn\'t settle it. Try your own questions with and without search.',
+        excuses: ['Look how much fits in here!', 'Search is so last year.', 'Just wait for the next model.'],
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-24', 'context_retrieval-25'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.whatLongContextCosts = {
     id: 'what-long-context-costs',
     area: 'context_retrieval',
-    title: 'What long context costs',
+    title: 'With the cache on',
     claimIds: ['context_retrieval-115', 'context_retrieval-114', 'context_retrieval-117'],
-    headings: {
-        idea: 'A Bill That Grows With the Context',
-        show: 'What the Context Cost',
-        apply: 'Paying for Context',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about a long chat', belief: 'It\'s cached, so pasting it all in every time is free.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'In 2026, researchers worked out the costs for GPT-5-mini, with the cache on. With 100K tokens of text in each message, looking things up in a store got cheaper after about ten messages.',
+        claimId: 'context_retrieval-115',
+        note: 'The manuals and the prices are made up. The study is real.',
     },
-    idea: 'Suppose that your assistant now sends the whole history with every call, because the window is large enough to hold it. The first bill looks fine. Then the conversations get longer, and the bill climbs like a taxi meter in traffic. This lesson looks at what a long context costs on each call, how routing cuts that cost, and what extra compute for retrieval buys, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Long-context inference cost more on every call as the context grew, even with prompt caching, while a retrieval store\'s read cost stayed roughly fixed, in a 2026 cost model with GPT-5-mini and a 2026 testbed. Routing each query to retrieval or to the full long context kept long-context quality at a much lower cost, in a 2024 study on Gemini-1.5 and GPT-4 and a 2026 cost model. More inference compute for retrieval, through more retrieved documents and more generation steps, gave near-linear gains when the budget was allocated well, in one 2024 study on long-context models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-776. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['The full long context on every call', 'Costs more on every call as the context grows, even with prompt caching', 'A cost model with GPT-5-mini and a testbed, 2026'],
-                ['Routing each query to retrieval or the full context', 'Keeps long-context quality at a much lower cost', 'Gemini-1.5 and GPT-4, 2024, and a 2026 cost model'],
-                ['More inference compute for retrieval', 'Near-linear gains when the budget is allocated well', 'Long-context models, one 2024 study'],
-            ],
-            claimIds: ['context_retrieval-115', 'context_retrieval-114', 'context_retrieval-117'],
+    decide: {
+        who: 'Oona',
+        ask: 'Our travel bot gets a 400-page guide with every message. It\'s cached, and chats run to 30 messages. We still go over budget on 6 of 10 days. What do I change?',
+        job: {
+            title: 'Ten days',
+            unit: 'stayed within budget',
+            before: { label: 'With the whole guide, cached', good: 4 },
+            after: { label: 'With only the pages it needs', good: 9 },
         },
-    },
-    // QUIZ-776. From the reader's own case (the full context on each call), to a cheaper route, to where extra compute pays.
-    findings: [
-        {
-            heading: 'A long context on each call against a retrieval store',
-            text: 'Does prompt caching keep a long context cheap? Long-context inference costs more on every call as the context grows, even with prompt caching, while a retrieval store\'s read cost stays roughly fixed. A 2026 cost model with GPT-5-mini found that retrieval-based memory became cheaper after about ten turns at 100K tokens. In a 2026 testbed, a retrieval baseline matched the top accuracy cluster at 8.4 times lower total cost, and the row does not name the models of the testbed.',
-            claimId: 'context_retrieval-115',
-            check: { statement: 'In two 2026 studies, with prompt caching, the cost of each long-context call stopped growing with the context.', verdict: 'False' },
-            badge: 'Cost per call, two 2026 studies',
-        },
-        {
-            heading: 'Routing each query against the full context every time',
-            text: 'Do you have to pick one side for every query? Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost. In a 2024 study on Gemini-1.5 and GPT-4, the model\'s own judgment did the routing. A 2026 cost model on HotpotQA found distinct regimes and about 25 percent fewer tokens at comparable quality, and the row does not name its model.',
-            claimId: 'context_retrieval-114',
-            check: { statement: 'In 2024 and 2026 studies, routing queries to retrieval or the full context kept long-context quality at much lower cost.', verdict: 'True' },
-            badge: 'Routing queries, 2024 and 2026 studies',
-        },
-        {
-            heading: 'More compute for retrieval against standard retrieval',
-            text: 'And what if you spend more compute on retrieval instead? Scaling inference compute for retrieval, through more retrieved documents and more generation steps, gives near-linear gains when the budget is allocated well. One 2024 study on long-context models found gains of up to 58.9 percent over standard retrieval at the optimal allocation, and the row does not name the models. The row states the gain for a budget that is allocated well, not for any extra compute.',
-            claimId: 'context_retrieval-117',
-            check: { statement: 'In one 2024 study, more retrieved documents and generation steps gave no gain, however the budget was allocated.', verdict: 'False' },
-            badge: 'Retrieval compute, long-context models, 2024',
-        },
-    ],
-    detective: {
-        heading: 'Detective case',
-        case: 'Your assistant answers questions over a long product history. Last quarter the team dropped retrieval, and now it sends the full history on every call, with prompt caching on. The bill has gone up every month since. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The price sheet', text: 'The price per token has not changed since last quarter.' },
-            { label: 'The cache report', text: 'Prompt caching is on, and most calls hit the cache.' },
-            { label: 'The question log', text: 'The number of questions each month stayed flat.' },
-            { label: 'The context log', text: 'The history sent on each call grew every month.' },
-            {
-                label: 'The cost studies', claimId: 'context_retrieval-115',
-                text: 'Long-context inference costs more on every call as the context grows, even with prompt caching, while a retrieval store\'s read cost stays roughly fixed.',
-            },
-            {
-                label: 'The routing studies', claimId: 'context_retrieval-114',
-                text: 'Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost.',
-            },
-        ],
-        suspects: ['A rise in the price per token', 'Prompt caching that is switched off', 'More questions each month', 'The full context that grows on every call'],
-        culprit: 3,
-        solution: 'The full context that grows on every call. The price sheet rules out a price rise, the cache report rules out caching that is off, and the question log rules out more traffic. The context log and the cost studies show that each call costs more as the context grows, even with prompt caching, and the routing studies show that routing keeps long-context quality at a much lower cost.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant sends the full history on every call, and the bill grows each month as the history grows. One teammate wants to keep it that way and turn on prompt caching. Another says that any extra compute spent on retrieval is wasted. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep the full context and turn on prompt caching, so that the cost of each call stops growing.',
-                claimId: 'context_retrieval-115',
-                feedback: 'The finding "A long context on each call against a retrieval store" rules this out.',
+                text: 'Not the guide. It\'s cached, so look elsewhere.',
+                reply: 'I looked everywhere else. 6 of 10 days are still over budget.',
             },
             {
-                text: 'Send the full context with every query, because routing some queries to retrieval loses long-context quality.',
-                claimId: 'context_retrieval-114',
-                feedback: 'The finding "Routing each query against the full context every time" rules this out.',
+                text: 'Look up the pages that each message needs.',
+                reply: 'It sends about three pages now, and not 400. 9 of 10 days stay within budget.',
+                right: true,
             },
             {
-                text: 'Spend no more compute on retrieval, because more retrieved documents and generation steps give no gain, however the budget is split.',
-                claimId: 'context_retrieval-117',
-                feedback: 'The finding "More compute for retrieval against standard retrieval" rules this out.',
-            },
-            {
-                text: 'Route each query to retrieval or the full context, track the cost per call as the history grows, and test how to split any extra retrieval compute.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Ask the bot to give shorter answers.',
+                reply: 'They\'re nice and short, and the guide still goes along. 6 of 10 days are over budget.',
             },
         ],
+        walkedIn: 'It\'s cached.',
+        leaving: 'Cached text is cheaper, and not free. For a long chat, compare a search on cost and on answers.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover what an agent keeps in its memory.',
-        seeLessonId: 'what-agent-memory-keeps',
+    boss: {
+        belief: 'It\'s cached.',
+        leaving: 'Cached text is cheaper, and not free. For a long chat, compare a search on cost and on answers.',
+        excuses: ['But I got a discount!', 'It\'s only a few cents.', 'You won\'t even notice.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-115'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.contextFromTheRestOfTheRepository = {
     id: 'context-from-the-rest-of-the-repository',
     area: 'context_retrieval',
-    title: 'Context from the rest of the repository',
+    title: 'Just the open file',
     claimIds: ['context_retrieval-38', 'context_retrieval-103', 'context_retrieval-104', 'context_retrieval-90'],
-    headings: {
-        idea: 'One Open File',
-        show: 'What Repository Context Added',
-        apply: 'Giving a Code Model Its Context',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about a code assistant', belief: 'It\'s a big model. It\'ll work out the rest from this file.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2023, a small model that had been trained to use the rest of a project beat one 73 times larger that didn\'t have it. Both had to finish single lines of code.',
+        claimId: 'context_retrieval-103',
+        note: 'The project and the counts are made up. The study is real.',
     },
-    idea: 'Suppose that your code assistant sees only the file that you have open. It writes a call to a helper with the wrong name, because the real helper lives two folders away, like a new hire who has read one page of the wiki. How much does context from the rest of the repository help, and what checks catch the rest? This lesson looks at cross-file context for completion and bug repair, and at checks against the repository, in studies from 2022 to 2024.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieved cross-file context from the repository substantially improved code completion over the current file alone, for 2022 and 2023 code models including CodeGen and StarCoder. A small code model trained to use repository context can outperform a far larger model that lacks it, in two 2023 studies, against CodeGen-16B and text-davinci-003. Repository-level bugs were much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent, in one 2024 study on 124 bugs. Checking generated code against the repository with static analysis or compiler feedback fixed many project-context errors, in a 2023 study with a 1.1B model and a 2024 study with GPT-3.5-Turbo and Code Llama.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-776. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Cross-file context against the current file alone', 'Substantially better code completion', '2022 and 2023 code models, including CodeGen and StarCoder'],
-                ['A small model trained with repository context', 'Can outperform a far larger model that lacks it', 'Two 2023 studies, against CodeGen-16B and text-davinci-003'],
-                ['Precise repository context for repository-level bugs', 'Raised repair by up to 160 percent', 'One 2024 study, 124 bugs'],
-                ['Static analysis or compiler feedback against the repository', 'Fixes many project-context errors', 'A 1.1B model, 2023, and GPT-3.5-Turbo and Code Llama, 2024'],
-            ],
-            claimIds: ['context_retrieval-38', 'context_retrieval-103', 'context_retrieval-104', 'context_retrieval-90'],
+    decide: {
+        who: 'Pavel',
+        ask: 'An AI writes little scripts for our ferry timetable. It sees only the script, and 6 of 10 crash because they call our own functions wrongly. Do we need a bigger model?',
+        job: {
+            title: 'Ten ferry scripts',
+            unit: 'ran',
+            before: { label: 'With only the script', good: 4 },
+            after: { label: 'With our functions, too', good: 9 },
         },
-    },
-    // QUIZ-776. From the reader's own case (one open file), to model size, to bug repair, to a check after the code is written.
-    findings: [
-        {
-            heading: 'Cross-file context against the current file alone',
-            text: 'Does a model need more than the file that you are editing? Adding retrieved cross-file context from the repository substantially improves code completion over the current file alone. This held for 2022 and 2023 code models, including CodeGen and StarCoder. The gains were over 10 percent on one benchmark and 33.94 percent relative exact match on another.',
-            claimId: 'context_retrieval-38',
-            check: { statement: 'For 2022 and 2023 code models, retrieved cross-file context substantially improved code completion over the current file alone.', verdict: 'True' },
-            badge: 'Cross-file context, 2022 and 2023 code models',
-        },
-        {
-            heading: 'A small model with repository context against a far larger one',
-            text: 'Can a small model with repository context beat a large one without it? A small code model trained to use repository context can outperform a far larger model that lacks it. In a 2023 study, a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion, and the row does not name the smaller model. In another 2023 study, a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation.',
-            claimId: 'context_retrieval-103',
-            check: { statement: 'In a 2023 study, a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion.', verdict: 'True' },
-            badge: 'Small model with repository context, 2023',
-        },
-        {
-            heading: 'Repository-level bugs from the function alone against precise context',
-            text: 'What about a bug whose cause sits elsewhere in the repository? Repository-level bugs are much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent. One 2024 study found this on 124 repository-level bugs. GPT-3.5 repaired 22.58 percent from function context, and three mainstream LLMs, which the row does not name, gained with precise context extraction.',
-            claimId: 'context_retrieval-104',
-            check: { statement: 'In one 2024 study, repository-level bugs were as easy to fix from the function alone as with precise context.', verdict: 'False' },
-            badge: 'Repository-level bugs, one 2024 study',
-        },
-        {
-            heading: 'Generated code checked against the repository',
-            text: 'And what can you do after the model writes the code? Checking generated code against the repository with static analysis or compiler feedback fixes many project-context errors. In a 2023 study, a 1.1B model guided this way beat text-davinci-003 on compilation in Java. In a 2024 study, compiler feedback improved GPT-3.5-Turbo and Code Llama by over 80 percent on context-dependent Python.',
-            claimId: 'context_retrieval-90',
-            check: { statement: 'In a 2024 study, compiler feedback improved GPT-3.5-Turbo and Code Llama on context-dependent Python.', verdict: 'True' },
-            badge: 'Static analysis and compiler feedback, 2023 and 2024',
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'For repository-level bugs, precise repository context raised repair by up to how many percent?',
-                min: 0, max: 300, low: 160, high: 160, unit: '%', claimId: 'context_retrieval-104',
-                reveal: 'Up to 160 percent, in one 2024 study on 124 repository-level bugs.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your code assistant sends only the open file to the model, and it keeps calling project helpers by the wrong names. One teammate wants to pay for a far larger model. Another says that a bug can be fixed from its function alone, and a third wants to ship the generated code with no compile check. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep sending only the open file, because context from other files does not change completion.',
-                claimId: 'context_retrieval-38',
-                feedback: 'The finding "Cross-file context against the current file alone" rules this out.',
+                text: 'No. Show it the files with those functions.',
+                reply: 'It can see what they need now. 9 of 10 scripts run.',
+                right: true,
             },
             {
-                text: 'Pay for the far larger model, because a small model with repository context cannot beat it.',
-                claimId: 'context_retrieval-103',
-                feedback: 'The finding "A small model with repository context against a far larger one" rules this out.',
+                text: 'Yes. A bigger one will work them out.',
+                reply: 'It\'s much bigger, and it still has to guess. 6 of 10 scripts crash.',
             },
             {
-                text: 'Fix repository-level bugs from the buggy function alone, because more context adds little to repair.',
-                claimId: 'context_retrieval-104',
-                feedback: 'The finding "Repository-level bugs from the function alone against precise context" rules this out.',
-            },
-            {
-                text: 'Ship the generated code with no compiler or static-analysis check, because such checks fix few project-context errors.',
-                claimId: 'context_retrieval-90',
-                feedback: 'The finding "Generated code checked against the repository" rules this out.',
-            },
-            {
-                text: 'Retrieve context from the rest of the repository for completion and repair, and check the generated code with the compiler or static analysis.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'No. Tell it to be careful with our functions.',
+                reply: 'Now it guesses carefully. 6 of 10 scripts still crash.',
             },
         ],
+        walkedIn: 'It\'s a big model.',
+        leaving: 'Even a big model has to guess at files it didn\'t get. Show it the ones that this code needs.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover what happens when the whole repository goes into the context.',
-        seeLessonId: 'the-whole-repository-is-too-much',
+    boss: {
+        belief: 'It\'s a big model.',
+        leaving: 'Even a big model has to guess at files it didn\'t get. Show it the ones that this code needs.',
+        excuses: ['I\'m 73 times larger!', 'I can guess the rest.', 'I\'ve seen a million files like it.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-38', 'context_retrieval-103'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz776Lessons = [exports.longContextOrRetrieval, exports.whatLongContextCosts, exports.contextFromTheRestOfTheRepository];
 // ---- QUIZ-777: lessons 34 and 35, Code & Repository Context. ----
 exports.theWholeRepositoryIsTooMuch = {
     id: 'the-whole-repository-is-too-much',
     area: 'context_retrieval',
-    title: 'The whole repository is too much',
+    title: 'All 300 files',
     claimIds: ['context_retrieval-101', 'context_retrieval-102', 'context_retrieval-39', 'context_retrieval-100'],
-    headings: {
-        idea: 'Pour In the Whole Repository',
-        show: 'What More Code Context Did',
-        apply: 'Choosing Code Context',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before a big change', belief: 'Give it the whole repo. Then it has all it needs.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'In one recent test, a file was hidden and GPT-5 got the whole rest of the project. It wrote a version that passed about 38% of the time. Two other tests saw strong models struggle, too.',
+        claimId: 'context_retrieval-101',
+        note: 'Nothing here is made up. The number is for one model in one test.',
     },
-    idea: 'Suppose that your code assistant gets things wrong because it cannot see the rest of the project. The obvious fix is to give it everything: the window is huge, so pour the whole repository in, like packing the entire house for a weekend trip. Does more repository context make a code model better, and how much of what it retrieves does it actually use? This lesson looks at whole-repository context, what coding agents retrieve, and selective retrieval for code completion, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Even with the whole repository in context, frontier models struggled on repository-level tasks, and longer contexts did not consistently help, in three 2025 and 2026 benchmarks. Coding agents retrieved context favoring recall over precision and used much less of what they explored, in one 2026 benchmark with four frontier LLMs and five coding agents, which the row does not name. Much of the cross-file context retrieved for code completion was unhelpful or harmful, and retrieving only when needed kept quality while cutting inference time by up to 70 percent, in two studies on 2024 and 2025 code models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-777. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['The whole repository in context', 'Frontier models struggled on repository-level tasks, and longer contexts did not consistently help', 'Frontier models, three 2025 and 2026 benchmarks'],
-                ['The context that coding agents retrieve', 'Recall over precision, much less of it used, and only marginal retrieval gains from elaborate scaffolding', 'Four frontier LLMs and five coding agents, 2026'],
-                ['Cross-file context for code completion', 'Much of it unhelpful or harmful, and retrieving only when needed kept quality while cutting inference time by up to 70 percent', '2024 and 2025 code models, two studies'],
-            ],
-            claimIds: ['context_retrieval-101', 'context_retrieval-102', 'context_retrieval-39'],
+    decide: {
+        who: 'Ximena',
+        ask: 'I gave the AI all 300 files of our bakery\'s order app and asked for gift cards. It all fits, and 5 of 10 tries break something. What do I do?',
+        job: {
+            title: 'Ten tries at gift cards',
+            unit: 'broke nothing',
+            before: { label: 'With all 300 files', good: 5 },
+            after: { label: 'With the files it needs', good: 7 },
         },
-    },
-    // QUIZ-777. From the reader's own case (everything in context), to what an agent retrieves, to retrieving only when needed.
-    findings: [
-        {
-            heading: 'The whole repository in front of a frontier model',
-            text: 'Does a frontier model do well once it can see the whole repository? Even with the whole repository in context, frontier models struggle on repository-level tasks, and longer contexts did not consistently help. Three independent 2025 and 2026 benchmarks found this. GPT-5 passed 37.57 percent of masked-file reconstructions in the full-context setting, and the best of seven models reached 69.1 percent even with oracle context. The row names GPT-5 for its figure, and it does not name the seven models.',
-            claimId: 'context_retrieval-101',
-            check: { statement: 'With the whole repository in context, frontier models did well on repository-level tasks.', verdict: 'False' },
-            badge: 'Whole repository, three 2025 and 2026 benchmarks',
-            withMyth: true,
-        },
-        {
-            heading: 'What coding agents retrieve against what they use',
-            text: 'And if an agent goes out and finds the context for itself? Coding agents retrieve context favoring recall over precision, and they use much less of what they explore. Elaborate scaffolding gives only marginal retrieval gains. One 2026 benchmark found this on 1,136 issue tasks in eight languages, with human-annotated gold context, four frontier LLMs and five coding agents, and the row does not name them.',
-            claimId: 'context_retrieval-102',
-            check: { statement: 'Coding agents used nearly all of the context that they explored.', verdict: 'False' },
-            badge: 'Coding agents, one 2026 benchmark',
-        },
-        {
-            heading: 'Retrieving every time against retrieving when needed',
-            text: 'So should a completion tool fetch cross-file context on every request? Much of the cross-file context retrieved for code completion is unhelpful or harmful. Retrieving only when needed keeps quality while cutting inference time by up to 70 percent. Two studies found this on 2024 and 2025 code models over RepoEval and CrossCodeEval, and the row does not name the models.',
-            claimId: 'context_retrieval-39',
-            check: { statement: 'For code completion, retrieving only when needed kept quality and cut inference time.', verdict: 'True' },
-            badge: 'Code completion, 2024 and 2025 code models',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-100',
-        heading: 'The myth of the bigger context',
-        text: 'The belief goes like this: more repository context, up to the whole repository, makes a code model better at repository tasks. Give it the whole repository. We searched the research for this belief and found it contradicted. Longer contexts did not consistently help, and long-context models given the entire repository struggled.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Retrieving cross-file context only when needed kept the quality of code completion. Up to how much did it cut inference time?',
-                min: 0, max: 100, low: 70, high: 70, unit: '%', claimId: 'context_retrieval-39',
-                reveal: 'Up to 70 percent, in two studies on 2024 and 2025 code models.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team builds a code completion tool for a large repository, on a frontier model with a long window. One teammate wants to put the whole repository in every prompt. Another wants a coding agent with elaborate scaffolding to explore the repository, and to trust that it uses what it finds. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Put the whole repository in every prompt, because a frontier model does well when it sees every file.',
-                claimId: 'context_retrieval-101',
-                feedback: 'The finding "The whole repository in front of a frontier model" rules this out.',
+                text: 'Nothing. It has every file, so try again.',
+                reply: 'I tried ten more times. 5 of 10 tries still break something.',
             },
             {
-                text: 'Let the agent explore, because it uses what it retrieves, and more scaffolding gives much better retrieval.',
-                claimId: 'context_retrieval-102',
-                feedback: 'The finding "What coding agents retrieve against what they use" rules this out.',
+                text: 'Add the old versions of the app, too.',
+                reply: 'Now it knows our whole history. 5 of 10 tries still break something.',
             },
             {
-                text: 'Retrieve cross-file context for every completion, because all retrieved context helps.',
-                claimId: 'context_retrieval-39',
-                feedback: 'The finding "Retrieving every time against retrieving when needed" rules this out.',
-            },
-            {
-                text: 'Retrieve cross-file context only when a completion needs it, and measure quality and inference time on your own repository.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Pick the files that gift cards touch.',
+                reply: 'It got eight files, and 7 of 10 tries break nothing. I still check each one.',
+                right: true,
             },
         ],
+        walkedIn: 'It has all it needs.',
+        leaving: 'Having every file isn\'t enough. Try just the ones that matter, and check what it writes.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover which kinds of code context help a model most.',
-        seeLessonId: 'structure-over-similar-code',
+    boss: {
+        belief: 'It has all it needs.',
+        leaving: 'Having every file isn\'t enough. Try just the ones that matter, and check what it writes.',
+        excuses: ['I have every single file!', 'More is more.', 'Maybe one more folder?'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-101'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.structureOverSimilarCode = {
     id: 'structure-over-similar-code',
     area: 'context_retrieval',
-    title: 'Structure over similar code',
+    title: 'What do you show it?',
     claimIds: ['context_retrieval-88', 'context_retrieval-124', 'context_retrieval-89', 'context_retrieval-40', 'context_retrieval-112'],
-    headings: {
-        idea: 'The Code That Looks Most Like the Task',
-        show: 'Which Code Context Did Better',
-        apply: 'Choosing Code Context',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before asking for a function', belief: 'Show it the code that looks most like it.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'In a 2025 study, models wrote code for real projects. Code that looked similar often got in the way, and cut results by up to 15%. The open file helped, and so did facts about the functions to call.',
+        claimId: 'context_retrieval-88',
+        note: 'The ticket shop is made up. The study is real.',
     },
-    idea: 'Suppose that your tool generates code inside a large repository, and you have to choose what goes into the prompt. The easy answer is a similarity search: find the code that looks most like the task and paste it in, the way you copy the nearest function and rename a few things. But is the most similar code the best context, or does the model need something else? This lesson looks at similar code against in-file context, API information, code structure and static analysis, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Sort four pairs of code context by which side did better. For repository-level code generation, in-file context and API information helped, while retrieved similar code often added noise and cut results by up to 15 percent, in one 2025 study on 2024 code LLMs. For project-specific completion, the project\'s internal API information beat similar code in one 2025 study, and a second 2025 study found that similar code added noise. Context that follows code structure beat similarity-only retrieval for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3. File-level dependencies from static analysis were more cost-effective than retrieval augmentation for repository-level completion, in one 2024 study, and the two methods were complementary.',
-        // QUIZ-777. The lineup is the recap: one card for each finding, in the finding order.
-        graphic: {
-            kind: 'lineup',
-            prompt: 'Each card names two kinds of code context. Which side did better, in its study?',
-            bins: ['The first one did better', 'The second one did better'],
-            cards: [
-                { label: 'Retrieved similar code, against in-file context and API information', bin: 1, result: 'In-file context and API information helped, and similar code often added noise, in one 2025 study on 2024 code LLMs.' },
-                { label: 'Internal API information, against similar code', bin: 0, result: 'The API information won for project-specific completion in one 2025 study, and a second found that similar code added noise.' },
-                { label: 'Context that follows code structure, against similarity-only retrieval', bin: 0, result: 'Structure won for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3.' },
-                { label: 'Cost-effectiveness: file-level dependencies, against retrieval augmentation', bin: 0, result: 'The dependencies were more cost-effective in one 2024 study, and the two methods were complementary.' },
-            ],
+    decide: {
+        who: 'Karim',
+        ask: 'The AI writes small scripts for our bakery. I always show it our most similar script, and 5 of 10 new ones read the wrong price list. What do I show it?',
+        job: {
+            title: 'Ten bakery scripts',
+            unit: 'read the right prices',
+            before: { label: 'With the most similar script', good: 5 },
+            after: { label: 'With the functions it calls', good: 9 },
         },
-    },
-    // QUIZ-777. From the reader's own case (similar code), to API information, to code structure, to static analysis beside retrieval.
-    findings: [
-        {
-            heading: 'Retrieved similar code against in-file context and API information',
-            text: 'Does the most similar code make a good prompt? For repository-level code generation, in-file context and API information help. Retrieved similar code, in contrast, often adds noise and cut results by up to 15 percent. One 2025 study found this on two benchmarks with 2024 code LLMs, and the row does not name the models.',
-            claimId: 'context_retrieval-88',
-            check: { statement: 'Retrieved similar code never cut the results of repository-level code generation.', verdict: 'False' },
-            badge: 'Similar code, 2024 code LLMs, 2025',
-            withMyth: true,
-        },
-        {
-            heading: 'Internal API information against similar code',
-            text: 'So what should a project-specific completion retrieve instead? For project-specific completion, retrieving the project\'s internal API information beats retrieving similar code. A 2025 study found a 22.72 percent relative gain in exact match, on CrossCodeEval and a new benchmark free of leaked imports. A second 2025 study found that similar code added noise, and the row does not name the models of either study.',
-            claimId: 'context_retrieval-124',
-            check: { statement: 'For project-specific completion, similar code beat the project\'s internal API information.', verdict: 'False' },
-            badge: 'Project APIs, two 2025 studies',
-        },
-        {
-            heading: 'Context that follows code structure against similarity-only retrieval',
-            text: 'What about the shape of the code itself? Context that follows code structure, such as types, call chains and dependencies, beats similarity-only retrieval for repository-level code generation. Four independent 2024 to 2026 studies found this on Java, Rust and Python benchmarks, with code and general models up to DeepSeek-V3. Each study proposes its own method, so the gain varies from 14 to 60 percent relative. The row names DeepSeek-V3, and it does not name the other models.',
-            claimId: 'context_retrieval-89',
-            check: { statement: 'Similarity-only retrieval beat context that follows types, call chains and dependencies.', verdict: 'False' },
-            badge: 'Code structure, four 2024 to 2026 studies',
-        },
-        {
-            heading: 'File-level dependencies against retrieval augmentation',
-            text: 'And do you have to choose between static analysis and retrieval? Putting file-level dependencies from static analysis into the prompt improved repository-level completion and was more cost-effective than retrieval augmentation. One 2024 study found this on several code LLMs over CrossCodeEval, and the row does not name them. The two methods were complementary, not alternatives.',
-            claimId: 'context_retrieval-40',
-            check: { statement: 'File-level dependencies from static analysis and retrieval augmentation were complementary.', verdict: 'True' },
-            badge: 'Static analysis, CrossCodeEval, 2024',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-112',
-        heading: 'The myth of the nearest neighbor',
-        text: 'The belief goes like this: the most similar code in the repository is the best context for generating new code. Find the code that looks most like the task, and put it in the prompt. We searched the research for this belief and found it contradicted. Retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'For repository-level code generation, retrieved similar code often added noise. Up to how much did it cut results?',
-                min: 0, max: 100, low: 15, high: 15, unit: '%', claimId: 'context_retrieval-88',
-                reveal: 'Up to 15 percent, in one 2025 study on 2024 code LLMs.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team builds a tool that generates project-specific code inside a large repository. One teammate wants to fill the prompt with the most similar code that a similarity search finds, and nothing else. Another wants static analysis, but only as a full replacement for retrieval. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Fill the prompt with the most similar code, because retrieved similar code does not hurt the result.',
-                claimId: 'context_retrieval-88',
-                feedback: 'The finding "Retrieved similar code against in-file context and API information" rules this out.',
+                text: 'Our three most similar scripts, and not just one.',
+                reply: 'All three read last year\'s list. 5 of 10 new scripts still do, too.',
             },
             {
-                text: 'Retrieve similar code rather than the project\'s internal API information, because similar code tells the model more.',
-                claimId: 'context_retrieval-124',
-                feedback: 'The finding "Internal API information against similar code" rules this out.',
+                text: 'The same script, with a note to adapt it.',
+                reply: 'It changed the names and kept the rest. 5 of 10 still read the wrong list.',
             },
             {
-                text: 'Keep similarity-only retrieval, because types, call chains and dependencies add nothing over it.',
-                claimId: 'context_retrieval-89',
-                feedback: 'The finding "Context that follows code structure against similarity-only retrieval" rules this out.',
-            },
-            {
-                text: 'Use static analysis only in place of retrieval augmentation, because the two methods do not work together.',
-                claimId: 'context_retrieval-40',
-                feedback: 'The finding "File-level dependencies against retrieval augmentation" rules this out.',
-            },
-            {
-                text: 'Give the model in-file context, the project\'s API information and the dependencies that static analysis finds, and test similar code before you keep it.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'The functions that the new script has to call.',
+                reply: 'It sees where this year\'s prices come from. 9 of 10 read the right list.',
+                right: true,
             },
         ],
+        walkedIn: 'It looks just like it.',
+        leaving: 'Code that looks alike can lead it astray. Show it what the new code has to call.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the project APIs that a model makes up.',
-        seeLessonId: 'apis-your-project-does-not-have',
+    boss: {
+        belief: 'It looks just like it.',
+        leaving: 'Code that looks alike can lead it astray. Show it what the new code has to call.',
+        excuses: ['We could be twins!', 'Only the name is different.', 'Just copy me. It\'ll be fine.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-88', 'context_retrieval-89', 'context_retrieval-124'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz777Lessons = [exports.theWholeRepositoryIsTooMuch, exports.structureOverSimilarCode];
 // ---- QUIZ-778: lessons 36 and 37, Code & Repository Context. ----
 exports.cuttingAndOrderingCodeContext = {
     id: 'cutting-and-ordering-code-context',
     area: 'context_retrieval',
-    title: 'Cutting and ordering code context',
+    title: 'Where do you cut?',
     claimIds: ['context_retrieval-37', 'context_retrieval-92', 'context_retrieval-91', 'context_retrieval-52'],
-    headings: {
-        idea: 'How to Cut the Code You Send',
-        show: 'What the Cut, the Order and the Mix Changed',
-        apply: 'Sending Code Context',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while setting up a code search', belief: 'One function per piece. That\'s the natural cut.' },
+    play: {
+        toy: 'temperature',
+        study: 'In 2026, researchers tried 864 setups for finishing code. Cutting it by function came out 3.57 to 5.64 points behind the other ways. Going from about 2,000 to 8,000 tokens of code from other files added up to 4.2 points.',
+        claimId: 'context_retrieval-37',
+        note: 'The lines and the counts are made up, and rounded to whole lines. The study is real.',
     },
-    idea: 'Suppose that your completion tool retrieves code from the rest of the repository, and you must decide how to cut it up and what to send. Most of us would cut along functions, because a function is the unit that we think in. The order of the files feels like a detail that nobody will ever notice. This lesson looks at how the cut, the order and the mix of code context changed completion quality, in studies from 2025 and 2026.',
-    show: {
-        illustrative: false,
-        alt: 'For retrieval-augmented code completion, splitting code by function underperformed other chunking by 3.57 to 5.64 points, and the amount of cross-file context mattered more than chunk size, in one controlled 2026 study with four retrievers and five generators that the row does not name. The order of files and the granularity of what is retrieved changed completion quality, not only the amount, in one 2025 study on Python that names no model. In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens, in one 2026 industrial report at Ant Group that names no model.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-778. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Function chunks against other chunking, for code completion', 'Function chunks underperformed by 3.57 to 5.64 points, and the amount of cross-file context mattered more than chunk size', 'One 2026 study, four retrievers and five generators, not named'],
-                ['File order and granularity, for code completion', 'Changed quality, not only the amount', 'One 2025 study on Python, models not named'],
-                ['Dependency plus similar-code context, in production', 'Completion acceptance up 18 percent, within a 200 ms budget and with a quarter of the baseline tokens', 'One 2026 report at Ant Group, model not named'],
-            ],
-            claimIds: ['context_retrieval-37', 'context_retrieval-92', 'context_retrieval-91'],
+    decide: {
+        who: 'Birgit',
+        ask: 'Our AI finishes code for the library\'s website. It can look up other code, cut into one piece per function, and 5 of 10 lines come out wrong. What do I try?',
+        job: {
+            title: 'Ten lines of code',
+            unit: 'came out right',
+            before: { label: 'One function per piece', good: 5 },
+            after: { label: 'With the cut that tested best', good: 6 },
         },
-    },
-    // QUIZ-778. From the reader's own case (how to cut the code), to the order and granularity, to a production test of the mix.
-    findings: [
-        {
-            heading: 'Function chunks against other chunking for code completion',
-            text: 'How should you cut the code that retrieval hands to a completion model? For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size. One controlled 2026 study found this over 864 settings with four retrievers and five generators, and the row does not name the models. The study measured code completion, not other code tasks.',
-            claimId: 'context_retrieval-37',
-            check: { statement: 'For retrieval-augmented code completion, splitting code by function beat the other chunking.', verdict: 'False' },
-            badge: 'Code completion, one 2026 study',
-            withMyth: true,
-        },
-        {
-            heading: 'File order and granularity against the amount of context',
-            text: 'Is the amount of context the only thing to tune? For code completion, the order of files in the context and the granularity of what is retrieved change quality, not only the amount. One 2025 study in the ASE Context Collection Challenge on Python found this, and the row does not name the models. In that study, static-analysis chunks beat whole files by 6 percent and no context by 16 percent.',
-            claimId: 'context_retrieval-92',
-            check: { statement: 'In one 2025 study, the granularity of the retrieved code changed completion quality.', verdict: 'True' },
-            badge: 'Order and granularity, Python, 2025',
-        },
-        {
-            heading: 'Dependency plus similar-code context in production',
-            text: 'Does any of this hold up outside a benchmark? In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens. This comes from one 2026 industrial report at Ant Group, with a one-week A/B test of 80,000 requests, and the row does not name the model. It is one company and one week of requests, so it shows what worked there, not a rule for every codebase.',
-            claimId: 'context_retrieval-91',
-            check: { statement: 'At Ant Group, combining dependency and similar-code context raised completion acceptance with a quarter of the baseline tokens.', verdict: 'True' },
-            badge: 'Production A/B test, Ant Group, 2026',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-52',
-        heading: 'The myth of the function chunk',
-        text: 'The belief goes like this: functions are the best unit to chunk code into for retrieval. A function has a name, a start and an end, so it looks like the natural chunk. We searched the research for this belief and found it contradicted. One controlled study calls its result contrary to intuition, and notes that practitioner recommendations are inconsistent.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'For retrieval-augmented code completion, by how many points did splitting code by function underperform other chunking?',
-                min: 0, max: 20, low: 3.57, high: 5.64, unit: 'points', claimId: 'context_retrieval-37',
-                reveal: '3.57 to 5.64 points, in one controlled 2026 study.',
-            },
-            {
-                question: 'In production for over 10,000 developers, by how much did combining dependency context with similar-code context raise completion acceptance?',
-                min: 0, max: 100, low: 18, high: 18, unit: '%', claimId: 'context_retrieval-91',
-                reveal: '18 percent, within a 200 ms budget, in one 2026 industrial report at Ant Group.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team adds repository context to its code completion tool. The plan is to chunk the code by function, paste the retrieved files in any order, and send similar code alone. A teammate says that the cut and the order hardly matter, so the plan can ship as it is. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Chunk the code by function, because function chunks beat other chunking for completion.',
-                claimId: 'context_retrieval-37',
-                feedback: 'The finding "Function chunks against other chunking for code completion" rules this out.',
+                text: 'Nothing. A function is the right piece.',
+                reply: 'I left it as it was. 5 of 10 lines still come out wrong.',
             },
             {
-                text: 'Paste the files in any order, because only the amount of context changes the quality.',
-                claimId: 'context_retrieval-92',
-                feedback: 'The finding "File order and granularity against the amount of context" rules this out.',
+                text: 'Equal blocks of lines, and compare the two.',
+                reply: 'The blocks got 6 of 10 right. It\'s a small step, and it took me an hour.',
+                right: true,
             },
             {
-                text: 'Send similar code alone, because adding dependency context did not raise acceptance in production.',
-                claimId: 'context_retrieval-91',
-                feedback: 'The finding "Dependency plus similar-code context in production" rules this out.',
-            },
-            {
-                text: 'Compare function chunks with other chunking, test the file order, send dependency and similar-code context together, and measure acceptance in your own repository.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'The same pieces, with a comment on top of each.',
+                reply: 'They\'re all nicely labeled now. 5 of 10 lines still come out wrong.',
             },
         ],
+        walkedIn: 'It\'s the natural cut.',
+        leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and test a bit more code.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover documentation for a library that the model did not learn.',
-        seeLessonId: 'documentation-for-an-unfamiliar-library',
+    boss: {
+        belief: 'It\'s the natural cut.',
+        leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and test a bit more code.',
+        excuses: ['Each piece is a whole idea!', 'Who cuts through the middle?', 'It looks so tidy.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-37'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.documentationForAnUnfamiliarLibrary = {
     id: 'documentation-for-an-unfamiliar-library',
     area: 'context_retrieval',
-    title: 'Documentation for an unfamiliar library',
+    title: 'The docs are in the prompt',
     claimIds: ['context_retrieval-120', 'context_retrieval-121', 'context_retrieval-122', 'context_retrieval-123'],
-    headings: {
-        idea: 'A Library the Model Never Read',
-        show: 'What Retrieved Documentation Did',
-        apply: 'Retrieving Documentation',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said after pasting in the docs', belief: 'It has the docs now, so it\'ll use the library right.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'In two studies from 2026, models got the right docs for private libraries. They still used some of the calls wrongly. The docs told them what to call more than how to use it.',
+        claimId: 'context_retrieval-122',
+        note: 'The two scripts and their libraries are made up. The studies are real.',
     },
-    idea: 'Suppose that your team writes code against an internal library, or against a public one that is too new for any model to know. The model still writes the calls with full confidence, like a tourist who reads a map of the wrong city. The usual fix is to retrieve the documentation and put it in the context. This lesson looks at what retrieved documentation buys, which part of a page helps most, and where it still falls short, in studies from 2022 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieving API documentation let a code model use libraries it was not trained on, with large gains, in three studies from 2022 to 2026 on CodeT5 and GPT-Neo through 2025 LLMs, and the row does not name the 2025 LLMs. In retrieved API documentation, example code helped a model most, more than descriptions or parameter lists, in two 2026 studies that name no model. Even with accurate API documentation in context, models still misused private-library APIs, because documentation tells them what to call more than how, in two 2026 studies on three or more mainstream LLMs that the row does not name. When retrieved documentation described an API change, models often kept the outdated usage they learned in training, in one 2026 study of 11 models that the row does not name.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-778. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Retrieved API documentation, for a library the model was not trained on', 'Lets a code model use the library, with large gains', 'CodeT5 and GPT-Neo through 2025 LLMs, three studies, 2022 to 2026'],
-                ['Example code against descriptions and parameter lists', 'Example code helps a model most', 'Two 2026 studies, models not named'],
-                ['Accurate documentation of a private library', 'Models still misuse the APIs: documentation tells them what to call more than how', 'Two 2026 studies, three or more mainstream LLMs, not named'],
-                ['Documentation of an API change', 'Models often keep the outdated usage they learned in training', 'One 2026 study, 11 models, not named'],
-            ],
-            claimIds: ['context_retrieval-120', 'context_retrieval-121', 'context_retrieval-122', 'context_retrieval-123'],
+    decide: {
+        who: 'Theo',
+        ask: 'The AI writes programs for our theater\'s lights. I pasted in the docs of our own library. Every call exists, and 6 of 10 programs still light the wrong side. What do I add?',
+        job: {
+            title: 'Ten light programs',
+            unit: 'lit the right side',
+            before: { label: 'With the docs', good: 4 },
+            after: { label: 'With two working programs, too', good: 9 },
         },
-    },
-    // QUIZ-778. From the reader's own case (docs or no docs), to the part of the page, to the limits: accurate docs, then a changed API.
-    findings: [
-        {
-            heading: 'Retrieved API documentation for a library the model did not learn',
-            text: 'Can a model write code for a library that it never saw in training? Retrieving API documentation lets a code model use libraries it was not trained on, with large gains. Three independent studies from 2022 to 2026 found this, on CodeT5 and GPT-Neo through 2025 LLMs, and the row does not name the 2025 LLMs. Across the three studies, the gains ranged from 52 percent relative pass@1 to 83 to 220 percent on less-common Python libraries.',
-            claimId: 'context_retrieval-120',
-            check: { statement: 'Retrieved API documentation let code models use libraries that they were not trained on.', verdict: 'True' },
-            badge: 'Libraries not in training, 2022 to 2026',
-        },
-        {
-            heading: 'Example code against descriptions and parameter lists',
-            text: 'Which part of a documentation page does the work? In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists. The row rests on two 2026 studies: one on four less-common Python libraries and 1,017 APIs, and one where the complexity, readability and correctness of the examples decided the gain across five private-library benchmarks. The row names no model for either study.',
-            claimId: 'context_retrieval-121',
-            check: { statement: 'In retrieved API documentation, parameter lists helped a model more than example code.', verdict: 'False' },
-            badge: 'Example code, two 2026 studies',
-        },
-        {
-            heading: 'Accurate documentation of a private library',
-            text: 'So does accurate documentation solve the problem? Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how. Two 2026 studies found this on three or more mainstream LLMs with oracle documentation retrieval, and the row does not name the models. Oracle retrieval means that the right documentation was in the context, so the misuse is not a search failure.',
-            claimId: 'context_retrieval-122',
-            check: { statement: 'With accurate documentation in context, models still misused private-library APIs.', verdict: 'True' },
-            badge: 'Private libraries, oracle documentation, 2026',
-        },
-        {
-            heading: 'Documentation of an API change against what the model learned',
-            text: 'And what if the library changed after the model was trained? When retrieved documentation describes an API change, models often keep the outdated usage they learned in training. One 2026 study tested 11 models on 270 real API updates across eight Python libraries, and the row does not name the models. Without full documentation, 42.55 percent of the code ran, and with structured documentation, 66.36 percent ran.',
-            claimId: 'context_retrieval-123',
-            check: { statement: 'When the retrieved documentation described an API change, models always dropped the outdated usage.', verdict: 'False' },
-            badge: 'API updates, 11 models, 2026',
-        },
-    ],
-    detective: {
-        heading: 'Detective case',
-        case: 'Your team added retrieval of API documentation for its private library. The generated code now calls the right functions, but it often calls them the wrong way. A teammate says that no documentation can help a model with a library that it never learned. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The retrieval log', text: 'For each failed task, the documentation page of the right API was in the context.' },
-            { label: 'The documentation review', text: 'The team checked the retrieved pages against the library. They are accurate, and the API did not change since the last release.' },
-            { label: 'The pages', text: 'The retrieved pages hold descriptions and parameter lists, and no example code.' },
-            {
-                label: 'The documentation studies', claimId: 'context_retrieval-120',
-                text: 'Retrieving API documentation lets a code model use libraries it was not trained on, with large gains.',
-            },
-            {
-                label: 'The example studies', claimId: 'context_retrieval-121',
-                text: 'In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists.',
-            },
-            {
-                label: 'The private-library studies', claimId: 'context_retrieval-122',
-                text: 'Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how.',
-            },
-            {
-                label: 'The API update study', claimId: 'context_retrieval-123',
-                text: 'When retrieved documentation describes an API change, models often keep the outdated usage they learned in training.',
-            },
-        ],
-        suspects: ['A retriever that missed the right page', 'Documentation of a changed API', 'A model that cannot use a library it did not learn', 'Pages that say what to call but show no example of how'],
-        culprit: 3,
-        solution: 'Pages that say what to call but show no example of how. The retrieval log rules out the retriever, and the documentation review rules out a changed API. The documentation studies show that retrieved documentation lets a model use a library that it did not learn. The private-library studies find misuse even with accurate documentation, because documentation tells a model what to call more than how. The example studies find that example code helps a model most. That leaves the pages with no example code as the likely suspect.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team wants a code assistant to write calls against its private library, which no model learned, and the library changed its API last month. The plan is to retrieve only the parameter lists, and to trust the output once the documentation is accurate and current. A teammate says that documentation cannot help a model with a library that it never saw, so you can skip retrieval. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Skip retrieval, because documentation cannot help a model with a library that it did not learn.',
-                claimId: 'context_retrieval-120',
-                feedback: 'The finding "Retrieved API documentation for a library the model did not learn" rules this out.',
+                text: 'Two short programs that work.',
+                reply: 'They show that we count from the audience\'s left. 9 of 10 light the right side.',
+                right: true,
             },
             {
-                text: 'Retrieve only the parameter lists, because example code adds nothing over them.',
-                claimId: 'context_retrieval-121',
-                feedback: 'The finding "Example code against descriptions and parameter lists" rules this out.',
+                text: 'Nothing. It has the docs, so try again.',
+                reply: 'I tried ten more times. 6 of 10 still light the wrong side.',
             },
             {
-                text: 'Trust the output once the documentation is accurate, because accurate documentation stops the misuse.',
-                claimId: 'context_retrieval-122',
-                feedback: 'The finding "Accurate documentation of a private library" rules this out.',
-            },
-            {
-                text: 'Expect the model to follow the documentation of the changed API, because it drops the usage that it learned in training.',
-                claimId: 'context_retrieval-123',
-                feedback: 'The finding "Documentation of an API change against what the model learned" rules this out.',
-            },
-            {
-                text: 'Retrieve the documentation with its example code, run the generated code against the library, and check each call to the changed API.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'A line that says “Follow the docs exactly.”',
+                reply: 'It says that it did. 6 of 10 still light the wrong side.',
             },
         ],
+        walkedIn: 'It has the docs now.',
+        leaving: 'Docs can name the right call and not show how to use it. Add an example that works, and run the code.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover why a model writes old API usage, and what a prompt can fix.',
-        seeLessonId: 'code-for-an-old-api',
+    boss: {
+        belief: 'It has the docs now.',
+        leaving: 'Docs can name the right call and not show how to use it. Add an example that works, and run the code.',
+        excuses: ['It\'s all in the docs!', 'Every call exists. I checked.', 'I read the whole page.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-122'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 exports.quiz778Lessons = [exports.cuttingAndOrderingCodeContext, exports.documentationForAnUnfamiliarLibrary];

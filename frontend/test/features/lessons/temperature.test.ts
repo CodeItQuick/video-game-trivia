@@ -18,6 +18,8 @@ const WRONG_PAGES = TEMPERATURE_TOYS['when-retrieval-makes-it-worse']!;
 const TENTS = TEMPERATURE_TOYS['the-limit-of-one-vector']!;
 const PIECES = TEMPERATURE_TOYS['no-best-chunk-size']!;
 const SENT_PAGES = TEMPERATURE_TOYS['more-passages-then-worse-answers']!;
+const RULE_PAGE = TEMPERATURE_TOYS['lost-in-the-middle']!;
+const CODE_PIECES = TEMPERATURE_TOYS['cutting-and-ordering-code-context']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -372,7 +374,7 @@ describe.each([
   });
 });
 
-// QUIZ-1530, QUIZ-1534 and QUIZ-1539. Each stop moves both the right word and the last column.
+// QUIZ-1530, QUIZ-1534, QUIZ-1539, QUIZ-1544 and QUIZ-1553. Each stop has its own count of the right word, and its own last column.
 describe.each([
   {
     name: 'the searches that it trained on',
@@ -408,8 +410,32 @@ describe.each([
       { stop: 4, setting: '100', count: 7, other: 20 },
     ],
   },
+  {
+    // It gets all 100 pages each time, and the first and the last page do equally well.
+    name: 'the page with the rule',
+    toy: RULE_PAGE,
+    stops: [
+      { stop: 0, setting: 'Page 1', count: 14, other: 100 },
+      { stop: 1, setting: 'Page 25', count: 10, other: 100 },
+      { stop: 2, setting: 'Page 50', count: 7, other: 100 },
+      { stop: 3, setting: 'Page 75', count: 10, other: 100 },
+      { stop: 4, setting: 'Page 100', count: 14, other: 100 },
+    ],
+  },
+  {
+    // Equal blocks are one ahead at each stop.
+    name: 'the code from other files',
+    toy: CODE_PIECES,
+    stops: [
+      { stop: 0, setting: '2,000', count: 8, other: 9 },
+      { stop: 1, setting: '3,000', count: 8, other: 9 },
+      { stop: 2, setting: '4,000', count: 9, other: 10 },
+      { stop: 3, setting: '6,000', count: 9, other: 10 },
+      { stop: 4, setting: '8,000', count: 9, other: 10 },
+    ],
+  },
 ])('$name', ({ toy, stops }) => {
-  it.each(stops)('draws the right word $count times out of 20 at $setting, beside $other of 20', ({ stop, setting, count, other }) => {
+  it.each(stops)('draws the right word $count times out of 20 at $setting, beside $other', ({ stop, setting, count, other }) => {
     const words = drawTypicalWords(toy, stop, drawsWith(count));
 
     expect(toy.settingOf(stop)).toBe(setting);
@@ -436,6 +462,14 @@ it.each([
   { name: 'the pages', toy: SENT_PAGES, stops: [0, 3], expected: false },
   { name: 'the pages', toy: SENT_PAGES, stops: [0, 1, 2], expected: false },
   { name: 'the pages', toy: SENT_PAGES, stops: [3, 4], expected: false },
+  { name: 'the place', toy: RULE_PAGE, stops: [0, 2], expected: true },
+  { name: 'the place', toy: RULE_PAGE, stops: [2, 4], expected: true },
+  { name: 'the place', toy: RULE_PAGE, stops: [0, 1, 3, 4], expected: false },
+  { name: 'the place', toy: RULE_PAGE, stops: [1, 2, 3], expected: false },
+  { name: 'the code', toy: CODE_PIECES, stops: [0, 3], expected: true },
+  { name: 'the code', toy: CODE_PIECES, stops: [4, 0], expected: true },
+  { name: 'the code', toy: CODE_PIECES, stops: [0, 1, 2], expected: false },
+  { name: 'the code', toy: CODE_PIECES, stops: [1, 2, 3, 4], expected: false },
 ])('says $expected to a verdict on $name after the stops $stops', ({ toy, stops, expected }) => {
   const broken = toy.isBroken(stops.map(stop => runOf(stop)));
 

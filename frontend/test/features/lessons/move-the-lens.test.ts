@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { ALBUM_SCRIPT, BAKERY_TEXT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FLAGGED_PACKAGES, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { ALBUM_SCRIPT, BAKERY_TEXT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -259,6 +259,11 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at odd lines only', BAKERY_TEXT, [2, 4, 9], 'You missed line 11.', 'The odd lines were right. The wrong one looked fine.'],
     ['missed with other looks at the bakery', BAKERY_TEXT, [2, 3], 'You missed line 11.', 'The line looks fine. Only the page shows that a digit went wrong.'],
     ['missed in the text of the pool', POOL_TEXT, [1], 'You missed line 4.', 'The line looks fine. Only the page shows that a digit went wrong.'],
+    ['found in the script for ferry tickets', FERRY_TICKET_SCRIPT, [3, 9], 'You found line 9.', 'The call was in the docs, and you still checked how it was used.'],
+    ['found in the script for the oven', OVEN_SCRIPT, [8], 'You found line 8.', 'The call was in the docs, and you still checked how it was used.'],
+    ['missed with looks at odd names only', FERRY_TICKET_SCRIPT, [3, 6, 12], 'You missed line 9.', 'The odd names were all used right. The wrong one looked like any other call.'],
+    ['missed with other looks at the ferry tickets', FERRY_TICKET_SCRIPT, [3, 1], 'You missed line 9.', 'The call is in the docs, so nothing about it looks wrong.'],
+    ['missed in the script for the oven', OVEN_SCRIPT, [1], 'You missed line 8.', 'The call is in the docs, so nothing about it looks wrong.'],
     ['found in the summary for the hostel', HOSTEL_SUMMARY, [3, 6], 'You found line 6.', 'The sentence reads well, and you checked it anyway.'],
     ['found in the summary of the fair', FAIR_SUMMARY, [10], 'You found line 10.', 'The sentence reads well, and you checked it anyway.'],
     ['missed with looks at clumsy lines only', HOSTEL_SUMMARY, [3, 5, 9], 'You missed line 6.', 'The clumsy lines had lost nothing. The one that reads well had.'],
@@ -290,7 +295,7 @@ describe('a look at one line', () => {
   });
 });
 
-// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1529, QUIZ-1533 and QUIZ-1541.
+// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1529, QUIZ-1533, QUIZ-1541 and QUIZ-1554.
 describe('a look at every line of a list', () => {
   it.each([
     ['the pasted notes', CHAIR_NOTES, 'Still wrong without it.', ['7: Right without it. It says 14.']],
@@ -309,6 +314,8 @@ describe('a look at every line of a list', () => {
     ['the text of the pool', POOL_TEXT, 'The page says the same.', ['4: The page says “under 12”.']],
     ['the summary for the hostel', HOSTEL_SUMMARY, 'Nothing lost here.', ['6: The original adds: “Groups have to pay half.”']],
     ['the summary of the fair', FAIR_SUMMARY, 'Nothing lost here.', ['10: The original adds: “If it rains, June 21.”']],
+    ['the script for ferry tickets', FERRY_TICKET_SCRIPT, "It's in the docs, and used right.", ['9: Both exist. But price() gives cents, and pay() takes dollars.']],
+    ['the script for the oven', OVEN_SCRIPT, "It's in the docs, and used right.", ['8: It exists. But it counts seconds, and rolls need minutes.']],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 

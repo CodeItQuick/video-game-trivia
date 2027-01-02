@@ -65,6 +65,8 @@ const REAL_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'fewer-made-up-answ
 const TWO_SEARCHES_LESSON: PlayedLessonView = { ...LESSON, id: 'keyword-and-dense-together' };
 const PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-each-chunk-carries' };
 const OLD_SHIP_LESSON: PlayedLessonView = { ...LESSON, id: 'duplicates-and-diversity' };
+const BOOKLETS_LESSON: PlayedLessonView = { ...LESSON, id: 'long-context-or-retrieval' };
+const OTHER_FILES_LESSON: PlayedLessonView = { ...LESSON, id: 'context-from-the-rest-of-the-repository' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -511,7 +513,7 @@ describe('the headline of a round on a small screen', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538 and QUIZ-1542.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.
 describe.each([
   {
     name: 'texts that it copies',
@@ -682,6 +684,32 @@ describe.each([
     limit: "When your pages don't repeat each other, mixing in other ones can do harm.",
     openGates: 0,
   },
+  {
+    name: 'a model with room for 2,000 pages',
+    lesson: BOOKLETS_LESSON,
+    opening: 'A new model is in.',
+    buttons: ['Paste in one booklet', 'Now with 400 booklets', 'Switch the search back on'],
+    headlines: ['14 wrong.', '80 wrong.', '22 wrong.'],
+    results: ['14 wrong', '80 wrong', '22 wrong'],
+    status: 'With search: 22 of 100 answers were wrong.',
+    drawing: 'A shield with 22 wrong answers inside it. The other 78 were right. The line shows the pages that the search found.',
+    gate: ['With search'],
+    limit: 'For a single text that fits, pasting it in can be the better way.',
+    openGates: 0,
+  },
+  {
+    name: 'lines that call your own functions',
+    lesson: OTHER_FILES_LESSON,
+    opening: 'Finish 100 lines.',
+    buttons: ['Ask a small model', 'Ask a huge one', 'Ask the small one, with more files'],
+    headlines: ['80 wrong.', '71 wrong.', '42 wrong.'],
+    results: ['80 wrong', '71 wrong', '42 wrong'],
+    status: 'Small, more files: 42 of 100 lines were wrong.',
+    drawing: 'A shield with 42 wrong lines inside it. The other 58 were right. The line shows the files that it got.',
+    gate: ['More files'],
+    limit: "Small isn't better. The huge one may gain from those files, too.",
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -720,7 +748,7 @@ describe.each([
   });
 });
 
-// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538 and QUIZ-1542.
+// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.
 it.each([
   {
     lesson: FAIR_PICK_LESSON,
@@ -821,6 +849,28 @@ it.each([
       'A logbook, a map, a letter and a photo told it what the page had left out.',
     ],
     gates: [[], ['One page'], ['Five alike'], ['Five kinds']],
+  },
+  {
+    lesson: BOOKLETS_LESSON,
+    caption: 'Wrong answers, out of 100',
+    lines: [
+      'It has room for 2,000 pages, so you switch off the search. Now send it 100 questions.',
+      "It has 20 pages, and all of them fit. There's nothing to search for.",
+      'You have 8,000 pages now, and 2,000 fit. Most of the answers are in the rest.',
+      'It looks up the pages for each question. Now and then it finds the wrong ones.',
+    ],
+    gates: [[], ['One booklet'], ['What fits'], ['With search']],
+  },
+  {
+    lesson: OTHER_FILES_LESSON,
+    caption: 'Lines that it got wrong, out of 100',
+    lines: [
+      'You have one file of your project open. An AI finishes 100 lines for you.',
+      'The lines call your own functions. It can see their names, and has to guess the rest.',
+      "It's 73 times larger, and it has the same open file. It has to guess, too.",
+      'It was trained to use the other files of a project. Here it could look your functions up.',
+    ],
+    gates: [[], ['One file'], ['One file'], ['More files']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);

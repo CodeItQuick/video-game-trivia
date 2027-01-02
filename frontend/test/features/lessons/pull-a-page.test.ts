@@ -11,6 +11,8 @@ const HOTEL = PULL_A_PAGE['when-a-persona-hurts']!;
 const SHED = PULL_A_PAGE['retrieval-handoffs-and-branches']!;
 const CAMPSITE = PULL_A_PAGE['when-the-sources-cannot-answer']!;
 const TOWN = PULL_A_PAGE['the-index-sets-speed-not-quality']!;
+const NEEDLE = PULL_A_PAGE['what-a-needle-test-misses']!;
+const TICKET_SHOP = PULL_A_PAGE['structure-over-similar-code']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -215,5 +217,41 @@ describe('answerWith, for the bot of a town', () => {
     const answer = answerWith(TOWN, ['The matcher', 'The index']);
 
     expect(answer).toEqual({ text: 'At 9, says the pool page. It took 8 seconds.', right: true });
+  });
+});
+
+// QUIZ-1547. The answer that misses is the useful one, so `right` stands for a fair test.
+describe('answerWith, for a sentence in a book', () => {
+  it.each(['The length', 'The place', 'The name', 'The size', 'The subject', 'The line'])('still finds Rosa with %s out', part => {
+    const answer = answerWith(NEEDLE, [part]);
+
+    expect(answer).toEqual({ text: 'Rosa.', right: false });
+  });
+
+  it('misses her without the word', () => {
+    const answer = answerWith(NEEDLE, ['The word']);
+
+    expect(answer).toEqual({ text: "I can't find anybody who does.", right: true });
+  });
+});
+
+// QUIZ-1552.
+describe('answerWith, for a line of a ticket shop', () => {
+  it.each(['The open file', 'The ticket', 'findSeat', 'ticketPrinter', 'formatDate', 'The opening hours'])('still takes the wrong printer with %s out', part => {
+    const answer = answerWith(TICKET_SHOP, [part]);
+
+    expect(answer).toEqual({ text: 'tillPrinter.print(ticket)', right: false });
+  });
+
+  it('takes the right printer without printReceipt', () => {
+    const answer = answerWith(TICKET_SHOP, ['printReceipt']);
+
+    expect(answer).toEqual({ text: 'ticketPrinter.start(ticket)', right: true });
+  });
+
+  it('sees no printer without both', () => {
+    const answer = answerWith(TICKET_SHOP, ['printReceipt', 'ticketPrinter']);
+
+    expect(answer).toEqual({ text: "I can't see a printer here.", right: false });
   });
 });

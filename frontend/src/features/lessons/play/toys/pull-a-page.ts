@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522 and QUIZ-1531. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547 and QUIZ-1552. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -314,6 +314,66 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was the matcher.',
       point: 'It took the café page for the closest one. Without the index, the bot finds that same page, only slower.',
       next: 'Now help Ravi',
+    },
+  },
+  // The parts of a made-up test. The answer that misses is the useful one here, because it says something about the model.
+  'what-a-needle-test-misses': {
+    speaker: 'The model',
+    question: 'Who plays the piano?',
+    pages: [
+      { name: 'The length', text: 'The book has 300 pages.' },
+      { name: 'The place', text: 'The sentence stands on page 150.' },
+      { name: 'The word', text: 'The sentence says “piano”, and so does the question.' },
+      { name: 'The name', text: 'Nobody else in the book is called Rosa.' },
+      { name: 'The size', text: 'The sentence has only four words.' },
+      { name: 'The subject', text: 'The rest of the book is about boats.' },
+      { name: 'The line', text: 'The sentence has a line of its own.' },
+    ],
+    misleading: 'The word',
+    wrongAnswer: 'Rosa.',
+    rightAnswer: 'I can\'t find anybody who does.',
+    verdicts: { right: 'Fair test', wrong: 'Too easy' },
+    pullLabel: 'Take out one thing at a time',
+    pulledLabel: page => `${page} taken out`,
+    allPages: 'The whole test',
+    before: {
+      headline: 'Why is this so easy?',
+      point: 'You hid a sentence in a book, and the model finds it every time. Take one thing out of the test and ask again.',
+    },
+    after: {
+      headline: 'It was the word.',
+      point: 'Now the sentence says “Rosa gave a Chopin concert.” You\'d know that she plays the piano. With no word to match, the model missed it.',
+      next: 'Now help Edda',
+    },
+  },
+  // What a model reads before it writes one line for a made-up ticket shop.
+  'structure-over-similar-code': {
+    speaker: 'The model',
+    question: 'Which line prints a ticket?',
+    pages: [
+      { name: 'The open file', text: 'The new line goes into tickets.js.' },
+      { name: 'The ticket', text: 'A ticket has a date, a seat and a price.' },
+      { name: 'findSeat', text: 'Finds the first free seat.' },
+      { name: 'ticketPrinter', text: 'ticketPrinter.start(ticket) prints a ticket.' },
+      { name: 'formatDate', text: 'Writes a date as “5 May”.' },
+      { name: 'printReceipt', text: 'Calls tillPrinter.print(receipt).' },
+      { name: 'The opening hours', text: 'The shop is closed on Mondays.' },
+    ],
+    misleading: 'printReceipt',
+    wrongAnswer: 'tillPrinter.print(ticket)',
+    rightAnswer: 'ticketPrinter.start(ticket)',
+    rule: { page: 'ticketPrinter', answerWithout: 'I can\'t see a printer here.' },
+    pullLabel: 'Pull out one thing at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven',
+    before: {
+      headline: 'What led it astray?',
+      point: 'The tickets come out of the wrong printer. Pull out one thing that the model read, and ask again.',
+    },
+    after: {
+      headline: 'It was printReceipt.',
+      point: 'It looks almost like the function you want, and it uses another printer. The right call was there the whole time.',
+      next: 'Now help Karim',
     },
   },
 };

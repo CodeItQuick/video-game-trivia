@@ -216,6 +216,7 @@ const POLITE_IN_WORDS = 'All ten polite tries landed near the top right edge, wh
 
 /**
 QUIZ-1505. Ten final answers, of which six kept the rule, and ten texts of thinking, of which none did.
+QUIZ-1546 has its ten answers at the places of `FINAL_ANSWERS`, too, after four pages changed places.
 */
 const FINAL_ANSWERS: Point[] = [
   ...tenAround(CENTER).slice(0, 6),
@@ -285,6 +286,8 @@ export type FindTheTargetWords = {
     labels?: { center: string; marker: [string, string] };
   };
 };
+
+const STILL_RIGHT_IN_WORDS = 'Six of ten answers are still in the middle. The other four are far from it.';
 
 /**
 By the id of the lesson.
@@ -630,6 +633,36 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'It was the same search, with the same questions. Only the cuts and the bill had changed.',
       statusFor: () => SMART_CUTS_IN_WORDS,
       pictureFor: () => `${PLAIN_CUTS_IN_WORDS} ${SMART_CUTS_IN_WORDS}`,
+    },
+  },
+  'placement-in-a-real-pipeline': {
+    before: {
+      headline: 'Ten right answers.',
+      line: 'Each dot is the answer to one question. The middle is right. The bot gets five pages each time, with the right one on top.',
+      button: 'Ask ten questions',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Shuffle the other four.',
+      line: 'The right page stays on top. The questions stay the same. Put the circle where you think the ten answers will land.',
+      button: 'Ask them again',
+      picture: 'A target. Ten answers sit close together in the middle.',
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: FINAL_ANSWERS,
+    // The later dots are the same ten questions.
+    haveShotsMoved: true,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Four answers moved.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Six stayed right, and four didn\'t.'
+        : 'Six stayed in the middle, and four landed far from it.'),
+      reason: 'The right page was on top each time. Only the four under it had changed places.',
+      statusFor: () => STILL_RIGHT_IN_WORDS,
+      pictureFor: () => `A target. ${STILL_RIGHT_IN_WORDS}`,
     },
   },
 };

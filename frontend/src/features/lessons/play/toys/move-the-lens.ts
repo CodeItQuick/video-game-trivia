@@ -808,6 +808,63 @@ export const FAIR_SUMMARY: LensFile = {
 };
 
 /**
+QUIZ-1554. Calls that an AI wrote with the docs in its prompt. Each call exists, and one is used the wrong way.
+*/
+export const FERRY_TICKET_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Did it use them right?',
+  lead: 'Every call here is in the docs of your library, and one is used the wrong way. A teammate flagged three odd names. You have time to check five.',
+  clean: 'It\'s in the docs, and used right.',
+  isFlagEmpty: true,
+  found: 'The call was in the docs, and you still checked how it was used.',
+  missed: 'The call is in the docs, so nothing about it looks wrong.',
+  missedOnFlags: 'The odd names were all used right. The wrong one looked like any other call.',
+  endButton: 'Run the script',
+  lines: [
+    { text: 'harbor.open()' },
+    { text: 'harbor.login()' },
+    { text: 'harbor.zline()', flag: 'Odd name' },
+    { text: 'trip.find(harbor.today())' },
+    { text: 'trip.seats()' },
+    { text: 'trip.qhold(14)', flag: 'Odd name' },
+    { text: 'ticket.name("Ada")' },
+    { text: 'ticket.seat(14)' },
+    { text: 'ticket.pay(trip.price())', bug: 'Both exist. But price() gives cents, and pay() takes dollars.' },
+    { text: 'ticket.save()' },
+    { text: 'ticket.print()' },
+    { text: 'ticket.xsend()', flag: 'Odd name' },
+    { text: 'trip.close()' },
+    { text: 'harbor.close()' },
+  ],
+};
+
+export const OVEN_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Did it use them right?',
+  lead: 'Every call is in the docs again, and one is used the wrong way. No flags this time. You have time to check five.',
+  clean: 'It\'s in the docs, and used right.',
+  found: 'The call was in the docs, and you still checked how it was used.',
+  missed: 'The call is in the docs, so nothing about it looks wrong.',
+  endButton: 'Run the script',
+  lines: [
+    { text: 'oven.find("big")' },
+    { text: 'oven.heatC(220)' },
+    { text: 'tray.load("rolls")' },
+    { text: 'oven.waitUntilHot()' },
+    { text: 'oven.open()' },
+    { text: 'tray.slideIn()' },
+    { text: 'oven.shut()' },
+    { text: 'timer.set(18)', bug: 'It exists. But it counts seconds, and rolls need minutes.' },
+    { text: 'timer.start()' },
+    { text: 'timer.wait()' },
+    { text: 'oven.open()' },
+    { text: 'tray.takeOut()' },
+    { text: 'oven.shut()' },
+    { text: 'oven.off()' },
+  ],
+};
+
+/**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
@@ -825,6 +882,7 @@ export const LENSES: Record<string, Lens> = {
   'what-an-embedding-misses': { first: ROOMS_WITHOUT_STAIRS, second: STORIES_WITHOUT_A_WOLF, secondButton: 'Try another search' },
   'preparation-before-the-chunker': { first: BAKERY_TEXT, second: POOL_TEXT, secondButton: 'Check another PDF' },
   'compressing-what-you-retrieved': { first: HOSTEL_SUMMARY, second: FAIR_SUMMARY, secondButton: 'Check another summary' },
+  'documentation-for-an-unfamiliar-library': { first: FERRY_TICKET_SCRIPT, second: OVEN_SCRIPT, secondButton: 'Check another script' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

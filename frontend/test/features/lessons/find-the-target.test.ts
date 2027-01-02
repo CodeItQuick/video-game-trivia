@@ -363,7 +363,18 @@ describe('plain cuts, and smart ones', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511, QUIZ-1525, QUIZ-1532 and QUIZ-1537.
+// QUIZ-1546.
+it('has six answers still in the middle after the four other pages moved, and four far from it', () => {
+  const later = FIND_THE_TARGET['placement-in-a-real-pipeline']!.laterShots!;
+
+  const near = later.filter(shot => fromMiddle(shot) <= 60);
+  const far = later.filter(shot => fromMiddle(shot) > 150);
+
+  expect(near).toHaveLength(6);
+  expect(far).toHaveLength(4);
+});
+
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511, QUIZ-1525, QUIZ-1532, QUIZ-1537 and QUIZ-1546.
 describe('the line for a circle of the player', () => {
   const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
   const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
@@ -385,6 +396,8 @@ describe('the line for a circle of the player', () => {
   const FURTHER_OUT = 'Eight of the pages that helped were further out, each in its own direction. Two were among the nearest.';
   const IN_THE_MIDDLE = 'You put it in the middle. The dots stayed about as far out as before.';
   const ABOUT_AS_MUCH = 'Some landed a bit closer, and some a bit further out. Together, they found about as much.';
+  const SIX_STAYED = 'Six stayed right, and four didn\'t.';
+  const FOUR_LEFT = 'Six stayed in the middle, and four landed far from it.';
   const A_MISS = 'You expected a miss, and it was one. All ten are off in the same way.';
 
   it.each<[string, string, Point, string]>([
@@ -414,6 +427,8 @@ describe('the line for a circle of the player', () => {
     ['reading-a-vector-search-benchmark', '91 from the middle', { x: 421, y: 470 }, FURTHER_OUT],
     ['is-semantic-chunking-worth-it', '90 from the middle', { x: 420, y: 470 }, IN_THE_MIDDLE],
     ['is-semantic-chunking-worth-it', '91 from the middle', { x: 421, y: 470 }, ABOUT_AS_MUCH],
+    ['placement-in-a-real-pipeline', '90 from the middle', { x: 420, y: 470 }, SIX_STAYED],
+    ['placement-in-a-real-pipeline', '91 from the middle', { x: 421, y: 470 }, FOUR_LEFT],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

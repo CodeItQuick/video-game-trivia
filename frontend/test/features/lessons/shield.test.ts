@@ -197,7 +197,7 @@ describe('the rounds of the shield', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538 and QUIZ-1542.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.
 describe.each([
   { lessonId: 'memorized-or-generalized', inside: [0, 22, 71], outside: [100, 78, 29] },
   { lessonId: 'code-for-an-old-api', inside: [80, 80, 30], outside: [20, 20, 70] },
@@ -212,6 +212,8 @@ describe.each([
   { lessonId: 'keyword-and-dense-together', inside: [42, 30, 14], outside: [58, 70, 86] },
   { lessonId: 'what-each-chunk-carries', inside: [71, 71, 22], outside: [29, 29, 78] },
   { lessonId: 'duplicates-and-diversity', inside: [42, 42, 22], outside: [58, 58, 78] },
+  { lessonId: 'long-context-or-retrieval', inside: [14, 80, 22], outside: [86, 20, 78] },
+  { lessonId: 'context-from-the-rest-of-the-repository', inside: [80, 71, 42], outside: [20, 29, 58] },
 ])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
   const { rounds } = SHIELDS[lessonId]!;
 

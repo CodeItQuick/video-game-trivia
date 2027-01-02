@@ -849,3 +849,25 @@ QUIZ-1540-1. Question: the label of the guess ran over the answer in the chart. 
 QUIZ-1542-1. Question: one wrong call said that the pages were fine because they agree. Choice: "Five pages agree, so the pages aren't the problem." Reason: the call has to act on the belief, and this says it in one step.
 
 QUIZ-1543-1. Question: the study sentence said that the models did better when they searched less. Choice: they "searched only on questions where it was likely to help". Reason: the gain came from choosing when to search, and not from a smaller number.
+
+QUIZ-1544-1. Question: the closing line said to put a rule at the start or the end. Choice: "Try it at the start or the end, and test it." Reason: in a very full window only a bias toward the end remains (claim 16).
+
+QUIZ-1545-1. Question: the toy left out that the questions shared few words with the text. Choice: the question of the toy says so, and no longer says that 32K is a quarter of 128K. Reason: the result holds for such questions, and the question would get too long with both.
+
+QUIZ-1546-1. Question: the reply could be read as if one order is good for every question. Choice: "For this question I found one that works", and the study says "open models". Reason: claim 84 found that reordering did no better than shuffling.
+
+QUIZ-1547-1. Question: the label of the second count gave the credit to the test. Choice: "Fixed after a real test". Reason: the test found the problem, and a line in each letter fixed it.
+
+QUIZ-1548-1. Question: 80 wrong answers did not fit 2,000 of 10,000 pages, because one booklet that fits gives 14 wrong ones. Choice: 400 booklets and 8,000 pages. Reason: a quarter of the pages fit, and 86% of those questions are about 20 right answers.
+
+QUIZ-1549-1. Question: the closing line looked only at the price. Choice: "compare a search on cost and on answers". Reason: studies disagree on which way answers better (claim 116).
+
+QUIZ-1550-1. Question: "can't see your other files" is wrong for an agent that opens files by itself. Choice: "has to guess at files it didn't get". Reason: the studies are about models that did not get the files.
+
+QUIZ-1552-1. Question: the note told of a company that showed both kinds of code, and its claim belongs to another lesson. Choice: cut it. Reason: a claim can stand in one lesson only, and the study already says "often".
+
+QUIZ-1553-1. Question: a good developer could defend both wrong calls, half a function per piece and something other than the cut. Choice: a comment on top of each piece, and nothing at all. Reason: a smaller piece is another cut, and "something else" includes more code, which the lesson recommends. The advice is now "a bit more code", because the study stops at about 8,000 tokens.
+
+QUIZ-1554-1. Question: a fresh reader found other lines of the two scripts that looked as wrong as the planted one, such as rolls that go into a closed oven. Choice: both scripts are in a working order now, and the planted lines are the same. Reason: a player may only lose to the line that the toy is about. The oven opens twice, so the toy no longer uses the text of a line as its key.
+
+QUIZ-1554-2. Question: one wrong call moved the docs closer to the request, which QUIZ-1544 recommends. Choice: a line that says "Follow the docs exactly." Reason: two lessons should not argue with each other.

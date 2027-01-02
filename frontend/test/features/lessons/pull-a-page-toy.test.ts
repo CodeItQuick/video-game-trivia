@@ -28,6 +28,8 @@ const HOTEL_LESSON = { ...LESSON, id: 'when-a-persona-hurts' };
 const SHED_LESSON = { ...LESSON, id: 'retrieval-handoffs-and-branches' };
 const CAMPSITE_LESSON = { ...LESSON, id: 'when-the-sources-cannot-answer' };
 const TOWN_LESSON = { ...LESSON, id: 'the-index-sets-speed-not-quality' };
+const NEEDLE_LESSON = { ...LESSON, id: 'what-a-needle-test-misses' };
+const TICKET_SHOP_LESSON = { ...LESSON, id: 'structure-over-similar-code' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
@@ -38,6 +40,8 @@ const mountHotel = () => mount(PullAPageToy, { props: { lesson: HOTEL_LESSON }, 
 const mountShed = () => mount(PullAPageToy, { props: { lesson: SHED_LESSON }, attachTo: document.body });
 const mountCampsite = () => mount(PullAPageToy, { props: { lesson: CAMPSITE_LESSON }, attachTo: document.body });
 const mountTown = () => mount(PullAPageToy, { props: { lesson: TOWN_LESSON }, attachTo: document.body });
+const mountNeedle = () => mount(PullAPageToy, { props: { lesson: NEEDLE_LESSON }, attachTo: document.body });
+const mountTicketShop = () => mount(PullAPageToy, { props: { lesson: TICKET_SHOP_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -504,5 +508,82 @@ describe('PullAPageToy, in the bot of a town', () => {
     expect(textAt(toy, 'h1')).toBe('It was the matcher.');
     expect(textAt(toy, '.pull__point')).toBe('It took the café page for the closest one. Without the index, the bot finds that same page, only slower.');
     expect(textAt(toy, '.pull__next')).toBe('Now help Ravi');
+  });
+});
+
+// QUIZ-1547. Its two marks stand for the test, and not for the answer.
+describe('PullAPageToy, with a sentence in a book', () => {
+  it('starts with a test that is too easy', () => {
+    const toy = mountNeedle();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The length', 'The place', 'The word', 'The name', 'The size', 'The subject', 'The line',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Take out one thing at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“Who plays the piano?”');
+    expect(rows(toy)).toEqual([['The whole test', 'Rosa.', 'Too easy']]);
+    expect(textAt(toy, 'h1')).toBe('Why is this so easy?');
+    expect(textAt(toy, '.pull__point')).toBe('You hid a sentence in a book, and the model finds it every time. Take one thing out of the test and ask again.');
+  });
+
+  it('does not point at the word after another pull', async () => {
+    const toy = mountNeedle();
+
+    await pull(toy, 'The length');
+
+    expect(rows(toy)[1]).toEqual(['The length taken out', 'Rosa.', 'Too easy']);
+    expect(textAt(toy, '[role="status"]')).toBe('The length taken out. The model says “Rosa.” Too easy.');
+    expect(textAt(toy, 'h1')).toBe('Why is this so easy?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/the word|Chopin|Fair test/i);
+  });
+
+  it('ends on the word', async () => {
+    const toy = mountNeedle();
+
+    await pull(toy, 'The word');
+
+    expect(rows(toy)[1]).toEqual(['The word taken out', "I can't find anybody who does.", 'Fair test']);
+    expect(textAt(toy, '.pull__text')).toBe('The word: “The sentence says “piano”, and so does the question.”');
+    expect(textAt(toy, 'h1')).toBe('It was the word.');
+    expect(textAt(toy, '.pull__point')).toBe("Now the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it.");
+    expect(textAt(toy, '.pull__next')).toBe('Now help Edda');
+  });
+});
+
+// QUIZ-1552.
+describe('PullAPageToy, in the code of a ticket shop', () => {
+  it('starts with the wrong printer', () => {
+    const toy = mountTicketShop();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The open file', 'The ticket', 'findSeat', 'ticketPrinter', 'formatDate', 'printReceipt', 'The opening hours',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one thing at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“Which line prints a ticket?”');
+    expect(rows(toy)).toEqual([['All seven', 'tillPrinter.print(ticket)', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('What led it astray?');
+    expect(textAt(toy, '.pull__point')).toBe('The tickets come out of the wrong printer. Pull out one thing that the model read, and ask again.');
+  });
+
+  it('does not point at printReceipt after another pull', async () => {
+    const toy = mountTicketShop();
+
+    await pull(toy, 'formatDate');
+
+    expect(rows(toy)[1]).toEqual(['formatDate pulled out', 'tillPrinter.print(ticket)', 'Wrong']);
+    expect(textAt(toy, 'h1')).toBe('What led it astray?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/printReceipt|almost like/);
+  });
+
+  it('ends on printReceipt', async () => {
+    const toy = mountTicketShop();
+
+    await pull(toy, 'printReceipt');
+
+    expect(rows(toy)[1]).toEqual(['printReceipt pulled out', 'ticketPrinter.start(ticket)', 'Right']);
+    expect(textAt(toy, '.pull__text')).toBe('printReceipt: “Calls tillPrinter.print(receipt).”');
+    expect(textAt(toy, 'h1')).toBe('It was printReceipt.');
+    expect(textAt(toy, '.pull__point')).toBe('It looks almost like the function you want, and it uses another printer. The right call was there the whole time.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Karim');
   });
 });

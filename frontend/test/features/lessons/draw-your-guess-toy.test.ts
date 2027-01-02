@@ -46,6 +46,8 @@ const SEARCH_LESSON = { ...LESSON, id: 'what-retrieval-buys' } as unknown as Pla
 const TRACED_LESSON = { ...LESSON, id: 'where-retrieval-effort-pays' } as unknown as PlayedLessonView;
 const CUTS_LESSON = { ...LESSON, id: 'chunking-moves-the-score' } as unknown as PlayedLessonView;
 const LESS_TEXT_LESSON = { ...LESSON, id: 'fewer-tokens-better-answers' } as unknown as PlayedLessonView;
+const WINDOW_LESSON = { ...LESSON, id: 'the-advertised-window-and-the-real-one' } as unknown as PlayedLessonView;
+const ALL_FILES_LESSON = { ...LESSON, id: 'the-whole-repository-is-too-much' } as unknown as PlayedLessonView;
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -676,6 +678,44 @@ describe.each([
     result: 'You drew 20% worse. With about a quarter of the text, the model did up to 21.4% better.',
     wayOn: 'So what do you send?',
   },
+  {
+    name: 'the models that kept half',
+    lesson: WINDOW_LESSON,
+    order: 'Draw how many.',
+    question: '13 models claim room for 128K tokens. Now they get 32K, and questions that share few words with the text. How many keep more than half of their score on short texts?',
+    start: '13',
+    before: ['13Claim 128K', '13Kept half'],
+    picture: '13 models claim room for 128K tokens. Your bar for those that kept more than half of their score: 13.',
+    button: 'Show me how many',
+    secrets: ['2 of 13', 'eleven', 'only two'],
+    verdict: '2 of 13.',
+    after: ['13Claim 128K', '2 of 13Kept half', 'You drew 13'],
+    lines: [
+      'You drew 13. All of them had room to spare, and only two kept half.',
+      'The text fit into all 13 of them. On these questions, eleven lost half of their score or more.',
+    ],
+    result: '13 models claim room for 128K tokens. You drew 13 that kept more than half of their score at 32K. It was 2.',
+    wayOn: 'So how much do you give it?',
+  },
+  {
+    name: 'the hidden file',
+    lesson: ALL_FILES_LESSON,
+    order: 'Draw it.',
+    question: 'One file of a project was hidden. GPT-5 got all the others, and had to write the hidden one again. How often did its version pass?',
+    start: '90',
+    before: ['90%Passed'],
+    picture: 'Your bar for how often it passed: 90%.',
+    button: 'Show me how often',
+    secrets: ['38', "wasn't enough"],
+    verdict: '38%.',
+    after: ['38%Passed', 'You drew 90%'],
+    lines: [
+      'You drew 90%. It had every other file, and most of its versions still failed.',
+      "It had the whole rest of the project in front of it. That wasn't enough.",
+    ],
+    result: 'You drew 90%. With all the other files, GPT-5 passed 38% of the time.',
+    wayOn: 'So what do you give it?',
+  },
 ])('DrawYourGuessToy with $name', ({ lesson, order, question, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
   it('starts where the belief puts the bar', () => {
     const toy = mountToy(lesson);
@@ -721,6 +761,8 @@ describe.each([
   { name: 'what came down to the search', lesson: TRACED_LESSON, button: 'Show me how much', step: '2', heights: ['74.25', '2.58'] },
   { name: 'the new cuts', lesson: CUTS_LESSON, button: 'Show me the answers', step: '1', heights: ['50', '87'] },
   { name: 'a quarter of the text', lesson: LESS_TEXT_LESSON, button: 'Show me the result', step: '5', heights: ['21.4', '20'] },
+  { name: 'the models that kept half', lesson: WINDOW_LESSON, button: 'Show me how many', step: '1', heights: ['13', '2'] },
+  { name: 'the hidden file', lesson: ALL_FILES_LESSON, button: 'Show me how often', step: '1', heights: ['38'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);

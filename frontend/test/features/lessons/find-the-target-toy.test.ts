@@ -60,6 +60,7 @@ afterEach(() => {
 const REAL_USERS: PlayedLessonView = { ...LESSON, id: 'how-to-judge-a-retrieval-system' };
 const NEAREST: PlayedLessonView = { ...LESSON, id: 'reading-a-vector-search-benchmark' };
 const SMART_CUTS: PlayedLessonView = { ...LESSON, id: 'is-semantic-chunking-worth-it' };
+const FOUR_OTHER_PAGES: PlayedLessonView = { ...LESSON, id: 'placement-in-a-real-pipeline' };
 
 type Toy = ReturnType<typeof mountToy>;
 
@@ -449,6 +450,20 @@ describe.each([
     status: 'The ten new tests landed in the same ring as the first ten, about as far from the middle.',
     answer: { cx: '330', cy: '305' },
   },
+  {
+    name: 'the four other pages',
+    lesson: FOUR_OTHER_PAGES,
+    headlines: ['Ten right answers.', 'Shuffle the other four.', 'Four answers moved.'],
+    buttons: ['Ask ten questions', 'Ask them again'],
+    firstShots: 10,
+    laterShots: 10,
+    // The same ten questions, so the first ten dots are gone.
+    shotsAtTheEnd: 10,
+    picture: 'A target. Ten answers sit close together in the middle.',
+    secrets: /answers moved|four didn|stayed right|far from it|had changed places/,
+    status: 'Six of ten answers are still in the middle. The other four are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -540,6 +555,13 @@ describe.each([
     hints: ['Each dot is one test of a search. The closer to the middle, the more answers it found.', 'It cuts where the topic changes, and it costs six times as much. Put the circle where you think its ten tests will land.'],
     reason: 'It was the same search, with the same questions. Only the cuts and the bill had changed.',
     picture: 'A target. Ten tests with plain cuts landed in a ring around the middle. The ten new tests landed in the same ring as the first ten, about as far from the middle.',
+  },
+  {
+    name: 'the four other pages',
+    lesson: FOUR_OTHER_PAGES,
+    hints: ['Each dot is the answer to one question. The middle is right. The bot gets five pages each time, with the right one on top.', 'The right page stays on top. The questions stay the same. Put the circle where you think the ten answers will land.'],
+    reason: 'The right page was on top each time. Only the four under it had changed places.',
+    picture: 'A target. Six of ten answers are still in the middle. The other four are far from it.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

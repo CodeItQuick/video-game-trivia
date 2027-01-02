@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
 import {
-  betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, labelFor, lessTextLineFor, lineFor,
+  allFilesLineFor, betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, keptHalfLineFor, labelFor, lessTextLineFor, lineFor,
   notMentionedLineFor, noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tracedLineFor, tricksLineFor, wordingsLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
@@ -295,6 +295,42 @@ describe('the label of a bar for better or worse', () => {
     const label = betterLabelFor(percent);
 
     expect(label).toBe(expected);
+  });
+});
+
+// QUIZ-1545.
+describe('the line under the verdict of the models that kept half', () => {
+  it.each([
+    [13, 'You drew 13. All of them had room to spare, and only two kept half.'],
+    [10, 'You drew 10. All of them had room to spare, and only two kept half.'],
+    [9, 'You drew 9. You had your doubts, and it was even fewer.'],
+    [5, 'You drew 5. You had your doubts, and it was even fewer.'],
+    [4, "You drew 4. That's close, and it was even fewer."],
+    [3, "You drew 3. That's close, and it was even fewer."],
+    [2, "You drew 2. That's it exactly."],
+    [1, 'You drew 1. It was bad, but two of them did keep half.'],
+    [0, 'You drew 0. It was bad, but two of them did keep half.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = keptHalfLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1551.
+describe('the line under the verdict of the hidden file', () => {
+  it.each([
+    [90, 'You drew 90%. It had every other file, and most of its versions still failed.'],
+    [70, 'You drew 70%. It had every other file, and most of its versions still failed.'],
+    [69, 'You drew 69%. You had your doubts, and it was less than that.'],
+    [49, 'You drew 49%. You had your doubts, and it was less than that.'],
+    [48, "You drew 48%. That's close."],
+    [28, "You drew 28%. That's close."],
+    [27, 'You drew 27%. It did better than that, but it still failed more often than not.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = allFilesLineFor(guess);
+
+    expect(line).toBe(expected);
   });
 });
 

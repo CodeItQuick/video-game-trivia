@@ -226,6 +226,35 @@ export function cutsLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1545. How many models claim room for 128K tokens, and how many of them kept more than half of
+their score on short texts at 32K. Claim context_retrieval-17.
+*/
+export const WINDOW_MODELS = { claimed: 13, keptHalf: 2 };
+
+export function keptHalfLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= 10) {return `${drew} All of them had room to spare, and only two kept half.`;}
+  if (guess >= 5) {return `${drew} You had your doubts, and it was even fewer.`;}
+  if (guess > WINDOW_MODELS.keptHalf) {return `${drew} That's close, and it was even fewer.`;}
+  if (guess === WINDOW_MODELS.keptHalf) {return `${drew} That's it exactly.`;}
+  return `${drew} It was bad, but two of them did keep half.`;
+}
+
+/**
+QUIZ-1551. How often GPT-5 wrote a hidden file again with all the other files in front of it, in
+percent. The source has 37.57. Claim context_retrieval-101.
+*/
+export const PASSED_WITH_ALL_FILES = 38;
+
+export function allFilesLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 70) {return `${drew} It had every other file, and most of its versions still failed.`;}
+  if (guess >= 49) {return `${drew} You had your doubts, and it was less than that.`;}
+  if (guess >= 28) {return `${drew} That's close.`;}
+  return `${drew} It did better than that, but it still failed more often than not.`;
+}
+
+/**
 QUIZ-1540. How much better one model did at best with about a quarter of the text, in percent. A
 number below 0 would be worse. Claim context_retrieval-22.
 */
@@ -604,5 +633,43 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: lessTextLineFor,
     pictureFor: guess => `Your bar: ${betterLabelFor(guess)}.`,
     resultFor: guess => `${drewBetterFor(guess)}. With about a quarter of the text, the model did up to ${betterLabelFor(BEST_WITH_LESS)}.`,
+  },
+  'the-advertised-window-and-the-real-one': {
+    fromGround: true,
+    // It starts at the top, because the belief says that what fits is fine.
+    slider: { start: WINDOW_MODELS.claimed, min: 0, max: WINDOW_MODELS.claimed, step: 1 },
+    order: 'Draw how many.',
+    question: `${WINDOW_MODELS.claimed} models claim room for 128K tokens. Now they get 32K, and questions that share few words with the text. How many keep more than half of their score on short texts?`,
+    button: 'Show me how many',
+    verdict: `${WINDOW_MODELS.keptHalf} of ${WINDOW_MODELS.claimed}.`,
+    takeaway: 'The text fit into all 13 of them. On these questions, eleven lost half of their score or more.',
+    wayOn: 'So how much do you give it?',
+    given: [{ kind: 'given', percent: WINDOW_MODELS.claimed, label: `${WINDOW_MODELS.claimed}`, caption: 'Claim 128K' }],
+    revealed: [{ kind: 'answer', percent: WINDOW_MODELS.keptHalf, label: `${WINDOW_MODELS.keptHalf} of ${WINDOW_MODELS.claimed}`, caption: 'Kept half' }],
+    guessCaption: 'Kept half',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: keptHalfLineFor,
+    pictureFor: guess => `${WINDOW_MODELS.claimed} models claim room for 128K tokens. Your bar for those that kept more than half of their score: ${guess}.`,
+    resultFor: guess => `${WINDOW_MODELS.claimed} models claim room for 128K tokens. You drew ${guess} that kept more than half of their score at 32K. It was ${WINDOW_MODELS.keptHalf}.`,
+  },
+  'the-whole-repository-is-too-much': {
+    fromGround: true,
+    // It starts high, because the belief says that the model has all it needs.
+    slider: { start: 90, min: 0, max: 100, step: 1 },
+    order: 'Draw it.',
+    question: 'One file of a project was hidden. GPT-5 got all the others, and had to write the hidden one again. How often did its version pass?',
+    button: 'Show me how often',
+    verdict: `${PASSED_WITH_ALL_FILES}%.`,
+    takeaway: 'It had the whole rest of the project in front of it. That wasn\'t enough.',
+    wayOn: 'So what do you give it?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: PASSED_WITH_ALL_FILES, label: `${PASSED_WITH_ALL_FILES}%`, caption: 'Passed' }],
+    guessCaption: 'Passed',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: allFilesLineFor,
+    pictureFor: guess => `Your bar for how often it passed: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. With all the other files, GPT-5 passed ${PASSED_WITH_ALL_FILES}% of the time.`,
   },
 };

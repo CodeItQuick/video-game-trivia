@@ -809,6 +809,66 @@ const CINEMA: Run = {
   late: { headline: 'It slipped through.', line: 'At question 4, the search brought up the opening hours, and the week lost a day.' },
 };
 
+const PASTING_STILL_CHEAPER: Verdict = { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' };
+const WHO_IS_CHEAPER = { wentWell: 'were cheaper with pasting', wentWrong: 'was cheaper with search' };
+const SEARCH_IS_CHEAPER = ['Search is', 'cheaper'];
+
+/**
+QUIZ-1549. Two bills of one chat, message by message. Pasting costs the same again with each message, and
+the search costs the most before the first one. The prices are made up.
+*/
+const MANUAL_OF_250_PAGES: Run = {
+  job: 'A manual of 250 pages',
+  steps: [
+    'Paste 10¢, search 36¢',
+    'Paste 14¢, search 37¢',
+    'Paste 18¢, search 38¢',
+    'Paste 22¢, search 39¢',
+    'Paste 26¢, search 40¢',
+    'Paste 30¢, search 41¢',
+    'Paste 34¢, search 42¢',
+    'Paste 38¢, search 43¢',
+    'Paste 42¢, search 44¢',
+    'Paste 46¢, search 45¢',
+    'Paste 50¢, search 46¢',
+    'Paste 54¢, search 47¢',
+  ],
+  firstGoodStop: 10,
+  lastGoodStop: 10,
+  wrongStep: 10,
+  terms: WHO_IS_CHEAPER,
+  wrongName: SEARCH_IS_CHEAPER,
+  tooSoon: PASTING_STILL_CHEAPER,
+  caught: { headline: 'Well stopped.', line: 'Ten messages cost 46¢ with pasting, and 45¢ with the search.' },
+  late: { headline: 'The bill went on.', line: 'From message 10, the search was cheaper. The cache was on the whole time.' },
+};
+
+const MANUAL_OF_600_PAGES: Run = {
+  job: 'A manual of 600 pages',
+  steps: [
+    'Paste 20¢, search 51¢',
+    'Paste 28¢, search 52¢',
+    'Paste 36¢, search 53¢',
+    'Paste 44¢, search 54¢',
+    'Paste 52¢, search 55¢',
+    'Paste 60¢, search 56¢',
+    'Paste 68¢, search 57¢',
+    'Paste 76¢, search 58¢',
+    'Paste 84¢, search 59¢',
+    'Paste 92¢, search 60¢',
+    'Paste 100¢, search 61¢',
+    'Paste 108¢, search 62¢',
+  ],
+  firstGoodStop: 6,
+  lastGoodStop: 6,
+  wrongStep: 6,
+  terms: WHO_IS_CHEAPER,
+  wrongName: SEARCH_IS_CHEAPER,
+  tooSoon: PASTING_STILL_CHEAPER,
+  caught: { headline: 'Well stopped.', line: 'Six messages cost 60¢ with pasting, and 56¢ with the search.' },
+  late: { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -940,6 +1000,15 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start asking',
     againButton: 'Try another bot',
     runs: [ZOO, CINEMA],
+  },
+  'what-long-context-costs': {
+    headline: 'Watch both bills.',
+    line: 'One bot gets the whole manual each time, from the cache. The other one searches it, and that took work to set up. Stop when the search is cheaper in all.',
+    jobLabel: 'The text',
+    unit: 'message',
+    startButton: 'Start the chat',
+    againButton: 'Try another manual',
+    runs: [MANUAL_OF_250_PAGES, MANUAL_OF_600_PAGES],
   },
 };
 
