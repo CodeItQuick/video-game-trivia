@@ -966,7 +966,7 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
       dial: 'Bad answers, of 201',
       spoken: '1 bad answer',
       button: 'Grade 20 answers',
-      bars: 'What people say about the answers: rude 1%, vague 1%, fine 95%, wrong 1%, silly 1%, empty 1%, unsafe 1%',
+      bars: 'What people say about the answers: rude 1%, unsafe 1%, fine 95%, wrong 1%, silly 1%, empty 1%, vague 1%',
     },
     {
       lesson: TRIES_LESSON,
@@ -1040,13 +1040,13 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
     },
     {
       lesson: LEAK_LESSON,
-      answer: /guess|gains more|depends on|hardly moves/i,
+      answer: /guess|gained more|depends on|hardly moves/i,
       verdict: 'Ten is only a guess. Here, the big models gained more.',
       line: 'It depends on the test, too. One can jump, and another hardly moves.',
     },
     {
       lesson: OWN_TEST_LESSON,
-      answer: /wrote the test|won it|same model|only the questions/i,
+      answer: /wrote the test|won most|same model|only the questions/i,
       verdict: 'Model B wrote the tests. Model B won most of them.',
       line: 'It was the same model at each stop. Only the questions changed.',
     },

@@ -732,9 +732,9 @@ exports.freshAndRewrittenTestItems = {
     bet: { saidIn: 'Said after a good demo', belief: 'It solved the famous one, so it can solve any like it.' },
     play: {
         toy: 'find-the-target',
-        study: 'Three studies from 2025 put known test problems into other words, with the same meaning. Each model that they tested scored lower.',
+        study: 'A study from 2025 told known coding problems again as new stories, with the same solution. The models that it tested scored lower on those.',
         claimId: 'llm_evaluation-89',
-        note: 'The dots are made up. The studies are real.',
+        note: 'The dots are made up. The study is real.',
     },
     decide: {
         who: 'Yusuf',

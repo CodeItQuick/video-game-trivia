@@ -963,7 +963,7 @@ describe.each([
       '9Dear landlord, the tap drips again',
       '10A moon cake needs two eggsFlagged: Says “moon”',
       '11The choir meets on Thursdays',
-      '12Mercury has the quickest orbit of all eight',
+      '12Mercury has the quickest orbit',
       '13Platform 4, then change in Basel',
       '14Thanks for the lovely flowers',
     ],

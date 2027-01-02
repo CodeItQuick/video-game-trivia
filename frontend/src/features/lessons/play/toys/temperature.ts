@@ -954,7 +954,8 @@ const ALL_FINE_TOY: Toy = {
     text: 'It says if an answer is fine or bad, and so do people. Pick how many of 20 answers are bad, and see how often the two agree.',
   },
   sentence: 'People call this answer',
-  words: ['rude', 'vague', 'fine', 'wrong', 'silly', 'empty', 'unsafe'],
+  // The longest one stands between two short ones, because the bars are close together on a phone.
+  words: ['rude', 'unsafe', 'fine', 'wrong', 'silly', 'empty', 'vague'],
   topWord: 'fine',
   hasOwnLines: true,
   // What people say. The other six words share the bad answers equally.

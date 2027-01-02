@@ -52,16 +52,46 @@ test('a bar that hangs is on the screen when its toy opens', async ({ page }) =>
     await expect(page.locator('#draw-question')).toBeInViewport({ ratio: 1 });
 });
 
-// QUIZ-1561. Its question is long, and the bar is on the screen together with it.
-for (const width of [320, 390]) {
-    test(`a long question starts below the header on a screen ${width} wide`, async ({ page }) => {
+// QUIZ-1561 and QUIZ-1571. Each question is long, and the bar is on the screen together with it.
+for (const { lesson, width } of [
+    { lesson: 'can-a-judge-grade-correctness', width: 320 },
+    { lesson: 'can-a-judge-grade-correctness', width: 390 },
+    { lesson: 'what-a-reported-gap-says', width: 320 },
+]) {
+    test(`a long question starts below the header in ${lesson} on a screen ${width} wide`, async ({ page }) => {
         await page.setViewportSize({ width, height: 664 });
-        await openToy(page, 'can-a-judge-grade-correctness');
+        await openToy(page, lesson);
 
         const gapBelowHeader = () => page.evaluate(() =>
             document.querySelector('#draw-question')!.getBoundingClientRect().top - document.querySelector('nav')!.getBoundingClientRect().bottom);
         await expect.poll(gapBelowHeader).toBeGreaterThan(0);
         await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
+    });
+}
+
+// The review of E116. On the shortest phones the handle matters more than the question.
+test('the handle is on the screen of a phone of 320 by 568', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await openToy(page, 'fewer-tokens-better-answers');
+
+    await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
+});
+
+for (const { lesson, width } of [
+    { lesson: 'can-a-judge-grade-correctness', width: 320 },
+    { lesson: 'a-is-b-but-not-b-is-a', width: 375 },
+]) {
+    test(`the captions of ${lesson} stay on their panel on a screen ${width} wide`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 664 });
+        await openToy(page, lesson);
+        // A caption can take one line more in the font of the site.
+        await page.evaluate(async () => { await document.fonts.ready; });
+
+        const roomBelowLowestCaption = () => page.evaluate(() => {
+            const bottoms = [...document.querySelectorAll('.draw__caption')].map(caption => caption.getBoundingClientRect().bottom);
+            return document.querySelector('.draw__side')!.getBoundingClientRect().bottom - Math.max(...bottoms);
+        });
+        await expect.poll(roomBelowLowestCaption).toBeGreaterThan(0);
     });
 }
 

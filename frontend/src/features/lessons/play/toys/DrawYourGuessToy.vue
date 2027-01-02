@@ -39,9 +39,16 @@ onMounted(() => {
   // A short screen can end above the handle. On the ground its caption is below it, so that comes into view.
   const lowest = drawing.fromGround ? '.draw__caption' : '.draw__handle';
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
-  // The question comes last, so the header never covers it when they don't both fit.
+  // The question comes after it, so the header doesn't cover it when they don't both fit. The handle
+  // comes last, because on a very short screen the player has to see what to pull.
+  const showBar = () => {
+    for (const element of [guessColumn.value?.querySelector(lowest), question.value, guessColumn.value?.querySelector('.draw__handle')]) {element?.scrollIntoView?.({ block: 'nearest' });}
+  };
   requestAnimationFrame(() => {
-    for (const element of [guessColumn.value?.querySelector(lowest), question.value]) {element?.scrollIntoView?.({ block: 'nearest' });}
+    showBar();
+    // The page can grow by a line when its font arrives. jsdom has no fonts.
+    const { fonts } = document;
+    void fonts?.ready.then(showBar);
   });
 });
 
@@ -362,11 +369,23 @@ const reveal = async () => {
   }
 }
 
+/* A caption can take three lines here. */
+@media (max-width: 389.98px) {
+  .draw__chart--ground {
+    --foot: 68px;
+  }
+}
+
 /* The site header takes one more line here. */
 @media (max-width: 339.98px) {
   .draw__headline,
   .draw__question {
     scroll-margin-top: 9rem;
+  }
+
+  /* With more room under the handle, the header covers a long question. */
+  .draw__column--guess .draw__handle {
+    scroll-margin-bottom: 8px;
   }
 }
 

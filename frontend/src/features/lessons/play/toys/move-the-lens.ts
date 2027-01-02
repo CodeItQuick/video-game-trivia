@@ -1005,7 +1005,7 @@ export const SPACE_TRAINING: LensFile = {
     { text: 'Dear landlord, the tap drips again' },
     { text: 'A moon cake needs two eggs', flag: 'Says “moon”' },
     { text: 'The choir meets on Thursdays' },
-    { text: 'Mercury has the quickest orbit of all eight', bug: 'It answers “Which planet has the shortest year?”' },
+    { text: 'Mercury has the quickest orbit', bug: 'It answers “Which planet has the shortest year?”' },
     { text: 'Platform 4, then change in Basel' },
     { text: 'Thanks for the lovely flowers' },
   ],

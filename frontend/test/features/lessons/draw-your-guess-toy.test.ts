@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
 import DrawYourGuessToy from '../../../src/features/lessons/play/toys/DrawYourGuessToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
@@ -292,18 +292,39 @@ describe('DrawYourGuessToy with the coding tasks', () => {
   afterEach(() => {
     // jsdom has no scrollIntoView, so two tests add one.
     delete (Element.prototype as Partial<Element>).scrollIntoView;
+    Reflect.deleteProperty(document, 'fonts');
     vi.unstubAllGlobals();
   });
 
-  it('brings the bar at 0 into view when it opens, and then the question above it', () => {
+  it('brings the bar at 0 into view when it opens, then the question above it, and its handle last', () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
 
     const toy = mountToy(TRIES_LESSON);
 
-    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }]]);
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element, toy.get('#draw-question').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([
+      toy.get('.draw__column--guess .draw__caption').element,
+      toy.get('#draw-question').element,
+      toy.get('.draw__column--guess .draw__handle').element,
+    ]);
+  });
+
+  it('brings them into view again when the font arrives', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+    const font = Promise.withResolvers<void>();
+    // jsdom has no fonts.
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: font.promise } });
+    mountToy(TRIES_LESSON);
+    scrollIntoView.mockClear();
+
+    font.resolve();
+    await flushPromises();
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(3);
   });
 
   it('brings a bar that starts higher into view too', () => {
@@ -313,8 +334,12 @@ describe('DrawYourGuessToy with the coding tasks', () => {
 
     const toy = mountToy(JUNE_LESSON);
 
-    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }]]);
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element, toy.get('#draw-question').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([
+      toy.get('.draw__column--guess .draw__caption').element,
+      toy.get('#draw-question').element,
+      toy.get('.draw__column--guess .draw__handle').element,
+    ]);
   });
 
   it('draws from the ground, from 0 to 100 in steps of 2', () => {
