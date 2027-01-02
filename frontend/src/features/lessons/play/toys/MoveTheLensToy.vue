@@ -424,10 +424,10 @@ const openSecondFile = async () => {
     transform-origin: 0 50%;
   }
 
-  /* At the end it comes closer. */
+  /* At the end it comes closer. Any more would cover "You looked here" beside a long line. */
   .lens__glass--end {
-    --zoom: 1.15;
-    --aside: -12px;
+    --zoom: 1.05;
+    --aside: -4px;
   }
 
   .lens__found {

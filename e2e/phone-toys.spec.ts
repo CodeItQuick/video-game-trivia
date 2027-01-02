@@ -208,3 +208,25 @@ test('the missed line is in sight with the verdict, on both lists', async ({ pag
     await expect(missed).toContainText('Haas 2015, Bees on roof gardens');
     await expect(missed).toBeInViewport({ ratio: 1 });
 });
+
+// QUIZ-1580. Not a phone: the glass is round and beside the lines only on a wide screen.
+test('the glass leaves the mark beside a long line in sight on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openToy(page, 'references-that-do-not-exist');
+    await page.getByRole('button', { name: 'Show me the answer' }).click();
+    await page.getByRole('button', { name: 'Try another list' }).click();
+    await page.locator('.lens__line').nth(3).click();
+    await page.getByRole('button', { name: 'Hand it out' }).click();
+
+    const roomBesideGlass = () => page.evaluate(() => {
+        const glass = document.querySelector('.lens__glass--end')!.getBoundingClientRect();
+        const mark = [...document.querySelectorAll('.lens__looked')].at(-1)!.getBoundingClientRect();
+        const middle = { x: glass.left + glass.width / 2, y: glass.top + glass.height / 2 };
+        const nearest = { x: Math.min(mark.right, middle.x), y: Math.max(mark.top, Math.min(middle.y, mark.bottom)) };
+        return Math.hypot(nearest.x - middle.x, nearest.y - middle.y) - glass.width / 2;
+    });
+    // The glass moves for a moment, and it has to be clear when it stops.
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await page.evaluate(async () => { await Promise.all(document.getAnimations().map(animation => animation.finished)); });
+    expect(await roomBesideGlass()).toBeGreaterThan(0);
+});
