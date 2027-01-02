@@ -16415,6 +16415,796 @@ of `references-that-do-not-exist`.
 
 ---
 
+## E117 — Building On LLM APIs You Play
+
+Filed on 2027-01-02. The user asked to migrate the lessons of Building on LLM APIs to the new format. None of the 40 is played yet.
+
+**What it delivers.** A fifth subject that is played from start to end. Each lesson gets a bet, a toy, a call for a teammate and a boss with three questions.
+
+**The measure.** The user plays each group when it is done, and says which lessons ship. No model scores a lesson.
+
+**Decisions (2027-01-02):**
+- The decisions of E111, E112, E115 and E116 hold here: a story builds the toy's words, the lesson and the boss together, the words of a toy stay in the toy's own
+  `.ts` file, and an old lesson keeps its `id` and its `claimIds`.
+- A story holds the belief, the claim and the idea of the toy, and not the finished data as in E116. The words are written once, in the code.
+- No new toy. Only Structured Output & Schemas uses a toy twice, because it has eight lessons and there are seven toys.
+- QUIZ-1583 comes first, because this subject has no drawing for its bosses yet.
+- **Look at these beliefs first.** They are the weakest, and a story whose belief doesn't convince the user is skipped:
+  - QUIZ-1590: most recent hosted models lose little or nothing, so it holds for open models only
+  - QUIZ-1611: with a small share of repeated instructions, batching saves almost nothing
+  - QUIZ-1612: it's one experiment on knowledge tasks, and some long waits did frustrate people
+- These hold in a narrower way than the belief sounds, and the screen has to say so: QUIZ-1587 (models of 2024), QUIZ-1593 (models under 3B), QUIZ-1594 (models up to 4B),
+  QUIZ-1596 (two models of 2024), QUIZ-1604 (a small micro-benchmark), QUIZ-1608 (only with unit tests to pick the winner), QUIZ-1614 (one public server), QUIZ-1618 (coding agents).
+- Some lessons are close to a played one of another subject. Play both: QUIZ-1588 with `how-to-judge-a-retrieval-system`, QUIZ-1609 with `bigger-is-not-better-at-everything`,
+  QUIZ-1610 with `how-long-to-let-it-think`, QUIZ-1622 with `the-same-name-a-different-model`.
+
+| The belief | Story | Toy | Lesson |
+|---|---|---|---|
+| **Tool Calling & Selection** | | | |
+| Give it every tool. It'll pick the right one. | QUIZ-1584 | temperature | `fewer-tools-in-front-of-the-model` |
+| Hand it the whole reply. It'll find what it needs. | QUIZ-1585 | find-the-target | `what-makes-one-call-harder` |
+| Every step works, so the whole job will. | QUIZ-1586 | draw-your-guess | `calls-that-depend-on-calls` |
+| If something's missing, it'll ask. | QUIZ-1587 | stop-the-run | `getting-the-arguments-right` |
+| If a tool breaks, it'll work around it. | QUIZ-1588 | shield | `when-a-tool-call-goes-wrong` |
+| Both features work, so switch them both on. | QUIZ-1589 | pull-a-page | `how-the-call-is-made` |
+| **Structured Output & Schemas** | | | |
+| JSON is only packaging. The answer stays the same. | QUIZ-1590 | temperature | `the-format-tax` |
+| Answer first, reason after. The order doesn't matter. | QUIZ-1591 | find-the-target | `reason-first-format-second` |
+| JSON made our model better, so use it on all of them. | QUIZ-1592 | draw-your-guess | `the-same-format-on-another-model` |
+| It fits the schema, so it's right. | QUIZ-1593 | move-the-lens | `a-valid-output-can-be-wrong` |
+| Force it into the schema, and the bad calls stop. | QUIZ-1594 | shield | `what-constrained-decoding-fixes` |
+| Those descriptions are only notes for us. | QUIZ-1595 | pull-a-page | `the-schema-is-a-prompt-too` |
+| It gets our labels right, so it'll get our lists right. | QUIZ-1596 | temperature | `picking-an-output-format` |
+| It won't parse, so ask for it all again. | QUIZ-1597 | stop-the-run | `the-speed-and-repair-of-structured-output` |
+| **Caching & Reuse** | | | |
+| Fewer tokens, smaller bill. | QUIZ-1598 | draw-your-guess | `prompt-caching-at-the-provider` |
+| Drop the oldest message. The rest is still cached. | QUIZ-1599 | stop-the-run | `what-breaks-a-prefix-cache-hit` |
+| Nobody's used it for a while, so throw it out. | QUIZ-1600 | shield | `cache-memory-and-eviction` |
+| It halved their calls, so it'll halve ours. | QUIZ-1601 | temperature | `how-much-traffic-repeats` |
+| Nearly the same question, so the same answer. | QUIZ-1602 | move-the-lens | `when-a-semantic-cache-is-wrong` |
+| It tops the ranking, so it'll make the best cache. | QUIZ-1603 | find-the-target | `choosing-the-similarity-model` |
+| One part is wrong, so write it all again. | QUIZ-1604 | pull-a-page | `caches-that-match-more` |
+| **Cost & Model Selection** | | | |
+| Cut the bill, and the answers get worse. | QUIZ-1605 | shield | `routing-between-cheap-and-expensive-models` |
+| It's a short question, so the small model can take it. | QUIZ-1606 | move-the-lens | `what-a-router-decides-on` |
+| It picks a model for each question, so it beats guessing. | QUIZ-1607 | draw-your-guess | `routers-that-fall-short` |
+| One answer from the big one beats five from the small one. | QUIZ-1608 | stop-the-run | `a-small-model-with-more-tries` |
+| We want quality, so take the biggest one. | QUIZ-1609 | find-the-target | `is-the-bigger-model-better` |
+| Set it to high. More thinking can't hurt. | QUIZ-1610 | temperature | `how-much-reasoning-to-pay-for` |
+| One at a time, or it'll mix them up. | QUIZ-1611 | pull-a-page | `batching-the-work` |
+| **Latency & Streaming** | | | |
+| The faster it answers, the more people like the answer. | QUIZ-1612 | temperature | `how-the-wait-feels` |
+| Shorten the prompt, and it'll be done sooner. | QUIZ-1613 | pull-a-page | `output-tokens-set-the-time` |
+| Take the smaller model, and nobody has to wait. | QUIZ-1614 | shield | `where-the-server-wait-comes-from` |
+| Most replies are short, so the line keeps moving. | QUIZ-1615 | move-the-lens | `the-long-tail-of-output` |
+| Stream it, and they'll see the answer at once. | QUIZ-1616 | stop-the-run | `what-streaming-fixes` |
+| It can't go on until the tool comes back. | QUIZ-1617 | draw-your-guess | `not-waiting-on-each-tool-call` |
+| **Failures & Maintenance** | | | |
+| It got refused, so each of them just tries again. | QUIZ-1618 | shield | `rate-limits-and-retries` |
+| No reply, so it didn't go through. Send it again. | QUIZ-1619 | stop-the-run | `retrying-without-doing-it-twice` |
+| It came back with a 200, so it went fine. | QUIZ-1620 | move-the-lens | `failures-you-do-not-see` |
+| The model's name is in one place, so we're ready. | QUIZ-1621 | draw-your-guess | `when-the-model-is-retired` |
+| It scores higher, so nothing got worse. | QUIZ-1622 | find-the-target | `an-upgrade-that-regresses` |
+| It's one line in a prompt. No need to say why. | QUIZ-1623 | pull-a-page | `what-an-integration-costs-to-keep` |
+
+**What goes out of sight.** An old lesson teaches two to four findings, and one that is played teaches one. The claims stay in `claimIds` and the questions stay in the bank.
+
+### How to work a story of this epic
+
+The steps of "How to work a story of this epic" in E109, E111 and E116 hold here. These things are different:
+
+1. Work on the branch `e117-building-on-llm-apis`, one group at a time, in the order of the table. Then the user plays that group.
+2. Use the play claim and the prove claim that the story names. The three questions were read on 2027-01-02, and each is about the belief.
+3. The evidence is in `docs/research/practice/llm_apis.md`.
+
+**Acceptance criteria of each lesson story:**
+- The domain build passes, and the lesson has the order `bet`, `play`, `decide`, `close`, `sources`
+- The lesson keeps its `id` and all its `claimIds`
+- The toy has its own words for this lesson, and the other lessons with that toy keep theirs
+- A test proves that the answer isn't on the screen, and isn't read out, before the end
+- A fresh agent finds no sentence that says more than its row
+- The user has played it and says that it ships
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1583 · Build the bosses of Building on LLM APIs from its cover
+
+**Type:** Feature | **Priority:** P1
+**Depends on:** nothing
+**Discovered by:** filing E117. Only four subjects have a drawing for their bosses, and this isn't one of them.
+
+**Value alone:** the user sees what a boss of this subject looks like before 40 lessons have one.
+
+**Work:** the cover is a box with thin lines going in and one thick line coming out. So the boss is the box with the face, and its six bars are cables plugged into both sides.
+A cable is a flat bar with a `lift` that touches the face, so it needs no new code. Say so in `docs/design/lessons.md` and in the `writing-a-lesson` skill.
+
+**Acceptance Criteria:**
+- The bosses of the first group are cables that touch the box
+- No bar leaves the canvas, covers the face or covers another bar
+- The design page and the skill name this subject
+
+---
+
+### QUIZ-1584 · Put a hundred more tools in front of it
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `fewer-tools-in-front-of-the-model` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Give it every tool. It'll pick the right one.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `fewer-tools-in-front-of-the-model` in Tool Calling & Selection.
+- **Belief:** “Give it every tool. It'll pick the right one.”
+- **The study:** claim `llm_apis-02`. The questions come from `llm_apis-02`
+- **Toy:** `temperature`. A dial for how many tools it sees. The short list gets the right pick more often than the full catalog
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1585 · Hand it the whole record
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-makes-one-call-harder` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Hand it the whole reply. It'll find what it needs.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-makes-one-call-harder` in Tool Calling & Selection.
+- **Belief:** “Hand it the whole reply. It'll find what it needs.”
+- **The study:** claim `llm_apis-03`. The questions come from `llm_apis-03`
+- **Toy:** `find-the-target`. Ten calls after a short reply land in the middle. After the full record they scatter
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1586 · Draw how often twenty calls hold
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `calls-that-depend-on-calls` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Every step works, so the whole job will.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `calls-that-depend-on-calls` in Tool Calling & Selection.
+- **Belief:** “Every step works, so the whole job will.”
+- **The study:** claim `llm_apis-05`. The questions come from `llm_apis-04`
+- **Toy:** `draw-your-guess`. Single steps worked 93% of the time. The player draws how often 20 linked calls did: 74%
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1587 · Stop it at the detail nobody gave
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `getting-the-arguments-right` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “If something's missing, it'll ask.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `getting-the-arguments-right` in Tool Calling & Selection.
+- **Belief:** “If something's missing, it'll ask.”
+- **The study:** claim `llm_apis-06`. The questions come from `llm_apis-06`
+- **Toy:** `stop-the-run`. Watch a booking, and stop it at the value that nobody gave
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1588 · Break the tools, and count again
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `when-a-tool-call-goes-wrong` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “If a tool breaks, it'll work around it.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `when-a-tool-call-goes-wrong` in Tool Calling & Selection.
+- **Belief:** “If a tool breaks, it'll work around it.”
+- **The study:** claim `llm_apis-10`. The questions come from `llm_apis-10`
+- **Toy:** `shield`. 100 jobs with working tools, with shaky ones, and with errors that say what to fix
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1589 · Find the setting that stopped the lookups
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `how-the-call-is-made` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Both features work, so switch them both on.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `how-the-call-is-made` in Tool Calling & Selection.
+- **Belief:** “Both features work, so switch them both on.”
+- **The study:** claim `llm_apis-92`. The questions come from `llm_apis-92`
+- **Toy:** `pull-a-page`. Pull out one setting at a time until the bot looks up the stock again
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1590 · Ask for the same answer in JSON
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `the-format-tax` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “JSON is only packaging. The answer stays the same.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `the-format-tax` in Structured Output & Schemas.
+- **Belief:** “JSON is only packaging. The answer stays the same.”
+- **The study:** claim `llm_apis-58`. The questions come from `llm_apis-58`
+- **Toy:** `temperature`. A dial from plain text to stricter and stricter JSON, for an open model
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1591 · Swap two fields
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `reason-first-format-second` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Answer first, reason after. The order doesn't matter.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `reason-first-format-second` in Structured Output & Schemas.
+- **Belief:** “Answer first, reason after. The order doesn't matter.”
+- **The study:** claim `llm_apis-15`. The questions come from `llm_apis-15`
+- **Toy:** `find-the-target`. Ten answers with the answer field first, and ten with the reasoning first
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1592 · Draw what JSON did to the other model
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `the-same-format-on-another-model` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “JSON made our model better, so use it on all of them.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `the-same-format-on-another-model` in Structured Output & Schemas.
+- **Belief:** “JSON made our model better, so use it on all of them.”
+- **The study:** claim `llm_apis-17`. The questions come from `llm_apis-17`
+- **Toy:** `draw-your-guess`. Gemini 2.5 Pro rose from 53% to 66% on the same cases. The player draws GPT-5-Thinking, which fell from 76% to 53%
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1593 · Look past the green checks
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `a-valid-output-can-be-wrong` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It fits the schema, so it's right.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `a-valid-output-can-be-wrong` in Structured Output & Schemas.
+- **Belief:** “It fits the schema, so it's right.”
+- **The study:** claim `llm_apis-19`. The questions come from `llm_apis-19`
+- **Toy:** `move-the-lens`. A list of replies that all pass the check. One has the wrong value
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1594 · Force every refund to fit
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-constrained-decoding-fixes` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Force it into the schema, and the bad calls stop.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-constrained-decoding-fixes` in Structured Output & Schemas.
+- **Belief:** “Force it into the schema, and the bad calls stop.”
+- **The study:** claim `llm_apis-52`. The questions come from `llm_apis-52`
+- **Toy:** `shield`. 100 refunds: free text, then forced into the schema, then checked against the order
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1595 · Find the line that changed the price
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `the-schema-is-a-prompt-too` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Those descriptions are only notes for us.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `the-schema-is-a-prompt-too` in Structured Output & Schemas.
+- **Belief:** “Those descriptions are only notes for us.”
+- **The study:** claim `llm_apis-21`. The questions come from `llm_apis-21`
+- **Toy:** `pull-a-page`. Pull out one part of the request at a time until the price is right. It was the field description
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1596 · Ask for a longer shape
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `picking-an-output-format` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It gets our labels right, so it'll get our lists right.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `picking-an-output-format` in Structured Output & Schemas.
+- **Belief:** “It gets our labels right, so it'll get our lists right.”
+- **The study:** claim `llm_apis-57`. The questions come from `llm_apis-57`
+- **Toy:** `temperature`. A dial from one word to a list of objects, and how often the reply follows the format
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1597 · Cut it off, and still read it
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `the-speed-and-repair-of-structured-output` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It won't parse, so ask for it all again.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `the-speed-and-repair-of-structured-output` in Structured Output & Schemas.
+- **Belief:** “It won't parse, so ask for it all again.”
+- **The study:** claim `llm_apis-127`. The questions come from `llm_apis-127`
+- **Toy:** `stop-the-run`. Watch a reply being written, and stop it once it has what you need. The code closes the brackets
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1598 · Draw the bill after the cut
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `prompt-caching-at-the-provider` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Fewer tokens, smaller bill.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `prompt-caching-at-the-provider` in Caching & Reuse.
+- **Belief:** “Fewer tokens, smaller bill.”
+- **The study:** claim `llm_apis-37`. The questions come from `llm_apis-37`
+- **Toy:** `draw-your-guess`. A tool shortened each prompt to fit its question. The player draws the bill: 40.1% more
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1599 · Stop where the two requests part
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-breaks-a-prefix-cache-hit` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Drop the oldest message. The rest is still cached.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-breaks-a-prefix-cache-hit` in Caching & Reuse.
+- **Belief:** “Drop the oldest message. The rest is still cached.”
+- **The study:** claim `llm_apis-116`. The questions come from `llm_apis-116`
+- **Toy:** `stop-the-run`. Read two requests side by side, and stop where they part. Nothing after it is reused
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1600 · Keep the prompt that's needed next
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `cache-memory-and-eviction` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Nobody's used it for a while, so throw it out.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `cache-memory-and-eviction` in Caching & Reuse.
+- **Belief:** “Nobody's used it for a while, so throw it out.”
+- **The study:** claim `llm_apis-120`. The questions come from `llm_apis-120`
+- **Toy:** `shield`. 100 agents come back for their prompt, under three rules for what gets dropped
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1601 · Move the cache to other questions
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `how-much-traffic-repeats` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It halved their calls, so it'll halve ours.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `how-much-traffic-repeats` in Caching & Reuse.
+- **Belief:** “It halved their calls, so it'll halve ours.”
+- **The study:** claim `llm_apis-83`. The questions come from `llm_apis-83` and `llm_apis-39`
+- **Toy:** `temperature`. A dial for the kind of question, and how many of 20 find a saved answer
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1602 · Find the match that isn't one
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `when-a-semantic-cache-is-wrong` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Nearly the same question, so the same answer.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `when-a-semantic-cache-is-wrong` in Caching & Reuse.
+- **Belief:** “Nearly the same question, so the same answer.”
+- **The study:** claim `llm_apis-38`. The questions come from `llm_apis-38`
+- **Toy:** `move-the-lens`. A list of matches that all score above the limit. One pair needs two answers
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1603 · Put the winner to work
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `choosing-the-similarity-model` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It tops the ranking, so it'll make the best cache.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `choosing-the-similarity-model` in Caching & Reuse.
+- **Belief:** “It tops the ranking, so it'll make the best cache.”
+- **The study:** claim `llm_apis-89`. The questions come from `llm_apis-89`
+- **Toy:** `find-the-target`. The top model ranks ten pairs right. The player guesses where its matches land at a fixed limit
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1604 · Pull out the one day that's wrong
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `caches-that-match-more` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “One part is wrong, so write it all again.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `caches-that-match-more` in Caching & Reuse.
+- **Belief:** “One part is wrong, so write it all again.”
+- **The study:** claim `llm_apis-121`. The questions come from `llm_apis-121`
+- **Toy:** `pull-a-page`. Pull out one day of a saved travel plan until it fits. The other days stay
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1605 · Pass on only the hard ones
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `routing-between-cheap-and-expensive-models` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Cut the bill, and the answers get worse.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `routing-between-cheap-and-expensive-models` in Cost & Model Selection.
+- **Belief:** “Cut the bill, and the answers get worse.”
+- **The study:** claim `llm_apis-30`. The questions come from `llm_apis-30`
+- **Toy:** `shield`. 100 questions: all to the small model, then some passed on by chance, then only the ones it can't do
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1606 · Find the short one that's hard
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-a-router-decides-on` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It's a short question, so the small model can take it.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-a-router-decides-on` in Cost & Model Selection.
+- **Belief:** “It's a short question, so the small model can take it.”
+- **The study:** claim `llm_apis-64`. The questions come from `llm_apis-64`
+- **Toy:** `move-the-lens`. A list of short questions. One is harder than any of the long ones
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1607 · Race the router against a coin
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `routers-that-fall-short` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It picks a model for each question, so it beats guessing.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `routers-that-fall-short` in Cost & Model Selection.
+- **Belief:** “It picks a model for each question, so it beats guessing.”
+- **The study:** claim `llm_apis-60`. The questions come from `llm_apis-60`
+- **Toy:** `draw-your-guess`. The player draws how far six commercial routers got ahead of random picks at the same cost: not at all
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1608 · Give the small one five tries
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `a-small-model-with-more-tries` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “One answer from the big one beats five from the small one.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `a-small-model-with-more-tries` in Cost & Model Selection.
+- **Belief:** “One answer from the big one beats five from the small one.”
+- **The study:** claim `llm_apis-74`. The questions come from `llm_apis-74`
+- **Toy:** `stop-the-run`. A small model tries again and again. Stop at the first try that passes the tests
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1609 · Send the letters to the big one
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `is-the-bigger-model-better` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “We want quality, so take the biggest one.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `is-the-bigger-model-better` in Cost & Model Selection.
+- **Belief:** “We want quality, so take the biggest one.”
+- **The study:** claim `llm_apis-76`. The questions come from `llm_apis-76`
+- **Toy:** `find-the-target`. Ten everyday letters by a small model land in the middle. The player guesses where the large one lands
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1610 · Turn up the thinking
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `how-much-reasoning-to-pay-for` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Set it to high. More thinking can't hurt.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `how-much-reasoning-to-pay-for` in Cost & Model Selection.
+- **Belief:** “Set it to high. More thinking can't hurt.”
+- **The study:** claim `llm_apis-32`. The questions come from `llm_apis-32`
+- **Toy:** `temperature`. A dial for the reasoning effort on easy receipts. The tokens climb, and the right totals don't
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1611 · Find what you pay for ten times
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `batching-the-work` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “One at a time, or it'll mix them up.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `batching-the-work` in Cost & Model Selection.
+- **Belief:** “One at a time, or it'll mix them up.”
+- **The study:** claim `llm_apis-122`. The questions come from `llm_apis-122`
+- **Toy:** `pull-a-page`. Seven parts of a bill. Pull out the one that's paid for ten times
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1612 · Make them wait for it
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `how-the-wait-feels` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “The faster it answers, the more people like the answer.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `how-the-wait-feels` in Latency & Streaming.
+- **Belief:** “The faster it answers, the more people like the answer.”
+- **The study:** claim `llm_apis-25`. The questions come from `llm_apis-25`
+- **Toy:** `temperature`. A dial for the wait, and how many of 20 people call the same answer useful
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1613 · Find the line that costs the time
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `output-tokens-set-the-time` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Shorten the prompt, and it'll be done sooner.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `output-tokens-set-the-time` in Latency & Streaming.
+- **Belief:** “Shorten the prompt, and it'll be done sooner.”
+- **The study:** claim `llm_apis-108`. The questions come from `llm_apis-108`
+- **Toy:** `pull-a-page`. Pull out one part of a request at a time. Only the line on the length of the reply changes the time
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1614 · Shorten the line
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `where-the-server-wait-comes-from` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Take the smaller model, and nobody has to wait.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `where-the-server-wait-comes-from` in Latency & Streaming.
+- **Belief:** “Take the smaller model, and nobody has to wait.”
+- **The study:** claim `llm_apis-68`. The questions come from `llm_apis-68`
+- **Toy:** `shield`. 100 people at noon: the large model, the small one, and then a shorter line
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1615 · Find the reply that holds up the line
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `the-long-tail-of-output` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Most replies are short, so the line keeps moving.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `the-long-tail-of-output` in Latency & Streaming.
+- **Belief:** “Most replies are short, so the line keeps moving.”
+- **The study:** claim `llm_apis-113`. The questions come from `llm_apis-113`
+- **Toy:** `move-the-lens`. A list of ordinary questions in the line. One of the replies holds up all the others
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1616 · Stop at the first useful word
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-streaming-fixes` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “Stream it, and they'll see the answer at once.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-streaming-fixes` in Latency & Streaming.
+- **Belief:** “Stream it, and they'll see the answer at once.”
+- **The study:** claim `llm_apis-72`. The questions come from `llm_apis-72`
+- **Toy:** `stop-the-run`. Watch the text come in, and stop at the first word that the customer can use
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1617 · Let it write while it waits
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `not-waiting-on-each-tool-call` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It can't go on until the tool comes back.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `not-waiting-on-each-tool-call` in Latency & Streaming.
+- **Belief:** “It can't go on until the tool comes back.”
+- **The study:** claim `llm_apis-125`. The questions come from `llm_apis-125`
+- **Toy:** `draw-your-guess`. The player draws how much sooner a task was done when the model kept writing: 1.6 to 5.4 times
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1618 · Send all the calls through one place
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `rate-limits-and-retries` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It got refused, so each of them just tries again.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `rate-limits-and-retries` in Failures & Maintenance.
+- **Belief:** “It got refused, so each of them just tries again.”
+- **The study:** claim `llm_apis-98`. The questions come from `llm_apis-98`
+- **Toy:** `shield`. 100 agents on one account: each on its own, each with its own waiting time, and then one place that sends for all
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1619 · Stop the second refund
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `retrying-without-doing-it-twice` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “No reply, so it didn't go through. Send it again.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `retrying-without-doing-it-twice` in Failures & Maintenance.
+- **Belief:** “No reply, so it didn't go through. Send it again.”
+- **The study:** claim `llm_apis-43`. The questions come from `llm_apis-43`
+- **Toy:** `stop-the-run`. Watch a refund, and stop it before the customer gets the money twice
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1620 · Find the failure in a green log
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `failures-you-do-not-see` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It came back with a 200, so it went fine.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `failures-you-do-not-see` in Failures & Maintenance.
+- **Belief:** “It came back with a 200, so it went fine.”
+- **The study:** claim `llm_apis-45`. The questions come from `llm_apis-45`
+- **Toy:** `move-the-lens`. A log in which each call was a success. One reply stops in the middle
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1621 · Draw who moved too late
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `when-the-model-is-retired` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “The model's name is in one place, so we're ready.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `when-the-model-is-retired` in Failures & Maintenance.
+- **Belief:** “The model's name is in one place, so we're ready.”
+- **The study:** claim `llm_apis-101`. The questions come from `llm_apis-101`
+- **Toy:** `draw-your-guess`. The player draws how many apps moved only after their model was shut down: 82%
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1622 · Ask it what the old one knew
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `an-upgrade-that-regresses` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It scores higher, so nothing got worse.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `an-upgrade-that-regresses` in Failures & Maintenance.
+- **Belief:** “It scores higher, so nothing got worse.”
+- **The study:** claim `llm_apis-103`. The questions come from `llm_apis-103`
+- **Toy:** `find-the-target`. The new model wins. The player guesses where the questions land that the old one got right
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
+### QUIZ-1623 · Undo the change that nobody explained
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1583
+**Discovered by:** filing E117. `what-an-integration-costs-to-keep` is still an old lesson that a player reads.
+
+**Value alone:** a player bets on “It's one line in a prompt. No need to say why.”, sees it fail, and proves it in three questions.
+
+**Work:** lesson `what-an-integration-costs-to-keep` in Failures & Maintenance.
+- **Belief:** “It's one line in a prompt. No need to say why.”
+- **The study:** claim `llm_apis-105`. The questions come from `llm_apis-105`
+- **Toy:** `pull-a-page`. Seven changes, each called “update”. Undo one at a time until the refunds are right
+
+**Acceptance Criteria:** the six of the epic.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -16594,3 +17384,44 @@ of `references-that-do-not-exist`.
 | QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
 | QUIZ-1581 | Say in the bank what the 14 graders graded | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
 | QUIZ-1582 | Say what the sources of claim 89 changed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1583 | Build the bosses of Building on LLM APIs from its cover | E117 Building On LLM APIs You Play | P1 | No |
+| QUIZ-1584 | Put a hundred more tools in front of it | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1585 | Hand it the whole record | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1586 | Draw how often twenty calls hold | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1587 | Stop it at the detail nobody gave | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1588 | Break the tools, and count again | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1589 | Find the setting that stopped the lookups | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1590 | Ask for the same answer in JSON | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1591 | Swap two fields | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1592 | Draw what JSON did to the other model | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1593 | Look past the green checks | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1594 | Force every refund to fit | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1595 | Find the line that changed the price | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1596 | Ask for a longer shape | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1597 | Cut it off, and still read it | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1598 | Draw the bill after the cut | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1599 | Stop where the two requests part | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1600 | Keep the prompt that's needed next | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1601 | Move the cache to other questions | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1602 | Find the match that isn't one | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1603 | Put the winner to work | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1604 | Pull out the one day that's wrong | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1605 | Pass on only the hard ones | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1606 | Find the short one that's hard | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1607 | Race the router against a coin | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1608 | Give the small one five tries | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1609 | Send the letters to the big one | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1610 | Turn up the thinking | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1611 | Find what you pay for ten times | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1612 | Make them wait for it | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1613 | Find the line that costs the time | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1614 | Shorten the line | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1615 | Find the reply that holds up the line | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1616 | Stop at the first useful word | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1617 | Let it write while it waits | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1618 | Send all the calls through one place | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1619 | Stop the second refund | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1620 | Find the failure in a green log | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1621 | Draw who moved too late | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1622 | Ask it what the old one knew | E117 Building On LLM APIs You Play | P2 | No |
+| QUIZ-1623 | Undo the change that nobody explained | E117 Building On LLM APIs You Play | P2 | No |
