@@ -40,7 +40,8 @@ const missedLine = computed(() => {
 const isBugOpen = computed(() => openLine.value === bugLineOf(file.value));
 const status = computed(() => {
   if (openLine.value === 0) {return '';}
-  const result = `Line ${openLine.value}: ${inTheGlass.value.replace(/\.$/, '')}.`;
+  const hasPeriod = /\.”?$/.test(inTheGlass.value);
+  const result = `Line ${openLine.value}: ${inTheGlass.value}${hasPeriod ? '' : '.'}`;
   return isOver.value ? result : `${result} ${looksLeft.value}.`;
 });
 

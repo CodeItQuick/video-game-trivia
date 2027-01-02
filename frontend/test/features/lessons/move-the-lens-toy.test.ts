@@ -34,6 +34,7 @@ const LESSON: PlayedLessonView = {
 };
 
 const PACKAGES: PlayedLessonView = { ...LESSON, id: 'packages-that-do-not-exist' };
+const ISLAND: PlayedLessonView = { ...LESSON, id: 'citations-that-do-not-back-the-answer' };
 const SCRIPTS: PlayedLessonView = { ...LESSON, id: 'choosing-each-token' };
 const PROMPTS: PlayedLessonView = { ...LESSON, id: 'how-much-format-moves-a-model' };
 const WORDS: PlayedLessonView = { ...LESSON, id: 'how-text-becomes-tokens' };
@@ -261,6 +262,14 @@ describe('MoveTheLensToy with the packages', () => {
     expect(textAt(toy, '.lens__lead')).toBe('The odd names were real. The made-up one sounded fine.');
     expect(textAt(toy, '[role="status"]')).toBe('Line 9: Nobody has published this.');
     expect(textsAt(toy, '.app-button')).toEqual(['Try another list', 'Use it on a real job']);
+  });
+
+  it('reads out a quote at the end of a line without a second period', async () => {
+    const toy = mountToy(ISLAND);
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, '[role="status"]')).toBe('Line 11: The source says: “It may run in winter.”');
   });
 
   it('opens a second list with no flags', async () => {
