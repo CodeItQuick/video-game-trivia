@@ -11181,7 +11181,7 @@ prove: ['context_retrieval-98'],
 
 1. Ten dots land close together in the middle, with the ten offsets of today around `CENTER` (`tenAround(CENTER)`). They are the ten nearest pages
 2. The dots go pale. The player puts the circle where they think the ten pages are that helped
-3. Ten new dots land, one for each customer with this question. They are the ten of `SPREAD`: two near the middle and eight all over the field
+3. Ten new dots land, one for each customer with this question. Two are on dots of the nearest ten, at 347,461 and 315,481, and the other eight are those of `SPREAD`, all over the field
 
 | Where | Words |
 |---|---|
@@ -11224,7 +11224,7 @@ prove: ['context_retrieval-98'],
 - `/?lesson=reading-a-vector-search-benchmark&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
 - Nothing says that the nearest pages are never the right ones. Two of ten are
 - Nothing says that such a benchmark is wrong. It counts something else
-- “The same six examples” has the same dots and another point. The two share `SPREAD`, so a change there moves both
+- “The same six examples” has the same dots and another point. The two share the eight far places of `SPREAD`, so a change there moves both
 
 ---
 

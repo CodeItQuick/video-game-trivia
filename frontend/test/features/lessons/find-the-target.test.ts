@@ -326,11 +326,12 @@ describe('ten tests, and ten real users', () => {
 describe('the nearest pages, and the ones that helped', () => {
   const words = FIND_THE_TARGET['reading-a-vector-search-benchmark']!;
 
-  it('has two pages that helped in the middle, and eight far from it', () => {
+  it('has two pages that helped among the nearest ten, and eight far from it', () => {
     const near = words.laterShots!.filter(shot => fromMiddle(shot) <= 60);
     const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
 
-    expect(near).toEqual([{ x: 318, y: 452 }, { x: 352, y: 505 }]);
+    expect(near).toEqual([{ x: 347, y: 461 }, { x: 315, y: 481 }]);
+    expect(words.shots).toEqual(expect.arrayContaining(near));
     expect(far).toHaveLength(8);
   });
 

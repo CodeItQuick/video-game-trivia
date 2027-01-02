@@ -158,6 +158,12 @@ const SPREAD: Point[] = [
 const MIDDLE_IN_WORDS = 'A target. Ten tries with one message sit close together in the middle.';
 const SPREAD_IN_WORDS = 'Two of ten tries landed in the middle. The other eight are spread over the whole field.';
 
+/**
+QUIZ-1532. The pages that helped. Two of them are among the nearest ten, so they land on those dots.
+The other eight are the far tries of `SPREAD`.
+*/
+const HELPED = [...tenAround(CENTER).slice(1, 3), ...SPREAD.slice(2)];
+
 const isNear = (place: Point, guess: Point, distance: number) => Math.hypot(guess.x - place.x, guess.y - place.y) <= distance;
 
 const circleInWords = (guess: Point): string => {
@@ -243,7 +249,7 @@ const TESTS_IN_WORDS = 'A target. Ten test questions sit close together in the m
 const REAL_USERS_IN_WORDS = 'Six of ten answers for real users landed in the middle. The other four are far from it.';
 
 /**
-QUIZ-1532. The ten pages nearest to a question, and the ten that helped, at the places of `SPREAD`.
+QUIZ-1532. The ten pages nearest to a question, and the ten that helped, at the places of `HELPED`.
 */
 const NEAREST_IN_WORDS = 'A target. The ten nearest pages sit close together in the middle.';
 const HELPED_IN_WORDS = 'Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.';
@@ -593,7 +599,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     },
     markerName: 'Your circle',
     shots: tenAround(CENTER),
-    laterShots: SPREAD,
+    laterShots: HELPED,
     answer: CENTER,
     placeInWords: circleInWords,
     after: {
