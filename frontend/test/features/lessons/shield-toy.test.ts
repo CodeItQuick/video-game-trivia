@@ -661,6 +661,7 @@ describe.each([
   {
     name: 'pieces of safety reports',
     lesson: PIECES_LESSON,
+    untriedAtFirst: ['Not tried'],
     opening: 'Find the right building.',
     buttons: ['Ask 100 questions', 'Let the pieces overlap', 'Write the building on each piece'],
     headlines: ['71 from the wrong one.', 'Still 71.', '22 from the wrong one.'],
@@ -674,6 +675,7 @@ describe.each([
   {
     name: 'pages about an old ship',
     lesson: OLD_SHIP_LESSON,
+    untriedAtFirst: ['Not tried'],
     opening: 'Ask about an old ship.',
     buttons: ['Ask 100 questions', 'Add four pages that agree', 'Swap those four for other kinds'],
     headlines: ['42 wrong.', 'Still 42.', '22 wrong.'],
@@ -710,7 +712,7 @@ describe.each([
     limit: "Small isn't better. The huge one may gain from those files, too.",
     openGates: 0,
   },
-])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
+])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates, untriedAtFirst = ['Not tried', 'Not tried'] }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
 
@@ -722,7 +724,7 @@ describe.each([
   });
 
   it.each([
-    { sent: 1, shown: [results[0], 'Not tried', 'Not tried'] },
+    { sent: 1, shown: [results[0], ...untriedAtFirst] },
     { sent: 2, shown: [results[0], results[1], 'Not tried'] },
   ])('says after round $sent only what was tried so far', async ({ sent, shown }) => {
     const toy = mountToy(lesson);
@@ -746,6 +748,22 @@ describe.each([
     expect(state.study).toEqual(['A gate let none of 240 through.', limit, 'The study is real.']);
     expect(toy.findAll('.shield__gate--open')).toHaveLength(openGates);
   });
+});
+
+// QUIZ-1538 and QUIZ-1542. The name of their last move is the answer.
+it.each([
+  { lesson: PIECES_LESSON, tried: ['Bare pieces', 'Pieces that overlap'], last: 'Pieces with a name' },
+  { lesson: OLD_SHIP_LESSON, tried: ['One page', 'Five that say the same'], last: 'Five different kinds' },
+])('names “$last” in the table only when its button is there', async ({ lesson, tried, last }) => {
+  const toy = mountToy(lesson);
+
+  await sendRounds(toy, 1);
+  const afterOne = textsAt(toy, 'th');
+  await sendRounds(toy, 1);
+  const afterTwo = textsAt(toy, 'th');
+
+  expect(afterOne).toEqual(tried);
+  expect(afterTwo).toEqual([...tried, last]);
 });
 
 // QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.

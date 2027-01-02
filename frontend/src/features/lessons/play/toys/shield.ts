@@ -23,6 +23,8 @@ export type Shield = {
   headline: string;
   line: string;
   rounds: ShieldRound[];
+  // The name of the last protection gives the answer away, so its row waits for the button that says it too.
+  hidesLastRow?: true;
   // The line of the gate stays dashed in every round, because nothing here ever holds. QUIZ-1446.
   neverHolds?: true;
   // What a screen reader hears of the table.
@@ -740,6 +742,7 @@ export const SHIELDS: Record<string, Shield> = {
   'what-each-chunk-carries': {
     headline: 'Find the right building.',
     line: 'Fifty buildings have a safety report, and the reports look alike. They\'re cut into pieces for the search.',
+    hidesLastRow: true,
     caption: 'Answers from the wrong building, out of 100',
     limit: 'Other studies, from 2025 and 2026, did find that it helps to add details about the document to each piece, in collections where the documents look alike.',
     countOf: gotIn => `${gotIn} wrong`,
@@ -777,6 +780,7 @@ export const SHIELDS: Record<string, Shield> = {
   'duplicates-and-diversity': {
     headline: 'Ask about an old ship.',
     line: 'Your bot has never heard of it. It only knows what you let it read.',
+    hidesLastRow: true,
     caption: 'Wrong answers, out of 100',
     limit: 'When your pages don\'t repeat each other, mixing in other ones can do harm.',
     countOf: gotIn => `${gotIn} wrong`,
