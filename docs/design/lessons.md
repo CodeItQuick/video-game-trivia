@@ -225,7 +225,9 @@ whichever one that is, so it gives nothing away. The bars of How LLMs Work stand
 ground. The bosses of Prompting are built from lines of text, like the prompt on the cover
 of that subject, so each line has a `lift` above the ground. The bosses of Context & Retrieval are books
 on a shelf, and a book that lies down has a `lift`. Those of Evaluating LLM Output are
-round dots, like the hits on the target of that cover, so each one has `isRound`.
+round dots, like the hits on the target of that cover, so each one has `isRound`. Those of
+Building on LLM APIs are cables plugged into the box of that cover, so each one is flat, has a
+`lift` and touches the face.
 
 **Motion.** `docs/design/lessons/boss-fight.html` has each of these as a CSS animation,
 by the name in the first column. Nothing else moves.

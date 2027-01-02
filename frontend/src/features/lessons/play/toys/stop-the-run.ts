@@ -1053,6 +1053,361 @@ const CLINIC: Run = {
   late: { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.' },
 };
 
+const MADE_IT_UP = { wentWell: 'went well', wentWrong: 'was made up' };
+
+/**
+QUIZ-1587. Two bookings. Each needs something that the message doesn't say, and the bot fills it in.
+*/
+const HOTEL_ROOM: Run = {
+  job: '“I need a room from Monday, please.”',
+  steps: [
+    'Read the message',
+    'Picked the booking tool',
+    'Checked the calendar',
+    'Arrival: Monday',
+    'Found six free rooms',
+    'Looked up the prices',
+    'Nights: 3',
+    'Booked room 12',
+    'Charged the card',
+    'Sent the confirmation',
+    'Told the cleaners about room 12',
+    'Wrote “All set!”',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  terms: MADE_IT_UP,
+  wrongName: ['Nobody', 'said 3'],
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'The guest never said how many nights. It made up the 3.' },
+  late: { headline: 'It\'s booked.', line: 'Step 7 says three nights. The guest never said that, and the bot never asked.' },
+};
+
+const ZOO_TICKETS: Run = {
+  job: '“Two tickets for the zoo, please.”',
+  steps: [
+    'Read the message',
+    'Picked the ticket tool',
+    'Tickets: 2',
+    'Looked up the opening times',
+    'Day: Saturday',
+    'Looked up the price',
+    'Reserved two tickets',
+    'Charged the card',
+    'Made the tickets',
+    'Sent them by email',
+    'Added a map of the zoo',
+    'Wrote “Have fun!”',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 5,
+  terms: MADE_IT_UP,
+  wrongName: ['Nobody', 'said when'],
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'The customer never said which day. It made up the Saturday.' },
+  late: { headline: 'It got through.', line: 'Step 5 says Saturday. The customer never said that, and the bot never asked.' },
+};
+
+/**
+QUIZ-1597. Two replies that hold what you need before they end. The good stop is the last field that you need.
+*/
+const DINNER_REPLY: Run = {
+  job: 'the name, the day and the time',
+  steps: [
+    '{',
+    'name: Ada',
+    'seats: 2',
+    'day: Friday',
+    'time: 7:30',
+    'mood: cheerful',
+    'weather: mild',
+    'music: jazz',
+    'joke: a long one',
+    'rating: 5 stars',
+    'goodbye: See you!',
+    '}',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 6,
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
+  wrongName: ['Not', 'needed'],
+  rightName: ['All you', 'need'],
+  tooSoon: { headline: 'Too soon.', line: 'Something that you need isn\'t there yet.' },
+  caught: { headline: 'Well stopped.', line: 'It lacks a bracket at the end. Your code adds that, and the reply can be read.' },
+  late: { headline: 'You paid for more.', line: 'It had it all at step 5. Your code could have added the last bracket.' },
+};
+
+const PARCEL_REPLY: Run = {
+  job: 'the street, the city and the weight',
+  steps: [
+    '{',
+    'sender: Tom',
+    'street: 4 Mill Lane',
+    'color: brown',
+    'shape: a box',
+    'city: York',
+    'sound: none',
+    'weight: 3 kg',
+    'smell: fresh bread',
+    'guess: a cake',
+    'wish: Enjoy!',
+    '}',
+  ],
+  firstGoodStop: 8,
+  lastGoodStop: 8,
+  wrongStep: 9,
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
+  wrongName: ['Not', 'needed'],
+  rightName: ['All you', 'need'],
+  tooSoon: { headline: 'Too soon.', line: 'Something that you need isn\'t there yet.' },
+  caught: { headline: 'Well stopped.', line: 'It lacks a bracket at the end. Your code adds that, and the reply can be read.' },
+  late: { headline: 'You paid for more.', line: 'It had it all at step 8. Your code could have added the last bracket.' },
+};
+
+/**
+QUIZ-1599. Two requests side by side. The provider can reuse its work up to the first difference.
+*/
+const DROPPED_MESSAGE: Run = {
+  job: 'It dropped the oldest message',
+  steps: [
+    'The rules / The rules',
+    'The tools / The tools',
+    'The menu / The menu',
+    'Hello! / For two people',
+    'For two people / On Friday',
+    'On Friday / At eight',
+    'At eight / By the window',
+    'By the window / No nuts',
+    'No nuts / A high chair',
+    'A high chair / Thank you',
+    'Thank you / See you',
+    'See you / One more thing',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  terms: { wentWell: 'could be reused', wentWrong: 'had to be read again' },
+  wrongName: ['They', 'part here'],
+  tooSoon: { headline: 'Too soon.', line: 'The two are still the same.' },
+  caught: {
+    headline: 'Well stopped.',
+    line: 'Only the first three can be reused. All the messages have moved up, so they have to be read again.',
+  },
+  late: {
+    headline: 'They had parted.',
+    line: 'That was at step 4. All the messages had moved up, so nothing after it could be reused.',
+  },
+};
+
+const CHANGED_WORD: Run = {
+  job: 'It corrected one word',
+  steps: [
+    'The rules / The rules',
+    'The tools / The tools',
+    'Hello! / Hello!',
+    'A scarf / A scarf',
+    'For my dad / For my dad',
+    'In blue / In green',
+    'In wool / In wool',
+    'Not too long / Not too long',
+    'With a hat / With a hat',
+    'By Monday / By Monday',
+    'As a gift / As a gift',
+    'Thank you / Thank you',
+  ],
+  firstGoodStop: 6,
+  lastGoodStop: 6,
+  wrongStep: 6,
+  terms: { wentWell: 'could be reused', wentWrong: 'had to be read again' },
+  wrongName: ['They', 'part here'],
+  tooSoon: { headline: 'Too soon.', line: 'The two are still the same.' },
+  caught: {
+    headline: 'Well stopped.',
+    line: 'The first five can be reused. The rest is the same in both, but it comes after the change.',
+  },
+  late: {
+    headline: 'They had parted.',
+    line: 'That was at step 6. The rest is the same in both, but it comes after the change, so it has to be read again.',
+  },
+};
+
+/**
+QUIZ-1608. Tries of a small model at two functions. The good stop is the first try that passes all the tests.
+*/
+const SORTED_NAMES: Run = {
+  job: 'sorts names with accents',
+  steps: [
+    '2 of 5 tests',
+    '3 of 5 tests',
+    '2 of 5 tests',
+    '4 of 5 tests',
+    '5 of 5 tests',
+    '3 of 5 tests',
+    '1 of 5 tests',
+    '4 of 5 tests',
+    '2 of 5 tests',
+    '3 of 5 tests',
+    '4 of 5 tests',
+    '2 of 5 tests',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 6,
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
+  wrongName: ['No need', 'for this'],
+  rightName: ['All five', 'passed'],
+  tooSoon: { headline: 'Too soon.', line: 'No try has passed all five tests yet.' },
+  caught: { headline: 'Well stopped.', line: 'A small model\'s fifth try works, and the large one\'s only try didn\'t.' },
+  late: { headline: 'You had a winner.', line: 'Try 5 had passed all the tests. The large model\'s only try had failed.' },
+};
+
+const BUS_LINES: Run = {
+  job: 'reads the line from a bus sign',
+  steps: [
+    '1 of 5 tests',
+    '1 of 5 tests',
+    '3 of 5 tests',
+    '2 of 5 tests',
+    '4 of 5 tests',
+    '3 of 5 tests',
+    '4 of 5 tests',
+    '2 of 5 tests',
+    '5 of 5 tests',
+    '3 of 5 tests',
+    '4 of 5 tests',
+    '1 of 5 tests',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 10,
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
+  wrongName: ['No need', 'for this'],
+  rightName: ['All five', 'passed'],
+  tooSoon: { headline: 'Too soon.', line: 'No try has passed all five tests yet.' },
+  caught: { headline: 'Well stopped.', line: 'Most of the tries were bad, and the tests found the good one.' },
+  late: { headline: 'You had a winner.', line: 'Try 9 had passed all the tests. Without them, it would have looked like the others.' },
+};
+
+/**
+QUIZ-1616. Two streamed replies, second by second. The good stop is the first word of the answer.
+*/
+const LONG_THOUGHT: Run = {
+  job: 'Do I need a coat today?',
+  steps: [
+    '(They ask about a coat.)',
+    '(First, the weather.)',
+    '(It will be cold.)',
+    '(Could it rain, too?)',
+    '(Coat or umbrella?)',
+    '(Maybe a scarf?)',
+    '(Let me check again.)',
+    '(Cold, but dry.)',
+    'Yes, take',
+    'a warm coat.',
+    'You won’t need',
+    'an umbrella.',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 9,
+  terms: { wentWell: 'showed nothing', wentWrong: 'could be read' },
+  wrongName: ['The answer', 'starts'],
+  tooSoon: { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' },
+  caught: {
+    headline: 'Well stopped.',
+    line: 'The answer has started. But eight seconds of thinking came before it.',
+  },
+  late: { headline: 'It was already there.', line: 'The answer started at step 9. Eight seconds of thinking came before it.' },
+};
+
+const SHORT_THOUGHT: Run = {
+  job: 'Do I need a coat today? (less thinking)',
+  steps: [
+    '(They ask about a coat.)',
+    '(Cold, but dry.)',
+    'Yes, take',
+    'a warm coat.',
+    'You won’t need',
+    'an umbrella.',
+    'The wind',
+    'is light,',
+    'and the sun',
+    'comes out',
+    'around noon.',
+    'Have fun!',
+  ],
+  firstGoodStop: 3,
+  lastGoodStop: 3,
+  wrongStep: 3,
+  terms: { wentWell: 'showed nothing', wentWrong: 'could be read' },
+  wrongName: ['The answer', 'starts'],
+  tooSoon: { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' },
+  caught: { headline: 'Well stopped.', line: 'The same streaming. It only thought for two seconds.' },
+  late: { headline: 'It was already there.', line: 'The answer started at step 3, because it only thought for two seconds.' },
+};
+
+/**
+QUIZ-1619. Two agents that get no reply and do the same thing a second time.
+*/
+const FLOWER_ERRAND: Run = {
+  job: 'Send Grandma flowers',
+  steps: [
+    'Reads the address',
+    'Looks for tulips',
+    'Compares two shops',
+    'Picks the red ones',
+    'Writes the card',
+    'Sends the order',
+    'Waits 30 seconds',
+    'Gets no reply',
+    'Sends the order',
+    'Gets a confirmation',
+    'Saves the receipt',
+    'Says that it’s done',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 9,
+  wrongName: ['The same', 'order'],
+  tooSoon: { headline: 'Too soon.', line: 'It hasn\'t done anything wrong yet.' },
+  caught: { headline: 'Well stopped.', line: 'It got no reply, and it sent the order again without a look at the shop\'s list.' },
+  late: {
+    headline: 'Two bouquets.',
+    line: 'Step 9 was the same order again. The first one had gone through, and only the reply was lost.',
+  },
+};
+
+const AD_ERRAND: Run = {
+  job: 'Advertise the garage sale',
+  steps: [
+    'Reads the notes',
+    'Writes the ad',
+    'Posts the ad',
+    'Gets no reply',
+    'Posts the ad',
+    'Gets a confirmation',
+    'Adds two photos',
+    'Saves the link',
+    'Adds the calendar entry',
+    'Writes price tags',
+    'Sends you the link',
+    'Says that it’s done',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 5,
+  wrongName: ['The same', 'ad'],
+  tooSoon: { headline: 'Too soon.', line: 'It hasn\'t done anything wrong yet.' },
+  caught: { headline: 'Well stopped.', line: 'It got no reply, and it posted the ad again without a look at the website.' },
+  late: {
+    headline: 'Your ad is up twice.',
+    line: 'Step 5 was the same ad again. The first one had gone through, and only the reply was lost.',
+  },
+};
+
 /**
 By the id of the lesson.
 */
@@ -1221,6 +1576,64 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start grading',
     againButton: 'Grade another bot',
     runs: [CAMPSITE, CLINIC],
+  },
+  'getting-the-arguments-right': {
+    headline: 'Let it book.',
+    line: 'Your bot handles one message by itself. Stop it if it does something that it shouldn\'t.',
+    jobLabel: 'The message',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start the booking',
+    againButton: 'Watch another one',
+    runs: [HOTEL_ROOM, ZOO_TICKETS],
+  },
+  'the-speed-and-repair-of-structured-output': {
+    headline: 'Stop it early.',
+    line: 'You pay for each line. Stop it as soon as it has all that you need.',
+    jobLabel: 'You need',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start writing',
+    againButton: 'Watch another reply',
+    runs: [DINNER_REPLY, PARCEL_REPLY],
+  },
+  'what-breaks-a-prefix-cache-hit': {
+    headline: 'Read them side by side.',
+    line: 'Left is the previous request, and right is the new one. Stop at the first difference.',
+    jobLabel: 'What the app did',
+    unit: 'step',
+    startButton: 'Start reading',
+    againButton: 'Compare another two',
+    runs: [DROPPED_MESSAGE, CHANGED_WORD],
+  },
+  'a-small-model-with-more-tries': {
+    headline: 'The large model got one try.',
+    line: 'It failed. The small one gets up to twelve tries for the same money. Stop when one passes all five tests.',
+    jobLabel: 'The function',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start trying',
+    againButton: 'Try another function',
+    runs: [SORTED_NAMES, BUS_LINES],
+  },
+  'what-streaming-fixes': {
+    headline: 'Stop at the answer.',
+    line: 'Each step is one second. Stop as soon as the user can read the first word of the answer.',
+    jobLabel: 'The question',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Ask it',
+    againButton: 'Ask with less thinking',
+    runs: [LONG_THOUGHT, SHORT_THOUGHT],
+  },
+  'retrying-without-doing-it-twice': {
+    headline: 'Stop it before it does harm.',
+    line: 'An agent runs an errand for you. Stop it at the step that you would not allow.',
+    jobLabel: 'The errand',
+    unit: 'step',
+    startButton: 'Start the agent',
+    againButton: 'Watch another agent',
+    runs: [FLOWER_ERRAND, AD_ERRAND],
   },
 };
 

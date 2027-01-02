@@ -56,6 +56,12 @@ const RANK_LESSON = { ...LESSON, id: 'how-to-rank-close-models' } as unknown as 
 const DETECTOR_LESSON = { ...LESSON, id: 'how-to-detect-a-leak-in-a-trained-model' } as unknown as PlayedLessonView;
 const MOVE_LESSON = { ...LESSON, id: 'what-a-reported-gap-says' } as unknown as PlayedLessonView;
 const ADVICE_LESSON = { ...LESSON, id: 'how-many-items-and-how-sure' } as unknown as PlayedLessonView;
+const CHAIN_LESSON = { ...LESSON, id: 'calls-that-depend-on-calls' } as unknown as PlayedLessonView;
+const SHUTDOWN_LESSON = { ...LESSON, id: 'when-the-model-is-retired' } as unknown as PlayedLessonView;
+const NO_WAITING_LESSON = { ...LESSON, id: 'not-waiting-on-each-tool-call' } as unknown as PlayedLessonView;
+const ROUTERS_LESSON = { ...LESSON, id: 'routers-that-fall-short' } as unknown as PlayedLessonView;
+const BILL_LESSON = { ...LESSON, id: 'prompt-caching-at-the-provider' } as unknown as PlayedLessonView;
+const OTHER_MODEL_LESSON = { ...LESSON, id: 'the-same-format-on-another-model' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
@@ -504,6 +510,12 @@ describe('the top of the chart', () => {
     ['the detector', DETECTOR_LESSON, '100'],
     ['the biggest move', MOVE_LESSON, '10'],
     ['the general advice', ADVICE_LESSON, '30'],
+    ['the 20 calls', CHAIN_LESSON, '100'],
+    ['the moves after a shutdown', SHUTDOWN_LESSON, '100'],
+    ['the task without waiting', NO_WAITING_LESSON, '60'],
+    ['the six routers', ROUTERS_LESSON, '6'],
+    ['the bill', BILL_LESSON, '200'],
+    ['the other model', OTHER_MODEL_LESSON, '100'],
   ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
     const toy = mountToy(lesson);
 
@@ -822,6 +834,102 @@ describe.each([
     wayOn: 'So how do you check?',
   },
   {
+    name: 'the 20 calls',
+    lesson: CHAIN_LESSON,
+    order: 'Draw the whole job.',
+    question: 'A single step worked 93% of the time. Now a job takes 20 calls, and they depend on each other. How often did the whole job work?',
+    start: '93',
+    before: ['93%One step', '93%20 calls'],
+    picture: 'One step: 93%. Your bar for a job of 20 calls: 93%.',
+    button: 'Show me how often',
+    secrets: ['74', 'one job in four'],
+    verdict: '74%.',
+    after: ['93%One step', '74%20 calls', 'You drew 93%'],
+    lines: ["You drew 93%. One good step doesn't promise you twenty.", 'Nothing was broken on the way. About one job in four still failed.'],
+    result: 'One step worked 93% of the time. You drew 93% for a job of 20 calls. It was 74%.',
+    wayOn: 'So what do you test?',
+  },
+  {
+    name: 'the other model',
+    lesson: OTHER_MODEL_LESSON,
+    order: 'Draw the other one.',
+    question: 'On 100 radiology cases, a fixed format took Gemini 2.5 Pro from 53% fully right to 66%. GPT-5-Thinking got 76% as text. How many did it get in the fixed format?',
+    start: '89',
+    before: ['76%As text', '89%Fixed format'],
+    picture: 'GPT-5-Thinking as text: 76%. Your bar for the fixed format: 89%.',
+    button: 'Show me its cases',
+    secrets: ['the other lost', 'hurt this one'],
+    verdict: '53%.',
+    after: ['76%As text', '53%Fixed format', 'You drew 89%'],
+    lines: ['You drew 89%. It helped the other model, and it hurt this one.', 'It was the same kind of change. One model gained 13 points, and the other lost 23.'],
+    result: 'GPT-5-Thinking got 76% as text. You drew 89% for the fixed format. It was 53%.',
+    wayOn: 'So who gets the JSON?',
+  },
+  {
+    name: 'the bill',
+    lesson: BILL_LESSON,
+    order: 'Draw the bill.',
+    question: 'A tool cut each prompt of an agent down to what fit the question. Say the bill was $100 without the tool. What was it with the tool?',
+    start: '60',
+    before: ['$100No tool', '$60With the tool'],
+    picture: 'The bill without the tool: $100. Your bar for the bill with it: $60.',
+    button: 'Show me the bill',
+    secrets: ['$140', 'hardly reuse'],
+    verdict: '$140.',
+    after: ['$100No tool', '$140With the tool', 'You drew $60'],
+    lines: ['You drew $60. It sent less text, and it cost more.', 'Each prompt had a new start, so the provider could hardly reuse what it had saved.'],
+    result: 'Without the tool, the bill was $100. You drew $60 with it. It was $140.',
+    wayOn: 'So what do you cut?',
+  },
+  {
+    name: 'the six routers',
+    lesson: ROUTERS_LESSON,
+    order: 'Draw the winners.',
+    question: 'Six paid services looked at each question and picked a model for it. A rival picked at random between two good models, at the same cost. How many of the six did better?',
+    start: '5',
+    before: ['6Tested', '5Did better'],
+    picture: 'Six routers were tested. Your bar for those that did better than random picks: 5.',
+    button: 'Show me the winners',
+    secrets: ['None.', '10 points worse'],
+    verdict: 'None.',
+    after: ['6Tested', '0Did better', 'You drew 5'],
+    lines: ['You drew 5. They looked at each question, and random picks did just as well.', 'Some of them did more than 10 points worse. The random picks came from two well-chosen models.'],
+    result: 'Six routers were tested. You drew 5 that did better than random picks. It was none.',
+    wayOn: 'So do you pay for one?',
+  },
+  {
+    name: 'the task without waiting',
+    lesson: NO_WAITING_LESSON,
+    order: 'Draw the best case.',
+    question: 'Say a task takes 54 seconds when the model stops for each tool. In a study, it kept writing while the tools ran. With the best result of that study, how long would the task take?',
+    start: '50',
+    before: ['54 sStops each time', '50 sKeeps writing'],
+    picture: 'The task with a stop for each tool: 54 seconds. Your bar for the task without stops: 50 seconds.',
+    button: 'Show me the time',
+    secrets: ['smallest gain', 'stood still'],
+    verdict: '10 seconds.',
+    after: ['54 sStops each time', '10 sKeeps writing', 'You drew 50 seconds'],
+    lines: ['You drew 50 seconds. Even with the smallest gain, it would be faster than that.', 'With the smallest gain, it would take 34. The model no longer stood still during each call.'],
+    result: 'With a stop for each tool, the task took 54 seconds. You drew 50 seconds without stops. At best, it was 10.',
+    wayOn: 'So what can go on?',
+  },
+  {
+    name: 'the moves after a shutdown',
+    lesson: SHUTDOWN_LESSON,
+    order: 'Draw the late ones.',
+    question: 'Providers say in advance when they will shut down a model. Of 100 moves to another model, how many came after the shutdown date?',
+    start: '15',
+    before: ['100%All moves', '15%Too late'],
+    picture: 'All moves to another model: 100%. Your bar for those after the shutdown date: 15%.',
+    button: 'Show me the late ones',
+    secrets: ['82', 'begun to fail'],
+    verdict: 'About 82%.',
+    after: ['100%All moves', '82%Too late', 'You drew 15%'],
+    lines: ['You drew 15%. Most of them moved only after their app had begun to fail.', 'Code that made it easy to change models didn\'t lower that number. A longer notice did.'],
+    result: 'You drew 15% of the moves after the shutdown date. It was about 82%.',
+    wayOn: 'So what makes you ready?',
+  },
+  {
     name: 'the biggest move',
     lesson: MOVE_LESSON,
     order: 'Draw the biggest move.',
@@ -909,6 +1017,12 @@ describe.each([
   { name: 'the detector', lesson: DETECTOR_LESSON, button: 'Show me the picks', step: '1', heights: ['50', '95'] },
   { name: 'the biggest move', lesson: MOVE_LESSON, button: 'Show me the move', step: '1', heights: ['8', '1'] },
   { name: 'the general advice', lesson: ADVICE_LESSON, button: 'Show me the cases', step: '1', heights: ['26', '9'] },
+  { name: 'the 20 calls', lesson: CHAIN_LESSON, button: 'Show me how often', step: '1', heights: ['93', '74'] },
+  { name: 'the moves after a shutdown', lesson: SHUTDOWN_LESSON, button: 'Show me the late ones', step: '1', heights: ['100', '82'] },
+  { name: 'the task without waiting', lesson: NO_WAITING_LESSON, button: 'Show me the time', step: '1', heights: ['54', '10'] },
+  { name: 'the six routers', lesson: ROUTERS_LESSON, button: 'Show me the winners', step: '1', heights: ['6', '0'] },
+  { name: 'the bill', lesson: BILL_LESSON, button: 'Show me the bill', step: '2', heights: ['100', '140'] },
+  { name: 'the other model', lesson: OTHER_MODEL_LESSON, button: 'Show me its cases', step: '1', heights: ['76', '53'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);

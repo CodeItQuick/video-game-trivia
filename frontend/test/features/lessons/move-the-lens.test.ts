@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { ALBUM_SCRIPT, ANIMAL_KEY, ANIMAL_TRAINING, BAKERY_REPLIES, BAKERY_TEXT, BIKE_TIPS, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_REPLIES, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, GENERAL_KEY, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, SPACE_TRAINING, STAIN_TIPS, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { RACE_RESULTS, CAMP_AGES, POOL_MATCHES, SHOP_MATCHES, KITCHEN_QUESTIONS, CAR_QUESTIONS, TOWN_LINE, MATH_LINE, TOWN_WEATHER, ANIMAL_FACTS, ALBUM_SCRIPT, ANIMAL_KEY, ANIMAL_TRAINING, BAKERY_REPLIES, BAKERY_TEXT, BIKE_TIPS, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_REPLIES, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, GENERAL_KEY, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, SPACE_TRAINING, STAIN_TIPS, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -289,6 +289,31 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at flags only in the key for general knowledge', GENERAL_KEY, [2, 5, 10], 'You missed line 11.', 'The key was right about the hard ones. Its mistake was in this one.'],
     ['missed with other looks at the key for general knowledge', GENERAL_KEY, [2, 1], 'You missed line 11.', 'The key marked it wrong, and the model was right.'],
     ['missed in the key about animals', ANIMAL_KEY, [1], 'You missed line 6.', 'The key marked it wrong, and the model was right.'],
+    ['found in the weather replies', TOWN_WEATHER, [1, 8], 'You found line 8.', 'It had come back with a 200, and you looked anyway.'],
+    ['missed with looks at flags only in the weather replies', TOWN_WEATHER, [2, 5, 11], 'You missed line 8.', 'The flagged ones were only slow. This one had come back with a 200, like all the others.'],
+    ['missed with other looks at the weather replies', TOWN_WEATHER, [2, 1], 'You missed line 8.', 'It had come back with a 200, like all the others.'],
+    ['found in the animal facts', ANIMAL_FACTS, [11], 'You found line 11.', 'It had come back with a 200, and you looked anyway.'],
+    ['missed in the animal facts', ANIMAL_FACTS, [1], 'You missed line 11.', 'It had come back with a 200, like all the others.'],
+    ['found in the line of a town bot', TOWN_LINE, [1, 9], 'You found line 9.', 'It looked like a quick one, and you checked anyway.'],
+    ['missed with looks at flags only in the line of a town bot', TOWN_LINE, [3, 6, 10], 'You missed line 9.', 'The flagged questions were long, and their replies were short. This one looked like a quick one.'],
+    ['missed with other looks at the line of a town bot', TOWN_LINE, [3, 1], 'You missed line 9.', 'It looked like a quick one, and the others waited for it.'],
+    ['found in the line of a school bot', MATH_LINE, [12], 'You found line 12.', 'It looked like a quick one, and you checked anyway.'],
+    ['missed in the line of a school bot', MATH_LINE, [1], 'You missed line 12.', 'It looked like a quick one, and the others waited for it.'],
+    ['found in the questions of a kitchen bot', KITCHEN_QUESTIONS, [1, 11], 'You found line 11.', 'It looks easy, and you checked anyway.'],
+    ['missed with looks at flags only in the questions of a kitchen bot', KITCHEN_QUESTIONS, [3, 6, 9], 'You missed line 11.', 'The flagged ones were long, and it got them right. This one looks easy.'],
+    ['missed with other looks at the questions of a kitchen bot', KITCHEN_QUESTIONS, [3, 1], 'You missed line 11.', 'It looks easy, and the small model got this wrong.'],
+    ['found in the questions of a car bot', CAR_QUESTIONS, [6], 'You found line 6.', 'It looks easy, and you checked anyway.'],
+    ['missed in the questions of a car bot', CAR_QUESTIONS, [1], 'You missed line 6.', 'It looks easy, and the small model got this wrong.'],
+    ['found in the matches of a pool bot', POOL_MATCHES, [1, 12], 'You found line 12.', 'It looked like all the others, and you checked anyway.'],
+    ['missed with looks at flags only in the matches of a pool bot', POOL_MATCHES, [2, 5, 9], 'You missed line 12.', 'The flagged pairs only looked different. This one looked the same.'],
+    ['missed with other looks at the matches of a pool bot', POOL_MATCHES, [2, 1], 'You missed line 12.', 'It scored above 0.90, and it still needs two answers.'],
+    ['found in the matches of a bike shop', SHOP_MATCHES, [4], 'You found line 4.', 'It looked like all the others, and you checked anyway.'],
+    ['missed in the matches of a bike shop', SHOP_MATCHES, [1], 'You missed line 4.', 'It scored above 0.90, and it still needs two answers.'],
+    ['found in the results of a race', RACE_RESULTS, [1, 8], 'You found line 8.', 'It had passed the check, and you looked anyway.'],
+    ['missed with looks at flags only in the results of a race', RACE_RESULTS, [2, 6, 11], 'You missed line 8.', 'The long names were fine. This one had passed the check, like any other line.'],
+    ['missed with other looks at the results of a race', RACE_RESULTS, [2, 1], 'You missed line 8.', 'It had passed the check, like any other line.'],
+    ['found in the ages at a camp', CAMP_AGES, [5], 'You found line 5.', 'It had passed the check, and you looked anyway.'],
+    ['missed in the ages at a camp', CAMP_AGES, [1], 'You missed line 5.', 'It had passed the check, like any other line.'],
   ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
     const verdict = endOf(file, looked);
 
@@ -344,6 +369,16 @@ describe('a look at every line of a list', () => {
     ['the training text and a test about animals', ANIMAL_TRAINING, 'It isn\'t in your test.', ['9: It answers “How many legs does a spider have?”']],
     ['the key for general knowledge', GENERAL_KEY, 'The key is right. The model was wrong.', ['11: The key is wrong. The model said “Canberra”.']],
     ['the key about animals', ANIMAL_KEY, 'The key is right. The model was wrong.', ['6: The key is wrong. The model said “a fish”.']],
+    ['the weather replies', TOWN_WEATHER, 'The same as in the log.', ['8: The reply was longer in the log: “and a storm at night. Stay inside.”']],
+    ['the animal facts', ANIMAL_FACTS, 'The large model wrote it.', ['11: A smaller model wrote this one. You paid for the large one.']],
+    ['the line of a town bot', TOWN_LINE, 'A short reply, done in 2 seconds.', ['9: It wrote for four minutes: all 612 of them, with every line.']],
+    ['the line of a school bot', MATH_LINE, 'A short reply, done in 2 seconds.', ['12: It wrote for six minutes: one digit after another.']],
+    ['the questions of a kitchen bot', KITCHEN_QUESTIONS, 'The small model got it right.', ['11: Less dough heats through sooner. The small model said it makes no difference.']],
+    ['the questions of a car bot', CAR_QUESTIONS, 'The small model got it right.', ['6: In a curve, they don\'t. The small model forgot that.']],
+    ['the matches of a pool bot', POOL_MATCHES, 'One answer fits both.', ['12: Two days, two answers. May 1 is a holiday.']],
+    ['the matches of a bike shop', SHOP_MATCHES, 'One answer fits both.', ['4: The shop sells new ones, and no used ones.']],
+    ['the results of a race', RACE_RESULTS, 'The same as on the sheet.', ['8: The sheet says 60. The check never saw the sheet.']],
+    ['the ages at a camp', CAMP_AGES, 'The same as on the form.', ['5: The form says 6. The check never saw the form.']],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 

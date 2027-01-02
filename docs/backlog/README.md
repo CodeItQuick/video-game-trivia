@@ -43,7 +43,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
 | [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | [visual-design.md](visual-design.md) | How the whole app looks: the track page, the quiz and the lessons | E108 |
-| [interactive-lessons.md](interactive-lessons.md) | Lessons that a player plays: a bet, a toy, a decision and three questions, and the boss fight at the end | E109, E110, E111, E112, E113, E114, E115, E116 |
+| [interactive-lessons.md](interactive-lessons.md) | Lessons that a player plays: a bet, a toy, a decision and three questions, and the boss fight at the end | E109, E110, E111, E112, E113, E114, E115, E116, E117 |
 
 ---
 
@@ -59,7 +59,7 @@ by hand when an epic is filed. E84 only moves the lessons, and E109 changes what
 | Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105, E106, E107 |
 | Automated maintenance | E104 |
 | Catalogue design | E108 |
-| Lessons you play | E109, E110, E111, E112, E113, E114, E115, E116 |
+| Lessons you play | E109, E110, E111, E112, E113, E114, E115, E116, E117 |
 
 ---
 
@@ -183,6 +183,7 @@ by hand when an epic is filed. E84 only moves the lessons, and E109 changes what
 | E114 | The Rest Of How LLMs Work You Play | Turn the last 18 old lessons of How LLMs Work into ones that a player plays, so the whole subject is played from start to end. | [interactive-lessons.md](interactive-lessons.md) |
 | E115 | The Rest Of Prompting You Play | Turn the last 29 old lessons of Prompting into ones that a player plays, so the whole subject is played from start to end. | [interactive-lessons.md](interactive-lessons.md) |
 | E116 | The Rest Of Retrieval And Evaluation You Play | Turn the last 59 old lessons of Context & Retrieval and Evaluating LLM Output into ones that a player plays, and give both subjects their bosses. | [interactive-lessons.md](interactive-lessons.md) |
+| E117 | Building On LLM APIs You Play | Turn the 40 old lessons of Building on LLM APIs into ones that a player plays, and give the subject its bosses. | [interactive-lessons.md](interactive-lessons.md) |
 
 ---
 

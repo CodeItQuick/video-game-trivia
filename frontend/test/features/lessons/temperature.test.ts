@@ -25,6 +25,12 @@ const ALL_FINE = TEMPERATURE_TOYS['a-judge-against-human-labels']!;
 const TRIES = TEMPERATURE_TOYS['what-a-pass-rate-counts']!;
 const LEAK = TEMPERATURE_TOYS['what-contamination-does-to-a-score']!;
 const OWN_TEST = TEMPERATURE_TOYS['where-the-items-come-from']!;
+const TOOLS = TEMPERATURE_TOYS['fewer-tools-in-front-of-the-model']!;
+const WAIT = TEMPERATURE_TOYS['how-the-wait-feels']!;
+const EFFORT = TEMPERATURE_TOYS['how-much-reasoning-to-pay-for']!;
+const REPEATS = TEMPERATURE_TOYS['how-much-traffic-repeats']!;
+const SHAPE = TEMPERATURE_TOYS['picking-an-output-format']!;
+const FORMAT = TEMPERATURE_TOYS['the-format-tax']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -587,6 +593,61 @@ describe.each([
     ],
   },
   {
+    name: 'a stricter and stricter format',
+    toy: FORMAT,
+    stops: [
+      { stop: 0, setting: 'Text', percents: [1, 4, 90, 2, 1, 1, 1], topDraw: 0.5, count: 18, other: 0 },
+      { stop: 1, setting: 'A list', percents: [3, 6, 80, 5, 2, 2, 2], topDraw: 0.49, count: 16, other: 10 },
+      { stop: 2, setting: 'JSON', percents: [5, 10, 65, 8, 5, 4, 3], topDraw: 0.48, count: 13, other: 40 },
+      { stop: 3, setting: 'Fixed JSON', percents: [6, 13, 50, 12, 8, 6, 5], topDraw: 0.44, count: 10, other: 90 },
+      { stop: 4, setting: 'Strict JSON', percents: [8, 15, 40, 14, 9, 8, 6], topDraw: 0.43, count: 8, other: 150 },
+    ],
+  },
+  {
+    name: 'the shape of the reply',
+    toy: SHAPE,
+    stops: [
+      { stop: 0, setting: 'One word', percents: [1, 1, 95, 1, 1, 1, 0], topDraw: 0.5, count: 19, other: 1 },
+      { stop: 1, setting: 'A number', percents: [3, 2, 90, 2, 1, 1, 1], topDraw: 0.5, count: 18, other: 1 },
+      { stop: 2, setting: 'A list', percents: [8, 6, 70, 5, 5, 3, 3], topDraw: 0.49, count: 14, other: 5 },
+      { stop: 3, setting: 'An object', percents: [11, 9, 55, 5, 9, 6, 5], topDraw: 0.48, count: 11, other: 6 },
+      { stop: 4, setting: 'Many objects', percents: [14, 13, 35, 9, 12, 9, 8], topDraw: 0.45, count: 7, other: 30 },
+    ],
+  },
+  {
+    name: 'the kind of question',
+    toy: REPEATS,
+    stops: [
+      { stop: 0, setting: 'Code', percents: [30, 50, 5, 5, 4, 4, 2], topDraw: 0.55, count: 10, other: 10 },
+      { stop: 1, setting: 'Cooking', percents: [38, 40, 8, 5, 4, 3, 2], topDraw: 0.58, count: 8, other: 12 },
+      { stop: 2, setting: 'Travel', percents: [48, 25, 14, 5, 3, 3, 2], topDraw: 0.61, count: 5, other: 15 },
+      { stop: 3, setting: 'News', percents: [40, 10, 36, 5, 4, 3, 2], topDraw: 0.45, count: 2, other: 18 },
+      { stop: 4, setting: 'Traffic', percents: [40, 5, 42, 5, 3, 3, 2], topDraw: 0.43, count: 1, other: 19 },
+    ],
+  },
+  {
+    name: 'the thinking',
+    toy: EFFORT,
+    stops: [
+      { stop: 0, setting: 'Lowest', percents: [1, 95, 1, 1, 1, 1, 0], topDraw: 0.49, count: 19, other: 5 },
+      { stop: 1, setting: 'Low', percents: [1, 95, 1, 1, 1, 1, 0], topDraw: 0.49, count: 19, other: 15 },
+      { stop: 2, setting: 'Medium', percents: [1, 95, 1, 0, 2, 1, 0], topDraw: 0.49, count: 19, other: 30 },
+      { stop: 3, setting: 'High', percents: [1, 95, 1, 1, 1, 1, 0], topDraw: 0.49, count: 19, other: 60 },
+      { stop: 4, setting: 'Highest', percents: [1, 95, 1, 0, 2, 1, 0], topDraw: 0.49, count: 19, other: 90 },
+    ],
+  },
+  {
+    name: 'the wait',
+    toy: WAIT,
+    stops: [
+      { stop: 0, setting: '2 s', percents: [25, 45, 8, 9, 6, 3, 4], topDraw: 0.48, count: 9, other: 120 },
+      { stop: 1, setting: '5 s', percents: [18, 55, 7, 7, 6, 4, 3], topDraw: 0.46, count: 11, other: 120 },
+      { stop: 2, setting: '9 s', percents: [10, 70, 5, 5, 5, 3, 2], topDraw: 0.45, count: 14, other: 120 },
+      { stop: 3, setting: '14 s', percents: [10, 70, 5, 4, 5, 4, 2], topDraw: 0.45, count: 14, other: 120 },
+      { stop: 4, setting: '20 s', percents: [10, 70, 4, 4, 4, 5, 3], topDraw: 0.45, count: 14, other: 120 },
+    ],
+  },
+  {
     name: 'the questions that Model B wrote',
     toy: OWN_TEST,
     stops: [
@@ -621,6 +682,34 @@ describe.each([
     { played: [1, 2, 3, 4], expected: false },
   ])('says $expected to a verdict after the stops $played', ({ played, expected }) => {
     const broken = toy.isBroken(played.map(stop => runOf(stop)));
+
+    expect(broken).toBe(expected);
+  });
+});
+
+// QUIZ-1584. The stops of the dial: 0 is 10 tools, and 4 is 200.
+describe('the tools that a bot sees', () => {
+  it.each([
+    { stop: 0, setting: '10', rightPicks: 18, wordsRead: 500 },
+    { stop: 1, setting: '25', rightPicks: 16, wordsRead: 1250 },
+    { stop: 2, setting: '50', rightPicks: 12, wordsRead: 2500 },
+    { stop: 3, setting: '100', rightPicks: 8, wordsRead: 5000 },
+    { stop: 4, setting: '200', rightPicks: 6, wordsRead: 10_000 },
+  ])('promise $rightPicks right picks out of 20 with $setting of them', ({ stop, setting, rightPicks, wordsRead }) => {
+    const chances = chancesIn(TOOLS, stop);
+
+    expect(TOOLS.settingOf(stop)).toBe(setting);
+    expect(Math.round(chances[2]! * 20)).toBe(rightPicks);
+    expect(TOOLS.otherResult(stop)).toBe(wordsRead);
+  });
+
+  it.each([
+    { played: [0, 3], expected: true },
+    { played: [4, 1], expected: true },
+    { played: [0, 1, 2], expected: false },
+    { played: [2, 3, 4], expected: false },
+  ])('say $expected to a verdict after the stops $played', ({ played, expected }) => {
+    const broken = TOOLS.isBroken(played.map(stop => runOf(stop)));
 
     expect(broken).toBe(expected);
   });
