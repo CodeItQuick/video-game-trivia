@@ -1060,7 +1060,7 @@ export const SHIELDS: Record<string, Shield> = {
     drawingOf: (gotIn, stopped) => `A shield with ${gotIn} wrong answers inside it. The other ${stopped} were right.`,
     rounds: [
       {
-        protection: 'Large model only',
+        protection: 'Large model only, $10',
         gotIn: 14,
         headline: '14 wrong, for $10.',
         line: 'The large model answered them all, even “Is the moon round?”',
@@ -1068,7 +1068,7 @@ export const SHIELDS: Record<string, Shield> = {
         ...DOTS[14],
       },
       {
-        protection: 'Small model only',
+        protection: 'Small model only, $1',
         gotIn: 42,
         headline: '42 wrong, for $1.',
         line: 'It knows the moon. It got lost in the questions about orbits.',
@@ -1077,7 +1077,7 @@ export const SHIELDS: Record<string, Shield> = {
         ...DOTS[42],
       },
       {
-        protection: 'Both of them',
+        protection: 'Both of them, $4',
         gotIn: 14,
         headline: '14 wrong, for $4.',
         line: 'The small model took the easy ones, and passed on the rest. It costs less, and the answers are as good.',
@@ -1102,7 +1102,7 @@ export const SHIELDS: Record<string, Shield> = {
         protection: 'The large model',
         gotIn: 80,
         headline: '80 waited.',
-        line: 'Each of them asked a short question, and then nothing happened.',
+        line: 'Each of them asked a short question. For most of them, nothing happened for a while.',
         send: 'Send 100 people',
         ...DOTS[80],
       },

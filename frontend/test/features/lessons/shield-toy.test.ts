@@ -783,7 +783,7 @@ describe.each([
     buttons: ['Ask the large model', 'Ask the small model', 'Share the questions'],
     headlines: ['14 wrong, for $10.', '42 wrong, for $1.', '14 wrong, for $4.'],
     results: ['14 wrong', '42 wrong', '14 wrong'],
-    status: 'Both of them: 14 of 100 answers were wrong.',
+    status: 'Both of them, $4: 14 of 100 answers were wrong.',
     drawing: 'A shield with 14 wrong answers inside it. The other 86 were right. A solid line shows both models.',
     gate: ['Both models'],
     limit: 'You need a good way to tell which questions to pass on.',
@@ -863,7 +863,7 @@ it.each([
   { lesson: BROKEN_TOOLS_LESSON, tried: ['Tools that work', 'Tools that break'], last: 'Errors that say why' },
   { lesson: SHARED_LIMIT_LESSON, tried: ['One agent', 'Forty agents'], last: 'One queue' },
   { lesson: THE_LINE_LESSON, tried: ['The large model', 'A smaller model'], last: 'A second server' },
-  { lesson: SHARED_QUESTIONS_LESSON, tried: ['Large model only', 'Small model only'], last: 'Both of them' },
+  { lesson: SHARED_QUESTIONS_LESSON, tried: ['Large model only, $10', 'Small model only, $1'], last: 'Both of them, $4' },
   { lesson: SAVED_PROMPTS_LESSON, tried: ['Room for all', 'Oldest one goes'], last: 'Next one stays' },
   { lesson: FLOWER_ORDERS_LESSON, tried: ['No format', 'Forced to fit'], last: 'Checked in code' },
 ])('names “$last” in the table only when its button is there', async ({ lesson, tried, last }) => {
@@ -1077,7 +1077,7 @@ it.each([
     caption: 'People who waited over 5 seconds, out of 100',
     lines: [
       'At six, everybody asks a cinema app what to watch. Send it 100 people, and count who waits over 5 seconds for the first word.',
-      'Each of them asked a short question, and then nothing happened.',
+      'Each of them asked a short question. For most of them, nothing happened for a while.',
       'It writes much faster, once it starts. But it can only start when it\'s your turn.',
       'The large model is back, and now there are two lines. Most of the wait was the line.',
     ],

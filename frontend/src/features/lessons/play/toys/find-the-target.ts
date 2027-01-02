@@ -947,7 +947,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     after: {
       headline: 'Two got worse.',
       verdictFor: guess => (isNear(CENTER, guess, 90)
-        ? 'Eight are still where you put them. Two used to be right, and now they go wrong.'
+        ? 'Eight are still in the middle. Two used to be right, and now they go wrong.'
         : 'You had your doubts. Two go wrong now, and eight are still right.'),
       reason: 'It got more of the other questions right. So the score went up, and it hid these two.',
       statusFor: () => AFTER_UPGRADE_IN_WORDS,

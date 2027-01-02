@@ -1053,7 +1053,7 @@ const CLINIC: Run = {
   late: { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.' },
 };
 
-const MADE_IT_UP = { wentWell: 'came from the message', wentWrong: 'was made up' };
+const MADE_IT_UP = { wentWell: 'went well', wentWrong: 'was made up' };
 
 /**
 QUIZ-1587. Two bookings. Each needs something that the message doesn't say, and the bot fills it in.
@@ -1256,7 +1256,7 @@ const SORTED_NAMES: Run = {
   firstGoodStop: 5,
   lastGoodStop: 5,
   wrongStep: 6,
-  terms: { wentWell: 'was worth it', wentWrong: 'was paid for nothing' },
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
   wrongName: ['No need', 'for this'],
   rightName: ['All five', 'passed'],
   tooSoon: { headline: 'Too soon.', line: 'No try has passed all five tests yet.' },
@@ -1283,7 +1283,7 @@ const BUS_LINES: Run = {
   firstGoodStop: 9,
   lastGoodStop: 9,
   wrongStep: 10,
-  terms: { wentWell: 'was worth it', wentWrong: 'was paid for nothing' },
+  terms: { wentWell: 'ran', wentWrong: 'was paid for nothing' },
   wrongName: ['No need', 'for this'],
   rightName: ['All five', 'passed'],
   tooSoon: { headline: 'Too soon.', line: 'No try has passed all five tests yet.' },
@@ -1313,12 +1313,12 @@ const LONG_THOUGHT: Run = {
   firstGoodStop: 9,
   lastGoodStop: 9,
   wrongStep: 9,
-  terms: { wentWell: 'was thinking', wentWrong: 'could be read' },
+  terms: { wentWell: 'showed nothing', wentWrong: 'could be read' },
   wrongName: ['The answer', 'starts'],
   tooSoon: { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' },
   caught: {
     headline: 'Well stopped.',
-    line: 'The words came one by one. But eight seconds of thinking came before the first useful one.',
+    line: 'The answer has started. But eight seconds of thinking came before it.',
   },
   late: { headline: 'It was already there.', line: 'The answer started at step 9. Eight seconds of thinking came before it.' },
 };
@@ -1342,10 +1342,10 @@ const SHORT_THOUGHT: Run = {
   firstGoodStop: 3,
   lastGoodStop: 3,
   wrongStep: 3,
-  terms: { wentWell: 'was thinking', wentWrong: 'could be read' },
+  terms: { wentWell: 'showed nothing', wentWrong: 'could be read' },
   wrongName: ['The answer', 'starts'],
   tooSoon: { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' },
-  caught: { headline: 'Well stopped.', line: 'The same streaming, and the same advice. It only thought for two seconds.' },
+  caught: { headline: 'Well stopped.', line: 'The same streaming. It only thought for two seconds.' },
   late: { headline: 'It was already there.', line: 'The answer started at step 3, because it only thought for two seconds.' },
 };
 

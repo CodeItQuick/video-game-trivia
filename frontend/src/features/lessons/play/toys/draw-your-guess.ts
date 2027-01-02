@@ -336,6 +336,8 @@ QUIZ-1571. The most places that a model moved on a leaderboard with the same que
 */
 export const BIGGEST_MOVE = 8;
 
+const secondsText = (seconds: number): string => `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+
 const placesText = (places: number): string => `${places} ${places === 1 ? 'place' : 'places'}`;
 
 export function moveLineFor(guess: number): string {
@@ -381,7 +383,7 @@ QUIZ-1592. GPT-5-Thinking on 100 cases, in percent: 76 as text and 53 in a fixed
 export function otherModelLineFor(guess: number): string {
   const drew = `You drew ${guess}%.`;
   if (guess >= 77) {return `${drew} It helped the other model, and it hurt this one.`;}
-  if (guess >= 59) {return `${drew} You didn't expect a gain, and it fell further than that.`;}
+  if (guess >= 59) {return `${drew} You didn't expect a gain, and it was worse than that.`;}
   if (guess >= 47) {return `${drew} That's close. The same change helped the other model.`;}
   return `${drew} It fell, but not that far.`;
 }
@@ -411,7 +413,7 @@ export function routerLineFor(guess: number): string {
 QUIZ-1617. The time of a task of 54 seconds when the model never stops for a tool: 10 at best (5.4 times as fast) and 34 at worst (1.6 times). Claim llm_apis-125.
 */
 export function noWaitingLineFor(guess: number): string {
-  const drew = `You drew ${guess} seconds.`;
+  const drew = `You drew ${secondsText(guess)}.`;
   if (guess >= 35) {return `${drew} Even with the smallest gain, it would be faster than that.`;}
   if (guess >= 16) {return `${drew} That's in the range of the study. The best result was faster.`;}
   if (guess >= 5) {return `${drew} That's close to the best case.`;}
@@ -1030,10 +1032,10 @@ export const DRAWINGS: Record<string, Drawing> = {
     revealed: [{ kind: 'answer', percent: 10, label: '10 s', caption: 'Keeps writing' }],
     guessCaption: 'Keeps writing',
     labelFor: guess => `${guess} s`,
-    drewFor: guess => `You drew ${guess} seconds`,
+    drewFor: guess => `You drew ${secondsText(guess)}`,
     lineFor: noWaitingLineFor,
-    pictureFor: guess => `The task with a stop for each tool: 54 seconds. Your bar for the task without stops: ${guess} seconds.`,
-    resultFor: guess => `With a stop for each tool, the task took 54 seconds. You drew ${guess} seconds without stops. At best, it was 10.`,
+    pictureFor: guess => `The task with a stop for each tool: 54 seconds. Your bar for the task without stops: ${secondsText(guess)}.`,
+    resultFor: guess => `With a stop for each tool, the task took 54 seconds. You drew ${secondsText(guess)} without stops. At best, it was 10.`,
   },
   'when-the-model-is-retired': {
     fromGround: true,

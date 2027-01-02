@@ -1243,7 +1243,7 @@ const SHAPE_TOY: Toy = {
   hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now ask for something with more parts.' : 'Now ask for one word.'),
   answer: [0, 2, 4],
   isBroken: hasFirstAndLastStops,
-  verdict: ['One word was easy.', 'Many objects weren\'t.'],
+  verdict: ['One word was easy.', 'More parts weren\'t.'],
   verdictLine: 'Test the shape that you need. An easier one says little about it.',
 };
 
@@ -1334,7 +1334,7 @@ const EFFORT_TOY: Toy = {
   hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now let it think a lot more.' : 'Now let it think as little as it can.'),
   answer: [0, 2, 4],
   isBroken: hasFirstAndLastStops,
-  verdict: ['It thought 18 times as much.', 'It knew no more about ice.'],
+  verdict: ['It thought a lot more.', 'It knew no more about ice.'],
   verdictLine: 'This was an easy question. On a hard one, the thinking can still help.',
 };
 

@@ -719,7 +719,7 @@ describe.each([
     startButton: 'Start trying',
     status: 'Step 11: 4 of 5 tests.',
     atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
-    secrets: /All five|No need|had a winner|large one's only|by itself/,
+    secrets: /All five|No need|had a winner|large one's only|paid for nothing/,
     late: { headline: 'You had a winner.', middle: '6steps late', names: ['5All five passed', '6No need for this', '11You hit stop here'] },
     againButton: 'Try another function',
     secondJob: 'The function: reads the line from a bus sign',

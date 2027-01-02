@@ -452,7 +452,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
     misleading: 'The description',
     wrongAnswer: '148',
     rightAnswer: '45',
-    rule: { page: 'The data', answerWithout: 'I don\'t know.' },
+    rule: { page: 'The data', answerWithout: 'I don\'t know.', isInWrongAnswer: true },
     pullLabel: 'Take out one part at a time',
     pulledLabel: page => `${page} out`,
     allPages: 'All seven parts',
@@ -499,7 +499,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
   // Seven animals share one call, and the model gets one of them wrong.
   'batching-the-work': {
     speaker: 'The test report',
-    question: 'Did it sort all seven animals right?',
+    question: 'Did it sort all the animals right?',
     pages: [
       { name: 'The eagle', text: 'A bird that hunts from high up.' },
       { name: 'The trout', text: 'A fish that lives in rivers.' },

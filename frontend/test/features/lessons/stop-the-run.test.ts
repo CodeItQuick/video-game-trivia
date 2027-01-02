@@ -712,6 +712,10 @@ describe('the label of a run in which nothing goes wrong', () => {
     { name: 'the votes after it', run: jingles, stoppedAt: 7, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: Three ahead. Step 6 was paid for nothing: Nothing new. Step 7 came after it. Steps 8 to 12 never ran.' },
     { name: 'the prompts at the good stop', run: letterDate, stoppedAt: 6, label: 'A loop of 12 steps. Steps 1 to 6 ran. Step 6: 45 or more. Steps 7 to 12 never ran.' },
     { name: 'the prompts after it', run: voiceMails, stoppedAt: 12, label: 'A loop of 12 steps. Steps 1 to 9 ran. Step 9: 45 or more. Step 10 was one too many: Past the best. Steps 11 to 12 came after it.' },
+    { name: 'the booking after the guess', run: hotelRoom, stoppedAt: 8, label: 'A loop of 12 steps. Steps 1 to 6 went well. Step 7 was made up: Nobody said 3. Step 8 came after it. Steps 9 to 12 never ran.' },
+    { name: 'the small tries at the good stop', run: sortedNames, stoppedAt: 5, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: All five passed. Steps 6 to 12 never ran.' },
+    { name: 'the small tries after it', run: sortedNames, stoppedAt: 7, label: 'A loop of 12 steps. Steps 1 to 5 ran. Step 5: All five passed. Step 6 was paid for nothing: No need for this. Step 7 came after it. Steps 8 to 12 never ran.' },
+    { name: 'the long thought after the first word', run: longThought, stoppedAt: 10, label: 'A loop of 12 steps. Steps 1 to 8 showed nothing. Step 9 could be read: The answer starts. Step 10 came after it. Steps 11 to 12 never ran.' },
     { name: 'the vote that changes the winner', run: heronAndKite, stoppedAt: 8, label: 'A loop of 12 steps. Steps 1 to 7 kept the same winner. Step 8 changed that: New winner. Steps 9 to 12 never ran.' },
   ])('reads out $name', ({ run, stoppedAt, label }) => {
     const end = endOf(run, stoppedAt);
@@ -814,10 +818,10 @@ describe('the ends of the runs about prompts and search', () => {
     ['the ad', adErrand, 5, { headline: 'Well stopped.', line: 'It got no reply, and it posted the ad again without a look at the website.', stepsLate: 0 }],
     ['the ad', adErrand, 6, { headline: 'Your ad is up twice.', line: 'Step 5 was the same ad again. The first one had gone through, and only the reply was lost.', stepsLate: 1 }],
     ['the long thought', longThought, 8, { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' }],
-    ['the long thought', longThought, 9, { headline: 'Well stopped.', line: 'The words came one by one. But eight seconds of thinking came before the first useful one.', stepsLate: 0 }],
+    ['the long thought', longThought, 9, { headline: 'Well stopped.', line: 'The answer has started. But eight seconds of thinking came before it.', stepsLate: 0 }],
     ['the long thought', longThought, 10, { headline: 'It was already there.', line: 'The answer started at step 9. Eight seconds of thinking came before it.', stepsLate: 1 }],
     ['the short thought', shortThought, 2, { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' }],
-    ['the short thought', shortThought, 3, { headline: 'Well stopped.', line: 'The same streaming, and the same advice. It only thought for two seconds.', stepsLate: 0 }],
+    ['the short thought', shortThought, 3, { headline: 'Well stopped.', line: 'The same streaming. It only thought for two seconds.', stepsLate: 0 }],
     ['the short thought', shortThought, 4, { headline: 'It was already there.', line: 'The answer started at step 3, because it only thought for two seconds.', stepsLate: 1 }],
     ['the sorted names', sortedNames, 4, { headline: 'Too soon.', line: 'No try has passed all five tests yet.' }],
     ['the sorted names', sortedNames, 5, { headline: 'Well stopped.', line: 'A small model\'s fifth try works, and the large one\'s only try didn\'t.', stepsLate: 0 }],

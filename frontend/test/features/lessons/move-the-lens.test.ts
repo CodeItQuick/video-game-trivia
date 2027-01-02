@@ -376,9 +376,9 @@ describe('a look at every line of a list', () => {
     ['the questions of a kitchen bot', KITCHEN_QUESTIONS, 'The small model got it right.', ['11: Less dough heats through sooner. The small model said it makes no difference.']],
     ['the questions of a car bot', CAR_QUESTIONS, 'The small model got it right.', ['6: In a curve, they don\'t. The small model forgot that.']],
     ['the matches of a pool bot', POOL_MATCHES, 'One answer fits both.', ['12: Two days, two answers. May 1 is a holiday.']],
-    ['the matches of a bike shop', SHOP_MATCHES, 'One answer fits both.', ['4: A new one and a used one have different rules.']],
+    ['the matches of a bike shop', SHOP_MATCHES, 'One answer fits both.', ['4: The shop sells new ones, and no used ones.']],
     ['the results of a race', RACE_RESULTS, 'The same as on the sheet.', ['8: The sheet says 60. The check never saw the sheet.']],
-    ['the ages at a camp', CAMP_AGES, 'The same as on the form.', ['5: The form says 9. The check never saw the form.']],
+    ['the ages at a camp', CAMP_AGES, 'The same as on the form.', ['5: The form says 6. The check never saw the form.']],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 

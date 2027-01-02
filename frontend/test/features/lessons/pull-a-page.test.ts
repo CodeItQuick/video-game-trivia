@@ -299,10 +299,16 @@ const BRIDGE = PULL_A_PAGE['the-schema-is-a-prompt-too']!;
 
 // QUIZ-1595.
 describe('answerWith, for the request about a bridge', () => {
-  it.each(['The task', 'The unit', 'The field', 'The type', 'The data', 'The language'])('says the same as before without “%s”', part => {
+  it.each(['The task', 'The unit', 'The field', 'The type', 'The language'])('says the same as before without “%s”', part => {
     const answer = answerWith(BRIDGE, [part]);
 
     expect(answer).toEqual({ text: '148', right: false });
+  });
+
+  it('knows no height without “The data”', () => {
+    const answer = answerWith(BRIDGE, ['The data']);
+
+    expect(answer).toEqual({ text: "I don't know.", right: false });
   });
 
   it('changes its answer without “The description”', () => {

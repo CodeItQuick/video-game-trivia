@@ -457,8 +457,8 @@ describe('the line under the verdict of the 20 calls', () => {
 describe('the line under the verdict of the other model', () => {
   it.each([
     [77, 'You drew 77%. It helped the other model, and it hurt this one.'],
-    [76, 'You drew 76%. You didn\'t expect a gain, and it fell further than that.'],
-    [59, 'You drew 59%. You didn\'t expect a gain, and it fell further than that.'],
+    [76, 'You drew 76%. You didn\'t expect a gain, and it was worse than that.'],
+    [59, 'You drew 59%. You didn\'t expect a gain, and it was worse than that.'],
     [58, 'You drew 58%. That\'s close. The same change helped the other model.'],
     [47, 'You drew 47%. That\'s close. The same change helped the other model.'],
     [46, 'You drew 46%. It fell, but not that far.'],
@@ -508,6 +508,7 @@ describe('the line under the verdict of the task without waiting', () => {
     [15, 'You drew 15 seconds. That\'s close to the best case.'],
     [5, 'You drew 5 seconds. That\'s close to the best case.'],
     [4, 'You drew 4 seconds. It was fast, but not that fast.'],
+    [1, 'You drew 1 second. It was fast, but not that fast.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = noWaitingLineFor(guess);
 

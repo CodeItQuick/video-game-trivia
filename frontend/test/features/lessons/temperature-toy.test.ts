@@ -1071,7 +1071,7 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
     {
       lesson: EFFORT_LESSON,
       answer: /18 times|knew no more|easy question\. On|can still help/,
-      verdict: 'It thought 18 times as much. It knew no more about ice.',
+      verdict: 'It thought a lot more. It knew no more about ice.',
       line: 'This was an easy question. On a hard one, the thinking can still help.',
     },
     {
@@ -1083,7 +1083,7 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
     {
       lesson: SHAPE_LESSON,
       answer: /was easy|weren't|shape that you need|says little/,
-      verdict: 'One word was easy. Many objects weren\'t.',
+      verdict: 'One word was easy. More parts weren\'t.',
       line: 'Test the shape that you need. An easier one says little about it.',
     },
     {

@@ -1548,7 +1548,7 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 48, width: 170, height: 14, lift: 80, tone: 'light' },
     ],
   },
-  // Each cable is a step lower than the one before.
+  // The cables go down step by step, on the left and then on the right.
   'calls-that-depend-on-calls': {
     face: { x: 218, width: 124, height: 390 },
     bars: [
@@ -1704,7 +1704,7 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 342, width: 80, height: 80, lift: 80, tone: 'light' },
     ],
   },
-  // The cables on the right have all moved up by one place.
+  // Each cable on the right sits a bit higher than its partner on the left.
   'what-breaks-a-prefix-cache-hit': {
     face: { x: 218, width: 124, height: 390 },
     bars: [
@@ -1752,7 +1752,7 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 342, width: 190, height: 30, lift: 100, tone: 'light' },
     ],
   },
-  // A winner on a podium: the cables stand on three steps.
+  // One cable is at the very top, and three of the others are just as long.
   'choosing-the-similarity-model': {
     face: { x: 218, width: 124, height: 390 },
     bars: [
