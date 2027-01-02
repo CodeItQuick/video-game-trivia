@@ -342,7 +342,7 @@ const startTopicQuiz = async (topic: string | null) => {
               <a :href="lessonHref(lesson)" class="lesson-list-title group flex items-baseline gap-3 py-2 text-accent">
                 <span class="lesson-status w-20 shrink-0 text-(length:--type-sm)" :class="lesson.status === 'completed' ? 'lesson-status--completed font-semibold text-accent-hover' : 'text-text-secondary'">
                   <!-- QUIZ-1135. A lesson not completed shows an empty ring, named for a screen reader. -->
-                  <svg v-if="lesson.status !== 'completed'" class="lesson-status-ring inline align-[-1px] mr-1" width="12" height="12" viewBox="0 0 16 16" role="img" aria-label="Not completed">
+                  <svg v-if="lesson.status !== 'completed'" class="lesson-status-ring inline align-baseline relative top-px mr-1" width="12" height="12" viewBox="0 0 16 16" role="img" aria-label="Not completed">
                     <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
                   </svg>{{ lesson.status === 'completed' ? '✓ Done' : lesson.status === 'started' ? 'Started' : lesson.id === nextUp?.id ? 'Next' : '' }}
                 </span>

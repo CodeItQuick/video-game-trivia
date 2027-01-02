@@ -105,6 +105,17 @@ jobs:
       - *install
       - run: npm run lint:frontend
 
+  # Fails when a count of hard-coded colors, sizes or missing focus styles rises (QUIZ-1293).
+  # The script uses only Node, so it needs no packages.
+  check-tokens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - *checkout
+      - *node
+      - run: npm run check:tokens
+        working-directory: frontend
+
   # A GitHub runner is slow, and some of the domain and server tests pass the
   # 5 second limit under load (QUIZ-810).
   test-domain:
@@ -148,7 +159,7 @@ jobs:
 
   merge:
     # `needs` holds the merge until every check passes, so no branch rule is necessary.
-    needs: [build-domain, check-questions, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
+    needs: [build-domain, check-questions, build-frontend, lint-domain, lint-server, lint-frontend, check-tokens, test-domain, test-server, test-frontend, e2e]
     # GITHUB_TOKEN cannot merge a change to a workflow file, so only npm updates.
     if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
