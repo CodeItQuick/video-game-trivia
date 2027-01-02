@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. The next group has not started.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) are built too. Their 18 stories stay open until the user has played them and says that they ship.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -10628,7 +10628,7 @@ prove: ['context_retrieval-30'],
 - The label of the gate is `Keywords`, `Meaning` and `Both`. What a screen reader hears of it is `A dashed line shows the search by keywords.`, `A dashed line shows the search by meaning.` and `A solid line shows both searches.`
 - The table says `42 not found`. Its caption is `Questions whose page wasn't found, out of 100`
 - The status line says `The page for 42 of 100 questions was not found.` The drawing says `A shield with 42 questions inside it whose page was not found. The other 58 got theirs.`
-- The line beside the study is "It helped most clearly with texts unlike the training, and with languages other than English."
+- The line beside the study is "In the studies, using both helped most clearly with texts unlike the ones that the search had trained on, and with languages other than English."
 - The counts fit together: 14 pages are missed by both. Keywords miss 28 more, which makes 42, and meaning misses 16 more, which makes 30
 - `DOTS` has all three counts already
 
@@ -10781,7 +10781,7 @@ title: 'It knows what you mean',
 bet: { saidIn: 'Said while trying a new search', belief: 'It searches by meaning, so it knows that without means without.' },
 play: {
     toy: 'move-the-lens',
-    study: 'Three studies, from 2019, 2025 and 2026, looked at the scores that a search by meaning uses. A sentence and its opposite often got nearly the same score.',
+    study: 'Three studies, from 2019, 2025 and 2026, looked at the scores that a search by meaning uses. A sentence and the same sentence with a “not” in it often got nearly the same score.',
     claimId: 'context_retrieval-33',
     note: 'The hits and their scores are made up. The studies are real.',
 },
@@ -10849,9 +10849,9 @@ Lines in bold have the flag `Lowest scores`. The line in italics is the one that
 |---|---|---|
 | Headline before | Can this list go out? | Can this list go out? |
 | Line under it | A guest on crutches wants a room without stairs. The search found 14. A teammate flagged the three lowest scores. You have time to read five. | A father wants bedtime stories without a wolf. The search found 14. No flags this time. You have time to read five. |
-| Found | It had one of the best scores, and you read it anyway. | Its score was as good as the others, and you read it anyway. |
+| Found | It had one of the best scores, and you read it anyway. | Its score was about as good as the others, and you read it anyway. |
 | Missed, with looks at flags only | The lowest scores were fine. The one with the stairs had one of the best. | |
-| Missed otherwise | It had one of the best scores. It's about rooms and stairs, and the score can't tell you more than that. | Its score was as good as the others. Only reading it tells you about the wolf. |
+| Missed otherwise | It had one of the best scores. It's about rooms and stairs, and that's mostly what the score goes by. | Its score was about as good as the others. Only reading it tells you about the wolf. |
 | Buttons | `Send the list`, then `Try another search` | `Send the list` |
 
 - A screen reader calls the lines `The hits`
@@ -10902,7 +10902,7 @@ play: {
     toy: 'temperature',
     study: 'Studies from 2025 and 2026 tried searches that are hard for a model with one list of numbers per text. Training it on such searches closed little of the gap to models that keep several lists.',
     claimId: 'context_retrieval-96',
-    note: 'The tents and the counts are made up. The studies are real. The trained model also lost over 40% on a test with ordinary searches.',
+    note: 'The tents and the counts are made up. The studies are real. One trained model also lost over 40% on a test with ordinary searches.',
 },
 decide: {
     who: 'Ines',
@@ -10943,7 +10943,7 @@ prove: ['context_retrieval-96'],
 
 **Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. 20 shoppers look for the same tent, each in their own words:
 
-- The sentence is `The search finds the`. Its seven words are the names of tents: Alder, Birch, Cedar, Hazel, Maple, Rowan and Aspen, and the right one is Cedar, the third
+- The sentence is `The search finds the`. Its seven words are the names of tents: Oak, Pine, Cedar, Elm, Fir, Ash and Yew, and the right one is Cedar, the third
 - The dial is called `Searches it trained on`. The position is the stop, as in the role dial, and `chancesAt` turns the stop into `chancesAt(3)`, `chancesAt(2.4)`, `chancesAt(2)`, `chancesAt(1.7)` and `chancesAt(1.5)`. The bars are labeled `The chance of each tent`
 
 | Stop | 0 | 1 | 2 | 3 | 4 |
@@ -10960,12 +10960,12 @@ prove: ['context_retrieval-96'],
 | Columns | `Training`, `Right tent`, `Simple ones` |
 | Label of the words | The 20 hits |
 | Hint after no training | Now try it with a lot more training. |
-| Hint after any other stop | Now try it with no training. |
+| Hint after any other stop | Now try it with no extra training. |
 | Verdict | It still mostly misses the tent. And the simple searches got worse. |
 | Line under the verdict | All three wishes still have to fit into one list of numbers. |
 
 - The verdict comes after one run with no training and one at stop 3 or 4, in any order. `hasFirstAndLastStops` does this already
-- The status line says `After training on 5,000 searches it found the right tent 5 times out of 20, and 15 of 20 simple searches worked.` At the first stop it starts with `With no training`
+- The status line says `After training on 5,000 searches it found the right tent 5 times out of 20, and 15 of 20 simple searches worked.` At the first stop it starts with `With no extra training`
 - "Show me the answer" runs the stops 0, 2 and 4
 
 **Tests:** `temperature.test.ts`: the right tent is drawn 4, 5, 5, 5 and 6 times of 20, the simple ones fall at each stop, and the verdict comes only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, `80,000` with its comma, and the hint after the first and after the last stop.
@@ -11175,7 +11175,7 @@ prove: ['context_retrieval-98'],
 | Line under it | The middle is a question. Each dot is a page, and the nearest ones are closest to the middle. |
 | First button | Run the search |
 | Headline while aiming | Ten out of ten. |
-| Line under it | It found the ten nearest pages, and that's what the benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them. |
+| Line under it | It found the ten nearest pages, and that's all that this benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them. |
 | Second button | Show what helped |
 | Name of the circle | Your circle |
 | Headline after | Near, but not much help. |
@@ -11229,7 +11229,7 @@ title: 'Just upload them',
 bet: { saidIn: 'Said while setting up a help bot', belief: 'Just upload the PDFs. It can read them.' },
 play: {
     toy: 'move-the-lens',
-    study: 'Four studies from 2024 to 2026 found that mistakes made while turning documents into text end up in the answers. In one of them, accuracy went from 86.2% to 94.1%, depending on how the PDFs were turned into text.',
+    study: 'Four studies from 2024 to 2026 found that mistakes made while turning documents into text can end up in the answers. In one of them, accuracy ranged from 86.2% to 94.1%, depending on how the PDFs were prepared.',
     claimId: 'context_retrieval-129',
     note: 'The bakery and the pool are made up. The studies are real.',
 },
@@ -11258,11 +11258,11 @@ decide: {
         },
     ],
     walkedIn: 'It can read the PDFs.',
-    leaving: 'A mistake in the saved text ends up in the answer. Hold a few pages beside it.',
+    leaving: 'A mistake in the saved text can end up in the answer. Hold a few pages beside it.',
 },
 boss: {
     belief: 'It can read the PDFs.',
-    leaving: 'A mistake in the saved text ends up in the answer. Hold a few pages beside it.',
+    leaving: 'A mistake in the saved text can end up in the answer. Hold a few pages beside it.',
     excuses: ['It said that the upload worked!', 'It looks fine on my screen.', 'It reads faster than you do.'],
 },
 prove: ['context_retrieval-129'],
@@ -11410,7 +11410,7 @@ prove: ['context_retrieval-35'],
 | Hint after a run at 50 | Now try it with much longer pieces. |
 | Hint after any other stop | Now try it with the shortest pieces. |
 | Verdict | Short pieces won one job. Long ones won the other. |
-| Line under the verdict | Each step to the right helped the plans, and cost it the time. |
+| Line under the verdict | Longer pieces helped the plans, and made the closing time less sure. |
 
 - The hint looks at all runs so far, as in "Better safe than sorry": with a run at 50 among them, it asks for longer pieces
 - The verdict comes after one run at 50 and one at 500 or 1,000, in any order
@@ -11686,7 +11686,7 @@ title: 'It costs six times as much',
 bet: { saidIn: 'Said while choosing a tool', belief: 'The smart splitter costs more, so it must find more.' },
 play: {
     toy: 'find-the-target',
-    study: 'Studies from 2024 to 2026 compared tools that cut where the topic changes with plain pieces of a set size. The gains weren\'t steady enough to be worth the extra work.',
+    study: 'Studies from 2024 to 2026 compared tools that cut where the topic changes with plain pieces of a set number of tokens, and not of characters. The gains weren\'t steady enough to be worth the extra work.',
     claimId: 'context_retrieval-57',
     note: 'The dots and the price are made up. The studies are real.',
 },
@@ -11794,7 +11794,7 @@ title: 'A bit of overlap',
 bet: { saidIn: 'Said while setting up a search', belief: 'Let the pieces overlap, and nothing gets lost.' },
 play: {
     toy: 'shield',
-    study: 'In a 2026 study, pieces that overlap brought little or no gain that anybody could measure, and they cost more to store. A 2025 test with 41 search models mostly favored a small overlap.',
+    study: 'In a 2026 study, pieces that overlap brought little or no gain that anybody could measure, and they cost more to index. A 2025 test on chemistry texts, with 41 search models, mostly favored keeping the overlap low.',
     claimId: 'context_retrieval-132',
     note: 'The buildings and the counts are made up. The studies are real.',
 },
@@ -11848,7 +11848,7 @@ prove: ['context_retrieval-132', 'context_retrieval-131'],
 - The screen reader hears `A dashed line shows the overlap.` and `A solid line shows the name on each piece.`
 - The table says `71 wrong`. Its caption is `Answers from the wrong building, out of 100`
 - The status line says `71 of 100 answers came from the wrong building.` The drawing says `A shield with 71 answers from the wrong building inside it. The other 29 came from the right one.`
-- The line beside the study is "Other studies, from 2025 and 2026, did find that names help, in collections where the documents look alike." Claim 131 says so
+- The line beside the study is "Other studies, from 2025 and 2026, did find that it helps to add details about the document to each piece, in collections where the documents look alike." Claim 131 says so
 - `DOTS` has both counts already
 
 **Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing about a name on the piece before the last button.
@@ -12066,7 +12066,7 @@ prove: ['context_retrieval-22'],
 
 | The player drew | Line |
 |---|---|
-| 30% better or more | You drew 30% better. It wasn't quite that much. |
+| 30% better or more | You drew 30% better. It was less than that, even at best. |
 | 15 to 25% better | You drew 20% better. That's close to the best result. |
 | 5 or 10% better | You drew 5% better. You expected a gain, and the best one was larger. |
 | No change | You drew no change. At best, it did better with less. |
@@ -12119,7 +12119,7 @@ title: 'The short version',
 bet: { saidIn: 'Said after reading a summary', belief: 'It\'s a good summary. Everything important is in there.' },
 play: {
     toy: 'move-the-lens',
-    study: 'In 2026, researchers gave four models the same texts in 14 forms. What counted was whether the answer was still in there, and not the wording or the length. A 2025 study found that some tools drop key details.',
+    study: 'In 2026, researchers gave four models the same texts in 14 forms. What counted was whether the answer was still in there, and not the wording or the length. A 2025 study found that some tools that shorten texts drop key details.',
     claimId: 'context_retrieval-79',
     note: 'The hostel and the street fair are made up. The studies are real.',
 },
@@ -12237,13 +12237,13 @@ title: 'Five pages say so',
 bet: { saidIn: 'Said while checking a search', belief: 'It found the same thing in five places, so it\'ll be right.' },
 play: {
     toy: 'shield',
-    study: 'In 2026, researchers asked a model about a made-up world, so that it couldn\'t know the answers. Copies and rewordings of a page didn\'t improve them. Documents of different kinds made them 17 to 47% better.',
+    study: 'In 2026, researchers asked a model about made-up facts, so that it couldn\'t know the answers. Copies and rewordings of a page didn\'t improve them. Documents of different kinds made them 17 to 47% better.',
     claimId: 'context_retrieval-125',
     note: 'The ship and the counts are made up. The study is real.',
 },
 decide: {
     who: 'Otto',
-    ask: 'Our bike bot finds five web pages about brakes, and all five say the same. Still, 5 of 10 of its answers about brakes are wrong. Do I need more pages?',
+    ask: 'Our bike bot finds five web pages about brakes, and all five say the same. Still, 5 of 10 of its answers about brakes are wrong. Do I need other pages?',
     job: {
         title: 'Ten brake questions',
         unit: 'were answered right',
@@ -12252,8 +12252,8 @@ decide: {
     },
     options: [
         {
-            text: 'No. Five pages agree, so look somewhere else.',
-            reply: 'I looked everywhere else. The five still agree, and 5 of 10 answers are wrong.',
+            text: 'No. Five pages agree, so the pages aren't the problem.',
+            reply: 'I checked everything else. The five still agree, and 5 of 10 answers are wrong.',
         },
         {
             text: 'Yes. Have an AI write each page in clearer words.',
@@ -12338,7 +12338,7 @@ title: 'One search per question',
 bet: { saidIn: 'Said while adding a search to a bot', belief: 'Let it search every time, just to be safe.' },
 play: {
     toy: 'stop-the-run',
-    study: 'In studies from 2024 and 2026, AI models did better when they searched only for the questions where it was likely to help, and not for every question. The older study was about writing code.',
+    study: 'In studies from 2024 and 2026, AI models did better when they searched only on questions where it was likely to help, and not on every question. The older study was about writing code.',
     claimId: 'context_retrieval-68',
     note: 'The bots and their answers are made up. The studies are real.',
 },

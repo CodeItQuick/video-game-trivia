@@ -27,6 +27,7 @@ const TRIP_LESSON = { ...LESSON, id: 'where-reasoning-models-break' };
 const HOTEL_LESSON = { ...LESSON, id: 'when-a-persona-hurts' };
 const SHED_LESSON = { ...LESSON, id: 'retrieval-handoffs-and-branches' };
 const CAMPSITE_LESSON = { ...LESSON, id: 'when-the-sources-cannot-answer' };
+const TOWN_LESSON = { ...LESSON, id: 'the-index-sets-speed-not-quality' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
@@ -36,6 +37,7 @@ const mountTrip = () => mount(PullAPageToy, { props: { lesson: TRIP_LESSON }, at
 const mountHotel = () => mount(PullAPageToy, { props: { lesson: HOTEL_LESSON }, attachTo: document.body });
 const mountShed = () => mount(PullAPageToy, { props: { lesson: SHED_LESSON }, attachTo: document.body });
 const mountCampsite = () => mount(PullAPageToy, { props: { lesson: CAMPSITE_LESSON }, attachTo: document.body });
+const mountTown = () => mount(PullAPageToy, { props: { lesson: TOWN_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -463,5 +465,44 @@ describe('PullAPageToy, in the handbook of the campsite', () => {
     await pull(toy, 'The kitchen');
 
     expect(greenMarks(toy)).toEqual(['Right']);
+  });
+});
+
+// QUIZ-1531.
+describe('PullAPageToy, in the bot of a town', () => {
+  it('starts with seven parts and a wrong answer', () => {
+    const toy = mountTown();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'The spelling', 'The cutter', 'The index', 'The guard', 'The matcher', 'The memory', 'The log',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one part at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“When does the pool open?”');
+    expect(rows(toy)).toEqual([['All seven parts', 'At 7, says the café page.', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('Which part is it?');
+    expect(textAt(toy, '.pull__point')).toBe('The pool opens at 9, and the bot gets it wrong. Pull one part out and ask again.');
+  });
+
+  it('takes longer without the index, and does not point at the matcher', async () => {
+    const toy = mountTown();
+
+    await pull(toy, 'The index');
+
+    expect(rows(toy)[1]).toEqual(['The index pulled out', 'At 7, says the café page. It took 8 seconds.', 'Wrong']);
+    expect(textAt(toy, '[role="status"]')).toBe('The index pulled out. The bot says “At 7, says the café page. It took 8 seconds.” Wrong.');
+    expect(textAt(toy, 'h1')).toBe('Which part is it?');
+    expect(textAt(toy, '.pull__paper')).not.toMatch(/matcher|pool page/);
+  });
+
+  it('ends on the matcher', async () => {
+    const toy = mountTown();
+
+    await pull(toy, 'The matcher');
+
+    expect(rows(toy)[1]).toEqual(['The matcher pulled out', 'At 9, says the pool page.', 'Right']);
+    expect(textAt(toy, '.pull__text')).toBe('The matcher: “Decides which pages are close. Without it, plain keywords do.”');
+    expect(textAt(toy, 'h1')).toBe('It was the matcher.');
+    expect(textAt(toy, '.pull__point')).toBe('It took the café page for the closest one. Without the index, the bot finds that same page, only slower.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Ravi');
   });
 });

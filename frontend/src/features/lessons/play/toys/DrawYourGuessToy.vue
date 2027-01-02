@@ -26,6 +26,9 @@ const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
 
+// The answer has a column of its own here, and the clock of the trial shares the one of the guess.
+const isApart = !drawing.fromGround && drawing.revealed.some(bar => bar.kind === 'answer');
+
 // A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 // Such a bar is only a few pixels high, so its number is large.
@@ -70,7 +73,7 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
+      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--apart': isApart, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
@@ -231,6 +234,12 @@ const reveal = async () => {
 /* The margin leaves room for one more line of text above, because the page grows by that when its font arrives. */
 .draw__chart--ground .draw__caption {
   scroll-margin-bottom: 40px;
+}
+
+/* With nothing behind the guess, its outline needs no extra room around it. */
+.draw__chart--apart {
+  --guess-width: 27%;
+  --outset: 0px;
 }
 
 .draw__middle {
@@ -413,6 +422,10 @@ const reveal = async () => {
   left: calc(100% - var(--thumb) / 2);
 }
 
+.draw__chart--apart .draw__column--slower.draw__column--done .draw__handle {
+  left: calc(50% - var(--thumb) / 2);
+}
+
 /* The given bar, the answer and the guess each have a column of their own, and their words wrap inside
    it. So no guess covers the words of another bar. The place of the answer is empty until it comes. */
 .draw__column--given,
@@ -562,6 +575,10 @@ const reveal = async () => {
 
   .draw__chart--ground {
     --unit: calc(550px / var(--above));
+    --guess-width: 24%;
+  }
+
+  .draw__chart--apart {
     --guess-width: 24%;
   }
 

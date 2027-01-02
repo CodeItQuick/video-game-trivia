@@ -58,6 +58,8 @@ afterEach(() => {
 });
 
 const REAL_USERS: PlayedLessonView = { ...LESSON, id: 'how-to-judge-a-retrieval-system' };
+const NEAREST: PlayedLessonView = { ...LESSON, id: 'reading-a-vector-search-benchmark' };
+const SMART_CUTS: PlayedLessonView = { ...LESSON, id: 'is-semantic-chunking-worth-it' };
 
 type Toy = ReturnType<typeof mountToy>;
 
@@ -421,6 +423,32 @@ describe.each([
     status: 'Six of ten answers for real users landed in the middle. The other four are far from it.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'the pages that helped',
+    lesson: NEAREST,
+    headlines: ['Find the nearest ten.', 'Ten out of ten.', 'Near, but not much help.'],
+    buttons: ['Run the search', 'Show what helped'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. The ten nearest pages sit close together in the middle.',
+    secrets: /not much help|other eight|further out|Nobody had counted/,
+    status: 'Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the smart cuts',
+    lesson: SMART_CUTS,
+    headlines: ['Plain cuts first.', 'Now the smart splitter.', 'The same ring.'],
+    buttons: ['Run ten tests', 'Pay for the smart cuts'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tests with plain cuts landed in a ring around the middle.',
+    secrets: /same ring|about as much|as far out as before|the bill had changed/,
+    status: 'The ten new tests landed in the same ring as the first ten, about as far from the middle.',
+    answer: { cx: '330', cy: '305' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -498,6 +526,20 @@ describe.each([
     hints: ['The middle is a good answer. Each dot is one of your test questions.', 'Now ten real users ask what they like. Put the circle where you think the answers will land.'],
     reason: 'You wrote the tests, so they only asked what you had thought of.',
     picture: 'A target. Ten test questions sit close together in the middle. Six of ten answers for real users landed in the middle. The other four are far from it.',
+  },
+  {
+    name: 'the pages that helped',
+    lesson: NEAREST,
+    hints: ['The middle is a question. Each dot is a page, and the nearest ones are closest to the middle.', "It found the ten nearest pages, and that's all that this benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them."],
+    reason: 'The search did its job. Nobody had counted whether the nearest pages helped.',
+    picture: 'A target. The ten nearest pages sit close together in the middle. Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.',
+  },
+  {
+    name: 'the smart cuts',
+    lesson: SMART_CUTS,
+    hints: ['Each dot is one test of a search. The closer to the middle, the more answers it found.', 'It cuts where the topic changes, and it costs six times as much. Put the circle where you think its ten tests will land.'],
+    reason: 'It was the same search, with the same questions. Only the cuts and the bill had changed.',
+    picture: 'A target. Ten tests with plain cuts landed in a ring around the middle. The ten new tests landed in the same ring as the first ten, about as far from the middle.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

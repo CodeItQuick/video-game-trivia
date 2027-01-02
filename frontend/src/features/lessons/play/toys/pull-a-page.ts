@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509 and QUIZ-1522. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522 and QUIZ-1531. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -24,6 +24,10 @@ export type PullAPage = {
   `isInWrongAnswer` the wrong answer needs it as well, so the bot says this whenever it's out.
   */
   rule?: { page: string; answerWithout: string; isInWrongAnswer?: true };
+  /**
+  A page that only makes the bot faster, and what the answer says besides when that page is out.
+  */
+  slow?: { page: string; note: string };
   /**
   What the list calls each answer, where neither is right or wrong. The default is `Right` and `Wrong`.
   */
@@ -282,6 +286,36 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       next: 'Now help Sven',
     },
   },
+  // The parts of a made-up bot for a town. The index only makes it faster.
+  'the-index-sets-speed-not-quality': {
+    speaker: 'The bot',
+    question: 'When does the pool open?',
+    pages: [
+      { name: 'The spelling', text: 'Fixes typing mistakes.' },
+      { name: 'The cutter', text: 'Cuts long pages into pieces.' },
+      { name: 'The index', text: 'Looks up close pages fast.' },
+      { name: 'The guard', text: 'Blocks rude questions.' },
+      { name: 'The matcher', text: 'Decides which pages are close. Without it, plain keywords do.' },
+      { name: 'The memory', text: 'Keeps the questions of today.' },
+      { name: 'The log', text: 'Writes down each answer.' },
+    ],
+    misleading: 'The matcher',
+    wrongAnswer: 'At 7, says the café page.',
+    rightAnswer: 'At 9, says the pool page.',
+    slow: { page: 'The index', note: 'It took 8 seconds.' },
+    pullLabel: 'Pull out one part at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven parts',
+    before: {
+      headline: 'Which part is it?',
+      point: 'The pool opens at 9, and the bot gets it wrong. Pull one part out and ask again.',
+    },
+    after: {
+      headline: 'It was the matcher.',
+      point: 'It took the café page for the closest one. Without the index, the bot finds that same page, only slower.',
+      next: 'Now help Ravi',
+    },
+  },
 };
 
 export type BotAnswer = { text: string; right: boolean };
@@ -289,10 +323,11 @@ export type BotAnswer = { text: string; right: boolean };
 /**
 What the bot answers to the question when it cannot read the pulled pages.
 */
-export function answerWith({ misleading, rule, wrongAnswer, rightAnswer }: PullAPage, pulled: readonly string[]): BotAnswer {
+export function answerWith({ misleading, rule, slow, wrongAnswer, rightAnswer }: PullAPage, pulled: readonly string[]): BotAnswer {
   const isRuleOut = rule && pulled.includes(rule.page);
   if (isRuleOut && rule.isInWrongAnswer) {return { text: rule.answerWithout, right: false };}
-  if (!pulled.includes(misleading)) {return { text: wrongAnswer, right: false };}
+  const note = slow && pulled.includes(slow.page) ? ` ${slow.note}` : '';
+  if (!pulled.includes(misleading)) {return { text: `${wrongAnswer}${note}`, right: false };}
   if (isRuleOut) {return { text: rule.answerWithout, right: false };}
-  return { text: rightAnswer, right: true };
+  return { text: `${rightAnswer}${note}`, right: true };
 }

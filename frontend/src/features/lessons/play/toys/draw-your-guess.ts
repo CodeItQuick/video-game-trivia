@@ -197,6 +197,57 @@ export function searchLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1528. What share of the outcomes of a legal test came down to the search, and what share to
+putting the answer into words, in percent. Claim context_retrieval-08.
+*/
+export const TRACED_TO = { search: 74.25, wording: 2.58 };
+
+export function tracedLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 86) {return `${drew} It wasn't quite that much.`;}
+  if (guess >= 64) {return `${drew} That's close. Most of it came down to the search.`;}
+  if (guess >= 30) {return `${drew} The search had an even bigger part in it.`;}
+  return `${drew} It was most of it, and not a little.`;
+}
+
+/**
+QUIZ-1535. How many answers of one model were accurate before and after only the cuts changed, in
+percent. Claim context_retrieval-56.
+*/
+export const ACCURATE = { before: 50, oneTopicEach: 87 };
+
+export function cutsLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 97) {return `${drew} It wasn't quite that many.`;}
+  if (guess >= 77) {return `${drew} That's close. The cuts alone did that.`;}
+  if (guess >= 61) {return `${drew} You expected a gain, and it was larger than that.`;}
+  if (guess >= ACCURATE.before) {return `${drew} Nothing but the cuts had changed, and the score jumped.`;}
+  return `${drew} The new cuts did no harm here. They helped a lot.`;
+}
+
+/**
+QUIZ-1540. How much better one model did at best with about a quarter of the text, in percent. A
+number below 0 would be worse. Claim context_retrieval-22.
+*/
+export const BEST_WITH_LESS = 21.4;
+
+export function betterLabelFor(percent: number): string {
+  if (percent === 0) {return 'No change';}
+  return percent > 0 ? `${percent}% better` : `${-percent}% worse`;
+}
+
+const drewBetterFor = (guess: number): string => (guess === 0 ? 'You drew no change' : `You drew ${betterLabelFor(guess)}`);
+
+export function lessTextLineFor(guess: number): string {
+  const drew = `${drewBetterFor(guess)}.`;
+  if (guess >= 30) {return `${drew} It was less than that, even at best.`;}
+  if (guess >= 15) {return `${drew} That's close to the best result.`;}
+  if (guess > 0) {return `${drew} You expected a gain, and the best one was larger.`;}
+  if (guess === 0) {return `${drew} At best, it did better with less.`;}
+  return `${drew} It had about a quarter of the text, and at best it did better.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -494,5 +545,64 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: searchLineFor,
     pictureFor: guess => `Your bar for the points that search added: ${pointsText(guess)}.`,
     resultFor: guess => `You drew ${pointsText(guess)}. Search added ${ADDED_BY_SEARCH.smallest} to ${ADDED_BY_SEARCH.largest} points.`,
+  },
+  'where-retrieval-effort-pays': {
+    fromGround: true,
+    // It starts low, because the belief blames the model.
+    slider: { start: 10, min: 0, max: 100, step: 2 },
+    order: 'Draw it.',
+    question: 'A system looked up legal texts and answered from them. Researchers traced the outcomes to a step. What share came down to the search missing something?',
+    button: 'Show me how much',
+    verdict: `${TRACED_TO.search}%.`,
+    takeaway: `Only ${TRACED_TO.wording}% came down to putting the answer into words.`,
+    wayOn: 'So where do you look first?',
+    given: [],
+    revealed: [
+      { kind: 'highest', percent: TRACED_TO.search, label: `${TRACED_TO.search}%`, caption: 'The search' },
+      { kind: 'lowest', percent: TRACED_TO.wording, label: `${TRACED_TO.wording}%`, caption: 'The wording' },
+    ],
+    guessCaption: 'The search',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: tracedLineFor,
+    pictureFor: guess => `Your bar for what came down to the search: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}%. ${TRACED_TO.search}% came down to the search missing something, and ${TRACED_TO.wording}% to putting the answer into words.`,
+  },
+  'chunking-moves-the-score': {
+    fromGround: true,
+    // It starts at the height of before, because the belief says that the cuts are a detail.
+    slider: { start: ACCURATE.before, min: 0, max: 100, step: 1 },
+    order: 'Draw it.',
+    question: `An AI answered medical questions from documents cut into pieces, and ${ACCURATE.before}% of its answers were accurate. Then only the cuts changed, to one topic in each piece. How many were accurate now?`,
+    button: 'Show me the answers',
+    verdict: `${ACCURATE.oneTopicEach}%.`,
+    takeaway: 'It was the same model and the same search. Only the pieces were new.',
+    wayOn: 'So what do you change first?',
+    given: [{ kind: 'given', percent: ACCURATE.before, label: `${ACCURATE.before}%`, caption: 'Before' }],
+    revealed: [{ kind: 'answer', percent: ACCURATE.oneTopicEach, label: `${ACCURATE.oneTopicEach}%`, caption: 'One topic each' }],
+    guessCaption: 'One topic each',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: cutsLineFor,
+    pictureFor: guess => `Before: ${ACCURATE.before}%. Your bar for one topic in each piece: ${guess}%.`,
+    resultFor: guess => `Before, ${ACCURATE.before}% of the answers were accurate. You drew ${guess}% for one topic in each piece. It was ${ACCURATE.oneTopicEach}%.`,
+  },
+  'fewer-tokens-better-answers': {
+    fromGround: false,
+    // It starts below the line, because the belief says that the answers get worse.
+    slider: { start: -20, min: -GUESS_LIMIT, max: GUESS_LIMIT, step: GUESS_STEP },
+    order: 'Draw it.',
+    question: 'A tool picked what an AI should read, and left out about three quarters of the text. At best, how much better or worse did the AI do?',
+    button: 'Show me the result',
+    verdict: `Up to ${betterLabelFor(BEST_WITH_LESS)}.`,
+    takeaway: 'The tool had picked what to keep. Cutting anywhere is something else.',
+    wayOn: 'So what do you send?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: BEST_WITH_LESS, label: betterLabelFor(BEST_WITH_LESS), caption: 'At best' }],
+    labelFor: betterLabelFor,
+    drewFor: drewBetterFor,
+    lineFor: lessTextLineFor,
+    pictureFor: guess => `Your bar: ${betterLabelFor(guess)}.`,
+    resultFor: guess => `${drewBetterFor(guess)}. With about a quarter of the text, the model did up to ${betterLabelFor(BEST_WITH_LESS)}.`,
   },
 };

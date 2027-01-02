@@ -15,6 +15,9 @@ const LABELS = TEMPERATURE_TOYS['what-examples-teach']!;
 const EXTRA_LINE = TEMPERATURE_TOYS['asking-a-modern-model-to-reason']!;
 const SMALL_MODEL = TEMPERATURE_TOYS['prompting-or-fine-tuning']!;
 const WRONG_PAGES = TEMPERATURE_TOYS['when-retrieval-makes-it-worse']!;
+const TENTS = TEMPERATURE_TOYS['the-limit-of-one-vector']!;
+const PIECES = TEMPERATURE_TOYS['no-best-chunk-size']!;
+const SENT_PAGES = TEMPERATURE_TOYS['more-passages-then-worse-answers']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -367,6 +370,76 @@ describe.each([
 
     expect(broken).toBe(false);
   });
+});
+
+// QUIZ-1530, QUIZ-1534 and QUIZ-1539. Each stop moves both the right word and the last column.
+describe.each([
+  {
+    name: 'the searches that it trained on',
+    toy: TENTS,
+    stops: [
+      { stop: 0, setting: 'None', count: 4, other: 18 },
+      { stop: 1, setting: '1,000', count: 5, other: 17 },
+      { stop: 2, setting: '5,000', count: 5, other: 15 },
+      { stop: 3, setting: '20,000', count: 5, other: 12 },
+      { stop: 4, setting: '80,000', count: 6, other: 10 },
+    ],
+  },
+  {
+    name: 'the words in a piece',
+    toy: PIECES,
+    stops: [
+      { stop: 0, setting: '50', count: 16, other: 4 },
+      { stop: 1, setting: '100', count: 14, other: 7 },
+      { stop: 2, setting: '200', count: 10, other: 11 },
+      { stop: 3, setting: '500', count: 7, other: 14 },
+      { stop: 4, setting: '1,000', count: 4, other: 17 },
+    ],
+  },
+  {
+    // The right answer never comes up more often than the page that it's on.
+    name: 'the pages that a search sends',
+    toy: SENT_PAGES,
+    stops: [
+      { stop: 0, setting: '1', count: 4, other: 6 },
+      { stop: 1, setting: '5', count: 12, other: 14 },
+      { stop: 2, setting: '10', count: 14, other: 17 },
+      { stop: 3, setting: '50', count: 10, other: 19 },
+      { stop: 4, setting: '100', count: 7, other: 20 },
+    ],
+  },
+])('$name', ({ toy, stops }) => {
+  it.each(stops)('draws the right word $count times out of 20 at $setting, beside $other of 20', ({ stop, setting, count, other }) => {
+    const words = drawTypicalWords(toy, stop, drawsWith(count));
+
+    expect(toy.settingOf(stop)).toBe(setting);
+    expect(countOf(toy.topWord, { temperature: stop, words })).toBe(count);
+    expect(toy.otherResult(stop)).toBe(other);
+  });
+});
+
+// From 1 page to 100 both counts rise, so that pair doesn't make the point of the pages.
+it.each([
+  { name: 'the training', toy: TENTS, stops: [0, 3], expected: true },
+  { name: 'the training', toy: TENTS, stops: [4, 0], expected: true },
+  { name: 'the training', toy: TENTS, stops: [0, 1, 2], expected: false },
+  { name: 'the training', toy: TENTS, stops: [1, 2, 3, 4], expected: false },
+  { name: 'the pieces', toy: PIECES, stops: [3, 0], expected: true },
+  { name: 'the pieces', toy: PIECES, stops: [0, 4], expected: true },
+  { name: 'the pieces', toy: PIECES, stops: [2, 0, 1], expected: false },
+  { name: 'the pieces', toy: PIECES, stops: [4, 3, 2, 1], expected: false },
+  { name: 'the pages', toy: SENT_PAGES, stops: [1, 3], expected: true },
+  { name: 'the pages', toy: SENT_PAGES, stops: [1, 4], expected: true },
+  { name: 'the pages', toy: SENT_PAGES, stops: [3, 2], expected: true },
+  { name: 'the pages', toy: SENT_PAGES, stops: [4, 2], expected: true },
+  { name: 'the pages', toy: SENT_PAGES, stops: [0, 4], expected: false },
+  { name: 'the pages', toy: SENT_PAGES, stops: [0, 3], expected: false },
+  { name: 'the pages', toy: SENT_PAGES, stops: [0, 1, 2], expected: false },
+  { name: 'the pages', toy: SENT_PAGES, stops: [3, 4], expected: false },
+])('says $expected to a verdict on $name after the stops $stops', ({ toy, stops, expected }) => {
+  const broken = toy.isBroken(stops.map(stop => runOf(stop)));
+
+  expect(broken).toBe(expected);
 });
 
 // QUIZ-1491 and QUIZ-1501. The stops of the two dials that leave the chances as they are.

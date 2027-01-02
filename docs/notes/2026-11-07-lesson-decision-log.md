@@ -825,3 +825,27 @@ QUIZ-1524-1. Question: the reply said that the checker saves time, and the nurse
 QUIZ-1524-2. Question: the source has a desk in room 4, and the toy passed "You can work at a desk". Choice: "There's a desk in room 4". Reason: this toy is about a sentence that says more than its source.
 
 QUIZ-1525-1. Question: the study sentence said "a 2023 report". Choice: "a 2024 report". Reason: source 72 is from 2024, and its three projects are from 2023.
+
+QUIZ-1526-1. Question: does the belief hold for the newest searches by meaning? Choice: the note says that some newer ones do beat keywords, even on texts that are new to them. Reason: the later rows say so, and without it the lesson claims too much.
+
+QUIZ-1527-1. Question: what did the limit say about when both searches help? Choice: it names texts unlike the training texts, and languages other than English. Reason: that is what the row names, and the first wording went further.
+
+QUIZ-1529-1. Question: the study sentence spoke of opposites. Choice: it speaks of "not". Reason: the source tested negation, and not opposites in general.
+
+QUIZ-1530-1. Question: the study sentence spoke of models in general. Choice: "One trained model", and "with no extra training". Reason: the result is one model, and it holds only without training on the task.
+
+QUIZ-1530-2. Question: two names touched on a phone of 320 px. Choice: short names of trees: Oak, Pine, Cedar, Elm, Fir, Ash and Yew, with Cedar as the right one. Reason: a bar is about 30 px wide on the smallest phone.
+
+QUIZ-1532-1. Question: the toy said what every benchmark counts. Choice: "that's all that this benchmark counts". Reason: other benchmarks do look at the final task, and the source is one of them.
+
+QUIZ-1533-1. Question: may the lesson say that the preparation caused the gain? Choice: it gives the range, 86.2% to 94.1%, and says that it depended on how the PDFs were prepared. Reason: the row gives a range and no cause for each step.
+
+QUIZ-1537-1. Question: what are the plain cuts in the studies? Choice: "a set number of tokens, and not of characters". Reason: cuts by characters did lose, which is what QUIZ-1536 teaches.
+
+QUIZ-1538-1. Question: how far does the finding on overlap go? Choice: one study with little or no gain, and one test on chemistry texts that mostly favored a low overlap. Reason: both rows are narrow, so the lesson names what was tested.
+
+QUIZ-1540-1. Question: the label of the guess ran over the answer in the chart. Choice: the answer and the guess each get a column when the chart has no given bar and does not start at the ground. Reason: the label wraps inside its own column at 320, 390, 1024 and 1280 px.
+
+QUIZ-1542-1. Question: one wrong call said that the pages were fine because they agree. Choice: "Five pages agree, so the pages aren't the problem." Reason: the call has to act on the belief, and this says it in one step.
+
+QUIZ-1543-1. Question: the study sentence said that the models did better when they searched less. Choice: they "searched only on questions where it was likely to help". Reason: the gain came from choosing when to search, and not from a smaller number.

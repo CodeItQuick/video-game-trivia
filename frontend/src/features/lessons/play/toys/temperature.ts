@@ -212,6 +212,48 @@ const WRONG_PAGE_STOPS = [
   { wrongPages: '9 of 10', temperature: 6 },
 ];
 
+/**
+How many searches a search trained on, and how many of 20 simple searches still work. QUIZ-1530.
+*/
+const SEARCH_STOPS = [
+  { searches: 'None', temperature: 3, simpleOnes: 18 },
+  { searches: '1,000', temperature: 2.4, simpleOnes: 17 },
+  { searches: '5,000', temperature: 2, simpleOnes: 15 },
+  { searches: '20,000', temperature: 1.7, simpleOnes: 12 },
+  { searches: '80,000', temperature: 1.5, simpleOnes: 10 },
+];
+
+/**
+How long the pieces of a guide are. Longer ones make a short fact less sure and long plans better. QUIZ-1534.
+*/
+const PIECE_STOPS = [
+  { words: '50', temperature: 0.4, goodPlans: 4 },
+  { words: '100', temperature: 0.5, goodPlans: 7 },
+  { words: '200', temperature: 0.7, goodPlans: 11 },
+  { words: '500', temperature: 1.2, goodPlans: 14 },
+  { words: '1,000', temperature: 3, goodPlans: 17 },
+];
+
+/**
+How many pages a search sends, and how often the right one is among them. QUIZ-1539.
+*/
+const SENT_PAGE_STOPS = [
+  { pages: '1', temperature: 3, pageFound: 6 },
+  { pages: '5', temperature: 0.6, pageFound: 14 },
+  { pages: '10', temperature: 0.5, pageFound: 17 },
+  { pages: '50', temperature: 0.7, pageFound: 19 },
+  { pages: '100', temperature: 1.2, pageFound: 20 },
+];
+
+const hasFewPages = (runs: Run[]): boolean => runs.some(run => run.temperature === 1 || run.temperature === 2);
+
+/**
+One run at 5 or 10 pages, and one at 50 or 100. From a single page on, both numbers still rise, so that stop doesn't count.
+*/
+export function hasFewAndManyPages(runs: Run[]): boolean {
+  return hasFewPages(runs) && runs.some(run => run.temperature >= 3);
+}
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -607,6 +649,112 @@ const WRONG_PAGES_TOY: Toy = {
   verdictLine: 'With mostly wrong pages, it was right less often than with no search.',
 };
 
+const TENT_TOY: Toy = {
+  order: {
+    headline: 'Train the search.',
+    text: '20 shoppers want the one tent that\'s small, red and waterproof. The search keeps one list of numbers per tent. Pick how many searches like theirs it trains on. You also see how 20 simple searches do.',
+  },
+  sentence: 'The search finds the',
+  words: ['Oak', 'Pine', 'Cedar', 'Elm', 'Fir', 'Ash', 'Yew'],
+  topWord: 'Cedar',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(SEARCH_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each tent',
+  dial: {
+    label: 'Searches it trained on',
+    min: 0,
+    max: SEARCH_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => SEARCH_STOPS[stop]!.searches,
+  button: 'Search 20 times',
+  wordsLabel: 'The 20 hits',
+  columns: { setting: 'Training', top: 'Right tent', other: { start: 'Simple ones' } },
+  otherResult: stop => SEARCH_STOPS[stop]!.simpleOnes,
+  resultText: (setting, right, simpleOnes) => {
+    const training = setting === 'None' ? 'With no extra training' : `After training on ${setting} searches`;
+    return `${training} it found the right tent ${timesText(right)} out of ${DRAWS}, and ${simpleOnes} of ${DRAWS} simple searches worked.`;
+  },
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more training.' : 'Now try it with no extra training.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It still mostly misses the tent.', 'And the simple searches got worse.'],
+  verdictLine: 'All three wishes still have to fit into one list of numbers.',
+};
+
+const PIECES_TOY: Toy = {
+  order: {
+    headline: 'Find the best size.',
+    text: 'The AI answers from a campsite guide, cut into pieces. Pick how long they are. It gets one short question 20 times, and plans 20 whole weeks.',
+  },
+  sentence: 'The gate closes at',
+  words: ['8:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00'],
+  topWord: '9:00',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(PIECE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'Words in a piece',
+    min: 0,
+    max: PIECE_STOPS.length - 1,
+    step: 1,
+    start: 2,
+    temperatureAt: position => position,
+    spoken: setting => `${setting} words`,
+  },
+  settingOf: stop => PIECE_STOPS[stop]!.words,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 times',
+  columns: { setting: 'Words', top: 'Right time', other: { start: 'Good plans' } },
+  otherResult: stop => PIECE_STOPS[stop]!.goodPlans,
+  resultText: (setting, right, goodPlans) =>
+    `With ${setting} words in a piece it got the time right ${timesText(right)} out of ${DRAWS}, and ${goodPlans} of ${DRAWS} plans were good.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with much longer pieces.' : 'Now try it with the shortest pieces.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['Short pieces won one job.', 'Long ones won the other.'],
+  verdictLine: 'Longer pieces helped the plans, and made the closing time less sure.',
+};
+
+const sentPagesText = (setting: string): string => `${setting} ${setting === '1' ? 'page' : 'pages'}`;
+
+const SENT_PAGES_TOY: Toy = {
+  order: {
+    headline: 'Get the right page in.',
+    text: 'Somebody asks when the clinic closes. Pick how many pages the search sends, and ask 20 times. You also see how often the right page was among them.',
+  },
+  sentence: 'The clinic closes at',
+  words: ['4:00', '4:30', '5:00', '5:30', '6:00', '6:30', '7:00'],
+  topWord: '5:00',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(SENT_PAGE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'Pages it gets',
+    min: 0,
+    max: SENT_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: sentPagesText,
+  },
+  settingOf: stop => SENT_PAGE_STOPS[stop]!.pages,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Pages', top: 'Right answer', other: { start: 'Page found' } },
+  otherResult: stop => SENT_PAGE_STOPS[stop]!.pageFound,
+  resultText: (setting, right, pageFound) =>
+    `With ${sentPagesText(setting)} it got the answer right ${timesText(right)} out of ${DRAWS}. The right page was among them ${timesText(pageFound)}.`,
+  hint: (_setting, runs) => (hasFewPages(runs) ? 'Now try it with 50 or 100 pages.' : 'Now try it with 5 or 10 pages.'),
+  answer: [0, 2, 4],
+  isBroken: hasFewAndManyPages,
+  verdict: ['It found the page more often.', 'It got the answer less often.'],
+  verdictLine: 'Some of the extra pages look right, and aren\'t.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -621,6 +769,9 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'asking-a-modern-model-to-reason': EXTRA_LINE_TOY,
   'prompting-or-fine-tuning': SMALL_MODEL_TOY,
   'when-retrieval-makes-it-worse': WRONG_PAGES_TOY,
+  'the-limit-of-one-vector': TENT_TOY,
+  'no-best-chunk-size': PIECES_TOY,
+  'more-passages-then-worse-answers': SENT_PAGES_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

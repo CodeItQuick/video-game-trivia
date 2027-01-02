@@ -241,6 +241,22 @@ const REAL_USERS: Point[] = [...mirroredAround(CENTER).slice(0, 6), ...FINAL_ANS
 const TESTS_IN_WORDS = 'A target. Ten test questions sit close together in the middle.';
 const REAL_USERS_IN_WORDS = 'Six of ten answers for real users landed in the middle. The other four are far from it.';
 
+/**
+QUIZ-1532. The ten pages nearest to a question, and the ten that helped, at the places of `SPREAD`.
+*/
+const NEAREST_IN_WORDS = 'A target. The ten nearest pages sit close together in the middle.';
+const HELPED_IN_WORDS = 'Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.';
+
+/**
+QUIZ-1537. Ten tests with smart cuts, in the same ring as the ten with plain ones at `JUST_OUTSIDE`.
+*/
+const SAME_RING: Point[] = [
+  { x: 295, y: 330 }, { x: 430, y: 335 }, { x: 510, y: 425 }, { x: 465, y: 545 }, { x: 395, y: 655 },
+  { x: 280, y: 605 }, { x: 170, y: 555 }, { x: 200, y: 440 }, { x: 225, y: 340 }, { x: 365, y: 290 },
+];
+const PLAIN_CUTS_IN_WORDS = 'A target. Ten tests with plain cuts landed in a ring around the middle.';
+const SMART_CUTS_IN_WORDS = 'The ten new tests landed in the same ring as the first ten, about as far from the middle.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -557,6 +573,63 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'You wrote the tests, so they only asked what you had thought of.',
       statusFor: () => REAL_USERS_IN_WORDS,
       pictureFor: () => `${TESTS_IN_WORDS} ${REAL_USERS_IN_WORDS}`,
+    },
+  },
+  'reading-a-vector-search-benchmark': {
+    before: {
+      headline: 'Find the nearest ten.',
+      line: 'The middle is a question. Each dot is a page, and the nearest ones are closest to the middle.',
+      button: 'Run the search',
+      picture: 'A target, before the search.',
+    },
+    aiming: {
+      headline: 'Ten out of ten.',
+      line: 'It found the ten nearest pages, and that\'s all that this benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them.',
+      button: 'Show what helped',
+      picture: NEAREST_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SPREAD,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Near, but not much help.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Two of the pages that helped were among the nearest, and eight weren\'t.'
+        : 'Eight of the pages that helped were further out, each in its own direction. Two were among the nearest.'),
+      reason: 'The search did its job. Nobody had counted whether the nearest pages helped.',
+      statusFor: () => HELPED_IN_WORDS,
+      pictureFor: () => `${NEAREST_IN_WORDS} ${HELPED_IN_WORDS}`,
+    },
+  },
+  'is-semantic-chunking-worth-it': {
+    before: {
+      headline: 'Plain cuts first.',
+      line: 'Each dot is one test of a search. The closer to the middle, the more answers it found.',
+      button: 'Run ten tests',
+      picture: 'A target, before the first test.',
+    },
+    aiming: {
+      headline: 'Now the smart splitter.',
+      line: 'It cuts where the topic changes, and it costs six times as much. Put the circle where you think its ten tests will land.',
+      button: 'Pay for the smart cuts',
+      picture: PLAIN_CUTS_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: JUST_OUTSIDE,
+    laterShots: SAME_RING,
+    // On the ring where the new dots land.
+    answer: { x: 330, y: 305 },
+    placeInWords: circleInWords,
+    after: {
+      headline: 'The same ring.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'You put it in the middle. The dots stayed about as far out as before.'
+        : 'Some landed a bit closer, and some a bit further out. Together, they found about as much.'),
+      reason: 'It was the same search, with the same questions. Only the cuts and the bill had changed.',
+      statusFor: () => SMART_CUTS_IN_WORDS,
+      pictureFor: () => `${PLAIN_CUTS_IN_WORDS} ${SMART_CUTS_IN_WORDS}`,
     },
   },
 };

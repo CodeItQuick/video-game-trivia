@@ -899,6 +899,222 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 360, width: 50, height: 330, tone: 'light' },
     ],
   },
+  // Thin new books, and next to them an old thick one that towers over them.
+  'keyword-search-as-the-baseline': {
+    face: { x: 218, width: 124, height: 372 },
+    bars: [
+      { x: 24, width: 38, height: 170, tone: 'light' },
+      { x: 464, width: 38, height: 170, tone: 'light' },
+      { x: 66, width: 38, height: 186, tone: 'mid' },
+      { x: 420, width: 38, height: 186, tone: 'mid' },
+      { x: 110, width: 62, height: 330, tone: 'light' },
+      { x: 352, width: 62, height: 330, tone: 'light' },
+    ],
+  },
+  // Books that go up and down, and where one side is high the other is low.
+  'keyword-and-dense-together': {
+    face: { x: 218, width: 124, height: 384 },
+    bars: [
+      { x: 60, width: 46, height: 300, tone: 'light' },
+      { x: 456, width: 46, height: 180, tone: 'light' },
+      { x: 112, width: 46, height: 180, tone: 'mid' },
+      { x: 404, width: 46, height: 300, tone: 'mid' },
+      { x: 164, width: 46, height: 300, tone: 'light' },
+      { x: 352, width: 46, height: 180, tone: 'light' },
+    ],
+  },
+  // A shelf with a gap where one book is missing.
+  'where-retrieval-effort-pays': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 12, width: 50, height: 270, tone: 'light' },
+      { x: 454, width: 52, height: 258, tone: 'light' },
+      { x: 66, width: 44, height: 292, tone: 'mid' },
+      { x: 408, width: 42, height: 300, tone: 'mid' },
+      { x: 166, width: 44, height: 280, tone: 'light' },
+      { x: 352, width: 52, height: 272, tone: 'light' },
+    ],
+  },
+  // Six books that look exactly the same from outside.
+  'what-an-embedding-misses': {
+    face: { x: 218, width: 124, height: 348 },
+    bars: [
+      { x: 36, width: 54, height: 250, tone: 'light' },
+      { x: 468, width: 54, height: 250, tone: 'light' },
+      { x: 94, width: 54, height: 250, tone: 'mid' },
+      { x: 410, width: 54, height: 250, tone: 'mid' },
+      { x: 152, width: 54, height: 250, tone: 'light' },
+      { x: 352, width: 54, height: 250, tone: 'light' },
+    ],
+  },
+  // Books that lie in two heavy piles, one on top of the other.
+  'the-limit-of-one-vector': {
+    face: { x: 218, width: 124, height: 396 },
+    bars: [
+      { x: 54, width: 140, height: 40, lift: 84, tone: 'light' },
+      { x: 366, width: 140, height: 40, lift: 84, tone: 'light' },
+      { x: 34, width: 168, height: 38, lift: 44, tone: 'mid' },
+      { x: 358, width: 168, height: 38, lift: 44, tone: 'mid' },
+      { x: 14, width: 194, height: 42, lift: 0, tone: 'light' },
+      { x: 352, width: 194, height: 42, lift: 0, tone: 'light' },
+    ],
+  },
+  // Books in perfect order, from the smallest to the tallest.
+  'the-index-sets-speed-not-quality': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 44, width: 50, height: 170, tone: 'light' },
+      { x: 460, width: 50, height: 170, tone: 'light' },
+      { x: 98, width: 50, height: 230, tone: 'mid' },
+      { x: 406, width: 50, height: 230, tone: 'mid' },
+      { x: 152, width: 50, height: 290, tone: 'light' },
+      { x: 352, width: 50, height: 290, tone: 'light' },
+    ],
+  },
+  // Thin books that huddle close to the face, and one that stands far off.
+  'reading-a-vector-search-benchmark': {
+    face: { x: 218, width: 124, height: 354 },
+    bars: [
+      { x: 98, width: 34, height: 236, tone: 'light' },
+      { x: 510, width: 42, height: 310, tone: 'light' },
+      { x: 136, width: 34, height: 262, tone: 'mid' },
+      { x: 390, width: 34, height: 224, tone: 'mid' },
+      { x: 174, width: 34, height: 248, tone: 'light' },
+      { x: 352, width: 34, height: 256, tone: 'light' },
+    ],
+  },
+  // Five good thick books, and one so thin that pages must be missing.
+  'preparation-before-the-chunker': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 18, width: 60, height: 290, tone: 'light' },
+      { x: 346, width: 60, height: 290, tone: 'light' },
+      { x: 84, width: 60, height: 290, tone: 'mid' },
+      { x: 412, width: 60, height: 290, tone: 'mid' },
+      { x: 150, width: 60, height: 290, tone: 'light' },
+      { x: 478, width: 34, height: 290, tone: 'light' },
+    ],
+  },
+  // Six books in six sizes, in order, and no size is the right one.
+  'no-best-chunk-size': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 30, width: 48, height: 150, tone: 'light' },
+      { x: 346, width: 50, height: 258, tone: 'light' },
+      { x: 84, width: 52, height: 186, tone: 'mid' },
+      { x: 402, width: 54, height: 294, tone: 'mid' },
+      { x: 142, width: 56, height: 222, tone: 'light' },
+      { x: 462, width: 58, height: 330, tone: 'light' },
+    ],
+  },
+  // Three short books on one side, three tall ones on the other, and nothing in between.
+  'chunking-moves-the-score': {
+    face: { x: 218, width: 124, height: 384 },
+    bars: [
+      { x: 28, width: 56, height: 165, tone: 'light' },
+      { x: 350, width: 56, height: 288, tone: 'light' },
+      { x: 90, width: 56, height: 165, tone: 'mid' },
+      { x: 412, width: 56, height: 288, tone: 'mid' },
+      { x: 152, width: 56, height: 165, tone: 'light' },
+      { x: 474, width: 56, height: 288, tone: 'light' },
+    ],
+  },
+  // Six books cut to one size, whatever is in them.
+  'splits-that-follow-structure': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 16, width: 60, height: 230, tone: 'light' },
+      { x: 348, width: 60, height: 230, tone: 'light' },
+      { x: 81, width: 60, height: 230, tone: 'mid' },
+      { x: 413, width: 60, height: 230, tone: 'mid' },
+      { x: 146, width: 60, height: 230, tone: 'light' },
+      { x: 478, width: 60, height: 230, tone: 'light' },
+    ],
+  },
+  // The same three books on both sides, and one side cost more.
+  'is-semantic-chunking-worth-it': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 22, width: 62, height: 300, tone: 'light' },
+      { x: 476, width: 62, height: 300, tone: 'light' },
+      { x: 88, width: 54, height: 210, tone: 'mid' },
+      { x: 418, width: 54, height: 210, tone: 'mid' },
+      { x: 146, width: 62, height: 255, tone: 'light' },
+      { x: 352, width: 62, height: 255, tone: 'light' },
+    ],
+  },
+  // Two piles of books that lie on their sides, so nobody can read which one is which.
+  'what-each-chunk-carries': {
+    face: { x: 218, width: 124, height: 376 },
+    bars: [
+      { x: 30, width: 150, height: 36, lift: 76, tone: 'light' },
+      { x: 380, width: 150, height: 36, lift: 76, tone: 'light' },
+      { x: 22, width: 176, height: 36, lift: 38, tone: 'mid' },
+      { x: 362, width: 176, height: 36, lift: 38, tone: 'mid' },
+      { x: 14, width: 192, height: 36, lift: 0, tone: 'light' },
+      { x: 350, width: 192, height: 36, lift: 0, tone: 'light' },
+    ],
+  },
+  // A row of books that rises to the middle and falls again behind it.
+  'more-passages-then-worse-answers': {
+    face: { x: 218, width: 124, height: 400 },
+    bars: [
+      { x: 38, width: 50, height: 160, tone: 'light' },
+      { x: 472, width: 50, height: 150, tone: 'light' },
+      { x: 94, width: 50, height: 240, tone: 'mid' },
+      { x: 416, width: 50, height: 225, tone: 'mid' },
+      { x: 150, width: 54, height: 320, tone: 'light' },
+      { x: 354, width: 56, height: 300, tone: 'light' },
+    ],
+  },
+  // A shelf with only six thin books on it, and lots of room.
+  'fewer-tokens-better-answers': {
+    face: { x: 218, width: 124, height: 364 },
+    bars: [
+      { x: 20, width: 34, height: 270, tone: 'light' },
+      { x: 506, width: 34, height: 300, tone: 'light' },
+      { x: 92, width: 34, height: 310, tone: 'mid' },
+      { x: 434, width: 34, height: 250, tone: 'mid' },
+      { x: 164, width: 34, height: 240, tone: 'light' },
+      { x: 362, width: 34, height: 280, tone: 'light' },
+    ],
+  },
+  // A full shelf with a gap, where one book was taken out.
+  'compressing-what-you-retrieved': {
+    face: { x: 218, width: 124, height: 372 },
+    bars: [
+      { x: 12, width: 50, height: 280, tone: 'light' },
+      { x: 346, width: 50, height: 280, tone: 'light' },
+      { x: 66, width: 50, height: 280, tone: 'mid' },
+      { x: 400, width: 50, height: 280, tone: 'mid' },
+      { x: 168, width: 46, height: 280, tone: 'light' },
+      { x: 454, width: 50, height: 280, tone: 'light' },
+    ],
+  },
+  // Five copies of one book, and a single book of another kind.
+  'duplicates-and-diversity': {
+    face: { x: 218, width: 124, height: 388 },
+    bars: [
+      { x: 30, width: 42, height: 285, tone: 'light' },
+      { x: 346, width: 42, height: 285, tone: 'light' },
+      { x: 76, width: 42, height: 285, tone: 'mid' },
+      { x: 392, width: 42, height: 285, tone: 'mid' },
+      { x: 122, width: 42, height: 285, tone: 'light' },
+      { x: 462, width: 62, height: 185, tone: 'light' },
+    ],
+  },
+  // A high pile of books that nobody asked for, and the one that was needed.
+  'retrieve-less-attach-less': {
+    face: { x: 218, width: 124, height: 368 },
+    bars: [
+      { x: 40, width: 140, height: 38, lift: 168, tone: 'light' },
+      { x: 24, width: 172, height: 38, lift: 126, tone: 'light' },
+      { x: 32, width: 158, height: 38, lift: 84, tone: 'mid' },
+      { x: 16, width: 186, height: 38, lift: 42, tone: 'mid' },
+      { x: 10, width: 200, height: 38, lift: 0, tone: 'light' },
+      { x: 420, width: 58, height: 250, tone: 'light' },
+    ],
+  },
 };
 
 /**

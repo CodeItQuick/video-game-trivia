@@ -10,6 +10,7 @@ const TRIP = PULL_A_PAGE['where-reasoning-models-break']!;
 const HOTEL = PULL_A_PAGE['when-a-persona-hurts']!;
 const SHED = PULL_A_PAGE['retrieval-handoffs-and-branches']!;
 const CAMPSITE = PULL_A_PAGE['when-the-sources-cannot-answer']!;
+const TOWN = PULL_A_PAGE['the-index-sets-speed-not-quality']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -187,5 +188,32 @@ describe('answerWith, for the handbook of the campsite', () => {
     const answer = answerWith(CAMPSITE, ['The lake']);
 
     expect(answer).toEqual({ text: 'Yes, next to your tent, until 11.', right: true });
+  });
+});
+
+// QUIZ-1531. The index makes the bot faster, and the answer doesn't depend on it.
+describe('answerWith, for the bot of a town', () => {
+  it.each(['The spelling', 'The cutter', 'The guard', 'The memory', 'The log'])('still takes the café page with %s out', part => {
+    const answer = answerWith(TOWN, [part]);
+
+    expect(answer).toEqual({ text: 'At 7, says the café page.', right: false });
+  });
+
+  it('gives the same wrong answer without the index, only slower', () => {
+    const answer = answerWith(TOWN, ['The index']);
+
+    expect(answer).toEqual({ text: 'At 7, says the café page. It took 8 seconds.', right: false });
+  });
+
+  it('finds the pool page once the matcher is out', () => {
+    const answer = answerWith(TOWN, ['The matcher']);
+
+    expect(answer).toEqual({ text: 'At 9, says the pool page.', right: true });
+  });
+
+  it('is right and slow with the matcher and the index out', () => {
+    const answer = answerWith(TOWN, ['The matcher', 'The index']);
+
+    expect(answer).toEqual({ text: 'At 9, says the pool page. It took 8 seconds.', right: true });
   });
 });

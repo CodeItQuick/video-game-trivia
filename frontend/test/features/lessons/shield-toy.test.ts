@@ -62,6 +62,9 @@ const TIP_LESSON: PlayedLessonView = { ...LESSON, id: 'emotion-tips-and-threats'
 const TOURS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-inside-a-chain-matters' };
 const LONG_JOBS_LESSON: PlayedLessonView = { ...LESSON, id: 'agent-drift-over-long-runs' };
 const REAL_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'fewer-made-up-answers-not-none' };
+const TWO_SEARCHES_LESSON: PlayedLessonView = { ...LESSON, id: 'keyword-and-dense-together' };
+const PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-each-chunk-carries' };
+const OLD_SHIP_LESSON: PlayedLessonView = { ...LESSON, id: 'duplicates-and-diversity' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -508,7 +511,7 @@ describe('the headline of a round on a small screen', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510 and QUIZ-1520.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538 and QUIZ-1542.
 describe.each([
   {
     name: 'texts that it copies',
@@ -640,6 +643,45 @@ describe.each([
     limit: 'If a page is wrong, the check lets its mistake through.',
     openGates: 0,
   },
+  {
+    name: 'two searches',
+    lesson: TWO_SEARCHES_LESSON,
+    opening: 'Find 100 pages.',
+    buttons: ['Search by keywords', 'Search by meaning', 'Use both'],
+    headlines: ['42 not found.', '30 not found.', '14 not found.'],
+    results: ['42 not found', '30 not found', '14 not found'],
+    status: 'Both together: The page for 14 of 100 questions was not found.',
+    drawing: 'A shield with 14 questions inside it whose page was not found. The other 86 got theirs. A solid line shows both searches.',
+    gate: ['Both'],
+    limit: 'In the studies, using both helped most clearly with texts unlike the ones that the search had trained on, and with languages other than English.',
+    openGates: 0,
+  },
+  {
+    name: 'pieces of safety reports',
+    lesson: PIECES_LESSON,
+    opening: 'Find the right building.',
+    buttons: ['Ask 100 questions', 'Let the pieces overlap', 'Write the building on each piece'],
+    headlines: ['71 from the wrong one.', 'Still 71.', '22 from the wrong one.'],
+    results: ['71 wrong', '71 wrong', '22 wrong'],
+    status: 'Pieces with a name: 22 of 100 answers came from the wrong building.',
+    drawing: 'A shield with 22 answers from the wrong building inside it. The other 78 came from the right one. A solid line shows the name on each piece.',
+    gate: ['The name'],
+    limit: 'Other studies, from 2025 and 2026, did find that it helps to add details about the document to each piece, in collections where the documents look alike.',
+    openGates: 0,
+  },
+  {
+    name: 'pages about an old ship',
+    lesson: OLD_SHIP_LESSON,
+    opening: 'Ask about an old ship.',
+    buttons: ['Ask 100 questions', 'Add four pages that agree', 'Swap those four for other kinds'],
+    headlines: ['42 wrong.', 'Still 42.', '22 wrong.'],
+    results: ['42 wrong', '42 wrong', '22 wrong'],
+    status: 'Five different kinds: 22 of 100 answers were wrong.',
+    drawing: 'A shield with 22 wrong answers inside it. The other 78 were right. A solid line shows five kinds of page.',
+    gate: ['Five kinds'],
+    limit: "When your pages don't repeat each other, mixing in other ones can do harm.",
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -678,7 +720,7 @@ describe.each([
   });
 });
 
-// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510 and QUIZ-1520.
+// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538 and QUIZ-1542.
 it.each([
   {
     lesson: FAIR_PICK_LESSON,
@@ -745,6 +787,40 @@ it.each([
       'The check held each sentence against your pages, and took out what it caught. Some got past it.',
     ],
     gates: [[], [], ['Your pages'], ['The check']],
+  },
+  {
+    lesson: TWO_SEARCHES_LESSON,
+    caption: "Questions whose page wasn't found, out of 100",
+    lines: [
+      'A travel agency gets 100 questions. The answer to each is on one of its pages.',
+      'It looks for the words that people typed.',
+      "It looks for pages that mean the same. In this test, it's the better one.",
+      'You merged the two lists. The weaker search had 16 pages that the better one missed.',
+    ],
+    gates: [[], ['Keywords'], ['Meaning'], ['Both']],
+  },
+  {
+    // No gate in the first round, because a label about a name would give the last one away.
+    lesson: PIECES_LESSON,
+    caption: 'Answers from the wrong building, out of 100',
+    lines: [
+      "Fifty buildings have a safety report, and the reports look alike. They're cut into pieces for the search.",
+      "Nearly every report says “The lift passed its test”. The piece doesn't say which lift.",
+      "Each piece starts with the end of the one before. It still doesn't say which building it's about.",
+      '“4 Mill Street” stands on the piece now. So the search can tell it from the other 49.',
+    ],
+    gates: [[], [], ['Overlap'], ['The name']],
+  },
+  {
+    lesson: OLD_SHIP_LESSON,
+    caption: 'Wrong answers, out of 100',
+    lines: [
+      'Your bot has never heard of it. It only knows what you let it read.',
+      'It read one page about the ship, and got 58 right.',
+      'Four more pages, and each says what the first one said.',
+      'A logbook, a map, a letter and a photo told it what the page had left out.',
+    ],
+    gates: [[], ['One page'], ['Five alike'], ['Five kinds']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);
