@@ -921,3 +921,15 @@ QUIZ-1566-2. Question: the glass covered "You looked here" on the line that wins
 QUIZ-1567-2. Question: in about a quarter of the draws another number comes up more often than the one under "Likeliest". Choice: no change. Reason: that column is about the bars, and it's true of them.
 
 QUIZ-1560-2. Question: at 320 px the bar labels "empty" and "unsafe" read as one word. Choice: "unsafe" and "vague" change places. Reason: the longest label needs short ones beside it, and the order of the bad words means nothing.
+
+QUIZ-1583-1. Question: what is a boss of Building on LLM APIs made of? Choice: cables that are plugged into the box with the face, as on the cover. Reason: each area has its own drawing, and a cable needs nothing new in the code, because it's a flat bar with a `lift`.
+
+QUIZ-1584-1. Question: a question of claim 02 is about the price of tool descriptions, and not about picking the right tool. Choice: the lesson proves claim 01, which is now in its `claimIds`, too. Reason: all three questions of claim 01 ask if more tools do harm, and that's the belief.
+
+QUIZ-1585-1. Question: the first toy was a delivery date in an order record, and that's the job in a question of claim 03. Choice: the time of a band in the program of a festival. Reason: the toy can't give a question away.
+
+QUIZ-1585-2. Question: one question of claim 03 is about 40 turns of old chat, and not about a record. Choice: it stays. Reason: a player who learned to send less can answer it, and the questions of claim 128 fit worse.
+
+QUIZ-1586-1. Question: the first question of claim 05 is about something else. Choice: the toy shows claim 05, and the questions come from claim 04. Reason: its questions are about steps that depend on each other.
+
+QUIZ-1588-1. Question: a good developer could call a tide service again if it's only sometimes empty. Choice: it's down for hours. Reason: then trying ten times can't be right.

@@ -215,6 +215,7 @@ describe.each([
   { lessonId: 'long-context-or-retrieval', inside: [14, 80, 22], outside: [86, 20, 78] },
   { lessonId: 'context-from-the-rest-of-the-repository', inside: [80, 71, 42], outside: [20, 29, 58] },
   { lessonId: 'what-a-judge-knows-about-the-author', inside: [30, 22, 0], outside: [70, 78, 100] },
+  { lessonId: 'when-a-tool-call-goes-wrong', inside: [14, 42, 22], outside: [86, 58, 78] },
 ])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
   const { rounds } = SHIELDS[lessonId]!;
 

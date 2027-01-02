@@ -56,6 +56,7 @@ const RANK_LESSON = { ...LESSON, id: 'how-to-rank-close-models' } as unknown as 
 const DETECTOR_LESSON = { ...LESSON, id: 'how-to-detect-a-leak-in-a-trained-model' } as unknown as PlayedLessonView;
 const MOVE_LESSON = { ...LESSON, id: 'what-a-reported-gap-says' } as unknown as PlayedLessonView;
 const ADVICE_LESSON = { ...LESSON, id: 'how-many-items-and-how-sure' } as unknown as PlayedLessonView;
+const CHAIN_LESSON = { ...LESSON, id: 'calls-that-depend-on-calls' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
@@ -504,6 +505,7 @@ describe('the top of the chart', () => {
     ['the detector', DETECTOR_LESSON, '100'],
     ['the biggest move', MOVE_LESSON, '10'],
     ['the general advice', ADVICE_LESSON, '30'],
+    ['the 20 calls', CHAIN_LESSON, '100'],
   ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
     const toy = mountToy(lesson);
 
@@ -822,6 +824,22 @@ describe.each([
     wayOn: 'So how do you check?',
   },
   {
+    name: 'the 20 calls',
+    lesson: CHAIN_LESSON,
+    order: 'Draw the whole job.',
+    question: 'A single step worked 93% of the time. Now a job takes 20 calls, and they depend on each other. How often did the whole job work?',
+    start: '93',
+    before: ['93%One step', '93%20 calls'],
+    picture: 'One step: 93%. Your bar for a job of 20 calls: 93%.',
+    button: 'Show me how often',
+    secrets: ['74', 'one job in four'],
+    verdict: '74%.',
+    after: ['93%One step', '74%20 calls', 'You drew 93%'],
+    lines: ["You drew 93%. One good step doesn't promise you twenty.", 'Nothing was broken on the way. About one job in four still failed.'],
+    result: 'One step worked 93% of the time. You drew 93% for a job of 20 calls. It was 74%.',
+    wayOn: 'So what do you test?',
+  },
+  {
     name: 'the biggest move',
     lesson: MOVE_LESSON,
     order: 'Draw the biggest move.',
@@ -909,6 +927,7 @@ describe.each([
   { name: 'the detector', lesson: DETECTOR_LESSON, button: 'Show me the picks', step: '1', heights: ['50', '95'] },
   { name: 'the biggest move', lesson: MOVE_LESSON, button: 'Show me the move', step: '1', heights: ['8', '1'] },
   { name: 'the general advice', lesson: ADVICE_LESSON, button: 'Show me the cases', step: '1', heights: ['26', '9'] },
+  { name: 'the 20 calls', lesson: CHAIN_LESSON, button: 'Show me how often', step: '1', heights: ['93', '74'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);

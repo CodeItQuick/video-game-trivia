@@ -362,6 +362,20 @@ export function adviceLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1586. How often a single step worked, and how often a chain of 20 linked calls did, in percent.
+Claim llm_apis-05.
+*/
+export const WORKED = { oneStep: 93, chain: 74 };
+
+export function chainLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 88) {return `${drew} One good step doesn't promise you twenty.`;}
+  if (guess >= 80) {return `${drew} You saw it fall, and it fell further still.`;}
+  if (guess >= 68) {return `${drew} That's close, and you knew more than the steps told you.`;}
+  return `${drew} It fell, but not that far.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -875,5 +889,24 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: adviceLineFor,
     pictureFor: guess => `Before the advice, ${ADVICE.before} of ${ADVICE.cases} were right. Your bar for the right answers with it: ${guess}.`,
     resultFor: guess => `Before the advice, ${ADVICE.before} of ${ADVICE.cases} were right. You drew ${guess} with it. It was ${ADVICE.after}.`,
+  },
+  'calls-that-depend-on-calls': {
+    fromGround: true,
+    // It starts beside the single step, because the belief says that the job works as often as its steps.
+    slider: { start: WORKED.oneStep, min: 0, max: 100, step: 1 },
+    order: 'Draw the whole job.',
+    question: `A single step worked ${WORKED.oneStep}% of the time. Now a job takes 20 calls, and they depend on each other. How often did the whole job work?`,
+    button: 'Show me how often',
+    verdict: `${WORKED.chain}%.`,
+    takeaway: 'Nothing was broken on the way. About one job in four still failed.',
+    wayOn: 'So what do you test?',
+    given: [{ kind: 'given', percent: WORKED.oneStep, label: `${WORKED.oneStep}%`, caption: 'One step' }],
+    revealed: [{ kind: 'answer', percent: WORKED.chain, label: `${WORKED.chain}%`, caption: '20 calls' }],
+    guessCaption: '20 calls',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: chainLineFor,
+    pictureFor: guess => `One step: ${WORKED.oneStep}%. Your bar for a job of 20 calls: ${guess}%.`,
+    resultFor: guess => `One step worked ${WORKED.oneStep}% of the time. You drew ${guess}% for a job of 20 calls. It was ${WORKED.chain}%.`,
   },
 };

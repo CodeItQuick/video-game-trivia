@@ -629,3 +629,27 @@ describe('PullAPageToy, in the tests of a cinema bot', () => {
     expect(textAt(toy, '.pull__next')).toBe('Now help Zeynep');
   });
 });
+
+const POOL_LESSON = { ...LESSON, id: 'how-the-call-is-made' };
+const mountPool = () => mount(PullAPageToy, { props: { lesson: POOL_LESSON }, attachTo: document.body });
+
+// QUIZ-1589.
+describe('PullAPageToy, in the settings of a pool bot', () => {
+  it('starts with a made-up temperature, and does not say which setting is behind it', () => {
+    const toy = mountPool();
+
+    expect(rows(toy)).toEqual([['All seven settings', '28 degrees.', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('It stopped looking.');
+    expect(toy.html()).not.toMatch(/only write JSON|no room|It was the fixed format|worked alone/);
+  });
+
+  it('ends on the fixed format', async () => {
+    const toy = mountPool();
+
+    await pull(toy, 'The fixed format');
+
+    expect(rows(toy)[1]).toEqual(['The fixed format off', '19 degrees.', 'Right']);
+    expect(textAt(toy, 'h1')).toBe('It was the fixed format.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Pavel');
+  });
+});

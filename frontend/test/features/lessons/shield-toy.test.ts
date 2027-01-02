@@ -68,6 +68,7 @@ const OLD_SHIP_LESSON: PlayedLessonView = { ...LESSON, id: 'duplicates-and-diver
 const BOOKLETS_LESSON: PlayedLessonView = { ...LESSON, id: 'long-context-or-retrieval' };
 const OTHER_FILES_LESSON: PlayedLessonView = { ...LESSON, id: 'context-from-the-rest-of-the-repository' };
 const BLIND_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-judge-knows-about-the-author' };
+const BROKEN_TOOLS_LESSON: PlayedLessonView = { ...LESSON, id: 'when-a-tool-call-goes-wrong' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -727,6 +728,20 @@ describe.each([
     limit: 'A grader from outside can still lean to the first reply, or to its favorite style.',
     openGates: 0,
   },
+  {
+    name: 'tools that break',
+    lesson: BROKEN_TOOLS_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'It did well in the tests.',
+    buttons: ['Hand out 100 jobs', 'Break some of the tools', 'Let the errors say why'],
+    headlines: ['14 failed.', '42 failed.', '22 failed.'],
+    results: ['14 failed', '42 failed', '22 failed'],
+    status: 'Errors that say why: 22 of 100 jobs failed.',
+    drawing: 'A shield with 22 failed jobs inside it. The other 78 got done. A solid line shows errors that say what to do next.',
+    gate: ['Clear errors'],
+    limit: "A clear error can't bring back a tool that's down.",
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates, untriedAtFirst = ['Not tried', 'Not tried'] }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -770,6 +785,7 @@ it.each([
   { lesson: PIECES_LESSON, tried: ['Bare pieces', 'Pieces that overlap'], last: 'Pieces with a name' },
   { lesson: OLD_SHIP_LESSON, tried: ['One page', 'Five that say the same'], last: 'Five different kinds' },
   { lesson: BLIND_TEST_LESSON, tried: ['Names shown', 'Names hidden'], last: 'A grader from outside' },
+  { lesson: BROKEN_TOOLS_LESSON, tried: ['Tools that work', 'Tools that break'], last: 'Errors that say why' },
 ])('names “$last” in the table only when its button is there', async ({ lesson, tried, last }) => {
   const toy = mountToy(lesson);
 
@@ -931,6 +947,17 @@ it.each([
       'Its company made neither reply, so there\'s nothing of its own to favor.',
     ],
     gates: [[], [], ['No names'], ['An outsider']],
+  },
+  {
+    lesson: BROKEN_TOOLS_LESSON,
+    caption: 'Jobs that failed, out of 100',
+    lines: [
+      'Your bot answers questions for a garden center, with the help of a few tools. Hand it 100 jobs.',
+      "Each tool sent back what it should. That's how you tested it, too.",
+      'The same bot, and the same jobs. Some tools sent back a page that was cut off, or only “Request failed”.',
+      'The tools break as often as before. Now each error says what to do next, and the bot often gets out of it.',
+    ],
+    gates: [[], [], ['Bare errors'], ['Clear errors']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);

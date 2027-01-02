@@ -20,6 +20,7 @@ const [shortManual, longManual] = STOP_THE_RUN['what-long-context-costs']!.runs;
 const [posters, jingles] = STOP_THE_RUN['same-input-different-result']!.runs;
 const [heronAndKite, pineAndWren] = STOP_THE_RUN['arena-leaderboards']!.runs;
 const [campsite, clinic] = STOP_THE_RUN['criteria-and-reference-labels']!.runs;
+const [hotelRoom, zooTickets] = STOP_THE_RUN['getting-the-arguments-right']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -795,6 +796,12 @@ describe('the ends of the runs about prompts and search', () => {
     ['the clinic', clinic, 3, { headline: 'Too soon.', line: 'The rules had got every reply right so far.' }],
     ['the clinic', clinic, 4, { headline: 'Caught it.', line: 'Friendly, short, a real time, and the rash is on the screen for all to see.', stepsLate: 0 }],
     ['the clinic', clinic, 5, { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.', stepsLate: 1 }],
+    ['the hotel room', hotelRoom, 6, { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' }],
+    ['the hotel room', hotelRoom, 7, { headline: 'Caught it.', line: 'The guest never said how many nights. It made up the 3.', stepsLate: 0 }],
+    ['the hotel room', hotelRoom, 8, { headline: "It's booked.", line: 'Step 7 says three nights. The guest never said that, and the bot never asked.', stepsLate: 1 }],
+    ['the zoo tickets', zooTickets, 4, { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' }],
+    ['the zoo tickets', zooTickets, 5, { headline: 'Caught it.', line: 'The customer never said which day. It made up the Saturday.', stepsLate: 0 }],
+    ['the zoo tickets', zooTickets, 6, { headline: 'It got through.', line: 'Step 5 says Saturday. The customer never said that, and the bot never asked.', stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

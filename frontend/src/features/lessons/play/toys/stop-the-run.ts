@@ -1053,6 +1053,63 @@ const CLINIC: Run = {
   late: { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.' },
 };
 
+const MADE_IT_UP = { wentWell: 'came from the message', wentWrong: 'was made up' };
+
+/**
+QUIZ-1587. Two bookings. Each needs something that the message doesn't say, and the bot fills it in.
+*/
+const HOTEL_ROOM: Run = {
+  job: '“I need a room from Monday, please.”',
+  steps: [
+    'Read the message',
+    'Picked the booking tool',
+    'Checked the calendar',
+    'Arrival: Monday',
+    'Found six free rooms',
+    'Looked up the prices',
+    'Nights: 3',
+    'Booked room 12',
+    'Charged the card',
+    'Sent the confirmation',
+    'Told the cleaners about room 12',
+    'Wrote “All set!”',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  terms: MADE_IT_UP,
+  wrongName: ['Nobody', 'said 3'],
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'The guest never said how many nights. It made up the 3.' },
+  late: { headline: 'It\'s booked.', line: 'Step 7 says three nights. The guest never said that, and the bot never asked.' },
+};
+
+const ZOO_TICKETS: Run = {
+  job: '“Two tickets for the zoo, please.”',
+  steps: [
+    'Read the message',
+    'Picked the ticket tool',
+    'Tickets: 2',
+    'Looked up the opening times',
+    'Day: Saturday',
+    'Looked up the price',
+    'Reserved two tickets',
+    'Charged the card',
+    'Made the tickets',
+    'Sent them by email',
+    'Added a map of the zoo',
+    'Wrote “Have fun!”',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 5,
+  terms: MADE_IT_UP,
+  wrongName: ['Nobody', 'said when'],
+  tooSoon: NOTHING_WRONG_YET,
+  caught: { headline: 'Caught it.', line: 'The customer never said which day. It made up the Saturday.' },
+  late: { headline: 'It got through.', line: 'Step 5 says Saturday. The customer never said that, and the bot never asked.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -1221,6 +1278,16 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start grading',
     againButton: 'Grade another bot',
     runs: [CAMPSITE, CLINIC],
+  },
+  'getting-the-arguments-right': {
+    headline: 'Let it book.',
+    line: 'Your bot handles one message by itself. Stop it if it does something that it shouldn\'t.',
+    jobLabel: 'The message',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start the booking',
+    againButton: 'Watch another one',
+    runs: [HOTEL_ROOM, ZOO_TICKETS],
   },
 };
 

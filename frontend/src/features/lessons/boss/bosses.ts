@@ -9,7 +9,8 @@ export type Bar = { x: number; width: number; height: number; tone: CoverTone };
 /**
 `lift` is how far a bar stands above the ground. The bosses of Prompting are lines of text, which
 stand over each other. QUIZ-1444. `isRound` makes a dot of a bar that is as wide as it is high, for
-the bosses of Evaluating LLM Output. QUIZ-1518.
+the bosses of Evaluating LLM Output. QUIZ-1518. The bosses of Building on LLM APIs are cables: flat
+bars with a `lift` that touch the face. QUIZ-1583.
 */
 export type BossBar = Bar & { lift?: number; isRound?: boolean };
 /**
@@ -1521,6 +1522,78 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 388, width: 64, height: 64, lift: 290, tone: 'mid', isRound: true },
       { x: 20, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
       { x: 440, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
+    ],
+  },
+  // Six cables that all look alike, like tools on a list.
+  'fewer-tools-in-front-of-the-model': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 26, lift: 300, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 26, lift: 200, tone: 'mid' },
+      { x: 342, width: 190, height: 26, lift: 200, tone: 'mid' },
+      { x: 28, width: 190, height: 26, lift: 100, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 100, tone: 'light' },
+    ],
+  },
+  // Two fat cables among thin ones, like a record of 300 lines.
+  'what-makes-one-call-harder': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 342, width: 170, height: 14, lift: 310, tone: 'light' },
+      { x: 48, width: 170, height: 14, lift: 290, tone: 'light' },
+      { x: 342, width: 190, height: 92, lift: 170, tone: 'mid' },
+      { x: 28, width: 190, height: 92, lift: 150, tone: 'mid' },
+      { x: 342, width: 170, height: 14, lift: 100, tone: 'light' },
+      { x: 48, width: 170, height: 14, lift: 80, tone: 'light' },
+    ],
+  },
+  // Each cable is a step lower than the one before.
+  'calls-that-depend-on-calls': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 138, width: 80, height: 26, lift: 320, tone: 'light' },
+      { x: 78, width: 140, height: 26, lift: 250, tone: 'mid' },
+      { x: 18, width: 200, height: 26, lift: 180, tone: 'light' },
+      { x: 342, width: 80, height: 26, lift: 180, tone: 'mid' },
+      { x: 342, width: 140, height: 26, lift: 110, tone: 'light' },
+      { x: 342, width: 200, height: 26, lift: 40, tone: 'mid' },
+    ],
+  },
+  // One cable is far too short, like the detail that nobody gave.
+  'getting-the-arguments-right': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 342, width: 36, height: 26, lift: 210, tone: 'mid' },
+      { x: 28, width: 190, height: 26, lift: 290, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 290, tone: 'light' },
+      { x: 28, width: 190, height: 26, lift: 210, tone: 'mid' },
+      { x: 28, width: 190, height: 26, lift: 130, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 130, tone: 'light' },
+    ],
+  },
+  // Cables that broke off at different places.
+  'when-a-tool-call-goes-wrong': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 28, width: 190, height: 26, lift: 310, tone: 'light' },
+      { x: 342, width: 70, height: 26, lift: 310, tone: 'mid' },
+      { x: 108, width: 110, height: 26, lift: 220, tone: 'mid' },
+      { x: 342, width: 190, height: 26, lift: 220, tone: 'light' },
+      { x: 168, width: 50, height: 26, lift: 130, tone: 'light' },
+      { x: 342, width: 140, height: 26, lift: 130, tone: 'mid' },
+    ],
+  },
+  // Two fat cables that face each other, like two features at once.
+  'how-the-call-is-made': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 68, width: 150, height: 16, lift: 300, tone: 'light' },
+      { x: 342, width: 150, height: 16, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 70, lift: 190, tone: 'mid' },
+      { x: 342, width: 190, height: 70, lift: 190, tone: 'mid' },
+      { x: 68, width: 150, height: 16, lift: 120, tone: 'light' },
+      { x: 342, width: 150, height: 16, lift: 120, tone: 'light' },
     ],
   },
 };

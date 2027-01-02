@@ -62,6 +62,7 @@ const ALL_FINE_LESSON: PlayedLessonView = { ...LESSON, id: 'a-judge-against-huma
 const TRIES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-pass-rate-counts' };
 const LEAK_LESSON: PlayedLessonView = { ...LESSON, id: 'what-contamination-does-to-a-score' };
 const OWN_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'where-the-items-come-from' };
+const TOOLS_LESSON: PlayedLessonView = { ...LESSON, id: 'fewer-tools-in-front-of-the-model' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -1050,6 +1051,12 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
       verdict: 'Model B wrote the tests. Model B won most of them.',
       line: 'It was the same model at each stop. Only the questions changed.',
     },
+    {
+      lesson: TOOLS_LESSON,
+      answer: /always there|got it picked|only helps/i,
+      verdict: 'The right tool was always there. A short list got it picked.',
+      line: 'A short list only helps if the right tool is on it.',
+    },
   ])('keeps the answer of $lesson.id off the screen and out of the labels until the end', async ({ lesson, answer, verdict, line }) => {
     const wrapper = mountToy(lesson);
     const htmlAtStart = wrapper.html();
@@ -1172,5 +1179,37 @@ describe('TemperatureToy with a test that Model B writes', () => {
     expect(textsAt(wrapper, 'thead th')).toEqual(['B wrote', 'B won', "People's test"]);
     expect(textsAt(wrapper, 'tbody th')).toEqual(['None', 'Half', 'All']);
     expect(textsAt(wrapper, 'td:last-child')).toEqual(['3 of 20', '3 of 20', '3 of 20']);
+  });
+});
+
+// QUIZ-1584.
+describe('TemperatureToy with a list of tools', () => {
+  it('starts with all 200 tools', () => {
+    const wrapper = mountToy(TOOLS_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Get her money back.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('200');
+    expect(wrapper.get('input[type="range"]').attributes('aria-valuetext')).toBe('200 tools');
+  });
+
+  it.each([
+    { stop: 0, status: 'With 10 tools it picked the right one 20 times out of 20. It had 500 words about tools to read first.', hint: 'Now try it with 100 or 200 tools.' },
+    { stop: 4, status: 'With 200 tools it picked the right one 20 times out of 20. It had 10,000 words about tools to read first.', hint: 'Now try it with 10 or 25 tools.' },
+  ])('reads out the picks at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.4);
+    const wrapper = mountToy(TOOLS_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+
+  it('runs 10, 50 and 200 tools for the answer', async () => {
+    const wrapper = mountToy(TOOLS_LESSON);
+
+    await clickAt(wrapper, '.toy-skip');
+
+    expect(textsAt(wrapper, 'tbody th')).toEqual(['10', '50', '200']);
   });
 });

@@ -3,7 +3,7 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import {
   allFilesLineFor, betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, keptHalfLineFor, labelFor, lessTextLineFor, lineFor,
   notMentionedLineFor, noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tracedLineFor, tricksLineFor, wordingsLineFor,
-  adviceLineFor, badOnesLineFor, detectorLineFor, moveLineFor, orderLineFor, rankLineFor,
+  adviceLineFor, badOnesLineFor, detectorLineFor, moveLineFor, orderLineFor, rankLineFor, chainLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
@@ -432,6 +432,22 @@ describe('the line under the verdict of the general advice', () => {
     [4, 'You drew 4. It was bad, but not that bad.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = adviceLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1586.
+describe('the line under the verdict of the 20 calls', () => {
+  it.each([
+    [88, "You drew 88%. One good step doesn't promise you twenty."],
+    [87, 'You drew 87%. You saw it fall, and it fell further still.'],
+    [80, 'You drew 80%. You saw it fall, and it fell further still.'],
+    [79, "You drew 79%. That's close, and you knew more than the steps told you."],
+    [68, "You drew 68%. That's close, and you knew more than the steps told you."],
+    [67, 'You drew 67%. It fell, but not that far.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = chainLineFor(guess);
 
     expect(line).toBe(expected);
   });

@@ -333,6 +333,26 @@ const WRITTEN_STOPS = [
   { part: 'All', percents: [3, 70, 3, 3, 15, 3, 3] },
 ];
 
+/**
+How many tools a bot sees, and how many words their descriptions take up. QUIZ-1584.
+*/
+const TOOL_STOPS = [
+  { tools: '10', temperature: 0.3, wordsRead: 500 },
+  { tools: '25', temperature: 0.4, wordsRead: 1250 },
+  { tools: '50', temperature: 0.6, wordsRead: 2500 },
+  { tools: '100', temperature: 1, wordsRead: 5000 },
+  { tools: '200', temperature: 1.5, wordsRead: 10_000 },
+];
+
+const hasShortList = (runs: Run[]): boolean => runs.some(run => run.temperature <= 1);
+
+/**
+One run with 10 or 25 tools, and one with 100 or 200.
+*/
+export function hasShortAndLongLists(runs: Run[]): boolean {
+  return hasShortList(runs) && runs.some(run => run.temperature >= 3);
+}
+
 const sharesOf = (percents: number[]): number[] => percents.map(percent => percent / 100);
 
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
@@ -1098,6 +1118,43 @@ const OWN_TEST_TOY: Toy = {
   verdictLine: 'It was the same model at each stop. Only the questions changed.',
 };
 
+const toolsText = (setting: string): string => `${setting} tools`;
+
+const TOOLS_TOY: Toy = {
+  order: {
+    headline: 'Get her money back.',
+    text: 'A customer wants a refund. The right tool is always on the list. Pick how many tools the bot sees, and ask it 20 times.',
+  },
+  sentence: 'It picks the tool',
+  words: ['return', 'cancel', 'refund', 'credit', 'swap', 'void', 'invoice'],
+  topWord: 'refund',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(TOOL_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of seven of the tools',
+  dial: {
+    label: 'Tools it sees',
+    min: 0,
+    max: TOOL_STOPS.length - 1,
+    step: 1,
+    start: 4,
+    temperatureAt: position => position,
+    spoken: toolsText,
+  },
+  settingOf: stop => TOOL_STOPS[stop]!.tools,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 picks',
+  columns: { setting: 'Tools', top: 'Right tool', other: { start: 'Words', wide: ' it read', end: ' first' } },
+  otherResult: stop => TOOL_STOPS[stop]!.wordsRead,
+  longest: 10_000,
+  resultText: (setting, right, wordsRead) =>
+    `With ${toolsText(setting)} it picked the right one ${timesText(right)} out of ${DRAWS}. It had ${numberText(wordsRead)} words about tools to read first.`,
+  hint: (_setting, runs) => (hasShortList(runs) ? 'Now try it with 100 or 200 tools.' : 'Now try it with 10 or 25 tools.'),
+  answer: [0, 2, 4],
+  isBroken: hasShortAndLongLists,
+  verdict: ['The right tool was always there.', 'A short list got it picked.'],
+  verdictLine: 'A short list only helps if the right tool is on it.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -1122,6 +1179,7 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-a-pass-rate-counts': TRIES_TOY,
   'what-contamination-does-to-a-score': LEAK_TOY,
   'where-the-items-come-from': OWN_TEST_TOY,
+  'fewer-tools-in-front-of-the-model': TOOLS_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

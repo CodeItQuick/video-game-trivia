@@ -271,3 +271,26 @@ describe('answerWith, for the tests of a cinema bot', () => {
     expect(answer).toEqual({ text: 'No. 12 of 40 tests are red.', right: true });
   });
 });
+
+const POOL = PULL_A_PAGE['how-the-call-is-made']!;
+
+// QUIZ-1589.
+describe('answerWith, for the settings of a pool bot', () => {
+  it.each(['The tone', 'The name', 'The thermometer', 'The length', 'The language', 'The log'])('still makes up a temperature with %s off', setting => {
+    const answer = answerWith(POOL, [setting]);
+
+    expect(answer).toEqual({ text: '28 degrees.', right: false });
+  });
+
+  it('reads the thermometer without the fixed format', () => {
+    const answer = answerWith(POOL, ['The fixed format']);
+
+    expect(answer).toEqual({ text: '19 degrees.', right: true });
+  });
+
+  it('has nothing to look it up with when both are off', () => {
+    const answer = answerWith(POOL, ['The thermometer', 'The fixed format']);
+
+    expect(answer).toEqual({ text: "I can't look that up.", right: false });
+  });
+});

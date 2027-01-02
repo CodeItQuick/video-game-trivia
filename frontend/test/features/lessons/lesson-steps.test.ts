@@ -3,7 +3,7 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import { lessonSteps } from '../../../src/features/lessons/lesson-steps';
 import type { LessonView } from '../../../src/features/lessons/lesson-types';
 
-const ORDERED_LESSON = 'what-makes-one-call-harder';
+const ORDERED_LESSON = 'silent-failures';
 const stepKeys = (lesson: (typeof allLessons)[number]) => {
   const steps = lessonSteps(lesson as unknown as LessonView);
   const keys = steps.map(step => step.key);

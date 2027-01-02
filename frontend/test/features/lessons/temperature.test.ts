@@ -25,6 +25,7 @@ const ALL_FINE = TEMPERATURE_TOYS['a-judge-against-human-labels']!;
 const TRIES = TEMPERATURE_TOYS['what-a-pass-rate-counts']!;
 const LEAK = TEMPERATURE_TOYS['what-contamination-does-to-a-score']!;
 const OWN_TEST = TEMPERATURE_TOYS['where-the-items-come-from']!;
+const TOOLS = TEMPERATURE_TOYS['fewer-tools-in-front-of-the-model']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -621,6 +622,34 @@ describe.each([
     { played: [1, 2, 3, 4], expected: false },
   ])('says $expected to a verdict after the stops $played', ({ played, expected }) => {
     const broken = toy.isBroken(played.map(stop => runOf(stop)));
+
+    expect(broken).toBe(expected);
+  });
+});
+
+// QUIZ-1584. The stops of the dial: 0 is 10 tools, and 4 is 200.
+describe('the tools that a bot sees', () => {
+  it.each([
+    { stop: 0, setting: '10', rightPicks: 18, wordsRead: 500 },
+    { stop: 1, setting: '25', rightPicks: 16, wordsRead: 1250 },
+    { stop: 2, setting: '50', rightPicks: 12, wordsRead: 2500 },
+    { stop: 3, setting: '100', rightPicks: 8, wordsRead: 5000 },
+    { stop: 4, setting: '200', rightPicks: 6, wordsRead: 10_000 },
+  ])('promise $rightPicks right picks out of 20 with $setting of them', ({ stop, setting, rightPicks, wordsRead }) => {
+    const chances = chancesIn(TOOLS, stop);
+
+    expect(TOOLS.settingOf(stop)).toBe(setting);
+    expect(Math.round(chances[2]! * 20)).toBe(rightPicks);
+    expect(TOOLS.otherResult(stop)).toBe(wordsRead);
+  });
+
+  it.each([
+    { played: [0, 3], expected: true },
+    { played: [4, 1], expected: true },
+    { played: [0, 1, 2], expected: false },
+    { played: [2, 3, 4], expected: false },
+  ])('say $expected to a verdict after the stops $played', ({ played, expected }) => {
+    const broken = TOOLS.isBroken(played.map(stop => runOf(stop)));
 
     expect(broken).toBe(expected);
   });

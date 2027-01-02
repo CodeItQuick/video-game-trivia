@@ -290,6 +290,13 @@ const TEN_JOBS: Point[] = [
 const WINNER_IN_WORDS = 'A target. The top model is in the middle.';
 const TEN_JOBS_IN_WORDS = 'Three of ten jobs landed in the middle. The other seven are spread over the whole field.';
 
+/**
+QUIZ-1585. Ten answers from a short reply, and ten more from the whole program.
+*/
+const WHOLE_PROGRAM: Point[] = [...mirroredAround(CENTER).slice(0, 5), ...SPREAD.slice(5)];
+const SHORT_REPLY_IN_WORDS = 'A target. Ten answers from the short reply sit close together in the middle.';
+const WHOLE_PROGRAM_IN_WORDS = 'Five of the ten answers from the whole program landed in the middle. The other five are far from it.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -781,6 +788,34 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'The test had asked about things like those three. It had never asked about the rest.',
       statusFor: () => TEN_JOBS_IN_WORDS,
       pictureFor: () => `${WINNER_IN_WORDS} ${TEN_JOBS_IN_WORDS}`,
+    },
+  },
+  'what-makes-one-call-harder': {
+    before: {
+      headline: 'When does the band play?',
+      line: 'The middle is the right time. Each dot is one answer from your bot. Its tool sends back one line, with the time in it.',
+      button: 'Ask it ten times',
+      picture: 'A target, before the first answer.',
+    },
+    aiming: {
+      headline: 'Ten out of ten.',
+      line: 'Now the tool sends the whole program. That\'s 200 lines, and the same time is in there. Put the circle where you think the answers will land.',
+      button: 'Send the whole program',
+      picture: SHORT_REPLY_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: WHOLE_PROGRAM,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Five out of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Five landed in the middle, as before. The other five named some other time.'
+        : 'You had your doubts. Five of them missed, and five still got it right.'),
+      reason: 'The time was in there on every try, with 199 other lines around it.',
+      statusFor: () => WHOLE_PROGRAM_IN_WORDS,
+      pictureFor: () => `${SHORT_REPLY_IN_WORDS} ${WHOLE_PROGRAM_IN_WORDS}`,
     },
   },
 };

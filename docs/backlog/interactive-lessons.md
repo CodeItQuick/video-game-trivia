@@ -16442,7 +16442,7 @@ Filed on 2027-01-02. The user asked to migrate the lessons of Building on LLM AP
 |---|---|---|---|
 | **Tool Calling & Selection** | | | |
 | Give it every tool. It'll pick the right one. | QUIZ-1584 | temperature | `fewer-tools-in-front-of-the-model` |
-| Hand it the whole reply. It'll find what it needs. | QUIZ-1585 | find-the-target | `what-makes-one-call-harder` |
+| Hand it the whole record. It'll find what it needs. | QUIZ-1585 | find-the-target | `what-makes-one-call-harder` |
 | Every step works, so the whole job will. | QUIZ-1586 | draw-your-guess | `calls-that-depend-on-calls` |
 | If something's missing, it'll ask. | QUIZ-1587 | stop-the-run | `getting-the-arguments-right` |
 | If a tool breaks, it'll work around it. | QUIZ-1588 | shield | `when-a-tool-call-goes-wrong` |
@@ -16535,7 +16535,7 @@ A cable is a flat bar with a `lift` that touches the face, so it needs no new co
 
 **Work:** lesson `fewer-tools-in-front-of-the-model` in Tool Calling & Selection.
 - **Belief:** “Give it every tool. It'll pick the right one.”
-- **The study:** claim `llm_apis-02`. The questions come from `llm_apis-02`
+- **The study:** claim `llm_apis-02`. The questions come from `llm_apis-01`
 - **Toy:** `temperature`. A dial for how many tools it sees. The short list gets the right pick more often than the full catalog
 
 **Acceptance Criteria:** the six of the epic.
@@ -16548,10 +16548,10 @@ A cable is a flat bar with a `lift` that touches the face, so it needs no new co
 **Depends on:** QUIZ-1583
 **Discovered by:** filing E117. `what-makes-one-call-harder` is still an old lesson that a player reads.
 
-**Value alone:** a player bets on “Hand it the whole reply. It'll find what it needs.”, sees it fail, and proves it in three questions.
+**Value alone:** a player bets on “Hand it the whole record. It'll find what it needs.”, sees it fail, and proves it in three questions.
 
 **Work:** lesson `what-makes-one-call-harder` in Tool Calling & Selection.
-- **Belief:** “Hand it the whole reply. It'll find what it needs.”
+- **Belief:** “Hand it the whole record. It'll find what it needs.”
 - **The study:** claim `llm_apis-03`. The questions come from `llm_apis-03`
 - **Toy:** `find-the-target`. Ten calls after a short reply land in the middle. After the full record they scatter
 

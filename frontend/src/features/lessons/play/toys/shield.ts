@@ -931,4 +931,43 @@ export const SHIELDS: Record<string, Shield> = {
       },
     ],
   },
+  // QUIZ-1588.
+  'when-a-tool-call-goes-wrong': {
+    headline: 'It did well in the tests.',
+    line: 'Your bot answers questions for a garden center, with the help of a few tools. Hand it 100 jobs.',
+    hidesLastRow: true,
+    caption: 'Jobs that failed, out of 100',
+    limit: 'A clear error can\'t bring back a tool that\'s down.',
+    countOf: gotIn => `${gotIn} failed`,
+    resultOf: gotIn => `${gotIn} of 100 jobs failed.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} failed jobs inside it. The other ${stopped} got done.`,
+    rounds: [
+      {
+        protection: 'Tools that work',
+        gotIn: 14,
+        headline: '14 failed.',
+        line: 'Each tool sent back what it should. That\'s how you tested it, too.',
+        send: 'Hand out 100 jobs',
+        ...DOTS[14],
+      },
+      {
+        protection: 'Tools that break',
+        gotIn: 42,
+        headline: '42 failed.',
+        line: 'The same bot, and the same jobs. Some tools sent back a page that was cut off, or only “Request failed”.',
+        send: 'Break some of the tools',
+        gate: { label: 'Bare errors', drawn: 'A dashed line shows tools that don\'t say what went wrong.' },
+        ...DOTS[42],
+      },
+      {
+        protection: 'Errors that say why',
+        gotIn: 22,
+        headline: '22 failed.',
+        line: 'The tools break as often as before. Now each error says what to do next, and the bot often gets out of it.',
+        send: 'Let the errors say why',
+        gate: { label: 'Clear errors', drawn: 'A solid line shows errors that say what to do next.' },
+        ...DOTS[22],
+      },
+    ],
+  },
 };

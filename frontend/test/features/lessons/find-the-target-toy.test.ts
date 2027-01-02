@@ -64,6 +64,7 @@ const FOUR_OTHER_PAGES: PlayedLessonView = { ...LESSON, id: 'placement-in-a-real
 const TEN_WEEKS: PlayedLessonView = { ...LESSON, id: 'the-model-changes-under-its-name' };
 const OTHER_WORDS: PlayedLessonView = { ...LESSON, id: 'fresh-and-rewritten-test-items' };
 const TEN_JOBS: PlayedLessonView = { ...LESSON, id: 'what-a-benchmark-measures' };
+const WHOLE_PROGRAM: PlayedLessonView = { ...LESSON, id: 'what-makes-one-call-harder' };
 
 type Toy = ReturnType<typeof mountToy>;
 
@@ -506,6 +507,19 @@ describe.each([
     status: 'Three of ten jobs landed in the middle. The other seven are spread over the whole field.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'the whole program',
+    lesson: WHOLE_PROGRAM,
+    headlines: ['When does the band play?', 'Ten out of ten.', 'Five out of ten.'],
+    buttons: ['Ask it ten times', 'Send the whole program'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten answers from the short reply sit close together in the middle.',
+    secrets: /Five|other five|missed|far from it|199/,
+    status: 'Five of the ten answers from the whole program landed in the middle. The other five are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -625,6 +639,13 @@ describe.each([
     hints: ['The middle is a perfect score. The dot is the top model on a public test.', 'It gets ten different jobs from your company. Put the circle where you think they will land.'],
     reason: 'The test had asked about things like those three. It had never asked about the rest.',
     picture: 'A target. The top model is in the middle. Three of ten jobs landed in the middle. The other seven are spread over the whole field.',
+  },
+  {
+    name: 'the whole program',
+    lesson: WHOLE_PROGRAM,
+    hints: ['The middle is the right time. Each dot is one answer from your bot. Its tool sends back one line, with the time in it.', 'Now the tool sends the whole program. That\'s 200 lines, and the same time is in there. Put the circle where you think the answers will land.'],
+    reason: 'The time was in there on every try, with 199 other lines around it.',
+    picture: 'A target. Ten answers from the short reply sit close together in the middle. Five of the ten answers from the whole program landed in the middle. The other five are far from it.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

@@ -398,6 +398,7 @@ it.each([
   ['answers of the old model', 'prompts-do-not-travel-between-models'],
   ['answers from March', 'the-model-changes-under-its-name'],
   ['famous problems', 'fresh-and-rewritten-test-items'],
+  ['answers from one line', 'what-makes-one-call-harder'],
 ])('has all ten %s in the middle at first', (_dots, lessonId) => {
   const { shots } = FIND_THE_TARGET[lessonId]!;
 
@@ -405,6 +406,19 @@ it.each([
 
   expect(shots).toHaveLength(10);
   expect(farthest).toBeLessThan(60);
+});
+
+// QUIZ-1585.
+describe('the whole program in place of one line', () => {
+  const words = FIND_THE_TARGET['what-makes-one-call-harder']!;
+
+  it('lands five in the middle again, and five far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toHaveLength(5);
+    expect(far).toHaveLength(5);
+  });
 });
 
 // QUIZ-1570.
@@ -494,6 +508,8 @@ describe('the line for a circle of the player', () => {
     ['fresh-and-rewritten-test-items', '91 from the middle', { x: 421, y: 470 }, FOUR_OF_TEN],
     ['what-a-benchmark-measures', '90 from the middle', { x: 420, y: 470 }, THREE_JOBS],
     ['what-a-benchmark-measures', '91 from the middle', { x: 421, y: 470 }, SEVEN_MISSED],
+    ['what-makes-one-call-harder', '90 from the middle', { x: 420, y: 470 }, 'Five landed in the middle, as before. The other five named some other time.'],
+    ['what-makes-one-call-harder', '91 from the middle', { x: 421, y: 470 }, 'You had your doubts. Five of them missed, and five still got it right.'],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547, QUIZ-1552 and QUIZ-1574. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547, QUIZ-1552, QUIZ-1574 and QUIZ-1589. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -404,6 +404,36 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was the saved reply.',
       point: 'The tests had read the same saved reply each time. Now they ask the real AI, and some of them fail.',
       next: 'Now help Zeynep',
+    },
+  },
+  // Without the thermometer the bot has nothing to look up, so then it says so.
+  'how-the-call-is-made': {
+    speaker: 'The bot',
+    question: 'How warm is the pool today?',
+    pages: [
+      { name: 'The tone', text: 'Be friendly.' },
+      { name: 'The name', text: 'You\'re called Bubbles.' },
+      { name: 'The thermometer', text: 'A tool that reads the temperature of the water.' },
+      { name: 'The length', text: 'Write at most 30 words.' },
+      { name: 'The fixed format', text: 'It can only write JSON with an “answer” in it.' },
+      { name: 'The language', text: 'Write in English.' },
+      { name: 'The log', text: 'Each reply goes into a file.' },
+    ],
+    misleading: 'The fixed format',
+    wrongAnswer: '28 degrees.',
+    rightAnswer: '19 degrees.',
+    rule: { page: 'The thermometer', answerWithout: 'I can\'t look that up.' },
+    pullLabel: 'Switch off one setting at a time',
+    pulledLabel: page => `${page} off`,
+    allPages: 'All seven settings',
+    before: {
+      headline: 'It stopped looking.',
+      point: 'The water is 19 degrees today. The bot has a tool that reads it, and never uses it. Switch one setting off and ask again.',
+    },
+    after: {
+      headline: 'It was the fixed format.',
+      point: 'It could only write JSON, and that left no room to write a tool call. Each of the two had worked alone.',
+      next: 'Now help Pavel',
     },
   },
 };
