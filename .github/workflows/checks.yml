@@ -105,8 +105,8 @@ jobs:
       - *install
       - run: npm run lint:frontend
 
-  # Fails when a count of hard-coded colors or sizes rises, or of files with a control and no focus
-  # style at all (QUIZ-1293). The script uses only Node, so it needs no packages.
+  # Fails when a count of hard-coded colors or sizes rises, or of controls that hide their outline
+  # and have no focus style (QUIZ-1293, QUIZ-1579). The script uses only Node, so it needs no packages.
   check-tokens:
     runs-on: ubuntu-latest
     timeout-minutes: 5

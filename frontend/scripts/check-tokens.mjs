@@ -8,32 +8,60 @@ const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|gree
 const HEX = /(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 const PALETTE_CLASS = new RegExp(`\\b[a-z]+-(?:${PALETTE})-\\d{2,3}\\b`, 'g');
 const ARBITRARY_SIZE = /\b[a-z-]+-\[-?[\d.]+(?:rem|em|px|%|vh|vw|ch)\]/g;
-const INTERACTIVE_TAG = /<(?:button|a|router-link|RouterLink)\b[^>]*>/g;
-const GLOBAL_FOCUS_RULE = /\.([\w-]+):focus-visible/g;
+// A quoted value can hold a >, such as an arrow function.
+const CONTROL_TAG = /<(button|a|input|select|textarea|summary|router-link|RouterLink|AppButton)\b(?:"[^"]*"|'[^']*'|[^'">])*>/g;
+const OUTLINE_OFF_CLASS = /(?<![\w-])outline-(?:none|hidden|0)(?![\w-])/;
+const FOCUS_CLASS = /(?<![\w-])focus(?:-visible)?:(?!outline-(?:none|hidden|0)(?![\w-]))[\w-]/;
+const CSS_RULE = /([^{}]+)\{([^{}]*)\}/g;
+const OUTLINE_OFF = /\boutline(?:-style|-width)?:\s*(?:none|0)\b/;
 
 function matchesIn(file, pattern) {
     return file.text.split('\n').flatMap((line, index) =>
         [...line.matchAll(pattern)].map(match => `${file.path}:${index + 1} ${match[0]}`));
 }
 
-// A control whose class has a :focus-visible rule in the global CSS is covered.
-function hasUncoveredControl(text, coveredClasses) {
-    return [...text.matchAll(INTERACTIVE_TAG)].some(([tag]) =>
-        !coveredClasses.some(name => new RegExp(`class="[^"]*\\b${name}\\b`).test(tag)));
+const classesIn = selector => [...selector.matchAll(/\.([\w-]+)/g)].map(([, name]) => name);
+
+// Each selector with what its rule does to the outline. The last part is the element that it styles.
+function selectorsIn(css) {
+    return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(CSS_RULE)].flatMap(([, selectors, body]) =>
+        selectors.split(',').map(selector => ({
+            target: selector.trim().split(/[\s>+~]+/).at(-1),
+            hidesOutline: OUTLINE_OFF.test(body),
+        })));
+}
+
+function isStyledBy({ target }, tagName, tag) {
+    const names = classesIn(target);
+    return names.length > 0
+        ? names.every(name => new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(tag))
+        : target.replace(/:.*/, '') === tagName;
+}
+
+// The controls that take their outline away and get no focus style back (QUIZ-1579). The browser
+// draws its own ring around the others. Classes that a script builds are not seen.
+function controlsWithNoFocus(file, globalCss) {
+    const ownCss = [...file.text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => css).join('\n');
+    const selectors = selectorsIn(`${globalCss}\n${ownCss}`);
+    return [...file.text.matchAll(CONTROL_TAG)]
+        .filter(([tag, tagName]) => {
+            const own = selectors.filter(selector => isStyledBy(selector, tagName, tag));
+            const hidesOutline = OUTLINE_OFF_CLASS.test(tag) || own.some(selector => selector.hidesOutline);
+            const hasFocusStyle = FOCUS_CLASS.test(tag) || own.some(selector => selector.target.includes(':focus') && !selector.hidesOutline);
+            return hidesOutline && !hasFocusStyle;
+        })
+        .map(match => `${file.path}:${file.text.slice(0, match.index).split('\n').length} <${match[1]}>`);
 }
 
 // files: [{ path, text }], globalCss: the text of style.css.
 // Returns each count with the locations behind it.
 export function findHardCodedValues(files, globalCss = '') {
     const vueFiles = files.filter(file => file.path.endsWith('.vue'));
-    const coveredClasses = [...globalCss.matchAll(GLOBAL_FOCUS_RULE)].map(([, name]) => name);
     return {
         hexColors: vueFiles.flatMap(file => matchesIn(file, HEX)),
         paletteClasses: files.flatMap(file => matchesIn(file, PALETTE_CLASS)),
         arbitrarySizes: files.flatMap(file => matchesIn(file, ARBITRARY_SIZE)),
-        focusVisibleGaps: vueFiles
-            .filter(file => hasUncoveredControl(file.text, coveredClasses) && !file.text.includes('focus-visible'))
-            .map(file => file.path),
+        focusVisibleGaps: vueFiles.flatMap(file => controlsWithNoFocus(file, globalCss)),
     };
 }
 
