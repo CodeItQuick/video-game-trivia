@@ -16469,7 +16469,7 @@ Filed on 2027-01-02. The user asked to migrate the lessons of Building on LLM AP
 | It's a short question, so the small model can take it. | QUIZ-1606 | move-the-lens | `what-a-router-decides-on` |
 | It picks a model for each question, so it beats guessing. | QUIZ-1607 | draw-your-guess | `routers-that-fall-short` |
 | One answer from the big one beats five from the small one. | QUIZ-1608 | stop-the-run | `a-small-model-with-more-tries` |
-| We want quality, so take the biggest one. | QUIZ-1609 | find-the-target | `is-the-bigger-model-better` |
+| We want quality, so only the biggest one will do. | QUIZ-1609 | find-the-target | `is-the-bigger-model-better` |
 | Set it to high. More thinking can't hurt. | QUIZ-1610 | temperature | `how-much-reasoning-to-pay-for` |
 | One at a time, or it'll mix them up. | QUIZ-1611 | pull-a-page | `batching-the-work` |
 | **Latency & Streaming** | | | |
@@ -16637,7 +16637,7 @@ A cable is a flat bar with a `lift` that touches the face, so it needs no new co
 
 **Work:** lesson `the-format-tax` in Structured Output & Schemas.
 - **Belief:** “JSON is only packaging. The answer stays the same.”
-- **The study:** claim `llm_apis-58`. The questions come from `llm_apis-58`
+- **The study:** claim `llm_apis-14`. The questions come from `llm_apis-14`
 - **Toy:** `temperature`. A dial from plain text to stricter and stricter JSON, for an open model
 
 **Acceptance Criteria:** the six of the epic.
@@ -16956,10 +16956,10 @@ A cable is a flat bar with a `lift` that touches the face, so it needs no new co
 **Depends on:** QUIZ-1583
 **Discovered by:** filing E117. `is-the-bigger-model-better` is still an old lesson that a player reads.
 
-**Value alone:** a player bets on “We want quality, so take the biggest one.”, sees it fail, and proves it in three questions.
+**Value alone:** a player bets on “We want quality, so only the biggest one will do.”, sees it fail, and proves it in three questions.
 
 **Work:** lesson `is-the-bigger-model-better` in Cost & Model Selection.
-- **Belief:** “We want quality, so take the biggest one.”
+- **Belief:** “We want quality, so only the biggest one will do.”
 - **The study:** claim `llm_apis-76`. The questions come from `llm_apis-76`
 - **Toy:** `find-the-target`. Ten everyday letters by a small model land in the middle. The player guesses where the large one lands
 

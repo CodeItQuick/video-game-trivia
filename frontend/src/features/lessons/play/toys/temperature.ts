@@ -1156,6 +1156,235 @@ const TOOLS_TOY: Toy = {
 };
 
 /**
+QUIZ-1590. How strict the format is, how often an open model still gets the total, and how many words about the format it reads.
+*/
+const FORMAT_STOPS = [
+  { setting: 'Text', percents: [1, 4, 90, 2, 1, 1, 1], other: 0 },
+  { setting: 'A list', percents: [3, 6, 80, 5, 2, 2, 2], other: 10 },
+  { setting: 'JSON', percents: [5, 10, 65, 8, 5, 4, 3], other: 40 },
+  { setting: 'Fixed JSON', percents: [6, 13, 50, 12, 8, 6, 5], other: 90 },
+  { setting: 'Strict JSON', percents: [8, 15, 40, 14, 9, 8, 6], other: 150 },
+];
+
+const FORMAT_TOY: Toy = {
+  order: {
+    headline: 'Six tickets, please.',
+    text: 'An open model adds up the price of six tickets. Pick how strict its format is, and ask it 20 times.',
+  },
+  sentence: 'The total is',
+  words: ['$44', '$46', '$48', '$50', '$52', '$54', '$58'],
+  topWord: '$48',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(FORMAT_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance of each total',
+  dial: {
+    label: 'Format',
+    min: 0,
+    max: FORMAT_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => FORMAT_STOPS[stop]!.setting,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 totals',
+  columns: { setting: 'Format', top: 'Right total', other: { start: 'Words', wide: ' about the format' } },
+  otherResult: stop => FORMAT_STOPS[stop]!.other,
+  longest: 150,
+  resultText: (setting, right, wordsAboutFormat) =>
+    `The format was: ${setting}. It got the total right ${timesText(right)} out of ${DRAWS}, and read ${wordsAboutFormat} words about the format.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now make the format a lot stricter.' : 'Now ask for plain text.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It was the same question.', 'The format cost it right answers.'],
+  verdictLine: 'Not every model loses this much. Test the one that you use.',
+};
+
+/**
+QUIZ-1596. What the reply has to look like, how often it does, and how many parts it has.
+*/
+const SHAPE_STOPS = [
+  { setting: 'One word', percents: [1, 1, 95, 1, 1, 1, 0], other: 1 },
+  { setting: 'A number', percents: [3, 2, 90, 2, 1, 1, 1], other: 1 },
+  { setting: 'A list', percents: [8, 6, 70, 5, 5, 3, 3], other: 5 },
+  { setting: 'An object', percents: [11, 9, 55, 5, 9, 6, 5], other: 6 },
+  { setting: 'Many objects', percents: [14, 13, 35, 9, 12, 9, 8], other: 30 },
+];
+
+const SHAPE_TOY: Toy = {
+  order: {
+    headline: 'Ask for more than a word.',
+    text: 'The bot knows a lot about films. Pick the shape of its reply, and ask it 20 times.',
+  },
+  sentence: 'The reply',
+  words: ['chats', 'stops', 'fits', 'repeats', 'skips', 'mixes', 'renames'],
+  topWord: 'fits',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(SHAPE_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance that the reply fits, and of six ways to get it wrong',
+  dial: {
+    label: 'Shape',
+    min: 0,
+    max: SHAPE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => SHAPE_STOPS[stop]!.setting,
+  button: 'Ask it 20 times',
+  wordsLabel: 'What the 20 replies did',
+  columns: { setting: 'Shape', top: 'Fits', other: { start: 'Parts' } },
+  otherResult: stop => SHAPE_STOPS[stop]!.other,
+  longest: 30,
+  resultText: (setting, fits, parts) =>
+    `The shape was: ${setting}. Parts to get right: ${parts}. The reply fit ${timesText(fits)} out of ${DRAWS}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now ask for something with more parts.' : 'Now ask for one word.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['One word was easy.', 'Many objects weren\'t.'],
+  verdictLine: 'Test the shape that you need. An easier one says little about it.',
+};
+
+/**
+QUIZ-1601. The kind of question, how often the saved answer is right, and how many of 20 calls are left to pay for.
+*/
+const REPEATS_STOPS = [
+  { setting: 'Code', percents: [30, 50, 5, 5, 4, 4, 2], other: 10 },
+  { setting: 'Cooking', percents: [38, 40, 8, 5, 4, 3, 2], other: 12 },
+  { setting: 'Travel', percents: [48, 25, 14, 5, 3, 3, 2], other: 15 },
+  { setting: 'News', percents: [40, 10, 36, 5, 4, 3, 2], other: 18 },
+  { setting: 'Traffic', percents: [40, 5, 42, 5, 3, 3, 2], other: 19 },
+];
+
+const REPEATS_TOY: Toy = {
+  order: {
+    headline: 'Halve the calls.',
+    text: 'This cache halved the calls of a bot that helps with code. Pick what people ask, and send it 20 questions.',
+  },
+  sentence: 'The saved answer is',
+  words: ['missing', 'right', 'old', 'vague', 'partial', 'wrong', 'private'],
+  topWord: 'right',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(REPEATS_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance that the saved answer is right, and of six other ends',
+  dial: {
+    label: 'Questions',
+    min: 0,
+    max: REPEATS_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => REPEATS_STOPS[stop]!.setting,
+  button: 'Send 20 questions',
+  wordsLabel: 'The 20 saved answers',
+  columns: { setting: 'Questions', top: 'Right one saved', other: { start: 'Calls', wide: ' left', end: ' to pay' } },
+  otherResult: stop => REPEATS_STOPS[stop]!.other,
+  resultText: (setting, right) =>
+    `The questions were about: ${setting}. The right answer was saved ${timesText(right)} out of ${DRAWS}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try something that changes all day.' : 'Now try questions about code.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It was the same cache.', 'The questions were different.'],
+  verdictLine: 'Count how often your own questions come back before you plan with their savings.',
+};
+
+/**
+QUIZ-1610. How much a model thinks about an easy question, how often it gets it right, and how many words it thinks.
+*/
+const EFFORT_STOPS = [
+  { setting: 'Lowest', percents: [1, 95, 1, 1, 1, 1, 0], other: 5 },
+  { setting: 'Low', percents: [1, 95, 1, 1, 1, 1, 0], other: 15 },
+  { setting: 'Medium', percents: [1, 95, 1, 0, 2, 1, 0], other: 30 },
+  { setting: 'High', percents: [1, 95, 1, 1, 1, 1, 0], other: 60 },
+  { setting: 'Highest', percents: [1, 95, 1, 0, 2, 1, 0], other: 90 },
+];
+
+const EFFORT_TOY: Toy = {
+  order: {
+    headline: 'Let it think.',
+    text: 'Ask an easy question: “What is ice made of?” Pick how much the model thinks first, and ask it 20 times.',
+  },
+  sentence: 'Ice is made of',
+  words: ['salt', 'water', 'milk', 'oil', 'sand', 'air', 'tea'],
+  topWord: 'water',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(EFFORT_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance of each answer',
+  dial: {
+    label: 'Thinking',
+    min: 0,
+    max: EFFORT_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => EFFORT_STOPS[stop]!.setting,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Thinking', top: 'Right', other: { start: 'Words', wide: ' of thinking' } },
+  otherResult: stop => EFFORT_STOPS[stop]!.other,
+  longest: 90,
+  resultText: (setting, right, wordsOfThinking) =>
+    `The thinking was: ${setting}. It got the answer right ${timesText(right)} out of ${DRAWS}, and thought for ${wordsOfThinking} words each time.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now let it think a lot more.' : 'Now let it think as little as it can.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It thought 18 times as much.', 'It knew no more about ice.'],
+  verdictLine: 'This was an easy question. On a hard one, the thinking can still help.',
+};
+
+/**
+QUIZ-1612. How long people wait for an answer, how often they call it useful, and how long the answer is.
+*/
+const WAIT_STOPS = [
+  { setting: '2 s', percents: [25, 45, 8, 9, 6, 3, 4], other: 120 },
+  { setting: '5 s', percents: [18, 55, 7, 7, 6, 4, 3], other: 120 },
+  { setting: '9 s', percents: [10, 70, 5, 5, 5, 3, 2], other: 120 },
+  { setting: '14 s', percents: [10, 70, 5, 4, 5, 4, 2], other: 120 },
+  { setting: '20 s', percents: [10, 70, 4, 4, 4, 5, 3], other: 120 },
+];
+
+const WAIT_TOY: Toy = {
+  order: {
+    headline: 'Let them wait.',
+    text: 'Twenty people get the same saved answer. Pick how long each of them waits for it, and ask what they think of it.',
+  },
+  sentence: 'I find it',
+  words: ['shallow', 'useful', 'dull', 'vague', 'fine', 'long', 'odd'],
+  topWord: 'useful',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(WAIT_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance of each opinion',
+  dial: {
+    label: 'Wait',
+    min: 0,
+    max: WAIT_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => `${setting.slice(0, -2)} seconds`,
+  },
+  settingOf: stop => WAIT_STOPS[stop]!.setting,
+  button: 'Ask 20 people',
+  wordsLabel: 'The 20 opinions',
+  columns: { setting: 'Wait', top: 'Useful', other: { start: 'Words', wide: ' in the answer' } },
+  otherResult: stop => WAIT_STOPS[stop]!.other,
+  longest: 120,
+  resultText: (setting, useful) =>
+    `The wait was: ${setting.slice(0, -2)} seconds. People called the answer useful ${timesText(useful)} out of ${DRAWS}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now let them wait much longer.' : 'Now give it to them after 2 seconds.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It was the same answer.', 'Only the wait was different.'],
+  verdictLine: 'Don\'t add a wait to everything. A long one can also annoy people.',
+};
+
+/**
 The toy of each lesson, by the id of the lesson.
 */
 export const TEMPERATURE_TOYS: Record<string, Toy> = {
@@ -1180,6 +1409,11 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-contamination-does-to-a-score': LEAK_TOY,
   'where-the-items-come-from': OWN_TEST_TOY,
   'fewer-tools-in-front-of-the-model': TOOLS_TOY,
+  'the-format-tax': FORMAT_TOY,
+  'picking-an-output-format': SHAPE_TOY,
+  'how-much-traffic-repeats': REPEATS_TOY,
+  'how-much-reasoning-to-pay-for': EFFORT_TOY,
+  'how-the-wait-feels': WAIT_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

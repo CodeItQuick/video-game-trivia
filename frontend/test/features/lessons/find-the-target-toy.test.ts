@@ -65,6 +65,10 @@ const TEN_WEEKS: PlayedLessonView = { ...LESSON, id: 'the-model-changes-under-it
 const OTHER_WORDS: PlayedLessonView = { ...LESSON, id: 'fresh-and-rewritten-test-items' };
 const TEN_JOBS: PlayedLessonView = { ...LESSON, id: 'what-a-benchmark-measures' };
 const WHOLE_PROGRAM: PlayedLessonView = { ...LESSON, id: 'what-makes-one-call-harder' };
+const AFTER_UPGRADE_LESSON: PlayedLessonView = { ...LESSON, id: 'an-upgrade-that-regresses' };
+const SMALL_WRITER_LESSON: PlayedLessonView = { ...LESSON, id: 'is-the-bigger-model-better' };
+const PUT_TO_WORK_LESSON: PlayedLessonView = { ...LESSON, id: 'choosing-the-similarity-model' };
+const SWAPPED_FIELDS_LESSON: PlayedLessonView = { ...LESSON, id: 'reason-first-format-second' };
 
 type Toy = ReturnType<typeof mountToy>;
 
@@ -520,6 +524,58 @@ describe.each([
     status: 'Five of the ten answers from the whole program landed in the middle. The other five are far from it.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'the two fields',
+    lesson: SWAPPED_FIELDS_LESSON,
+    headlines: ['The answer comes first.', 'All ten missed.', 'Nine of ten.'],
+    buttons: ['Ask it ten times', 'Swap the fields'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tries sit close together near the top right edge, away from the middle.',
+    secrets: /Nine|saw that coming|worked out|After the swap/,
+    status: 'After the swap, nine of ten tries landed in the middle. One is far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the cache at work',
+    lesson: PUT_TO_WORK_LESSON,
+    headlines: ['First in the ranking.', 'Ten out of ten.', 'Four of ten.'],
+    buttons: ['Run ten tests', 'Put it to work'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tests of the ranking sit close together in the middle.',
+    secrets: /Four of ten|Six|didn't fit|wrong matches/,
+    status: 'Four of ten reused answers landed in the middle. The other six are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the small writer',
+    lesson: SMALL_WRITER_LESSON,
+    headlines: ['Take the biggest one.', 'Ten out of ten.', 'Nine of ten.'],
+    buttons: ['Write ten reminders', 'Ask the small one'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten reminders by the biggest model sit close together in the middle.',
+    secrets: /Nine of ten|nearly as well|everyday task|worth its price/,
+    status: 'Nine of ten reminders by the small model landed in the middle. One is far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the questions after an upgrade',
+    lesson: AFTER_UPGRADE_LESSON,
+    headlines: ['The old model.', 'All ten are right.', 'Two got worse.'],
+    buttons: ['Ask all ten', 'Switch to the new one'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten answers of the old model sit close together in the middle.',
+    secrets: /got worse|used to be right|hid these two|Eight/,
+    status: 'Eight of ten questions still land in the middle with the new model. Two are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -646,6 +702,34 @@ describe.each([
     hints: ['The middle is the right time. Each dot is one answer from your bot. Its tool sends back one line, with the time in it.', 'Now the tool sends the whole program. That\'s 200 lines, and the same time is in there. Put the circle where you think the answers will land.'],
     reason: 'The time was in there on every try, with 199 other lines around it.',
     picture: 'A target. Ten answers from the short reply sit close together in the middle. Five of the ten answers from the whole program landed in the middle. The other five are far from it.',
+  },
+  {
+    name: 'the two fields',
+    lesson: SWAPPED_FIELDS_LESSON,
+    hints: ['The middle is the right answer. Each dot is one try. The model fills in the answer, and then the field with its reasoning.', 'Now swap the two fields, and change nothing else. Put the circle where you think the next ten will land.'],
+    reason: 'This time it had worked out the answer before it filled it in.',
+    picture: 'A target. Ten tries sit close together near the top right edge, away from the middle. After the swap, nine of ten tries landed in the middle. One is far from it.',
+  },
+  {
+    name: 'the cache at work',
+    lesson: PUT_TO_WORK_LESSON,
+    hints: ['The middle is right. Each dot is a test in which this model says which of two questions is more like a third.', 'Now it works in your cache, which reuses each answer with a score above 0.90. Put the circle where you think the reused answers will land.'],
+    reason: 'It had put each pair in the right order. But in the cache, wrong matches scored above 0.90, too.',
+    picture: 'A target. Ten tests of the ranking sit close together in the middle. Four of ten reused answers landed in the middle. The other six are far from it.',
+  },
+  {
+    name: 'the small writer',
+    lesson: SMALL_WRITER_LESSON,
+    hints: ['The middle is a perfect reminder for a dentist appointment. Each dot is one reminder by the biggest model.', 'Now a small model writes them, for a tenth of the money. Put the circle where you think its ten will land.'],
+    reason: 'A reminder is an everyday task. For a hard one, the biggest may still be worth its price.',
+    picture: 'A target. Ten reminders by the biggest model sit close together in the middle. Nine of ten reminders by the small model landed in the middle. One is far from it.',
+  },
+  {
+    name: 'the questions after an upgrade',
+    lesson: AFTER_UPGRADE_LESSON,
+    hints: ['The middle is a right answer. Each dot is one question that it always gets right.', 'The new model scores 7 points higher on the whole test. It gets the same ten questions. Put the circle where you think they will land.'],
+    reason: 'It got more of the other questions right. So the score went up, and it hid these two.',
+    picture: 'A target. Ten answers of the old model sit close together in the middle. Eight of ten questions still land in the middle with the new model. Two are far from it.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

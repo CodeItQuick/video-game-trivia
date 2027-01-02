@@ -216,6 +216,11 @@ describe.each([
   { lessonId: 'context-from-the-rest-of-the-repository', inside: [80, 71, 42], outside: [20, 29, 58] },
   { lessonId: 'what-a-judge-knows-about-the-author', inside: [30, 22, 0], outside: [70, 78, 100] },
   { lessonId: 'when-a-tool-call-goes-wrong', inside: [14, 42, 22], outside: [86, 58, 78] },
+  { lessonId: 'rate-limits-and-retries', inside: [0, 80, 14], outside: [100, 20, 86] },
+  { lessonId: 'where-the-server-wait-comes-from', inside: [80, 71, 14], outside: [20, 29, 86] },
+  { lessonId: 'routing-between-cheap-and-expensive-models', inside: [14, 42, 14], outside: [86, 58, 86] },
+  { lessonId: 'cache-memory-and-eviction', inside: [0, 71, 22], outside: [100, 29, 78] },
+  { lessonId: 'what-constrained-decoding-fixes', inside: [71, 42, 14], outside: [29, 58, 86] },
 ])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
   const { rounds } = SHIELDS[lessonId]!;
 

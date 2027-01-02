@@ -399,6 +399,9 @@ it.each([
   ['answers from March', 'the-model-changes-under-its-name'],
   ['famous problems', 'fresh-and-rewritten-test-items'],
   ['answers from one line', 'what-makes-one-call-harder'],
+  ['the old model on ten questions', 'an-upgrade-that-regresses'],
+  ['ten reminders by the biggest model', 'is-the-bigger-model-better'],
+  ['pairs in the right order', 'choosing-the-similarity-model'],
 ])('has all ten %s in the middle at first', (_dots, lessonId) => {
   const { shots } = FIND_THE_TARGET[lessonId]!;
 
@@ -419,6 +422,22 @@ describe('the whole program in place of one line', () => {
     expect(near).toHaveLength(5);
     expect(far).toHaveLength(5);
   });
+});
+
+// QUIZ-1591, QUIZ-1603 and QUIZ-1609.
+it.each([
+  { lesson: 'reason-first-format-second', middle: 9, outside: 1 },
+  { lesson: 'choosing-the-similarity-model', middle: 4, outside: 6 },
+  { lesson: 'is-the-bigger-model-better', middle: 9, outside: 1 },
+  { lesson: 'an-upgrade-that-regresses', middle: 8, outside: 2 },
+])('lands $middle later dots in the middle and $outside far from it in $lesson', ({ lesson, middle, outside }) => {
+  const { laterShots } = FIND_THE_TARGET[lesson]!;
+
+  const near = laterShots!.filter(shot => fromMiddle(shot) < 60);
+  const far = laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+  expect(near).toHaveLength(middle);
+  expect(far).toHaveLength(outside);
 });
 
 // QUIZ-1570.
@@ -510,6 +529,14 @@ describe('the line for a circle of the player', () => {
     ['what-a-benchmark-measures', '91 from the middle', { x: 421, y: 470 }, SEVEN_MISSED],
     ['what-makes-one-call-harder', '90 from the middle', { x: 420, y: 470 }, 'Five landed in the middle, as before. The other five named some other time.'],
     ['what-makes-one-call-harder', '91 from the middle', { x: 421, y: 470 }, 'You had your doubts. Five of them missed, and five still got it right.'],
+    ['an-upgrade-that-regresses', '90 from the answer', { x: 420, y: 470 }, 'Eight are still where you put them. Two used to be right, and now they go wrong.'],
+    ['an-upgrade-that-regresses', '91 from the answer', { x: 421, y: 470 }, 'You had your doubts. Two go wrong now, and eight are still right.'],
+    ['is-the-bigger-model-better', '90 from the answer', { x: 420, y: 470 }, 'You trusted the small one, and it did nearly as well.'],
+    ['is-the-bigger-model-better', '91 from the answer', { x: 421, y: 470 }, 'You sent the small one too far out. It did nearly as well.'],
+    ['choosing-the-similarity-model', '90 from the answer', { x: 420, y: 470 }, 'Four landed in the middle, like the tests. Six didn\'t fit the question.'],
+    ['choosing-the-similarity-model', '91 from the answer', { x: 421, y: 470 }, 'You had your doubts. Six of ten didn\'t fit the question.'],
+    ['reason-first-format-second', '90 from the answer', { x: 420, y: 470 }, 'You saw that coming. Only the order of two fields had changed.'],
+    ['reason-first-format-second', '91 from the answer', { x: 421, y: 470 }, 'They landed in the middle. Only the order of two fields had changed.'],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

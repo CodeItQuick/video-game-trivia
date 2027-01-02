@@ -294,3 +294,94 @@ describe('answerWith, for the settings of a pool bot', () => {
     expect(answer).toEqual({ text: "I can't look that up.", right: false });
   });
 });
+
+const BRIDGE = PULL_A_PAGE['the-schema-is-a-prompt-too']!;
+
+// QUIZ-1595.
+describe('answerWith, for the request about a bridge', () => {
+  it.each(['The task', 'The unit', 'The field', 'The type', 'The data', 'The language'])('says the same as before without “%s”', part => {
+    const answer = answerWith(BRIDGE, [part]);
+
+    expect(answer).toEqual({ text: '148', right: false });
+  });
+
+  it('changes its answer without “The description”', () => {
+    const answer = answerWith(BRIDGE, ['The description']);
+
+    expect(answer).toEqual({ text: '45', right: true });
+  });
+
+  it('needs “The data” for the right answer', () => {
+    const answer = answerWith(BRIDGE, ['The data', 'The description']);
+
+    expect(answer).toEqual({ text: 'I don\'t know.', right: false });
+  });
+});
+
+const MENU = PULL_A_PAGE['caches-that-match-more']!;
+
+// QUIZ-1604.
+describe('answerWith, for the menu of a week', () => {
+  it.each(['Monday', 'Tuesday', 'Wednesday', 'Friday', 'Saturday', 'Sunday'])('says the same as before without “%s”', part => {
+    const answer = answerWith(MENU, [part]);
+
+    expect(answer).toEqual({ text: 'No, there\'s meat in it.', right: false });
+  });
+
+  it('changes its answer without “Thursday”', () => {
+    const answer = answerWith(MENU, ['Thursday']);
+
+    expect(answer).toEqual({ text: 'Yes.', right: true });
+  });
+});
+
+const ANIMALS = PULL_A_PAGE['batching-the-work']!;
+
+// QUIZ-1611.
+describe('answerWith, for the seven animals', () => {
+  it.each(['The eagle', 'The trout', 'The cow', 'The snake', 'The robin', 'The horse'])('says the same as before without “%s”', part => {
+    const answer = answerWith(ANIMALS, [part]);
+
+    expect(answer).toEqual({ text: 'No, one is wrong.', right: false });
+  });
+
+  it('changes its answer without “The bat”', () => {
+    const answer = answerWith(ANIMALS, ['The bat']);
+
+    expect(answer).toEqual({ text: 'Yes, all of them.', right: true });
+  });
+});
+
+const ISLAND = PULL_A_PAGE['output-tokens-set-the-time']!;
+
+// QUIZ-1613.
+describe('answerWith, for the request about an island', () => {
+  it.each(['The task', 'The guidebook', 'The examples', 'The tone', 'The rules', 'The language'])('says the same as before without “%s”', part => {
+    const answer = answerWith(ISLAND, [part]);
+
+    expect(answer).toEqual({ text: 'No, it takes 25.', right: false });
+  });
+
+  it('changes its answer without “The length”', () => {
+    const answer = answerWith(ISLAND, ['The length']);
+
+    expect(answer).toEqual({ text: 'Yes, it takes 4.', right: true });
+  });
+});
+
+const CHANGES = PULL_A_PAGE['what-an-integration-costs-to-keep']!;
+
+// QUIZ-1623.
+describe('answerWith, for the last seven changes', () => {
+  it.each(['New greeting', 'Simpler words', 'Opening hours', 'Fewer emojis', 'Polite goodbye', 'Add French'])('says the same as before without “%s”', part => {
+    const answer = answerWith(CHANGES, [part]);
+
+    expect(answer).toEqual({ text: 'Sorry, I can\'t say.', right: false });
+  });
+
+  it('changes its answer without “Shorter prompt”', () => {
+    const answer = answerWith(CHANGES, ['Shorter prompt']);
+
+    expect(answer).toEqual({ text: 'Yes, on a leash.', right: true });
+  });
+});

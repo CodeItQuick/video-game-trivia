@@ -376,6 +376,60 @@ export function chainLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1592. GPT-5-Thinking on 100 cases, in percent: 76 as text and 53 in a fixed format. Claim llm_apis-17.
+*/
+export function otherModelLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 77) {return `${drew} It helped the other model, and it hurt this one.`;}
+  if (guess >= 59) {return `${drew} You didn't expect a gain, and it fell further than that.`;}
+  if (guess >= 47) {return `${drew} That's close. The same change helped the other model.`;}
+  return `${drew} It fell, but not that far.`;
+}
+
+/**
+QUIZ-1598. The bill with a tool that shortens each prompt, where doing nothing costs $100. Claim llm_apis-37.
+*/
+export function billLineFor(guess: number): string {
+  const drew = `You drew $${guess}.`;
+  if (guess >= 160) {return `${drew} It did cost more, but not that much more.`;}
+  if (guess >= 126) {return `${drew} That's close. Less text cost more money.`;}
+  if (guess >= 100) {return `${drew} You didn't expect it to save money, and it was worse than that.`;}
+  return `${drew} It sent less text, and it cost more.`;
+}
+
+/**
+QUIZ-1607. How many of six commercial routers did better than random picks at the same cost: none. Claim llm_apis-60.
+*/
+export function routerLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= 4) {return `${drew} They looked at each question, and random picks did just as well.`;}
+  if (guess >= 1) {return `${drew} You had your doubts about some. It was all of them.`;}
+  return `${drew} You expected nothing from them, and you were right.`;
+}
+
+/**
+QUIZ-1617. The time of a task of 54 seconds when the model never stops for a tool: 10 at best (5.4 times as fast) and 34 at worst (1.6 times). Claim llm_apis-125.
+*/
+export function noWaitingLineFor(guess: number): string {
+  const drew = `You drew ${guess} seconds.`;
+  if (guess >= 35) {return `${drew} Even with the smallest gain, it would be faster than that.`;}
+  if (guess >= 16) {return `${drew} That's in the range of the study. The best result was faster.`;}
+  if (guess >= 5) {return `${drew} That's close to the best case.`;}
+  return `${drew} It was fast, but not that fast.`;
+}
+
+/**
+QUIZ-1621. The share of moves to another model that came after the shutdown date: an estimated 82%. Claim llm_apis-101.
+*/
+export function shutdownLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 89) {return `${drew} Many were late, but not quite that many.`;}
+  if (guess >= 75) {return `${drew} That's close. Their apps had already begun to fail.`;}
+  if (guess >= 40) {return `${drew} It was more than that. Their apps had already begun to fail.`;}
+  return `${drew} Most of them moved only after their app had begun to fail.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -908,5 +962,95 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: chainLineFor,
     pictureFor: guess => `One step: ${WORKED.oneStep}%. Your bar for a job of 20 calls: ${guess}%.`,
     resultFor: guess => `One step worked ${WORKED.oneStep}% of the time. You drew ${guess}% for a job of 20 calls. It was ${WORKED.chain}%.`,
+  },
+  'the-same-format-on-another-model': {
+    fromGround: true,
+    slider: { start: 89, min: 0, max: 100, step: 1 },
+    order: 'Draw the other one.',
+    question: 'On 100 radiology cases, a fixed format took Gemini 2.5 Pro from 53% fully right to 66%. GPT-5-Thinking got 76% as text. How many did it get in the fixed format?',
+    button: 'Show me its cases',
+    verdict: '53%.',
+    takeaway: 'It was the same kind of change. One model gained 13 points, and the other lost 23.',
+    wayOn: 'So who gets the JSON?',
+    given: [{ kind: 'given', percent: 76, label: '76%', caption: 'As text' }],
+    revealed: [{ kind: 'answer', percent: 53, label: '53%', caption: 'Fixed format' }],
+    guessCaption: 'Fixed format',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: otherModelLineFor,
+    pictureFor: guess => `GPT-5-Thinking as text: 76%. Your bar for the fixed format: ${guess}%.`,
+    resultFor: guess => `GPT-5-Thinking got 76% as text. You drew ${guess}% for the fixed format. It was 53%.`,
+  },
+  'prompt-caching-at-the-provider': {
+    fromGround: true,
+    slider: { start: 60, min: 0, max: 200, step: 2 },
+    order: 'Draw the bill.',
+    question: 'A tool cut each prompt of an agent down to what fit the question. Say the bill was $100 without the tool. What was it with the tool?',
+    button: 'Show me the bill',
+    verdict: '$140.',
+    takeaway: 'Each prompt had a new start, so the provider could hardly reuse what it had saved.',
+    wayOn: 'So what do you cut?',
+    given: [{ kind: 'given', percent: 100, label: '$100', caption: 'No tool' }],
+    revealed: [{ kind: 'answer', percent: 140, label: '$140', caption: 'With the tool' }],
+    guessCaption: 'With the tool',
+    labelFor: guess => `$${guess}`,
+    drewFor: guess => `You drew $${guess}`,
+    lineFor: billLineFor,
+    pictureFor: guess => `The bill without the tool: $100. Your bar for the bill with it: $${guess}.`,
+    resultFor: guess => `Without the tool, the bill was $100. You drew $${guess} with it. It was $140.`,
+  },
+  'routers-that-fall-short': {
+    fromGround: true,
+    slider: { start: 5, min: 0, max: 6, step: 1 },
+    order: 'Draw the winners.',
+    question: 'Six paid services looked at each question and picked a model for it. A rival picked at random between two good models, at the same cost. How many of the six did better?',
+    button: 'Show me the winners',
+    verdict: 'None.',
+    takeaway: 'Some of them did more than 10 points worse. The random picks came from two well-chosen models.',
+    wayOn: 'So do you pay for one?',
+    given: [{ kind: 'given', percent: 6, label: '6', caption: 'Tested' }],
+    revealed: [{ kind: 'answer', percent: 0, label: '0', caption: 'Did better' }],
+    guessCaption: 'Did better',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: routerLineFor,
+    pictureFor: guess => `Six routers were tested. Your bar for those that did better than random picks: ${guess}.`,
+    resultFor: guess => `Six routers were tested. You drew ${guess} that did better than random picks. It was none.`,
+  },
+  'not-waiting-on-each-tool-call': {
+    fromGround: true,
+    slider: { start: 50, min: 0, max: 60, step: 1 },
+    order: 'Draw the best case.',
+    question: 'Say a task takes 54 seconds when the model stops for each tool. In a study, it kept writing while the tools ran. With the best result of that study, how long would the task take?',
+    button: 'Show me the time',
+    verdict: '10 seconds.',
+    takeaway: 'With the smallest gain, it would take 34. The model no longer stood still during each call.',
+    wayOn: 'So what can go on?',
+    given: [{ kind: 'given', percent: 54, label: '54 s', caption: 'Stops each time' }],
+    revealed: [{ kind: 'answer', percent: 10, label: '10 s', caption: 'Keeps writing' }],
+    guessCaption: 'Keeps writing',
+    labelFor: guess => `${guess} s`,
+    drewFor: guess => `You drew ${guess} seconds`,
+    lineFor: noWaitingLineFor,
+    pictureFor: guess => `The task with a stop for each tool: 54 seconds. Your bar for the task without stops: ${guess} seconds.`,
+    resultFor: guess => `With a stop for each tool, the task took 54 seconds. You drew ${guess} seconds without stops. At best, it was 10.`,
+  },
+  'when-the-model-is-retired': {
+    fromGround: true,
+    slider: { start: 15, min: 0, max: 100, step: 1 },
+    order: 'Draw the late ones.',
+    question: 'Providers say in advance when they will shut down a model. Of 100 moves to another model, how many came after the shutdown date?',
+    button: 'Show me the late ones',
+    verdict: 'About 82%.',
+    takeaway: 'Code that made it easy to change models didn\'t lower that number. A longer notice did.',
+    wayOn: 'So what makes you ready?',
+    given: [{ kind: 'given', percent: 100, label: '100%', caption: 'All moves' }],
+    revealed: [{ kind: 'answer', percent: 82, label: '82%', caption: 'Too late' }],
+    guessCaption: 'Too late',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: shutdownLineFor,
+    pictureFor: guess => `All moves to another model: 100%. Your bar for those after the shutdown date: ${guess}%.`,
+    resultFor: guess => `You drew ${guess}% of the moves after the shutdown date. It was about 82%.`,
   },
 };

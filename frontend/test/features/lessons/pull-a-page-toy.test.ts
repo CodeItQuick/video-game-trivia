@@ -653,3 +653,118 @@ describe('PullAPageToy, in the settings of a pool bot', () => {
     expect(textAt(toy, '.pull__next')).toBe('Now help Pavel');
   });
 });
+
+// QUIZ-1595.
+describe('PullAPageToy, in the request about a bridge', () => {
+  const lesson = { ...LESSON, id: 'the-schema-is-a-prompt-too' };
+
+  it('starts with the wrong answer, and does not say what is behind it', () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    expect(rows(toy)).toEqual([['All seven parts', '148', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('148 meters?');
+    expect(toy.html()).not.toMatch(/It was the description|one more instruction|said feet/);
+  });
+
+  it('ends on the right part', async () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    await pull(toy, 'The description');
+
+    expect(rows(toy)[1]).toEqual(['The description out', '45', 'Right']);
+    expect(textAt(toy, 'h1')).toBe('It was the description.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Kasia');
+  });
+});
+
+// QUIZ-1604.
+describe('PullAPageToy, in the menu of a week', () => {
+  const lesson = { ...LESSON, id: 'caches-that-match-more' };
+
+  it('starts with the wrong answer, and does not say what is behind it', () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    expect(rows(toy)).toEqual([['All seven days', 'No, there\'s meat in it.', 'No match']]);
+    expect(textAt(toy, 'h1')).toBe('The check says no.');
+    expect(toy.html()).not.toMatch(/only Thursday|bacon|Six days|one new dinner/);
+  });
+
+  it('ends on the right part', async () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    await pull(toy, 'Thursday');
+
+    expect(rows(toy)[1]).toEqual(['Thursday out', 'Yes.', 'Fits']);
+    expect(textAt(toy, 'h1')).toBe('It was only Thursday.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Amara');
+  });
+});
+
+// QUIZ-1611.
+describe('PullAPageToy, in the seven animals', () => {
+  const lesson = { ...LESSON, id: 'batching-the-work' };
+
+  it('starts with the wrong answer, and does not say what is behind it', () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    expect(rows(toy)).toEqual([['All seven', 'No, one is wrong.', 'One wrong']]);
+    expect(textAt(toy, 'h1')).toBe('One is wrong.');
+    expect(toy.html()).not.toMatch(/only the bat|takes it for a bird|side by side/);
+  });
+
+  it('ends on the right part', async () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    await pull(toy, 'The bat');
+
+    expect(rows(toy)[1]).toEqual(['The bat out', 'Yes, all of them.', 'All right']);
+    expect(textAt(toy, 'h1')).toBe('It was only the bat.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Selma');
+  });
+});
+
+// QUIZ-1613.
+describe('PullAPageToy, in the request about an island', () => {
+  const lesson = { ...LESSON, id: 'output-tokens-set-the-time' };
+
+  it('starts with the wrong answer, and does not say what is behind it', () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    expect(rows(toy)).toEqual([['All seven parts', 'No, it takes 25.', 'Too slow']]);
+    expect(textAt(toy, 'h1')).toBe('25 seconds.');
+    expect(toy.html()).not.toMatch(/was the length|hardly mattered|100 words/);
+  });
+
+  it('ends on the right part', async () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    await pull(toy, 'The length');
+
+    expect(rows(toy)[1]).toEqual(['The length out', 'Yes, it takes 4.', 'In time']);
+    expect(textAt(toy, 'h1')).toBe('It was the length.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Kwame');
+  });
+});
+
+// QUIZ-1623.
+describe('PullAPageToy, in the last seven changes', () => {
+  const lesson = { ...LESSON, id: 'what-an-integration-costs-to-keep' };
+
+  it('starts with the wrong answer, and does not say what is behind it', () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    expect(rows(toy)).toEqual([['All seven changes', 'Sorry, I can\'t say.', 'Wrong']]);
+    expect(textAt(toy, 'h1')).toBe('It knew that last week.');
+    expect(toy.html()).not.toMatch(/It was “|taken out the line|put it back/);
+  });
+
+  it('ends on the right part', async () => {
+    const toy = mount(PullAPageToy, { props: { lesson }, attachTo: document.body });
+
+    await pull(toy, 'Shorter prompt');
+
+    expect(rows(toy)[1]).toEqual(['“Shorter prompt” undone', 'Yes, on a leash.', 'Right']);
+    expect(textAt(toy, 'h1')).toBe('It was “Shorter prompt”.');
+    expect(textAt(toy, '.pull__next')).toBe('Now help Tuva');
+  });
+});

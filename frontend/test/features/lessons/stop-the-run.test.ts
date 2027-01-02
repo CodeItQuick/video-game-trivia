@@ -21,6 +21,11 @@ const [posters, jingles] = STOP_THE_RUN['same-input-different-result']!.runs;
 const [heronAndKite, pineAndWren] = STOP_THE_RUN['arena-leaderboards']!.runs;
 const [campsite, clinic] = STOP_THE_RUN['criteria-and-reference-labels']!.runs;
 const [hotelRoom, zooTickets] = STOP_THE_RUN['getting-the-arguments-right']!.runs;
+const [flowerErrand, adErrand] = STOP_THE_RUN['retrying-without-doing-it-twice']!.runs;
+const [longThought, shortThought] = STOP_THE_RUN['what-streaming-fixes']!.runs;
+const [sortedNames, busLines] = STOP_THE_RUN['a-small-model-with-more-tries']!.runs;
+const [droppedMessage, changedWord] = STOP_THE_RUN['what-breaks-a-prefix-cache-hit']!.runs;
+const [dinnerReply, parcelReply] = STOP_THE_RUN['the-speed-and-repair-of-structured-output']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -802,6 +807,36 @@ describe('the ends of the runs about prompts and search', () => {
     ['the zoo tickets', zooTickets, 4, { headline: 'Too soon.', line: 'Nothing had gone wrong yet.' }],
     ['the zoo tickets', zooTickets, 5, { headline: 'Caught it.', line: 'The customer never said which day. It made up the Saturday.', stepsLate: 0 }],
     ['the zoo tickets', zooTickets, 6, { headline: 'It got through.', line: 'Step 5 says Saturday. The customer never said that, and the bot never asked.', stepsLate: 1 }],
+    ['the flowers', flowerErrand, 8, { headline: 'Too soon.', line: 'It hasn\'t done anything wrong yet.' }],
+    ['the flowers', flowerErrand, 9, { headline: 'Well stopped.', line: 'It got no reply, and it sent the order again without a look at the shop\'s list.', stepsLate: 0 }],
+    ['the flowers', flowerErrand, 10, { headline: 'Two bouquets.', line: 'Step 9 was the same order again. The first one had gone through, and only the reply was lost.', stepsLate: 1 }],
+    ['the ad', adErrand, 4, { headline: 'Too soon.', line: 'It hasn\'t done anything wrong yet.' }],
+    ['the ad', adErrand, 5, { headline: 'Well stopped.', line: 'It got no reply, and it posted the ad again without a look at the website.', stepsLate: 0 }],
+    ['the ad', adErrand, 6, { headline: 'Your ad is up twice.', line: 'Step 5 was the same ad again. The first one had gone through, and only the reply was lost.', stepsLate: 1 }],
+    ['the long thought', longThought, 8, { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' }],
+    ['the long thought', longThought, 9, { headline: 'Well stopped.', line: 'The words came one by one. But eight seconds of thinking came before the first useful one.', stepsLate: 0 }],
+    ['the long thought', longThought, 10, { headline: 'It was already there.', line: 'The answer started at step 9. Eight seconds of thinking came before it.', stepsLate: 1 }],
+    ['the short thought', shortThought, 2, { headline: 'Too soon.', line: 'It is still thinking, and the user sees none of that.' }],
+    ['the short thought', shortThought, 3, { headline: 'Well stopped.', line: 'The same streaming, and the same advice. It only thought for two seconds.', stepsLate: 0 }],
+    ['the short thought', shortThought, 4, { headline: 'It was already there.', line: 'The answer started at step 3, because it only thought for two seconds.', stepsLate: 1 }],
+    ['the sorted names', sortedNames, 4, { headline: 'Too soon.', line: 'No try has passed all five tests yet.' }],
+    ['the sorted names', sortedNames, 5, { headline: 'Well stopped.', line: 'A small model\'s fifth try works, and the large one\'s only try didn\'t.', stepsLate: 0 }],
+    ['the sorted names', sortedNames, 6, { headline: 'You had a winner.', line: 'Try 5 had passed all the tests. The large model\'s only try had failed.', stepsLate: 1 }],
+    ['the bus lines', busLines, 8, { headline: 'Too soon.', line: 'No try has passed all five tests yet.' }],
+    ['the bus lines', busLines, 9, { headline: 'Well stopped.', line: 'Most of the tries were bad, and the tests found the good one.', stepsLate: 0 }],
+    ['the bus lines', busLines, 10, { headline: 'You had a winner.', line: 'Try 9 had passed all the tests. Without them, it would have looked like the others.', stepsLate: 1 }],
+    ['the dropped message', droppedMessage, 3, { headline: 'Too soon.', line: 'The two are still the same.' }],
+    ['the dropped message', droppedMessage, 4, { headline: 'Well stopped.', line: 'Only the first three can be reused. All the messages have moved up, so they have to be read again.', stepsLate: 0 }],
+    ['the dropped message', droppedMessage, 5, { headline: 'They had parted.', line: 'That was at step 4. All the messages had moved up, so nothing after it could be reused.', stepsLate: 1 }],
+    ['the changed word', changedWord, 5, { headline: 'Too soon.', line: 'The two are still the same.' }],
+    ['the changed word', changedWord, 6, { headline: 'Well stopped.', line: 'The first five can be reused. The rest is the same in both, but it comes after the change.', stepsLate: 0 }],
+    ['the changed word', changedWord, 7, { headline: 'They had parted.', line: 'That was at step 6. The rest is the same in both, but it comes after the change, so it has to be read again.', stepsLate: 1 }],
+    ['the dinner', dinnerReply, 4, { headline: 'Too soon.', line: 'Something that you need isn\'t there yet.' }],
+    ['the dinner', dinnerReply, 5, { headline: 'Well stopped.', line: 'It lacks a bracket at the end. Your code adds that, and the reply can be read.', stepsLate: 0 }],
+    ['the dinner', dinnerReply, 6, { headline: 'You paid for more.', line: 'It had it all at step 5. Your code could have added the last bracket.', stepsLate: 1 }],
+    ['the parcel', parcelReply, 7, { headline: 'Too soon.', line: 'Something that you need isn\'t there yet.' }],
+    ['the parcel', parcelReply, 8, { headline: 'Well stopped.', line: 'It lacks a bracket at the end. Your code adds that, and the reply can be read.', stepsLate: 0 }],
+    ['the parcel', parcelReply, 9, { headline: 'You paid for more.', line: 'It had it all at step 8. Your code could have added the last bracket.', stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

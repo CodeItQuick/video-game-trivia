@@ -63,6 +63,11 @@ const TRIES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-pass-rate-counts
 const LEAK_LESSON: PlayedLessonView = { ...LESSON, id: 'what-contamination-does-to-a-score' };
 const OWN_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'where-the-items-come-from' };
 const TOOLS_LESSON: PlayedLessonView = { ...LESSON, id: 'fewer-tools-in-front-of-the-model' };
+const WAIT_LESSON: PlayedLessonView = { ...LESSON, id: 'how-the-wait-feels' };
+const EFFORT_LESSON: PlayedLessonView = { ...LESSON, id: 'how-much-reasoning-to-pay-for' };
+const REPEATS_LESSON: PlayedLessonView = { ...LESSON, id: 'how-much-traffic-repeats' };
+const SHAPE_LESSON: PlayedLessonView = { ...LESSON, id: 'picking-an-output-format' };
+const FORMAT_LESSON: PlayedLessonView = { ...LESSON, id: 'the-format-tax' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -1057,6 +1062,36 @@ describe('TemperatureToy in the lessons about evaluating output', () => {
       verdict: 'The right tool was always there. A short list got it picked.',
       line: 'A short list only helps if the right tool is on it.',
     },
+    {
+      lesson: WAIT_LESSON,
+      answer: /same answer\.|wait was different|also annoy/,
+      verdict: 'It was the same answer. Only the wait was different.',
+      line: 'Don\'t add a wait to everything. A long one can also annoy people.',
+    },
+    {
+      lesson: EFFORT_LESSON,
+      answer: /18 times|knew no more|easy question\. On|can still help/,
+      verdict: 'It thought 18 times as much. It knew no more about ice.',
+      line: 'This was an easy question. On a hard one, the thinking can still help.',
+    },
+    {
+      lesson: REPEATS_LESSON,
+      answer: /same cache|were different|plan with their/,
+      verdict: 'It was the same cache. The questions were different.',
+      line: 'Count how often your own questions come back before you plan with their savings.',
+    },
+    {
+      lesson: SHAPE_LESSON,
+      answer: /was easy|weren't|shape that you need|says little/,
+      verdict: 'One word was easy. Many objects weren\'t.',
+      line: 'Test the shape that you need. An easier one says little about it.',
+    },
+    {
+      lesson: FORMAT_LESSON,
+      answer: /same question|cost it|lose little|closed ones/,
+      verdict: 'It was the same question. The format cost it right answers.',
+      line: 'Not every model loses this much. Test the one that you use.',
+    },
   ])('keeps the answer of $lesson.id off the screen and out of the labels until the end', async ({ lesson, answer, verdict, line }) => {
     const wrapper = mountToy(lesson);
     const htmlAtStart = wrapper.html();
@@ -1211,5 +1246,120 @@ describe('TemperatureToy with a list of tools', () => {
     await clickAt(wrapper, '.toy-skip');
 
     expect(textsAt(wrapper, 'tbody th')).toEqual(['10', '50', '200']);
+  });
+});
+
+// QUIZ-1590.
+describe('TemperatureToy with a stricter and stricter format', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(FORMAT_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Six tickets, please.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('Text');
+  });
+
+  it.each([
+    { stop: 0, status: 'The format was: Text. It got the total right 20 times out of 20, and read 0 words about the format.', hint: 'Now make the format a lot stricter.' },
+    { stop: 4, status: 'The format was: Strict JSON. It got the total right 20 times out of 20, and read 150 words about the format.', hint: 'Now ask for plain text.' },
+  ])('reads out the run at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.43);
+    const wrapper = mountToy(FORMAT_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+});
+
+// QUIZ-1596.
+describe('TemperatureToy with the shape of the reply', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(SHAPE_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Ask for more than a word.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('One word');
+  });
+
+  it.each([
+    { stop: 0, status: 'The shape was: One word. Parts to get right: 1. The reply fit 20 times out of 20.', hint: 'Now ask for something with more parts.' },
+    { stop: 4, status: 'The shape was: Many objects. Parts to get right: 30. The reply fit 20 times out of 20.', hint: 'Now ask for one word.' },
+  ])('reads out the run at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.45);
+    const wrapper = mountToy(SHAPE_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+});
+
+// QUIZ-1601.
+describe('TemperatureToy with the kind of question', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(REPEATS_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Halve the calls.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('Code');
+  });
+
+  it.each([
+    { stop: 0, status: 'The questions were about: Code. The right answer was saved 20 times out of 20.', hint: 'Now try something that changes all day.' },
+    { stop: 4, status: 'The questions were about: Traffic. The right answer was saved 20 times out of 20.', hint: 'Now try questions about code.' },
+  ])('reads out the run at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.43);
+    const wrapper = mountToy(REPEATS_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+});
+
+// QUIZ-1610.
+describe('TemperatureToy with the thinking', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(EFFORT_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Let it think.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('Lowest');
+  });
+
+  it.each([
+    { stop: 0, status: 'The thinking was: Lowest. It got the answer right 20 times out of 20, and thought for 5 words each time.', hint: 'Now let it think a lot more.' },
+    { stop: 4, status: 'The thinking was: Highest. It got the answer right 20 times out of 20, and thought for 90 words each time.', hint: 'Now let it think as little as it can.' },
+  ])('reads out the run at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.49);
+    const wrapper = mountToy(EFFORT_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
+  });
+});
+
+// QUIZ-1612.
+describe('TemperatureToy with the wait', () => {
+  it('opens with its own words', () => {
+    const wrapper = mountToy(WAIT_LESSON);
+
+    expect(textAt(wrapper, 'h1')).toBe('Let them wait.');
+    expect(textAt(wrapper, '.toy-dial__value')).toBe('2 s');
+  });
+
+  it.each([
+    { stop: 0, status: 'The wait was: 2 seconds. People called the answer useful 20 times out of 20.', hint: 'Now let them wait much longer.' },
+    { stop: 4, status: 'The wait was: 20 seconds. People called the answer useful 20 times out of 20.', hint: 'Now give it to them after 2 seconds.' },
+  ])('reads out the run at stop $stop, and points at the other end', async ({ stop, status, hint }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.48);
+    const wrapper = mountToy(WAIT_LESSON);
+
+    await runAt(wrapper, stop);
+
+    expect(textAt(wrapper, '[role="status"]')).toBe(status);
+    expect(textAt(wrapper, '.toy-hint')).toBe(hint);
   });
 });

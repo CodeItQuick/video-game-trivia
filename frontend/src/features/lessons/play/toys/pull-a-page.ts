@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547, QUIZ-1552, QUIZ-1574 and QUIZ-1589. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547, QUIZ-1552, QUIZ-1574, QUIZ-1589, QUIZ-1595, QUIZ-1604, QUIZ-1611, QUIZ-1613 and QUIZ-1623. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -8,7 +8,7 @@ export type PullAPage = {
   /**
   Who answers, in the status line.
   */
-  speaker: 'The bot' | 'The model' | 'The test report';
+  speaker: 'The bot' | 'The model' | 'The test report' | 'The clock';
   question: string;
   pages: readonly Page[];
   /**
@@ -434,6 +434,152 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was the fixed format.',
       point: 'It could only write JSON, and that left no room to write a tool call. Each of the two had worked alone.',
       next: 'Now help Pavel',
+    },
+  },
+  // The schema asks for feet, and the prompt for meters.
+  'the-schema-is-a-prompt-too': {
+    speaker: 'The bot',
+    question: 'How high is the bridge, in meters?',
+    pages: [
+      { name: 'The task', text: 'Answer with one number.' },
+      { name: 'The unit', text: 'Give every height in meters.' },
+      { name: 'The field', text: 'height' },
+      { name: 'The type', text: 'A number.' },
+      { name: 'The data', text: 'The bridge is 45 meters high.' },
+      { name: 'The description', text: 'The height of the bridge in feet.' },
+      { name: 'The language', text: 'Write in English.' },
+    ],
+    misleading: 'The description',
+    wrongAnswer: '148',
+    rightAnswer: '45',
+    rule: { page: 'The data', answerWithout: 'I don\'t know.' },
+    pullLabel: 'Take out one part at a time',
+    pulledLabel: page => `${page} out`,
+    allPages: 'All seven parts',
+    before: {
+      headline: '148 meters?',
+      point: 'The bridge is 45 meters high, and the prompt asks for meters. Take out one part of the request and ask again.',
+    },
+    after: {
+      headline: 'It was the description.',
+      point: 'It\'s in the schema, beside the field. The model read it as one more instruction, and it said feet.',
+      next: 'Now help Kasia',
+    },
+  },
+  // A saved menu for a guest who eats no meat. One day has meat in it.
+  'caches-that-match-more': {
+    speaker: 'The bot',
+    question: 'Does the saved menu fit a guest who eats no meat?',
+    pages: [
+      { name: 'Monday', text: 'Pasta with tomatoes.' },
+      { name: 'Tuesday', text: 'Pancakes with apples.' },
+      { name: 'Wednesday', text: 'Rice with beans.' },
+      { name: 'Thursday', text: 'Lentil soup with bacon.' },
+      { name: 'Friday', text: 'Potatoes with cheese.' },
+      { name: 'Saturday', text: 'Mushroom pie.' },
+      { name: 'Sunday', text: 'Vegetable curry.' },
+    ],
+    misleading: 'Thursday',
+    wrongAnswer: 'No, there\'s meat in it.',
+    rightAnswer: 'Yes.',
+    verdicts: { right: 'Fits', wrong: 'No match' },
+    pullLabel: 'Take out one day at a time',
+    pulledLabel: page => `${page} out`,
+    allPages: 'All seven days',
+    before: {
+      headline: 'The check says no.',
+      point: 'A new guest eats no meat, and there is a saved menu for a week. Take out one day and check the rest again.',
+    },
+    after: {
+      headline: 'It was only Thursday.',
+      point: 'Six days can stay as they are. The bot has to write one new dinner, and not seven.',
+      next: 'Now help Amara',
+    },
+  },
+  // Seven animals share one call, and the model gets one of them wrong.
+  'batching-the-work': {
+    speaker: 'The test report',
+    question: 'Did it sort all seven animals right?',
+    pages: [
+      { name: 'The eagle', text: 'A bird that hunts from high up.' },
+      { name: 'The trout', text: 'A fish that lives in rivers.' },
+      { name: 'The cow', text: 'It eats grass and gives milk.' },
+      { name: 'The bat', text: 'It has wings and flies at night.' },
+      { name: 'The snake', text: 'It has no legs, and it sheds its skin.' },
+      { name: 'The robin', text: 'A small bird with a red chest.' },
+      { name: 'The horse', text: 'It eats hay and has a mane.' },
+    ],
+    misleading: 'The bat',
+    wrongAnswer: 'No, one is wrong.',
+    rightAnswer: 'Yes, all of them.',
+    verdicts: { right: 'All right', wrong: 'One wrong' },
+    pullLabel: 'Take out one animal at a time',
+    pulledLabel: page => `${page} out`,
+    allPages: 'All seven',
+    before: {
+      headline: 'One is wrong.',
+      point: 'A model sorts seven animals in one call: bird, fish, reptile or mammal. Take out one animal and run the test again.',
+    },
+    after: {
+      headline: 'It was only the bat.',
+      point: 'The model takes it for a bird, and it does that in a call of its own, too. The other six were right side by side.',
+      next: 'Now help Selma',
+    },
+  },
+  // A request with a long guidebook in it, and one line that asks for 900 words.
+  'output-tokens-set-the-time': {
+    speaker: 'The clock',
+    question: 'Is the answer done within 5 seconds?',
+    pages: [
+      { name: 'The task', text: 'Tell guests about our island.' },
+      { name: 'The guidebook', text: 'All 12 pages of it.' },
+      { name: 'The examples', text: 'Six older answers.' },
+      { name: 'The tone', text: 'Be warm and friendly.' },
+      { name: 'The length', text: 'Write 900 words.' },
+      { name: 'The rules', text: 'Two pages of do and don’t.' },
+      { name: 'The language', text: 'Write in English.' },
+    ],
+    misleading: 'The length',
+    wrongAnswer: 'No, it takes 25.',
+    rightAnswer: 'Yes, it takes 4.',
+    verdicts: { right: 'In time', wrong: 'Too slow' },
+    pullLabel: 'Take out one part at a time',
+    pulledLabel: page => `${page} out`,
+    allPages: 'All seven parts',
+    before: { headline: '25 seconds.', point: 'There are many pages to read in this request. Take out one part and time it again.' },
+    after: {
+      headline: 'It was the length.',
+      point: 'Without that line, it wrote 100 words. The 12 pages of the guidebook hardly mattered.',
+      next: 'Now help Kwame',
+    },
+  },
+  // Seven changes to a prompt, with messages that say what changed and never why.
+  'what-an-integration-costs-to-keep': {
+    speaker: 'The bot',
+    question: 'Can I bring my dog?',
+    pages: [
+      { name: 'New greeting', text: 'Changed 2 lines.' },
+      { name: 'Simpler words', text: 'Changed 1 line.' },
+      { name: 'Opening hours', text: 'Added 1 line.' },
+      { name: 'Fewer emojis', text: 'Changed 1 line.' },
+      { name: 'Shorter prompt', text: 'Took out 3 lines.' },
+      { name: 'Polite goodbye', text: 'Changed 2 lines.' },
+      { name: 'Add French', text: 'Added 2 lines.' },
+    ],
+    misleading: 'Shorter prompt',
+    wrongAnswer: 'Sorry, I can\'t say.',
+    rightAnswer: 'Yes, on a leash.',
+    pullLabel: 'Undo one change at a time',
+    pulledLabel: page => `“${page}” undone`,
+    allPages: 'All seven changes',
+    before: {
+      headline: 'It knew that last week.',
+      point: 'These are the last seven changes to its prompt, with their messages. Undo one of them and ask again.',
+    },
+    after: {
+      headline: 'It was “Shorter prompt”.',
+      point: 'It had taken out the line about dogs. The message doesn\'t say why, so you don\'t know if you can put it back.',
+      next: 'Now help Tuva',
     },
   },
 };

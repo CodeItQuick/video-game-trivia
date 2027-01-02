@@ -297,6 +297,30 @@ const WHOLE_PROGRAM: Point[] = [...mirroredAround(CENTER).slice(0, 5), ...SPREAD
 const SHORT_REPLY_IN_WORDS = 'A target. Ten answers from the short reply sit close together in the middle.';
 const WHOLE_PROGRAM_IN_WORDS = 'Five of the ten answers from the whole program landed in the middle. The other five are far from it.';
 
+/**
+QUIZ-1591. Ten tries with the reasoning in the first field. One of them still misses.
+*/
+const SWAPPED_FIELDS: Point[] = [...mirroredAround(CENTER).slice(0, 9), { x: 600, y: 700 }];
+const SWAPPED_FIELDS_IN_WORDS = 'After the swap, nine of ten tries landed in the middle. One is far from it.';
+
+/**
+QUIZ-1603. Ten answers that a cache reused with the top model of a ranking. Four of them fit.
+*/
+const PUT_TO_WORK: Point[] = [...mirroredAround(CENTER).slice(0, 4), ...FAR_OUT.slice(4)];
+const PUT_TO_WORK_IN_WORDS = 'Four of ten reused answers landed in the middle. The other six are far from it.';
+
+/**
+QUIZ-1609. Ten reminders by a small model. One of them still misses.
+*/
+const SMALL_WRITER: Point[] = [...mirroredAround(CENTER).slice(0, 9), { x: 600, y: 700 }];
+const SMALL_WRITER_IN_WORDS = 'Nine of ten reminders by the small model landed in the middle. One is far from it.';
+
+/**
+QUIZ-1622. Ten questions that the old model got right, asked of a new one with a higher score. Two of them go wrong.
+*/
+const AFTER_UPGRADE: Point[] = [...mirroredAround(CENTER).slice(0, 8), ...FAR_OUT.slice(8)];
+const AFTER_UPGRADE_IN_WORDS = 'Eight of ten questions still land in the middle with the new model. Two are far from it.';
+
 type Screen = { headline: string; line: string; button: string; picture: string };
 
 /**
@@ -816,6 +840,118 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'The time was in there on every try, with 199 other lines around it.',
       statusFor: () => WHOLE_PROGRAM_IN_WORDS,
       pictureFor: () => `${SHORT_REPLY_IN_WORDS} ${WHOLE_PROGRAM_IN_WORDS}`,
+    },
+  },
+  'reason-first-format-second': {
+    before: {
+      headline: 'The answer comes first.',
+      line: 'The middle is the right answer. Each dot is one try. The model fills in the answer, and then the field with its reasoning.',
+      button: 'Ask it ten times',
+      picture: 'A target, before the first try.',
+    },
+    aiming: {
+      headline: 'All ten missed.',
+      line: 'Now swap the two fields, and change nothing else. Put the circle where you think the next ten will land.',
+      button: 'Swap the fields',
+      picture: 'A target. Ten tries sit close together near the top right edge, away from the middle.',
+    },
+    markerName: 'Your circle',
+    shots: tenAround(GROUP),
+    laterShots: SWAPPED_FIELDS,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Nine of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'You saw that coming. Only the order of two fields had changed.'
+        : 'They landed in the middle. Only the order of two fields had changed.'),
+      reason: 'This time it had worked out the answer before it filled it in.',
+      statusFor: () => SWAPPED_FIELDS_IN_WORDS,
+      pictureFor: () => 'A target. Ten tries sit close together near the top right edge, away from the middle. After the swap, nine of ten tries landed in the middle. One is far from it.',
+    },
+  },
+  'choosing-the-similarity-model': {
+    before: {
+      headline: 'First in the ranking.',
+      line: 'The middle is right. Each dot is a test in which this model says which of two questions is more like a third.',
+      button: 'Run ten tests',
+      picture: 'A target, before the first test.',
+    },
+    aiming: {
+      headline: 'Ten out of ten.',
+      line: 'Now it works in your cache, which reuses each answer with a score above 0.90. Put the circle where you think the reused answers will land.',
+      button: 'Put it to work',
+      picture: 'A target. Ten tests of the ranking sit close together in the middle.',
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: PUT_TO_WORK,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Four of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Four landed in the middle, like the tests. Six didn\'t fit the question.'
+        : 'You had your doubts. Six of ten didn\'t fit the question.'),
+      reason: 'It had put each pair in the right order. But in the cache, wrong matches scored above 0.90, too.',
+      statusFor: () => PUT_TO_WORK_IN_WORDS,
+      pictureFor: () => 'A target. Ten tests of the ranking sit close together in the middle. Four of ten reused answers landed in the middle. The other six are far from it.',
+    },
+  },
+  'is-the-bigger-model-better': {
+    before: {
+      headline: 'Take the biggest one.',
+      line: 'The middle is a perfect reminder for a dentist appointment. Each dot is one reminder by the biggest model.',
+      button: 'Write ten reminders',
+      picture: 'A target, before the first reminder.',
+    },
+    aiming: {
+      headline: 'Ten out of ten.',
+      line: 'Now a small model writes them, for a tenth of the money. Put the circle where you think its ten will land.',
+      button: 'Ask the small one',
+      picture: 'A target. Ten reminders by the biggest model sit close together in the middle.',
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: SMALL_WRITER,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Nine of ten.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'You trusted the small one, and it did nearly as well.'
+        : 'You sent the small one too far out. It did nearly as well.'),
+      reason: 'A reminder is an everyday task. For a hard one, the biggest may still be worth its price.',
+      statusFor: () => SMALL_WRITER_IN_WORDS,
+      pictureFor: () => 'A target. Ten reminders by the biggest model sit close together in the middle. Nine of ten reminders by the small model landed in the middle. One is far from it.',
+    },
+  },
+  'an-upgrade-that-regresses': {
+    before: {
+      headline: 'The old model.',
+      line: 'The middle is a right answer. Each dot is one question that it always gets right.',
+      button: 'Ask all ten',
+      picture: 'A target, before the first question.',
+    },
+    aiming: {
+      headline: 'All ten are right.',
+      line: 'The new model scores 7 points higher on the whole test. It gets the same ten questions. Put the circle where you think they will land.',
+      button: 'Switch to the new one',
+      picture: 'A target. Ten answers of the old model sit close together in the middle.',
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: AFTER_UPGRADE,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Two got worse.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Eight are still where you put them. Two used to be right, and now they go wrong.'
+        : 'You had your doubts. Two go wrong now, and eight are still right.'),
+      reason: 'It got more of the other questions right. So the score went up, and it hid these two.',
+      statusFor: () => AFTER_UPGRADE_IN_WORDS,
+      pictureFor: () => 'A target. Ten answers of the old model sit close together in the middle. Eight of ten questions still land in the middle with the new model. Two are far from it.',
     },
   },
 };

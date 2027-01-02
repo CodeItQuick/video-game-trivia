@@ -69,6 +69,11 @@ const BOOKLETS_LESSON: PlayedLessonView = { ...LESSON, id: 'long-context-or-retr
 const OTHER_FILES_LESSON: PlayedLessonView = { ...LESSON, id: 'context-from-the-rest-of-the-repository' };
 const BLIND_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-judge-knows-about-the-author' };
 const BROKEN_TOOLS_LESSON: PlayedLessonView = { ...LESSON, id: 'when-a-tool-call-goes-wrong' };
+const SHARED_LIMIT_LESSON: PlayedLessonView = { ...LESSON, id: 'rate-limits-and-retries' };
+const THE_LINE_LESSON: PlayedLessonView = { ...LESSON, id: 'where-the-server-wait-comes-from' };
+const SHARED_QUESTIONS_LESSON: PlayedLessonView = { ...LESSON, id: 'routing-between-cheap-and-expensive-models' };
+const SAVED_PROMPTS_LESSON: PlayedLessonView = { ...LESSON, id: 'cache-memory-and-eviction' };
+const FLOWER_ORDERS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-constrained-decoding-fixes' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -742,6 +747,76 @@ describe.each([
     limit: "A clear error can't bring back a tool that's down.",
     openGates: 0,
   },
+  {
+    name: 'the flower orders',
+    lesson: FLOWER_ORDERS_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: '100 orders for flowers.',
+    buttons: ['Send 100 orders', 'Force them into the schema', 'Compare them with the order'],
+    headlines: ['71 went wrong.', '42 went wrong.', '14 went wrong.'],
+    results: ['71 went wrong', '42 went wrong', '14 went wrong'],
+    status: 'Checked in code: 14 of 100 calls went wrong.',
+    drawing: 'A shield with 14 wrong calls inside it. The other 86 were right. A solid line shows the check in your code.',
+    gate: ['Your check'],
+    limit: 'A check only catches what it compares.',
+    openGates: 0,
+  },
+  {
+    name: 'the saved prompts',
+    lesson: SAVED_PROMPTS_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'They share a server.',
+    buttons: ['Bring back 100 agents', 'Fill up the server', 'Tell it who runs next'],
+    headlines: ['None were gone.', '71 were gone.', '22 were gone.'],
+    results: ['0 were gone', '71 were gone', '22 were gone'],
+    status: 'Next one stays: 22 of 100 prompts were gone.',
+    drawing: 'A shield with 22 lost prompts inside it. The other 78 were still there. A solid line shows the rule that the next one stays.',
+    gate: ['Next stays'],
+    limit: 'For this, you have to know who runs next.',
+    openGates: 0,
+  },
+  {
+    name: 'the shared questions',
+    lesson: SHARED_QUESTIONS_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'Spend less.',
+    buttons: ['Ask the large model', 'Ask the small model', 'Share the questions'],
+    headlines: ['14 wrong, for $10.', '42 wrong, for $1.', '14 wrong, for $4.'],
+    results: ['14 wrong', '42 wrong', '14 wrong'],
+    status: 'Both of them: 14 of 100 answers were wrong.',
+    drawing: 'A shield with 14 wrong answers inside it. The other 86 were right. A solid line shows both models.',
+    gate: ['Both models'],
+    limit: 'You need a good way to tell which questions to pass on.',
+    openGates: 0,
+  },
+  {
+    name: 'the line at the server',
+    lesson: THE_LINE_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'The evening rush.',
+    buttons: ['Send 100 people', 'Take a smaller model', 'Open a second server'],
+    headlines: ['80 waited.', '71 waited.', '14 waited.'],
+    results: ['80 waited', '71 waited', '14 waited'],
+    status: 'A second server: 14 of 100 people waited over 5 seconds.',
+    drawing: 'A shield with 14 people inside it who waited too long. The other 86 got a word in time. A solid line shows the second server.',
+    gate: ['Second server'],
+    limit: 'This helps when the wait is a line. It won\'t help a model that is slow by itself.',
+    openGates: 0,
+  },
+  {
+    name: 'the shared limit',
+    lesson: SHARED_LIMIT_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'They share one limit.',
+    buttons: ['Give them to one agent', 'Use forty agents', 'Put them in one queue'],
+    headlines: ['None failed.', '80 failed.', '14 failed.'],
+    results: ['0 failed', '80 failed', '14 failed'],
+    status: 'One queue: 14 of 100 maps failed.',
+    drawing: 'A shield with 14 failed maps inside it. The other 86 were finished. A solid line shows the queue that they share.',
+    gate: ['One queue'],
+    limit: 'This only works if every agent goes through the same queue.',
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates, untriedAtFirst = ['Not tried', 'Not tried'] }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -786,6 +861,11 @@ it.each([
   { lesson: OLD_SHIP_LESSON, tried: ['One page', 'Five that say the same'], last: 'Five different kinds' },
   { lesson: BLIND_TEST_LESSON, tried: ['Names shown', 'Names hidden'], last: 'A grader from outside' },
   { lesson: BROKEN_TOOLS_LESSON, tried: ['Tools that work', 'Tools that break'], last: 'Errors that say why' },
+  { lesson: SHARED_LIMIT_LESSON, tried: ['One agent', 'Forty agents'], last: 'One queue' },
+  { lesson: THE_LINE_LESSON, tried: ['The large model', 'A smaller model'], last: 'A second server' },
+  { lesson: SHARED_QUESTIONS_LESSON, tried: ['Large model only', 'Small model only'], last: 'Both of them' },
+  { lesson: SAVED_PROMPTS_LESSON, tried: ['Room for all', 'Oldest one goes'], last: 'Next one stays' },
+  { lesson: FLOWER_ORDERS_LESSON, tried: ['No format', 'Forced to fit'], last: 'Checked in code' },
 ])('names “$last” in the table only when its button is there', async ({ lesson, tried, last }) => {
   const toy = mountToy(lesson);
 
@@ -958,6 +1038,61 @@ it.each([
       'The tools break as often as before. Now each error says what to do next, and the bot often gets out of it.',
     ],
     gates: [[], [], ['Bare errors'], ['Clear errors']],
+  },
+  {
+    lesson: FLOWER_ORDERS_LESSON,
+    caption: 'Calls that went wrong, out of 100',
+    lines: [
+      'A small model passes each order on to the shop, in a call. Send it 100 orders.',
+      'Many said “Friday” where the shop needs a date.',
+      'Each one has a date now. But some people who wanted roses still got tulips.',
+      'Customers also tick the flower on a form, and your code compares each call with that.',
+    ],
+    gates: [[], [], ['The schema'], ['Your check']],
+  },
+  {
+    lesson: SAVED_PROMPTS_LESSON,
+    caption: 'Prompts that were gone, out of 100',
+    lines: [
+      'Each agent works, waits for its next turn, and comes back for its saved prompt. Bring back 100 of them.',
+      'The server had room for every prompt.',
+      'The server was full. It dropped what had gone unused the longest, and that was often the one up next.',
+      'The server is just as full. But now it knows whose turn is next, and keeps that prompt.',
+    ],
+    gates: [[], [], ['Oldest out'], ['Next stays']],
+  },
+  {
+    lesson: SHARED_QUESTIONS_LESSON,
+    caption: 'Wrong answers, out of 100',
+    lines: [
+      'An app about the night sky gets 100 questions. Send them all to the large model, and then try something cheaper.',
+      'The large model answered them all, even “Is the moon round?”',
+      'It knows the moon. It got lost in the questions about orbits.',
+      'The small model took the easy ones, and passed on the rest. It costs less, and the answers are as good.',
+    ],
+    gates: [[], [], ['The small model'], ['Both models']],
+  },
+  {
+    lesson: THE_LINE_LESSON,
+    caption: 'People who waited over 5 seconds, out of 100',
+    lines: [
+      'At six, everybody asks a cinema app what to watch. Send it 100 people, and count who waits over 5 seconds for the first word.',
+      'Each of them asked a short question, and then nothing happened.',
+      'It writes much faster, once it starts. But it can only start when it\'s your turn.',
+      'The large model is back, and now there are two lines. Most of the wait was the line.',
+    ],
+    gates: [[], [], ['Smaller model'], ['Second server']],
+  },
+  {
+    lesson: SHARED_LIMIT_LESSON,
+    caption: 'Maps that failed, out of 100',
+    lines: [
+      'Your agents draw maps, and the account allows 60 calls a minute. Give out 100 maps, and count those that fail.',
+      'It was slow, and it never came near the limit.',
+      'They all started at once. Those that got refused tried again, and got in the way of the others.',
+      'There are still forty agents. But one queue sends their calls, and repeats the refused ones.',
+    ],
+    gates: [[], [], ['On their own'], ['One queue']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);

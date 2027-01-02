@@ -3,7 +3,7 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import {
   allFilesLineFor, betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, keptHalfLineFor, labelFor, lessTextLineFor, lineFor,
   notMentionedLineFor, noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tracedLineFor, tricksLineFor, wordingsLineFor,
-  adviceLineFor, badOnesLineFor, detectorLineFor, moveLineFor, orderLineFor, rankLineFor, chainLineFor,
+  adviceLineFor, badOnesLineFor, detectorLineFor, moveLineFor, orderLineFor, rankLineFor, chainLineFor, otherModelLineFor, billLineFor, routerLineFor, noWaitingLineFor, shutdownLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
@@ -448,6 +448,84 @@ describe('the line under the verdict of the 20 calls', () => {
     [67, 'You drew 67%. It fell, but not that far.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = chainLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1592.
+describe('the line under the verdict of the other model', () => {
+  it.each([
+    [77, 'You drew 77%. It helped the other model, and it hurt this one.'],
+    [76, 'You drew 76%. You didn\'t expect a gain, and it fell further than that.'],
+    [59, 'You drew 59%. You didn\'t expect a gain, and it fell further than that.'],
+    [58, 'You drew 58%. That\'s close. The same change helped the other model.'],
+    [47, 'You drew 47%. That\'s close. The same change helped the other model.'],
+    [46, 'You drew 46%. It fell, but not that far.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = otherModelLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1598.
+describe('the line under the verdict of the bill', () => {
+  it.each([
+    [160, 'You drew $160. It did cost more, but not that much more.'],
+    [158, 'You drew $158. That\'s close. Less text cost more money.'],
+    [126, 'You drew $126. That\'s close. Less text cost more money.'],
+    [124, 'You drew $124. You didn\'t expect it to save money, and it was worse than that.'],
+    [100, 'You drew $100. You didn\'t expect it to save money, and it was worse than that.'],
+    [98, 'You drew $98. It sent less text, and it cost more.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = billLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1607.
+describe('the line under the verdict of the six routers', () => {
+  it.each([
+    [4, 'You drew 4. They looked at each question, and random picks did just as well.'],
+    [3, 'You drew 3. You had your doubts about some. It was all of them.'],
+    [1, 'You drew 1. You had your doubts about some. It was all of them.'],
+    [0, 'You drew 0. You expected nothing from them, and you were right.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = routerLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1617.
+describe('the line under the verdict of the task without waiting', () => {
+  it.each([
+    [35, 'You drew 35 seconds. Even with the smallest gain, it would be faster than that.'],
+    [34, 'You drew 34 seconds. That\'s in the range of the study. The best result was faster.'],
+    [16, 'You drew 16 seconds. That\'s in the range of the study. The best result was faster.'],
+    [15, 'You drew 15 seconds. That\'s close to the best case.'],
+    [5, 'You drew 5 seconds. That\'s close to the best case.'],
+    [4, 'You drew 4 seconds. It was fast, but not that fast.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = noWaitingLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1621.
+describe('the line under the verdict of the moves after a shutdown', () => {
+  it.each([
+    [89, 'You drew 89%. Many were late, but not quite that many.'],
+    [88, 'You drew 88%. That\'s close. Their apps had already begun to fail.'],
+    [75, 'You drew 75%. That\'s close. Their apps had already begun to fail.'],
+    [74, 'You drew 74%. It was more than that. Their apps had already begun to fail.'],
+    [40, 'You drew 40%. It was more than that. Their apps had already begun to fail.'],
+    [39, 'You drew 39%. Most of them moved only after their app had begun to fail.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = shutdownLineFor(guess);
 
     expect(line).toBe(expected);
   });

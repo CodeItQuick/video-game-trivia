@@ -933,3 +933,27 @@ QUIZ-1585-2. Question: one question of claim 03 is about 40 turns of old chat, a
 QUIZ-1586-1. Question: the first question of claim 05 is about something else. Choice: the toy shows claim 05, and the questions come from claim 04. Reason: its questions are about steps that depend on each other.
 
 QUIZ-1588-1. Question: a good developer could call a tide service again if it's only sometimes empty. Choice: it's down for hours. Reason: then trying ten times can't be right.
+
+QUIZ-1590-1. Question: the planned claim 58 isn't in the `claimIds` of this lesson. Choice: the toy and the questions come from claim 14. Reason: it's already in the lesson, and its questions are about the cost of a strict format.
+
+QUIZ-1591-1. Question: the job was the same as a question of claim 15, which moves the reasoning up. Choice: the form has one field, and the two calls put the steps above or below it. Reason: the player has to use the idea and not repeat it.
+
+QUIZ-1601-1. Question: with claims 83 and 39, the third question is about limits of likeness. Choice: claim 86 comes third. Reason: its question is about how much traffic repeats.
+
+QUIZ-1607-1. Question: the row gives no count of routers that won. Choice: the player draws how many of the six did better, and the answer is none. Reason: that's what "did no better than random" says.
+
+QUIZ-1609-1. Question: GPT-4o did come first in the study, so "take the biggest one" isn't false. Choice: "only the biggest one will do". Reason: the study breaks that one.
+
+QUIZ-1611-1. Question: two of the three questions are about where the saving comes from, and not about mixing things up. Choice: they stay, and the reply to the right call says that the rules went along once for every ten. Reason: claim 122 has no better questions, and the player can now answer them.
+
+QUIZ-1612-1. Question: the study says nothing about a wait of 4 seconds. Choice: the right call is to test a few waits, and 4 seconds is the made-up result. Reason: claim 28 says that longer waits hurt without feedback, so the lesson can't tell people to add a long one.
+
+QUIZ-1617-1. Question: the study gives 1.6 to 5.4 times, and a bar needs seconds. Choice: a made-up task of 54 seconds, which takes 10 or 34. Reason: the note says that the 54 seconds are made up, and the two others follow from it.
+
+QUIZ-1618-1. Question: a question of claim 98 is about what an agent notices behind a service. Choice: claims 99 and 98 take turns. Reason: the questions of claim 99 are about many callers that try again on their own.
+
+QUIZ-1619-1. Question: the second agent booked a van twice, like the restaurant in claim 43. Choice: it posts an ad twice. Reason: the toy can't give a question away.
+
+QUIZ-1620-1. Question: a question of claim 45 compares bills, and not replies. Choice: it stays. Reason: it's the third question about the same services, and the lesson has no better claim.
+
+QUIZ-1623-1. Question: the toy hid a prompt change behind another title, like a question of claim 105. Choice: seven prompt changes whose messages say what changed and never why. Reason: that's closer to the belief, and it gives nothing away.

@@ -1095,6 +1095,291 @@ export const ANIMAL_KEY: LensFile = {
 };
 
 /**
+QUIZ-1593. Two lists that an AI typed in. Each line passed the check, and one of them is wrong.
+*/
+export const RACE_RESULTS: LensFile = {
+  name: 'The list',
+  question: 'Is this list right?',
+  lead: 'An AI typed in the results of a 10 km race. Each line passed the check. A teammate flagged three long names. You have time to compare five with the sheet.',
+  clean: 'The same as on the sheet.',
+  isFlagEmpty: true,
+  found: 'It had passed the check, and you looked anyway.',
+  missed: 'It had passed the check, like any other line.',
+  missedOnFlags: 'The long names were fine. This one had passed the check, like any other line.',
+  endButton: 'Print the list',
+  lines: [
+    { text: 'Ada, 52 min' },
+    { text: 'Maximiliane, 61 min', flag: 'Long name' },
+    { text: 'Tom, 47 min' },
+    { text: 'Yusuf, 58 min' },
+    { text: 'Lea, 66 min' },
+    { text: 'Bartholomew, 49 min', flag: 'Long name' },
+    { text: 'Priya, 55 min' },
+    { text: 'Olga, 6 min', bug: 'The sheet says 60. The check never saw the sheet.' },
+    { text: 'Sam, 71 min' },
+    { text: 'Nils, 44 min' },
+    { text: 'Wilhelmina, 63 min', flag: 'Long name' },
+    { text: 'Ines, 57 min' },
+    { text: 'Kofi, 50 min' },
+    { text: 'Ruth, 68 min' },
+  ],
+};
+
+export const CAMP_AGES: LensFile = {
+  name: 'The list',
+  question: 'And this one?',
+  lead: 'The AI typed in the ages for a summer camp for kids. Each line passed the check. No flags this time. You have time to compare five with the forms.',
+  clean: 'The same as on the form.',
+  found: 'It had passed the check, and you looked anyway.',
+  missed: 'It had passed the check, like any other line.',
+  endButton: 'Print the list',
+  lines: [
+    { text: 'Ben, age 8' },
+    { text: 'Mia, age 11' },
+    { text: 'Jonas, age 9' },
+    { text: 'Aylin, age 10' },
+    { text: 'Ivo, age 94', bug: 'The form says 9. The check never saw the form.' },
+    { text: 'Clara, age 7' },
+    { text: 'Emil, age 12' },
+    { text: 'Zoe, age 8' },
+    { text: 'Karim, age 10' },
+    { text: 'Lotte, age 9' },
+    { text: 'Finn, age 11' },
+    { text: 'Nora, age 7' },
+    { text: 'Theo, age 12' },
+    { text: 'Maya, age 10' },
+  ],
+};
+
+/**
+QUIZ-1602. Two lists of questions that a cache takes for the same. In each list, one pair needs two answers.
+*/
+export const POOL_MATCHES: LensFile = {
+  name: 'The matches',
+  question: 'Which pair needs two answers?',
+  lead: 'The cache of a pool bot gives both questions in a pair one answer. Each pair scores above 0.90. A teammate flagged three pairs. You have time to look at five.',
+  clean: 'One answer fits both.',
+  isFlagEmpty: true,
+  found: 'It looked like all the others, and you checked anyway.',
+  missed: 'It scored above 0.90, and it still needs two answers.',
+  missedOnFlags: 'The flagged pairs only looked different. This one looked the same.',
+  endButton: 'Keep the cache',
+  lines: [
+    { text: 'Open Sundays? = Open on Sunday?' },
+    { text: 'Kids’ price? = What do kids pay?', flag: 'Other words' },
+    { text: 'Any lockers? = Do you have lockers?' },
+    { text: 'Hot showers? = Are the showers hot?' },
+    { text: 'Can I park? = Where do I put my car?', flag: 'Other words' },
+    { text: 'Is it heated? = Is the water warm?' },
+    { text: 'Sell goggles? = Do you sell goggles?' },
+    { text: 'Swim lessons? = Any swim classes?' },
+    { text: 'Can I bring food? = Is my own lunch OK?', flag: 'Other words' },
+    { text: 'Towels there? = Do you have towels?' },
+    { text: 'A family pass? = Any family pass?' },
+    { text: 'Open on May 1? = Open on May 11?', bug: 'Two days, two answers. May 1 is a holiday.' },
+    { text: 'Is it deep? = How deep is it?' },
+    { text: 'A slide? = Do you have a slide?' },
+  ],
+};
+
+export const SHOP_MATCHES: LensFile = {
+  name: 'The matches',
+  question: 'And which one here?',
+  lead: 'This cache belongs to a bike shop. Each pair scores above 0.90. No flags this time. You have time to look at five.',
+  clean: 'One answer fits both.',
+  found: 'It looked like all the others, and you checked anyway.',
+  missed: 'It scored above 0.90, and it still needs two answers.',
+  endButton: 'Keep the cache',
+  lines: [
+    { text: 'Fix flats? = Do you repair flats?' },
+    { text: 'Sell locks? = Do you have locks?' },
+    { text: 'Rent a bike? = Are bikes for rent?' },
+    { text: 'Return a new bike? = Return a used bike?', bug: 'A new one and a used one have different rules.' },
+    { text: 'Kids’ bikes? = Bikes for kids?' },
+    { text: 'Open at 8? = Are you open at 8?' },
+    { text: 'Sell bells? = Do you have bells?' },
+    { text: 'Test ride? = Can I try a bike?' },
+    { text: 'Gift cards? = Do you sell gift cards?' },
+    { text: 'Wash my bike? = Do you clean bikes?' },
+    { text: 'Sell maps? = Do you have maps?' },
+    { text: 'Pay by card? = Do you take cards?' },
+    { text: 'New brakes? = Can you change brakes?' },
+    { text: 'Sell pumps? = Do you have pumps?' },
+  ],
+};
+
+/**
+QUIZ-1606. Two lists of questions that went to a small model. It got one short question wrong in each.
+*/
+export const KITCHEN_QUESTIONS: LensFile = {
+  name: 'The questions',
+  question: 'Which one was too hard?',
+  lead: 'A kitchen bot sent these to the small model, and it got one wrong. A teammate flagged the long ones. You have time to check five.',
+  clean: 'The small model got it right.',
+  isFlagEmpty: true,
+  found: 'It looks easy, and you checked anyway.',
+  missed: 'It looks easy, and the small model got this wrong.',
+  missedOnFlags: 'The flagged ones were long, and it got them right. This one looks easy.',
+  endButton: 'Trust the small model',
+  lines: [
+    { text: 'What is a whisk?' },
+    { text: 'How do I boil an egg?' },
+    { text: 'What goes into a pizza if I want a plain one?', flag: 'Long' },
+    { text: 'Is basil a herb?' },
+    { text: 'Can I freeze bread?' },
+    { text: 'What can I put on toast in the morning?', flag: 'Long' },
+    { text: 'What is broth?' },
+    { text: 'Do I peel a banana?' },
+    { text: 'What is the white part of an egg called?', flag: 'Long' },
+    { text: 'Is pasta Italian?' },
+    { text: 'Will half the dough bake faster?', bug: 'Less dough heats through sooner. The small model said it makes no difference.' },
+    { text: 'What is a ladle?' },
+    { text: 'How do I melt butter?' },
+    { text: 'Is honey sweet?' },
+  ],
+};
+
+export const CAR_QUESTIONS: LensFile = {
+  name: 'The questions',
+  question: 'And which one here?',
+  lead: 'This bot helps people with their cars. The small model got one of these wrong. No flags this time. You have time to check five.',
+  clean: 'The small model got it right.',
+  found: 'It looks easy, and you checked anyway.',
+  missed: 'It looks easy, and the small model got this wrong.',
+  endButton: 'Trust the small model',
+  lines: [
+    { text: 'What is a spare tire?' },
+    { text: 'Where does the oil go?' },
+    { text: 'What is a fuse?' },
+    { text: 'Do I need a seat belt?' },
+    { text: 'How do I open the hood?' },
+    { text: 'Do all four wheels turn equally fast?', bug: 'In a curve, they don\'t. The small model forgot that.' },
+    { text: 'What is a dashboard?' },
+    { text: 'What does a horn do?' },
+    { text: 'What is a jack for?' },
+    { text: 'Is diesel a fuel?' },
+    { text: 'How do I wash a car?' },
+    { text: 'What are wipers for?' },
+    { text: 'What is a trunk?' },
+    { text: 'Do cars need air in the tires?' },
+  ],
+};
+
+/**
+QUIZ-1615. Two lines of questions at a server. In each line, one reply gets so long that the others wait for it.
+*/
+export const TOWN_LINE: LensFile = {
+  name: 'The line',
+  question: 'Who holds up the line?',
+  lead: 'A town bot answers one question after another. One reply takes minutes. A teammate flagged the long questions. You have time to look at five.',
+  clean: 'A short reply, done in 2 seconds.',
+  isFlagEmpty: true,
+  found: 'It looked like a quick one, and you checked anyway.',
+  missed: 'It looked like a quick one, and the others waited for it.',
+  missedOnFlags: 'The flagged questions were long, and their replies were short. This one looked like a quick one.',
+  endButton: 'Let them wait',
+  lines: [
+    { text: 'Who is the mayor?' },
+    { text: 'Is the library open?' },
+    { text: 'My hat is on the bus. Who do I call?', flag: 'Long question' },
+    { text: 'Where can I park?' },
+    { text: 'Is there a market today?' },
+    { text: 'My son likes trains. Is the park open?', flag: 'Long question' },
+    { text: 'When was it founded?' },
+    { text: 'Is the lake clean?' },
+    { text: 'What are the bus stops?', bug: 'It wrote for four minutes: all 612 of them, with every line.' },
+    { text: 'We have a dog. Do we need a license?', flag: 'Long question' },
+    { text: 'Who cuts the trees?' },
+    { text: 'Is there a cinema?' },
+    { text: 'Can I swim today?' },
+    { text: 'Where is the post office?' },
+  ],
+};
+
+export const MATH_LINE: LensFile = {
+  name: 'The line',
+  question: 'And who is it here?',
+  lead: 'This bot helps in a school. One reply takes minutes again. No flags this time. You have time to look at five.',
+  clean: 'A short reply, done in 2 seconds.',
+  found: 'It looked like a quick one, and you checked anyway.',
+  missed: 'It looked like a quick one, and the others waited for it.',
+  endButton: 'Let them wait',
+  lines: [
+    { text: 'What is a noun?' },
+    { text: 'Who was Mozart?' },
+    { text: 'What is a triangle?' },
+    { text: 'Where is Peru?' },
+    { text: 'What is fog?' },
+    { text: 'What is a verb?' },
+    { text: 'Who built the pyramids?' },
+    { text: 'What is a comet?' },
+    { text: 'Is a whale a fish?' },
+    { text: 'What is a prime number?' },
+    { text: 'What is a volcano?' },
+    { text: 'What is pi, exactly?', bug: 'It wrote for six minutes: one digit after another.' },
+    { text: 'Who painted the Mona Lisa?' },
+    { text: 'What is an atom?' },
+  ],
+};
+
+/**
+QUIZ-1620. Two lists of replies that all came back with a 200. One was cut short, and one came from another model.
+*/
+export const TOWN_WEATHER: LensFile = {
+  name: 'The replies',
+  question: 'Did they all go fine?',
+  lead: 'A service passes your calls on to a model. Each reply came back with a 200. A teammate flagged the slow ones. You have time to compare five with the model\'s own log.',
+  clean: 'The same as in the log.',
+  isFlagEmpty: true,
+  found: 'It had come back with a 200, and you looked anyway.',
+  missed: 'It had come back with a 200, like all the others.',
+  missedOnFlags: 'The flagged ones were only slow. This one had come back with a 200, like all the others.',
+  endButton: 'Show them to users',
+  lines: [
+    { text: 'Oslo: snow until noon.' },
+    { text: 'Rome: sunny all day.', flag: 'Slow' },
+    { text: 'Cork: rain, then clouds.' },
+    { text: 'Bern: fog in the valley.' },
+    { text: 'Porto: a light wind.', flag: 'Slow' },
+    { text: 'Riga: cold and clear.' },
+    { text: 'Lyon: warm and dry.' },
+    { text: 'Bergen: rain all day.', bug: 'The reply was longer in the log: “and a storm at night. Stay inside.”' },
+    { text: 'Malmö: a gray morning.' },
+    { text: 'Graz: sun and clouds.' },
+    { text: 'Vienna: mild and dry.', flag: 'Slow' },
+    { text: 'Gdansk: windy at times.' },
+    { text: 'Nice: hot in the sun.' },
+    { text: 'Turin: dry until late.' },
+  ],
+};
+
+export const ANIMAL_FACTS: LensFile = {
+  name: 'The replies',
+  question: 'And these?',
+  lead: 'You pay the same service for a large model. Each reply came back with a 200. No flags this time. You have time to look up who wrote five of them.',
+  clean: 'The large model wrote it.',
+  found: 'It had come back with a 200, and you looked anyway.',
+  missed: 'It had come back with a 200, like all the others.',
+  endButton: 'Show them to users',
+  lines: [
+    { text: 'Owls hunt at night.' },
+    { text: 'Cows have four legs.' },
+    { text: 'Bees make honey.' },
+    { text: 'Frogs can jump far.' },
+    { text: 'Whales breathe air.' },
+    { text: 'Ants live in groups.' },
+    { text: 'Cats sleep a lot.' },
+    { text: 'Crabs walk sideways.' },
+    { text: 'Ducks can swim.' },
+    { text: 'Moles dig tunnels.' },
+    { text: 'Foxes eat berries, too.', bug: 'A smaller model wrote this one. You paid for the large one.' },
+    { text: 'Snails are slow.' },
+    { text: 'Storks fly south.' },
+    { text: 'Goats climb well.' },
+  ],
+};
+
+/**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
@@ -1117,6 +1402,11 @@ export const LENSES: Record<string, Lens> = {
   'a-judge-or-an-overlap-metric': { first: FERRY_REPLIES, second: BAKERY_REPLIES, secondButton: 'Check another bot' },
   'how-test-items-leak-into-training': { first: SPACE_TRAINING, second: ANIMAL_TRAINING, secondButton: 'Check another test' },
   'errors-in-the-answer-key': { first: GENERAL_KEY, second: ANIMAL_KEY, secondButton: 'Check another test' },
+  'a-valid-output-can-be-wrong': { first: RACE_RESULTS, second: CAMP_AGES, secondButton: 'Check another list' },
+  'when-a-semantic-cache-is-wrong': { first: POOL_MATCHES, second: SHOP_MATCHES, secondButton: 'Check another list' },
+  'what-a-router-decides-on': { first: KITCHEN_QUESTIONS, second: CAR_QUESTIONS, secondButton: 'Check another list' },
+  'the-long-tail-of-output': { first: TOWN_LINE, second: MATH_LINE, secondButton: 'Look at another line' },
+  'failures-you-do-not-see': { first: TOWN_WEATHER, second: ANIMAL_FACTS, secondButton: 'Check another list' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

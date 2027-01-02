@@ -1596,6 +1596,414 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 342, width: 150, height: 16, lift: 120, tone: 'light' },
     ],
   },
+  // Thick cables on one side and thin ones on the other: less comes out than went in.
+  'the-format-tax': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 44, lift: 290, tone: 'light' },
+      { x: 342, width: 190, height: 14, lift: 305, tone: 'mid' },
+      { x: 28, width: 190, height: 44, lift: 190, tone: 'mid' },
+      { x: 342, width: 190, height: 14, lift: 205, tone: 'light' },
+      { x: 28, width: 190, height: 44, lift: 90, tone: 'light' },
+      { x: 342, width: 190, height: 14, lift: 105, tone: 'mid' },
+    ],
+  },
+  // Two kinds of cable that have changed places.
+  'reason-first-format-second': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 28, width: 190, height: 44, lift: 280, tone: 'mid' },
+      { x: 342, width: 190, height: 20, lift: 292, tone: 'light' },
+      { x: 28, width: 190, height: 20, lift: 192, tone: 'light' },
+      { x: 342, width: 190, height: 44, lift: 180, tone: 'mid' },
+      { x: 28, width: 190, height: 44, lift: 80, tone: 'mid' },
+      { x: 342, width: 190, height: 20, lift: 92, tone: 'light' },
+    ],
+  },
+  // Long cables on one side, and short ones on the other: the same thing did two different jobs.
+  'the-same-format-on-another-model': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 18, width: 200, height: 30, lift: 310, tone: 'light' },
+      { x: 342, width: 60, height: 30, lift: 310, tone: 'mid' },
+      { x: 18, width: 200, height: 30, lift: 210, tone: 'mid' },
+      { x: 342, width: 60, height: 30, lift: 210, tone: 'light' },
+      { x: 18, width: 200, height: 30, lift: 110, tone: 'light' },
+      { x: 342, width: 60, height: 30, lift: 110, tone: 'mid' },
+    ],
+  },
+  // Six cables of one size, all plugged in perfectly, and one of them in another color.
+  'a-valid-output-can-be-wrong': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 200, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 200, tone: 'mid' },
+      { x: 28, width: 190, height: 30, lift: 100, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 100, tone: 'light' },
+    ],
+  },
+  // Cables in three sizes, squeezed in so that they fit.
+  'what-constrained-decoding-fixes': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 48, width: 170, height: 60, lift: 270, tone: 'mid' },
+      { x: 342, width: 170, height: 60, lift: 270, tone: 'mid' },
+      { x: 28, width: 190, height: 30, lift: 190, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 190, tone: 'light' },
+      { x: 68, width: 150, height: 16, lift: 120, tone: 'mid' },
+      { x: 342, width: 150, height: 16, lift: 120, tone: 'mid' },
+    ],
+  },
+  // One thin cable, easy to overlook, among five thick ones.
+  'the-schema-is-a-prompt-too': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 342, width: 190, height: 10, lift: 210, tone: 'light' },
+      { x: 28, width: 190, height: 40, lift: 290, tone: 'mid' },
+      { x: 342, width: 190, height: 40, lift: 290, tone: 'light' },
+      { x: 28, width: 190, height: 40, lift: 190, tone: 'light' },
+      { x: 28, width: 190, height: 40, lift: 90, tone: 'mid' },
+      { x: 342, width: 190, height: 40, lift: 90, tone: 'light' },
+    ],
+  },
+  // The cables get longer and thicker from one to the next, like the shapes.
+  'picking-an-output-format': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 168, width: 50, height: 12, lift: 340, tone: 'light' },
+      { x: 342, width: 80, height: 20, lift: 290, tone: 'mid' },
+      { x: 108, width: 110, height: 30, lift: 240, tone: 'mid' },
+      { x: 342, width: 140, height: 40, lift: 180, tone: 'light' },
+      { x: 48, width: 170, height: 50, lift: 120, tone: 'light' },
+      { x: 342, width: 200, height: 60, lift: 50, tone: 'mid' },
+    ],
+  },
+  // Each cable on the right is cut off a little, like a reply that lacks its end.
+  'the-speed-and-repair-of-structured-output': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 28, width: 190, height: 26, lift: 290, tone: 'light' },
+      { x: 342, width: 150, height: 26, lift: 290, tone: 'mid' },
+      { x: 28, width: 190, height: 26, lift: 200, tone: 'mid' },
+      { x: 342, width: 110, height: 26, lift: 200, tone: 'light' },
+      { x: 28, width: 190, height: 26, lift: 110, tone: 'light' },
+      { x: 342, width: 150, height: 26, lift: 110, tone: 'mid' },
+    ],
+  },
+  // The cables get shorter and thicker: less length, and more to pay.
+  'prompt-caching-at-the-provider': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 18, width: 200, height: 14, lift: 340, tone: 'light' },
+      { x: 342, width: 200, height: 14, lift: 340, tone: 'light' },
+      { x: 78, width: 140, height: 40, lift: 220, tone: 'mid' },
+      { x: 342, width: 140, height: 40, lift: 220, tone: 'mid' },
+      { x: 138, width: 80, height: 80, lift: 80, tone: 'light' },
+      { x: 342, width: 80, height: 80, lift: 80, tone: 'light' },
+    ],
+  },
+  // The cables on the right have all moved up by one place.
+  'what-breaks-a-prefix-cache-hit': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 38, width: 180, height: 28, lift: 280, tone: 'light' },
+      { x: 342, width: 180, height: 28, lift: 320, tone: 'mid' },
+      { x: 38, width: 180, height: 28, lift: 180, tone: 'mid' },
+      { x: 342, width: 180, height: 28, lift: 220, tone: 'light' },
+      { x: 38, width: 180, height: 28, lift: 80, tone: 'light' },
+      { x: 342, width: 180, height: 28, lift: 120, tone: 'mid' },
+    ],
+  },
+  // Two cables are nearly out of the box, and the others still sit tight.
+  'cache-memory-and-eviction': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 34, lift: 290, tone: 'light' },
+      { x: 342, width: 190, height: 34, lift: 290, tone: 'mid' },
+      { x: 28, width: 190, height: 34, lift: 190, tone: 'mid' },
+      { x: 342, width: 60, height: 34, lift: 190, tone: 'light' },
+      { x: 158, width: 60, height: 34, lift: 90, tone: 'light' },
+      { x: 342, width: 190, height: 34, lift: 90, tone: 'mid' },
+    ],
+  },
+  // Long cables on the left and short ones on the right: what one got, and what the other gets.
+  'how-much-traffic-repeats': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 18, width: 200, height: 36, lift: 290, tone: 'mid' },
+      { x: 342, width: 50, height: 36, lift: 290, tone: 'light' },
+      { x: 18, width: 200, height: 36, lift: 190, tone: 'mid' },
+      { x: 342, width: 80, height: 36, lift: 190, tone: 'light' },
+      { x: 18, width: 200, height: 36, lift: 90, tone: 'mid' },
+      { x: 342, width: 30, height: 36, lift: 90, tone: 'light' },
+    ],
+  },
+  // Six cables in matching pairs, and one pair that only looks like a match.
+  'when-a-semantic-cache-is-wrong': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 200, tone: 'mid' },
+      { x: 342, width: 178, height: 30, lift: 200, tone: 'mid' },
+      { x: 28, width: 190, height: 30, lift: 100, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 100, tone: 'light' },
+    ],
+  },
+  // A winner on a podium: the cables stand on three steps.
+  'choosing-the-similarity-model': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 342, width: 190, height: 30, lift: 310, tone: 'mid' },
+      { x: 68, width: 150, height: 30, lift: 250, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 180, tone: 'mid' },
+      { x: 342, width: 110, height: 30, lift: 200, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 90, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 90, tone: 'mid' },
+    ],
+  },
+  // One of the six cables has another size: only that one has to be replaced.
+  'caches-that-match-more': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 30, lift: 300, tone: 'mid' },
+      { x: 342, width: 190, height: 30, lift: 300, tone: 'mid' },
+      { x: 28, width: 190, height: 30, lift: 200, tone: 'mid' },
+      { x: 342, width: 90, height: 14, lift: 208, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 100, tone: 'mid' },
+      { x: 342, width: 190, height: 30, lift: 100, tone: 'mid' },
+    ],
+  },
+  // Thick cables and thin ones share the work on both sides.
+  'routing-between-cheap-and-expensive-models': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 50, lift: 280, tone: 'light' },
+      { x: 342, width: 190, height: 14, lift: 300, tone: 'mid' },
+      { x: 28, width: 190, height: 14, lift: 210, tone: 'mid' },
+      { x: 342, width: 190, height: 50, lift: 190, tone: 'light' },
+      { x: 28, width: 190, height: 50, lift: 90, tone: 'light' },
+      { x: 342, width: 190, height: 14, lift: 110, tone: 'mid' },
+    ],
+  },
+  // Short cables, and one of them is much thicker than it looks at first.
+  'what-a-router-decides-on': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 128, width: 90, height: 26, lift: 300, tone: 'light' },
+      { x: 342, width: 90, height: 26, lift: 300, tone: 'mid' },
+      { x: 128, width: 90, height: 26, lift: 210, tone: 'mid' },
+      { x: 342, width: 90, height: 90, lift: 180, tone: 'light' },
+      { x: 128, width: 90, height: 26, lift: 110, tone: 'light' },
+      { x: 342, width: 90, height: 26, lift: 90, tone: 'mid' },
+    ],
+  },
+  // A die: six cables in two rows of three.
+  'routers-that-fall-short': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 98, width: 120, height: 40, lift: 290, tone: 'light' },
+      { x: 342, width: 120, height: 40, lift: 290, tone: 'light' },
+      { x: 98, width: 120, height: 40, lift: 180, tone: 'light' },
+      { x: 342, width: 120, height: 40, lift: 180, tone: 'light' },
+      { x: 98, width: 120, height: 40, lift: 70, tone: 'light' },
+      { x: 342, width: 120, height: 40, lift: 70, tone: 'mid' },
+    ],
+  },
+  // One very thick cable on the left, and five thin ones on the right.
+  'a-small-model-with-more-tries': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 18, width: 200, height: 130, lift: 130, tone: 'mid' },
+      { x: 342, width: 150, height: 24, lift: 330, tone: 'light' },
+      { x: 342, width: 150, height: 24, lift: 265, tone: 'light' },
+      { x: 342, width: 150, height: 24, lift: 200, tone: 'light' },
+      { x: 342, width: 150, height: 24, lift: 135, tone: 'light' },
+      { x: 342, width: 150, height: 24, lift: 70, tone: 'light' },
+    ],
+  },
+  // The biggest box of them all, with very small cables.
+  'is-the-bigger-model-better': {
+    face: { x: 218, width: 124, height: 420 },
+    bars: [
+      { x: 158, width: 60, height: 14, lift: 350, tone: 'light' },
+      { x: 342, width: 60, height: 14, lift: 350, tone: 'mid' },
+      { x: 158, width: 60, height: 14, lift: 230, tone: 'mid' },
+      { x: 342, width: 60, height: 14, lift: 230, tone: 'light' },
+      { x: 158, width: 60, height: 14, lift: 110, tone: 'light' },
+      { x: 342, width: 60, height: 14, lift: 110, tone: 'mid' },
+    ],
+  },
+  // The cables get longer and longer, and the box stays the same.
+  'how-much-reasoning-to-pay-for': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 178, width: 40, height: 26, lift: 340, tone: 'light' },
+      { x: 342, width: 70, height: 26, lift: 290, tone: 'light' },
+      { x: 118, width: 100, height: 26, lift: 230, tone: 'mid' },
+      { x: 342, width: 140, height: 26, lift: 180, tone: 'light' },
+      { x: 48, width: 170, height: 26, lift: 110, tone: 'light' },
+      { x: 342, width: 205, height: 26, lift: 60, tone: 'mid' },
+    ],
+  },
+  // One thick cable carries what five thin ones carried before.
+  'batching-the-work': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 38, width: 180, height: 18, lift: 330, tone: 'light' },
+      { x: 38, width: 180, height: 18, lift: 280, tone: 'light' },
+      { x: 38, width: 180, height: 18, lift: 230, tone: 'light' },
+      { x: 38, width: 180, height: 18, lift: 180, tone: 'light' },
+      { x: 38, width: 180, height: 18, lift: 130, tone: 'light' },
+      { x: 342, width: 200, height: 110, lift: 150, tone: 'mid' },
+    ],
+  },
+  // The cables on the left hang far out, as if they were waiting, and those on the right are very short.
+  'how-the-wait-feels': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 18, width: 200, height: 30, lift: 300, tone: 'light' },
+      { x: 342, width: 40, height: 30, lift: 300, tone: 'mid' },
+      { x: 18, width: 200, height: 30, lift: 200, tone: 'light' },
+      { x: 342, width: 40, height: 30, lift: 200, tone: 'mid' },
+      { x: 18, width: 200, height: 30, lift: 100, tone: 'light' },
+      { x: 342, width: 40, height: 30, lift: 100, tone: 'mid' },
+    ],
+  },
+  // Thin cables go in on the left, and thick ones come out on the right.
+  'output-tokens-set-the-time': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 12, lift: 310, tone: 'light' },
+      { x: 342, width: 190, height: 56, lift: 280, tone: 'light' },
+      { x: 28, width: 190, height: 12, lift: 210, tone: 'light' },
+      { x: 342, width: 190, height: 56, lift: 180, tone: 'mid' },
+      { x: 28, width: 190, height: 12, lift: 110, tone: 'light' },
+      { x: 342, width: 190, height: 56, lift: 80, tone: 'light' },
+    ],
+  },
+  // Cables in a line, one behind the other, all at the same height on each side.
+  'where-the-server-wait-comes-from': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 16, lift: 250, tone: 'light' },
+      { x: 342, width: 190, height: 16, lift: 250, tone: 'mid' },
+      { x: 28, width: 190, height: 16, lift: 222, tone: 'mid' },
+      { x: 342, width: 190, height: 16, lift: 222, tone: 'light' },
+      { x: 28, width: 190, height: 16, lift: 194, tone: 'light' },
+      { x: 342, width: 190, height: 16, lift: 194, tone: 'mid' },
+    ],
+  },
+  // Five short cables, and one that is very long.
+  'the-long-tail-of-output': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 342, width: 210, height: 40, lift: 190, tone: 'mid' },
+      { x: 168, width: 50, height: 26, lift: 300, tone: 'light' },
+      { x: 342, width: 50, height: 26, lift: 300, tone: 'light' },
+      { x: 168, width: 50, height: 26, lift: 200, tone: 'light' },
+      { x: 168, width: 50, height: 26, lift: 100, tone: 'light' },
+      { x: 342, width: 50, height: 26, lift: 100, tone: 'light' },
+    ],
+  },
+  // Each cable on the right starts late: it is much shorter than the one on the left.
+  'what-streaming-fixes': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 18, width: 200, height: 24, lift: 320, tone: 'mid' },
+      { x: 342, width: 90, height: 24, lift: 320, tone: 'light' },
+      { x: 18, width: 200, height: 24, lift: 220, tone: 'mid' },
+      { x: 342, width: 70, height: 24, lift: 220, tone: 'light' },
+      { x: 18, width: 200, height: 24, lift: 120, tone: 'mid' },
+      { x: 342, width: 50, height: 24, lift: 120, tone: 'light' },
+    ],
+  },
+  // Cables run side by side, in pairs at the same height.
+  'not-waiting-on-each-tool-call': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 20, lift: 310, tone: 'light' },
+      { x: 342, width: 190, height: 20, lift: 310, tone: 'mid' },
+      { x: 28, width: 190, height: 20, lift: 282, tone: 'mid' },
+      { x: 342, width: 190, height: 20, lift: 282, tone: 'light' },
+      { x: 28, width: 190, height: 20, lift: 100, tone: 'light' },
+      { x: 342, width: 190, height: 20, lift: 100, tone: 'mid' },
+    ],
+  },
+  // Six cables crowd around the same spot of the box.
+  'rate-limits-and-retries': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 24, lift: 250, tone: 'light' },
+      { x: 342, width: 190, height: 24, lift: 250, tone: 'mid' },
+      { x: 28, width: 190, height: 24, lift: 220, tone: 'mid' },
+      { x: 342, width: 190, height: 24, lift: 220, tone: 'light' },
+      { x: 28, width: 190, height: 24, lift: 190, tone: 'light' },
+      { x: 342, width: 190, height: 24, lift: 190, tone: 'mid' },
+    ],
+  },
+  // Each cable is there twice, one right above the other.
+  'retrying-without-doing-it-twice': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 24, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 24, lift: 268, tone: 'light' },
+      { x: 342, width: 190, height: 24, lift: 220, tone: 'mid' },
+      { x: 342, width: 190, height: 24, lift: 188, tone: 'mid' },
+      { x: 28, width: 190, height: 24, lift: 110, tone: 'light' },
+      { x: 28, width: 190, height: 24, lift: 78, tone: 'light' },
+    ],
+  },
+  // Six cables of one size, and one of them ends too soon.
+  'failures-you-do-not-see': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 300, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 200, tone: 'light' },
+      { x: 342, width: 120, height: 30, lift: 200, tone: 'light' },
+      { x: 28, width: 190, height: 30, lift: 100, tone: 'light' },
+      { x: 342, width: 190, height: 30, lift: 100, tone: 'light' },
+    ],
+  },
+  // The cables hang lower from one to the next, like a thing that is being switched off.
+  'when-the-model-is-retired': {
+    face: { x: 218, width: 124, height: 390 },
+    bars: [
+      { x: 28, width: 190, height: 26, lift: 340, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 290, tone: 'light' },
+      { x: 28, width: 190, height: 26, lift: 230, tone: 'light' },
+      { x: 342, width: 190, height: 26, lift: 170, tone: 'mid' },
+      { x: 28, width: 190, height: 26, lift: 110, tone: 'mid' },
+      { x: 342, width: 190, height: 26, lift: 50, tone: 'mid' },
+    ],
+  },
+  // Five cables have grown longer, and one has shrunk.
+  'an-upgrade-that-regresses': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 18, width: 200, height: 32, lift: 300, tone: 'light' },
+      { x: 342, width: 200, height: 32, lift: 300, tone: 'light' },
+      { x: 18, width: 200, height: 32, lift: 200, tone: 'light' },
+      { x: 342, width: 50, height: 32, lift: 200, tone: 'mid' },
+      { x: 18, width: 200, height: 32, lift: 100, tone: 'light' },
+      { x: 342, width: 200, height: 32, lift: 100, tone: 'light' },
+    ],
+  },
+  // Six thin cables, and nobody knows what each of them is for.
+  'what-an-integration-costs-to-keep': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 28, width: 190, height: 12, lift: 330, tone: 'light' },
+      { x: 342, width: 150, height: 12, lift: 290, tone: 'mid' },
+      { x: 98, width: 120, height: 12, lift: 230, tone: 'light' },
+      { x: 342, width: 200, height: 12, lift: 200, tone: 'light' },
+      { x: 18, width: 200, height: 12, lift: 130, tone: 'mid' },
+      { x: 342, width: 110, height: 12, lift: 80, tone: 'light' },
+    ],
+  },
 };
 
 /**
