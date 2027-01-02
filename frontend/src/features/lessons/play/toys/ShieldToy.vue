@@ -129,6 +129,13 @@ const showAnswer = async () => {
   letter-spacing: -0.05em;
 }
 
+/* The site header takes one more line here. */
+@media (max-width: 339.98px) {
+  .shield__headline {
+    scroll-margin-top: 9rem;
+  }
+}
+
 /* It only takes the focus from the pressed button. It is no control, so it has no ring. */
 .shield__headline:focus-visible {
   outline: none;
