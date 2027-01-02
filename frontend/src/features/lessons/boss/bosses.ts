@@ -1203,12 +1203,12 @@ export const BOSSES: Record<string, BossShape> = {
   'the-whole-repository-is-too-much': {
     face: { x: 218, width: 124, height: 344 },
     bars: [
-      { x: 26, width: 176, height: 44, lift: 260, tone: 'light' },
-      { x: 358, width: 176, height: 44, lift: 260, tone: 'light' },
-      { x: 8, width: 200, height: 44, lift: 130, tone: 'mid' },
-      { x: 352, width: 200, height: 44, lift: 130, tone: 'mid' },
-      { x: 20, width: 188, height: 44, lift: 0, tone: 'light' },
-      { x: 352, width: 188, height: 44, lift: 0, tone: 'light' },
+      { x: 26, width: 176, height: 98, lift: 206, tone: 'light' },
+      { x: 358, width: 176, height: 98, lift: 206, tone: 'light' },
+      { x: 8, width: 200, height: 98, lift: 103, tone: 'mid' },
+      { x: 352, width: 200, height: 98, lift: 103, tone: 'mid' },
+      { x: 20, width: 188, height: 98, lift: 0, tone: 'light' },
+      { x: 352, width: 188, height: 98, lift: 0, tone: 'light' },
     ],
   },
   // Six books that look exactly alike.
