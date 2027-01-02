@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. Evaluating LLM Output, from QUIZ-1555, has not started. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left. All 23 lessons of Evaluating LLM Output (QUIZ-1555 to QUIZ-1577) are built and reviewed, also on 2027-01-02 (`docs/notes/2027-01-02-e116-second-half-adversarial-review.md`). None of them is done until the user has played them and says that they ship. QUIZ-1581 and QUIZ-1582 hold two faults in the bank and its ledger.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -14315,7 +14315,7 @@ prove: ['llm_evaluation-03'],
 
 **Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The 20 words are what people say about 20 answers. The grader calls each of them fine, and the player finds that out from the last column.
 
-- The sentence is `People call this answer`. Its seven words are rude, vague, fine, wrong, silly, empty and unsafe, and the likeliest is fine, the third
+- The sentence is `People call this answer`. Its seven words are rude, unsafe, fine, wrong, silly, empty and vague, and the likeliest is fine, the third
 - The dial is called `Bad answers, of 20`, and a screen reader hears `3 bad answers`. The bars are labeled `What people say about the answers`
 - `chancesAt` is new: with `bad` of 20, fine gets `(20 - bad) / 20`, and the other six share the rest equally
 
@@ -16332,6 +16332,37 @@ of `references-that-do-not-exist`.
 
 ---
 
+### QUIZ-1581 · Say in the bank what the 14 graders graded
+
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the check of QUIZ-1561 against its row on 2027-01-02. The explanation of question 32 in `domain/src/llm-evaluation-questions/junior.ts` says that under 25% of the "invalid programs" were rejected. Claim `llm_evaluation-10` says that the 14 models judged feedback on code, over 366 programs, and question 6 says so, too.
+
+**Value alone:** a player reads the same thing about this study in both questions and in the lesson.
+
+**Work.** Look at source 16 of the ledger first, and say what was graded. Then change the one sentence in question 32, or the row, question 6 and the lesson if the source says programs.
+
+**Acceptance Criteria:**
+- The row, both questions and `can-a-judge-grade-correctness` name the same thing
+
+---
+
+### QUIZ-1582 · Say what the sources of claim 89 changed
+
+**Type:** Bug | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** the review of the second half of E116 on 2027-01-02, which read the papers. Claim `llm_evaluation-89` says that rewriting problems "into variants with the same meaning lowers the scores of every model tested". Only source 133 tells the problems again in other words. Source 132 changes the program code, and with a single change 9 of its 10 models rose at least once. Source 135 builds new problems that are harder on purpose, and GPT-4o did better on its easiest ones. Source 134 changes the values, and nobody read it for this review.
+
+**Value alone:** the row and four questions say what was measured. A player can't come away with "every model" when a paper shows exceptions.
+
+**Work.** Narrow the row and its boundary to what each source did. Then read the explanations of the questions that it keys, questions 20 and 74 in `junior.ts`, 93 in `senior.ts` and 40 in `staff.ts`, all in `domain/src/llm-evaluation-questions/`. Three of them say that rewording lowered every model tested. The lesson `fresh-and-rewritten-test-items` already names one study only.
+
+**Acceptance Criteria:**
+- The row says "every model" only where its sources do
+- No question on this claim says more than the row
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -16509,3 +16540,5 @@ of `references-that-do-not-exist`.
 | QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
 | QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
+| QUIZ-1581 | Say in the bank what the 14 graders graded | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
+| QUIZ-1582 | Say what the sources of claim 89 changed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
