@@ -1319,7 +1319,7 @@
           "claimId": "llm_evaluation-10",
           "role": "supports",
           "basis": "observed",
-          "note": "14 judges on 366 Python programs passed 96 percent of valid ones and rejected under 25 percent of invalid ones, 2025"
+          "note": "14 judges of feedback on 366 Python programs passed 96 percent of the valid feedback and rejected under 25 percent of the invalid, 2025"
         },
         {
           "claimId": "llm_evaluation-17",
@@ -2251,7 +2251,7 @@
           "claimId": "llm_evaluation-89",
           "role": "supports",
           "basis": "observed",
-          "note": "Rewrites with the same meaning lowered every tested model and could reorder them, 2024 and 2025."
+          "note": "Changing known problems without making the work harder usually lowered scores and could reorder the models, 2024 and 2025."
         },
         {
           "claimId": "llm_evaluation-31",

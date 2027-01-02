@@ -4241,7 +4241,7 @@ const seniorQuestions = [
         e: 'None of it',
         mmr: 300,
         tags: ['Benchmark Contamination', 'Rewording Cost'],
-        explanation: 'Rewording can cost points even when there\'s nothing to remember. The private test shows that cost: 9 points for a model that had read neither version. What\'s left of the 19 is about 10 points, and reading the public test is a fair explanation for those. All 19 would ignore the cost of rewording. Adding the two falls counts that cost twice. And \'none\' ignores that the public fall is twice as large. In studies from 2024 and 2025, rewording lowered the score of every model tested, by very different amounts. The subtraction is our own suggestion.',
+        explanation: 'Rewording can cost points even when there\'s nothing to remember. The private test shows that cost: 9 points for a model that had read neither version. What\'s left of the 19 is about 10 points, and reading the public test is a fair explanation for those. All 19 would ignore the cost of rewording. Adding the two falls counts that cost twice. And \'none\' ignores that the public fall is twice as large. In studies from 2024 and 2025, changing known problems usually lowered scores, by very different amounts. The subtraction is our own suggestion.',
         intent: {
             learningObjective: 'Estimate the part of a fall that memory can explain by subtracting a control',
             assessmentType: 'evidence-interpretation',

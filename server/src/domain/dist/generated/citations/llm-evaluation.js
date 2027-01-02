@@ -1255,9 +1255,9 @@ exports.citations = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-89",
-            "claim": "Rewriting benchmark problems into variants with the same meaning lowers the scores of every model tested and can reorder them",
+            "claim": "Changing known benchmark problems without making the work harder usually lowers the scores of the models tested and can reorder them",
             "grade": "strong",
-            "boundary": "10 popular code models, 2025. 21 code LLMs, 2025. 12 LLMs dropped 16.8 to 45.7 percent against MBPP+, 2025. Variable perturbation of GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024",
+            "boundary": "10 code models, 2025, program code changed with the same behavior: all fell with several changes at once, and some rose with a single one. 18 code models, 2025, problems told again in a new setting with the same solution. New values in GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024: one model rose, on TruthfulQA. The problems for 12 LLMs in 2025 are harder on purpose, so their fall of 16.8 to 45.7 points against MBPP+ is not evidence for this claim",
             "role": "key",
             "sources": [
                 {
@@ -4157,9 +4157,9 @@ exports.citations = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-89",
-            "claim": "Rewriting benchmark problems into variants with the same meaning lowers the scores of every model tested and can reorder them",
+            "claim": "Changing known benchmark problems without making the work harder usually lowers the scores of the models tested and can reorder them",
             "grade": "strong",
-            "boundary": "10 popular code models, 2025. 21 code LLMs, 2025. 12 LLMs dropped 16.8 to 45.7 percent against MBPP+, 2025. Variable perturbation of GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024",
+            "boundary": "10 code models, 2025, program code changed with the same behavior: all fell with several changes at once, and some rose with a single one. 18 code models, 2025, problems told again in a new setting with the same solution. New values in GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024: one model rose, on TruthfulQA. The problems for 12 LLMs in 2025 are harder on purpose, so their fall of 16.8 to 45.7 points against MBPP+ is not evidence for this claim",
             "role": "key",
             "sources": [
                 {
@@ -7897,9 +7897,9 @@ exports.citations = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-89",
-            "claim": "Rewriting benchmark problems into variants with the same meaning lowers the scores of every model tested and can reorder them",
+            "claim": "Changing known benchmark problems without making the work harder usually lowers the scores of the models tested and can reorder them",
             "grade": "strong",
-            "boundary": "10 popular code models, 2025. 21 code LLMs, 2025. 12 LLMs dropped 16.8 to 45.7 percent against MBPP+, 2025. Variable perturbation of GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024",
+            "boundary": "10 code models, 2025, program code changed with the same behavior: all fell with several changes at once, and some rose with a single one. 18 code models, 2025, problems told again in a new setting with the same solution. New values in GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024: one model rose, on TruthfulQA. The problems for 12 LLMs in 2025 are harder on purpose, so their fall of 16.8 to 45.7 points against MBPP+ is not evidence for this claim",
             "role": "key",
             "sources": [
                 {
@@ -9228,9 +9228,9 @@ exports.citations = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-89",
-            "claim": "Rewriting benchmark problems into variants with the same meaning lowers the scores of every model tested and can reorder them",
+            "claim": "Changing known benchmark problems without making the work harder usually lowers the scores of the models tested and can reorder them",
             "grade": "strong",
-            "boundary": "10 popular code models, 2025. 21 code LLMs, 2025. 12 LLMs dropped 16.8 to 45.7 percent against MBPP+, 2025. Variable perturbation of GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024",
+            "boundary": "10 code models, 2025, program code changed with the same behavior: all fell with several changes at once, and some rose with a single one. 18 code models, 2025, problems told again in a new setting with the same solution. New values in GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024: one model rose, on TruthfulQA. The problems for 12 LLMs in 2025 are harder on purpose, so their fall of 16.8 to 45.7 points against MBPP+ is not evidence for this claim",
             "role": "key",
             "sources": [
                 {
