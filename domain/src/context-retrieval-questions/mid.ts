@@ -147,7 +147,7 @@ const contextRetrievalMidQuestions = [
         e: 'A question about a longer code in the same kind of line',
         mmr: 200,
         tags: ['Long Context & Placement', 'Needle Tests'],
-        explanation: 'A hidden-line test can be passed by matching words. The vendor\'s question repeats "door code" and "Lab 3", while your users describe what they want in their own words. More places, a longer file or a longer code all leave the matching words in, so they test the same easy skill. Two benchmarks from 2024 and 2025 made this point. In one, GPT-4o fell from 99.3% to 69.7% at 32,000 tokens once the shared words were gone. Read any near-perfect score with the test question beside it.',
+        explanation: 'A hidden-line test can be passed by matching words. The vendor\'s question repeats "door code" and "Lab 3", while your users describe what they want in their own words. More places, a longer file or a longer code all leave the matching words in, so they test the same easy skill. Two benchmarks from 2024 and 2025 made this point. In one, the question and the hidden line shared few words. GPT-4o got 99.3% on short texts, and 69.7% at 32,000 tokens. Read any near-perfect score with the test question beside it.',
         intent: {
             learningObjective: 'Recognize that word overlap makes a hidden-line test easier than real use',
             assessmentType: 'evidence-interpretation',

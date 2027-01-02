@@ -3164,7 +3164,7 @@ exports.citations = {
             "claimId": "context_retrieval-17",
             "claim": "A model's effective context is far shorter than its advertised window: of 17 models claiming 32K tokens or more, only half performed satisfactorily at 32K",
             "grade": "strong",
-            "boundary": "2024 RULER results, replicated in 2025 where 11 of 13 models claiming 128K fell below half their short-context score at 32K, and in a 20-model study where only a few of the newest held accuracy above 64K",
+            "boundary": "2024 RULER results, replicated in 2025 where 11 of 13 models claiming at least 128K scored half or less of their short-context score at 32K, on a test whose questions share few words with the hidden sentence, and in a 20-model study where only a few of the newest held accuracy above 64K",
             "role": "key",
             "sources": [
                 {
@@ -5728,7 +5728,7 @@ exports.citations = {
             "claimId": "context_retrieval-18",
             "claim": "A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally",
             "grade": "strong",
-            "boundary": "Two independent 2024 and 2025 benchmarks. GPT-4o fell from 99.3 to 69.7 percent at 32K once the lexical overlap was removed",
+            "boundary": "Two independent 2024 and 2025 benchmarks. In the 2025 one, where the question and the needle share few words, GPT-4o scored 99.3 percent on texts of up to 1,000 tokens and 69.7 percent at 32K",
             "role": "key",
             "sources": [
                 {
