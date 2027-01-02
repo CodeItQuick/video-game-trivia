@@ -42,9 +42,11 @@ npm run start:frontend   # Vite dev server
 ## Test
 
 ```bash
-npm test                 # domain, server, frontend, and e2e
-npm run test:domain
-npm run e2e
+npm test                 # all four levels below
+npm run test:domain      # quiz logic, question banks, and lessons (Vitest)
+npm run test:server      # API (Vitest)
+npm run test:frontend    # Vue client (Vitest)
+npm run e2e              # whole app in a browser (Playwright)
 npm run lint:domain
 ```
 
