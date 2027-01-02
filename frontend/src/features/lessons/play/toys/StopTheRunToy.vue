@@ -593,7 +593,7 @@ onUnmounted(() => {
 
   /* The names stand beside the loop, in the space that this leaves on both sides. */
   .stop-run__loop {
-    width: 69%;
+    width: 66%;
   }
 
   .loop-step text {

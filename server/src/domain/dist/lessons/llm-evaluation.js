@@ -907,6 +907,11 @@ exports.whenJudgesAgree = {
         walkedIn: 'The same grade every time means it\'s right.',
         leaving: 'The same grade every time means it\'s steady. Check it against a person.',
     },
+    boss: {
+        belief: 'The same grade every time means it\'s right.',
+        leaving: 'The same grade every time means it\'s steady. Check it against a person.',
+        excuses: ['Ten out of ten!', 'It never changes its mind.', 'It sounds so sure.'],
+    },
     prove: ['llm_evaluation-81'],
     order: ['bet', 'play', 'decide', 'close', 'sources'],
 };

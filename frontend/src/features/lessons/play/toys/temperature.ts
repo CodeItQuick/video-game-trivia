@@ -200,6 +200,94 @@ const FORM_STOPS = [
   { forms: '50,000', temperature: 0.4 },
 ];
 
+/**
+How many of the ten pages that the search found are about something else. The more there are, the less
+sure the model is of the right town. QUIZ-1521.
+*/
+const WRONG_PAGE_STOPS = [
+  { wrongPages: '0 of 10', temperature: 0.4 },
+  { wrongPages: '2 of 10', temperature: 0.5 },
+  { wrongPages: '5 of 10', temperature: 0.7 },
+  { wrongPages: '8 of 10', temperature: 3 },
+  { wrongPages: '9 of 10', temperature: 6 },
+];
+
+/**
+How many searches a search trained on, and how many of 20 simple searches still work. QUIZ-1530.
+*/
+const SEARCH_STOPS = [
+  { searches: 'None', temperature: 3, simpleOnes: 18 },
+  { searches: '1,000', temperature: 2.4, simpleOnes: 17 },
+  { searches: '5,000', temperature: 2, simpleOnes: 15 },
+  { searches: '20,000', temperature: 1.7, simpleOnes: 12 },
+  { searches: '80,000', temperature: 1.5, simpleOnes: 10 },
+];
+
+/**
+How long the pieces of a guide are. Longer ones make a short fact less sure and long plans better. QUIZ-1534.
+*/
+const PIECE_STOPS = [
+  { words: '50', temperature: 0.4, goodPlans: 4 },
+  { words: '100', temperature: 0.5, goodPlans: 7 },
+  { words: '200', temperature: 0.7, goodPlans: 11 },
+  { words: '500', temperature: 1.2, goodPlans: 14 },
+  { words: '1,000', temperature: 3, goodPlans: 17 },
+];
+
+/**
+How many pages a search sends, and how often the right one is among them. QUIZ-1539.
+*/
+const SENT_PAGE_STOPS = [
+  { pages: '1', temperature: 3, pageFound: 6 },
+  { pages: '5', temperature: 0.6, pageFound: 14 },
+  { pages: '10', temperature: 0.5, pageFound: 17 },
+  { pages: '50', temperature: 0.7, pageFound: 19 },
+  { pages: '100', temperature: 1.2, pageFound: 20 },
+];
+
+const hasFewPages = (runs: Run[]): boolean => runs.some(run => run.temperature === 1 || run.temperature === 2);
+
+/**
+One run at 5 or 10 pages, and one at 50 or 100. From a single page on, both numbers still rise, so that stop doesn't count.
+*/
+export function hasFewAndManyPages(runs: Run[]): boolean {
+  return hasFewPages(runs) && runs.some(run => run.temperature >= 3);
+}
+
+/**
+How sure an older model is of a rule, by the page that the rule stands on. It gets all the pages each time. QUIZ-1544.
+*/
+const RULE_PAGE_STOPS = [
+  { page: 'Page 1', temperature: 0.5 },
+  { page: 'Page 25', temperature: 0.7 },
+  { page: 'Page 50', temperature: 1.2 },
+  { page: 'Page 75', temperature: 0.7 },
+  { page: 'Page 100', temperature: 0.5 },
+];
+
+const ALL_PAGES = 100;
+
+const hasEnd = (runs: Run[]): boolean => runs.some(run => run.temperature === 0 || run.temperature === 4);
+
+/**
+One run with the rule on the first or the last page, and one with it on the page in the middle.
+*/
+export function hasEndAndMiddle(runs: Run[]): boolean {
+  return hasEnd(runs) && runs.some(run => run.temperature === 2);
+}
+
+/**
+How much code from other files a model gets, and how many of 20 lines it finishes right when that code
+is cut into equal blocks. One line in 20 is the gap of the study. QUIZ-1553.
+*/
+const TOKEN_STOPS = [
+  { tokens: '2,000', temperature: 1, blocksRight: 9 },
+  { tokens: '3,000', temperature: 1, blocksRight: 9 },
+  { tokens: '4,000', temperature: 0.8, blocksRight: 10 },
+  { tokens: '6,000', temperature: 0.8, blocksRight: 10 },
+  { tokens: '8,000', temperature: 0.8, blocksRight: 10 },
+];
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -561,6 +649,217 @@ const SMALL_MODEL_TOY: Toy = {
   verdictLine: "Ask it for anything else, and it's lost. The big one isn't.",
 };
 
+const WRONG_PAGES_TOY: Toy = {
+  order: {
+    headline: 'Give it search.',
+    text: 'It finds ten pages and reads them all. Pick how many are about something else, and ask 20 times. The same model also answers without search.',
+  },
+  sentence: 'The painter was born in',
+  words: ['Ypres', 'Mons', 'Ghent', 'Aalst', 'Liège', 'Spa', 'Namur'],
+  topWord: 'Ghent',
+  hasOwnLines: true,
+  barsLabel: () => 'The chance of each town, with search',
+  dial: {
+    label: 'Pages about something else',
+    min: 0,
+    max: WRONG_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => WRONG_PAGE_STOPS[position]!.temperature,
+    spoken: setting => `${setting} pages`,
+  },
+  settingOf: temperature => WRONG_PAGE_STOPS.find(stop => stop.temperature === temperature)!.wrongPages,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 towns',
+  columns: { setting: 'Wrong pages', top: 'With search', other: { start: 'No search' } },
+  // The pages can't touch the answers without search.
+  otherResult: () => 6,
+  resultText: (setting, withSearch, noSearch) =>
+    `With ${setting} pages about something else, it got the town right ${timesText(withSearch)} out of ${DRAWS}. Without search it got it right ${timesText(noSearch)}.`,
+  hint: () => 'Now try it with far more wrong pages, or far fewer.',
+  answer: [0, 2, 4],
+  isBroken: hasRareAndFamous,
+  verdict: ['Good pages helped.', 'Wrong ones did harm.'],
+  verdictLine: 'With mostly wrong pages, it was right less often than with no search.',
+};
+
+const TENT_TOY: Toy = {
+  order: {
+    headline: 'Train the search.',
+    text: '20 shoppers want the one tent that\'s small, red and waterproof. The search keeps one list of numbers per tent. Pick how many searches like theirs it trains on. You also see how 20 simple searches do.',
+  },
+  sentence: 'The search finds the',
+  words: ['Oak', 'Pine', 'Cedar', 'Elm', 'Fir', 'Ash', 'Yew'],
+  topWord: 'Cedar',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(SEARCH_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each tent',
+  dial: {
+    label: 'Searches it trained on',
+    min: 0,
+    max: SEARCH_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => SEARCH_STOPS[stop]!.searches,
+  button: 'Search 20 times',
+  wordsLabel: 'The 20 hits',
+  columns: { setting: 'Training', top: 'Right tent', other: { start: 'Simple ones' } },
+  otherResult: stop => SEARCH_STOPS[stop]!.simpleOnes,
+  resultText: (setting, right, simpleOnes) => {
+    const training = setting === 'None' ? 'With no extra training' : `After training on ${setting} searches`;
+    return `${training} it found the right tent ${timesText(right)} out of ${DRAWS}, and ${simpleOnes} of ${DRAWS} simple searches worked.`;
+  },
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more training.' : 'Now try it with no extra training.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It still mostly misses the tent.', 'And the simple searches got worse.'],
+  verdictLine: 'All three wishes still have to fit into one list of numbers.',
+};
+
+const PIECES_TOY: Toy = {
+  order: {
+    headline: 'Find the best size.',
+    text: 'The AI answers from a campsite guide, cut into pieces. Pick how long they are. It gets one short question 20 times, and plans 20 whole weeks.',
+  },
+  sentence: 'The gate closes at',
+  words: ['8:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00'],
+  topWord: '9:00',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(PIECE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'Words in a piece',
+    min: 0,
+    max: PIECE_STOPS.length - 1,
+    step: 1,
+    start: 2,
+    temperatureAt: position => position,
+    spoken: setting => `${setting} words`,
+  },
+  settingOf: stop => PIECE_STOPS[stop]!.words,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 times',
+  columns: { setting: 'Words', top: 'Right time', other: { start: 'Good plans' } },
+  otherResult: stop => PIECE_STOPS[stop]!.goodPlans,
+  resultText: (setting, right, goodPlans) =>
+    `With ${setting} words in a piece it got the time right ${timesText(right)} out of ${DRAWS}, and ${goodPlans} of ${DRAWS} plans were good.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with much longer pieces.' : 'Now try it with the shortest pieces.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['Short pieces won one job.', 'Long ones won the other.'],
+  verdictLine: 'Longer pieces helped the plans, and made the closing time less sure.',
+};
+
+const sentPagesText = (setting: string): string => `${setting} ${setting === '1' ? 'page' : 'pages'}`;
+
+const SENT_PAGES_TOY: Toy = {
+  order: {
+    headline: 'Get the right page in.',
+    text: 'Somebody asks when the clinic closes. Pick how many pages the search sends, and ask 20 times. You also see how often the right page was among them.',
+  },
+  sentence: 'The clinic closes at',
+  words: ['4:00', '4:30', '5:00', '5:30', '6:00', '6:30', '7:00'],
+  topWord: '5:00',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(SENT_PAGE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'Pages it gets',
+    min: 0,
+    max: SENT_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: sentPagesText,
+  },
+  settingOf: stop => SENT_PAGE_STOPS[stop]!.pages,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Pages', top: 'Right answer', other: { start: 'Page found' } },
+  otherResult: stop => SENT_PAGE_STOPS[stop]!.pageFound,
+  resultText: (setting, right, pageFound) =>
+    `With ${sentPagesText(setting)} it got the answer right ${timesText(right)} out of ${DRAWS}. The right page was among them ${timesText(pageFound)}.`,
+  hint: (_setting, runs) => (hasFewPages(runs) ? 'Now try it with 50 or 100 pages.' : 'Now try it with 5 or 10 pages.'),
+  answer: [0, 2, 4],
+  isBroken: hasFewAndManyPages,
+  verdict: ['It found the page more often.', 'It got the answer less often.'],
+  verdictLine: 'Some of the extra pages look right, and aren\'t.',
+};
+
+const RULE_PAGE_TOY: Toy = {
+  order: {
+    headline: 'Hide one rule.',
+    text: 'An older model gets all 100 pages of a campsite\'s rules. Pick the page with the rule on quiet time, and ask for it 20 times.',
+  },
+  sentence: 'Quiet time starts at',
+  // The no-break spaces keep each time on one line on a narrow phone, so that all the bars stand on one line.
+  words: ['8\u{A0}pm', '9\u{A0}pm', '10\u{A0}pm', '11\u{A0}pm', '12\u{A0}am', '1\u{A0}am', '2\u{A0}am'],
+  topWord: '10\u{A0}pm',
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(RULE_PAGE_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each time',
+  dial: {
+    label: 'The page with the rule',
+    min: 0,
+    max: RULE_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => RULE_PAGE_STOPS[stop]!.page,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 answers',
+  columns: { setting: 'Rule on', top: 'Right time', other: { start: 'Pages it got' } },
+  otherResult: () => ALL_PAGES,
+  longest: ALL_PAGES,
+  resultText: (setting, right, pages) =>
+    `With the rule on ${setting.toLowerCase()} it got the time right ${timesText(right)} out of ${DRAWS}, with all ${pages} pages in front of it.`,
+  hint: (_setting, runs) => (hasEnd(runs) ? 'Now try it on page 50.' : 'Now try it on the first or the last page.'),
+  answer: [0, 2, 4],
+  isBroken: hasEndAndMiddle,
+  verdict: ['It got all 100 pages.', 'The place still mattered.'],
+  verdictLine: 'Many newer models find a single rule in the middle without trouble.',
+};
+
+const CODE_PIECES_TOY: Toy = {
+  order: {
+    headline: 'Cut it two ways.',
+    text: 'The model gets code from your other files: once as whole functions, and once as equal blocks of lines. Pick how much it gets, and have it finish a line 20 times each way.',
+  },
+  sentence: 'The next call is',
+  words: ['getDay', 'getName', 'getPrice', 'getSize', 'getTax', 'getCode', 'getBox'],
+  topWord: 'getPrice',
+  hasLongWords: true,
+  hasOwnLines: true,
+  chancesAt: stop => chancesAt(TOKEN_STOPS[stop]!.temperature),
+  barsLabel: () => 'The chance of each call, with one function per piece',
+  dial: {
+    label: 'Tokens from other files',
+    min: 0,
+    max: TOKEN_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => `${setting} tokens`,
+  },
+  settingOf: stop => TOKEN_STOPS[stop]!.tokens,
+  button: 'Run both 20 times',
+  wordsLabel: 'The 20 calls, with one function per piece',
+  columns: { setting: 'Tokens', top: 'Functions', other: { start: 'Blocks' } },
+  otherResult: stop => TOKEN_STOPS[stop]!.blocksRight,
+  resultText: (setting, byFunction, blocksRight) =>
+    `With ${setting} tokens, whole functions got the call right ${timesText(byFunction)} out of ${DRAWS}, and equal blocks ${timesText(blocksRight)}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now give it a lot more code.' : 'Now try it with 2,000 tokens.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['The neat cut was never ahead.', 'More code helped both.'],
+  verdictLine: 'The gaps are small: about one line in 20.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -574,6 +873,12 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-examples-teach': LABELS_TOY,
   'asking-a-modern-model-to-reason': EXTRA_LINE_TOY,
   'prompting-or-fine-tuning': SMALL_MODEL_TOY,
+  'when-retrieval-makes-it-worse': WRONG_PAGES_TOY,
+  'the-limit-of-one-vector': TENT_TOY,
+  'no-best-chunk-size': PIECES_TOY,
+  'more-passages-then-worse-answers': SENT_PAGES_TOY,
+  'lost-in-the-middle': RULE_PAGE_TOY,
+  'cutting-and-ordering-code-context': CODE_PIECES_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

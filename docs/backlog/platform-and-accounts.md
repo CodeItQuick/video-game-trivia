@@ -780,11 +780,15 @@ were open too. The sync was a manual step, and `sync-issues.mjs` closed no epic.
 - The first run on `main` closes QUIZ-1231, QUIZ-1233, QUIZ-1234, QUIZ-1236, QUIZ-1237, E98 and E99, and the board shows them as Done
 
 ### QUIZ-1293 · `check:tokens` fails on `main`, and no check runs it
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-1243 on 2026-12-24. `npm run check:tokens` in `frontend/` exits 1. It counts 177
 arbitrary sizes against 176 in the baseline, and 24 controls with no visible focus against 23. The
 counts are the same without the changes of QUIZ-1243, so an earlier change caused them. The checks of a pull
 request do not run this command.
+
+**Shipped:** 2027-01-02. The extra size was `align-[-1px]` on the status ring in `LessonList.vue`, from
+`d4414b42`, and it is the standard `top-px` now, in the same place on the screen. The count of controls with no visible focus was
+already back at 23. `checks.yml` has a `check-tokens` job, and an automatic Dependabot merge waits for it.
 
 **Value alone:** a control that loses its visible focus is found before the merge.
 
@@ -792,6 +796,23 @@ request do not run this command.
 - The new control with no visible focus has one, and the new arbitrary size is a token
 - `npm run check:tokens` exits 0, and no count of the baseline rises
 - `.github/workflows/checks.yml` runs it
+
+---
+
+### QUIZ-1579 · Count each control with no visible focus
+**Type:** Chore | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** the adversarial review of the first half of E116 on 2027-01-02. `focusVisibleGaps` in `frontend/scripts/check-tokens.mjs` counts files, and it skips each
+file that has `focus-visible` anywhere. A button with `outline-none` added to `AppButton.vue` left the count at 23. At the time 16 of the 91 `.vue` files were skipped
+like that, and a second bad control in one of the 23 counted files adds nothing either.
+
+**Value alone:** the check that runs on each pull request finds a new control that hides its focus, in any file.
+
+**Work.** Count the controls that take their outline away and have no focus style of their own, in place of the files. Set the new baseline in the same change.
+
+**Acceptance Criteria:**
+- A button with `outline-none` and no focus style raises the count in a file that already has a `focus-visible` rule
+- `npm run check:tokens` exits 0 on the branch, with the new baseline committed
 
 ---
 
@@ -2249,4 +2270,5 @@ Examples are `vite` 7 to 8 in `frontend` and `@fastify/static` 9 to 11 in `serve
 | QUIZ-1287 | Clear the Dependabot pull requests that are open                                                                              | E104 Automated Dependency Updates              | P2 | No        |
 | QUIZ-1288 | Decide how a major update is handled                                                                                          | E104 Automated Dependency Updates              | P2 | No        |
 | QUIZ-1292 | Close the issue of each finished ticket and epic after a merge                                                                | E10 Infrastructure                             | P2 | Yes       |
-| QUIZ-1293 | `check:tokens` fails on `main`, and no check runs it                                                                          | E10 Infrastructure                             | P3 | No        |
+| QUIZ-1293 | `check:tokens` fails on `main`, and no check runs it                                                                          | E10 Infrastructure                             | P3 | Yes       |
+| QUIZ-1579 | Count each control with no visible focus                                                                                      | E10 Infrastructure                             | P3 | No        |

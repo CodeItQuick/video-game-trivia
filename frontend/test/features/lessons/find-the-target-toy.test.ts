@@ -57,6 +57,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const REAL_USERS: PlayedLessonView = { ...LESSON, id: 'how-to-judge-a-retrieval-system' };
+const NEAREST: PlayedLessonView = { ...LESSON, id: 'reading-a-vector-search-benchmark' };
+const SMART_CUTS: PlayedLessonView = { ...LESSON, id: 'is-semantic-chunking-worth-it' };
+const FOUR_OTHER_PAGES: PlayedLessonView = { ...LESSON, id: 'placement-in-a-real-pipeline' };
+
 type Toy = ReturnType<typeof mountToy>;
 
 const mountToy = (lesson = LESSON) => mount(FindTheTargetToy, { props: { lesson }, attachTo: document.body });
@@ -312,7 +317,7 @@ describe('the request in six messages', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511 and QUIZ-1525.
 describe.each([
   {
     name: 'the same sum nine more times',
@@ -406,6 +411,59 @@ describe.each([
     status: 'All ten answers of the new model landed near the top right edge, away from the right answer.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'ten real users',
+    lesson: REAL_USERS,
+    headlines: ['Test your bot.', 'Ten out of ten.', 'Six good, four far off.'],
+    buttons: ['Run your ten tests', 'Let the users in'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten test questions sit close together in the middle.',
+    secrets: /four far off|Four didn|far from it|had thought of/,
+    status: 'Six of ten answers for real users landed in the middle. The other four are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the pages that helped',
+    lesson: NEAREST,
+    headlines: ['Find the nearest ten.', 'Ten out of ten.', 'Near, but not much help.'],
+    buttons: ['Run the search', 'Show what helped'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. The ten nearest pages sit close together in the middle.',
+    secrets: /not much help|other eight|further out|Nobody had counted/,
+    status: 'Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.',
+    answer: { cx: '330', cy: '470' },
+  },
+  {
+    name: 'the smart cuts',
+    lesson: SMART_CUTS,
+    headlines: ['Plain cuts first.', 'Now the smart splitter.', 'The same ring.'],
+    buttons: ['Run ten tests', 'Pay for the smart cuts'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten tests with plain cuts landed in a ring around the middle.',
+    secrets: /same ring|about as much|as far out as before|the bill had changed/,
+    status: 'The ten new tests landed in the same ring as the first ten, about as far from the middle.',
+    answer: { cx: '330', cy: '305' },
+  },
+  {
+    name: 'the four other pages',
+    lesson: FOUR_OTHER_PAGES,
+    headlines: ['Ten right answers.', 'Shuffle the other four.', 'Four answers moved.'],
+    buttons: ['Ask ten questions', 'Ask them again'],
+    firstShots: 10,
+    laterShots: 10,
+    // The same ten questions, so the first ten dots are gone.
+    shotsAtTheEnd: 10,
+    picture: 'A target. Ten answers sit close together in the middle.',
+    secrets: /answers moved|four didn|stayed right|far from it|had changed places/,
+    status: 'Six of ten answers are still in the middle. The other four are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -476,6 +534,34 @@ describe.each([
     hints: ['The middle is the right answer. Each dot is one answer from your old model.', 'It gets the same prompt, word for word. Put the circle where you think its ten answers will land.'],
     reason: 'Nobody had changed a word. The prompt was tuned to another model.',
     picture: 'A target. Ten answers of the old model sit close together in the middle. All ten answers of the new model landed near the top right edge, away from the right answer.',
+  },
+  {
+    name: 'ten real users',
+    lesson: REAL_USERS,
+    hints: ['The middle is a good answer. Each dot is one of your test questions.', 'Now ten real users ask what they like. Put the circle where you think the answers will land.'],
+    reason: 'You wrote the tests, so they only asked what you had thought of.',
+    picture: 'A target. Ten test questions sit close together in the middle. Six of ten answers for real users landed in the middle. The other four are far from it.',
+  },
+  {
+    name: 'the pages that helped',
+    lesson: NEAREST,
+    hints: ['The middle is a question. Each dot is a page, and the nearest ones are closest to the middle.', "It found the ten nearest pages, and that's all that this benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them."],
+    reason: 'The search did its job. Nobody had counted whether the nearest pages helped.',
+    picture: 'A target. The ten nearest pages sit close together in the middle. Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.',
+  },
+  {
+    name: 'the smart cuts',
+    lesson: SMART_CUTS,
+    hints: ['Each dot is one test of a search. The closer to the middle, the more answers it found.', 'It cuts where the topic changes, and it costs six times as much. Put the circle where you think its ten tests will land.'],
+    reason: 'It was the same search, with the same questions. Only the cuts and the bill had changed.',
+    picture: 'A target. Ten tests with plain cuts landed in a ring around the middle. The ten new tests landed in the same ring as the first ten, about as far from the middle.',
+  },
+  {
+    name: 'the four other pages',
+    lesson: FOUR_OTHER_PAGES,
+    hints: ['Each dot is the answer to one question. The middle is right. The bot gets five pages each time, with the right one on top.', 'The right page stays on top. The questions stay the same. Put the circle where you think the ten answers will land.'],
+    reason: 'The right page was on top each time. Only the four under it had changed places.',
+    picture: 'A target. Six of ten answers are still in the middle. The other four are far from it.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

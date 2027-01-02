@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
 import {
-  celebrityLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, labelFor, lineFor, notMentionedLineFor,
-  noTwoAlikeLineFor, primesLineFor, ruleLineFor, testCasesLineFor, tricksLineFor, wordingsLineFor,
+  allFilesLineFor, betterLabelFor, celebrityLineFor, cutsLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, keptHalfLineFor, labelFor, lessTextLineFor, lineFor,
+  notMentionedLineFor, noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tracedLineFor, tricksLineFor, wordingsLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
@@ -212,6 +212,123 @@ describe('the line under the verdict of reply 16', () => {
     [22, 'You drew 22%. It fell, but not that far.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = ruleLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1519.
+describe('the line under the verdict of the points that search added', () => {
+  it.each([
+    [10, 'You drew 10 points. It was far less than that.'],
+    [9, "You drew 9 points. That's a small gain, and it was smaller still."],
+    [5, "You drew 5 points. That's a small gain, and it was smaller still."],
+    [4, "You drew 4 points. That's close, and it was even less."],
+    [3, "You drew 3 points. That's close, and it was even less."],
+    [2, "You drew 2 points. That's right in the range."],
+    [1, "You drew 1 point. That's right in the range."],
+    [0, 'You drew 0 points. There was a gain, but only a small one.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = searchLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1528.
+describe('the line under the verdict of what came down to the search', () => {
+  it.each([
+    [86, "You drew 86%. It wasn't quite that much."],
+    [84, "You drew 84%. That's close. Most of it came down to the search."],
+    [64, "You drew 64%. That's close. Most of it came down to the search."],
+    [62, 'You drew 62%. The search had an even bigger part in it.'],
+    [30, 'You drew 30%. The search had an even bigger part in it.'],
+    [28, 'You drew 28%. It was most of it, and not a little.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = tracedLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1535.
+describe('the line under the verdict of the new cuts', () => {
+  it.each([
+    [97, "You drew 97%. It wasn't quite that many."],
+    [96, "You drew 96%. That's close. The cuts alone did that."],
+    [77, "You drew 77%. That's close. The cuts alone did that."],
+    [76, 'You drew 76%. You expected a gain, and it was larger than that.'],
+    [61, 'You drew 61%. You expected a gain, and it was larger than that.'],
+    [60, 'You drew 60%. Nothing but the cuts had changed, and the score jumped.'],
+    [50, 'You drew 50%. Nothing but the cuts had changed, and the score jumped.'],
+    [49, 'You drew 49%. The new cuts did no harm here. They helped a lot.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = cutsLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1540.
+describe('the line under the verdict of a quarter of the text', () => {
+  it.each([
+    [30, "You drew 30% better. It was less than that, even at best."],
+    [25, "You drew 25% better. That's close to the best result."],
+    [15, "You drew 15% better. That's close to the best result."],
+    [10, 'You drew 10% better. You expected a gain, and the best one was larger.'],
+    [5, 'You drew 5% better. You expected a gain, and the best one was larger.'],
+    [0, 'You drew no change. At best, it did better with less.'],
+    [-5, 'You drew 5% worse. It had about a quarter of the text, and at best it did better.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = lessTextLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+describe('the label of a bar for better or worse', () => {
+  it.each([
+    [20, '20% better'],
+    [0, 'No change'],
+    [-20, '20% worse'],
+  ])('names %i in words', (percent, expected) => {
+    const label = betterLabelFor(percent);
+
+    expect(label).toBe(expected);
+  });
+});
+
+// QUIZ-1545.
+describe('the line under the verdict of the models that kept half', () => {
+  it.each([
+    [13, 'You drew 13. All of them had room to spare, and only two kept half.'],
+    [10, 'You drew 10. All of them had room to spare, and only two kept half.'],
+    [9, 'You drew 9. You had your doubts, and it was even fewer.'],
+    [5, 'You drew 5. You had your doubts, and it was even fewer.'],
+    [4, "You drew 4. That's close, and it was even fewer."],
+    [3, "You drew 3. That's close, and it was even fewer."],
+    [2, "You drew 2. That's it exactly."],
+    [1, 'You drew 1. It was bad, but two of them did keep half.'],
+    [0, 'You drew 0. It was bad, but two of them did keep half.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = keptHalfLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1551.
+describe('the line under the verdict of the hidden file', () => {
+  it.each([
+    [90, 'You drew 90%. It had every other file, and most of its versions still failed.'],
+    [70, 'You drew 70%. It had every other file, and most of its versions still failed.'],
+    [69, 'You drew 69%. You had your doubts, and it was less than that.'],
+    [49, 'You drew 49%. You had your doubts, and it was less than that.'],
+    [48, "You drew 48%. That's close."],
+    [28, "You drew 28%. That's close."],
+    [27, 'You drew 27%. It did better than that, but it still failed more often than not.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = allFilesLineFor(guess);
 
     expect(line).toBe(expected);
   });

@@ -10,6 +10,7 @@ const NOT_FOOLED = 'You didn\'t trust the group, and that was right. But the gra
 
 // How far a dot is from the middle of the bullseye.
 const fromMiddle = ({ x, y }: Point) => Math.hypot(x - 330, y - 470);
+const averageFromMiddle = (shots: Point[]) => shots.reduce((total, shot) => total + fromMiddle(shot), 0) / shots.length;
 // And from the middle of the group near the top right edge.
 const fromGroup = ({ x, y }: Point) => Math.hypot(x - 540, y - 238);
 
@@ -300,7 +301,81 @@ describe('the best prompt on a new model', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
+// QUIZ-1525.
+describe('ten tests, and ten real users', () => {
+  const words = FIND_THE_TARGET['how-to-judge-a-retrieval-system']!;
+
+  it('lands six real users in the middle, and four far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toEqual([
+      { x: 338, y: 476 }, { x: 313, y: 461 }, { x: 345, y: 481 }, { x: 321, y: 489 }, { x: 349, y: 458 }, { x: 306, y: 483 },
+    ]);
+    expect(far).toEqual([{ x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 }]);
+  });
+
+  it('lands no real user on a test', () => {
+    const places = [...words.shots, ...words.laterShots!].map(({ x, y }) => `${x},${y}`);
+
+    expect(new Set(places).size).toBe(20);
+  });
+});
+
+// QUIZ-1532.
+describe('the nearest pages, and the ones that helped', () => {
+  const words = FIND_THE_TARGET['reading-a-vector-search-benchmark']!;
+
+  it('has two pages that helped among the nearest ten, and eight far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) <= 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toEqual([{ x: 347, y: 461 }, { x: 315, y: 481 }]);
+    expect(words.shots).toEqual(expect.arrayContaining(near));
+    expect(far).toHaveLength(8);
+  });
+
+  it('has all ten of the nearest pages in the middle', () => {
+    const near = words.shots.filter(shot => fromMiddle(shot) < 60);
+
+    expect(near).toHaveLength(10);
+    expect(near).toEqual(words.shots);
+  });
+});
+
+// QUIZ-1537.
+describe('plain cuts, and smart ones', () => {
+  const words = FIND_THE_TARGET['is-semantic-chunking-worth-it']!;
+
+  it('land in the same ring, as far from the middle on average', () => {
+    const plain = averageFromMiddle(words.shots);
+    const smart = averageFromMiddle(words.laterShots!);
+
+    expect(words.laterShots).toHaveLength(10);
+    expect(plain).toBeCloseTo(168, 0);
+    expect(smart).toBeCloseTo(166, 0);
+  });
+
+  it('cover no dot of each other', () => {
+    const gaps = words.laterShots!.flatMap(({ x, y }) => words.shots.map(shot => Math.hypot(shot.x - x, shot.y - y)));
+
+    // Each dot has a radius of 11.
+    expect(Math.min(...gaps)).toBeGreaterThan(22);
+  });
+});
+
+// QUIZ-1546.
+it('has six answers still in the middle after the four other pages moved, and four far from it', () => {
+  const later = FIND_THE_TARGET['placement-in-a-real-pipeline']!.laterShots!;
+
+  const near = later.filter(shot => fromMiddle(shot) <= 60);
+  const far = later.filter(shot => fromMiddle(shot) > 150);
+
+  expect(near).toHaveLength(6);
+  expect(far).toHaveLength(4);
+});
+
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511, QUIZ-1525, QUIZ-1532, QUIZ-1537 and QUIZ-1546.
 describe('the line for a circle of the player', () => {
   const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
   const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
@@ -316,6 +391,14 @@ describe('the line for a circle of the player', () => {
   const NOT_LISTENING = 'You didn\'t expect it to listen, and it didn\'t.';
   const HITS_AGAIN = 'It was the best prompt for the old model. The new one missed every time.';
   const SAW_IT_COMING = 'You saw that coming. All ten are off in the same way.';
+  const SIX_AS_TESTED = 'Six landed in the middle, as in your tests. Four didn\'t come close.';
+  const FOUR_MISSED = 'Six were as good as in your tests. The other four missed, each in its own direction.';
+  const NEAREST_HELP = 'Two of the pages that helped were among the nearest, and eight weren\'t.';
+  const FURTHER_OUT = 'Eight of the pages that helped were further out, each in its own direction. Two were among the nearest.';
+  const IN_THE_MIDDLE = 'You put it in the middle. The dots stayed about as far out as before.';
+  const ABOUT_AS_MUCH = 'Some landed a bit closer, and some a bit further out. Together, they found about as much.';
+  const SIX_STAYED = 'Six stayed right, and four didn\'t.';
+  const FOUR_LEFT = 'Six stayed in the middle, and four landed far from it.';
   const A_MISS = 'You expected a miss, and it was one. All ten are off in the same way.';
 
   it.each<[string, string, Point, string]>([
@@ -339,6 +422,14 @@ describe('the line for a circle of the player', () => {
     ['prompts-do-not-travel-between-models', '91 from the group', { x: 631, y: 238 }, A_MISS],
     ['prompts-do-not-travel-between-models', '90 from the middle', { x: 420, y: 470 }, HITS_AGAIN],
     ['prompts-do-not-travel-between-models', '91 from the middle', { x: 421, y: 470 }, A_MISS],
+    ['how-to-judge-a-retrieval-system', '90 from the middle', { x: 420, y: 470 }, SIX_AS_TESTED],
+    ['how-to-judge-a-retrieval-system', '91 from the middle', { x: 421, y: 470 }, FOUR_MISSED],
+    ['reading-a-vector-search-benchmark', '90 from the middle', { x: 420, y: 470 }, NEAREST_HELP],
+    ['reading-a-vector-search-benchmark', '91 from the middle', { x: 421, y: 470 }, FURTHER_OUT],
+    ['is-semantic-chunking-worth-it', '90 from the middle', { x: 420, y: 470 }, IN_THE_MIDDLE],
+    ['is-semantic-chunking-worth-it', '91 from the middle', { x: 421, y: 470 }, ABOUT_AS_MUCH],
+    ['placement-in-a-real-pipeline', '90 from the middle', { x: 420, y: 470 }, SIX_STAYED],
+    ['placement-in-a-real-pipeline', '91 from the middle', { x: 421, y: 470 }, FOUR_LEFT],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 

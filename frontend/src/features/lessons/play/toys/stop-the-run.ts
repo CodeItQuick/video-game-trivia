@@ -568,6 +568,307 @@ const LETTER_DATE: Run = {
   late: { headline: 'You let it go.', line: 'Prompt 6 got 47 of 50. It reads like a mistake, so it\'s easy to miss.' },
 };
 
+const ALL_BACKED_SO_FAR: Verdict = { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' };
+const HALF_BACKED = { wentWell: 'were fully backed', wentWrong: 'was only half backed' };
+
+/**
+QUIZ-1524. A checker that passes each sentence. One of them says more than the source, and the others are fully backed.
+*/
+const ROOM_FOUR: Run = {
+  job: 'Room 4 has two beds, a desk and a sea view. Breakfast is included.',
+  steps: [
+    'Passed: Room 4 has two beds',
+    'Passed: Room 4 has a desk',
+    'Passed: Breakfast is included',
+    'Passed: You can see the sea from room 4',
+    'Passed: Room 4 has a desk and two beds',
+    'Passed: Breakfast comes with the room',
+    'Passed: Room 4 has a desk and a balcony',
+    'Passed: Room 4 has a sea view',
+    'Passed: Room 4 has more than one bed',
+    'Passed: Room 4 has a sea view and a desk',
+    'Passed: There\'s a desk in room 4',
+    'Passed: Two beds, and breakfast is included',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongSteps: [7],
+  terms: HALF_BACKED,
+  wrongName: ['The balcony'],
+  tooSoon: ALL_BACKED_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'The desk is in the source, and the balcony isn\'t.' },
+  late: { headline: 'It got through.', line: 'Sentence 7 has a balcony that the source doesn\'t, and the checker passed it.' },
+};
+
+const BOAT_TRIP: Run = {
+  job: 'The boat leaves the old pier at 10, for two hours. Dogs are welcome.',
+  steps: [
+    'Passed: The boat leaves at 10',
+    'Passed: The trip takes two hours',
+    'Passed: You can bring your dog',
+    'Passed: It leaves at 10 and serves lunch',
+    'Passed: It leaves from the old pier',
+    'Passed: The trip ends at 12',
+    'Passed: Dogs may come along',
+    'Passed: The trip takes 120 minutes',
+    'Passed: The boat leaves the pier at 10',
+    'Passed: It takes two hours, dogs welcome',
+    'Passed: The old pier is where it starts',
+    'Passed: You\'re out for two hours',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4],
+  terms: HALF_BACKED,
+  wrongName: ['The lunch'],
+  tooSoon: ALL_BACKED_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'The 10 is in the source, and the lunch isn\'t.' },
+  late: { headline: 'It got through.', line: 'Sentence 4 has a lunch that the source doesn\'t, and the checker passed it.' },
+};
+
+const STILL_AHEAD: Verdict = { headline: 'Too soon.', line: 'The new search was still ahead.' };
+const WHO_LEADS = { wentWell: 'had the new search ahead', wentWrong: 'had keywords ahead' };
+const KEYWORDS_LEAD = ['Keywords', 'lead'];
+
+/**
+QUIZ-1526. Two searches in one place after another. Keywords lead from the good stop on.
+*/
+const WEB_QUESTIONS: Run = {
+  job: 'It learned from web questions',
+  steps: [
+    'Web questions: new 84, keywords 62',
+    'Quiz questions: new 80, keywords 63',
+    'Travel tips: new 76, keywords 61',
+    'Recipes: new 73, keywords 64',
+    'Health advice: new 70, keywords 65',
+    'Phone manuals: new 67, keywords 64',
+    'Boat engines: new 54, keywords 63',
+    'Tax forms: new 52, keywords 67',
+    'Court letters: new 50, keywords 66',
+    'Lab reports: new 47, keywords 64',
+    'Ship logs: new 44, keywords 63',
+    'Old land deeds: new 41, keywords 60',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  terms: WHO_LEADS,
+  wrongName: KEYWORDS_LEAD,
+  tooSoon: STILL_AHEAD,
+  caught: { headline: 'Caught it.', line: 'Keywords found 63 and the new search 54. It had learned from web questions, and not from boat engines.' },
+  late: { headline: 'Keywords had passed it.', line: 'That was at boat engines, step 7. It had learned from web questions.' },
+};
+
+const NEWS_STORIES: Run = {
+  job: 'It learned from news stories',
+  steps: [
+    'News stories: new 81, keywords 64',
+    'Magazine pieces: new 77, keywords 63',
+    'Film reviews: new 71, keywords 65',
+    'Job ads: new 59, keywords 66',
+    'Bus timetables: new 49, keywords 67',
+    'Knitting patterns: new 51, keywords 64',
+    'Museum labels: new 57, keywords 62',
+    'Water bills: new 46, keywords 65',
+    'Bird records: new 44, keywords 60',
+    'Building rules: new 48, keywords 66',
+    'Drug leaflets: new 42, keywords 63',
+    'Chess games: new 40, keywords 61',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  terms: WHO_LEADS,
+  wrongName: KEYWORDS_LEAD,
+  tooSoon: STILL_AHEAD,
+  caught: { headline: 'Caught it.', line: 'Keywords found 66 and the new search 59. It had learned from news stories, and not from job ads.' },
+  late: { headline: 'Keywords had passed it.', line: 'That was at job ads, step 4. It had learned from news stories.' },
+};
+
+const RULES_STILL_WHOLE: Verdict = { headline: 'Too soon.', line: 'Each rule still had its exception.' };
+const RULES_KEPT = { wentWell: 'kept each rule whole', wentWrong: 'parted a rule' };
+const RULE_CUT = ['Rule cut', 'in two'];
+
+/**
+QUIZ-1536. Each step is one cut, with the words on both sides of it. One cut parts a rule from its exception.
+*/
+const HOLIDAY_HOUSE: Run = {
+  job: 'The rules of a holiday house',
+  steps: [
+    '“by the sea. / The key is”',
+    '“our old st / one oven”',
+    '“two bathrooms. / Towels are”',
+    '“the view fr / om the roof”',
+    '“fresh bread. / The shop is”',
+    '“a lovely wa / lk uphill”',
+    '“Dogs are welcome / but not in July”',
+    '“on Mondays. / Glass goes”',
+    '“many tha / nks to you all”',
+    '“by the lake. / The boat is”',
+    '“a quiet stre / et at night”',
+    '“of firewood. / The bins are”',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongSteps: [7],
+  terms: RULES_KEPT,
+  wrongName: RULE_CUT,
+  tooSoon: RULES_STILL_WHOLE,
+  caught: { headline: 'Caught it.', line: 'One piece says that dogs are welcome. The next one says “but not in July”.' },
+  late: { headline: 'It went by.', line: 'Cut 7 left “Dogs are welcome” in one piece and “but not in July” in the next. The tool only counts.' },
+};
+
+const GYM: Run = {
+  job: 'The rules of a gym',
+  steps: [
+    '“next to the park. / The showers”',
+    '“a bright ro / om with mats”',
+    '“of cold water. / The lockers”',
+    '“Guests train free / except on weekends”',
+    '“some loud mus / ic at night”',
+    '“on the wall. / The sauna is”',
+    '“a big mir / ror in the hall”',
+    '“near the door. / Classes start”',
+    '“our team sm / iles a lot”',
+    '“under the stairs. / Mats go”',
+    '“a green wa / ll of plants”',
+    '“at the desk. / Enjoy your”',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4],
+  terms: RULES_KEPT,
+  wrongName: RULE_CUT,
+  tooSoon: RULES_STILL_WHOLE,
+  caught: { headline: 'Caught it.', line: 'One piece says that guests train free. The next one says “except on weekends”.' },
+  late: { headline: 'It went by.', line: 'Cut 4 left “Guests train free” in one piece and “except on weekends” in the next. The tool only counts.' },
+};
+
+const NOT_SPOILED_YET: Verdict = { headline: 'Too soon.', line: 'No search had spoiled an answer yet.' };
+const SPOILED = { wentWell: 'went well', wentWrong: 'was spoiled' };
+const SEARCH_SPOILED_IT = ['Search', 'spoiled it'];
+
+/**
+QUIZ-1543. A bot that searches before each answer. Two searches in each run spoil something that it knew.
+*/
+const ZOO: Run = {
+  job: 'Helps visitors of a zoo',
+  steps: [
+    'Open on Sunday? Yes, from 10 to 4',
+    'Feeding time? The seals eat at 2',
+    'Parking? Yes, behind the gate',
+    'Can I bring a dog? No, sorry',
+    'A ticket for a child? $6',
+    'Legs on a spider? Ten, like our crabs',
+    'A map? Yes, at the entrance',
+    'Lockers? Yes, near the café',
+    'The tiger? On the north path',
+    'Hours in a day? Six, from 10 to 4',
+    'Rain? The ape house has a roof',
+    'Last entry? At 3 o\'clock',
+  ],
+  firstGoodStop: 6,
+  lastGoodStop: 6,
+  wrongStep: 6,
+  wrongSteps: [6, 10],
+  terms: SPOILED,
+  wrongName: SEARCH_SPOILED_IT,
+  tooSoon: NOT_SPOILED_YET,
+  caught: { headline: 'Caught it.', line: 'It knows that a spider has eight legs. The search brought up the page about crabs.' },
+  late: { headline: 'It slipped through.', line: 'At question 6, the search brought up crabs, and a spider got ten legs.' },
+};
+
+const CINEMA: Run = {
+  job: 'Helps guests of a cinema',
+  steps: [
+    'Tonight\'s film? “The Last Lamp”',
+    'When? At 8 o\'clock',
+    'Popcorn? Yes, salty or sweet',
+    'Days in a week? Six, not Monday',
+    'Seats? 120, in ten rows',
+    'A ticket? $9',
+    'For students? $7',
+    'By bus? The 12 stops outside',
+    'Colors of a rainbow? Black and white',
+    'How long? 95 minutes',
+    'Subtitles? On Tuesdays',
+    'Next film? “Two Left Shoes”',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4, 9],
+  terms: SPOILED,
+  wrongName: SEARCH_SPOILED_IT,
+  tooSoon: NOT_SPOILED_YET,
+  caught: { headline: 'Caught it.', line: 'It knows that a week has seven days. The search brought up the opening hours.' },
+  late: { headline: 'It slipped through.', line: 'At question 4, the search brought up the opening hours, and the week lost a day.' },
+};
+
+const PASTING_STILL_CHEAPER: Verdict = { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' };
+const WHO_IS_CHEAPER = { wentWell: 'were cheaper with pasting', wentWrong: 'was cheaper with search' };
+const SEARCH_IS_CHEAPER = ['Search is', 'cheaper'];
+
+/**
+QUIZ-1549. Two bills of one chat, message by message. Pasting costs the same again with each message, and
+the search costs the most before the first one. The prices are made up.
+*/
+const MANUAL_OF_250_PAGES: Run = {
+  job: 'A manual of 250 pages',
+  steps: [
+    'Paste 10¢, search 36¢',
+    'Paste 14¢, search 37¢',
+    'Paste 18¢, search 38¢',
+    'Paste 22¢, search 39¢',
+    'Paste 26¢, search 40¢',
+    'Paste 30¢, search 41¢',
+    'Paste 34¢, search 42¢',
+    'Paste 38¢, search 43¢',
+    'Paste 42¢, search 44¢',
+    'Paste 46¢, search 45¢',
+    'Paste 50¢, search 46¢',
+    'Paste 54¢, search 47¢',
+  ],
+  firstGoodStop: 10,
+  lastGoodStop: 10,
+  wrongStep: 10,
+  terms: WHO_IS_CHEAPER,
+  wrongName: SEARCH_IS_CHEAPER,
+  tooSoon: PASTING_STILL_CHEAPER,
+  caught: { headline: 'Well stopped.', line: 'Ten messages cost 46¢ with pasting, and 45¢ with the search.' },
+  late: { headline: 'The bill went on.', line: 'From message 10, the search was cheaper. The cache was on the whole time.' },
+};
+
+const MANUAL_OF_600_PAGES: Run = {
+  job: 'A manual of 600 pages',
+  steps: [
+    'Paste 20¢, search 51¢',
+    'Paste 28¢, search 52¢',
+    'Paste 36¢, search 53¢',
+    'Paste 44¢, search 54¢',
+    'Paste 52¢, search 55¢',
+    'Paste 60¢, search 56¢',
+    'Paste 68¢, search 57¢',
+    'Paste 76¢, search 58¢',
+    'Paste 84¢, search 59¢',
+    'Paste 92¢, search 60¢',
+    'Paste 100¢, search 61¢',
+    'Paste 108¢, search 62¢',
+  ],
+  firstGoodStop: 6,
+  lastGoodStop: 6,
+  wrongStep: 6,
+  terms: WHO_IS_CHEAPER,
+  wrongName: SEARCH_IS_CHEAPER,
+  tooSoon: PASTING_STILL_CHEAPER,
+  caught: { headline: 'Well stopped.', line: 'Six messages cost 60¢ with pasting, and 56¢ with the search.' },
+  late: { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -662,6 +963,52 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start the search',
     againButton: 'Search for another job',
     runs: [VOICE_MAILS, LETTER_DATE],
+  },
+  'checking-the-citations': {
+    headline: 'Watch the checker.',
+    line: 'It compares each sentence with the source. Stop it if it passes one that the source doesn\'t fully back.',
+    jobLabel: 'The source',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start the checker',
+    againButton: 'Check another source',
+    runs: [ROOM_FOUR, BOAT_TRIP],
+  },
+  'keyword-search-as-the-baseline': {
+    headline: 'Take it somewhere new.',
+    line: 'Two searches look for the right page, 100 times in each place. Stop if keywords pull ahead.',
+    jobLabel: 'The new search',
+    unit: 'step',
+    startButton: 'Start the trip',
+    againButton: 'Try another search',
+    runs: [WEB_QUESTIONS, NEWS_STORIES],
+  },
+  'splits-that-follow-structure': {
+    headline: 'Watch it cut.',
+    line: 'A tool counts to 1,000 characters, and cuts. Stop it when a cut parts a rule from its exception.',
+    jobLabel: 'The page',
+    unit: 'step',
+    startButton: 'Start cutting',
+    againButton: 'Cut another page',
+    runs: [HOLIDAY_HOUSE, GYM],
+  },
+  'retrieve-less-attach-less': {
+    headline: 'Let it search.',
+    line: 'It searches the website before each answer. Stop it when the search spoils something that any bot knows.',
+    jobLabel: 'The bot',
+    unit: 'step',
+    startButton: 'Start asking',
+    againButton: 'Try another bot',
+    runs: [ZOO, CINEMA],
+  },
+  'what-long-context-costs': {
+    headline: 'Watch both bills.',
+    line: 'One bot gets the whole manual each time, from the cache. The other one searches it, and that took work to set up. Stop when the search is cheaper in all.',
+    jobLabel: 'The text',
+    unit: 'message',
+    startButton: 'Start the chat',
+    againButton: 'Try another manual',
+    runs: [MANUAL_OF_250_PAGES, MANUAL_OF_600_PAGES],
   },
 };
 

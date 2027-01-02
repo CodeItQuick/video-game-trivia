@@ -580,6 +580,291 @@ export const PHOTO_CASES: LensFile = {
 };
 
 /**
+QUIZ-1523. The sentences of an AI answer, each with a link, and the glass opens the source. In the second answer no sentence has a flag.
+*/
+export const ISLAND_ANSWER: LensFile = {
+  name: 'The answer',
+  question: 'Can you use this answer?',
+  lead: 'You asked an AI about a small island. Each sentence has a link to a real source, and a teammate flagged three. You have time to open five.',
+  clean: 'The source says so, too.',
+  isFlagEmpty: true,
+  found: 'The link works, and the source is real. It just doesn\'t say that.',
+  missed: 'It had a link like all the others. Only the source shows that it isn\'t backed.',
+  missedOnFlags: 'The odd ones were all backed. The one that wasn\'t sounded fine.',
+  endButton: 'Use the answer',
+  lines: [
+    { text: 'It has 400 residents' },
+    { text: 'The ferry takes 50 minutes' },
+    { text: 'It has more goats than people', flag: 'Sounds odd' },
+    { text: 'The last shop closes at 6' },
+    { text: 'You can rent bikes at the harbor' },
+    { text: 'Dogs are allowed on the beach' },
+    { text: 'The lighthouse is pink', flag: 'Sounds odd' },
+    { text: 'The museum is free on Mondays' },
+    { text: 'The bakery opens at 7' },
+    { text: 'The hotel has 12 rooms' },
+    { text: 'The ferry runs all winter', bug: 'The source says: “It may run in winter.”' },
+    { text: 'Cars aren\'t allowed', flag: 'Sounds odd' },
+    { text: 'There\'s one cash machine' },
+    { text: 'The campsite is by the lake' },
+  ],
+};
+
+export const E_BIKE_ANSWER: LensFile = {
+  name: 'The answer',
+  question: 'Can you use this answer?',
+  lead: 'You asked about an e-bike. Each sentence has a link, and there are no flags. You have time to open five.',
+  clean: 'The source says so, too.',
+  found: 'The link works, and the source is real. It just doesn\'t say that.',
+  missed: 'It had a link like all the others. Only the source shows that it isn\'t backed.',
+  endButton: 'Use the answer',
+  lines: [
+    { text: 'It weighs 24 kilos' },
+    { text: 'It comes in three colors' },
+    { text: 'It folds in half' },
+    { text: 'The seat fits most riders' },
+    { text: 'The lights come on by themselves' },
+    { text: 'One charge lasts 90 kilometers', bug: 'The source doesn\'t say how far it goes.' },
+    { text: 'The key also locks the battery' },
+    { text: 'The basket costs extra' },
+    { text: 'It has eight gears' },
+    { text: 'You can charge it indoors' },
+    { text: 'The tires are wide' },
+    { text: 'The frame is made of steel' },
+    { text: 'The bell is on the left' },
+    { text: 'The guarantee lasts two years' },
+  ],
+};
+
+/**
+QUIZ-1529. The hits of a search by meaning, with the best score at the top. One says the opposite of what was asked.
+*/
+export const ROOMS_WITHOUT_STAIRS: LensFile = {
+  name: 'The hits',
+  question: 'Can this list go out?',
+  lead: 'A guest on crutches wants a room without stairs. The search found 14. A teammate flagged the three lowest scores. You have time to read five.',
+  clean: 'No stairs here.',
+  isFlagEmpty: true,
+  found: 'It had one of the best scores, and you read it anyway.',
+  missed: 'It had one of the best scores. It\'s about rooms and stairs, and that\'s mostly what the score goes by.',
+  missedOnFlags: 'The lowest scores were fine. The one with the stairs had one of the best.',
+  endButton: 'Send the list',
+  lines: [
+    { text: 'The Garden Room · 0.89' },
+    { text: 'The Mill House · 0.89' },
+    { text: 'The Lake Room · 0.88', bug: 'There are 40 stairs up to it.' },
+    { text: 'The Blue Door · 0.88' },
+    { text: 'The Orchard · 0.87' },
+    { text: 'The Bakery Flat · 0.87' },
+    { text: 'The Station Inn · 0.86' },
+    { text: 'The Beach Hut · 0.86' },
+    { text: 'The Stone Barn · 0.85' },
+    { text: 'The Corner House · 0.85' },
+    { text: 'The Old School · 0.84' },
+    { text: 'The Long Barn · 0.83', flag: 'Lowest scores' },
+    { text: 'The Boathouse · 0.83', flag: 'Lowest scores' },
+    { text: 'The Forge · 0.82', flag: 'Lowest scores' },
+  ],
+};
+
+export const STORIES_WITHOUT_A_WOLF: LensFile = {
+  name: 'The hits',
+  question: 'Can this list go out?',
+  lead: 'A father wants bedtime stories without a wolf. The search found 14. No flags this time. You have time to read five.',
+  clean: 'No wolf here.',
+  found: 'Its score was about as good as the others, and you read it anyway.',
+  missed: 'Its score was about as good as the others. Only reading it tells you about the wolf.',
+  endButton: 'Send the list',
+  lines: [
+    { text: 'The Lost Mitten · 0.89' },
+    { text: 'The Moon Boat · 0.89' },
+    { text: 'Goodnight, Hedgehog · 0.88' },
+    { text: 'The Baker\'s Cat · 0.88' },
+    { text: 'Three Little Boats · 0.87' },
+    { text: 'A Walk in the Snow · 0.87', bug: 'There\'s a wolf in it.' },
+    { text: 'The Sleepy Train · 0.86' },
+    { text: 'Grandma\'s Garden · 0.86' },
+    { text: 'The Red Kite · 0.85' },
+    { text: 'The Owl Next Door · 0.85' },
+    { text: 'A Bear at Breakfast · 0.84' },
+    { text: 'The Last Pancake · 0.83' },
+    { text: 'The Paper Crown · 0.83' },
+    { text: 'The Quiet Lighthouse · 0.82' },
+  ],
+};
+
+/**
+QUIZ-1533. Text that a tool took out of a PDF. The glass shows the page itself.
+*/
+export const BAKERY_TEXT: LensFile = {
+  name: 'The saved text',
+  question: 'Can the bot use this?',
+  lead: 'A tool took this text out of a PDF. One line is wrong. A teammate flagged three that look odd. You have time to hold five beside the page.',
+  clean: 'The page says the same.',
+  isFlagEmpty: true,
+  found: 'The line looked fine, and you checked it anyway.',
+  missed: 'The line looks fine. Only the page shows that a digit went wrong.',
+  missedOnFlags: 'The odd lines were right. The wrong one looked fine.',
+  endButton: 'Give it to the bot',
+  lines: [
+    { text: 'Open from 7 to 5' },
+    { text: 'Rye (1/2), $3', flag: 'Looks odd' },
+    { text: 'White loaf, $4' },
+    { text: 'Bun x 6, $5', flag: 'Looks odd' },
+    { text: 'Apple cake, $24' },
+    { text: 'Cheesecake, $38' },
+    { text: 'Plum tart, $26' },
+    { text: 'Pick up until 4' },
+    { text: 'N.B. closed in Aug.', flag: 'Looks odd' },
+    { text: 'Cookies, 12 for $9' },
+    { text: 'Carrot cake, $18', bug: 'The page says $48.' },
+    { text: 'Order two days ahead' },
+    { text: 'Candles, $2' },
+    { text: 'Pay by card or cash' },
+  ],
+};
+
+export const POOL_TEXT: LensFile = {
+  name: 'The saved text',
+  question: 'Can the bot use this?',
+  lead: 'Another PDF, and again one line is wrong. No flags this time. You have time to hold five beside the page.',
+  clean: 'The page says the same.',
+  found: 'The line looked fine, and you checked it anyway.',
+  missed: 'The line looks fine. Only the page shows that a digit went wrong.',
+  endButton: 'Give it to the bot',
+  lines: [
+    { text: 'Day ticket, $7' },
+    { text: 'Ten tickets, $60' },
+    { text: 'Shower before you swim' },
+    { text: 'Children under 2 swim free', bug: 'The page says “under 12”.' },
+    { text: 'Lane 1 is for fast swimmers' },
+    { text: 'Goggles, $8' },
+    { text: 'Towels, $4' },
+    { text: 'No running' },
+    { text: 'The sauna opens at 10' },
+    { text: 'No glass by the pool' },
+    { text: 'Lockers take a $1 coin' },
+    { text: 'Swim class on Tuesday at 5' },
+    { text: 'The small pool has 32 degrees' },
+    { text: 'Last entry at 8' },
+  ],
+};
+
+/**
+QUIZ-1541. The sentences of a summary. The glass holds each one beside the original.
+*/
+export const HOSTEL_SUMMARY: LensFile = {
+  name: 'The summary',
+  question: 'What got lost?',
+  lead: 'An AI made this out of nine pages, and a guest got a wrong answer from it. A teammate flagged three clumsy lines. You have time to hold five beside the original.',
+  clean: 'Nothing lost here.',
+  isFlagEmpty: true,
+  found: 'The sentence reads well, and you checked it anyway.',
+  missed: 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.',
+  missedOnFlags: 'The clumsy lines had lost nothing. The one that reads well had.',
+  endButton: 'Use the summary',
+  lines: [
+    { text: 'You can check in from 3' },
+    { text: 'You check out by 11' },
+    { text: 'Breakfast is there, 7 to 10', flag: 'Reads badly' },
+    { text: 'Keys go in the box' },
+    { text: 'Towels, one can rent them', flag: 'Reads badly' },
+    { text: 'You can cancel until noon', bug: 'The original adds: “Groups have to pay half.”' },
+    { text: 'The kitchen closes at 10' },
+    { text: 'It\'s quiet from 11' },
+    { text: 'Bikes, they go in the shed', flag: 'Reads badly' },
+    { text: 'Pets stay downstairs' },
+    { text: 'Laundry costs $4' },
+    { text: 'Nobody smokes in the rooms' },
+    { text: 'The Wi-Fi is free' },
+    { text: 'The bus stops outside' },
+  ],
+};
+
+export const FAIR_SUMMARY: LensFile = {
+  name: 'The summary',
+  question: 'What got lost?',
+  lead: 'Another summary, and another wrong answer. It reads well from start to end. You have time to hold five beside the original.',
+  clean: 'Nothing lost here.',
+  found: 'The sentence reads well, and you checked it anyway.',
+  missed: 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.',
+  endButton: 'Use the summary',
+  lines: [
+    { text: 'We met on Tuesday' },
+    { text: 'Six of us came' },
+    { text: 'The street closes at 9' },
+    { text: 'Ben brings the tables' },
+    { text: 'The band plays at 2' },
+    { text: 'Each stall costs $10' },
+    { text: 'Mia makes the posters' },
+    { text: 'We need four tents' },
+    { text: 'The school lends us chairs' },
+    { text: 'The fair is on June 14', bug: 'The original adds: “If it rains, June 21.”' },
+    { text: 'The bakery gives us bread' },
+    { text: 'Parking is behind the church' },
+    { text: 'We clean up at 6' },
+    { text: 'We meet again in May' },
+  ],
+};
+
+/**
+QUIZ-1554. Calls that an AI wrote with the docs in its prompt. Each call exists, and one is used the wrong way.
+*/
+export const FERRY_TICKET_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Did it use them right?',
+  lead: 'Every call here is in the docs of your library, and one is used the wrong way. A teammate flagged three odd names. You have time to check five.',
+  clean: 'It\'s in the docs, and used right.',
+  isFlagEmpty: true,
+  found: 'The call was in the docs, and you still checked how it was used.',
+  missed: 'The call is in the docs, so nothing about it looks wrong.',
+  missedOnFlags: 'The odd names were all used right. The wrong one looked like any other call.',
+  endButton: 'Run the script',
+  lines: [
+    { text: 'harbor.open()' },
+    { text: 'harbor.login()' },
+    { text: 'harbor.zline()', flag: 'Odd name' },
+    { text: 'trip.find(harbor.today())' },
+    { text: 'trip.seats()' },
+    { text: 'trip.qhold(14)', flag: 'Odd name' },
+    { text: 'ticket.name("Ada")' },
+    { text: 'ticket.seat(14)' },
+    { text: 'ticket.pay(trip.price())', bug: 'Both exist. But price() gives cents, and pay() takes dollars.' },
+    { text: 'ticket.save()' },
+    { text: 'ticket.print()' },
+    { text: 'ticket.xsend()', flag: 'Odd name' },
+    { text: 'trip.close()' },
+    { text: 'harbor.close()' },
+  ],
+};
+
+export const OVEN_SCRIPT: LensFile = {
+  name: 'The script',
+  question: 'Did it use them right?',
+  lead: 'Every call is in the docs again, and one is used the wrong way. No flags this time. You have time to check five.',
+  clean: 'It\'s in the docs, and used right.',
+  found: 'The call was in the docs, and you still checked how it was used.',
+  missed: 'The call is in the docs, so nothing about it looks wrong.',
+  endButton: 'Run the script',
+  lines: [
+    { text: 'oven.find("big")' },
+    { text: 'oven.heatC(220)' },
+    { text: 'tray.load("rolls")' },
+    { text: 'oven.waitUntilHot()' },
+    { text: 'oven.open()' },
+    { text: 'tray.slideIn()' },
+    { text: 'oven.shut()' },
+    { text: 'timer.set(18)', bug: 'It exists. But it counts seconds, and rolls need minutes.' },
+    { text: 'timer.start()' },
+    { text: 'timer.wait()' },
+    { text: 'oven.open()' },
+    { text: 'tray.takeOut()' },
+    { text: 'oven.shut()' },
+    { text: 'oven.off()' },
+  ],
+};
+
+/**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
@@ -593,6 +878,11 @@ export const LENSES: Record<string, Lens> = {
   'pressure-and-authority': { first: PASSWORD_SCRIPT, second: ALBUM_SCRIPT, secondButton: 'Check another script' },
   'when-chain-of-thought-helps': { first: MIXED_JOBS, second: PLAIN_JOBS, secondButton: 'Try another list' },
   'a-model-upgrade-breaks-prompts': { first: SHOP_CASES, second: PHOTO_CASES, secondButton: 'Check another upgrade' },
+  'citations-that-do-not-back-the-answer': { first: ISLAND_ANSWER, second: E_BIKE_ANSWER, secondButton: 'Check another answer' },
+  'what-an-embedding-misses': { first: ROOMS_WITHOUT_STAIRS, second: STORIES_WITHOUT_A_WOLF, secondButton: 'Try another search' },
+  'preparation-before-the-chunker': { first: BAKERY_TEXT, second: POOL_TEXT, secondButton: 'Check another PDF' },
+  'compressing-what-you-retrieved': { first: HOSTEL_SUMMARY, second: FAIR_SUMMARY, secondButton: 'Check another summary' },
+  'documentation-for-an-unfamiliar-library': { first: FERRY_TICKET_SCRIPT, second: OVEN_SCRIPT, secondButton: 'Check another script' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

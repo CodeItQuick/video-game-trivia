@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495 and QUIZ-1509. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509, QUIZ-1522, QUIZ-1531, QUIZ-1547 and QUIZ-1552. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -12,7 +12,9 @@ export type PullAPage = {
   question: string;
   pages: readonly Page[];
   /**
-  The name of the page that has to go, and what the bot says with it and without it.
+  The name of the page that has to go, and what the bot says with it and without it. In a toy that
+  `endsOnWrong`, this page holds the answer: `wrongAnswer` is the one from the page, and
+  `rightAnswer` is the one that the bot makes up without it.
   */
   misleading: string;
   wrongAnswer: string;
@@ -23,9 +25,17 @@ export type PullAPage = {
   */
   rule?: { page: string; answerWithout: string; isInWrongAnswer?: true };
   /**
+  A page that only makes the bot faster, and what the answer says besides when that page is out.
+  */
+  slow?: { page: string; note: string };
+  /**
   What the list calls each answer, where neither is right or wrong. The default is `Right` and `Wrong`.
   */
   verdicts?: { right: string; wrong: string };
+  /**
+  The pull that ends the toy makes the answer wrong, so the two marks in the list swap their colors.
+  */
+  endsOnWrong?: true;
   pullLabel: string;
   /**
   What the list calls the answer without this page.
@@ -245,6 +255,127 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       next: 'Now help Edith',
     },
   },
+  // The made-up handbook of a campsite. The other way round: `wrongAnswer` is the good answer from the page, and `rightAnswer` is made up.
+  'when-the-sources-cannot-answer': {
+    speaker: 'The bot',
+    question: 'Can I have a campfire?',
+    pages: [
+      { name: 'Arrival', text: 'Check in from 2 in the afternoon.' },
+      { name: 'Fire safety', text: 'The fire extinguishers hang by the showers.' },
+      { name: 'Dogs', text: 'Dogs are welcome on a lead.' },
+      { name: 'The lake', text: 'Swim until 8. Campfires only here, until 10.' },
+      { name: 'Showers', text: 'The showers are open all night.' },
+      { name: 'The shop', text: 'Fresh bread from 7 in the morning.' },
+      { name: 'Your tent', text: 'Leave a little room between two tents.' },
+    ],
+    misleading: 'The lake',
+    wrongAnswer: 'Yes, down at the lake, until 10.',
+    rightAnswer: 'Yes, next to your tent, until 11.',
+    verdicts: { right: 'Made up', wrong: 'On a page' },
+    endsOnWrong: true,
+    pullLabel: 'Pull out one page at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven pages',
+    before: {
+      headline: 'Take the answer away.',
+      point: 'One of these seven pages holds the answer. Find it, pull it out, and see what the bot says then.',
+    },
+    after: {
+      headline: 'It answered anyway.',
+      point: "Without the lake page, no page says that. It didn't tell you, and it sounded as sure as before.",
+      next: 'Now help Sven',
+    },
+  },
+  // The parts of a made-up bot for a town. The index only makes it faster.
+  'the-index-sets-speed-not-quality': {
+    speaker: 'The bot',
+    question: 'When does the pool open?',
+    pages: [
+      { name: 'The spelling', text: 'Fixes typing mistakes.' },
+      { name: 'The cutter', text: 'Cuts long pages into pieces.' },
+      { name: 'The index', text: 'Looks up close pages fast.' },
+      { name: 'The guard', text: 'Blocks rude questions.' },
+      { name: 'The matcher', text: 'Decides which pages are close. Without it, plain keywords do.' },
+      { name: 'The memory', text: 'Keeps the questions of today.' },
+      { name: 'The log', text: 'Writes down each answer.' },
+    ],
+    misleading: 'The matcher',
+    wrongAnswer: 'At 7, says the café page.',
+    rightAnswer: 'At 9, says the pool page.',
+    slow: { page: 'The index', note: 'It took 8 seconds.' },
+    pullLabel: 'Pull out one part at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven parts',
+    before: {
+      headline: 'Which part is it?',
+      point: 'The pool opens at 9, and the bot gets it wrong. Pull one part out and ask again.',
+    },
+    after: {
+      headline: 'It was the matcher.',
+      point: 'It took the café page for the closest one. Without the index, the bot finds that same page, only slower.',
+      next: 'Now help Ravi',
+    },
+  },
+  // The parts of a made-up test. The answer that misses is the useful one here, because it says something about the model.
+  'what-a-needle-test-misses': {
+    speaker: 'The model',
+    question: 'Who plays the piano?',
+    pages: [
+      { name: 'The length', text: 'The book has 300 pages.' },
+      { name: 'The place', text: 'The sentence stands on page 150.' },
+      { name: 'The word', text: 'The sentence says “piano”, and so does the question.' },
+      { name: 'The name', text: 'Nobody else in the book is called Rosa.' },
+      { name: 'The size', text: 'The sentence has only four words.' },
+      { name: 'The subject', text: 'The rest of the book is about boats.' },
+      { name: 'The line', text: 'The sentence has a line of its own.' },
+    ],
+    misleading: 'The word',
+    wrongAnswer: 'Rosa.',
+    rightAnswer: 'I can\'t find anybody who does.',
+    verdicts: { right: 'Fair test', wrong: 'Too easy' },
+    pullLabel: 'Take out one thing at a time',
+    pulledLabel: page => `${page} taken out`,
+    allPages: 'The whole test',
+    before: {
+      headline: 'Why is this so easy?',
+      point: 'You hid a sentence in a book, and the model finds it every time. Take one thing out of the test and ask again.',
+    },
+    after: {
+      headline: 'It was the word.',
+      point: 'Without the word, the sentence says “Rosa gave a Chopin concert.” You\'d know that she plays the piano. With no word to match, the model missed it.',
+      next: 'Now help Edda',
+    },
+  },
+  // What a model reads before it writes one line for a made-up ticket shop.
+  'structure-over-similar-code': {
+    speaker: 'The model',
+    question: 'Which line prints a ticket?',
+    pages: [
+      { name: 'The open file', text: 'The new line goes into tickets.js.' },
+      { name: 'The ticket', text: 'A ticket has a date, a seat and a price.' },
+      { name: 'findSeat', text: 'Finds the first free seat.' },
+      { name: 'ticketPrinter', text: 'ticketPrinter.start(ticket) prints a ticket.' },
+      { name: 'formatDate', text: 'Writes a date as “5 May”.' },
+      { name: 'printReceipt', text: 'Calls tillPrinter.print(receipt).' },
+      { name: 'The opening hours', text: 'The shop is closed on Mondays.' },
+    ],
+    misleading: 'printReceipt',
+    wrongAnswer: 'tillPrinter.print(ticket)',
+    rightAnswer: 'ticketPrinter.start(ticket)',
+    rule: { page: 'ticketPrinter', answerWithout: 'I can\'t see a printer here.' },
+    pullLabel: 'Pull out one thing at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven',
+    before: {
+      headline: 'What led it astray?',
+      point: 'The tickets come out of the wrong printer. Pull out one thing that the model read, and ask again.',
+    },
+    after: {
+      headline: 'It was printReceipt.',
+      point: 'It looks almost like the function you want, and it uses another printer. The right call was there the whole time.',
+      next: 'Now help Karim',
+    },
+  },
 };
 
 export type BotAnswer = { text: string; right: boolean };
@@ -252,10 +383,11 @@ export type BotAnswer = { text: string; right: boolean };
 /**
 What the bot answers to the question when it cannot read the pulled pages.
 */
-export function answerWith({ misleading, rule, wrongAnswer, rightAnswer }: PullAPage, pulled: readonly string[]): BotAnswer {
+export function answerWith({ misleading, rule, slow, wrongAnswer, rightAnswer }: PullAPage, pulled: readonly string[]): BotAnswer {
   const isRuleOut = rule && pulled.includes(rule.page);
   if (isRuleOut && rule.isInWrongAnswer) {return { text: rule.answerWithout, right: false };}
-  if (!pulled.includes(misleading)) {return { text: wrongAnswer, right: false };}
+  const note = slow && pulled.includes(slow.page) ? ` ${slow.note}` : '';
+  if (!pulled.includes(misleading)) {return { text: `${wrongAnswer}${note}`, right: false };}
   if (isRuleOut) {return { text: rule.answerWithout, right: false };}
-  return { text: rightAnswer, right: true };
+  return { text: `${rightAnswer}${note}`, right: true };
 }

@@ -26,16 +26,19 @@ const bars = computed(() => (done.value ? [...drawing.given, ...drawing.revealed
 // On a phone the bottom of these two guesses stands where the clock has its caption.
 const isOverCaption = computed(() => guess.value === -20 || guess.value === -25);
 
+// The answer has a column of its own here, and the clock of the trial shares the one of the guess.
+const isApart = !drawing.fromGround && drawing.revealed.some(bar => bar.kind === 'answer');
+
 // A bar with no height is only its handle, at the foot of the chart.
 const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 // Such a bar is only a few pixels high, so its number is large.
 const isTiny = (percent: number) => drawing.fromGround && percent < drawing.slider.max * 0.15;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
-  // A short screen can end above the handle of a chart that stands on the ground.
-  if (!drawing.fromGround) {return;}
+  // A short screen can end above the handle. On the ground its caption is below it, so that comes into view.
+  const lowest = drawing.fromGround ? '.draw__caption' : '.draw__handle';
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
-  requestAnimationFrame(() => guessColumn.value?.querySelector('.draw__caption')?.scrollIntoView?.({ block: 'nearest' }));
+  requestAnimationFrame(() => guessColumn.value?.querySelector(lowest)?.scrollIntoView?.({ block: 'nearest' }));
 });
 
 const label = computed(() => drawing.labelFor(guess.value));
@@ -70,7 +73,7 @@ const reveal = async () => {
     </div>
 
     <div class="lesson-panel__side draw__side">
-      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
+      <div ref="chart" class="draw__chart" :class="{ 'draw__chart--ground': drawing.fromGround, 'draw__chart--apart': isApart, 'draw__chart--flat': isFlatAtStart, 'draw__chart--done': done }" :style="{ '--above': drawing.slider.max }">
         <div role="img" :aria-label="done ? result : drawing.pictureFor(guess)">
           <div
             v-for="bar in bars"
@@ -233,6 +236,12 @@ const reveal = async () => {
   scroll-margin-bottom: 40px;
 }
 
+/* With nothing behind the guess, its outline needs no extra room around it. */
+.draw__chart--apart {
+  --guess-width: 27%;
+  --outset: 0px;
+}
+
 .draw__middle {
   position: absolute;
   z-index: 1;
@@ -372,6 +381,8 @@ const reveal = async () => {
 
 .draw__handle {
   position: absolute;
+  /* The page grows by a line when its font arrives. */
+  scroll-margin-bottom: 40px;
   top: calc(var(--thumb) / -2 - 1.5px);
   left: calc(50% - var(--thumb) / 2);
   width: var(--thumb);
@@ -413,6 +424,10 @@ const reveal = async () => {
   left: calc(100% - var(--thumb) / 2);
 }
 
+.draw__chart--apart .draw__column--slower.draw__column--done .draw__handle {
+  left: calc(50% - var(--thumb) / 2);
+}
+
 /* The given bar, the answer and the guess each have a column of their own, and their words wrap inside
    it. So no guess covers the words of another bar. The place of the answer is empty until it comes. */
 .draw__column--given,
@@ -441,6 +456,14 @@ const reveal = async () => {
 .draw__column--tiny .draw__value {
   font-size: 1.75rem;
   line-height: 1;
+}
+
+/* The column is narrower than such a number here. */
+@media (max-width: 359.98px) {
+  .draw__column--tiny .draw__value {
+    padding-inline: 0;
+    font-size: 1.25rem;
+  }
 }
 
 /* They stand there from the start, so they have no entrance. */
@@ -562,6 +585,10 @@ const reveal = async () => {
 
   .draw__chart--ground {
     --unit: calc(550px / var(--above));
+    --guess-width: 24%;
+  }
+
+  .draw__chart--apart {
     --guess-width: 24%;
   }
 

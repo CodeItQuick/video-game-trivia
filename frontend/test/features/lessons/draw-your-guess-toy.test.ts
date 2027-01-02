@@ -42,6 +42,12 @@ const FACTS_LESSON = { ...LESSON, id: 'persona-wording-and-simulated-people' } a
 const NOT_MENTIONED_LESSON = { ...LESSON, id: 'can-training-make-reasoning-faithful' } as unknown as PlayedLessonView;
 const RULE_LESSON = { ...LESSON, id: 'instructions-fade-over-turns' } as unknown as PlayedLessonView;
 
+const SEARCH_LESSON = { ...LESSON, id: 'what-retrieval-buys' } as unknown as PlayedLessonView;
+const TRACED_LESSON = { ...LESSON, id: 'where-retrieval-effort-pays' } as unknown as PlayedLessonView;
+const CUTS_LESSON = { ...LESSON, id: 'chunking-moves-the-score' } as unknown as PlayedLessonView;
+const LESS_TEXT_LESSON = { ...LESSON, id: 'fewer-tokens-better-answers' } as unknown as PlayedLessonView;
+const WINDOW_LESSON = { ...LESSON, id: 'the-advertised-window-and-the-real-one' } as unknown as PlayedLessonView;
+const ALL_FILES_LESSON = { ...LESSON, id: 'the-whole-repository-is-too-much' } as unknown as PlayedLessonView;
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -599,6 +605,117 @@ describe.each([
     result: 'At reply 5 the model kept the rule 73% of the time. You drew 73% for reply 16. It was 33%.',
     wayOn: 'So how do you keep it?',
   },
+  {
+    name: 'the points that search added',
+    lesson: SEARCH_LESSON,
+    order: 'Draw it.',
+    question: 'Five open models answered biomedical questions, with and without search. How many points did search add?',
+    start: '15',
+    before: ['15 pointsAdded by search'],
+    picture: 'Your bar for the points that search added: 15 points.',
+    button: 'Show me the points',
+    secrets: ['1 to 2 points', 'Smallest gain', 'Largest gain'],
+    verdict: '1 to 2 points.',
+    after: ['1 pointSmallest gain', '2 pointsLargest gain', 'You drew 15 points'],
+    lines: [
+      'You drew 15 points. It was far less than that.',
+      "These models already knew the subject. Where a model doesn't know the facts, search can do more.",
+    ],
+    result: 'You drew 15 points. Search added 1 to 2 points.',
+    wayOn: 'So what do you change?',
+  },
+  {
+    name: 'what came down to the search',
+    lesson: TRACED_LESSON,
+    order: 'Draw it.',
+    question: 'A system looked up legal texts and answered from them. Researchers traced the outcomes to a step. What share came down to the search missing something?',
+    start: '10',
+    before: ['10%The search'],
+    picture: 'Your bar for what came down to the search: 10%.',
+    button: 'Show me how much',
+    secrets: ['74', '2.58', 'The wording'],
+    verdict: '74.25%.',
+    after: ['74.25%The search', '2.58%The wording', 'You drew 10%'],
+    lines: ['You drew 10%. It was most of it, and not a little.', 'Only 2.58% came down to putting the answer into words.'],
+    result: 'You drew 10%. 74.25% came down to the search missing something, and 2.58% to putting the answer into words.',
+    wayOn: 'So where do you look first?',
+  },
+  {
+    name: 'the new cuts',
+    lesson: CUTS_LESSON,
+    order: 'Draw it.',
+    question: 'An AI answered medical questions from documents cut into pieces, and 50% of its answers were accurate. Then only the cuts changed, to one topic in each piece. How many were accurate now?',
+    start: '50',
+    before: ['50%Before', '50%One topic each'],
+    picture: 'Before: 50%. Your bar for one topic in each piece: 50%.',
+    button: 'Show me the answers',
+    secrets: ['87', 'score jumped'],
+    verdict: '87%.',
+    after: ['50%Before', '87%One topic each', 'You drew 50%'],
+    lines: [
+      'You drew 50%. Nothing but the cuts had changed, and the score jumped.',
+      'It was the same model and the same search. Only the pieces were new.',
+    ],
+    result: 'Before, 50% of the answers were accurate. You drew 50% for one topic in each piece. It was 87%.',
+    wayOn: 'So what do you change first?',
+  },
+  {
+    name: 'a quarter of the text',
+    lesson: LESS_TEXT_LESSON,
+    order: 'Draw it.',
+    question: 'A tool picked what an AI should read, and left out about three quarters of the text. At best, how much better or worse did the AI do?',
+    start: '-20',
+    before: ['20% worse'],
+    picture: 'Your bar: 20% worse.',
+    button: 'Show me the result',
+    secrets: ['21.4', '% better'],
+    verdict: 'Up to 21.4% better.',
+    after: ['21.4% betterAt best', 'You drew 20% worse'],
+    lines: [
+      'You drew 20% worse. It had about a quarter of the text, and at best it did better.',
+      'The tool had picked what to keep. Cutting anywhere is something else.',
+    ],
+    result: 'You drew 20% worse. With about a quarter of the text, the model did up to 21.4% better.',
+    wayOn: 'So what do you send?',
+  },
+  {
+    name: 'the models that kept half',
+    lesson: WINDOW_LESSON,
+    order: 'Draw how many.',
+    question: '13 models claim room for 128K tokens. Now they get 32K, and questions that share few words with the text. How many keep more than half of their score on short texts?',
+    start: '13',
+    before: ['13Claim 128K', '13Kept half'],
+    picture: '13 models claim room for 128K tokens. Your bar for those that kept more than half of their score: 13.',
+    button: 'Show me how many',
+    secrets: ['2 of 13', 'eleven', 'only two'],
+    verdict: '2 of 13.',
+    after: ['13Claim 128K', '2 of 13Kept half', 'You drew 13'],
+    lines: [
+      'You drew 13. All of them had room to spare, and only two kept half.',
+      'The text fit into all 13 of them. On these questions, eleven lost half of their score or more.',
+    ],
+    result: '13 models claim room for 128K tokens. You drew 13 that kept more than half of their score at 32K. It was 2.',
+    wayOn: 'So how much do you give it?',
+  },
+  {
+    name: 'the hidden file',
+    lesson: ALL_FILES_LESSON,
+    order: 'Draw it.',
+    question: 'One file of a project was hidden. GPT-5 got all the others, and had to write the hidden one again. How often did its version pass?',
+    start: '90',
+    before: ['90%Passed'],
+    picture: 'Your bar for how often it passed: 90%.',
+    button: 'Show me how often',
+    secrets: ['38', "wasn't enough"],
+    verdict: '38%.',
+    after: ['38%Passed', 'You drew 90%'],
+    lines: [
+      'You drew 90%. It had every other file, and most of its versions still failed.',
+      "It had the whole rest of the project in front of it. That wasn't enough.",
+    ],
+    result: 'You drew 90%. With all the other files, GPT-5 passed 38% of the time.',
+    wayOn: 'So what do you give it?',
+  },
 ])('DrawYourGuessToy with $name', ({ lesson, order, question, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
   it('starts where the belief puts the bar', () => {
     const toy = mountToy(lesson);
@@ -640,6 +757,12 @@ describe.each([
   { name: 'the facts about a person', lesson: FACTS_LESSON, button: 'Show me how much', step: '2', heights: ['10'] },
   { name: 'the tricks that a model kept quiet', lesson: NOT_MENTIONED_LESSON, button: 'Show me how often', step: '2', heights: ['88'] },
   { name: 'reply 16', lesson: RULE_LESSON, button: 'Show me reply 16', step: '1', heights: ['73', '33'] },
+  { name: 'the points that search added', lesson: SEARCH_LESSON, button: 'Show me the points', step: '1', heights: ['1', '2'] },
+  { name: 'what came down to the search', lesson: TRACED_LESSON, button: 'Show me how much', step: '2', heights: ['74.25', '2.58'] },
+  { name: 'the new cuts', lesson: CUTS_LESSON, button: 'Show me the answers', step: '1', heights: ['50', '87'] },
+  { name: 'a quarter of the text', lesson: LESS_TEXT_LESSON, button: 'Show me the result', step: '5', heights: ['21.4', '20'] },
+  { name: 'the models that kept half', lesson: WINDOW_LESSON, button: 'Show me how many', step: '1', heights: ['13', '2'] },
+  { name: 'the hidden file', lesson: ALL_FILES_LESSON, button: 'Show me how often', step: '1', heights: ['38'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);
@@ -654,6 +777,38 @@ describe.each([
 
     const drawn = toy.findAll<HTMLElement>('.draw__column').map(bar => bar.element.style.getPropertyValue('--percent'));
     expect(drawn.slice(0, heights.length)).toEqual(heights);
+  });
+});
+
+// QUIZ-1540. The other chart with a middle line counts faster and slower.
+describe('DrawYourGuessToy with better and worse', () => {
+  it('goes from 40% worse to 40% better, on a chart with a middle line', () => {
+    const toy = mountToy(LESS_TEXT_LESSON);
+
+    const slider = toy.get('input[type="range"]');
+
+    expect(slider.attributes('min')).toBe('-40');
+    expect(slider.attributes('max')).toBe('40');
+    expect(classesAt(toy, '.draw__chart')).not.toContain('draw__chart--ground');
+  });
+
+  it('gives the answer a column beside the guess', () => {
+    const toy = mountToy(LESS_TEXT_LESSON);
+
+    expect(classesAt(toy, '.draw__chart')).toContain('draw__chart--apart');
+  });
+
+  it('says nothing about fast or slow, whichever way the bar goes', async () => {
+    const toy = mountToy(LESS_TEXT_LESSON);
+    await pull(toy, 30);
+    const upward = toy.text();
+    await pull(toy, -30);
+
+    await press(toy, 'Show me the result');
+
+    expect(upward).toContain('30% better');
+    expect(toy.text()).toContain('You drew 30% worse');
+    expect(upward + toy.text()).not.toMatch(/faster|slower/);
   });
 });
 

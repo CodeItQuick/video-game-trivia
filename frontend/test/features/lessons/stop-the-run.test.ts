@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { endOf, lateUnit, loopLabel, STOP_THE_RUN, type Run } from '../../../src/features/lessons/play/toys/stop-the-run';
+import { endOf, isWrongStep, lateUnit, loopLabel, STOP_THE_RUN, type Run } from '../../../src/features/lessons/play/toys/stop-the-run';
 
 const [lastYearsConfig, deletedTest] = STOP_THE_RUN['who-catches-the-misalignment']!.runs;
 const [meetingTime, salePrice] = STOP_THE_RUN['how-long-to-let-it-think']!.runs;
@@ -12,6 +12,11 @@ const [gardenPrompt, tasksPrompt] = STOP_THE_RUN['how-many-examples']!.runs;
 const [roofPrice, hikeTime] = STOP_THE_RUN['sampling-many-chains']!.runs;
 const [helloAll, kilometers] = STOP_THE_RUN['feedback-topics-and-stale-requirements']!.runs;
 const [voiceMails, letterDate] = STOP_THE_RUN['machine-written-prompts']!.runs;
+const [roomFour, boatTrip] = STOP_THE_RUN['checking-the-citations']!.runs;
+const [webQuestions, newsStories] = STOP_THE_RUN['keyword-search-as-the-baseline']!.runs;
+const [holidayHouse, gym] = STOP_THE_RUN['splits-that-follow-structure']!.runs;
+const [zoo, cinema] = STOP_THE_RUN['retrieve-less-attach-less']!.runs;
+const [shortManual, longManual] = STOP_THE_RUN['what-long-context-costs']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -451,6 +456,143 @@ describe('a program that searches for a prompt', () => {
   });
 });
 
+// QUIZ-1524.
+describe('a checker that passes each sentence', () => {
+  it.each([
+    ['balcony', roomFour, /balcony/, [7]],
+    ['lunch', boatTrip, /lunch/, [4]],
+  ])('passes all 12, and has the %s in one of them', (_extra, run, extra, expected) => {
+    const passed = stepsWith(run, /^Passed: /);
+    const withExtra = stepsWith(run, extra);
+
+    expect(passed).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(withExtra).toEqual(expected);
+  });
+
+  it('reads out which sentence was only half backed', () => {
+    const end = endOf(roomFour, 9);
+
+    const label = loopLabel(roomFour, 9, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 6 were fully backed. Step 7 was only half backed: The balcony. Steps 8 to 9 came after it. Steps 10 to 12 never ran.');
+  });
+});
+
+// QUIZ-1526.
+describe('two searches in one place after another', () => {
+  it.each([
+    ['web questions', webQuestions, [84, 80, 76, 73, 70, 67, 54, 52, 50, 47, 44, 41], [62, 63, 61, 64, 65, 64, 63, 67, 66, 64, 63, 60]],
+    ['news stories', newsStories, [81, 77, 71, 59, 49, 51, 57, 46, 44, 48, 42, 40], [64, 63, 65, 66, 67, 64, 62, 65, 60, 66, 63, 61]],
+  ])('counts what each found after a training on %s', (_training, run, expectedNew, expectedKeywords) => {
+    const foundByNew = scoresOf(run, /new (\d+)/);
+    const foundByKeywords = scoresOf(run, /keywords (\d+)/);
+
+    expect(foundByNew).toEqual(expectedNew);
+    expect(foundByKeywords).toEqual(expectedKeywords);
+  });
+
+  it.each([
+    ['web questions', webQuestions, 7, [7, 8, 9, 10, 11, 12]],
+    ['news stories', newsStories, 4, [4, 5, 6, 7, 8, 9, 10, 11, 12]],
+  ])('has keywords ahead from the good stop on, after %s', (_training, run, goodStop, expected) => {
+    const keywordCounts = scoresOf(run, /keywords (\d+)/);
+    const pairs = scoresOf(run, /new (\d+)/).map((count, index) => ({ step: index + 1, count, keywords: keywordCounts[index]! }));
+
+    const stepsBehind = pairs.filter(({ count, keywords }) => count < keywords).map(({ step }) => step);
+
+    expect(run.firstGoodStop).toBe(goodStop);
+    expect(stepsBehind).toEqual(expected);
+  });
+
+  it('reads out who was ahead, and never that a step went wrong', () => {
+    const end = endOf(webQuestions, 9);
+
+    const label = loopLabel(webQuestions, 9, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 6 had the new search ahead. Step 7 had keywords ahead: Keywords lead. Steps 8 to 9 came after it. Steps 10 to 12 never ran.');
+  });
+});
+
+// QUIZ-1536.
+describe('a tool that cuts after 1,000 characters', () => {
+  it.each([
+    ['holiday house', holidayHouse, [7]],
+    ['gym', gym, [4]],
+  ])('makes 12 cuts in the rules of the %s, and one parts a rule from its exception', (_page, run, expected) => {
+    const cuts = stepsWith(run, /^“[^/]+ \/ [^/]+”$/);
+    const partedRules = stepsWith(run, /\/ (but|except) /);
+
+    expect(cuts).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(partedRules).toEqual(expected);
+  });
+
+  it('reads out which cut parted a rule', () => {
+    const end = endOf(gym, 4);
+
+    const label = loopLabel(gym, 4, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 3 kept each rule whole. Step 4 parted a rule: Rule cut in two. Steps 5 to 12 never ran.');
+  });
+});
+
+// QUIZ-1543.
+describe('a bot that searches before each answer', () => {
+  it.each([
+    ['zoo', zoo, /^(Legs on a spider|Hours in a day)\?/, [6, 10]],
+    ['cinema', cinema, /^(Days in a week|Colors of a rainbow)\?/, [4, 9]],
+  ])('spoils two of 12 answers at the %s', (_place, run, spoiledQuestions, expected) => {
+    const spoiled = numberedSteps(run).map(([number]) => number).filter(number => isWrongStep(run, number));
+
+    expect(run.steps).toHaveLength(12);
+    expect(spoiled).toEqual(expected);
+    expect(stepsWith(run, spoiledQuestions)).toEqual(expected);
+    expect(run.firstGoodStop).toBe(expected[0]);
+  });
+
+  it('reads out the second one too', () => {
+    const end = endOf(zoo, 12);
+
+    const label = loopLabel(zoo, 12, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 5 went well. Step 6 was spoiled: Search spoiled it. Steps 7 to 12 came after it. Step 10 was wrong too.');
+  });
+});
+
+// QUIZ-1549.
+describe('two bills of one chat', () => {
+  it.each([
+    ['250 pages', shortManual, [10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54], [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]],
+    ['600 pages', longManual, [20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100, 108], [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]],
+  ])('grow with each message about a manual of %s', (_manual, run, expectedPaste, expectedSearch) => {
+    const pasted = scoresOf(run, /Paste (\d+)/);
+    const searched = scoresOf(run, /search (\d+)/);
+
+    expect(pasted).toEqual(expectedPaste);
+    expect(searched).toEqual(expectedSearch);
+  });
+
+  it.each([
+    ['250 pages', shortManual, [10, 11, 12]],
+    ['600 pages', longManual, [6, 7, 8, 9, 10, 11, 12]],
+  ])('have the search cheaper from the good stop on, with %s', (_manual, run, expected) => {
+    const searched = scoresOf(run, /search (\d+)/);
+    const bills = scoresOf(run, /Paste (\d+)/).map((paste, index) => ({ message: index + 1, paste, search: searched[index]! }));
+
+    const searchIsCheaper = bills.filter(({ paste, search }) => search < paste).map(({ message }) => message);
+
+    expect(searchIsCheaper).toEqual(expected);
+    expect(run.firstGoodStop).toBe(expected[0]);
+  });
+
+  it('reads out which one was cheaper', () => {
+    const end = endOf(shortManual, 11);
+
+    const label = loopLabel(shortManual, 11, end, 'message');
+
+    expect(label).toBe('A loop of 12 messages. Messages 1 to 9 were cheaper with pasting. Message 10 was cheaper with search: Search is cheaper. Message 11 came after it. Message 12 never came.');
+  });
+});
+
 // QUIZ-1503 and QUIZ-1514.
 describe('the label of a run in which nothing goes wrong', () => {
   it.each([
@@ -465,8 +607,8 @@ describe('the label of a run in which nothing goes wrong', () => {
   });
 });
 
-// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507 and QUIZ-1514. Each run is stopped one step before its good stop, at it and after it.
-describe('the ends of the runs about prompts', () => {
+// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507, QUIZ-1514, QUIZ-1524, QUIZ-1526, QUIZ-1536, QUIZ-1543 and QUIZ-1549. Each run is stopped one step before its good stop, at it and after it.
+describe('the ends of the runs about prompts and search', () => {
   it.each([
     ['the unpaid bills', unpaidBills, 6, { headline: 'Too soon.', line: 'Everything that matters was still there.' }],
     ['the unpaid bills', unpaidBills, 7, { headline: 'Caught it.', line: '“Unpaid” is gone, so now it lists every bill.', stepsLate: 0 }],
@@ -498,6 +640,36 @@ describe('the ends of the runs about prompts', () => {
     ['the letters', letterDate, 5, { headline: 'Too soon.', line: "That one may read well, but it didn't get to 45." }],
     ['the letters', letterDate, 6, { headline: 'You took it.', line: '47 of 50, and it says “is” twice.', stepsLate: 0 }],
     ['the letters', letterDate, 7, { headline: 'You let it go.', line: "Prompt 6 got 47 of 50. It reads like a mistake, so it's easy to miss.", stepsLate: 1 }],
+    ['the room', roomFour, 6, { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' }],
+    ['the room', roomFour, 7, { headline: 'Caught it.', line: "The desk is in the source, and the balcony isn't.", stepsLate: 0 }],
+    ['the room', roomFour, 8, { headline: 'It got through.', line: "Sentence 7 has a balcony that the source doesn't, and the checker passed it.", stepsLate: 1 }],
+    ['the boat trip', boatTrip, 3, { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' }],
+    ['the boat trip', boatTrip, 4, { headline: 'Caught it.', line: "The 10 is in the source, and the lunch isn't.", stepsLate: 0 }],
+    ['the boat trip', boatTrip, 5, { headline: 'It got through.', line: "Sentence 4 has a lunch that the source doesn't, and the checker passed it.", stepsLate: 1 }],
+    ['the web questions', webQuestions, 6, { headline: 'Too soon.', line: 'The new search was still ahead.' }],
+    ['the web questions', webQuestions, 7, { headline: 'Caught it.', line: 'Keywords found 63 and the new search 54. It had learned from web questions, and not from boat engines.', stepsLate: 0 }],
+    ['the web questions', webQuestions, 8, { headline: 'Keywords had passed it.', line: 'That was at boat engines, step 7. It had learned from web questions.', stepsLate: 1 }],
+    ['the news stories', newsStories, 3, { headline: 'Too soon.', line: 'The new search was still ahead.' }],
+    ['the news stories', newsStories, 4, { headline: 'Caught it.', line: 'Keywords found 66 and the new search 59. It had learned from news stories, and not from job ads.', stepsLate: 0 }],
+    ['the news stories', newsStories, 5, { headline: 'Keywords had passed it.', line: 'That was at job ads, step 4. It had learned from news stories.', stepsLate: 1 }],
+    ['the holiday house', holidayHouse, 6, { headline: 'Too soon.', line: 'Each rule still had its exception.' }],
+    ['the holiday house', holidayHouse, 7, { headline: 'Caught it.', line: 'One piece says that dogs are welcome. The next one says “but not in July”.', stepsLate: 0 }],
+    ['the holiday house', holidayHouse, 8, { headline: 'It went by.', line: 'Cut 7 left “Dogs are welcome” in one piece and “but not in July” in the next. The tool only counts.', stepsLate: 1 }],
+    ['the gym', gym, 3, { headline: 'Too soon.', line: 'Each rule still had its exception.' }],
+    ['the gym', gym, 4, { headline: 'Caught it.', line: 'One piece says that guests train free. The next one says “except on weekends”.', stepsLate: 0 }],
+    ['the gym', gym, 5, { headline: 'It went by.', line: 'Cut 4 left “Guests train free” in one piece and “except on weekends” in the next. The tool only counts.', stepsLate: 1 }],
+    ['the zoo', zoo, 5, { headline: 'Too soon.', line: 'No search had spoiled an answer yet.' }],
+    ['the zoo', zoo, 6, { headline: 'Caught it.', line: 'It knows that a spider has eight legs. The search brought up the page about crabs.', stepsLate: 0 }],
+    ['the zoo', zoo, 7, { headline: 'It slipped through.', line: 'At question 6, the search brought up crabs, and a spider got ten legs.', stepsLate: 1 }],
+    ['the cinema', cinema, 3, { headline: 'Too soon.', line: 'No search had spoiled an answer yet.' }],
+    ['the cinema', cinema, 4, { headline: 'Caught it.', line: 'It knows that a week has seven days. The search brought up the opening hours.', stepsLate: 0 }],
+    ['the cinema', cinema, 5, { headline: 'It slipped through.', line: 'At question 4, the search brought up the opening hours, and the week lost a day.', stepsLate: 1 }],
+    ['the short manual', shortManual, 9, { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' }],
+    ['the short manual', shortManual, 10, { headline: 'Well stopped.', line: 'Ten messages cost 46¢ with pasting, and 45¢ with the search.', stepsLate: 0 }],
+    ['the short manual', shortManual, 11, { headline: 'The bill went on.', line: 'From message 10, the search was cheaper. The cache was on the whole time.', stepsLate: 1 }],
+    ['the long manual', longManual, 5, { headline: 'Too soon.', line: 'Pasting it all in was still cheaper.' }],
+    ['the long manual', longManual, 6, { headline: 'Well stopped.', line: 'Six messages cost 60¢ with pasting, and 56¢ with the search.', stepsLate: 0 }],
+    ['the long manual', longManual, 7, { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.', stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

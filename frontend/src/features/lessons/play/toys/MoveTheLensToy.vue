@@ -40,7 +40,8 @@ const missedLine = computed(() => {
 const isBugOpen = computed(() => openLine.value === bugLineOf(file.value));
 const status = computed(() => {
   if (openLine.value === 0) {return '';}
-  const result = `Line ${openLine.value}: ${inTheGlass.value.replace(/\.$/, '')}.`;
+  const hasPeriod = /\.”?$/.test(inTheGlass.value);
+  const result = `Line ${openLine.value}: ${inTheGlass.value}${hasPeriod ? '' : '.'}`;
   return isOver.value ? result : `${result} ${looksLeft.value}.`;
 });
 
@@ -85,7 +86,7 @@ const openSecondFile = async () => {
       <div class="lens__lines">
         <button
           v-for="(line, index) in file.lines"
-          :key="line.text"
+          :key="`${index} ${line.text}`"
           type="button"
           class="lens__line"
           :class="{ 'lens__line--flagged': line.flag, 'lens__line--open': openLine === index + 1 }"
@@ -425,8 +426,8 @@ const openSecondFile = async () => {
 
   /* At the end it comes closer. */
   .lens__glass--end {
-    --zoom: 1.333;
-    --aside: -35px;
+    --zoom: 1.15;
+    --aside: -12px;
   }
 
   .lens__found {

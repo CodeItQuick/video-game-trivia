@@ -807,3 +807,73 @@ QUIZ-1495-2. Question: with the goodbye line pulled out, the bot still said "See
 QUIZ-1502-1. Question: the labels "Your example: 4 stops" and "The order is random" (QUIZ-1488) touched the gate. Choice: "Example: 4 stops" and "It's random". Reason: they fit.
 
 QUIZ-1507-1. Question: a stop at message 1 praised a correction that hadn't come yet. Choice: "The old mistake hadn't come back yet." Reason: that is true from message 1 on.
+
+QUIZ-1519-1. Question: "Which model it was mattered far more" read as if the model mattered more than having search at all. Choice: "far more than how it searched, or where". Reason: claim 66 compares the model with the retriever and the corpus.
+
+QUIZ-1519-2. Question: "Search helps with what a model doesn't know" has no hedge. Choice: "can help". Reason: claim 07 says that it depends on the task.
+
+QUIZ-1520-1. Question: "Real documents mean fewer made-up answers" has no exception. Choice: "usually mean". Reason: a study under claim 06 found more of them with retrieval.
+
+QUIZ-1521-1. Question: the study sentence said that the pages "had nothing to do with the question". Choice: "were no help with the question". Reason: claim 10 says that unrelated pages do less harm than near misses.
+
+QUIZ-1521-2. Question: Antwerp and Leuven touched on a phone. Choice: Ypres, Mons, Ghent, Aalst, Liège, Spa and Namur, with Ghent as the right one. Reason: a bar is about 30 px wide on the smallest phone.
+
+QUIZ-1523-1. Question: "Three later audits" was wrong for one of them. Choice: "Three other audits". Reason: source 162 is from 2023, like the first audit.
+
+QUIZ-1524-1. Question: the reply said that the checker saves time, and the nurse had read all ten. Choice: "we're keeping the checker". Reason: nothing in the job saved any time.
+
+QUIZ-1524-2. Question: the source has a desk in room 4, and the toy passed "You can work at a desk". Choice: "There's a desk in room 4". Reason: this toy is about a sentence that says more than its source.
+
+QUIZ-1525-1. Question: the study sentence said "a 2023 report". Choice: "a 2024 report". Reason: source 72 is from 2024, and its three projects are from 2023.
+
+QUIZ-1526-1. Question: does the belief hold for the newest searches by meaning? Choice: the note says that some newer ones do beat keywords, even on texts that are new to them. Reason: the later rows say so, and without it the lesson claims too much.
+
+QUIZ-1527-1. Question: what did the limit say about when both searches help? Choice: it names texts unlike the training texts, and languages other than English. Reason: that is what the row names, and the first wording went further.
+
+QUIZ-1529-1. Question: the study sentence spoke of opposites. Choice: it speaks of "not". Reason: the source tested negation, and not opposites in general.
+
+QUIZ-1530-1. Question: the study sentence spoke of models in general. Choice: "One trained model", and "with no extra training". Reason: the result is one model, and it holds only without training on the task.
+
+QUIZ-1530-2. Question: two names touched on a phone of 320 px. Choice: short names of trees: Oak, Pine, Cedar, Elm, Fir, Ash and Yew, with Cedar as the right one. Reason: a bar is about 30 px wide on the smallest phone.
+
+QUIZ-1532-1. Question: the toy said what every benchmark counts. Choice: "that's all that this benchmark counts". Reason: other benchmarks do look at the final task, and the source is one of them.
+
+QUIZ-1533-1. Question: may the lesson say that the preparation caused the gain? Choice: it gives the range, 86.2% to 94.1%, and says that it depended on how the PDFs were prepared. Reason: the row gives a range and no cause for each step.
+
+QUIZ-1537-1. Question: what are the plain cuts in the studies? Choice: "a set number of tokens, and not of characters". Reason: cuts by characters did lose, which is what QUIZ-1536 teaches.
+
+QUIZ-1538-1. Question: how far does the finding on overlap go? Choice: one study with little or no gain, and one test on chemistry texts that mostly favored a low overlap. Reason: both rows are narrow, so the lesson names what was tested.
+
+QUIZ-1540-1. Question: the label of the guess ran over the answer in the chart. Choice: the answer and the guess each get a column when the chart has no given bar and does not start at the ground. Reason: the label wraps inside its own column at 320, 390, 1024 and 1280 px.
+
+QUIZ-1542-1. Question: one wrong call said that the pages were fine because they agree. Choice: "Five pages agree, so the pages aren't the problem." Reason: the call has to act on the belief, and this says it in one step.
+
+QUIZ-1543-1. Question: the study sentence said that the models did better when they searched less. Choice: they "searched only on questions where it was likely to help". Reason: the gain came from choosing when to search, and not from a smaller number.
+
+QUIZ-1544-1. Question: the closing line said to put a rule at the start or the end. Choice: "Try it at the start or the end, and test it." Reason: in a very full window only a bias toward the end remains (claim 16).
+
+QUIZ-1545-1. Question: the toy left out that the questions shared few words with the text. Choice: the question of the toy says so, and no longer says that 32K is a quarter of 128K. Reason: the result holds for such questions, and the question would get too long with both.
+
+QUIZ-1546-1. Question: the reply could be read as if one order is good for every question. Choice: "For this question I found one that works", and the study says "open models". Reason: claim 84 found that reordering did no better than shuffling.
+
+QUIZ-1547-1. Question: the label of the second count gave the credit to the test. Choice: "Fixed after a real test". Reason: the test found the problem, and a line in each letter fixed it.
+
+QUIZ-1548-1. Question: 80 wrong answers did not fit 2,000 of 10,000 pages, because one booklet that fits gives 14 wrong ones. Choice: 400 booklets and 8,000 pages. Reason: a quarter of the pages fit, and 86% of those questions are about 20 right answers.
+
+QUIZ-1549-1. Question: the closing line looked only at the price. Choice: "compare a search on cost and on answers". Reason: studies disagree on which way answers better (claim 116).
+
+QUIZ-1550-1. Question: "can't see your other files" is wrong for an agent that opens files by itself. Choice: "has to guess at files it didn't get". Reason: the studies are about models that did not get the files.
+
+QUIZ-1552-1. Question: the note told of a company that showed both kinds of code, and its claim belongs to another lesson. Choice: cut it. Reason: a claim can stand in one lesson only, and the study already says "often".
+
+QUIZ-1553-1. Question: a good developer could defend both wrong calls, half a function per piece and something other than the cut. Choice: a comment on top of each piece, and nothing at all. Reason: a smaller piece is another cut, and "something else" includes more code, which the lesson recommends. The advice is now "a bit more code", because the study stops at about 8,000 tokens.
+
+QUIZ-1554-1. Question: a fresh reader found other lines of the two scripts that looked as wrong as the planted one, such as rolls that go into a closed oven. Choice: both scripts are in a working order now, and the planted lines are the same. Reason: a player may only lose to the line that the toy is about. The oven opens twice, so the toy no longer uses the text of a line as its key.
+
+QUIZ-1554-2. Question: one wrong call moved the docs closer to the request, which QUIZ-1544 recommends. Choice: a line that says "Follow the docs exactly." Reason: two lessons should not argue with each other.
+
+QUIZ-1538-2. Question: the table named the move that wins before the player had tried it. Choice: its row comes with its button, here and in QUIZ-1542. Reason: the name is the answer in these two lessons, and the older ones give nothing away with it.
+
+QUIZ-1532-1. Question: two pages that helped were near the middle and on none of the nearest ten. Choice: they land on two of those ten dots. Reason: the verdict says that they were among the nearest.
+
+QUIZ-1544-2. Question: the status line repeated the headline of the verdict. Choice: "with all 100 pages in front of it". Reason: a screen reader reads the two one after the other.

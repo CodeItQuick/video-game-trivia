@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { ALBUM_SCRIPT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, endOf, FLAGGED_PACKAGES, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { ALBUM_SCRIPT, BAKERY_TEXT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -211,7 +211,7 @@ describe('the reading lists with one made-up paper', () => {
   });
 });
 
-// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
+// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512 and QUIZ-1523.
 describe('the two lists of each lesson', () => {
   it.each([
     ['found in the first words', RARE_WORDS, [3, 10], 'You found line 10.', 'The letter comes back again and again, and it lost count.'],
@@ -244,6 +244,31 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at hard cases only', SHOP_CASES, [3, 7, 12], 'You missed line 9.', "The hard cases didn't get worse. An easy one broke, and the score didn't show it."],
     ['missed with other looks at cases', SHOP_CASES, [3, 8], 'You missed line 9.', 'The score went up, and that one went down with no sound.'],
     ['missed in the photo cases', PHOTO_CASES, [10], 'You missed line 11.', 'The score went up, and that one went down with no sound.'],
+    ['found in the answer about the island', ISLAND_ANSWER, [3, 11], 'You found line 11.', "The link works, and the source is real. It just doesn't say that."],
+    ['found in the answer about the e-bike', E_BIKE_ANSWER, [6], 'You found line 6.', "The link works, and the source is real. It just doesn't say that."],
+    ['missed with looks at odd sentences only', ISLAND_ANSWER, [3, 7, 12], 'You missed line 11.', "The odd ones were all backed. The one that wasn't sounded fine."],
+    ['missed with other looks at sentences', ISLAND_ANSWER, [3, 2], 'You missed line 11.', "It had a link like all the others. Only the source shows that it isn't backed."],
+    ['missed in the answer about the e-bike', E_BIKE_ANSWER, [1], 'You missed line 6.', "It had a link like all the others. Only the source shows that it isn't backed."],
+    ['found in the rooms', ROOMS_WITHOUT_STAIRS, [12, 3], 'You found line 3.', 'It had one of the best scores, and you read it anyway.'],
+    ['found in the stories', STORIES_WITHOUT_A_WOLF, [6], 'You found line 6.', 'Its score was about as good as the others, and you read it anyway.'],
+    ['missed with looks at low scores only', ROOMS_WITHOUT_STAIRS, [12, 13, 14], 'You missed line 3.', 'The lowest scores were fine. The one with the stairs had one of the best.'],
+    ['missed with other looks at rooms', ROOMS_WITHOUT_STAIRS, [12, 1], 'You missed line 3.', "It had one of the best scores. It's about rooms and stairs, and that's mostly what the score goes by."],
+    ['missed in the stories', STORIES_WITHOUT_A_WOLF, [1], 'You missed line 6.', 'Its score was about as good as the others. Only reading it tells you about the wolf.'],
+    ['found in the text of the bakery', BAKERY_TEXT, [2, 11], 'You found line 11.', 'The line looked fine, and you checked it anyway.'],
+    ['found in the text of the pool', POOL_TEXT, [4], 'You found line 4.', 'The line looked fine, and you checked it anyway.'],
+    ['missed with looks at odd lines only', BAKERY_TEXT, [2, 4, 9], 'You missed line 11.', 'The odd lines were right. The wrong one looked fine.'],
+    ['missed with other looks at the bakery', BAKERY_TEXT, [2, 3], 'You missed line 11.', 'The line looks fine. Only the page shows that a digit went wrong.'],
+    ['missed in the text of the pool', POOL_TEXT, [1], 'You missed line 4.', 'The line looks fine. Only the page shows that a digit went wrong.'],
+    ['found in the script for ferry tickets', FERRY_TICKET_SCRIPT, [3, 9], 'You found line 9.', 'The call was in the docs, and you still checked how it was used.'],
+    ['found in the script for the oven', OVEN_SCRIPT, [8], 'You found line 8.', 'The call was in the docs, and you still checked how it was used.'],
+    ['missed with looks at odd names only', FERRY_TICKET_SCRIPT, [3, 6, 12], 'You missed line 9.', 'The odd names were all used right. The wrong one looked like any other call.'],
+    ['missed with other looks at the ferry tickets', FERRY_TICKET_SCRIPT, [3, 1], 'You missed line 9.', 'The call is in the docs, so nothing about it looks wrong.'],
+    ['missed in the script for the oven', OVEN_SCRIPT, [1], 'You missed line 8.', 'The call is in the docs, so nothing about it looks wrong.'],
+    ['found in the summary for the hostel', HOSTEL_SUMMARY, [3, 6], 'You found line 6.', 'The sentence reads well, and you checked it anyway.'],
+    ['found in the summary of the fair', FAIR_SUMMARY, [10], 'You found line 10.', 'The sentence reads well, and you checked it anyway.'],
+    ['missed with looks at clumsy lines only', HOSTEL_SUMMARY, [3, 5, 9], 'You missed line 6.', 'The clumsy lines had lost nothing. The one that reads well had.'],
+    ['missed with other looks at the hostel', HOSTEL_SUMMARY, [3, 1], 'You missed line 6.', 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.'],
+    ['missed in the summary of the fair', FAIR_SUMMARY, [1], 'You missed line 10.', 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.'],
   ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
     const verdict = endOf(file, looked);
 
@@ -270,7 +295,7 @@ describe('a look at one line', () => {
   });
 });
 
-// QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
+// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1529, QUIZ-1533, QUIZ-1541 and QUIZ-1554.
 describe('a look at every line of a list', () => {
   it.each([
     ['the pasted notes', CHAIR_NOTES, 'Still wrong without it.', ['7: Right without it. It says 14.']],
@@ -281,6 +306,16 @@ describe('a look at every line of a list', () => {
     ['the second jobs', PLAIN_JOBS, 'The same answer with steps.', ['3: Wrong at once, right with steps.']],
     ['the shop cases', SHOP_CASES, "It didn't get worse.", ["9: It used to be right. Now it's wrong."]],
     ['the photo cases', PHOTO_CASES, "It didn't get worse.", ["11: It used to be right. Now it's wrong."]],
+    ['the answer about the island', ISLAND_ANSWER, 'The source says so, too.', ['11: The source says: “It may run in winter.”']],
+    ['the answer about the e-bike', E_BIKE_ANSWER, 'The source says so, too.', ["6: The source doesn't say how far it goes."]],
+    ['the rooms', ROOMS_WITHOUT_STAIRS, 'No stairs here.', ['3: There are 40 stairs up to it.']],
+    ['the stories', STORIES_WITHOUT_A_WOLF, 'No wolf here.', ["6: There's a wolf in it."]],
+    ['the text of the bakery', BAKERY_TEXT, 'The page says the same.', ['11: The page says $48.']],
+    ['the text of the pool', POOL_TEXT, 'The page says the same.', ['4: The page says “under 12”.']],
+    ['the summary for the hostel', HOSTEL_SUMMARY, 'Nothing lost here.', ['6: The original adds: “Groups have to pay half.”']],
+    ['the summary of the fair', FAIR_SUMMARY, 'Nothing lost here.', ['10: The original adds: “If it rains, June 21.”']],
+    ['the script for ferry tickets', FERRY_TICKET_SCRIPT, "It's in the docs, and used right.", ['9: Both exist. But price() gives cents, and pay() takes dollars.']],
+    ['the script for the oven', OVEN_SCRIPT, "It's in the docs, and used right.", ['8: It exists. But it counts seconds, and rolls need minutes.']],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 
@@ -289,4 +324,14 @@ describe('a look at every line of a list', () => {
     expect(shown).toHaveLength(14);
     expect(others).toEqual(expected);
   });
+});
+
+// QUIZ-1529. The best score is at the top, as in a real search.
+it.each([
+  ['rooms', ROOMS_WITHOUT_STAIRS],
+  ['stories', STORIES_WITHOUT_A_WOLF],
+])('gives the %s scores that never rise from one line to the next', (_list, file) => {
+  const scores = file.lines.map(({ text }) => text.slice(-4));
+
+  expect(scores).toEqual(['0.89', '0.89', '0.88', '0.88', '0.87', '0.87', '0.86', '0.86', '0.85', '0.85', '0.84', '0.83', '0.83', '0.82']);
 });

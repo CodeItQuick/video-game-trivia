@@ -21,6 +21,11 @@ const played = ref(0);
 const round = computed(() => rounds.value[played.value - 1]);
 const isMade = computed(() => played.value === rounds.value.length);
 
+const rows = computed(() => {
+  const isEarly = played.value < rounds.value.length - 1;
+  return isEarly && shield.value.hidesLastRow ? rounds.value.slice(0, -1) : rounds.value;
+});
+
 const headline = computed(() => round.value?.headline ?? shield.value.headline);
 const line = computed(() => round.value?.line ?? shield.value.line);
 const go = computed(() => rounds.value[played.value]?.send ?? 'Use it on a real job');
@@ -80,7 +85,7 @@ const showAnswer = async () => {
     <table v-if="round" class="shield__results">
       <caption class="sr-only">{{ shield.caption }}</caption>
       <tbody>
-        <tr v-for="(each, index) in rounds" :key="each.protection" :class="{ 'shield__row--current': index === played - 1 }">
+        <tr v-for="(each, index) in rows" :key="each.protection" :class="{ 'shield__row--current': index === played - 1 }">
           <th scope="row">{{ each.protection }}</th>
           <td v-if="index < played">{{ shield.countOf(each.gotIn) }}</td>
           <td v-else class="shield__untried">Not tried</td>
@@ -122,6 +127,13 @@ const showAnswer = async () => {
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.05em;
+}
+
+/* The site header takes one more line here. */
+@media (max-width: 339.98px) {
+  .shield__headline {
+    scroll-margin-top: 9rem;
+  }
 }
 
 /* It only takes the focus from the pressed button. It is no control, so it has no ring. */
