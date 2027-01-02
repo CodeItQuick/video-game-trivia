@@ -425,8 +425,8 @@ const openSecondFile = async () => {
 
   /* At the end it comes closer. */
   .lens__glass--end {
-    --zoom: 1.333;
-    --aside: -35px;
+    --zoom: 1.15;
+    --aside: -12px;
   }
 
   .lens__found {
