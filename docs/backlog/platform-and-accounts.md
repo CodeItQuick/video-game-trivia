@@ -800,11 +800,13 @@ already back at 23. `checks.yml` has a `check-tokens` job, and an automatic Depe
 ---
 
 ### QUIZ-1579 · Count each control with no visible focus
-**Type:** Chore | **Priority:** P3
+**Type:** Chore | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the adversarial review of the first half of E116 on 2027-01-02. `focusVisibleGaps` in `frontend/scripts/check-tokens.mjs` counts files, and it skips each
 file that has `focus-visible` anywhere. A button with `outline-none` added to `AppButton.vue` left the count at 23. At the time 16 of the 91 `.vue` files were skipped
 like that, and a second bad control in one of the 23 counted files adds nothing either.
+
+**Shipped:** 2027-01-02 in `dbb4a161`: `focusVisibleGaps` counts each control that hides its outline and has no focus style, in the template or in the CSS of its file. The new baseline is 0. The 23 files of the old count have controls that keep the ring of the browser. A button with `outline-none` in `AppButton.vue` raises the count to 1. Classes that a script builds are not seen.
 
 **Value alone:** the check that runs on each pull request finds a new control that hides its focus, in any file.
 
@@ -2271,4 +2273,4 @@ Examples are `vite` 7 to 8 in `frontend` and `@fastify/static` 9 to 11 in `serve
 | QUIZ-1288 | Decide how a major update is handled                                                                                          | E104 Automated Dependency Updates              | P2 | No        |
 | QUIZ-1292 | Close the issue of each finished ticket and epic after a merge                                                                | E10 Infrastructure                             | P2 | Yes       |
 | QUIZ-1293 | `check:tokens` fails on `main`, and no check runs it                                                                          | E10 Infrastructure                             | P3 | Yes       |
-| QUIZ-1579 | Count each control with no visible focus                                                                                      | E10 Infrastructure                             | P3 | No        |
+| QUIZ-1579 | Count each control with no visible focus                                                                                      | E10 Infrastructure                             | P3 | Yes |

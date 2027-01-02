@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. QUIZ-1579 and QUIZ-1580 hold what is left. All 23 lessons of Evaluating LLM Output (QUIZ-1555 to QUIZ-1577) are built and reviewed, also on 2027-01-02 (`docs/notes/2027-01-02-e116-second-half-adversarial-review.md`). The user said on the same day that all 23 ship, so all 59 lessons are done and the epic is complete. QUIZ-1581 and QUIZ-1582 hold two faults in the bank and its ledger.
+**Built:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. Search & Ranking (QUIZ-1526 to QUIZ-1532), Chunking & Document Preparation (QUIZ-1533 to QUIZ-1538) and Context Selection (QUIZ-1539 to QUIZ-1543) followed on the same day, and the user said that all 18 ship. The last 11 lessons of Context & Retrieval, Long Context & Placement (QUIZ-1544 to QUIZ-1549) and Code & Repository Context (QUIZ-1550 to QUIZ-1554), followed on the same day, and the user said that all 11 ship. All of Context & Retrieval is done. This half had its review on the same day (`docs/notes/2027-01-02-e116-first-half-adversarial-review.md`), and its 16 minor findings are fixed. All 23 lessons of Evaluating LLM Output (QUIZ-1555 to QUIZ-1577) are built and reviewed, also on 2027-01-02 (`docs/notes/2027-01-02-e116-second-half-adversarial-review.md`). The user said on the same day that all 23 ship, so all 59 lessons are done and the epic is complete. The small defects of both reviews, QUIZ-1579 to QUIZ-1582, are fixed as well.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -16363,11 +16363,13 @@ prove: ['llm_evaluation-112'],
 ---
 
 ### QUIZ-1580 · Keep the glass off the marks in two older lists
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the fix for the adversarial review of the first half of E116 on 2027-01-02. At the end of the toy with the lens the glass grows and moves to the left. It
 grows less now, which clears the new lesson. On a computer it still covers 13 to 19 px of "You looked here" beside line 8 of the first list of `when-chain-of-thought-helps` and line 4 of the second list
 of `references-that-do-not-exist`.
+
+**Shipped:** 2027-01-02 in `5b47ab25`: at the end the glass grows by 5% and moves 4 px. In 608 plays over both lists of all 19 lessons, at 1024, 1100, 1180 and 1280 px, it covers no mark. The closest one is 4 px away. A browser test holds the worst line.
 
 **Value alone:** a player can read which lines they looked at, on every list.
 
@@ -16380,9 +16382,11 @@ of `references-that-do-not-exist`.
 
 ### QUIZ-1581 · Say in the bank what the 14 graders graded
 
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the check of QUIZ-1561 against its row on 2027-01-02. The explanation of question 32 in `domain/src/llm-evaluation-questions/junior.ts` says that under 25% of the "invalid programs" were rejected. Claim `llm_evaluation-10` says that the 14 models judged feedback on code, over 366 programs, and question 6 says so, too.
+
+**Shipped:** 2027-01-02 in `d7628585`: source 16 had its 14 models judge feedback on 366 Python programs, so the row, question 6 and the lesson were right. Question 32 and the note of the objective now say so, too.
 
 **Value alone:** a player reads the same thing about this study in both questions and in the lesson.
 
@@ -16395,9 +16399,11 @@ of `references-that-do-not-exist`.
 
 ### QUIZ-1582 · Say what the sources of claim 89 changed
 
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** the review of the second half of E116 on 2027-01-02, which read the papers. Claim `llm_evaluation-89` says that rewriting problems "into variants with the same meaning lowers the scores of every model tested". Only source 133 tells the problems again in other words. Source 132 changes the program code, and with a single change 9 of its 10 models rose at least once. Source 135 builds new problems that are harder on purpose, and GPT-4o did better on its easiest ones. Source 134 changes the values, and nobody read it for this review.
+
+**Shipped:** 2027-01-02 in `d7628585`: claim 89 says that changed problems usually lower the scores, and its boundary says what each source changed. All four papers were read, the long ones in part. In VarBench one model rose on TruthfulQA. The four questions and the note of the objective follow the row, and the grade stays strong.
 
 **Value alone:** the row and four questions say what was measured. A player can't come away with "every model" when a paper shows exceptions.
 
@@ -16585,6 +16591,6 @@ of `references-that-do-not-exist`.
 | QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
-| QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
-| QUIZ-1581 | Say in the bank what the 14 graders graded | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
-| QUIZ-1582 | Say what the sources of claim 89 changed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1580 | Keep the glass off the marks in two older lists | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
+| QUIZ-1581 | Say in the bank what the 14 graders graded | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
+| QUIZ-1582 | Say what the sources of claim 89 changed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
