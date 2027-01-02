@@ -861,7 +861,7 @@ describe('TemperatureToy with one rule in 100 pages', () => {
 
     await runAt(wrapper, 4);
 
-    expect(textAt(wrapper, '[role="status"]')).toBe('With the rule on page 100 it got the time right 20 times out of 20. It got all 100 pages.');
+    expect(textAt(wrapper, '[role="status"]')).toBe('With the rule on page 100 it got the time right 20 times out of 20, with all 100 pages in front of it.');
     expect(textAt(wrapper, '.toy-hint')).toBe('Now try it on page 50.');
     expect(wrapper.find('.toy-verdict').exists()).toBe(false);
     expect(wrapper.text()).not.toMatch(/still mattered|newer models/);

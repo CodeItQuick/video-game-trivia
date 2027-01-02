@@ -817,7 +817,7 @@ const RULE_PAGE_TOY: Toy = {
   otherResult: () => ALL_PAGES,
   longest: ALL_PAGES,
   resultText: (setting, right, pages) =>
-    `With the rule on ${setting.toLowerCase()} it got the time right ${timesText(right)} out of ${DRAWS}. It got all ${pages} pages.`,
+    `With the rule on ${setting.toLowerCase()} it got the time right ${timesText(right)} out of ${DRAWS}, with all ${pages} pages in front of it.`,
   hint: (_setting, runs) => (hasEnd(runs) ? 'Now try it on page 50.' : 'Now try it on the first or the last page.'),
   answer: [0, 2, 4],
   isBroken: hasEndAndMiddle,

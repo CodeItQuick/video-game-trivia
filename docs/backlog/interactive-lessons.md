@@ -12556,7 +12556,7 @@ prove: ['context_retrieval-15'],
 
 - The verdict comes after one run at page 1 or 100 and one at page 50, in any order. This needs a small new function, `hasEndAndMiddle`. Once one of the runs is at an end, the hint asks for page 50
 - `longest` is 100, so the last column says `100` and its meter is full in each row
-- The status line says `With the rule on page 50 it got the time right 7 times out of 20. It got all 100 pages.`
+- The status line says `With the rule on page 50 it got the time right 7 times out of 20, with all 100 pages in front of it.`
 - "Show me the answer" runs the stops 0, 2 and 4
 
 **Tests:** `temperature.test.ts`: the count at all five stops, the same count at page 1 and page 100, and the verdict only after a run at an end and one at page 50. `temperature-toy.test.ts`: the words of this lesson, `100` in the last column of each row, and both hints.
