@@ -16293,9 +16293,11 @@ prove: ['llm_evaluation-112'],
 
 ### QUIZ-1578 · Say what the two numbers of the hidden-sentence test are
 
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116. The stories of QUIZ-1545 and QUIZ-1547 use two rows of `docs/research/practice/context_retrieval.md`, and both rows leave out something that the paper says (NoLiMa, arXiv 2502.05167, version 3).
+
+**Shipped:** 2027-01-02 in `294bdbc6`: rows 17 and 18 of the ledger name the test and say what each number is, and so does the explanation of question 4 in `mid.ts`. Checked against version 3 of the paper. The two lessons were already right.
 
 **Value alone:** the evidence rows, and the question and the lessons that quote them, say what was measured.
 
@@ -16489,4 +16491,4 @@ prove: ['llm_evaluation-112'],
 | QUIZ-1575 | Stop at the reply that no rule covers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
+| QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | Yes |
