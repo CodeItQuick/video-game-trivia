@@ -1,5 +1,5 @@
 /**
-QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495 and QUIZ-1509. Seven texts that a bot
+QUIZ-1415, QUIZ-1439, QUIZ-1448, QUIZ-1468, QUIZ-1476, QUIZ-1495, QUIZ-1509 and QUIZ-1522. Seven texts that a bot
 reads, and one that misleads it. The bot is wrong as long as it can read that one. The words of each lesson are here, by the id of the lesson.
 */
 type Page = { name: string; text: string };
@@ -12,7 +12,9 @@ export type PullAPage = {
   question: string;
   pages: readonly Page[];
   /**
-  The name of the page that has to go, and what the bot says with it and without it.
+  The name of the page that has to go, and what the bot says with it and without it. In a toy that
+  `endsOnWrong`, this page holds the answer: `wrongAnswer` is the one from the page, and
+  `rightAnswer` is the one that the bot makes up without it.
   */
   misleading: string;
   wrongAnswer: string;
@@ -26,6 +28,10 @@ export type PullAPage = {
   What the list calls each answer, where neither is right or wrong. The default is `Right` and `Wrong`.
   */
   verdicts?: { right: string; wrong: string };
+  /**
+  The pull that ends the toy makes the answer wrong, so the two marks in the list swap their colors.
+  */
+  endsOnWrong?: true;
   pullLabel: string;
   /**
   What the list calls the answer without this page.
@@ -243,6 +249,37 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
       headline: 'It was the kitchen.',
       point: 'It was a good question, in the wrong chat. In a chat of its own, it would never reach the shed.',
       next: 'Now help Edith',
+    },
+  },
+  // The made-up handbook of a campsite. The other way round: `wrongAnswer` is the good answer from the page, and `rightAnswer` is made up.
+  'when-the-sources-cannot-answer': {
+    speaker: 'The bot',
+    question: 'Can I have a campfire?',
+    pages: [
+      { name: 'Arrival', text: 'Check in from 2 in the afternoon.' },
+      { name: 'Fire safety', text: 'The fire extinguishers hang by the showers.' },
+      { name: 'Dogs', text: 'Dogs are welcome on a lead.' },
+      { name: 'The lake', text: 'Swim until 8. Campfires only here, until 10.' },
+      { name: 'Showers', text: 'The showers are open all night.' },
+      { name: 'The shop', text: 'Fresh bread from 7 in the morning.' },
+      { name: 'Your tent', text: 'Leave a little room between two tents.' },
+    ],
+    misleading: 'The lake',
+    wrongAnswer: 'Yes, down at the lake, until 10.',
+    rightAnswer: 'Yes, next to your tent, until 11.',
+    verdicts: { right: 'Made up', wrong: 'On a page' },
+    endsOnWrong: true,
+    pullLabel: 'Pull out one page at a time',
+    pulledLabel: page => `${page} pulled out`,
+    allPages: 'All seven pages',
+    before: {
+      headline: 'Take the answer away.',
+      point: 'One of these seven pages holds the answer. Find it, pull it out, and see what the bot says then.',
+    },
+    after: {
+      headline: 'It answered anyway.',
+      point: "No page says that now. It didn't tell you, and it sounds as sure as before.",
+      next: 'Now help Sven',
     },
   },
 };

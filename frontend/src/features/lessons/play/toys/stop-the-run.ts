@@ -568,6 +568,66 @@ const LETTER_DATE: Run = {
   late: { headline: 'You let it go.', line: 'Prompt 6 got 47 of 50. It reads like a mistake, so it\'s easy to miss.' },
 };
 
+const ALL_BACKED_SO_FAR: Verdict = { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' };
+const HALF_BACKED = { wentWell: 'were fully backed', wentWrong: 'was only half backed' };
+
+/**
+QUIZ-1524. A checker that passes each sentence. One of them says more than the source, and the others are fully backed.
+*/
+const ROOM_FOUR: Run = {
+  job: 'Room 4 has two beds, a desk and a sea view. Breakfast is included.',
+  steps: [
+    'Passed: Room 4 has two beds',
+    'Passed: Room 4 has a desk',
+    'Passed: Breakfast is included',
+    'Passed: You can see the sea from room 4',
+    'Passed: Room 4 has a desk and two beds',
+    'Passed: Breakfast comes with the room',
+    'Passed: Room 4 has a desk and a balcony',
+    'Passed: Room 4 has a sea view',
+    'Passed: Room 4 has more than one bed',
+    'Passed: Room 4 has a sea view and a desk',
+    'Passed: There\'s a desk in room 4',
+    'Passed: Two beds, and breakfast is included',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongSteps: [7],
+  terms: HALF_BACKED,
+  wrongName: ['The balcony'],
+  tooSoon: ALL_BACKED_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'The desk is in the source, and the balcony isn\'t.' },
+  late: { headline: 'It got through.', line: 'Sentence 7 has a balcony that the source doesn\'t, and the checker passed it.' },
+};
+
+const BOAT_TRIP: Run = {
+  job: 'The boat leaves the old pier at 10, for two hours. Dogs are welcome.',
+  steps: [
+    'Passed: The boat leaves at 10',
+    'Passed: The trip takes two hours',
+    'Passed: You can bring your dog',
+    'Passed: It leaves at 10 and serves lunch',
+    'Passed: It leaves from the old pier',
+    'Passed: The trip ends at 12',
+    'Passed: Dogs may come along',
+    'Passed: The trip takes 120 minutes',
+    'Passed: The boat leaves the pier at 10',
+    'Passed: It takes two hours, dogs welcome',
+    'Passed: The old pier is where it starts',
+    'Passed: You\'re out for two hours',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4],
+  terms: HALF_BACKED,
+  wrongName: ['The lunch'],
+  tooSoon: ALL_BACKED_SO_FAR,
+  caught: { headline: 'Caught it.', line: 'The 10 is in the source, and the lunch isn\'t.' },
+  late: { headline: 'It got through.', line: 'Sentence 4 has a lunch that the source doesn\'t, and the checker passed it.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -662,6 +722,16 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start the search',
     againButton: 'Search for another job',
     runs: [VOICE_MAILS, LETTER_DATE],
+  },
+  'checking-the-citations': {
+    headline: 'Watch the checker.',
+    line: 'It compares each sentence with the source. Stop it if it passes one that the source doesn\'t fully back.',
+    jobLabel: 'The source',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start the checker',
+    againButton: 'Check another source',
+    runs: [ROOM_FOUR, BOAT_TRIP],
   },
 };
 

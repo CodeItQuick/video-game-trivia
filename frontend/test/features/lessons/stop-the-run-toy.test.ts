@@ -669,6 +669,20 @@ describe.each([
     secondJob: 'The job: Find the date in a letter',
     secondNames: ['645 or more', '7Past the best'],
   },
+  {
+    id: 'checking-the-citations',
+    headline: 'Watch the checker.',
+    line: "It compares each sentence with the source. Stop it if it passes one that the source doesn't fully back.",
+    job: 'The source: Room 4 has two beds, a desk and a sea view. Breakfast is included.',
+    startButton: 'Start the checker',
+    status: "Step 11: Passed: There's a desk in room 4.",
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /The balcony|The lunch|half backed|got through|went wrong/,
+    late: { headline: 'It got through.', middle: '4steps late', names: ['7The balcony', '11You hit stop here'] },
+    againButton: 'Check another source',
+    secondJob: 'The source: The boat leaves the old pier at 10, for two hours. Dogs are welcome.',
+    secondNames: ['4The lunch'],
+  },
 ])('StopTheRunToy in $id', ({ id, headline, line, job, startButton, status, atEleven, secrets, late, againButton, secondJob, secondNames }) => {
   const lesson: PlayedLessonView = { ...LESSON, id };
 

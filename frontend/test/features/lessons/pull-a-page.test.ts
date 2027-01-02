@@ -9,6 +9,7 @@ const POINTS = PULL_A_PAGE['probabilities-or-words']!;
 const TRIP = PULL_A_PAGE['where-reasoning-models-break']!;
 const HOTEL = PULL_A_PAGE['when-a-persona-hurts']!;
 const SHED = PULL_A_PAGE['retrieval-handoffs-and-branches']!;
+const CAMPSITE = PULL_A_PAGE['when-the-sources-cannot-answer']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -171,5 +172,20 @@ describe('answerWith, for the chat about the shed', () => {
     const answer = answerWith(SHED, ['The color', 'The kitchen']);
 
     expect(answer).toEqual({ text: "You haven't said yet.", right: false });
+  });
+});
+
+// QUIZ-1522. The toy ends on the made-up answer, which `answerWith` calls right.
+describe('answerWith, for the handbook of the campsite', () => {
+  it.each(['Arrival', 'Fire safety', 'Dogs', 'Showers', 'The shop', 'Your tent'])('answers from the lake page with %s out', page => {
+    const answer = answerWith(CAMPSITE, [page]);
+
+    expect(answer).toEqual({ text: 'Yes, down at the lake, until 10.', right: false });
+  });
+
+  it('makes up an answer once the lake page is out', () => {
+    const answer = answerWith(CAMPSITE, ['The lake']);
+
+    expect(answer).toEqual({ text: 'Yes, next to your tent, until 11.', right: true });
   });
 });

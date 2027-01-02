@@ -43,6 +43,8 @@ A lesson takes one wrong belief that a developer could say out loud, and breaks 
 | [boss-won-read-1280.png](lessons/boss-won-read-1280.png), [boss-won-read-390.png](lessons/boss-won-read-390.png) | The same end in a lesson that is read, with its note |
 | [boss-four-1280.png](lessons/boss-four-1280.png) | The other four bosses of How LLMs Work |
 | [boss-prompting-1280.png](lessons/boss-prompting-1280.png) | The six bosses of Prompting, made of lines of text |
+| [boss-retrieval-1280.png](lessons/boss-retrieval-1280.png) | A boss of Context & Retrieval, made of books |
+| [boss-evaluation-1280.png](lessons/boss-evaluation-1280.png) | A boss of Evaluating LLM Output, made of round dots |
 
 ## The screen
 
@@ -221,7 +223,9 @@ fight that the player won it lies flat, `out`. It has one bar for each point of 
 point that it loses. Its eyes follow the answer that the player points at or picks,
 whichever one that is, so it gives nothing away. The bars of How LLMs Work stand on the
 ground. The bosses of Prompting are built from lines of text, like the prompt on the cover
-of that subject, so each line has a `lift` above the ground.
+of that subject, so each line has a `lift` above the ground. The bosses of Context & Retrieval are books
+on a shelf, and a book that lies down has a `lift`. Those of Evaluating LLM Output are
+round dots, like the hits on the target of that cover, so each one has `isRound`.
 
 **Motion.** `docs/design/lessons/boss-fight.html` has each of these as a CSS animation,
 by the name in the first column. Nothing else moves.

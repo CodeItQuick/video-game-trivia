@@ -61,6 +61,7 @@ const FAIR_PICK_LESSON: PlayedLessonView = { ...LESSON, id: 'making-a-prompt-les
 const TIP_LESSON: PlayedLessonView = { ...LESSON, id: 'emotion-tips-and-threats' };
 const TOURS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-inside-a-chain-matters' };
 const LONG_JOBS_LESSON: PlayedLessonView = { ...LESSON, id: 'agent-drift-over-long-runs' };
+const REAL_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'fewer-made-up-answers-not-none' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -507,7 +508,7 @@ describe('the headline of a round on a small screen', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508 and QUIZ-1510.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510 and QUIZ-1520.
 describe.each([
   {
     name: 'texts that it copies',
@@ -626,6 +627,19 @@ describe.each([
     limit: "In another 2024 study, of coding tasks, showing the model what happened when the code ran still helped.",
     openGates: 0,
   },
+  {
+    name: 'real pages and a check',
+    lesson: REAL_PAGES_LESSON,
+    opening: 'Stop it making things up.',
+    buttons: ['Ask 100 questions', 'Let it read your pages', 'Add a check after it writes'],
+    headlines: ['42 made up.', '22 made up.', 'Still 14.'],
+    results: ['42 made up', '22 made up', '14 made up'],
+    status: 'With a check, too: 14 of 100 answers had something made up in them.',
+    drawing: 'A shield with 14 answers inside it that had something made up in them. The other 86 had nothing made up. A solid line shows the check.',
+    gate: ['The check'],
+    limit: 'If a page is wrong, the check lets its mistake through.',
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -664,7 +678,7 @@ describe.each([
   });
 });
 
-// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508 and QUIZ-1510.
+// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510 and QUIZ-1520.
 it.each([
   {
     lesson: FAIR_PICK_LESSON,
@@ -720,6 +734,17 @@ it.each([
       "Now it can see what went wrong when the code ran. That's news to it.",
     ],
     gates: [[], ['Just the bug'], ['The old tricks'], ['The error message']],
+  },
+  {
+    lesson: REAL_PAGES_LESSON,
+    caption: 'Answers with something made up, out of 100',
+    lines: [
+      'Your bot answers the guests of a swimming pool. 100 of them have a question.',
+      "It doesn't know your pool, and it answered anyway.",
+      "It reads your real pages now, and that helped. It still added things that aren't on them.",
+      'The check held each sentence against your pages, and took out what it caught. Some got past it.',
+    ],
+    gates: [[], [], ['Your pages'], ['The check']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);

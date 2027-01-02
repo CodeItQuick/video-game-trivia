@@ -75,7 +75,7 @@ const eyes = computed(() => (look === undefined ? {} : { '--look-x': '9px', '--l
         :class="{ 'fight-boss__bar--gone': bar.isGone, 'fight-boss__bar--falls': bar.isFalling }"
         :style="bar.motion"
       >
-        <rect :x="bar.x" :y="bar.top" :width="bar.width" :height="bar.height" :fill="`var(--cover-${bar.tone})`" />
+        <rect :x="bar.x" :y="bar.top" :width="bar.width" :height="bar.height" :rx="bar.isRound ? bar.width / 2 : undefined" :fill="`var(--cover-${bar.tone})`" />
         <template v-if="shape.isWatching">
           <circle v-for="side in BAR_EYES" :key="side" :cx="bar.x + bar.width * side" :cy="bar.top + 26" r="4.5" class="fight-boss__eye" />
         </template>

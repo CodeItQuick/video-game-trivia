@@ -14,6 +14,7 @@ const WINNER = TEMPERATURE_TOYS['what-sensitivity-does-to-a-score']!;
 const LABELS = TEMPERATURE_TOYS['what-examples-teach']!;
 const EXTRA_LINE = TEMPERATURE_TOYS['asking-a-modern-model-to-reason']!;
 const SMALL_MODEL = TEMPERATURE_TOYS['prompting-or-fine-tuning']!;
+const WRONG_PAGES = TEMPERATURE_TOYS['when-retrieval-makes-it-worse']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -299,7 +300,7 @@ const drawsWith = (count: number) => {
   return () => draws.shift()!;
 };
 
-// QUIZ-1487 and QUIZ-1513. The stops of the two dials that make the right word surer.
+// QUIZ-1487, QUIZ-1513 and QUIZ-1521. The stops of the dials that make the right word surer, or less sure.
 describe.each([
   {
     name: 'the prompts in a test',
@@ -321,6 +322,18 @@ describe.each([
       { position: 2, setting: '1,000', count: 7, other: 15 },
       { position: 3, setting: '10,000', count: 14, other: 15 },
       { position: 4, setting: '50,000', count: 16, other: 15 },
+    ],
+  },
+  {
+    // At the last two stops it's right less often than the 6 times without search.
+    name: 'the pages about something else',
+    toy: WRONG_PAGES,
+    stops: [
+      { position: 0, setting: '0 of 10', count: 16, other: 6 },
+      { position: 1, setting: '2 of 10', count: 14, other: 6 },
+      { position: 2, setting: '5 of 10', count: 10, other: 6 },
+      { position: 3, setting: '8 of 10', count: 4, other: 6 },
+      { position: 4, setting: '9 of 10', count: 3, other: 6 },
     ],
   },
 ])('$name', ({ toy, stops }) => {

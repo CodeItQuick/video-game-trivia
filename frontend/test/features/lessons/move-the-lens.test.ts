@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { ALBUM_SCRIPT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, endOf, FLAGGED_PACKAGES, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { ALBUM_SCRIPT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FLAGGED_PACKAGES, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -211,7 +211,7 @@ describe('the reading lists with one made-up paper', () => {
   });
 });
 
-// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
+// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512 and QUIZ-1523.
 describe('the two lists of each lesson', () => {
   it.each([
     ['found in the first words', RARE_WORDS, [3, 10], 'You found line 10.', 'The letter comes back again and again, and it lost count.'],
@@ -244,6 +244,11 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at hard cases only', SHOP_CASES, [3, 7, 12], 'You missed line 9.', "The hard cases didn't get worse. An easy one broke, and the score didn't show it."],
     ['missed with other looks at cases', SHOP_CASES, [3, 8], 'You missed line 9.', 'The score went up, and that one went down with no sound.'],
     ['missed in the photo cases', PHOTO_CASES, [10], 'You missed line 11.', 'The score went up, and that one went down with no sound.'],
+    ['found in the answer about the island', ISLAND_ANSWER, [3, 11], 'You found line 11.', "The link works, and the source is real. It just doesn't say that."],
+    ['found in the answer about the e-bike', E_BIKE_ANSWER, [6], 'You found line 6.', "The link works, and the source is real. It just doesn't say that."],
+    ['missed with looks at odd sentences only', ISLAND_ANSWER, [3, 7, 12], 'You missed line 11.', "The odd ones were all backed. The one that wasn't sounded fine."],
+    ['missed with other looks at sentences', ISLAND_ANSWER, [3, 2], 'You missed line 11.', "It had a link like all the others. Only the source shows that it isn't backed."],
+    ['missed in the answer about the e-bike', E_BIKE_ANSWER, [1], 'You missed line 6.', "It had a link like all the others. Only the source shows that it isn't backed."],
   ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
     const verdict = endOf(file, looked);
 
@@ -270,7 +275,7 @@ describe('a look at one line', () => {
   });
 });
 
-// QUIZ-1493, QUIZ-1499, QUIZ-1500 and QUIZ-1512.
+// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512 and QUIZ-1523.
 describe('a look at every line of a list', () => {
   it.each([
     ['the pasted notes', CHAIR_NOTES, 'Still wrong without it.', ['7: Right without it. It says 14.']],
@@ -281,6 +286,8 @@ describe('a look at every line of a list', () => {
     ['the second jobs', PLAIN_JOBS, 'The same answer with steps.', ['3: Wrong at once, right with steps.']],
     ['the shop cases', SHOP_CASES, "It didn't get worse.", ["9: It used to be right. Now it's wrong."]],
     ['the photo cases', PHOTO_CASES, "It didn't get worse.", ["11: It used to be right. Now it's wrong."]],
+    ['the answer about the island', ISLAND_ANSWER, 'The source says so, too.', ['11: The source says: “It may run in winter.”']],
+    ['the answer about the e-bike', E_BIKE_ANSWER, 'The source says so, too.', ["6: The source doesn't say how far it goes."]],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 

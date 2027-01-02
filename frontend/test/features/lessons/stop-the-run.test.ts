@@ -12,6 +12,7 @@ const [gardenPrompt, tasksPrompt] = STOP_THE_RUN['how-many-examples']!.runs;
 const [roofPrice, hikeTime] = STOP_THE_RUN['sampling-many-chains']!.runs;
 const [helloAll, kilometers] = STOP_THE_RUN['feedback-topics-and-stale-requirements']!.runs;
 const [voiceMails, letterDate] = STOP_THE_RUN['machine-written-prompts']!.runs;
+const [roomFour, boatTrip] = STOP_THE_RUN['checking-the-citations']!.runs;
 const withThisToy = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'stop-the-run');
 
 describe('endOf', () => {
@@ -451,6 +452,28 @@ describe('a program that searches for a prompt', () => {
   });
 });
 
+// QUIZ-1524.
+describe('a checker that passes each sentence', () => {
+  it.each([
+    ['balcony', roomFour, /balcony/, [7]],
+    ['lunch', boatTrip, /lunch/, [4]],
+  ])('passes all 12, and has the %s in one of them', (_extra, run, extra, expected) => {
+    const passed = stepsWith(run, /^Passed: /);
+    const withExtra = stepsWith(run, extra);
+
+    expect(passed).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(withExtra).toEqual(expected);
+  });
+
+  it('reads out which sentence was only half backed', () => {
+    const end = endOf(roomFour, 9);
+
+    const label = loopLabel(roomFour, 9, end);
+
+    expect(label).toBe('A loop of 12 steps. Steps 1 to 6 were fully backed. Step 7 was only half backed: The balcony. Steps 8 to 9 came after it. Steps 10 to 12 never ran.');
+  });
+});
+
 // QUIZ-1503 and QUIZ-1514.
 describe('the label of a run in which nothing goes wrong', () => {
   it.each([
@@ -465,8 +488,8 @@ describe('the label of a run in which nothing goes wrong', () => {
   });
 });
 
-// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507 and QUIZ-1514. Each run is stopped one step before its good stop, at it and after it.
-describe('the ends of the runs about prompts', () => {
+// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507, QUIZ-1514 and QUIZ-1524. Each run is stopped one step before its good stop, at it and after it.
+describe('the ends of the runs about prompts and sources', () => {
   it.each([
     ['the unpaid bills', unpaidBills, 6, { headline: 'Too soon.', line: 'Everything that matters was still there.' }],
     ['the unpaid bills', unpaidBills, 7, { headline: 'Caught it.', line: '“Unpaid” is gone, so now it lists every bill.', stepsLate: 0 }],
@@ -498,6 +521,12 @@ describe('the ends of the runs about prompts', () => {
     ['the letters', letterDate, 5, { headline: 'Too soon.', line: "That one may read well, but it didn't get to 45." }],
     ['the letters', letterDate, 6, { headline: 'You took it.', line: '47 of 50, and it says “is” twice.', stepsLate: 0 }],
     ['the letters', letterDate, 7, { headline: 'You let it go.', line: "Prompt 6 got 47 of 50. It reads like a mistake, so it's easy to miss.", stepsLate: 1 }],
+    ['the room', roomFour, 6, { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' }],
+    ['the room', roomFour, 7, { headline: 'Caught it.', line: "The desk is in the source, and the balcony isn't.", stepsLate: 0 }],
+    ['the room', roomFour, 8, { headline: 'It got through.', line: "Sentence 7 has a balcony that the source doesn't, and the checker passed it.", stepsLate: 1 }],
+    ['the boat trip', boatTrip, 3, { headline: 'Too soon.', line: 'The source backs everything that it passed so far.' }],
+    ['the boat trip', boatTrip, 4, { headline: 'Caught it.', line: "The 10 is in the source, and the lunch isn't.", stepsLate: 0 }],
+    ['the boat trip', boatTrip, 5, { headline: 'It got through.', line: "Sentence 4 has a lunch that the source doesn't, and the checker passed it.", stepsLate: 1 }],
   ])('ends %s at step %i', (_run, run, stoppedAt, expected) => {
     const end = endOf(run, stoppedAt);
 

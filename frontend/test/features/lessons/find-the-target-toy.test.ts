@@ -57,6 +57,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const REAL_USERS: PlayedLessonView = { ...LESSON, id: 'how-to-judge-a-retrieval-system' };
+
 type Toy = ReturnType<typeof mountToy>;
 
 const mountToy = (lesson = LESSON) => mount(FindTheTargetToy, { props: { lesson }, attachTo: document.body });
@@ -312,7 +314,7 @@ describe('the request in six messages', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511 and QUIZ-1525.
 describe.each([
   {
     name: 'the same sum nine more times',
@@ -406,6 +408,19 @@ describe.each([
     status: 'All ten answers of the new model landed near the top right edge, away from the right answer.',
     answer: { cx: '330', cy: '470' },
   },
+  {
+    name: 'ten real users',
+    lesson: REAL_USERS,
+    headlines: ['Test your bot.', 'Ten out of ten.', 'Six good, four far off.'],
+    buttons: ['Run your ten tests', 'Let the users in'],
+    firstShots: 10,
+    laterShots: 10,
+    shotsAtTheEnd: 20,
+    picture: 'A target. Ten test questions sit close together in the middle.',
+    secrets: /four far off|Four didn|far from it|had thought of/,
+    status: 'Six of ten answers for real users landed in the middle. The other four are far from it.',
+    answer: { cx: '330', cy: '470' },
+  },
 ])('FindTheTargetToy with $name', ({ lesson, headlines, buttons, firstShots, laterShots, shotsAtTheEnd, picture, secrets, status, answer }) => {
   it('opens with the rings and no dot', () => {
     const toy = mountToy(lesson);
@@ -476,6 +491,13 @@ describe.each([
     hints: ['The middle is the right answer. Each dot is one answer from your old model.', 'It gets the same prompt, word for word. Put the circle where you think its ten answers will land.'],
     reason: 'Nobody had changed a word. The prompt was tuned to another model.',
     picture: 'A target. Ten answers of the old model sit close together in the middle. All ten answers of the new model landed near the top right edge, away from the right answer.',
+  },
+  {
+    name: 'ten real users',
+    lesson: REAL_USERS,
+    hints: ['The middle is a good answer. Each dot is one of your test questions.', 'Now ten real users ask what they like. Put the circle where you think the answers will land.'],
+    reason: 'You wrote the tests, so they only asked what you had thought of.',
+    picture: 'A target. Ten test questions sit close together in the middle. Six of ten answers for real users landed in the middle. The other four are far from it.',
   },
 ])('the words around the target with $name', ({ lesson, hints, reason, picture }) => {
   it('explains the dots, and then the circle', async () => {

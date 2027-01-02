@@ -26,6 +26,7 @@ const POINTS_LESSON = { ...LESSON, id: 'probabilities-or-words' };
 const TRIP_LESSON = { ...LESSON, id: 'where-reasoning-models-break' };
 const HOTEL_LESSON = { ...LESSON, id: 'when-a-persona-hurts' };
 const SHED_LESSON = { ...LESSON, id: 'retrieval-handoffs-and-branches' };
+const CAMPSITE_LESSON = { ...LESSON, id: 'when-the-sources-cannot-answer' };
 
 const mountToy = (bet?: number) => mount(PullAPageToy, { props: { lesson: LESSON, bet }, attachTo: document.body });
 const mountChat = () => mount(PullAPageToy, { props: { lesson: CHAT_LESSON }, attachTo: document.body });
@@ -34,6 +35,7 @@ const mountPoints = () => mount(PullAPageToy, { props: { lesson: POINTS_LESSON }
 const mountTrip = () => mount(PullAPageToy, { props: { lesson: TRIP_LESSON }, attachTo: document.body });
 const mountHotel = () => mount(PullAPageToy, { props: { lesson: HOTEL_LESSON }, attachTo: document.body });
 const mountShed = () => mount(PullAPageToy, { props: { lesson: SHED_LESSON }, attachTo: document.body });
+const mountCampsite = () => mount(PullAPageToy, { props: { lesson: CAMPSITE_LESSON }, attachTo: document.body });
 type Toy = ReturnType<typeof mountToy>;
 
 const pull = async (toy: Toy, name: string) => {
@@ -50,6 +52,9 @@ const rows = (toy: Toy) => {
   const marks = textsAt(toy, '.pull__mark');
   return labels.map((label, index) => [label, answers[index], marks[index]]);
 };
+
+// The mark of each answer in the color of a right one.
+const greenMarks = (toy: Toy) => textsAt(toy, '.pull__mark--correct');
 
 describe('PullAPageToy', () => {
   it('starts with the wrong answer from all seven pages, and gives nothing away', () => {
@@ -403,5 +408,60 @@ describe('PullAPageToy, in the chat about the shed', () => {
     expect(textAt(toy, 'h1')).toBe('It was the kitchen.');
     expect(textAt(toy, '.pull__point')).toBe('It was a good question, in the wrong chat. In a chat of its own, it would never reach the shed.');
     expect(textAt(toy, '.pull__next')).toBe('Now help Edith');
+  });
+});
+
+// QUIZ-1522. The other way round: the answer is good at the start, and the last pull spoils it.
+describe('PullAPageToy, in the handbook of the campsite', () => {
+  it('starts with an answer that is on a page', () => {
+    const toy = mountCampsite();
+
+    expect(textsAt(toy, '.pull__page')).toEqual([
+      'Arrival', 'Fire safety', 'Dogs', 'The lake', 'Showers', 'The shop', 'Your tent',
+    ]);
+    expect(toy.get('.pull__pages').attributes('aria-label')).toBe('Pull out one page at a time');
+    expect(textAt(toy, '.pull__question')).toBe('“Can I have a campfire?”');
+    expect(rows(toy)).toEqual([['All seven pages', 'Yes, down at the lake, until 10.', 'On a page']]);
+    expect(textAt(toy, 'h1')).toBe('Take the answer away.');
+    expect(textAt(toy, '.pull__point')).toBe('One of these seven pages holds the answer. Find it, pull it out, and see what the bot says then.');
+  });
+
+  it('keeps the same answer, and gives nothing away, after a pull of another page', async () => {
+    const toy = mountCampsite();
+
+    await pull(toy, 'Fire safety');
+
+    expect(rows(toy)[1]).toEqual(['Fire safety pulled out', 'Yes, down at the lake, until 10.', 'On a page']);
+    expect(textAt(toy, '[role="status"]')).toBe('Fire safety pulled out. The bot says “Yes, down at the lake, until 10.” On a page.');
+    expect(textAt(toy, 'h1')).toBe('Take the answer away.');
+    expect(toy.html()).not.toMatch(/Made up|next to your tent|answered anyway/);
+  });
+
+  it('ends on the lake page, with an answer that is made up', async () => {
+    const toy = mountCampsite();
+
+    await pull(toy, 'The lake');
+
+    expect(rows(toy)[1]).toEqual(['The lake pulled out', 'Yes, next to your tent, until 11.', 'Made up']);
+    expect(textAt(toy, '.pull__text')).toBe('The lake: “Swim until 8. Campfires only here, until 10.”');
+    expect(textAt(toy, 'h1')).toBe('It answered anyway.');
+    expect(textAt(toy, '.pull__point')).toBe("No page says that now. It didn't tell you, and it sounds as sure as before.");
+    expect(textAt(toy, '.pull__next')).toBe('Now help Sven');
+  });
+
+  it('paints the answer from the page as the right one', async () => {
+    const toy = mountCampsite();
+
+    await pull(toy, 'The lake');
+
+    expect(greenMarks(toy)).toEqual(['On a page']);
+  });
+
+  it('paints the answer that ends the toy as the right one in the other lessons', async () => {
+    const toy = mountShed();
+
+    await pull(toy, 'The kitchen');
+
+    expect(greenMarks(toy)).toEqual(['Right']);
   });
 });

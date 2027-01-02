@@ -620,6 +620,32 @@ describe.each([
       '8A train at night', '9A loaf of bread', '10A boat', '11A horse', '12A birthday cake', '13A red bike', '14A tree',
     ],
   },
+  {
+    id: 'citations-that-do-not-back-the-answer',
+    name: 'The answer',
+    question: 'Can you use this answer?',
+    lead: 'You asked an AI about a small island. Each sentence has a link to a real source, and a teammate flagged three. You have time to open five.',
+    stop: 'Use the answer',
+    lines: [
+      '1It has 400 residents', '2The ferry takes 50 minutes', '3It has more goats than peopleFlagged: Sounds odd', '4The last shop closes at 6',
+      '5You can rent bikes at the harbor', '6Dogs are allowed on the beach', '7The lighthouse is pinkFlagged: Sounds odd',
+      '8The museum is free on Mondays', '9The bakery opens at 7', '10The hotel has 12 rooms', '11The ferry runs all winter',
+      "12Cars aren't allowedFlagged: Sounds odd", "13There's one cash machine", '14The campsite is by the lake',
+    ],
+    flaggedLine: 3,
+    atFlag: 'The source says so, too.',
+    secrets: /may run in winter|doesn't say|sounded fine/,
+    missed: 'You missed line 11.',
+    atMissed: 'The source says: “It may run in winter.”',
+    secondButton: 'Check another answer',
+    secondQuestion: 'Can you use this answer?',
+    secondLead: 'You asked about an e-bike. Each sentence has a link, and there are no flags. You have time to open five.',
+    secondLines: [
+      '1It weighs 24 kilos', '2It comes in three colors', '3It folds in half', '4The seat fits most riders', '5The lights come on by themselves',
+      '6One charge lasts 90 kilometers', '7The key also locks the battery', '8The basket costs extra', '9It has eight gears',
+      '10You can charge it indoors', '11The tires are wide', '12The frame is made of steel', '13The bell is on the left', '14The guarantee lasts two years',
+    ],
+  },
 ])('MoveTheLensToy in $id', ({ id, name, question, lead, stop, lines, flaggedLine, atFlag, secrets, missed, atMissed, secondButton, secondQuestion, secondLead, secondLines }) => {
   const lesson: PlayedLessonView = { ...LESSON, id };
 

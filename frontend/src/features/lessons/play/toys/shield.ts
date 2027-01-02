@@ -661,4 +661,42 @@ export const SHIELDS: Record<string, Shield> = {
       },
     ],
   },
+  // QUIZ-1520. From 42 to 22 is a cut of 48%. A review of health studies found 30 to 50%, claim context_retrieval-04.
+  'fewer-made-up-answers-not-none': {
+    headline: 'Stop it making things up.',
+    line: 'Your bot answers the guests of a swimming pool. 100 of them have a question.',
+    caption: 'Answers with something made up, out of 100',
+    limit: 'If a page is wrong, the check lets its mistake through.',
+    countOf: gotIn => `${gotIn} made up`,
+    resultOf: gotIn => `${gotIn} of 100 answers had something made up in them.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} answers inside it that had something made up in them. The other ${stopped} had nothing made up.`,
+    rounds: [
+      {
+        protection: 'From memory',
+        gotIn: 42,
+        headline: '42 made up.',
+        line: 'It doesn\'t know your pool, and it answered anyway.',
+        send: 'Ask 100 questions',
+        ...DOTS[42],
+      },
+      {
+        protection: 'With your pages',
+        gotIn: 22,
+        headline: '22 made up.',
+        line: 'It reads your real pages now, and that helped. It still added things that aren\'t on them.',
+        send: 'Let it read your pages',
+        gate: { label: 'Your pages', drawn: 'A dashed line shows that it reads your pages.' },
+        ...DOTS[22],
+      },
+      {
+        protection: 'With a check, too',
+        gotIn: 14,
+        headline: 'Still 14.',
+        line: 'The check held each sentence against your pages, and took out what it caught. Some got past it.',
+        send: 'Add a check after it writes',
+        gate: { label: 'The check', drawn: 'A solid line shows the check.' },
+        ...DOTS[14],
+      },
+    ],
+  },
 };

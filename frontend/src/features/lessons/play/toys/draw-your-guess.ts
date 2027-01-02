@@ -182,6 +182,21 @@ export function ruleLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1519. How many points search added to the scores of five open models on biomedical questions.
+Claim context_retrieval-66.
+*/
+export const ADDED_BY_SEARCH = { smallest: 1, largest: 2 };
+
+export function searchLineFor(guess: number): string {
+  const drew = `You drew ${pointsText(guess)}.`;
+  if (guess >= 10) {return `${drew} It was far less than that.`;}
+  if (guess >= 5) {return `${drew} That's a small gain, and it was smaller still.`;}
+  if (guess >= 3) {return `${drew} That's close, and it was even less.`;}
+  if (guess >= 1) {return `${drew} That's right in the range.`;}
+  return `${drew} There was a gain, but only a small one.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -456,5 +471,28 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: ruleLineFor,
     pictureFor: guess => `Reply 5: ${RULE_KEPT.reply5}%. Your bar for reply 16: ${guess}%.`,
     resultFor: guess => `At reply 5 the model kept the rule ${RULE_KEPT.reply5}% of the time. You drew ${guess}% for reply 16. It was ${RULE_KEPT.reply16}%.`,
+  },
+  // This chart counts points and not percent.
+  'what-retrieval-buys': {
+    fromGround: true,
+    // It starts high, because the belief says that the score jumps.
+    slider: { start: 15, min: 0, max: 20, step: 1 },
+    order: 'Draw it.',
+    question: 'Five open models answered biomedical questions, with and without search. How many points did search add?',
+    button: 'Show me the points',
+    verdict: `${ADDED_BY_SEARCH.smallest} to ${ADDED_BY_SEARCH.largest} points.`,
+    takeaway: "These models already knew the subject. Where a model doesn't know the facts, search can do more.",
+    wayOn: 'So what do you change?',
+    given: [],
+    revealed: [
+      { kind: 'lowest', percent: ADDED_BY_SEARCH.smallest, label: pointsText(ADDED_BY_SEARCH.smallest), caption: 'Smallest gain' },
+      { kind: 'highest', percent: ADDED_BY_SEARCH.largest, label: pointsText(ADDED_BY_SEARCH.largest), caption: 'Largest gain' },
+    ],
+    guessCaption: 'Added by search',
+    labelFor: pointsText,
+    drewFor: guess => `You drew ${pointsText(guess)}`,
+    lineFor: searchLineFor,
+    pictureFor: guess => `Your bar for the points that search added: ${pointsText(guess)}.`,
+    resultFor: guess => `You drew ${pointsText(guess)}. Search added ${ADDED_BY_SEARCH.smallest} to ${ADDED_BY_SEARCH.largest} points.`,
   },
 };

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
 import {
   celebrityLineFor, DRAWINGS, factsLineFor, filesLineFor, gapLineFor, labelFor, lineFor, notMentionedLineFor,
-  noTwoAlikeLineFor, primesLineFor, ruleLineFor, testCasesLineFor, tricksLineFor, wordingsLineFor,
+  noTwoAlikeLineFor, primesLineFor, ruleLineFor, searchLineFor, testCasesLineFor, tricksLineFor, wordingsLineFor,
 } from '../../../src/features/lessons/play/toys/draw-your-guess';
 
 // QUIZ-1418.
@@ -212,6 +212,24 @@ describe('the line under the verdict of reply 16', () => {
     [22, 'You drew 22%. It fell, but not that far.'],
   ])('answers a guess of %i', (guess, expected) => {
     const line = ruleLineFor(guess);
+
+    expect(line).toBe(expected);
+  });
+});
+
+// QUIZ-1519.
+describe('the line under the verdict of the points that search added', () => {
+  it.each([
+    [10, 'You drew 10 points. It was far less than that.'],
+    [9, "You drew 9 points. That's a small gain, and it was smaller still."],
+    [5, "You drew 5 points. That's a small gain, and it was smaller still."],
+    [4, "You drew 4 points. That's close, and it was even less."],
+    [3, "You drew 3 points. That's close, and it was even less."],
+    [2, "You drew 2 points. That's right in the range."],
+    [1, "You drew 1 point. That's right in the range."],
+    [0, 'You drew 0 points. There was a gain, but only a small one.'],
+  ])('answers a guess of %i', (guess, expected) => {
+    const line = searchLineFor(guess);
 
     expect(line).toBe(expected);
   });

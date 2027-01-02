@@ -51,6 +51,7 @@ const WINNER_LESSON: PlayedLessonView = { ...LESSON, id: 'what-sensitivity-does-
 const LABELS_LESSON: PlayedLessonView = { ...LESSON, id: 'what-examples-teach' };
 const EXTRA_LINE_LESSON: PlayedLessonView = { ...LESSON, id: 'asking-a-modern-model-to-reason' };
 const SMALL_MODEL_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-or-fine-tuning' };
+const WRONG_PAGES_LESSON: PlayedLessonView = { ...LESSON, id: 'when-retrieval-makes-it-worse' };
 
 type Wrapper = ReturnType<typeof mount>;
 
@@ -482,6 +483,21 @@ describe.each([
     verdict: 'For this one job, the small one caught up.',
     answerRows: ['10', '1,000', '50,000'],
   },
+  {
+    name: 'more and more wrong pages',
+    lesson: WRONG_PAGES_LESSON,
+    headline: 'Give it search.',
+    columns: ['Wrong pages', 'With search', 'No search'],
+    hintForMore: 'Now try it with far more wrong pages, or far fewer.',
+    hintForNone: 'Now try it with far more wrong pages, or far fewer.',
+    statuses: [
+      'With 0 of 10 pages about something else, it got the town right 20 times out of 20. Without search it got it right 6 times.',
+      'With 2 of 10 pages about something else, it got the town right 20 times out of 20. Without search it got it right 6 times.',
+    ],
+    statusAtEnd: 'With 8 of 10 pages about something else, it got the town right 20 times out of 20. Without search it got it right 6 times. Good pages helped. Wrong ones did harm.',
+    verdict: 'Good pages helped. Wrong ones did harm.',
+    answerRows: ['0 of 10', '5 of 10', '9 of 10'],
+  },
 ])('TemperatureToy with $name', ({ lesson, headline, columns, hintForMore, hintForNone, statuses, statusAtEnd, verdict, answerRows }) => {
   it('opens with its own words and no result', () => {
     const wrapper = mountToy(lesson);
@@ -538,8 +554,8 @@ describe.each([
   });
 });
 
-// QUIZ-1487, QUIZ-1491, QUIZ-1501 and QUIZ-1513.
-describe('TemperatureToy in the lessons about prompting', () => {
+// QUIZ-1487, QUIZ-1491, QUIZ-1501, QUIZ-1513 and QUIZ-1521.
+describe('TemperatureToy in the lessons about prompting and search', () => {
   it.each([
     {
       lesson: WINNER_LESSON,
@@ -581,6 +597,16 @@ describe('TemperatureToy in the lessons about prompting', () => {
       button: 'Sort it 20 times',
       bars: 'The chance of each desk, for the small model: Sales 14%, Fixes 15%, Billing 17%, Loans 15%, Travel 14%, Events 13%, Jobs 12%',
     },
+    {
+      lesson: WRONG_PAGES_LESSON,
+      order: 'It finds ten pages and reads them all. Pick how many are about something else, and ask 20 times. The same model also answers without search.',
+      sentence: 'The painter was born in …',
+      words: ['Ypres', 'Mons', 'Ghent', 'Aalst', 'Liège', 'Spa', 'Namur'],
+      dial: 'Pages about something else0 of 10',
+      spoken: '0 of 10 pages',
+      button: 'Ask it 20 times',
+      bars: 'The chance of each town, with search: Ypres 2%, Mons 9%, Ghent 79%, Aalst 7%, Liège 3%, Spa 1%, Namur 0%',
+    },
   ])('opens $lesson.id with its words, at the first stop', ({ lesson, order, sentence, words, dial, spoken, button, bars }) => {
     const wrapper = mountToy(lesson);
 
@@ -608,6 +634,17 @@ describe('TemperatureToy in the lessons about prompting', () => {
     await runAt(wrapper, 1);
 
     expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+  });
+
+  it('gives no verdict after the three stops with five wrong pages or fewer', async () => {
+    const wrapper = mountToy(WRONG_PAGES_LESSON);
+
+    await runAt(wrapper, 0);
+    await runAt(wrapper, 1);
+    await runAt(wrapper, 2);
+
+    expect(wrapper.find('.toy-verdict').exists()).toBe(false);
+    expect(wrapper.text()).not.toMatch(/did harm|less often/);
   });
 
   it('says that all labels are random at the last stop, and still asks for the first one', async () => {
@@ -647,6 +684,7 @@ describe('TemperatureToy in the lessons about prompting', () => {
   it.each([
     { lesson: LABELS_LESSON, line: 'The samples showed it the seven topics and what a story looks like.' },
     { lesson: SMALL_MODEL_LESSON, line: "Ask it for anything else, and it's lost. The big one isn't." },
+    { lesson: WRONG_PAGES_LESSON, line: 'With mostly wrong pages, it was right less often than with no search.' },
   ])('keeps the line under the verdict of $lesson.id for the end', async ({ lesson, line }) => {
     const wrapper = mountToy(lesson);
     await runAt(wrapper, 0);

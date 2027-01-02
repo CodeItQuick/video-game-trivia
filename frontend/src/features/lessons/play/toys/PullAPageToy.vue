@@ -105,7 +105,7 @@ const showAnswer = async () => {
           <li v-for="result in results" :key="result.label" class="pull__result" :class="{ 'pull__result--right': result.right }">
             <span class="pull__label">{{ result.label }}</span>
             <span class="pull__answer">{{ result.answer }}</span>
-            <span class="pull__mark">{{ result.verdict }}</span>
+            <span class="pull__mark" :class="{ 'pull__mark--correct': result.right !== (toy.endsOnWrong ?? false) }">{{ result.verdict }}</span>
           </li>
         </ul>
         <p v-if="outPage" class="pull__text">{{ outPage.name }}: “{{ outPage.text }}”</p>
@@ -266,7 +266,7 @@ const showAnswer = async () => {
   font-weight: 700;
 }
 
-.pull__result--right .pull__mark {
+.pull__mark--correct {
   color: var(--color-correct);
 }
 

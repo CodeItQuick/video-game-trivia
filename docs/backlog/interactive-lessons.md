@@ -9448,6 +9448,8 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). Their stories stay open until the user has played them and says that they ship.
+
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
 
@@ -9650,9 +9652,6 @@ boss: {
 
 ---
 
-
----
-
 ### QUIZ-1519 · Draw how much search adds
 
 **Type:** Feature | **Priority:** P2
@@ -9668,7 +9667,7 @@ title: 'An open-book exam',
 bet: { saidIn: 'Said while planning a bot', belief: 'Let it look things up, and its score will jump.' },
 play: {
     toy: 'draw-your-guess',
-    study: 'In 2026, five open models answered biomedical questions. Letting them search first added only 1 to 2 points. Which model it was mattered far more.',
+    study: 'In 2026, five open models answered biomedical questions. Letting them search first added only 1 to 2 points. Which model it was mattered far more than how it searched, or where.',
     claimId: 'context_retrieval-66',
     note: 'Nothing here is made up. This is one study, of one subject that these models already knew.',
 },
@@ -9697,11 +9696,11 @@ decide: {
         },
     ],
     walkedIn: 'Search makes the score jump.',
-    leaving: 'Search helps with what a model doesn\'t know. If it knows the subject, try another model.',
+    leaving: 'Search can help with what a model doesn\'t know. If it knows the subject, try another model.',
 },
 boss: {
     belief: 'Search makes the score jump.',
-    leaving: 'Search helps with what a model doesn\'t know. If it knows the subject, try another model.',
+    leaving: 'Search can help with what a model doesn\'t know. If it knows the subject, try another model.',
     excuses: ['It can look up anything now!', 'Just wait for the next page.', 'One more book will do it.'],
 },
 prove: ['context_retrieval-66'],
@@ -9762,9 +9761,6 @@ prove: ['context_retrieval-66'],
 
 ---
 
-
----
-
 ### QUIZ-1520 · Give it the real documents
 
 **Type:** Feature | **Priority:** P2
@@ -9809,11 +9805,11 @@ decide: {
         },
     ],
     walkedIn: 'It can\'t make things up.',
-    leaving: 'Real documents mean fewer made-up answers, and not none. Check what it writes against them.',
+    leaving: 'Real documents usually mean fewer made-up answers, and not none. Check what it writes against them.',
 },
 boss: {
     belief: 'It can\'t make things up.',
-    leaving: 'Real documents mean fewer made-up answers, and not none. Check what it writes against them.',
+    leaving: 'Real documents usually mean fewer made-up answers, and not none. Check what it writes against them.',
     excuses: ['But I read the whole page!', 'It must be in there somewhere.', 'I only added one small thing.'],
 },
 prove: ['context_retrieval-03'],
@@ -9864,9 +9860,6 @@ prove: ['context_retrieval-03'],
 
 ---
 
-
----
-
 ### QUIZ-1521 · Feed it the wrong pages
 
 **Type:** Feature | **Priority:** P2
@@ -9882,7 +9875,7 @@ title: 'Search, just to be safe',
 bet: { saidIn: 'Said before turning on search', belief: 'Give it search. At worst, that changes nothing.' },
 play: {
     toy: 'temperature',
-    study: 'Models of 2023 were tested with search and without. When most of the pages had nothing to do with the question, they could do worse than with no search at all.',
+    study: 'Models of 2023 were tested with search and without. When most of the pages were no help with the question, they could do worse than with no search at all.',
     claimId: 'context_retrieval-06',
     note: 'The painter and the counts are made up. The study is real. Newer top models lose less to wrong pages.',
 },
@@ -9925,7 +9918,7 @@ prove: ['context_retrieval-06'],
 
 **Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the page dial: each stop has a temperature, and the bars get flatter to the right. The last column doesn't move, as in `prompting-or-fine-tuning`.
 
-- The sentence is `The painter was born in`. Its seven words are Ghent, Bruges, Antwerp, Leuven, Namur, Liège and Mons, and the right one is Antwerp, the third
+- The sentence is `The painter was born in`. Its seven words are Ypres, Mons, Ghent, Aalst, Liège, Spa and Namur, and the right one is Ghent, the third
 - The dial is called `Pages about something else`, and the bars are labeled `The chance of each town, with search`. It starts at the first stop. `hasOwnLines` is set
 
 | Stop | 0 | 1 | 2 | 3 | 4 |
@@ -9977,9 +9970,6 @@ prove: ['context_retrieval-06'],
 - The study sentence says “could do worse” and names the year, and the harm is tied to most pages being wrong
 - The seven towns fit under their bars at 390 px
 - “Which page did the damage” is about one page that looks right, and this one about pages that have nothing to do with it. Play both
-
----
-
 
 ---
 
@@ -10095,9 +10085,6 @@ prove: ['context_retrieval-11'],
 
 ---
 
-
----
-
 ### QUIZ-1523 · Open the sources
 
 **Type:** Feature | **Priority:** P2
@@ -10113,7 +10100,7 @@ title: 'A link after each sentence',
 bet: { saidIn: 'Said about an AI answer', belief: 'There\'s a source after every sentence, so it\'s true.' },
 play: {
     toy: 'move-the-lens',
-    study: 'A 2023 audit of AI search tools found that only about half of their sentences were fully backed by the sources they gave. Three later audits, up to 2026, found gaps, too.',
+    study: 'A 2023 audit of AI search tools found that only about half of their sentences were fully backed by the sources they gave. Three other audits, up to 2026, found gaps, too.',
     claimId: 'context_retrieval-137',
     note: 'The two answers are made up. The audits are real.',
 },
@@ -10217,9 +10204,6 @@ Lines in bold have the flag `Sounds odd`. The line in italics is the one that it
 
 ---
 
-
----
-
 ### QUIZ-1524 · Stop the checker at the half-true sentence
 
 **Type:** Feature | **Priority:** P2
@@ -10259,7 +10243,7 @@ decide: {
         },
         {
             text: 'Keep the checker, and have a nurse read what it passed.',
-            reply: 'She fixed three that were only half backed. 9 of 10 hold now, and the checker still saves her time.',
+            reply: 'She fixed three that were only half backed. 9 of 10 hold now, and we\'re keeping the checker.',
             right: true,
         },
     ],
@@ -10290,7 +10274,7 @@ prove: ['context_retrieval-69'],
 | 8 | Passed: Room 4 has a sea view | Passed: The trip takes 120 minutes |
 | 9 | Passed: Room 4 has more than one bed | Passed: The boat leaves the pier at 10 |
 | 10 | Passed: Room 4 has a sea view and a desk | Passed: It takes two hours, dogs welcome |
-| 11 | Passed: You can work at a desk in room 4 | Passed: The old pier is where it starts |
+| 11 | Passed: There's a desk in room 4 | Passed: The old pier is where it starts |
 | 12 | Passed: Two beds, and breakfast is included | Passed: You're out for two hours |
 
 - The good stop is the sentence in bold, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 7 in run 1 and 4 in run 2. The name beside it is `The balcony` in run 1 and `The lunch` in run 2
@@ -10337,9 +10321,6 @@ prove: ['context_retrieval-69'],
 
 ---
 
-
----
-
 ### QUIZ-1525 · Let the real users in
 
 **Type:** Feature | **Priority:** P2
@@ -10355,7 +10336,7 @@ title: 'Before the doors open',
 bet: { saidIn: 'Said the day before launch', belief: 'It passed all our tests, so it\'s ready for real users.' },
 play: {
     toy: 'find-the-target',
-    study: 'A 2023 report looks back on three projects that built bots with search. One of its lessons: you can only find out if such a bot works while people use it.',
+    study: 'A 2024 report looks back on three projects that built bots with search. One of its lessons: you can only find out if such a bot works while people use it.',
     claimId: 'context_retrieval-42',
     note: 'The bot and the dots are made up. The report is real. It tells what three projects learned, and it isn\'t an experiment.',
 },
@@ -10445,9 +10426,6 @@ prove: ['context_retrieval-42'],
 - The screen says that the report is about three projects, and nothing calls it a proof
 - Nothing says that tests are useless. Six of ten real questions went as well as in the tests
 - “It passed the first time” is about one try that says little, and this one about tests that don't ask what users ask. Play both
-
----
-
 
 ---
 
@@ -10566,9 +10544,6 @@ prove: ['context_retrieval-29', 'context_retrieval-27'],
 
 ---
 
-
----
-
 ### QUIZ-1527 · Keep only the better search
 
 **Type:** Feature | **Priority:** P2
@@ -10666,9 +10641,6 @@ prove: ['context_retrieval-30'],
 - The screen says that the 9.54% come from one study
 - Nothing says that both together find everything. 14 pages stay lost
 - “Out with the old search” compares the two, and this one joins them. Play both
-
----
-
 
 ---
 
@@ -10775,9 +10747,6 @@ prove: ['context_retrieval-08', 'context_retrieval-73'],
 - `/?lesson=where-retrieval-effort-pays&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
 - The screen says “outcomes”, as the row does, and not “wrong answers”. The two bars don't add up to 100, and nothing says what the rest was
 - Nothing says that a better model never helps, or that the right page makes each answer right
-
----
-
 
 ---
 
@@ -10900,9 +10869,6 @@ Lines in bold have the flag `Lowest scores`. The line in italics is the one that
 
 ---
 
-
----
-
 ### QUIZ-1530 · Train it for the hard searches
 
 **Type:** Feature | **Priority:** P2
@@ -11011,9 +10977,6 @@ prove: ['context_retrieval-96'],
 - The screen says that such searches are hard for one list, and nothing says that one list fails at ordinary searches
 - Nothing says that training never helps. It does a little here, and on texts like the training it can help a lot (claim 28)
 - The loss of the simple searches, from 18 to 10, is about as large as the “over 40%” of the note
-
----
-
 
 ---
 
@@ -11128,9 +11091,6 @@ prove: ['context_retrieval-72', 'context_retrieval-09'],
 
 ---
 
-
----
-
 ### QUIZ-1532 · Look for the pages that helped
 
 **Type:** Feature | **Priority:** P2
@@ -11235,9 +11195,6 @@ prove: ['context_retrieval-98'],
 - Nothing says that the nearest pages are never the right ones. Two of ten are
 - Nothing says that such a benchmark is wrong. It counts something else
 - “The same six examples” has the same dots and another point. The two share `SPREAD`, so a change there moves both
-
----
-
 
 ---
 
@@ -11359,9 +11316,6 @@ Lines in bold have the flag `Looks odd`. The line in italics is the one that wen
 
 ---
 
-
----
-
 ### QUIZ-1534 · Look for the best size
 
 **Type:** Feature | **Priority:** P2
@@ -11476,9 +11430,6 @@ prove: ['context_retrieval-35'],
 
 ---
 
-
----
-
 ### QUIZ-1535 · Draw what new cuts did
 
 **Type:** Feature | **Priority:** P2
@@ -11586,9 +11537,6 @@ prove: ['context_retrieval-56'],
 - The screen says 30 questions, so that one small test doesn't sound like a law
 - Nothing says that cutting by topic is always best, or that it takes an AI to do it. “It costs six times as much” in this group shows that such a tool often brings no steady gain
 - The bigger model of Decide is the one that answers. Claim 61 is about the model that searches, so don't cite it here
-
----
-
 
 ---
 
@@ -11707,9 +11655,6 @@ prove: ['context_retrieval-36'],
 
 ---
 
-
----
-
 ### QUIZ-1537 · Pay for the smart cuts
 
 **Type:** Feature | **Priority:** P2
@@ -11818,9 +11763,6 @@ prove: ['context_retrieval-57'],
 
 ---
 
-
----
-
 ### QUIZ-1538 · Let the pieces overlap
 
 **Type:** Feature | **Priority:** P2
@@ -11918,9 +11860,6 @@ prove: ['context_retrieval-132', 'context_retrieval-131'],
 - Nothing says that overlap never helps. The row says “little or no measurable benefit”
 - Each place that says that a name helps also says that the documents look alike
 - The reports are about lifts and buildings, because question 2 is about the quarterly reports of 15 companies
-
----
-
 
 ---
 
@@ -12037,9 +11976,6 @@ prove: ['context_retrieval-13'],
 
 ---
 
-
----
-
 ### QUIZ-1540 · Draw what less text does
 
 **Type:** Feature | **Priority:** P2
@@ -12149,9 +12085,6 @@ prove: ['context_retrieval-22'],
 - Nothing says that less is always better. The takeaway and the third call say that the choice matters
 - This is the first chart with a middle line and a bar of the kind `answer`. Look at both widths, with a guess above the line and one below it
 - “It all fits” in Prompting is about text that has nothing to do with the question. This one is about the size. Play both
-
----
-
 
 ---
 
@@ -12273,9 +12206,6 @@ Lines in bold have the flag `Reads badly`. The line in italics is the one that l
 
 ---
 
-
----
-
 ### QUIZ-1542 · Ask five pages that agree
 
 **Type:** Feature | **Priority:** P2
@@ -12374,9 +12304,6 @@ prove: ['context_retrieval-125'],
 - The screen says that it was one study, about a world that the model couldn't know
 - Nothing says that copies make the answers worse. They didn't improve them
 - Nothing says why other kinds of page help. Only the toy and the made-up job do
-
----
-
 
 ---
 
@@ -12495,9 +12422,6 @@ prove: ['context_retrieval-68', 'context_retrieval-128'],
 
 ---
 
-
----
-
 ### QUIZ-1544 · Move one rule through 100 pages
 
 **Type:** Feature | **Priority:** P2
@@ -12606,9 +12530,6 @@ prove: ['context_retrieval-15'],
 - The screen says “an older model” before the first run, and the line about newer models stands under the verdict. Claim 16 says so for most models of 2024
 - Nothing says that the start is always as good as the end. Once a text fills more than about half of the window, only the end is still favored (claim 16)
 - No hint says that the middle is worse
-
----
-
 
 ---
 
@@ -12723,9 +12644,6 @@ prove: ['context_retrieval-17', 'context_retrieval-19'],
 
 ---
 
-
----
-
 ### QUIZ-1546 · Shuffle the four pages under the best one
 
 **Type:** Feature | **Priority:** P2
@@ -12832,9 +12750,6 @@ prove: ['context_retrieval-85'],
 - Nothing says which order is best, or that a tested order works for other questions
 - “The same six examples” shuffles all the examples of a prompt, and here the right page never moves. Play both
 - “Tell it how to think” plays as before, with the same dots
-
----
-
 
 ---
 
@@ -12950,9 +12865,6 @@ prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
 
 ---
 
-
----
-
 ### QUIZ-1548 · Fill a huge window, then search
 
 **Type:** Feature | **Priority:** P2
@@ -13049,9 +12961,6 @@ prove: ['context_retrieval-24', 'context_retrieval-25'],
 - Nothing says that search beats a long window. Round 1 and Mateo's menu show where pasting is fine
 - Round 2 is wrong because most pages don't fit. Nothing says that the model read the 2,000 pages badly
 - The user looks at this one first. The toy breaks the belief with a collection that is larger than the window, and somebody with one small text may still defend it
-
----
-
 
 ---
 
@@ -13171,9 +13080,6 @@ prove: ['context_retrieval-115'],
 
 ---
 
-
----
-
 ### QUIZ-1550 · Give the small model more files
 
 **Type:** Feature | **Priority:** P2
@@ -13270,9 +13176,6 @@ prove: ['context_retrieval-38', 'context_retrieval-103'],
 - Nothing says that a small model is better. The screen says that the huge one never got the other files
 - The study sentence says that the small model was trained for this
 - “The small one or the big one?” is about training for one narrow job, and this one about files that a model can't see. Play both
-
----
-
 
 ---
 
@@ -13380,9 +13283,6 @@ prove: ['context_retrieval-101'],
 - Nothing says that fewer files would have done better in that test. The row doesn't compare the two, and only the made-up job does
 - The job ends at 7 of 10 and not higher. Even with the files that experts chose, the best model of another test reached 69.1%
 - The belief says “repo”. The toy and the job say “project” and “files”, so that nobody needs the word
-
----
-
 
 ---
 
@@ -13497,9 +13397,6 @@ prove: ['context_retrieval-88', 'context_retrieval-89', 'context_retrieval-124']
 
 ---
 
-
----
-
 ### QUIZ-1553 · Give two ways to cut the same room
 
 **Type:** Feature | **Priority:** P2
@@ -13609,9 +13506,6 @@ prove: ['context_retrieval-37'],
 - The screen says that the gaps are small, and Birgit gains one line in ten and no more
 - The lesson speaks of finishing code in each place. For documents, cutting along the structure can help, and “Every 1,000 characters” (QUIZ-1536) says so. The two can't sound as if they disagree
 - The study sentence doesn't say why functions did worse, because the row doesn't
-
----
-
 
 ---
 
@@ -13735,9 +13629,6 @@ Lines in bold have the flag `Odd name`. The line in italics is the one that's us
 
 ---
 
-
----
-
 ### QUIZ-1555 · Draw how many wins the order handed out
 
 **Type:** Feature | **Priority:** P2
@@ -13843,9 +13734,6 @@ prove: ['llm_evaluation-65', 'llm_evaluation-04'],
 - Nothing says that the swap removes all of the lean. The row says much of it
 - The screen says “could” in the question. Nothing says that Vicuna was the worse one, because the row doesn't
 - “Is it a fair pick?” is about telling a model that the order is random, and this one about not knowing that the order counts. Play both
-
----
-
 
 ---
 
@@ -13967,9 +13855,6 @@ Lines in bold have the flag `Low grade`. The line in italics is the one whose gr
 
 ---
 
-
----
-
 ### QUIZ-1557 · Hide the names from the grader
 
 **Type:** Feature | **Priority:** P2
@@ -14066,9 +13951,6 @@ prove: ['llm_evaluation-66', 'llm_evaluation-05'],
 - Nothing says that every model knows its own texts. The study had GPT-4 and Llama 2
 - Nothing says that knowing its own texts is the cause. The study says that the two go together
 - No row says how much it helps to hide the names, so 30 and 22 are covered by the note
-
----
-
 
 ---
 
@@ -14179,9 +14061,6 @@ prove: ['llm_evaluation-13'],
 - Nothing says that a panel never helps. One of 2026 matched clinicians on one more point of 11
 - “The same wrong answer won” is about 60 m. Some of the other picks are wrong, too, and the status line names only 60 m
 - “When a grader repeats itself” is about one grader that agrees with itself, and this one about several that agree. Play both
-
----
-
 
 ---
 
@@ -14304,9 +14183,6 @@ Lines in bold have the flag `Low score`. The line in italics is the wrong one.
 
 ---
 
-
----
-
 ### QUIZ-1560 · Give the grader more bad answers
 
 **Type:** Feature | **Priority:** P2
@@ -14418,9 +14294,6 @@ prove: ['llm_evaluation-03'],
 
 ---
 
-
----
-
 ### QUIZ-1561 · Draw how many broken programs it caught
 
 **Type:** Feature | **Priority:** P2
@@ -14527,9 +14400,6 @@ prove: ['llm_evaluation-10', 'llm_evaluation-11'],
 - The first line for 86 or more must not say how many of the bad ones passed. The row says only that under 25% were rejected
 - Nothing says that the 14 models were all strong ones. The row doesn't
 - Nothing says that AI graders are useless for code. A program that fails is a fairly safe sign, as question 1 says
-
----
-
 
 ---
 
@@ -14650,9 +14520,6 @@ prove: ['llm_evaluation-80'],
 
 ---
 
-
----
-
 ### QUIZ-1563 · Give a guesser thirty tries
 
 **Type:** Feature | **Priority:** P2
@@ -14765,9 +14632,6 @@ prove: ['llm_evaluation-114', 'llm_evaluation-24'],
 
 ---
 
-
----
-
 ### QUIZ-1564 · Draw how often one run got the order wrong
 
 **Type:** Feature | **Priority:** P2
@@ -14873,9 +14737,6 @@ prove: ['llm_evaluation-49'],
 - The words “at least two” stay. One pair was enough to count, and the row doesn't say how many pairs changed
 - Nothing says that a ranking is worthless. A big lead can hold
 - “Which model won?” is about one prompt, and this one about one run. Play both
-
----
-
 
 ---
 
@@ -14987,9 +14848,6 @@ The ten weeks are a new list, `DRIFT`: (340, 456), (346, 436), (366, 428), (374,
 - Nothing says that every model changes. One of the three families stayed the same, and the study on the screen says so
 - The note says that the dots show one that gets worse, because another one got better
 - “Is it still the same model?” is about the name, and this one about an old test. Play both
-
----
-
 
 ---
 
@@ -15113,9 +14971,6 @@ The bold lines have the flags `Says “sun”`, `Says “planet”` and `Says �
 
 ---
 
-
----
-
 ### QUIZ-1567 · Look for a model where ten points is right
 
 **Type:** Feature | **Priority:** P2
@@ -15233,9 +15088,6 @@ prove: ['llm_evaluation-27', 'llm_evaluation-28'],
 
 ---
 
-
----
-
 ### QUIZ-1568 · Draw how often the detector is right
 
 **Type:** Feature | **Priority:** P2
@@ -15342,9 +15194,6 @@ prove: ['llm_evaluation-86', 'llm_evaluation-117'],
 - The screen says “about 50” and never “exactly”
 - The study says that these detectors see the model from the outside
 - Nothing says that the bot had seen the test. The detector just couldn't tell
-
----
-
 
 ---
 
@@ -15457,9 +15306,6 @@ prove: ['llm_evaluation-89', 'llm_evaluation-31'],
 
 ---
 
-
----
-
 ### QUIZ-1570 · Give the winner ten jobs of your own
 
 **Type:** Feature | **Priority:** P2
@@ -15566,9 +15412,6 @@ prove: ['llm_evaluation-37', 'llm_evaluation-36'],
 - The study says “a narrow set of tasks”, as the row does, and gives no number for it
 - The picture looks different from “The famous one”. Play both
 - Receipts, condolence cards and support tickets stay in the questions
-
----
-
 
 ---
 
@@ -15681,9 +15524,6 @@ prove: ['llm_evaluation-35'],
 - Nothing says that scores can never be compared. The same setup makes it fair
 - Nothing says what moved that model, because the row names two kinds of change
 - “Describe it or show it?” counts comparisons, and plays as before
-
----
-
 
 ---
 
@@ -15806,9 +15646,6 @@ Lines in bold have the flag `Hard question`. The line in italics is the mistake 
 
 ---
 
-
----
-
 ### QUIZ-1573 · Stop the votes when the winner changes
 
 **Type:** Feature | **Priority:** P2
@@ -15924,9 +15761,6 @@ prove: ['llm_evaluation-58', 'llm_evaluation-59'],
 
 ---
 
-
----
-
 ### QUIZ-1574 · Find out why the tests are green
 
 **Type:** Feature | **Priority:** P2
@@ -16036,9 +15870,6 @@ prove: ['llm_evaluation-39'],
 - Nothing says that stand-ins are bad. They suit tests of the code around the AI
 - The study doesn't say that the stand-ins took the place of the AI. Only the toy does
 - Shipping dates, medicine and flights stay in the questions
-
----
-
 
 ---
 
@@ -16159,9 +15990,6 @@ prove: ['llm_evaluation-74'],
 
 ---
 
-
----
-
 ### QUIZ-1576 · Let one model write the test
 
 **Type:** Feature | **Priority:** P2
@@ -16276,9 +16104,6 @@ prove: ['llm_evaluation-76'],
 - Nothing says that a model always wins its own test. In the toy it wins 14 of 20
 - Nothing says why it favors itself
 - “Which model won?” has seven models, too, and its words stay as they are. Play both
-
----
-
 
 ---
 

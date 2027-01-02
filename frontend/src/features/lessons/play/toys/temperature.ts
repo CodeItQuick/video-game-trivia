@@ -200,6 +200,18 @@ const FORM_STOPS = [
   { forms: '50,000', temperature: 0.4 },
 ];
 
+/**
+How many of the ten pages that the search found are about something else. The more there are, the less
+sure the model is of the right town. QUIZ-1521.
+*/
+const WRONG_PAGE_STOPS = [
+  { wrongPages: '0 of 10', temperature: 0.4 },
+  { wrongPages: '2 of 10', temperature: 0.5 },
+  { wrongPages: '5 of 10', temperature: 0.7 },
+  { wrongPages: '8 of 10', temperature: 3 },
+  { wrongPages: '9 of 10', temperature: 6 },
+];
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -561,6 +573,40 @@ const SMALL_MODEL_TOY: Toy = {
   verdictLine: "Ask it for anything else, and it's lost. The big one isn't.",
 };
 
+const WRONG_PAGES_TOY: Toy = {
+  order: {
+    headline: 'Give it search.',
+    text: 'It finds ten pages and reads them all. Pick how many are about something else, and ask 20 times. The same model also answers without search.',
+  },
+  sentence: 'The painter was born in',
+  words: ['Ypres', 'Mons', 'Ghent', 'Aalst', 'Liège', 'Spa', 'Namur'],
+  topWord: 'Ghent',
+  hasOwnLines: true,
+  barsLabel: () => 'The chance of each town, with search',
+  dial: {
+    label: 'Pages about something else',
+    min: 0,
+    max: WRONG_PAGE_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => WRONG_PAGE_STOPS[position]!.temperature,
+    spoken: setting => `${setting} pages`,
+  },
+  settingOf: temperature => WRONG_PAGE_STOPS.find(stop => stop.temperature === temperature)!.wrongPages,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 towns',
+  columns: { setting: 'Wrong pages', top: 'With search', other: { start: 'No search' } },
+  // The pages can't touch the answers without search.
+  otherResult: () => 6,
+  resultText: (setting, withSearch, noSearch) =>
+    `With ${setting} pages about something else, it got the town right ${timesText(withSearch)} out of ${DRAWS}. Without search it got it right ${timesText(noSearch)}.`,
+  hint: () => 'Now try it with far more wrong pages, or far fewer.',
+  answer: [0, 2, 4],
+  isBroken: hasRareAndFamous,
+  verdict: ['Good pages helped.', 'Wrong ones did harm.'],
+  verdictLine: 'With mostly wrong pages, it was right less often than with no search.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -574,6 +620,7 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'what-examples-teach': LABELS_TOY,
   'asking-a-modern-model-to-reason': EXTRA_LINE_TOY,
   'prompting-or-fine-tuning': SMALL_MODEL_TOY,
+  'when-retrieval-makes-it-worse': WRONG_PAGES_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

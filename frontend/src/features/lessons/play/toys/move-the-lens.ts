@@ -580,6 +580,63 @@ export const PHOTO_CASES: LensFile = {
 };
 
 /**
+QUIZ-1523. The sentences of an AI answer, each with a link, and the glass opens the source. In the second answer no sentence has a flag.
+*/
+export const ISLAND_ANSWER: LensFile = {
+  name: 'The answer',
+  question: 'Can you use this answer?',
+  lead: 'You asked an AI about a small island. Each sentence has a link to a real source, and a teammate flagged three. You have time to open five.',
+  clean: 'The source says so, too.',
+  isFlagEmpty: true,
+  found: 'The link works, and the source is real. It just doesn\'t say that.',
+  missed: 'It had a link like all the others. Only the source shows that it isn\'t backed.',
+  missedOnFlags: 'The odd ones were all backed. The one that wasn\'t sounded fine.',
+  endButton: 'Use the answer',
+  lines: [
+    { text: 'It has 400 residents' },
+    { text: 'The ferry takes 50 minutes' },
+    { text: 'It has more goats than people', flag: 'Sounds odd' },
+    { text: 'The last shop closes at 6' },
+    { text: 'You can rent bikes at the harbor' },
+    { text: 'Dogs are allowed on the beach' },
+    { text: 'The lighthouse is pink', flag: 'Sounds odd' },
+    { text: 'The museum is free on Mondays' },
+    { text: 'The bakery opens at 7' },
+    { text: 'The hotel has 12 rooms' },
+    { text: 'The ferry runs all winter', bug: 'The source says: “It may run in winter.”' },
+    { text: 'Cars aren\'t allowed', flag: 'Sounds odd' },
+    { text: 'There\'s one cash machine' },
+    { text: 'The campsite is by the lake' },
+  ],
+};
+
+export const E_BIKE_ANSWER: LensFile = {
+  name: 'The answer',
+  question: 'Can you use this answer?',
+  lead: 'You asked about an e-bike. Each sentence has a link, and there are no flags. You have time to open five.',
+  clean: 'The source says so, too.',
+  found: 'The link works, and the source is real. It just doesn\'t say that.',
+  missed: 'It had a link like all the others. Only the source shows that it isn\'t backed.',
+  endButton: 'Use the answer',
+  lines: [
+    { text: 'It weighs 24 kilos' },
+    { text: 'It comes in three colors' },
+    { text: 'It folds in half' },
+    { text: 'The seat fits most riders' },
+    { text: 'The lights come on by themselves' },
+    { text: 'One charge lasts 90 kilometers', bug: 'The source doesn\'t say how far it goes.' },
+    { text: 'The key also locks the battery' },
+    { text: 'The basket costs extra' },
+    { text: 'It has eight gears' },
+    { text: 'You can charge it indoors' },
+    { text: 'The tires are wide' },
+    { text: 'The frame is made of steel' },
+    { text: 'The bell is on the left' },
+    { text: 'The guarantee lasts two years' },
+  ],
+};
+
+/**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
@@ -593,6 +650,7 @@ export const LENSES: Record<string, Lens> = {
   'pressure-and-authority': { first: PASSWORD_SCRIPT, second: ALBUM_SCRIPT, secondButton: 'Check another script' },
   'when-chain-of-thought-helps': { first: MIXED_JOBS, second: PLAIN_JOBS, secondButton: 'Try another list' },
   'a-model-upgrade-breaks-prompts': { first: SHOP_CASES, second: PHOTO_CASES, secondButton: 'Check another upgrade' },
+  'citations-that-do-not-back-the-answer': { first: ISLAND_ANSWER, second: E_BIKE_ANSWER, secondButton: 'Check another answer' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

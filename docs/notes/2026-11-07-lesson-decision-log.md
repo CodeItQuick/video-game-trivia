@@ -807,3 +807,21 @@ QUIZ-1495-2. Question: with the goodbye line pulled out, the bot still said "See
 QUIZ-1502-1. Question: the labels "Your example: 4 stops" and "The order is random" (QUIZ-1488) touched the gate. Choice: "Example: 4 stops" and "It's random". Reason: they fit.
 
 QUIZ-1507-1. Question: a stop at message 1 praised a correction that hadn't come yet. Choice: "The old mistake hadn't come back yet." Reason: that is true from message 1 on.
+
+QUIZ-1519-1. Question: "Which model it was mattered far more" read as if the model mattered more than having search at all. Choice: "far more than how it searched, or where". Reason: claim 66 compares the model with the retriever and the corpus.
+
+QUIZ-1519-2. Question: "Search helps with what a model doesn't know" has no hedge. Choice: "can help". Reason: claim 07 says that it depends on the task.
+
+QUIZ-1520-1. Question: "Real documents mean fewer made-up answers" has no exception. Choice: "usually mean". Reason: a study under claim 06 found more of them with retrieval.
+
+QUIZ-1521-1. Question: the study sentence said that the pages "had nothing to do with the question". Choice: "were no help with the question". Reason: claim 10 says that unrelated pages do less harm than near misses.
+
+QUIZ-1521-2. Question: Antwerp and Leuven touched on a phone. Choice: Ypres, Mons, Ghent, Aalst, Liège, Spa and Namur, with Ghent as the right one. Reason: a bar is about 30 px wide on the smallest phone.
+
+QUIZ-1523-1. Question: "Three later audits" was wrong for one of them. Choice: "Three other audits". Reason: source 162 is from 2023, like the first audit.
+
+QUIZ-1524-1. Question: the reply said that the checker saves time, and the nurse had read all ten. Choice: "we're keeping the checker". Reason: nothing in the job saved any time.
+
+QUIZ-1524-2. Question: the source has a desk in room 4, and the toy passed "You can work at a desk". Choice: "There's a desk in room 4". Reason: this toy is about a sentence that says more than its source.
+
+QUIZ-1525-1. Question: the study sentence said "a 2023 report". Choice: "a 2024 report". Reason: source 72 is from 2024, and its three projects are from 2023.

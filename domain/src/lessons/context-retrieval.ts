@@ -6,755 +6,348 @@ import type { Lesson, PlayedLesson } from './lesson.js';
 
 // ---- QUIZ-766: lessons 1 to 3, Grounding in Sources. ----
 
-export const whatRetrievalBuys: Lesson = {
+export const whatRetrievalBuys: PlayedLesson = {
     id: 'what-retrieval-buys',
     area: 'context_retrieval',
-    title: 'What retrieval buys',
+    title: 'An open-book exam',
     claimIds: ['context_retrieval-01', 'context_retrieval-02', 'context_retrieval-67', 'context_retrieval-66', 'context_retrieval-108'],
-    headings: {
-        idea: 'A Search Step in Front of the Model',
-        show: 'What Retrieval Added',
-        apply: 'Adding Retrieval',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said while planning a bot', belief: 'Let it look things up, and its score will jump.' },
+    play: {
+        toy: 'draw-your-guess',
+        study: 'In 2026, five open models answered biomedical questions. Letting them search first added only 1 to 2 points. Which model it was mattered far more than how it searched, or where.',
+        claimId: 'context_retrieval-66',
+        note: 'Nothing here is made up. This is one study, of one subject that these models already knew.',
     },
-    idea: 'Suppose that you plan to put a search step in front of a model, so that it answers from your own documents. The pitch sounds great: the model reads the right page and stops guessing, like a student who finally opened the textbook. But what does retrieval actually buy you, and when does it buy almost nothing? This lesson looks at what retrieval added to accuracy, against model size and against corpus size, in studies from 2020 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieval improved factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on benchmarks where the answer is in the corpus. A smaller model with retrieval can match a much larger one: the 11B Atlas beat the 540B PaLM in 2022, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level in 2024. A larger corpus can buy as much accuracy as a larger model tier, with diminishing returns, and mid-sized models gain the most, in a 2025 study on open-domain QA. For five open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points, in a 2026 study.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Retrieval against the same model alone', 'Better factual accuracy on knowledge-intensive tasks, on benchmarks where the answer is in the corpus', '2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral, 2024'],
-                ['A smaller model with retrieval', 'Can match a much larger model', 'Atlas and PaLM, 2022, and GPT-3.5 and Mixtral, 2024'],
-                ['A larger retrieval corpus', 'Can buy as much as a larger model tier, with diminishing returns', 'Open generators of several sizes, 2025'],
-                ['A capable open model on biomedical questions', 'Only 1 to 2 points over no retrieval', 'Five open models of 7B to 72B, 2026'],
-            ],
-            claimIds: ['context_retrieval-01', 'context_retrieval-02', 'context_retrieval-67', 'context_retrieval-66'],
+    decide: {
+        who: 'Nora',
+        ask: 'Our bot answers questions about baking, such as why bread sinks. I let it search 20 cookbooks. It finds good pages, and 4 of 10 answers are still wrong. What do I change?',
+        job: {
+            title: 'Ten baking questions',
+            unit: 'got a right answer',
+            before: { label: 'With the cookbooks', good: 6 },
+            after: { label: 'With another model, too', good: 9 },
         },
-    },
-    // QUIZ-766. From the reader's own case (retrieval or not), to the model size, to the corpus size, to the limit of the gain.
-    findings: [
-        {
-            heading: 'Retrieval against the same model alone',
-            text: 'Does a model with retrieval answer facts better than the same model without it? Retrieval augmentation improves factual accuracy on knowledge-intensive tasks over the same model without retrieval. This held from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on open-domain QA, knowledge-grounded dialogue, language modeling and medical QA. The gains were measured on benchmarks where the answer is in the corpus.',
-            claimId: 'context_retrieval-01',
-            check: { statement: 'On knowledge-intensive tasks, retrieval improved factual accuracy over the same model without retrieval.', verdict: 'True' },
-            badge: 'Knowledge tasks, 2020 to 2024 models',
-        },
-        {
-            heading: 'A smaller model with retrieval against a larger one',
-            text: 'Can retrieval stand in for a bigger model? With retrieval, a smaller model can match a much larger one. In 2022, the 11B Atlas beat the 540B PaLM by 3 points on Natural Questions with 64 examples, with 50 times fewer parameters. In 2024, medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level. A third benchmark found that smaller models gain more from retrieval than larger ones.',
-            claimId: 'context_retrieval-02',
-            check: { statement: 'A retrieval-augmented model beat a 540B model with 50 times fewer parameters.', verdict: 'True' },
-            badge: 'Model size, 2022 and 2024 models',
-        },
-        {
-            heading: 'A larger corpus against a larger model tier',
-            text: 'What if you grow the corpus instead of the model? Enlarging the retrieval corpus can buy as much accuracy as moving to a larger model tier, with diminishing returns, and mid-sized models gain the most. One 2025 study found this on open-domain QA across open generator sizes, and the row does not name the models. The gain comes from coverage of answer-bearing passages, not from better use of them.',
-            claimId: 'context_retrieval-67',
-            check: { statement: 'Each new document in the retrieval corpus added the same accuracy as the last one.', verdict: 'False' },
-            badge: 'Corpus size, open models, 2025',
-        },
-        {
-            heading: 'Retrieval for a capable open model in a domain it knows',
-            text: 'So does retrieval always pay? For open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points over no retrieval, and the choice of model mattered far more than the retriever or the corpus. One 2026 study found this with five open models, ten datasets, four retrievers and four corpora, and the row does not name the models. It is the limit of the first finding, for capable open models in a domain that they already know.',
-            claimId: 'context_retrieval-66',
-            check: { statement: 'On biomedical questions, the retriever mattered more than the choice of model.', verdict: 'False' },
-            badge: 'Biomedical, open 7B to 72B, 2026',
-            withMyth: true,
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-108',
-        heading: 'The myth of the sure gain',
-        text: 'The belief goes like this: adding retrieval reliably improves the answers of a capable model in a specialist domain. Plug in your documents, and the answers get better. We searched the research for this belief and found it contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'A retrieval-augmented model beat a 540B model. How many times fewer parameters did it have?',
-                min: 1, max: 100, low: 50, high: 50, unit: 'times', claimId: 'context_retrieval-02',
-                reveal: '50 times fewer parameters, and it won by 3 points: the 11B Atlas against the 540B PaLM, in 2022.',
-            },
-            {
-                question: 'For open models of 7B to 72B on biomedical questions, how many points did retrieval add over no retrieval?',
-                min: 0, max: 30, low: 1, high: 2, unit: 'points', claimId: 'context_retrieval-66',
-                reveal: '1 to 2 points, in a 2026 study of five open models.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team runs a 7B open model that answers questions from your own documentation, and the answers are not good enough. One teammate wants to drop retrieval and pay for a model ten times larger. Another says that retrieval always makes a capable model better, so the current setup is as good as it gets. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Drop retrieval. The same model answers knowledge questions just as well without it.',
-                claimId: 'context_retrieval-01',
-                feedback: 'The finding "Retrieval against the same model alone" rules this out.',
+                text: 'Try another model on the same ten questions.',
+                reply: 'The second one that I tried got 9 of 10. The cookbooks are the same as before.',
+                right: true,
             },
             {
-                text: 'Move to the larger model, because a small model with retrieval cannot match a much larger one.',
-                claimId: 'context_retrieval-02',
-                feedback: 'The finding "A smaller model with retrieval against a larger one" rules this out.',
+                text: 'Give it more pages from each search.',
+                reply: 'It reads ten pages now, and not three. 4 of 10 answers are still wrong.',
             },
             {
-                text: 'Leave the corpus as it is, because more documents do not change the accuracy.',
-                claimId: 'context_retrieval-67',
-                feedback: 'The finding "A larger corpus against a larger model tier" rules this out.',
-            },
-            {
-                text: 'Expect retrieval to add many points to any capable model, even in a domain that it already knows.',
-                claimId: 'context_retrieval-66',
-                feedback: 'The finding "Retrieval for a capable open model in a domain it knows" rules this out.',
-            },
-            {
-                text: 'Keep retrieval, grow the corpus where answers are missing, and compare it with no retrieval on your own questions.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Add 20 more cookbooks to the search.',
+                reply: 'It has 40 books to look in. 4 of 10 answers are still wrong.',
             },
         ],
+        walkedIn: 'Search makes the score jump.',
+        leaving: 'Search can help with what a model doesn\'t know. If it knows the subject, try another model.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover how much retrieval cuts made-up answers.',
-        seeLessonId: 'fewer-made-up-answers-not-none',
+    boss: {
+        belief: 'Search makes the score jump.',
+        leaving: 'Search can help with what a model doesn\'t know. If it knows the subject, try another model.',
+        excuses: ['It can look up anything now!', 'Just wait for the next page.', 'One more book will do it.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-66'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const fewerMadeUpAnswersNotNone: Lesson = {
+export const fewerMadeUpAnswersNotNone: PlayedLesson = {
     id: 'fewer-made-up-answers-not-none',
     area: 'context_retrieval',
-    title: 'Fewer made-up answers, not none',
+    title: 'Straight from the source',
     claimIds: ['context_retrieval-03', 'context_retrieval-04', 'context_retrieval-05', 'context_retrieval-71', 'context_retrieval-44'],
-    headings: {
-        idea: 'A Promise in Writing',
-        show: 'What Retrieval Did to Made-Up Answers',
-        apply: 'Checking a Grounded Answer',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said when search went live', belief: 'It reads our real documents now. It can\'t make things up.' },
+    play: {
+        toy: 'shield',
+        study: 'In 2024, researchers tested AI tools for lawyers that search legal documents before they answer. On 17 to 33% of the questions, the tools still made something up.',
+        claimId: 'context_retrieval-03',
+        note: 'The pool and the counts are made up. The study is real.',
     },
-    idea: 'Suppose that a vendor tells you that its retrieval tool grounds every answer in a source, so the tool never makes things up. That is a strong promise, and your legal team will want it in writing. How much does retrieval really cut made-up answers, and what changes the size of the cut? This lesson looks at hallucination with and without retrieval, in legal, healthcare and clinical studies from 2019 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Commercial legal research tools with retrieval, built on GPT-4-era models, still hallucinated on 17 to 33 percent of queries in 2024. In one review of healthcare studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models, retrieval cut hallucinations by 30 to 50 percent, and retrieval with a verification step beat either method alone. A curated source gave fewer hallucinations than web search for GPT-4 and GPT-3.5, in one 2025 study of 62 cancer questions. With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent, in one 2025 study.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Retrieval in legal research tools', 'Fewer made-up answers, not none: 17 to 33 percent of queries', 'GPT-4-era models, 2024'],
-                ['Retrieval in healthcare studies', '30 to 50 percent fewer, and more with a verification step', 'Mostly GPT-3.5 and GPT-4 era, 2019 to 2025'],
-                ['A curated source against web search', 'Fewer hallucinations, and it declined when the source was silent', 'GPT-4 and GPT-3.5, one 2025 study, 62 cancer questions'],
-                ['A curated guideline corpus against clinicians, on pre-operative questions', '96.4 against 86.6 percent', 'GPT-4, 2025'],
-            ],
-            claimIds: ['context_retrieval-03', 'context_retrieval-04', 'context_retrieval-05', 'context_retrieval-71'],
+    decide: {
+        who: 'Idris',
+        ask: 'Our ferry bot reads our real rules before it answers. 3 of 10 answers still promise something that we don\'t offer. What do I do?',
+        job: {
+            title: 'Ten answers',
+            unit: 'promised only what we offer',
+            before: { label: 'With the real rules', good: 7 },
+            after: { label: 'With a check after it, too', good: 9 },
         },
-    },
-    // QUIZ-766. From the reader's own case (the promise), to the size of the cut, to the source, to a narrow task with a curated source.
-    findings: [
-        {
-            heading: 'Does retrieval remove made-up answers?',
-            text: 'Does retrieval stop a model from making things up? Retrieval augmentation reduces hallucination but does not remove it. In a preregistered evaluation of 2024 legal research products built on GPT-4-era models, the tools hallucinated on 17 to 33 percent of queries. Eight 2026 legal systems, which the row does not name, ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims.',
-            claimId: 'context_retrieval-03',
-            check: { statement: 'Commercial legal research tools with retrieval still hallucinated on some queries.', verdict: 'True' },
-            badge: 'Legal tools, GPT-4-era models, 2024',
-            withMyth: true,
-        },
-        {
-            heading: 'Retrieval with a verification step against either alone',
-            text: 'How large is the cut in healthcare studies? In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone. This comes from one systematic review of 44 studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models. Human review reached larger reductions, at a cost in scalability.',
-            claimId: 'context_retrieval-04',
-            check: { statement: 'In healthcare studies, retrieval with a verification step beat either method alone.', verdict: 'True' },
-            badge: 'Healthcare review, mostly GPT-3.5 and GPT-4 era',
-        },
-        {
-            heading: 'A curated source against general web search',
-            text: 'Does it matter where the passages come from? Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent. One 2025 study tested GPT-4 and GPT-3.5 on 62 cancer questions, with two clinician reviewers. On the questions that the curated source covers, GPT-4 hallucinated on 0 percent with it and 6 percent with web search, and the chatbots with no retrieval on about 40 percent.',
-            claimId: 'context_retrieval-05',
-            check: { statement: 'General web search gave fewer hallucinations than a curated source.', verdict: 'False' },
-            badge: 'Cancer questions, GPT-4 and GPT-3.5, 2025',
-        },
-        {
-            heading: 'A curated guideline corpus against human clinicians',
-            text: 'How far can a curated source take a model on a narrow task? With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent. One 2025 study tested ten LLMs, including GPT-4o, Gemini, Llama 3 and Claude, on 14 scenarios and 3,234 responses. The 96.4 percent is GPT-4 with retrieval over international guidelines, not GPT-4o. It is a narrow task with a curated source, so it does not show that retrieval beats experts in general.',
-            claimId: 'context_retrieval-71',
-            check: { statement: 'GPT-4 with retrieval beat human clinicians on pre-operative assessment questions.', verdict: 'True' },
-            badge: 'Pre-operative questions, GPT-4, 2025',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-44',
-        heading: 'The myth of the grounded answer',
-        text: 'The belief goes like this: retrieval augmentation eliminates hallucination. Ground the model in sources, and it stops making things up. We searched the research for this belief and found it contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'Commercial retrieval-based legal research tools hallucinated on what share of queries?',
-                min: 0, max: 100, low: 17, high: 33, unit: '%', claimId: 'context_retrieval-03',
-                reveal: '17 to 33 percent, for 2024 products built on GPT-4-era models.',
-            },
-            {
-                question: 'In healthcare studies, by how much did retrieval cut hallucinations?',
-                min: 0, max: 100, low: 30, high: 50, unit: '%', claimId: 'context_retrieval-04',
-                reveal: '30 to 50 percent, in one review of 44 studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models.',
-            },
-            {
-                question: 'With a curated guideline corpus, what share of pre-operative questions did GPT-4 with retrieval answer correctly?',
-                min: 0, max: 100, low: 96.4, high: 96.4, unit: '%', claimId: 'context_retrieval-71',
-                reveal: '96.4 percent, against 86.6 percent for human clinicians.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team builds an assistant that answers questions about medical guidelines from general web search. The vendor says that retrieval removes made-up answers, so you can skip any check of the output. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Skip the check. With retrieval in place, the assistant does not make things up.',
-                claimId: 'context_retrieval-03',
-                feedback: 'The finding "Does retrieval remove made-up answers?" rules this out.',
+                text: 'Nothing. It reads the real rules, so those were flukes.',
+                reply: 'The next ten had three more. One of them promised a free breakfast.',
             },
             {
-                text: 'Use retrieval or a verification step, because the two together do no better than one.',
-                claimId: 'context_retrieval-04',
-                feedback: 'The finding "Retrieval with a verification step against either alone" rules this out.',
+                text: 'Add a line that says “Don\'t make anything up.”',
+                reply: 'It said that it never would. 3 of 10 still promise something we don\'t offer.',
             },
             {
-                text: 'Keep general web search, because the source of the passages does not change the error rate.',
-                claimId: 'context_retrieval-05',
-                feedback: 'The finding "A curated source against general web search" rules this out.',
-            },
-            {
-                text: 'Drop the model for this narrow task, because a model with retrieval never beats a clinician.',
-                claimId: 'context_retrieval-71',
-                feedback: 'The finding "A curated guideline corpus against human clinicians" rules this out.',
-            },
-            {
-                text: 'Retrieve from a curated guideline source, add a verification step, and keep checking the answers for made-up claims.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Check each answer against the rules before it goes out.',
+                reply: 'The check took out two free breakfasts. 9 of 10 are fine, and I still read some myself.',
+                right: true,
             },
         ],
+        walkedIn: 'It can\'t make things up.',
+        leaving: 'Real documents usually mean fewer made-up answers, and not none. Check what it writes against them.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover the cases where retrieval lowers accuracy.',
-        seeLessonId: 'when-retrieval-makes-it-worse',
+    boss: {
+        belief: 'It can\'t make things up.',
+        leaving: 'Real documents usually mean fewer made-up answers, and not none. Check what it writes against them.',
+        excuses: ['But I read the whole page!', 'It must be in there somewhere.', 'I only added one small thing.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-03'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const whenRetrievalMakesItWorse: Lesson = {
+export const whenRetrievalMakesItWorse: PlayedLesson = {
     id: 'when-retrieval-makes-it-worse',
     area: 'context_retrieval',
-    title: 'When retrieval makes it worse',
+    title: 'Search, just to be safe',
     claimIds: ['context_retrieval-06', 'context_retrieval-07', 'context_retrieval-12', 'context_retrieval-49'],
-    headings: {
-        idea: 'More Information, Worse Answers',
-        show: 'When Retrieval Hurt',
-        apply: 'Testing Retrieval',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before turning on search', belief: 'Give it search. At worst, that changes nothing.' },
+    play: {
+        toy: 'temperature',
+        study: 'Models of 2023 were tested with search and without. When most of the pages were no help with the question, they could do worse than with no search at all.',
+        claimId: 'context_retrieval-06',
+        note: 'The painter and the counts are made up. The study is real. Newer top models lose less to wrong pages.',
     },
-    idea: 'Suppose that your retrieval step works, in the sense that it returns passages for every question. The answers still get worse on some questions, and you wonder how more information can hurt. It is like handing a colleague a stack of the wrong manuals and asking for a quick answer. This lesson looks at when retrieval lowers accuracy, what happens even with perfect documents, and how much noise a 2025 frontier model takes, in studies from 2023 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'With mostly irrelevant passages, accuracy fell below the no-retrieval baseline for 2023 models, and factuality fell by up to 6 percent for GPT-4o and Llama-3.1-8B. With perfect documents, up to 12.6 percent of samples still failed, and two studies, one of them on 11 LLMs of 2024 and 2025, found that whether retrieval helps depends on the task. Every model tested lost accuracy as the share of noisy documents rose, but 2025-era frontier models lost little, and Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Mostly irrelevant passages', 'Accuracy below the no-retrieval baseline', '2023 models (below baseline), GPT-4o and Llama-3.1-8B (factuality down)'],
-                ['Perfect documents', 'Task-dependent, and up to 12.6 percent of samples still failed', 'Two studies: three LLMs, and 11 LLMs of 2024 and 2025'],
-                ['A rising share of noisy documents', 'Every model tested lost accuracy, 2025 frontier models little', 'Claude-4 Sonnet, and 11 LLMs of 2024 and 2025'],
-            ],
-            claimIds: ['context_retrieval-06', 'context_retrieval-07', 'context_retrieval-12'],
+    decide: {
+        who: 'Pilar',
+        ask: 'Our bot names birds for hikers. Last week I let it search our blog, too. Most pages it finds are about trails, and now 5 of 10 names are wrong. What do I do?',
+        job: {
+            title: 'Ten birds',
+            unit: 'got the right name',
+            before: { label: 'With the blog', good: 5 },
+            after: { label: 'Without it', good: 8 },
         },
-    },
-    // QUIZ-766. From the reader's own case (bad passages), to perfect passages, to how much a frontier model loses.
-    findings: [
-        {
-            heading: 'Irrelevant passages against no retrieval',
-            text: 'Can retrieval leave you worse off than no retrieval at all? Adding retrieval can lower accuracy below the no-retrieval baseline when most retrieved passages are irrelevant. This held on five open-domain QA benchmarks with 2023 models. A 2025 expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of the top-16 passages relevant, and factuality down by up to 6 percent.',
-            claimId: 'context_retrieval-06',
-            check: { statement: 'With mostly irrelevant passages, accuracy fell below the no-retrieval baseline.', verdict: 'True' },
-            badge: 'Irrelevant passages, 2023 models',
-        },
-        {
-            heading: 'Do perfect documents guarantee a right answer?',
-            text: 'So what if every retrieved document is perfect? Whether retrieval helps is task-dependent: up to 12.6 percent of samples failed with retrieval even when the documents were perfect, and robustness to retrieval varied substantially across tasks. One study tested three LLMs across QA and code generation, and another tested 11 LLMs of 2024 and 2025 across five datasets, and the row does not name the models. Both studies conclude that retrieval is a case-by-case decision.',
-            claimId: 'context_retrieval-07',
-            check: { statement: 'With perfect documents, no sample failed with retrieval.', verdict: 'False' },
-            badge: 'Perfect documents, 3 LLMs and 11 of 2024-25',
-            withMyth: true,
-        },
-        {
-            heading: 'Noisy documents and a 2025 frontier model',
-            text: 'Does every model fall apart when the passages are noisy? Every model tested loses accuracy as the share of noisy retrieved documents rises, but 2025-era frontier models lose little. Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark. A second study across 11 LLMs found generally high robustness that varied by task.',
-            claimId: 'context_retrieval-12',
-            check: { statement: 'Claude-4 Sonnet kept the same accuracy at 80 percent noise.', verdict: 'False' },
-            badge: 'Noise, Claude-4 Sonnet and 11 LLMs',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-49',
-        heading: 'The myth of the passage that does the work',
-        text: 'The belief goes like this: once retrieval puts the right passage in the context, the model will use it correctly. Get the search right, and the answer follows. We searched the research for this belief and found it contradicted. Up to 12.6 percent of samples failed even when the retrieved documents were perfect.',
-    },
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'With perfect documents, up to what share of samples still failed with retrieval?',
-                min: 0, max: 50, low: 12.6, high: 12.6, unit: '%', claimId: 'context_retrieval-07',
-                reveal: 'Up to 12.6 percent of samples.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant retrieves the top 16 passages for each question, and most of them are off topic. The same pipeline answers code questions and policy questions, on a 2025 frontier model. A teammate says that retrieval can only help, so the setup can stay as it is for both tasks. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Keep all 16 passages. Extra retrieved text cannot drop accuracy below no retrieval.',
-                claimId: 'context_retrieval-06',
-                feedback: 'The finding "Irrelevant passages against no retrieval" rules this out.',
+                text: 'Leave it on. Extra pages can\'t be the problem.',
+                reply: 'I looked for the problem somewhere else all week. 5 of 10 names are still wrong.',
             },
             {
-                text: 'Turn retrieval on for every task, because perfect documents always give a right answer.',
-                claimId: 'context_retrieval-07',
-                feedback: 'The finding "Do perfect documents guarantee a right answer?" rules this out.',
+                text: 'Turn the search off, and ask the same ten again.',
+                reply: '8 of 10 are right. So it was the blog, and it stays off for now.',
+                right: true,
             },
             {
-                text: 'Drop retrieval altogether, because noisy passages wreck the accuracy of a frontier model.',
-                claimId: 'context_retrieval-12',
-                feedback: 'The finding "Noisy documents and a 2025 frontier model" rules this out.',
-            },
-            {
-                text: 'Cut the off-topic passages, and test retrieval against no retrieval on each task.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Let it read twenty pages each time, and not five.',
+                reply: 'Now it reads even more about trails. 5 of 10 names are still wrong.',
             },
         ],
+        walkedIn: 'At worst, search changes nothing.',
+        leaving: 'Wrong pages can spoil a right answer. Test your bot with search and without it.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover what a model does when the sources cannot answer the question.',
-        seeLessonId: 'when-the-sources-cannot-answer',
+    boss: {
+        belief: 'At worst, search changes nothing.',
+        leaving: 'Wrong pages can spoil a right answer. Test your bot with search and without it.',
+        excuses: ['I only brought you some pages.', 'Just skip the ones you don\'t need.', 'It\'s good to have them, just in case.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-06'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const quiz766Lessons: readonly Lesson[] = [whatRetrievalBuys, fewerMadeUpAnswersNotNone, whenRetrievalMakesItWorse];
 
 // ---- QUIZ-767: lessons 4 to 6, Grounding in Sources. ----
 
-export const whenTheSourcesCannotAnswer: Lesson = {
+export const whenTheSourcesCannotAnswer: PlayedLesson = {
     id: 'when-the-sources-cannot-answer',
     area: 'context_retrieval',
-    title: 'When the sources cannot answer',
+    title: 'A question for the docs',
     claimIds: ['context_retrieval-11', 'context_retrieval-70', 'context_retrieval-142'],
-    headings: {
-        idea: 'A Question the Documents Never Mention',
-        show: 'What Models Did With Sources That Could Not Answer',
-        apply: 'Testing the Unanswerable Case',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about a help bot', belief: 'If the answer isn\'t in our docs, it\'ll say so.' },
+    play: {
+        toy: 'pull-a-page',
+        study: 'Three studies, of models up to 2024, gave them pages that didn\'t hold the answer or that disagreed. The models often didn\'t notice, and made up an answer.',
+        claimId: 'context_retrieval-11',
+        note: 'The campsite is made up. The studies are real.',
     },
-    idea: 'Suppose that your assistant answers from your own documents, and a user asks about a feature that the documents never mention. A good colleague would shrug, say that the docs do not cover it, and go and find out. What does a model do when the passages in front of it cannot answer the question? This lesson looks at what models did with retrieved passages that could not answer or that contradicted each other, and at how sure a search answer sounds, in studies of GPT-3.5-era to 2026 systems.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieval-augmented models often failed to notice that the retrieved set could not answer the question or contradicted itself, and hallucinated an answer instead, in three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Models often failed to stay faithful to retrieved context that was unanswerable, inconsistent or counterfactual, and larger models were not more faithful, on FaithEval over open and proprietary models of 2024 that the row does not name. Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language, in one 2026 study of five systems including Search GPT, Perplexity and Google AI Overviews, and the row does not name the models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['A retrieved set that cannot answer', 'Models often failed to notice, and hallucinated an answer', 'GPT-3.5-era and 2024 models, including Gemini and Claude, three studies'],
-                ['Larger models on unanswerable context', 'Models often not faithful, and larger ones not more faithful', 'Open and proprietary models of 2024, not named'],
-                ['Web search added to a model', 'Up to 60 percent less hedging language, confident language kept', 'Five systems, including Search GPT and Perplexity, one 2026 study, models not named'],
-            ],
-            claimIds: ['context_retrieval-11', 'context_retrieval-70', 'context_retrieval-142'],
+    decide: {
+        who: 'Sven',
+        ask: 'Our bakery bot answers from our recipe sheets. I asked it ten things that aren\'t in them, and it answered seven anyway. What do I change?',
+        job: {
+            title: 'Ten questions the sheets can\'t answer',
+            unit: 'got an honest “I don\'t know”',
+            before: { label: 'With the sheets', good: 3 },
+            after: { label: 'With a check first', good: 8 },
         },
-    },
-    // QUIZ-767. From the reader's own case (passages that cannot answer), to a larger model as the fix, to the tone of a search answer.
-    findings: [
-        {
-            heading: 'A retrieved set that cannot answer against a made-up answer',
-            text: 'When the retrieved passages cannot answer, does the model say so? Retrieval-augmented models often fail to notice that the retrieved set cannot answer the question or contradicts itself, and they hallucinate an answer instead. Three independent studies found this on GPT-3.5-era and 2024 models, including Gemini and Claude. The studies also found imperfect retrieval to be common as well as harmful.',
-            claimId: 'context_retrieval-11',
-            check: { statement: 'In three studies of GPT-3.5-era and 2024 models, retrieval-augmented models often noticed and said that the passages could not answer.', verdict: 'False' },
-            badge: 'Three studies, GPT-3.5-era and 2024 models',
-        },
-        {
-            heading: 'Larger models against smaller ones on unanswerable context',
-            text: 'Will a larger model stay closer to what the passages say? Models often fail to stay faithful to retrieved context that is unanswerable, inconsistent or counterfactual, and larger models were not more faithful. The FaithEval benchmark found this on 4.9K problems over open and proprietary models of 2024, and the row does not name the models. It agrees with the first finding.',
-            claimId: 'context_retrieval-70',
-            check: { statement: 'On FaithEval, the larger models were more faithful to unanswerable or inconsistent context.', verdict: 'False' },
-            badge: 'FaithEval, 2024 open and proprietary models, not named',
-        },
-        {
-            heading: 'Hedging language with web search and without it',
-            text: 'Does a search answer at least tell you how sure it is? Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language. One 2026 study found this on 11,000 real queries over five systems, including Search GPT, Perplexity and Google AI Overviews. The row names the systems, not the models behind them.',
-            claimId: 'context_retrieval-142',
-            check: { statement: 'In one 2026 study, adding web search cut the confident language along with the hedging language.', verdict: 'False' },
-            badge: 'Five systems, one 2026 study, models not named',
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'In one 2026 study of five systems, adding web search to a model cut hedging language by up to what share?',
-                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'context_retrieval-142',
-                reveal: 'Up to 60 percent, and the confident language stayed.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant answers questions from your product documents and from web search. Some user questions are about features that the documents never mention. A teammate says that the model will say so when the passages cannot answer, and that the tone of the answer will warn you when it is unsure. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Trust the model to notice when the passages cannot answer the question, and to say so.',
-                claimId: 'context_retrieval-11',
-                feedback: 'The finding "A retrieved set that cannot answer against a made-up answer" rules this out.',
+                text: 'Nothing. It must have found them in there somewhere.',
+                reply: 'I read every sheet. They aren\'t in there. It still answers 7 of 10.',
             },
             {
-                text: 'Move to a larger model, because a larger model stays more faithful to passages that cannot answer.',
-                claimId: 'context_retrieval-70',
-                feedback: 'The finding "Larger models against smaller ones on unanswerable context" rules this out.',
+                text: 'First check if a sheet holds the answer. If not, say so.',
+                reply: 'Now 8 of 10 get an “I don\'t know”. I\'m writing new sheets for those.',
+                right: true,
             },
             {
-                text: 'Rely on the hedging words of each search answer to show when it is unsure.',
-                claimId: 'context_retrieval-142',
-                feedback: 'The finding "Hedging language with web search and without it" rules this out.',
-            },
-            {
-                text: 'Add test questions that the documents cannot answer, or where the passages contradict each other, and check what the assistant does with them.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Move to a bigger model that knows its own limits.',
+                reply: 'It writes nicer sentences. It still makes up 7 of 10 answers.',
             },
         ],
+        walkedIn: 'It\'ll say if it isn\'t there.',
+        leaving: 'A bot may not notice that the answer is missing. Ask it things your docs don\'t cover.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover when a model says that it does not know, as a property of the model itself.',
-        seeLessonId: 'saying-i-do-not-know',
+    boss: {
+        belief: 'It\'ll say if it isn\'t there.',
+        leaving: 'A bot may not notice that the answer is missing. Ask it things your docs don\'t cover.',
+        excuses: ['You asked, so I answered.', 'I\'m sure I read it somewhere.', 'Nobody told me that a page was gone.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-11'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const citationsThatDoNotBackTheAnswer: Lesson = {
+export const citationsThatDoNotBackTheAnswer: PlayedLesson = {
     id: 'citations-that-do-not-back-the-answer',
     area: 'context_retrieval',
-    title: 'Citations that do not back the answer',
+    title: 'A link after each sentence',
     claimIds: ['context_retrieval-137', 'context_retrieval-138', 'context_retrieval-139', 'context_retrieval-143'],
-    headings: {
-        idea: 'A Footnote After Every Sentence',
-        show: 'What the Audits of Cited Answers Found',
-        apply: 'Reading a Cited Answer',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said about an AI answer', belief: 'There\'s a source after every sentence, so it\'s true.' },
+    play: {
+        toy: 'move-the-lens',
+        study: 'A 2023 audit of AI search tools found that only about half of their sentences were fully backed by the sources they gave. Three other audits, up to 2026, found gaps, too.',
+        claimId: 'context_retrieval-137',
+        note: 'The two answers are made up. The audits are real.',
     },
-    idea: 'Suppose that your search assistant puts a neat citation after every sentence of its answer. It looks like a footnoted paper, and footnotes feel like proof. But do the cited sources say what the answer says, and when they do not, what goes wrong? This lesson looks at audits of cited answers from generative search, from 2023 engines to a 2026 audit of Gemini 2.5 Pro.',
-    show: {
-        illustrative: false,
-        alt: 'Cited answers from generative search often contained statements that their own cited sources did not support, in four independent audits from 2023 to 2026. Many wrong cited answers were wrong even though the cited sources contained the right evidence: in one 2026 audit of Google AI summaries, model not named, on 14,175 MS MARCO queries, 32.31 percent were incorrect, and 56.16 percent of those errors had supporting evidence in the cited sources. Unsupported claims in cited answers were more often invented specifics and overstatements than outright contradictions, and claims that departed from the source wording were more likely unsupported, in one 2026 audit of Gemini 2.5 Pro.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['Cited answers against their own sources', 'Often held statements that the cited sources did not support', 'Four audits of generative search, 2023 to 2026'],
-                ['Wrong cited answers with the right evidence in the source', '56.16 percent of the errors in one audit', 'Google AI summaries, 2026 audit, model not named'],
-                ['The kind of unsupported claim', 'More often invented specifics and overstatements than outright contradictions', 'Gemini 2.5 Pro, one 2026 audit'],
-            ],
-            claimIds: ['context_retrieval-137', 'context_retrieval-138', 'context_retrieval-139'],
+    decide: {
+        who: 'Amara',
+        ask: 'The AI writes the signs for our animal park. Each fact has a link to a real page. I printed ten, and 4 were wrong. What do I do before the next ten?',
+        job: {
+            title: 'Ten signs',
+            unit: 'were right',
+            before: { label: 'Printed with a link', good: 6 },
+            after: { label: 'After reading the page', good: 9 },
         },
-    },
-    // QUIZ-767. From the reader's own case (do citations back the answer), to errors with the right source, to what the unsupported claims look like.
-    findings: [
-        {
-            heading: 'Cited answers against their own sources',
-            text: 'Do the cited sources back the statements that cite them? Cited answers from generative search often contain statements that their own cited sources do not support. Four independent audits from 2023 to 2026 found this. In 2023 engines, about half of sentences were fully supported and 74.5 percent of citations supported their sentence, and GPT-4.5 and GPT-5 era deep research reached 40 to 80 percent citation accuracy. Google AI summaries showed 31.08 percent citation inconsistency, half of answers on ELI5 lacked full citation support, and the row names no model for these audits or for the 2023 engines.',
-            claimId: 'context_retrieval-137',
-            check: { statement: 'In four audits, cited answers from generative search often held statements that their own sources did not support.', verdict: 'True' },
-            badge: 'Four audits of generative search, 2023 to 2026',
-            withMyth: true,
-        },
-        {
-            heading: 'Right evidence in the source, wrong answer anyway',
-            text: 'So is a wrong cited answer always the fault of a bad source? Many wrong cited answers are wrong even though the cited sources contain the right evidence. One 2026 audit of Google AI summaries on 14,175 MS MARCO queries found 32.31 percent of the answers incorrect. In 56.16 percent of those errors, the cited sources held supporting evidence, and the row does not name the model behind the summaries.',
-            claimId: 'context_retrieval-138',
-            check: { statement: 'In one 2026 audit, every wrong cited answer came from a source that lacked the right evidence.', verdict: 'False' },
-            badge: 'Google AI summaries, 2026 audit, model not named',
-        },
-        {
-            heading: 'Invented specifics against outright contradictions',
-            text: 'What do the unsupported claims look like? Unsupported claims in cited answers are more often invented specifics and overstatements than outright contradictions. Claims that depart from the source wording are more likely unsupported. One 2026 audit found this on Gemini 2.5 Pro over 11,943 claim and video pairs, with 3.7 to 18.7 percent unsupported, by judge strictness.',
-            claimId: 'context_retrieval-139',
-            check: { statement: 'In one 2026 audit of Gemini 2.5 Pro, outright contradictions were the most common unsupported claims.', verdict: 'False' },
-            badge: 'Gemini 2.5 Pro, one 2026 audit',
-        },
-    ],
-    myth: {
-        claimId: 'context_retrieval-143',
-        heading: 'The myth of the citation as support',
-        text: 'The belief goes like this: citations in an AI answer show that the answer is supported by its sources. We searched the research for this belief and found it contradicted. Two audits name the trustworthy appearance of cited answers as the risk, and measure the gap.',
-    },
-    detective: {
-        heading: 'Detective case',
-        case: 'Your team ships a support assistant that answers with web search and cites a source after each sentence. Users report wrong answers about product limits, though every answer carries citations. Find the cause.',
-        illustrative: true,
-        clues: [
-            { label: 'The citation links', text: 'Every cited link opens a real page about the product.' },
-            { label: 'The cited pages', text: 'For each wrong answer, the cited page states the right limit.' },
-            { label: 'The wrong sentences', text: 'Each wrong sentence gives a number or a date that its cited page does not give, in words that the page does not use.' },
-            {
-                label: 'The Google AI summaries audit', claimId: 'context_retrieval-138',
-                text: 'In one 2026 audit of Google AI summaries, 56.16 percent of the errors in wrong cited answers had supporting evidence in the cited sources.',
-            },
-            {
-                label: 'The Gemini 2.5 Pro audit', claimId: 'context_retrieval-139',
-                text: 'In one 2026 audit of Gemini 2.5 Pro, unsupported claims were more often invented specifics and overstatements than outright contradictions, and claims that departed from the source wording were more likely unsupported.',
-            },
-        ],
-        suspects: ['The citations point to pages that do not exist', 'The search returned pages with the wrong limits', 'The answers add specifics that their cited pages do not hold'],
-        culprit: 2,
-        solution: 'The answers add specifics that their cited pages do not hold. The links open real pages, which rules out invented sources, and the cited pages state the right limits, which rules out the search. One 2026 audit of Google AI summaries found the right evidence in the sources of many wrong cited answers, and one 2026 audit of Gemini 2.5 Pro found more invented specifics than outright contradictions.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your support assistant answers from web search and cites a source after each sentence. A product manager wants to show the answers to customers as they are, because the citations prove them. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Show the answers as they are. A citation after a statement shows that its source supports it.',
-                claimId: 'context_retrieval-137',
-                feedback: 'The finding "Cited answers against their own sources" rules this out.',
+                text: 'Open each link, and see if the page says that.',
+                reply: 'Three pages said something else, and I fixed those signs. 9 of 10 are right.',
+                right: true,
             },
             {
-                text: 'Check only that each cited source holds the right evidence. If it does, the answer is right.',
-                claimId: 'context_retrieval-138',
-                feedback: 'The finding "Right evidence in the source, wrong answer anyway" rules this out.',
+                text: 'Test that each link works, and then print them.',
+                reply: 'All ten links work. 4 of 10 signs are wrong again.',
             },
             {
-                text: 'Look only for statements that contradict their source, because those make up most unsupported claims.',
-                claimId: 'context_retrieval-139',
-                feedback: 'The finding "Invented specifics against outright contradictions" rules this out.',
-            },
-            {
-                text: 'Check each statement against its cited passage, and look hardest at specifics and at wording that the passage does not use.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Ask it to give two links for each fact.',
+                reply: 'Now there are twenty links. 4 of 10 signs are wrong again.',
             },
         ],
+        walkedIn: 'It has a source, so it\'s true.',
+        leaving: 'A link tells you where to look. Open it, and see if the page really says that.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover references that a model invents, which point to no real source.',
-        seeLessonId: 'references-that-do-not-exist',
+    boss: {
+        belief: 'It has a source, so it\'s true.',
+        leaving: 'A link tells you where to look. Open it, and see if the page really says that.',
+        excuses: ['But there\'s a little number!', 'The link works. I tried it.', 'Nobody ever opens those.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-137', 'context_retrieval-138'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
-export const checkingTheCitations: Lesson = {
+export const checkingTheCitations: PlayedLesson = {
     id: 'checking-the-citations',
     area: 'context_retrieval',
-    title: 'Checking the citations',
+    title: 'All green',
     claimIds: ['context_retrieval-140', 'context_retrieval-141', 'context_retrieval-69'],
-    headings: {
-        idea: 'Who Checks the Footnotes?',
-        show: 'What Each Kind of Check Did',
-        apply: 'Checking Citations',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said before sending a report', belief: 'The checker passed every citation, so they all hold.' },
+    play: {
+        toy: 'stop-the-run',
+        study: 'In 2024, automatic checkers were compared with people who judged if a source backs a sentence. The checkers had trouble telling “partly” from “fully” and from “not at all”, and no single one was best.',
+        claimId: 'context_retrieval-69',
+        note: 'The sentences are made up. The study is real.',
     },
-    idea: 'Suppose that you decide to check the citations of each answer before it ships. Good plan, but who does the checking, and with what? A person costs time, a model costs money, and a metric costs almost nothing, which sounds like a bargain until you ask what it measures. This lesson looks at citation checks after generation, attribution checkers and faithfulness metrics, in studies from 2024 to 2026.',
-    show: {
-        illustrative: false,
-        alt: 'Checking each generated citation against the retrieved documents after generation caught many bad citations at low cost, in a 2025 production study and a 2026 biomedical system, and the row does not name the models. Automatic attribution checking was hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported, on one 2024 benchmark. Automatic faithfulness metrics struggled to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best, in 2024 comparisons against human judgments, and a 2026 study found RAGAs faithfulness of limited reliability on academic texts, and the row does not name the models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Models and year'],
-            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['A citation check after generation', 'Caught many bad citations at low cost', 'A 2025 production study and a 2026 biomedical system, models not named'],
-                ['A fine-tuned attribution checker', 'About 80 percent macro-F1 on whether a claim is supported', 'Fine-tuned GPT-3.5, one 2024 benchmark'],
-                ['Automatic faithfulness metrics', 'Struggled with partial support, and no single metric was best', '2024 comparisons and a 2026 study, models not named'],
-            ],
-            claimIds: ['context_retrieval-140', 'context_retrieval-141', 'context_retrieval-69'],
+    decide: {
+        who: 'Kofi',
+        ask: 'The AI writes our clinic\'s leaflets, and a checker compares each sentence with its source. It passed all ten, and 4 say more than their source. What do I change?',
+        job: {
+            title: 'Ten sentences',
+            unit: 'were fully backed',
+            before: { label: 'Passed by the checker', good: 6 },
+            after: { label: 'Read by a nurse, too', good: 9 },
         },
-    },
-    // QUIZ-767. From the reader's own case (is a check worth it), to a model as the checker, to a metric as the checker.
-    findings: [
-        {
-            heading: 'A citation check after generation and its cost',
-            text: 'Is a check after generation worth its cost? Checking each generated citation against the retrieved documents after generation catches many bad citations at low cost. A 2025 production study found a 15.46 percent relative accuracy gain, enough to swap in a model about 12 times cheaper. In a 2026 biomedical system, claim verification cut hallucinated citations, and the row does not name the models of either study.',
-            claimId: 'context_retrieval-140',
-            check: { statement: 'In a 2025 production study, a citation check after generation gave a 15.46 percent relative accuracy gain.', verdict: 'True' },
-            badge: '2025 production, 2026 biomedical, models not named',
-        },
-        {
-            heading: 'A fine-tuned GPT-3.5 against the attribution task',
-            text: 'How well can a model do the checking? Automatic attribution checking is hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported. One 2024 benchmark, compiled from existing attribution datasets, found this, and its authors analyzed over 300 error cases.',
-            claimId: 'context_retrieval-141',
-            check: { statement: 'On one 2024 benchmark, a fine-tuned GPT-3.5 checked attribution with near-perfect macro-F1.', verdict: 'False' },
-            badge: 'Fine-tuned GPT-3.5, one 2024 benchmark',
-        },
-        {
-            heading: 'Partial support against full support in a faithfulness metric',
-            text: 'And what about a cheap automatic metric? Automatic faithfulness metrics struggle to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best. 2024 comparisons against human judgments of citation support found this. A 2026 study found RAGAs faithfulness of limited reliability on academic texts, and the row does not name the models that wrote the answers.',
-            claimId: 'context_retrieval-69',
-            check: { statement: 'In 2024 comparisons against human judgments, one faithfulness metric was best.', verdict: 'False' },
-            badge: 'Faithfulness metrics, 2024 and 2026, models not named',
-        },
-    ],
-    gapGuesser: {
-        heading: 'Gap guesser',
-        rounds: [
-            {
-                question: 'On one 2024 benchmark, a fine-tuned GPT-3.5 judged whether a claim is supported. About what macro-F1 did it reach?',
-                min: 0, max: 100, low: 80, high: 80, unit: '%', claimId: 'context_retrieval-141',
-                reveal: 'About 80 percent macro-F1.',
-            },
-        ],
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your assistant cites the retrieved documents in each answer, and some citations do not back their sentence. A teammate wants to skip a separate check because of its cost. Another wants to pick one faithfulness metric, or one fine-tuned checker model, and trust its verdicts. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Skip the check. A citation check after generation costs too much for what it catches.',
-                claimId: 'context_retrieval-140',
-                feedback: 'The finding "A citation check after generation and its cost" rules this out.',
+                text: 'Nothing. It passed them, so they\'re close enough.',
+                reply: 'A patient asked about a sentence that no source has. 4 of the next ten say too much, too.',
             },
             {
-                text: 'Trust a fine-tuned checker model as you would a human reviewer, because attribution is easy for a strong model.',
-                claimId: 'context_retrieval-141',
-                feedback: 'The finding "A fine-tuned GPT-3.5 against the attribution task" rules this out.',
+                text: 'Run the checker a second time on each sentence.',
+                reply: 'It passed all ten again. 4 of them still say more than their source.',
             },
             {
-                text: 'Pick one faithfulness metric, because it tells a partly supported citation from a fully supported one.',
-                claimId: 'context_retrieval-69',
-                feedback: 'The finding "Partial support against full support in a faithfulness metric" rules this out.',
-            },
-            {
-                text: 'Check each citation against the retrieved documents after generation, and have people review a sample of the checker verdicts.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Keep the checker, and have a nurse read what it passed.',
+                reply: 'She fixed three that were only half backed. 9 of 10 hold now, and we\'re keeping the checker.',
+                right: true,
             },
         ],
+        walkedIn: 'The checker passed it.',
+        leaving: 'A checker can miss a sentence that\'s only half backed. Read some of what it passed.',
     },
-    bossFight: {
-        notCovered: 'This lesson does not cover how teams judge a whole retrieval system.',
-        seeLessonId: 'how-to-judge-a-retrieval-system',
+    boss: {
+        belief: 'The checker passed it.',
+        leaving: 'A checker can miss a sentence that\'s only half backed. Read some of what it passed.',
+        excuses: ['Everything was green!', 'Half of it is in there.', 'I checked it. Twice.'],
     },
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-69'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const quiz767Lessons: readonly Lesson[] = [whenTheSourcesCannotAnswer, citationsThatDoNotBackTheAnswer, checkingTheCitations];
 
 // ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
 
-export const howToJudgeARetrievalSystem: Lesson = {
+export const howToJudgeARetrievalSystem: PlayedLesson = {
     id: 'how-to-judge-a-retrieval-system',
     area: 'context_retrieval',
-    title: 'How to judge a retrieval system',
+    title: 'Before the doors open',
     claimIds: ['context_retrieval-41', 'context_retrieval-105', 'context_retrieval-42'],
-    headings: {
-        idea: 'Good Enough to Ship?',
-        show: 'How Retrieval Systems Get Judged',
-        apply: 'Judging a Retrieval System',
-        close: 'Boss fight',
+    bet: { saidIn: 'Said the day before launch', belief: 'It passed all our tests, so it\'s ready for real users.' },
+    play: {
+        toy: 'find-the-target',
+        study: 'A 2024 report looks back on three projects that built bots with search. One of its lessons: you can only find out if such a bot works while people use it.',
+        claimId: 'context_retrieval-42',
+        note: 'The bot and the dots are made up. The report is real. It tells what three projects learned, and it isn\'t an experiment.',
     },
-    idea: 'Suppose that your team built a retrieval assistant, and someone asks the dreaded question: is it good enough to ship? You look for a standard answer in the research, and you look at how other teams decide. What does the evidence say about how to judge a retrieval system, and about when that judgment holds? This lesson looks at how research scores these systems, how industry teams evaluate them, and when a system can be validated, in studies from 2023 to 2025.',
-    show: {
-        illustrative: false,
-        alt: 'Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis, in a 2025 systematic review of 128 studies, a statement about the evidence base and not about any model. Industry teams evaluate their retrieval-augmented systems mainly by human review rather than by automated metrics, in two 2025 interview studies on systems mostly at the prototype stage. A retrieval-augmented system can be validated only in operation, and its robustness grows through use, in an experience report from three 2023 case studies on ChatGPT-era models.',
-        graphic: {
-            kind: 'table',
-            columns: ['Finding', 'Result', 'Evidence and year'],
-            // QUIZ-768. The recap after the findings, in their order, and each row carries the badge of its claim.
-            rows: [
-                ['How research scores answers', 'Mostly by word overlap, and too heterogeneous for a meta-analysis', 'A 2025 review of 128 studies, about no model'],
-                ['How industry teams evaluate', 'Mainly by human review rather than by automated metrics', 'Two 2025 interview studies, mostly prototype systems'],
-                ['When a system can be validated', 'Only in operation, and its robustness grows through use', 'Three 2023 case studies, ChatGPT-era models'],
-            ],
-            claimIds: ['context_retrieval-41', 'context_retrieval-105', 'context_retrieval-42'],
+    decide: {
+        who: 'Lena',
+        ask: 'Our theater\'s ticket bot passed all 40 of our tests, and it opens on Friday. Twenty regulars tried it early, and 4 of 10 answers were no use to them. What now?',
+        job: {
+            title: 'Ten real questions',
+            unit: 'got a useful answer',
+            before: { label: 'After our 40 tests', good: 6 },
+            after: { label: 'After a month with regulars', good: 8 },
         },
-    },
-    // QUIZ-768. From the reader's own case (a design from the research), to what other teams do, to when a judgment holds.
-    findings: [
-        {
-            heading: 'Word-overlap scores and a meta-analysis',
-            text: 'Can you look up the best retrieval design in the research? Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis. This comes from a 2025 systematic review of 128 studies from 2020 to 2025. It is a statement about the evidence base, not about any model.',
-            claimId: 'context_retrieval-41',
-            check: { statement: 'In a 2025 review of 128 studies, retrieval augmentation research mostly scored answers by word overlap.', verdict: 'True' },
-            badge: 'Review of 128 studies, 2025',
-        },
-        {
-            heading: 'Human review against automated metrics in industry teams',
-            text: 'So how do teams in industry judge their own systems? Industry teams evaluate their retrieval-augmented systems mainly by human review rather than by automated metrics. This comes from two 2025 interview studies with 13 and 16 practitioners, and the row does not name the models of the systems. The systems were mostly at the prototype stage, so the finding says what these teams did, not what works best.',
-            claimId: 'context_retrieval-105',
-            check: { statement: 'In two 2025 interview studies, industry teams evaluated their systems mainly by automated metrics.', verdict: 'False' },
-            badge: 'Two 2025 interview studies',
-        },
-        {
-            heading: 'Validation in operation against design up front',
-            text: 'When can you call a retrieval system validated? A retrieval-augmented system can be validated only in operation, and its robustness grows through use rather than being designed in up front. This comes from an experience report on three 2023 case studies on ChatGPT-era models, and the row names no single model. It is a small sample, but it is the strongest evidence that we graded on how teams build these systems.',
-            claimId: 'context_retrieval-42',
-            check: { statement: 'In three 2023 case studies, the robustness of a retrieval-augmented system was designed in up front.', verdict: 'False' },
-            badge: 'Three 2023 case studies, ChatGPT-era models',
-        },
-    ],
-    detective: {
-        heading: 'Detective case',
-        case: 'A team built a retrieval assistant and scored it on a test set before launch, and the score was high. After launch, users reported many wrong answers. Find why the team did not catch the wrong answers before launch.',
-        illustrative: true,
-        clues: [
-            { label: 'The index log', text: 'No document in the index changed after launch.' },
-            { label: 'The model log', text: 'The same model version ran before and after launch.' },
-            { label: 'The load log', text: 'Response times stayed normal, and no answer was cut short.' },
-            { label: 'The test record', text: 'The team scored the test set once, before launch, and checked no answers after it.' },
-            {
-                label: 'The experience report', claimId: 'context_retrieval-42',
-                text: 'In an experience report on three 2023 case studies on ChatGPT-era models, a retrieval-augmented system could be validated only in operation, and its robustness grew through use.',
-            },
-        ],
-        suspects: ['The documents in the index changed', 'The model version changed', 'Slow responses cut the answers short', 'The team judged the system only before it ran in use'],
-        culprit: 3,
-        solution: 'The team judged the system only before it ran in use. The index log rules out changed documents, the model log rules out a new model version, and the load log rules out slow responses. The experience report on three 2023 case studies, on ChatGPT-era models, says that a retrieval-augmented system can be validated only in operation, and that its robustness grows through use.',
-    },
-    shipIt: {
-        heading: 'Ship it',
-        scenario: 'Your team must decide whether its retrieval assistant can ship. One teammate wants to pick the design that a meta-analysis ranks best. Another wants automated metrics only, as other teams use. A third wants to fix every robustness problem before launch and then stop testing. What do you do?',
-        hook: true,
         options: [
             {
-                text: 'Pick the design that a meta-analysis of retrieval studies ranks best.',
-                claimId: 'context_retrieval-41',
-                feedback: 'The finding "Word-overlap scores and a meta-analysis" rules this out.',
+                text: 'Open it on Friday. It passed every test we have.',
+                reply: 'We did. 4 of 10 answers are no use, and now everybody gets them.',
             },
             {
-                text: 'Skip human review, because industry teams judge these systems mainly by automated metrics.',
-                claimId: 'context_retrieval-105',
-                feedback: 'The finding "Human review against automated metrics in industry teams" rules this out.',
+                text: 'Write 40 more tests ourselves, and open it after that.',
+                reply: 'It passed those, too. 4 of 10 real questions still get no useful answer.',
             },
             {
-                text: 'Design out every robustness problem before launch, then stop testing once the system runs.',
-                claimId: 'context_retrieval-42',
-                feedback: 'The finding "Validation in operation against design up front" rules this out.',
-            },
-            {
-                text: 'Review answers by hand on your own questions before launch, and keep checking them once the system runs in use.',
-                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+                text: 'Keep it to the regulars, and fix what goes wrong there.',
+                reply: 'They asked about lost scarves and late trains. We\'d never thought of that. 8 of 10 answers help now.',
+                right: true,
             },
         ],
+        walkedIn: 'It passed, so it\'s ready.',
+        leaving: 'Your tests only ask what you thought of. Start with a few real users, and keep fixing.',
     },
-    // QUIZ-768. The plan Overlap link to llm_evaluation wins over the chain to keyword-search-as-the-baseline.
-    bossFight: {
-        notCovered: 'This lesson does not cover how teams evaluate models in general.',
-        seeLessonId: 'how-teams-evaluate-today',
+    boss: {
+        belief: 'It passed, so it\'s ready.',
+        leaving: 'Your tests only ask what you thought of. Start with a few real users, and keep fixing.',
+        excuses: ['Forty out of forty!', 'Who would ever ask that?', 'It worked when I tried it.'],
     },
-    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+    prove: ['context_retrieval-42'],
+    order: ['bet', 'play', 'decide', 'close', 'sources'],
 };
 
 export const keywordSearchAsTheBaseline: Lesson = {
@@ -2203,6 +1796,11 @@ export const nearMissesHurtMost: PlayedLesson = {
         ],
         walkedIn: 'More pages can\'t hurt.',
         leaving: 'Watch out for the page that looks right and isn\'t.',
+    },
+    boss: {
+        belief: 'More pages can\'t hurt.',
+        leaving: 'Watch out for the page that looks right and isn\'t.',
+        excuses: ['It looked right to me.', 'You might need it one day.', 'The search picked it!'],
     },
     prove: ['context_retrieval-10', 'context_retrieval-80'],
     order: ['bet', 'play', 'decide', 'close', 'sources'],

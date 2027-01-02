@@ -8,9 +8,10 @@ QUIZ-1428. The shape of each boss, by the id of its lesson. It is a bar chart on
 export type Bar = { x: number; width: number; height: number; tone: CoverTone };
 /**
 `lift` is how far a bar stands above the ground. The bosses of Prompting are lines of text, which
-stand over each other. QUIZ-1444.
+stand over each other. QUIZ-1444. `isRound` makes a dot of a bar that is as wide as it is high, for
+the bosses of Evaluating LLM Output. QUIZ-1518.
 */
-export type BossBar = Bar & { lift?: number };
+export type BossBar = Bar & { lift?: number; isRound?: boolean };
 /**
 `isWatching` gives each bar two small eyes. QUIZ-1432.
 */
@@ -788,6 +789,114 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 352, width: 30, height: 30, lift: 230, tone: 'mid' },
       { x: 50, width: 30, height: 30, lift: 110, tone: 'light' },
       { x: 402, width: 90, height: 30, lift: 110, tone: 'light' },
+    ],
+  },
+  // Six books that could pass for the right one.
+  'near-misses-hurt-most': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 42, width: 52, height: 300, tone: 'light' },
+      { x: 466, width: 52, height: 300, tone: 'light' },
+      { x: 98, width: 52, height: 318, tone: 'mid' },
+      { x: 410, width: 52, height: 318, tone: 'mid' },
+      { x: 154, width: 52, height: 334, tone: 'light' },
+      { x: 354, width: 52, height: 334, tone: 'light' },
+    ],
+  },
+  // Six hits in one tight group beside the middle.
+  'when-judges-agree-with-each-other': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 358, width: 58, height: 58, lift: 200, tone: 'light', isRound: true },
+      { x: 420, width: 58, height: 58, lift: 200, tone: 'mid', isRound: true },
+      { x: 358, width: 58, height: 58, lift: 262, tone: 'mid', isRound: true },
+      { x: 420, width: 58, height: 58, lift: 262, tone: 'light', isRound: true },
+      { x: 358, width: 58, height: 58, lift: 324, tone: 'light', isRound: true },
+      { x: 420, width: 58, height: 58, lift: 324, tone: 'mid', isRound: true },
+    ],
+  },
+  // Six thick books that get only a little taller, like the score.
+  'what-retrieval-buys': {
+    face: { x: 218, width: 124, height: 372 },
+    bars: [
+      { x: 14, width: 60, height: 250, tone: 'light' },
+      { x: 486, width: 60, height: 250, tone: 'light' },
+      { x: 80, width: 60, height: 257, tone: 'mid' },
+      { x: 420, width: 60, height: 257, tone: 'mid' },
+      { x: 146, width: 60, height: 264, tone: 'light' },
+      { x: 354, width: 60, height: 264, tone: 'light' },
+    ],
+  },
+  // Real books on each side, and one laid on top that doesn't belong there.
+  'fewer-made-up-answers-not-none': {
+    face: { x: 218, width: 124, height: 388 },
+    bars: [
+      { x: 46, width: 158, height: 36, lift: 244, tone: 'light' },
+      { x: 356, width: 158, height: 36, lift: 244, tone: 'light' },
+      { x: 62, width: 60, height: 240, tone: 'mid' },
+      { x: 438, width: 60, height: 240, tone: 'mid' },
+      { x: 128, width: 60, height: 240, tone: 'light' },
+      { x: 372, width: 60, height: 240, tone: 'light' },
+    ],
+  },
+  // Two messy piles of books that nobody asked for.
+  'when-retrieval-makes-it-worse': {
+    face: { x: 218, width: 124, height: 352 },
+    bars: [
+      { x: 64, width: 140, height: 44, lift: 96, tone: 'light' },
+      { x: 360, width: 132, height: 44, lift: 96, tone: 'light' },
+      { x: 20, width: 168, height: 44, lift: 48, tone: 'mid' },
+      { x: 382, width: 164, height: 44, lift: 48, tone: 'mid' },
+      { x: 36, width: 176, height: 44, tone: 'light' },
+      { x: 350, width: 180, height: 44, tone: 'light' },
+    ],
+  },
+  // Uneven books, and an empty place on the right where one was taken out.
+  'when-the-sources-cannot-answer': {
+    face: { x: 218, width: 124, height: 364 },
+    bars: [
+      { x: 38, width: 44, height: 300, tone: 'light' },
+      { x: 500, width: 46, height: 320, tone: 'light' },
+      { x: 86, width: 58, height: 220, tone: 'mid' },
+      { x: 452, width: 44, height: 180, tone: 'mid' },
+      { x: 148, width: 56, height: 270, tone: 'light' },
+      { x: 352, width: 42, height: 290, tone: 'light' },
+    ],
+  },
+  // Six slim books that all look the same, like links in a row.
+  'citations-that-do-not-back-the-answer': {
+    face: { x: 218, width: 124, height: 396 },
+    bars: [
+      { x: 86, width: 36, height: 310, tone: 'light' },
+      { x: 438, width: 36, height: 310, tone: 'light' },
+      { x: 128, width: 36, height: 310, tone: 'mid' },
+      { x: 396, width: 36, height: 310, tone: 'mid' },
+      { x: 170, width: 36, height: 310, tone: 'light' },
+      { x: 354, width: 36, height: 310, tone: 'light' },
+    ],
+  },
+  // Whole books and half ones, side by side.
+  'checking-the-citations': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 30, width: 54, height: 320, tone: 'light' },
+      { x: 476, width: 54, height: 160, tone: 'light' },
+      { x: 90, width: 54, height: 160, tone: 'mid' },
+      { x: 416, width: 54, height: 320, tone: 'mid' },
+      { x: 150, width: 54, height: 320, tone: 'light' },
+      { x: 356, width: 54, height: 160, tone: 'light' },
+    ],
+  },
+  // A tidy row on the left, and what real users bring on the right.
+  'how-to-judge-a-retrieval-system': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 40, width: 50, height: 200, tone: 'light' },
+      { x: 484, width: 62, height: 260, tone: 'light' },
+      { x: 96, width: 50, height: 200, tone: 'mid' },
+      { x: 416, width: 62, height: 150, tone: 'mid' },
+      { x: 152, width: 50, height: 200, tone: 'light' },
+      { x: 360, width: 50, height: 330, tone: 'light' },
     ],
   },
 };

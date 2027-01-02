@@ -208,7 +208,9 @@ const TEN_ORDERS_IN_WORDS = 'Two of ten orders landed in the middle. The other e
 QUIZ-1497. Ten polite tries around `GROUP`. They are `SHOTS` mirrored from left to right, and the one
 in the middle is moved, so that none has the place of an old one.
 */
-const POLITE: Point[] = OFFSETS.map(([x, y], index) => (index === 0 ? { x: GROUP.x + 8, y: GROUP.y + 6 } : { x: GROUP.x - x, y: GROUP.y + y }));
+const mirroredAround = (place: Point): Point[] =>
+  OFFSETS.map(([x, y], index) => (index === 0 ? { x: place.x + 8, y: place.y + 6 } : { x: place.x - x, y: place.y + y }));
+const POLITE = mirroredAround(GROUP);
 const FIRST_TEN_MISS_IN_WORDS = 'A target. Ten tries sit in one tight group near the top right edge, away from the right answer.';
 const POLITE_IN_WORDS = 'All ten polite tries landed near the top right edge, where the first ten are.';
 
@@ -231,6 +233,13 @@ QUIZ-1511. Ten answers of the old model in the middle, and ten of the new one at
 */
 const OLD_MODEL_IN_WORDS = 'A target. Ten answers of the old model sit close together in the middle.';
 const NEW_MODEL_IN_WORDS = 'All ten answers of the new model landed near the top right edge, away from the right answer.';
+
+/**
+QUIZ-1525. Ten answers for real users. Six land where the tests did, and four at the far places of `FINAL_ANSWERS`.
+*/
+const REAL_USERS: Point[] = [...mirroredAround(CENTER).slice(0, 6), ...FINAL_ANSWERS.slice(6)];
+const TESTS_IN_WORDS = 'A target. Ten test questions sit close together in the middle.';
+const REAL_USERS_IN_WORDS = 'Six of ten answers for real users landed in the middle. The other four are far from it.';
 
 type Screen = { headline: string; line: string; button: string; picture: string };
 
@@ -520,6 +529,34 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
       reason: 'Nobody had changed a word. The prompt was tuned to another model.',
       statusFor: () => NEW_MODEL_IN_WORDS,
       pictureFor: () => `${OLD_MODEL_IN_WORDS} ${NEW_MODEL_IN_WORDS}`,
+    },
+  },
+  'how-to-judge-a-retrieval-system': {
+    before: {
+      headline: 'Test your bot.',
+      line: 'The middle is a good answer. Each dot is one of your test questions.',
+      button: 'Run your ten tests',
+      picture: 'A target, before the first test.',
+    },
+    aiming: {
+      headline: 'Ten out of ten.',
+      line: 'Now ten real users ask what they like. Put the circle where you think the answers will land.',
+      button: 'Let the users in',
+      picture: TESTS_IN_WORDS,
+    },
+    markerName: 'Your circle',
+    shots: tenAround(CENTER),
+    laterShots: REAL_USERS,
+    answer: CENTER,
+    placeInWords: circleInWords,
+    after: {
+      headline: 'Six good, four far off.',
+      verdictFor: guess => (isNear(CENTER, guess, 90)
+        ? 'Six landed there, as in your tests. Four didn\'t come close.'
+        : 'Six were as good as in your tests. The other four missed, each in its own direction.'),
+      reason: 'You wrote the tests, so they only asked what you had thought of.',
+      statusFor: () => REAL_USERS_IN_WORDS,
+      pictureFor: () => `${TESTS_IN_WORDS} ${REAL_USERS_IN_WORDS}`,
     },
   },
 };

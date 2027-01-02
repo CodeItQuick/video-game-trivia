@@ -42,6 +42,7 @@ const FACTS_LESSON = { ...LESSON, id: 'persona-wording-and-simulated-people' } a
 const NOT_MENTIONED_LESSON = { ...LESSON, id: 'can-training-make-reasoning-faithful' } as unknown as PlayedLessonView;
 const RULE_LESSON = { ...LESSON, id: 'instructions-fade-over-turns' } as unknown as PlayedLessonView;
 
+const SEARCH_LESSON = { ...LESSON, id: 'what-retrieval-buys' } as unknown as PlayedLessonView;
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
@@ -599,6 +600,25 @@ describe.each([
     result: 'At reply 5 the model kept the rule 73% of the time. You drew 73% for reply 16. It was 33%.',
     wayOn: 'So how do you keep it?',
   },
+  {
+    name: 'the points that search added',
+    lesson: SEARCH_LESSON,
+    order: 'Draw it.',
+    question: 'Five open models answered biomedical questions, with and without search. How many points did search add?',
+    start: '15',
+    before: ['15 pointsAdded by search'],
+    picture: 'Your bar for the points that search added: 15 points.',
+    button: 'Show me the points',
+    secrets: ['1 to 2 points', 'Smallest gain', 'Largest gain'],
+    verdict: '1 to 2 points.',
+    after: ['1 pointSmallest gain', '2 pointsLargest gain', 'You drew 15 points'],
+    lines: [
+      'You drew 15 points. It was far less than that.',
+      "These models already knew the subject. Where a model doesn't know the facts, search can do more.",
+    ],
+    result: 'You drew 15 points. Search added 1 to 2 points.',
+    wayOn: 'So what do you change?',
+  },
 ])('DrawYourGuessToy with $name', ({ lesson, order, question, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
   it('starts where the belief puts the bar', () => {
     const toy = mountToy(lesson);
@@ -640,6 +660,7 @@ describe.each([
   { name: 'the facts about a person', lesson: FACTS_LESSON, button: 'Show me how much', step: '2', heights: ['10'] },
   { name: 'the tricks that a model kept quiet', lesson: NOT_MENTIONED_LESSON, button: 'Show me how often', step: '2', heights: ['88'] },
   { name: 'reply 16', lesson: RULE_LESSON, button: 'Show me reply 16', step: '1', heights: ['73', '33'] },
+  { name: 'the points that search added', lesson: SEARCH_LESSON, button: 'Show me the points', step: '1', heights: ['1', '2'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);

@@ -300,7 +300,28 @@ describe('the best prompt on a new model', () => {
   });
 });
 
-// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505 and QUIZ-1511.
+// QUIZ-1525.
+describe('ten tests, and ten real users', () => {
+  const words = FIND_THE_TARGET['how-to-judge-a-retrieval-system']!;
+
+  it('lands six real users in the middle, and four far from it', () => {
+    const near = words.laterShots!.filter(shot => fromMiddle(shot) < 60);
+    const far = words.laterShots!.filter(shot => fromMiddle(shot) > 150);
+
+    expect(near).toEqual([
+      { x: 338, y: 476 }, { x: 313, y: 461 }, { x: 345, y: 481 }, { x: 321, y: 489 }, { x: 349, y: 458 }, { x: 306, y: 483 },
+    ]);
+    expect(far).toEqual([{ x: 600, y: 700 }, { x: 120, y: 360 }, { x: 500, y: 250 }, { x: 240, y: 190 }]);
+  });
+
+  it('lands no real user on a test', () => {
+    const places = [...words.shots, ...words.laterShots!].map(({ x, y }) => `${x},${y}`);
+
+    expect(new Set(places).size).toBe(20);
+  });
+});
+
+// QUIZ-1469, QUIZ-1473, QUIZ-1474, QUIZ-1490, QUIZ-1497, QUIZ-1505, QUIZ-1511 and QUIZ-1525.
 describe('the line for a circle of the player', () => {
   const ONE_LANDED = 'One more try landed on its first answer, and eight didn\'t.';
   const HAD_DOUBTS = 'You had your doubts. Eight of nine missed its first answer, each in its own direction.';
@@ -316,6 +337,8 @@ describe('the line for a circle of the player', () => {
   const NOT_LISTENING = 'You didn\'t expect it to listen, and it didn\'t.';
   const HITS_AGAIN = 'It was the best prompt for the old model. The new one missed every time.';
   const SAW_IT_COMING = 'You saw that coming. All ten are off in the same way.';
+  const SIX_AS_TESTED = 'Six landed there, as in your tests. Four didn\'t come close.';
+  const FOUR_MISSED = 'Six were as good as in your tests. The other four missed, each in its own direction.';
   const A_MISS = 'You expected a miss, and it was one. All ten are off in the same way.';
 
   it.each<[string, string, Point, string]>([
@@ -339,6 +362,8 @@ describe('the line for a circle of the player', () => {
     ['prompts-do-not-travel-between-models', '91 from the group', { x: 631, y: 238 }, A_MISS],
     ['prompts-do-not-travel-between-models', '90 from the middle', { x: 420, y: 470 }, HITS_AGAIN],
     ['prompts-do-not-travel-between-models', '91 from the middle', { x: 421, y: 470 }, A_MISS],
+    ['how-to-judge-a-retrieval-system', '90 from the middle', { x: 420, y: 470 }, SIX_AS_TESTED],
+    ['how-to-judge-a-retrieval-system', '91 from the middle', { x: 421, y: 470 }, FOUR_MISSED],
   ])('of %s, %s', (lessonId, _place, guess, expected) => {
     const { after } = FIND_THE_TARGET[lessonId]!;
 
