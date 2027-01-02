@@ -35,10 +35,10 @@ const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 const isTiny = (percent: number) => drawing.fromGround && percent < drawing.slider.max * 0.15;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
 onMounted(() => {
-  // A short screen can end above the handle of a chart that stands on the ground.
-  if (!drawing.fromGround) {return;}
+  // A short screen can end above the handle. On the ground its caption is below it, so that comes into view.
+  const lowest = drawing.fromGround ? '.draw__caption' : '.draw__handle';
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
-  requestAnimationFrame(() => guessColumn.value?.querySelector('.draw__caption')?.scrollIntoView?.({ block: 'nearest' }));
+  requestAnimationFrame(() => guessColumn.value?.querySelector(lowest)?.scrollIntoView?.({ block: 'nearest' }));
 });
 
 const label = computed(() => drawing.labelFor(guess.value));
@@ -381,6 +381,8 @@ const reveal = async () => {
 
 .draw__handle {
   position: absolute;
+  /* The page grows by a line when its font arrives. */
+  scroll-margin-bottom: 40px;
   top: calc(var(--thumb) / -2 - 1.5px);
   left: calc(50% - var(--thumb) / 2);
   width: var(--thumb);

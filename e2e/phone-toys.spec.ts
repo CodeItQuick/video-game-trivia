@@ -44,6 +44,14 @@ test('a bar that starts higher is on the screen with its question when its toy o
     await expect.poll(gapBelowHeader).toBeGreaterThan(0);
 });
 
+// The review of E116. Its bar hangs from the middle line, and not from the ground.
+test('a bar that hangs is on the screen when its toy opens', async ({ page }) => {
+    await openToy(page, 'fewer-tokens-better-answers');
+
+    await expect(page.locator('.draw__handle')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#draw-question')).toBeInViewport({ ratio: 1 });
+});
+
 // QUIZ-1455. A short phone, one in between, and a tall one.
 for (const height of [664, 700, 844]) {
     test.describe(`on a screen ${height} high`, () => {
