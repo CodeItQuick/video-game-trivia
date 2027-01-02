@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../../../../domain/src/lessons/index';
-import { ALBUM_SCRIPT, BAKERY_TEXT, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
+import { ALBUM_SCRIPT, ANIMAL_KEY, ANIMAL_TRAINING, BAKERY_REPLIES, BAKERY_TEXT, BIKE_TIPS, CHAIR_NOTES, CHECKOUT, CITY_PAPERS, E_BIKE_ANSWER, endOf, FAIR_SUMMARY, FERRY_REPLIES, FERRY_TICKET_SCRIPT, FLAGGED_PACKAGES, GENERAL_KEY, HOSTEL_SUMMARY, ISLAND_ANSWER, LENSES, lookAt, MIXED_JOBS, ORDERS_SCRIPT, OVEN_SCRIPT, PASSWORD_SCRIPT, PHOTO_CASES, PLAIN_JOBS, PLAIN_PACKAGES, PLAIN_WORDS, POOL_TEXT, RARE_WORDS, RECIPE_PROMPT, REPORT_SCRIPT, ROOMS_WITHOUT_STAIRS, SHOP_CASES, SIGN_UP, SLEEP_PAPERS, SONG_PROMPT, SPACE_TRAINING, STAIN_TIPS, STORIES_WITHOUT_A_WOLF, TICKET_NOTES } from '../../../src/features/lessons/play/toys/move-the-lens';
 
 const lensLessons = allLessons.filter(lesson => 'play' in lesson && lesson.play.toy === 'move-the-lens');
 const lensLessonIds = lensLessons.map(lesson => lesson.id);
@@ -211,7 +211,7 @@ describe('the reading lists with one made-up paper', () => {
   });
 });
 
-// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512 and QUIZ-1523.
+// QUIZ-1459, QUIZ-1465, QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1556, QUIZ-1559, QUIZ-1566 and QUIZ-1572.
 describe('the two lists of each lesson', () => {
   it.each([
     ['found in the first words', RARE_WORDS, [3, 10], 'You found line 10.', 'The letter comes back again and again, and it lost count.'],
@@ -269,6 +269,26 @@ describe('the two lists of each lesson', () => {
     ['missed with looks at clumsy lines only', HOSTEL_SUMMARY, [3, 5, 9], 'You missed line 6.', 'The clumsy lines had lost nothing. The one that reads well had.'],
     ['missed with other looks at the hostel', HOSTEL_SUMMARY, [3, 1], 'You missed line 6.', 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.'],
     ['missed in the summary of the fair', FAIR_SUMMARY, [1], 'You missed line 10.', 'The sentence is true, and it reads well. Nothing in it shows that a part is gone.'],
+    ['found in the tips about stains', STAIN_TIPS, [2, 10], 'You found line 10.', 'It had the look of a good tip, and the grader paid for the look.'],
+    ['found in the tips about bikes', BIKE_TIPS, [3], 'You found line 3.', 'It had the look of a good tip, and the grader paid for the look.'],
+    ['missed with looks at flags only in the tips about stains', STAIN_TIPS, [2, 7, 12], 'You missed line 10.', 'The low grades were fair. The one that doesn\'t fit is a 5.'],
+    ['missed with other looks at the tips about stains', STAIN_TIPS, [2, 1], 'You missed line 10.', 'It looked like one of the best. The grader thought so, too.'],
+    ['missed in the tips about bikes', BIKE_TIPS, [1], 'You missed line 3.', 'It looked like one of the best. The grader thought so, too.'],
+    ['found in the replies about a ferry', FERRY_REPLIES, [2, 9], 'You found line 9.', 'It shares nearly all our words, and not the one that counts.'],
+    ['found in the replies of a bakery', BAKERY_REPLIES, [6], 'You found line 6.', 'It shares nearly all our words, and not the one that counts.'],
+    ['missed with looks at flags only in the replies about a ferry', FERRY_REPLIES, [2, 6, 11], 'You missed line 9.', 'The low ones say the same in other words. The wrong one shares nearly all of ours.'],
+    ['missed with other looks at the replies about a ferry', FERRY_REPLIES, [2, 1], 'You missed line 9.', 'One wrong word costs very little, so its score was still high.'],
+    ['missed in the replies of a bakery', BAKERY_REPLIES, [1], 'You missed line 6.', 'One wrong word costs very little, so its score was still high.'],
+    ['found in the training text and a test about space', SPACE_TRAINING, [2, 12], 'You found line 12.', 'The search couldn\'t see it, and you looked anyway.'],
+    ['found in the training text and a test about animals', ANIMAL_TRAINING, [9], 'You found line 9.', 'The search couldn\'t see it, and you looked anyway.'],
+    ['missed with looks at flags only in the training text and a test about space', SPACE_TRAINING, [2, 5, 10], 'You missed line 12.', 'Those three share a word with a question. This one shares its answer.'],
+    ['missed with other looks at the training text and a test about space', SPACE_TRAINING, [2, 1], 'You missed line 12.', 'A search for the question can\'t find it, and it gives the answer away.'],
+    ['missed in the training text and a test about animals', ANIMAL_TRAINING, [1], 'You missed line 9.', 'A search for the question can\'t find it, and it gives the answer away.'],
+    ['found in the key for general knowledge', GENERAL_KEY, [2, 11], 'You found line 11.', 'The key marked it wrong, and you looked it up anyway.'],
+    ['found in the key about animals', ANIMAL_KEY, [6], 'You found line 6.', 'The key marked it wrong, and you looked it up anyway.'],
+    ['missed with looks at flags only in the key for general knowledge', GENERAL_KEY, [2, 5, 10], 'You missed line 11.', 'The key was right about the hard ones. Its mistake was in this one.'],
+    ['missed with other looks at the key for general knowledge', GENERAL_KEY, [2, 1], 'You missed line 11.', 'The key marked it wrong, and the model was right.'],
+    ['missed in the key about animals', ANIMAL_KEY, [1], 'You missed line 6.', 'The key marked it wrong, and the model was right.'],
   ])('say so when the line was %s', (_end, file, looked, headline, reason) => {
     const verdict = endOf(file, looked);
 
@@ -295,7 +315,7 @@ describe('a look at one line', () => {
   });
 });
 
-// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1529, QUIZ-1533, QUIZ-1541 and QUIZ-1554.
+// QUIZ-1493, QUIZ-1499, QUIZ-1500, QUIZ-1512, QUIZ-1523, QUIZ-1529, QUIZ-1533, QUIZ-1541, QUIZ-1554, QUIZ-1556, QUIZ-1559, QUIZ-1566 and QUIZ-1572.
 describe('a look at every line of a list', () => {
   it.each([
     ['the pasted notes', CHAIR_NOTES, 'Still wrong without it.', ['7: Right without it. It says 14.']],
@@ -316,6 +336,14 @@ describe('a look at every line of a list', () => {
     ['the summary of the fair', FAIR_SUMMARY, 'Nothing lost here.', ['10: The original adds: “If it rains, June 21.”']],
     ['the script for ferry tickets', FERRY_TICKET_SCRIPT, "It's in the docs, and used right.", ['9: Both exist. But price() gives cents, and pay() takes dollars.']],
     ['the script for the oven', OVEN_SCRIPT, "It's in the docs, and used right.", ['8: It exists. But it counts seconds, and rolls need minutes.']],
+    ['the tips about stains', STAIN_TIPS, 'The grade fits the tip.', ['10: That book doesn\'t exist. Without it, this gets a 3.']],
+    ['the tips about bikes', BIKE_TIPS, 'The grade fits the tip.', ['3: It\'s no pro. Without that, this gets a 2.']],
+    ['the replies about a ferry', FERRY_REPLIES, 'It says the same as our answer.', ['9: It says 10:15. Our answer says 9:15.']],
+    ['the replies of a bakery', BAKERY_REPLIES, 'It says the same as our answer.', ['6: It says Tuesday. Our answer says Thursday.']],
+    ['the training text and a test about space', SPACE_TRAINING, 'It isn\'t in your test.', ['12: It answers “Which planet has the shortest year?”']],
+    ['the training text and a test about animals', ANIMAL_TRAINING, 'It isn\'t in your test.', ['9: It answers “How many legs does a spider have?”']],
+    ['the key for general knowledge', GENERAL_KEY, 'The key is right. The model was wrong.', ['11: The key is wrong. The model said “Canberra”.']],
+    ['the key about animals', ANIMAL_KEY, 'The key is right. The model was wrong.', ['6: The key is wrong. The model said “a fish”.']],
   ])('shows the same words on each line of %s but these', (_list, file, clean, expected) => {
     const shown = file.lines.map((_line, index) => `${index + 1}: ${lookAt(file, index + 1)}`);
 

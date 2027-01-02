@@ -20,6 +20,11 @@ const PIECES = TEMPERATURE_TOYS['no-best-chunk-size']!;
 const SENT_PAGES = TEMPERATURE_TOYS['more-passages-then-worse-answers']!;
 const RULE_PAGE = TEMPERATURE_TOYS['lost-in-the-middle']!;
 const CODE_PIECES = TEMPERATURE_TOYS['cutting-and-ordering-code-context']!;
+const PANEL = TEMPERATURE_TOYS['fixes-for-judge-bias']!;
+const ALL_FINE = TEMPERATURE_TOYS['a-judge-against-human-labels']!;
+const TRIES = TEMPERATURE_TOYS['what-a-pass-rate-counts']!;
+const LEAK = TEMPERATURE_TOYS['what-contamination-does-to-a-score']!;
+const OWN_TEST = TEMPERATURE_TOYS['where-the-items-come-from']!;
 
 const TWENTY_BLUE = [
   'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue',
@@ -296,12 +301,13 @@ describe('the training on approval', () => {
 });
 
 /**
-First 20 draws of the third word, which fit only the surest stops. Then `count` of it, and the first word for the rest.
+First 20 draws of the top word, which fit only the surest stops. Then `count` of it, and the first word for the rest.
+A draw of 0.3 is the third word in most toys. The others say which draw gives their top word.
 */
-const drawsWith = (count: number) => {
-  const thirdWords = Array.from({ length: 20 + count }, () => 0.3);
+const drawsWith = (count: number, topDraw = 0.3) => {
+  const topWords = Array.from({ length: 20 + count }, () => topDraw);
   const firstWords = Array.from({ length: 20 - count }, () => 0);
-  const draws = [...thirdWords, ...firstWords];
+  const draws = [...topWords, ...firstWords];
   return () => draws.shift()!;
 };
 
@@ -531,5 +537,91 @@ describe.each([
     const broken = toy.isBroken(played.map(stop => runOf(stop)));
 
     expect(broken).toBe(false);
+  });
+});
+
+// QUIZ-1558, QUIZ-1560, QUIZ-1563, QUIZ-1567 and QUIZ-1576. In the last two, another word is likelier than the top one at some stops.
+describe.each([
+  {
+    name: 'the graders who vote',
+    toy: PANEL,
+    stops: [
+      { stop: 0, setting: '1', percents: [7, 16, 47, 14, 9, 5, 3], topDraw: 0.3, count: 9, other: 20 },
+      { stop: 1, setting: '3', percents: [7, 16, 47, 14, 9, 5, 3], topDraw: 0.3, count: 9, other: 60 },
+      { stop: 2, setting: '5', percents: [7, 16, 47, 14, 9, 5, 3], topDraw: 0.3, count: 9, other: 100 },
+      { stop: 3, setting: '7', percents: [7, 16, 47, 14, 9, 5, 3], topDraw: 0.3, count: 9, other: 140 },
+      { stop: 4, setting: '9', percents: [7, 16, 47, 14, 9, 5, 3], topDraw: 0.3, count: 9, other: 180 },
+    ],
+  },
+  {
+    name: 'the bad answers in a test',
+    toy: ALL_FINE,
+    stops: [
+      { stop: 0, setting: '1', percents: [1, 1, 95, 1, 1, 1, 1], topDraw: 0.3, count: 19, other: 20 },
+      { stop: 1, setting: '3', percents: [3, 3, 85, 3, 3, 3, 3], topDraw: 0.3, count: 17, other: 20 },
+      { stop: 2, setting: '5', percents: [4, 4, 75, 4, 4, 4, 4], topDraw: 0.3, count: 15, other: 20 },
+      { stop: 3, setting: '8', percents: [7, 7, 60, 7, 7, 7, 7], topDraw: 0.3, count: 12, other: 20 },
+      { stop: 4, setting: '10', percents: [8, 8, 50, 8, 8, 8, 8], topDraw: 0.3, count: 10, other: 20 },
+    ],
+  },
+  {
+    name: 'the tries per question',
+    toy: TRIES,
+    stops: [
+      { stop: 0, setting: '1', percents: [14, 14, 14, 14, 14, 14, 14], topDraw: 0.3, count: 3, other: 3 },
+      { stop: 1, setting: '3', percents: [14, 14, 14, 14, 14, 14, 14], topDraw: 0.3, count: 3, other: 7 },
+      { stop: 2, setting: '10', percents: [14, 14, 14, 14, 14, 14, 14], topDraw: 0.3, count: 3, other: 16 },
+      { stop: 3, setting: '20', percents: [14, 14, 14, 14, 14, 14, 14], topDraw: 0.3, count: 3, other: 19 },
+      { stop: 4, setting: '30', percents: [14, 14, 14, 14, 14, 14, 14], topDraw: 0.3, count: 3, other: 20 },
+    ],
+  },
+  {
+    name: 'the size of a model with a leak',
+    toy: LEAK,
+    stops: [
+      { stop: 0, setting: 'Tiny', percents: [30, 40, 20, 5, 5, 0, 0], topDraw: 0.92, count: 1, other: 2 },
+      { stop: 1, setting: 'Small', percents: [10, 25, 35, 20, 5, 5, 0], topDraw: 0.8, count: 4, other: 5 },
+      { stop: 2, setting: 'Medium', percents: [5, 10, 25, 35, 15, 5, 5], topDraw: 0.5, count: 7, other: 10 },
+      { stop: 3, setting: 'Big', percents: [5, 5, 10, 20, 30, 20, 10], topDraw: 0.3, count: 4, other: 15 },
+      { stop: 4, setting: 'Huge', percents: [5, 0, 5, 10, 25, 35, 20], topDraw: 0.15, count: 2, other: 20 },
+    ],
+  },
+  {
+    name: 'the questions that Model B wrote',
+    toy: OWN_TEST,
+    stops: [
+      { stop: 0, setting: 'None', percents: [10, 15, 10, 10, 35, 10, 10], topDraw: 0.2, count: 3, other: 3 },
+      { stop: 1, setting: 'A quarter', percents: [10, 25, 10, 10, 25, 10, 10], topDraw: 0.2, count: 5, other: 3 },
+      { stop: 2, setting: 'Half', percents: [5, 40, 10, 5, 25, 10, 5], topDraw: 0.2, count: 8, other: 3 },
+      { stop: 3, setting: 'Most', percents: [5, 55, 5, 5, 20, 5, 5], topDraw: 0.2, count: 11, other: 3 },
+      { stop: 4, setting: 'All', percents: [3, 70, 3, 3, 15, 3, 3], topDraw: 0.2, count: 14, other: 3 },
+    ],
+  },
+])('$name', ({ toy, stops }) => {
+  it.each(stops)('has seven chances at $setting that add up to 1', ({ stop, setting, percents }) => {
+    const chances = chancesIn(toy, stop);
+
+    const total = chances.reduce((sum, chance) => sum + chance, 0);
+    expect(toy.settingOf(stop)).toBe(setting);
+    expect(chances.map(chance => Math.round(chance * 100))).toEqual(percents);
+    expect(total).toBeCloseTo(1, 10);
+  });
+
+  it.each(stops)('draws the top word $count times out of 20 at $setting, beside $other', ({ stop, topDraw, count, other }) => {
+    const words = drawTypicalWords(toy, stop, drawsWith(count, topDraw));
+
+    expect(countOf(toy.topWord, { temperature: stop, words })).toBe(count);
+    expect(toy.otherResult(stop)).toBe(other);
+  });
+
+  it.each([
+    { played: [0, 3], expected: true },
+    { played: [4, 0], expected: true },
+    { played: [0, 1, 2], expected: false },
+    { played: [1, 2, 3, 4], expected: false },
+  ])('says $expected to a verdict after the stops $played', ({ played, expected }) => {
+    const broken = toy.isBroken(played.map(stop => runOf(stop)));
+
+    expect(broken).toBe(expected);
   });
 });

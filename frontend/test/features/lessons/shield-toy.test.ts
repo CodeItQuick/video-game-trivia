@@ -67,6 +67,7 @@ const PIECES_LESSON: PlayedLessonView = { ...LESSON, id: 'what-each-chunk-carrie
 const OLD_SHIP_LESSON: PlayedLessonView = { ...LESSON, id: 'duplicates-and-diversity' };
 const BOOKLETS_LESSON: PlayedLessonView = { ...LESSON, id: 'long-context-or-retrieval' };
 const OTHER_FILES_LESSON: PlayedLessonView = { ...LESSON, id: 'context-from-the-rest-of-the-repository' };
+const BLIND_TEST_LESSON: PlayedLessonView = { ...LESSON, id: 'what-a-judge-knows-about-the-author' };
 const OLD_TRICKS_LESSON: PlayedLessonView = { ...LESSON, id: 'prompting-techniques-age' };
 
 enableAutoUnmount(afterEach);
@@ -712,6 +713,20 @@ describe.each([
     limit: "Small isn't better. The huge one may gain from those files, too.",
     openGates: 0,
   },
+  {
+    name: 'an AI that compares its own replies',
+    lesson: BLIND_TEST_LESSON,
+    untriedAtFirst: ['Not tried'],
+    opening: 'Let it compare.',
+    buttons: ['Compare 100 pairs', 'Hide the names', 'Ask another company\'s model'],
+    headlines: ['30 favors.', '22 favors.', 'No favors.'],
+    results: ['30 favors', '22 favors', '0 favors'],
+    status: 'A grader from outside: 0 of 100 picks were favors.',
+    drawing: 'A shield with 0 favors inside it. The other 100 picks were not. A solid line shows the grader from outside.',
+    gate: ['An outsider'],
+    limit: 'A grader from outside can still lean to the first reply, or to its favorite style.',
+    openGates: 0,
+  },
 ])('ShieldToy with $name', ({ lesson, opening, buttons, headlines, results, status, drawing, gate, limit, openGates, untriedAtFirst = ['Not tried', 'Not tried'] }) => {
   it('starts with an empty shield and gives nothing away', () => {
     const toy = mountToy(lesson);
@@ -750,10 +765,11 @@ describe.each([
   });
 });
 
-// QUIZ-1538 and QUIZ-1542. The name of their last move is the answer.
+// QUIZ-1538, QUIZ-1542 and QUIZ-1557. The name of their last move is the answer.
 it.each([
   { lesson: PIECES_LESSON, tried: ['Bare pieces', 'Pieces that overlap'], last: 'Pieces with a name' },
   { lesson: OLD_SHIP_LESSON, tried: ['One page', 'Five that say the same'], last: 'Five different kinds' },
+  { lesson: BLIND_TEST_LESSON, tried: ['Names shown', 'Names hidden'], last: 'A grader from outside' },
 ])('names “$last” in the table only when its button is there', async ({ lesson, tried, last }) => {
   const toy = mountToy(lesson);
 
@@ -766,7 +782,22 @@ it.each([
   expect(afterTwo).toEqual([...tried, last]);
 });
 
-// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.
+// QUIZ-1557.
+it('says how hidden names and a grader from outside end only after each was tried', async () => {
+  const toy = mountToy(BLIND_TEST_LESSON);
+
+  const atFirst = toy.html();
+  await sendRounds(toy, 1);
+  const afterOne = toy.html();
+  await sendRounds(toy, 1);
+  const afterTwo = toy.html();
+
+  expect(atFirst).not.toMatch(/\d favors|No favors|outside|outsider/);
+  expect(afterOne).not.toMatch(/22 favors|way of writing|No favors|outside|outsider/);
+  expect(afterTwo).not.toMatch(/No favors|0 of 100|An outsider|made neither reply|can still lean/);
+});
+
+// QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548, QUIZ-1550 and QUIZ-1557.
 it.each([
   {
     lesson: FAIR_PICK_LESSON,
@@ -889,6 +920,17 @@ it.each([
       'It was trained to use the other files of a project. Here it could look your functions up.',
     ],
     gates: [[], ['One file'], ['One file'], ['More files']],
+  },
+  {
+    lesson: BLIND_TEST_LESSON,
+    caption: 'Favors to its own replies, out of 100 picks',
+    lines: [
+      'An AI compares its own replies with a rival\'s. People find them equally good, so neither should have a head start.',
+      'People found both replies equally good. These went to its own.',
+      'There was no name to see. It still knew its own way of writing.',
+      'Its company made neither reply, so there\'s nothing of its own to favor.',
+    ],
+    gates: [[], [], ['No names'], ['An outsider']],
   },
 ])('ShieldToy says the line and the gate of each round of $lesson.id', async ({ lesson, caption, lines, gates }) => {
   const toy = mountToy(lesson);

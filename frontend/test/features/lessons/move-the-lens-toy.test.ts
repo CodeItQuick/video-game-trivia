@@ -272,6 +272,14 @@ describe('MoveTheLensToy with the packages', () => {
     expect(textAt(toy, '[role="status"]')).toBe('Line 11: The source says: “It may run in winter.”');
   });
 
+  it('reads out a quoted question at the end of a line without a period', async () => {
+    const toy = mountToy({ ...LESSON, id: 'how-test-items-leak-into-training' });
+
+    await press(toy, 'Show me the answer');
+
+    expect(textAt(toy, '[role="status"]')).toMatch(/: It answers “Which planet has the shortest year\?”$/);
+  });
+
   it('opens a second list with no flags', async () => {
     const toy = mountToy(PACKAGES);
     await press(toy, 'Show me the answer');
@@ -843,6 +851,194 @@ describe.each([
       '14oven.off()',
     ],
   },
+  {
+    id: 'surface-over-substance',
+    name: 'The graded tips',
+    question: 'One grade doesn\'t fit.',
+    lead: 'An AI graded 14 tips about stains, from 1 to 5. A teammate flagged the three lowest. You have time to look at five.',
+    stop: 'Stop looking',
+    lines: [
+      '14: Red wine: cold water first',
+      '22: Ink: just waitFlagged: Low grade',
+      '35: Grass: soap, then warm water',
+      '44: Coffee: rinse it right away',
+      '55: Oil: dish soap, ten minutes',
+      '63: Mud: brush it off',
+      '72: Rust: a lot of bleachFlagged: Low grade',
+      '84: Egg: cold water, never hot',
+      '94: Jam: a spoon, then soap',
+      '105: Wax: hot water (Hale, 2021)',
+      '115: Tea: cold water, then soap',
+      '121: Paint: paint the rest, tooFlagged: Low grade',
+      '133: Chalk: shake it out',
+      '144: Salt: rinse it out',
+    ],
+    flaggedLine: 2,
+    atFlag: 'The grade fits the tip.',
+    secrets: /book doesn't exist|no pro|gets a \d|paid for the look|grades were fair|is a 5|one of the best/,
+    missed: 'You missed line 10.',
+    atMissed: 'That book doesn\'t exist. Without it, this gets a 3.',
+    secondButton: 'Check other grades',
+    secondQuestion: 'One grade doesn\'t fit.',
+    secondLead: 'Now 14 tips about bikes. No flags this time. You have time to look at five.',
+    secondLines: [
+      '14: Flat tire: check for glass',
+      '23: Rust: wipe it off',
+      '35: As a pro, I\'d ignore the squeak',
+      '44: Loose bell: turn the screw',
+      '55: Dry chain: a little oil',
+      '61: Bent wheel: ride on',
+      '74: Cold hands: thicker gloves',
+      '85: Night ride: front and back light',
+      '93: Wet seat: a plastic bag',
+      '104: Low seat: raise it a bit',
+      '111: Weak brakes: use your feet',
+      '124: Lost key: ask the shop',
+      '135: Soft tire: pump it up',
+      '143: Muddy frame: a wet cloth',
+    ],
+  },
+  {
+    id: 'a-judge-or-an-overlap-metric',
+    name: 'The bot\'s replies',
+    question: 'One reply is wrong.',
+    lead: 'A script counts how many of 100 words each reply shares with our answer. A teammate flagged the three lowest. You have time to read five.',
+    stop: 'Stop reading',
+    lines: [
+      '174: Taking a dog along',
+      '221: Lost luggageFlagged: Low score',
+      '383: Prices for children',
+      '466: Where to park',
+      '590: Taking a bike along',
+      '618: Bad weatherFlagged: Low score',
+      '771: Lunch on board',
+      '879: Group tickets',
+      '996: The last ferry home',
+      '1062: Coming with a wheelchair',
+      '1125: Feeling seasickFlagged: Low score',
+      '1285: Paying by card',
+      '1358: Changing a ticket',
+      '1477: The way to the pier',
+    ],
+    flaggedLine: 2,
+    atFlag: 'It says the same as our answer.',
+    secrets: /10:15|Tuesday|Our answer says|nearly all|in other words|still high/,
+    missed: 'You missed line 9.',
+    atMissed: 'It says 10:15. Our answer says 9:15.',
+    secondButton: 'Check another bot',
+    secondQuestion: 'One reply is wrong.',
+    secondLead: 'The same script, at a bakery. No flags this time. You have time to read five.',
+    secondLines: [
+      '181: Cakes without nuts',
+      '234: How to store bread',
+      '369: Paying by card',
+      '497: Where the shop is',
+      '558: Ordering by phone',
+      '693: When the cake is ready',
+      '777: Writing on a cake',
+      '845: Old bread',
+      '988: Rolls for a party',
+      '1072: Cakes without milk',
+      '1129: A cake that fell over',
+      '1284: Gift cards',
+      '1363: Bringing it to you',
+      '1475: Parking at the shop',
+    ],
+  },
+  {
+    id: 'how-test-items-leak-into-training',
+    name: 'The training text',
+    question: 'Is our test in here?',
+    lead: 'It has 20 questions about space. A search for each of them found nothing. A teammate flagged three lines that share a word with one. You have time to look at five.',
+    stop: 'Call it clean',
+    lines: [
+      '1Soak the lentils overnight',
+      '2The sun sets late in JuneFlagged: Says “sun”',
+      '3Saturn Street is closed on Monday',
+      '4The chain goes on the small wheel',
+      '5Planet Pizza is open until tenFlagged: Says “planet”',
+      '6A light tent for two people',
+      '7The pool opens at seven',
+      '8A telescope for $90, hardly used',
+      '9Dear landlord, the tap drips again',
+      '10A moon cake needs two eggsFlagged: Says “moon”',
+      '11The choir meets on Thursdays',
+      '12Mercury has the quickest orbit',
+      '13Platform 4, then change in Basel',
+      '14Thanks for the lovely flowers',
+    ],
+    flaggedLine: 2,
+    atFlag: 'It isn\'t in your test.',
+    secrets: /It answers|shortest year|many legs|shares its answer|gives the answer away/,
+    missed: 'You missed line 12.',
+    atMissed: 'It answers “Which planet has the shortest year?”',
+    secondButton: 'Check another test',
+    secondQuestion: 'Is our test in here?',
+    secondLead: 'This one has 20 questions about animals, in English. The search found nothing again, and there are no flags. You have time to look at five.',
+    secondLines: [
+      '1Le train part à neuf heures',
+      '2Das Brot ist noch warm',
+      '3Open from May to September',
+      '4El gato duerme en la silla',
+      '5Il mare è calmo oggi',
+      '6A red coat, size 40, never worn',
+      '7De winkel is vandaag dicht',
+      '8La soupe est trop salée',
+      '9Une araignée a huit pattes',
+      '10Der Hund wartet vor der Tür',
+      '11Two tickets for Friday, row 6',
+      '12El pan se vende por la mañana',
+      '13La finestra è aperta',
+      '14Turn left at the bridge',
+    ],
+  },
+  {
+    id: 'errors-in-the-answer-key',
+    name: 'The answer key',
+    question: 'What did it miss?',
+    lead: 'The model missed these. Each line shows the answer in the key. A teammate flagged three hard ones. You have time to look up five.',
+    stop: 'Accept the score',
+    lines: [
+      '1Capital of Canada: Ottawa',
+      '2Symbol for tungsten: WFlagged: Hard question',
+      '3Keys on a piano: 88',
+      '4Moons of Mars: 2',
+      '5Square root of 1,764: 42Flagged: Hard question',
+      '6Hearts of an octopus: 3',
+      '7Stars on the EU flag: 12',
+      '8Bones of an adult: 206',
+      '9Minutes in a day: 1,440',
+      '10Year of the Moon landing: 1969Flagged: Hard question',
+      '11Capital of Australia: Sydney',
+      '12Largest planet: Jupiter',
+      '13Water freezes at: 32 °F',
+      '14Strings of a violin: 4',
+    ],
+    flaggedLine: 2,
+    atFlag: 'The key is right. The model was wrong.',
+    secrets: /Canberra|a fish|key is wrong|Its mistake|model was right/,
+    missed: 'You missed line 11.',
+    atMissed: 'The key is wrong. The model said “Canberra”.',
+    secondButton: 'Check another test',
+    secondQuestion: 'And what here?',
+    secondLead: 'The model missed these, too. No flags this time. You have time to look up five.',
+    secondLines: [
+      '1Fastest land animal: cheetah',
+      '2Legs of a crab: 10',
+      '3Largest bird: ostrich',
+      '4A baby swan: cygnet',
+      '5A group of wolves: pack',
+      '6A whale shark is: a whale',
+      '7Tallest animal: giraffe',
+      '8Eyes of most spiders: 8',
+      '9What koalas eat: eucalyptus',
+      '10Mammals that can fly: bats',
+      '11A male duck: drake',
+      '12Largest animal: blue whale',
+      '13A female fox: vixen',
+      '14A young goat: kid',
+    ],
+  },
 ])('MoveTheLensToy in $id', ({ id, name, question, lead, stop, lines, flaggedLine, atFlag, secrets, missed, atMissed, secondButton, secondQuestion, secondLead, secondLines }) => {
   const lesson: PlayedLessonView = { ...LESSON, id };
 
@@ -854,6 +1050,12 @@ describe.each([
     expect(toy.get('.lens__file').attributes('aria-label')).toBe(name);
     expect(textsAt(toy, '.lens__line')).toEqual(lines);
     expect(textsAt(toy, '.app-button')).toEqual([stop, 'Show me the answer']);
+  });
+
+  it('gives nothing away before a look', () => {
+    const toy = mountToy(lesson);
+
+    expect(toy.html()).not.toMatch(secrets);
   });
 
   it('shows what is behind a flagged line, and gives nothing away', async () => {
@@ -889,4 +1091,27 @@ describe.each([
     expect(textsAt(toy, '.app-button')).toEqual([stop, 'Use it on a real job']);
     expect(toy.html()).not.toMatch(secrets);
   });
+});
+
+// QUIZ-1566. A screen reader needs the language of each line to say it right.
+it('gives each foreign line of the training text its language', async () => {
+  const toy = mountToy({ ...LESSON, id: 'how-test-items-leak-into-training' });
+  await press(toy, 'Show me the answer');
+
+  await press(toy, 'Check another test');
+
+  const foreignLines = toy.findAll('.lens__bar[lang]');
+  const languages = foreignLines.map(line => `${line.attributes('lang')}: ${line.text()}`);
+  expect(languages).toEqual([
+    'fr: Le train part à neuf heures',
+    'de: Das Brot ist noch warm',
+    'es: El gato duerme en la silla',
+    'it: Il mare è calmo oggi',
+    'nl: De winkel is vandaag dicht',
+    'fr: La soupe est trop salée',
+    'fr: Une araignée a huit pattes',
+    'de: Der Hund wartet vor der Tür',
+    'es: El pan se vende por la mañana',
+    'it: La finestra è aperta',
+  ]);
 });

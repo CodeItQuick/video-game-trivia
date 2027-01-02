@@ -1247,6 +1247,282 @@ export const BOSSES: Record<string, BossShape> = {
       { x: 356, width: 60, height: 220, tone: 'light' },
     ],
   },
+  // In each row the first dot is big and the second one small.
+  'order-template-and-baseline': {
+    face: { x: 218, width: 124, height: 366 },
+    bars: [
+      { x: 60, width: 100, height: 100, lift: 320, tone: 'light', isRound: true },
+      { x: 400, width: 40, height: 40, lift: 350, tone: 'light', isRound: true },
+      { x: 60, width: 100, height: 100, lift: 190, tone: 'mid', isRound: true },
+      { x: 400, width: 40, height: 40, lift: 220, tone: 'mid', isRound: true },
+      { x: 60, width: 100, height: 100, lift: 60, tone: 'light', isRound: true },
+      { x: 400, width: 40, height: 40, lift: 90, tone: 'light', isRound: true },
+    ],
+  },
+  // One dot is puffed up, and it's no better than the other five.
+  'surface-over-substance': {
+    face: { x: 218, width: 124, height: 352 },
+    bars: [
+      { x: 30, width: 36, height: 36, lift: 40, tone: 'light', isRound: true },
+      { x: 500, width: 36, height: 36, lift: 60, tone: 'light', isRound: true },
+      { x: 150, width: 36, height: 36, lift: 110, tone: 'mid', isRound: true },
+      { x: 370, width: 36, height: 36, lift: 150, tone: 'mid', isRound: true },
+      { x: 30, width: 36, height: 36, lift: 210, tone: 'light', isRound: true },
+      { x: 400, width: 110, height: 110, lift: 290, tone: 'light', isRound: true },
+    ],
+  },
+  // Six dots that stay as close to the face as they can.
+  'what-a-judge-knows-about-the-author': {
+    face: { x: 218, width: 124, height: 378 },
+    bars: [
+      { x: 164, width: 44, height: 44, lift: 330, tone: 'light', isRound: true },
+      { x: 352, width: 44, height: 44, lift: 330, tone: 'light', isRound: true },
+      { x: 150, width: 58, height: 58, lift: 190, tone: 'mid', isRound: true },
+      { x: 352, width: 58, height: 58, lift: 190, tone: 'mid', isRound: true },
+      { x: 164, width: 44, height: 44, lift: 60, tone: 'light', isRound: true },
+      { x: 352, width: 44, height: 44, lift: 60, tone: 'light', isRound: true },
+    ],
+  },
+  // Two panels of three that stick together.
+  'fixes-for-judge-bias': {
+    face: { x: 218, width: 124, height: 344 },
+    bars: [
+      { x: 30, width: 76, height: 76, lift: 210, tone: 'light', isRound: true },
+      { x: 370, width: 76, height: 76, lift: 210, tone: 'light', isRound: true },
+      { x: 116, width: 76, height: 76, lift: 210, tone: 'mid', isRound: true },
+      { x: 456, width: 76, height: 76, lift: 210, tone: 'mid', isRound: true },
+      { x: 73, width: 76, height: 76, lift: 120, tone: 'light', isRound: true },
+      { x: 413, width: 76, height: 76, lift: 120, tone: 'light', isRound: true },
+    ],
+  },
+  // Six dots that look alike, and one is a little smaller.
+  'a-judge-or-an-overlap-metric': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 20, width: 64, height: 64, lift: 300, tone: 'light', isRound: true },
+      { x: 476, width: 64, height: 64, lift: 300, tone: 'light', isRound: true },
+      { x: 20, width: 64, height: 64, lift: 180, tone: 'mid', isRound: true },
+      { x: 476, width: 64, height: 64, lift: 180, tone: 'mid', isRound: true },
+      { x: 20, width: 64, height: 64, lift: 60, tone: 'light', isRound: true },
+      { x: 481, width: 54, height: 54, lift: 65, tone: 'light', isRound: true },
+    ],
+  },
+  // Five dots close together, and one far away that nobody counted.
+  'a-judge-against-human-labels': {
+    face: { x: 218, width: 124, height: 370 },
+    bars: [
+      { x: 500, width: 40, height: 40, lift: 20, tone: 'light', isRound: true },
+      { x: 60, width: 48, height: 48, lift: 380, tone: 'light', isRound: true },
+      { x: 112, width: 48, height: 48, lift: 360, tone: 'mid', isRound: true },
+      { x: 28, width: 48, height: 48, lift: 328, tone: 'mid', isRound: true },
+      { x: 80, width: 48, height: 48, lift: 310, tone: 'light', isRound: true },
+      { x: 132, width: 48, height: 48, lift: 308, tone: 'light', isRound: true },
+    ],
+  },
+  // A rain of dots of every size, and all of them get through.
+  'can-a-judge-grade-correctness': {
+    face: { x: 218, width: 124, height: 386 },
+    bars: [
+      { x: 16, width: 84, height: 84, lift: 350, tone: 'light', isRound: true },
+      { x: 440, width: 98, height: 98, lift: 310, tone: 'light', isRound: true },
+      { x: 130, width: 52, height: 52, lift: 270, tone: 'mid', isRound: true },
+      { x: 360, width: 40, height: 40, lift: 200, tone: 'mid', isRound: true },
+      { x: 24, width: 70, height: 70, lift: 110, tone: 'light', isRound: true },
+      { x: 420, width: 60, height: 60, lift: 40, tone: 'light', isRound: true },
+    ],
+  },
+  // It goes to one side, then to the other, and never in step.
+  'same-input-different-result': {
+    face: { x: 218, width: 124, height: 374 },
+    bars: [
+      { x: 120, width: 80, height: 80, lift: 350, tone: 'light', isRound: true },
+      { x: 360, width: 46, height: 46, lift: 300, tone: 'light', isRound: true },
+      { x: 40, width: 46, height: 46, lift: 240, tone: 'mid', isRound: true },
+      { x: 440, width: 80, height: 80, lift: 180, tone: 'mid', isRound: true },
+      { x: 120, width: 80, height: 80, lift: 110, tone: 'light', isRound: true },
+      { x: 360, width: 46, height: 46, lift: 50, tone: 'light', isRound: true },
+    ],
+  },
+  // Small dots all over the field, and one happens to land close to the face.
+  'what-a-pass-rate-counts': {
+    face: { x: 218, width: 124, height: 356 },
+    bars: [
+      { x: 12, width: 34, height: 34, lift: 20, tone: 'light', isRound: true },
+      { x: 510, width: 34, height: 34, lift: 390, tone: 'light', isRound: true },
+      { x: 60, width: 34, height: 34, lift: 370, tone: 'mid', isRound: true },
+      { x: 470, width: 34, height: 34, lift: 60, tone: 'mid', isRound: true },
+      { x: 20, width: 34, height: 34, lift: 200, tone: 'light', isRound: true },
+      { x: 348, width: 34, height: 34, lift: 220, tone: 'light', isRound: true },
+    ],
+  },
+  // Two towers of three dots, and one is a hair higher.
+  'how-to-rank-close-models': {
+    face: { x: 218, width: 124, height: 392 },
+    bars: [
+      { x: 126, width: 70, height: 70, lift: 246, tone: 'light', isRound: true },
+      { x: 364, width: 70, height: 70, lift: 260, tone: 'light', isRound: true },
+      { x: 126, width: 70, height: 70, lift: 168, tone: 'mid', isRound: true },
+      { x: 364, width: 70, height: 70, lift: 182, tone: 'mid', isRound: true },
+      { x: 126, width: 70, height: 70, lift: 90, tone: 'light', isRound: true },
+      { x: 364, width: 70, height: 70, lift: 104, tone: 'light', isRound: true },
+    ],
+  },
+  // One dot after another, and each has wandered a bit further up.
+  'the-model-changes-under-its-name': {
+    face: { x: 218, width: 124, height: 382 },
+    bars: [
+      { x: 14, width: 42, height: 42, lift: 20, tone: 'light', isRound: true },
+      { x: 78, width: 48, height: 48, lift: 90, tone: 'light', isRound: true },
+      { x: 144, width: 54, height: 54, lift: 160, tone: 'mid', isRound: true },
+      { x: 356, width: 60, height: 60, lift: 230, tone: 'mid', isRound: true },
+      { x: 424, width: 66, height: 66, lift: 290, tone: 'light', isRound: true },
+      { x: 484, width: 74, height: 74, lift: 360, tone: 'light', isRound: true },
+    ],
+  },
+  // Three pairs, each the same hit in another size, like one question in other words.
+  'how-test-items-leak-into-training': {
+    face: { x: 218, width: 124, height: 372 },
+    bars: [
+      { x: 104, width: 100, height: 100, lift: 330, tone: 'light', isRound: true },
+      { x: 372, width: 48, height: 48, lift: 350, tone: 'light', isRound: true },
+      { x: 14, width: 48, height: 48, lift: 190, tone: 'mid', isRound: true },
+      { x: 440, width: 100, height: 100, lift: 170, tone: 'mid', isRound: true },
+      { x: 104, width: 100, height: 100, lift: 30, tone: 'light', isRound: true },
+      { x: 372, width: 48, height: 48, lift: 50, tone: 'light', isRound: true },
+    ],
+  },
+  // Six hits that grow, from a tiny one to a huge one, so no one size fits.
+  'what-contamination-does-to-a-score': {
+    face: { x: 218, width: 124, height: 360 },
+    bars: [
+      { x: 160, width: 30, height: 30, lift: 20, tone: 'light', isRound: true },
+      { x: 360, width: 46, height: 46, lift: 30, tone: 'light', isRound: true },
+      { x: 120, width: 62, height: 62, lift: 110, tone: 'mid', isRound: true },
+      { x: 420, width: 78, height: 78, lift: 120, tone: 'mid', isRound: true },
+      { x: 40, width: 94, height: 94, lift: 230, tone: 'light', isRound: true },
+      { x: 430, width: 110, height: 110, lift: 300, tone: 'light', isRound: true },
+    ],
+  },
+  // Two columns of three, all alike, like heads and tails.
+  'how-to-detect-a-leak-in-a-trained-model': {
+    face: { x: 218, width: 124, height: 350 },
+    bars: [
+      { x: 110, width: 76, height: 76, lift: 330, tone: 'light', isRound: true },
+      { x: 374, width: 76, height: 76, lift: 330, tone: 'light', isRound: true },
+      { x: 110, width: 76, height: 76, lift: 190, tone: 'mid', isRound: true },
+      { x: 374, width: 76, height: 76, lift: 190, tone: 'mid', isRound: true },
+      { x: 110, width: 76, height: 76, lift: 50, tone: 'light', isRound: true },
+      { x: 374, width: 76, height: 76, lift: 50, tone: 'light', isRound: true },
+    ],
+  },
+  // Four hits in a tight group, and two that went astray.
+  'fresh-and-rewritten-test-items': {
+    face: { x: 218, width: 124, height: 384 },
+    bars: [
+      { x: 30, width: 60, height: 60, lift: 300, tone: 'light', isRound: true },
+      { x: 96, width: 60, height: 60, lift: 310, tone: 'light', isRound: true },
+      { x: 40, width: 60, height: 60, lift: 234, tone: 'mid', isRound: true },
+      { x: 106, width: 60, height: 60, lift: 244, tone: 'mid', isRound: true },
+      { x: 480, width: 60, height: 60, lift: 20, tone: 'light', isRound: true },
+      { x: 380, width: 60, height: 60, lift: 130, tone: 'light', isRound: true },
+    ],
+  },
+  // One hit on top of everything, and the others far below it.
+  'what-a-benchmark-measures': {
+    face: { x: 218, width: 124, height: 340 },
+    bars: [
+      { x: 240, width: 80, height: 80, lift: 356, tone: 'light', isRound: true },
+      { x: 40, width: 44, height: 44, lift: 180, tone: 'light', isRound: true },
+      { x: 470, width: 44, height: 44, lift: 200, tone: 'mid', isRound: true },
+      { x: 130, width: 44, height: 44, lift: 90, tone: 'mid', isRound: true },
+      { x: 390, width: 44, height: 44, lift: 70, tone: 'light', isRound: true },
+      { x: 30, width: 44, height: 44, lift: 20, tone: 'light', isRound: true },
+    ],
+  },
+  // The same three sizes on both sides, in another order.
+  'what-a-reported-gap-says': {
+    face: { x: 218, width: 124, height: 376 },
+    bars: [
+      { x: 100, width: 100, height: 100, lift: 330, tone: 'light', isRound: true },
+      { x: 372, width: 40, height: 40, lift: 370, tone: 'light', isRound: true },
+      { x: 110, width: 70, height: 70, lift: 210, tone: 'mid', isRound: true },
+      { x: 372, width: 100, height: 100, lift: 230, tone: 'mid', isRound: true },
+      { x: 130, width: 40, height: 40, lift: 120, tone: 'light', isRound: true },
+      { x: 372, width: 70, height: 70, lift: 110, tone: 'light', isRound: true },
+    ],
+  },
+  // Five hits in line, like marks on a test, and one that is out of place.
+  'errors-in-the-answer-key': {
+    face: { x: 218, width: 124, height: 394 },
+    bars: [
+      { x: 150, width: 54, height: 54, lift: 340, tone: 'light', isRound: true },
+      { x: 354, width: 54, height: 54, lift: 340, tone: 'light', isRound: true },
+      { x: 150, width: 54, height: 54, lift: 200, tone: 'mid', isRound: true },
+      { x: 354, width: 54, height: 54, lift: 200, tone: 'mid', isRound: true },
+      { x: 150, width: 54, height: 54, lift: 60, tone: 'light', isRound: true },
+      { x: 480, width: 54, height: 54, lift: 110, tone: 'light', isRound: true },
+    ],
+  },
+  // A few tiny hits, and two huge ones that they bring down.
+  'arena-leaderboards': {
+    face: { x: 218, width: 124, height: 366 },
+    bars: [
+      { x: 170, width: 32, height: 32, lift: 390, tone: 'light', isRound: true },
+      { x: 356, width: 32, height: 32, lift: 390, tone: 'light', isRound: true },
+      { x: 120, width: 32, height: 32, lift: 330, tone: 'mid', isRound: true },
+      { x: 410, width: 32, height: 32, lift: 330, tone: 'mid', isRound: true },
+      { x: 80, width: 110, height: 110, lift: 180, tone: 'light', isRound: true },
+      { x: 370, width: 110, height: 110, lift: 180, tone: 'light', isRound: true },
+    ],
+  },
+  // Six equal lights in one straight row, all on.
+  'how-teams-evaluate-today': {
+    face: { x: 218, width: 124, height: 340 },
+    bars: [
+      { x: 10, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+      { x: 490, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+      { x: 80, width: 60, height: 60, lift: 346, tone: 'mid', isRound: true },
+      { x: 420, width: 60, height: 60, lift: 346, tone: 'mid', isRound: true },
+      { x: 150, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+      { x: 350, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+    ],
+  },
+  // Three neat hits in a column, and three that fit nowhere.
+  'criteria-and-reference-labels': {
+    face: { x: 218, width: 124, height: 388 },
+    bars: [
+      { x: 150, width: 50, height: 50, lift: 340, tone: 'light', isRound: true },
+      { x: 400, width: 96, height: 96, lift: 320, tone: 'light', isRound: true },
+      { x: 150, width: 50, height: 50, lift: 200, tone: 'mid', isRound: true },
+      { x: 360, width: 36, height: 36, lift: 210, tone: 'mid', isRound: true },
+      { x: 150, width: 50, height: 50, lift: 60, tone: 'light', isRound: true },
+      { x: 450, width: 74, height: 74, lift: 70, tone: 'light', isRound: true },
+    ],
+  },
+  // Five hits on one side and a lonely one on the other, like a judge with a favorite.
+  'where-the-items-come-from': {
+    face: { x: 218, width: 124, height: 380 },
+    bars: [
+      { x: 10, width: 70, height: 70, lift: 340, tone: 'light', isRound: true },
+      { x: 110, width: 70, height: 70, lift: 350, tone: 'light', isRound: true },
+      { x: 10, width: 70, height: 70, lift: 200, tone: 'mid', isRound: true },
+      { x: 110, width: 70, height: 70, lift: 210, tone: 'mid', isRound: true },
+      { x: 60, width: 70, height: 70, lift: 70, tone: 'light', isRound: true },
+      { x: 430, width: 70, height: 70, lift: 180, tone: 'light', isRound: true },
+    ],
+  },
+  // A small hit at the top, and bigger and bigger ones that it sets rolling.
+  'how-many-items-and-how-sure': {
+    face: { x: 218, width: 124, height: 392 },
+    bars: [
+      { x: 180, width: 32, height: 32, lift: 400, tone: 'light', isRound: true },
+      { x: 348, width: 32, height: 32, lift: 400, tone: 'light', isRound: true },
+      { x: 110, width: 64, height: 64, lift: 290, tone: 'mid', isRound: true },
+      { x: 388, width: 64, height: 64, lift: 290, tone: 'mid', isRound: true },
+      { x: 20, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
+      { x: 440, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
+    ],
+  },
 };
 
 /**

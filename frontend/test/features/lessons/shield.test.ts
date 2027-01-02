@@ -197,7 +197,7 @@ describe('the rounds of the shield', () => {
   });
 });
 
-// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548 and QUIZ-1550.
+// QUIZ-1462, QUIZ-1463, QUIZ-1470, QUIZ-1475, QUIZ-1488, QUIZ-1498, QUIZ-1502, QUIZ-1508, QUIZ-1510, QUIZ-1520, QUIZ-1527, QUIZ-1538, QUIZ-1542, QUIZ-1548, QUIZ-1550 and QUIZ-1557.
 describe.each([
   { lessonId: 'memorized-or-generalized', inside: [0, 22, 71], outside: [100, 78, 29] },
   { lessonId: 'code-for-an-old-api', inside: [80, 80, 30], outside: [20, 20, 70] },
@@ -214,6 +214,7 @@ describe.each([
   { lessonId: 'duplicates-and-diversity', inside: [42, 42, 22], outside: [58, 58, 78] },
   { lessonId: 'long-context-or-retrieval', inside: [14, 80, 22], outside: [86, 20, 78] },
   { lessonId: 'context-from-the-rest-of-the-repository', inside: [80, 71, 42], outside: [20, 29, 58] },
+  { lessonId: 'what-a-judge-knows-about-the-author', inside: [30, 22, 0], outside: [70, 78, 100] },
 ])('the rounds of $lessonId', ({ lessonId, inside, outside }) => {
   const { rounds } = SHIELDS[lessonId]!;
 
@@ -246,4 +247,13 @@ it('spoils as many jobs as steps that work 97 times out of 100 do', () => {
     { protection: '18 steps', gotIn: 42 },
     { protection: '41 steps', gotIn: 71 },
   ]);
+});
+
+// QUIZ-1557. Half of the 30 favors with the names shown is 15.
+it('leaves more than half of the favors when only the names are hidden', () => {
+  const { rounds } = SHIELDS['what-a-judge-knows-about-the-author']!;
+
+  const hidden = rounds.find(round => round.protection === 'Names hidden')!;
+
+  expect(hidden.gotIn).toBeGreaterThan(15);
 });

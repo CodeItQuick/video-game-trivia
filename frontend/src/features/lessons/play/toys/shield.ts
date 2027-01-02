@@ -892,4 +892,43 @@ export const SHIELDS: Record<string, Shield> = {
       },
     ],
   },
+  // QUIZ-1557.
+  'what-a-judge-knows-about-the-author': {
+    headline: 'Let it compare.',
+    line: 'An AI compares its own replies with a rival\'s. People find them equally good, so neither should have a head start.',
+    hidesLastRow: true,
+    caption: 'Favors to its own replies, out of 100 picks',
+    limit: 'A grader from outside can still lean to the first reply, or to its favorite style.',
+    countOf: gotIn => `${gotIn} favors`,
+    resultOf: gotIn => `${gotIn} of 100 picks were favors.`,
+    drawingOf: (gotIn, stopped) => `A shield with ${gotIn} favors inside it. The other ${stopped} picks were not.`,
+    rounds: [
+      {
+        protection: 'Names shown',
+        gotIn: 30,
+        headline: '30 favors.',
+        line: 'People found both replies equally good. These went to its own.',
+        send: 'Compare 100 pairs',
+        ...DOTS[30],
+      },
+      {
+        protection: 'Names hidden',
+        gotIn: 22,
+        headline: '22 favors.',
+        line: 'There was no name to see. It still knew its own way of writing.',
+        send: 'Hide the names',
+        gate: { label: 'No names', drawn: 'A dashed line shows that the names are hidden.' },
+        ...DOTS[22],
+      },
+      {
+        protection: 'A grader from outside',
+        gotIn: 0,
+        headline: 'No favors.',
+        line: 'Its company made neither reply, so there\'s nothing of its own to favor.',
+        send: 'Ask another company\'s model',
+        gate: { label: 'An outsider', drawn: 'A solid line shows the grader from outside.' },
+        ...DOTS[0],
+      },
+    ],
+  },
 };

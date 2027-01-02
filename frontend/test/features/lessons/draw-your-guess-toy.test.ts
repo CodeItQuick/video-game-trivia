@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
 import DrawYourGuessToy from '../../../src/features/lessons/play/toys/DrawYourGuessToy.vue';
 import type { PlayedLessonView } from '../../../src/features/lessons/lesson-types';
 import { classesAt, textAt, textsAt } from '../../support/lesson-wrapper';
@@ -49,6 +49,13 @@ const LESS_TEXT_LESSON = { ...LESSON, id: 'fewer-tokens-better-answers' } as unk
 const WINDOW_LESSON = { ...LESSON, id: 'the-advertised-window-and-the-real-one' } as unknown as PlayedLessonView;
 const ALL_FILES_LESSON = { ...LESSON, id: 'the-whole-repository-is-too-much' } as unknown as PlayedLessonView;
 const TRIES_LESSON = { ...LESSON, id: 'one-run-is-one-draw' } as unknown as PlayedLessonView;
+
+const ORDER_LESSON = { ...LESSON, id: 'order-template-and-baseline' } as unknown as PlayedLessonView;
+const BAD_ONES_LESSON = { ...LESSON, id: 'can-a-judge-grade-correctness' } as unknown as PlayedLessonView;
+const RANK_LESSON = { ...LESSON, id: 'how-to-rank-close-models' } as unknown as PlayedLessonView;
+const DETECTOR_LESSON = { ...LESSON, id: 'how-to-detect-a-leak-in-a-trained-model' } as unknown as PlayedLessonView;
+const MOVE_LESSON = { ...LESSON, id: 'what-a-reported-gap-says' } as unknown as PlayedLessonView;
+const ADVICE_LESSON = { ...LESSON, id: 'how-many-items-and-how-sure' } as unknown as PlayedLessonView;
 
 // The focus only moves in a page, so the toy mounts in the document.
 const mountToy = (lesson = LESSON) => mount(DrawYourGuessToy, { props: { lesson, bet: 4 }, attachTo: document.body });
@@ -285,18 +292,39 @@ describe('DrawYourGuessToy with the coding tasks', () => {
   afterEach(() => {
     // jsdom has no scrollIntoView, so two tests add one.
     delete (Element.prototype as Partial<Element>).scrollIntoView;
+    Reflect.deleteProperty(document, 'fonts');
     vi.unstubAllGlobals();
   });
 
-  it('brings the bar at 0 into view when it opens, because a short screen ends above it', () => {
+  it('brings the bar at 0 into view when it opens, then the question above it, and its handle last', () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
 
     const toy = mountToy(TRIES_LESSON);
 
-    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([
+      toy.get('.draw__column--guess .draw__caption').element,
+      toy.get('#draw-question').element,
+      toy.get('.draw__column--guess .draw__handle').element,
+    ]);
+  });
+
+  it('brings them into view again when the font arrives', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => callback());
+    const font = Promise.withResolvers<void>();
+    // jsdom has no fonts.
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: font.promise } });
+    mountToy(TRIES_LESSON);
+    scrollIntoView.mockClear();
+
+    font.resolve();
+    await flushPromises();
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(3);
   });
 
   it('brings a bar that starts higher into view too', () => {
@@ -306,8 +334,12 @@ describe('DrawYourGuessToy with the coding tasks', () => {
 
     const toy = mountToy(JUNE_LESSON);
 
-    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
-    expect(scrollIntoView.mock.contexts).toEqual([toy.get('.draw__column--guess .draw__caption').element]);
+    expect(scrollIntoView.mock.calls).toEqual([[{ block: 'nearest' }], [{ block: 'nearest' }], [{ block: 'nearest' }]]);
+    expect(scrollIntoView.mock.contexts).toEqual([
+      toy.get('.draw__column--guess .draw__caption').element,
+      toy.get('#draw-question').element,
+      toy.get('.draw__column--guess .draw__handle').element,
+    ]);
   });
 
   it('draws from the ground, from 0 to 100 in steps of 2', () => {
@@ -466,6 +498,12 @@ describe('the top of the chart', () => {
     ['the facts about a person', FACTS_LESSON, '100'],
     ['the tricks that a model kept quiet', NOT_MENTIONED_LESSON, '100'],
     ['reply 16', RULE_LESSON, '100'],
+    ['the wins by order', ORDER_LESSON, '80'],
+    ['the bad programs', BAD_ONES_LESSON, '100'],
+    ['the parts with another order', RANK_LESSON, '12'],
+    ['the detector', DETECTOR_LESSON, '100'],
+    ['the biggest move', MOVE_LESSON, '10'],
+    ['the general advice', ADVICE_LESSON, '30'],
   ])('is as far as the slider goes for %s', (_name, lesson, expected) => {
     const toy = mountToy(lesson);
 
@@ -716,6 +754,108 @@ describe.each([
     result: 'You drew 90%. With all the other files, GPT-5 passed 38% of the time.',
     wayOn: 'So what do you give it?',
   },
+  {
+    name: 'the wins by order',
+    lesson: ORDER_LESSON,
+    order: 'Draw it.',
+    question: 'Two chatbots answered 80 questions, and an AI grader picked the better answers. How many could one of them win by the order alone?',
+    start: '0',
+    before: ['0Won by order'],
+    picture: 'Your bar for the wins by order alone: 0.',
+    button: 'Show me the wins',
+    secrets: ['66'],
+    verdict: '66 of 80.',
+    after: ['66 of 80Won by order', 'You drew 0'],
+    lines: ['You drew 0. The order alone was enough to win most of them.', 'The grader had both answers in front of it each time.'],
+    result: 'You drew 0. By the order alone, one chatbot won 66 of 80 questions.',
+    wayOn: 'So how do you compare?',
+  },
+  {
+    name: 'the bad programs',
+    lesson: BAD_ONES_LESSON,
+    order: 'Draw the bad ones.',
+    question: 'AI graders checked feedback on Python programs, and passed 96% of the good feedback. How much of the bad feedback did they catch?',
+    start: '96',
+    before: ['96%Good ones passed', '96%Bad ones caught'],
+    picture: 'Good ones passed: 96%. Your bar for the bad ones caught: 96%.',
+    button: 'Show me the bad ones',
+    secrets: ['25', 'most of the bad ones pass'],
+    verdict: 'Under 25%.',
+    after: ['96%Good ones passed', 'Under 25%Bad ones caught', 'You drew 96%'],
+    lines: ['You drew 96%. They let most of the bad through, too.', 'A pass says little when most of the bad ones pass, too.'],
+    result: 'The graders passed 96% of the good feedback. You drew 96% for the bad feedback they caught. They caught under 25%.',
+    wayOn: 'So how do you help it?',
+  },
+  {
+    name: 'the parts with another order',
+    lesson: RANK_LESSON,
+    order: 'Draw it.',
+    question: 'Eight models took a test with 12 parts, three times. In how many parts did one run put two of them in another order than most runs did?',
+    start: '1',
+    before: ['1Order changed'],
+    picture: 'Your bar for the parts where the order changed: 1.',
+    button: 'Show me the parts',
+    secrets: ['10', '83'],
+    verdict: '10 of 12.',
+    after: ['10 of 12Order changed', 'You drew 1'],
+    lines: [
+      'You drew 1. In most parts, a single run had at least two models the wrong way round.',
+      'A second run got rid of about 83% of these mix-ups.',
+    ],
+    result: 'You drew 1. In 10 of 12 parts, one run put at least two models in another order than most runs did.',
+    wayOn: 'So when do you switch?',
+  },
+  {
+    name: 'the detector',
+    lesson: DETECTOR_LESSON,
+    order: 'Draw it.',
+    question: 'A detector gets two texts. A model was trained on one of them, and the detector has to say which. How often is it right in 100 pairs?',
+    start: '95',
+    before: ['95Right picks'],
+    picture: 'Your bar for the right picks: 95.',
+    button: 'Show me the picks',
+    secrets: ['50', 'coin'],
+    verdict: 'About 50.',
+    after: ['About 50Right picks', 'You drew 95'],
+    lines: ['You drew 95. It was right about half the time.', 'You could flip a coin and do about as well.'],
+    result: 'You drew 95. The detector picked the right text in about 50 of 100 pairs.',
+    wayOn: 'So how do you check?',
+  },
+  {
+    name: 'the biggest move',
+    lesson: MOVE_LESSON,
+    order: 'Draw the biggest move.',
+    question: 'A leaderboard kept its questions. Only the order of the answer choices changed, or how the answer gets picked. How many places could a model move?',
+    start: '1',
+    before: ['1 placePlaces it moved'],
+    picture: 'Your bar for the places it moved: 1 place.',
+    button: 'Show me the move',
+    secrets: ['8 places', 'Up to'],
+    verdict: 'Up to 8 places.',
+    after: ['Up to 8 placesThe biggest move', 'You drew 1 place'],
+    lines: [
+      "You drew 1 place. The questions stayed the same, and the ranking didn't.",
+      'The questions were the same, and so were the models.',
+    ],
+    result: 'You drew 1 place. A model moved up to 8 places.',
+    wayOn: 'So how do you compare?',
+  },
+  {
+    name: 'the general advice',
+    lesson: ADVICE_LESSON,
+    order: "Draw what's left.",
+    question: 'A small model got 26 of 30 cases right. Then some general advice went into its prompt. How many did it get right after that?',
+    start: '26',
+    before: ['26Before', '26With the advice'],
+    picture: 'Before the advice, 26 of 30 were right. Your bar for the right answers with it: 26.',
+    button: 'Show me the cases',
+    secrets: ['9', '17', 'did harm'],
+    verdict: '9 of 30.',
+    after: ['26Before', '9With the advice', 'You drew 26'],
+    lines: ['You drew 26. It got 17 fewer right.', 'The advice sounded helpful, and on this task it did harm.'],
+    result: 'Before the advice, 26 of 30 were right. You drew 26 with it. It was 9.',
+    wayOn: 'So how do you check?',
+  },
 ])('DrawYourGuessToy with $name', ({ lesson, order, question, start, before, picture, button, secrets, verdict, after, lines, result, wayOn }) => {
   it('starts where the belief puts the bar', () => {
     const toy = mountToy(lesson);
@@ -763,6 +903,12 @@ describe.each([
   { name: 'a quarter of the text', lesson: LESS_TEXT_LESSON, button: 'Show me the result', step: '5', heights: ['21.4', '20'] },
   { name: 'the models that kept half', lesson: WINDOW_LESSON, button: 'Show me how many', step: '1', heights: ['13', '2'] },
   { name: 'the hidden file', lesson: ALL_FILES_LESSON, button: 'Show me how often', step: '1', heights: ['38'] },
+  { name: 'the wins by order', lesson: ORDER_LESSON, button: 'Show me the wins', step: '1', heights: ['66', '0'] },
+  { name: 'the bad programs', lesson: BAD_ONES_LESSON, button: 'Show me the bad ones', step: '2', heights: ['96', '25'] },
+  { name: 'the parts with another order', lesson: RANK_LESSON, button: 'Show me the parts', step: '1', heights: ['10', '1'] },
+  { name: 'the detector', lesson: DETECTOR_LESSON, button: 'Show me the picks', step: '1', heights: ['50', '95'] },
+  { name: 'the biggest move', lesson: MOVE_LESSON, button: 'Show me the move', step: '1', heights: ['8', '1'] },
+  { name: 'the general advice', lesson: ADVICE_LESSON, button: 'Show me the cases', step: '1', heights: ['26', '9'] },
 ])('the drawing of $name', ({ lesson, button, step, heights }) => {
   it('moves in the steps of its slider', () => {
     const toy = mountToy(lesson);

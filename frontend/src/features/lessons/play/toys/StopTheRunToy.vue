@@ -39,7 +39,7 @@ const status = computed(() => {
     const late = stepsLate.value === undefined ? '' : ` ${stepsLate.value} ${lateUnit(stepsLate.value, words.value.unit)}.`;
     return `${end.value.headline}${late} ${end.value.line}`;
   }
-  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace(/([.?])\.$/, '$1');
+  return step.value === 0 ? '' : `${LOOP_TERMS[words.value.unit].one} ${step.value}: ${run.value.steps[step.value - 1]}.`.replace(/([.?!]”?)\.$/, '$1');
 });
 
 /**

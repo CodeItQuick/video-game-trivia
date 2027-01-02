@@ -23,22 +23,49 @@ describe('check-tokens', () => {
         expect(found.arbitrarySizes).toEqual(['src/a.ts:1 text-[0.8rem]']);
     });
 
-    it('counts a .vue file with a button and no focus-visible style as a gap', () => {
-        const found = findHardCodedValues([
-            { path: 'src/Gap.vue', text: '<button>Go</button>' },
-            { path: 'src/Styled.vue', text: '<button class="focus-visible:outline-2">Go</button>' },
-        ]);
+    // QUIZ-1579.
+    it('counts each button that hides its outline, in a file that styles the focus of another one', () => {
+        const found = findHardCodedValues([{
+            path: 'src/Mixed.vue',
+            text: '<button class="focus-visible:outline-2">Go</button>\n<button @click="() => go()" class="outline-none">A</button>\n<a class="outline-none">B</a>',
+        }]);
 
-        expect(found.focusVisibleGaps).toEqual(['src/Gap.vue']);
+        expect(found.focusVisibleGaps).toEqual(['src/Mixed.vue:2 <button>', 'src/Mixed.vue:3 <a>']);
+    });
+
+    it('does not count a button that keeps the ring of the browser', () => {
+        const found = findHardCodedValues([{ path: 'src/Plain.vue', text: '<button class="big">Go</button>' }]);
+
+        expect(found.focusVisibleGaps).toEqual([]);
+    });
+
+    it('does not count an input that has a ring in place of its outline', () => {
+        const found = findHardCodedValues([{ path: 'src/Field.vue', text: '<input class="focus:outline-none focus:ring-2">' }]);
+
+        expect(found.focusVisibleGaps).toEqual([]);
+    });
+
+    it('does not count a headline that hides its outline, because it is no control', () => {
+        const found = findHardCodedValues([{ path: 'src/Head.vue', text: '<h1 tabindex="-1" class="outline-none">Done</h1>' }]);
+
+        expect(found.focusVisibleGaps).toEqual([]);
+    });
+
+    it('counts a button whose outline a CSS rule takes away', () => {
+        const found = findHardCodedValues([{
+            path: 'src/Css.vue',
+            text: '<button class="go">Go</button>\n<button class="stop">Stop</button>\n<style scoped>\n.go, .stop { outline: none; }\n.stop:focus-visible { outline: 2px solid; }\n</style>',
+        }]);
+
+        expect(found.focusVisibleGaps).toEqual(['src/Css.vue:1 <button>']);
     });
 
     it('covers a button whose class has a focus-visible rule in the global CSS', () => {
-        const found = findHardCodedValues([
-            { path: 'src/Covered.vue', text: '<button type="button" class="error-dismiss">Dismiss</button>' },
-            { path: 'src/Mixed.vue', text: '<button class="error-dismiss">Dismiss</button><a href="/">Home</a>' },
-        ], '.error-dismiss:focus-visible { outline: 2px solid; }');
+        const found = findHardCodedValues(
+            [{ path: 'src/Covered.vue', text: '<button class="error-dismiss outline-none">Dismiss</button>' }],
+            '.error-dismiss:focus-visible { outline: 2px solid; }');
 
-        expect(found.focusVisibleGaps).toEqual(['src/Mixed.vue']);
+        expect(found.focusVisibleGaps).toEqual([]);
     });
 
     it('lowers the stored baseline when a count falls', () => {

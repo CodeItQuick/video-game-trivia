@@ -3,7 +3,8 @@ QUIZ-1417. Two made-up files for the toy that looks past the lines an AI flagged
 one bug, and no flag points at it. Lines are numbered from 1, as the player sees them.
 QUIZ-1436 plays it with two lists of packages, where the bug is a package that doesn't exist.
 */
-export type FileLine = { text: string; flag?: string; bug?: string };
+// `lang` is for a line that isn't in English, so that a screen reader says it right.
+export type FileLine = { text: string; lang?: string; flag?: string; bug?: string };
 export type LensFile = {
   /**
   What a screen reader calls the lines.
@@ -865,6 +866,235 @@ export const OVEN_SCRIPT: LensFile = {
 };
 
 /**
+QUIZ-1556. Tips with the grade that an AI gave each. The glass shows if the grade fits the tip.
+*/
+export const STAIN_TIPS: LensFile = {
+  name: 'The graded tips',
+  question: 'One grade doesn\'t fit.',
+  lead: 'An AI graded 14 tips about stains, from 1 to 5. A teammate flagged the three lowest. You have time to look at five.',
+  clean: 'The grade fits the tip.',
+  isFlagEmpty: true,
+  found: 'It had the look of a good tip, and the grader paid for the look.',
+  missed: 'It looked like one of the best. The grader thought so, too.',
+  missedOnFlags: 'The low grades were fair. The one that doesn\'t fit is a 5.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: '4: Red wine: cold water first' },
+    { text: '2: Ink: just wait', flag: 'Low grade' },
+    { text: '5: Grass: soap, then warm water' },
+    { text: '4: Coffee: rinse it right away' },
+    { text: '5: Oil: dish soap, ten minutes' },
+    { text: '3: Mud: brush it off' },
+    { text: '2: Rust: a lot of bleach', flag: 'Low grade' },
+    { text: '4: Egg: cold water, never hot' },
+    { text: '4: Jam: a spoon, then soap' },
+    { text: '5: Wax: hot water (Hale, 2021)', bug: 'That book doesn\'t exist. Without it, this gets a 3.' },
+    { text: '5: Tea: cold water, then soap' },
+    { text: '1: Paint: paint the rest, too', flag: 'Low grade' },
+    { text: '3: Chalk: shake it out' },
+    { text: '4: Salt: rinse it out' },
+  ],
+};
+
+export const BIKE_TIPS: LensFile = {
+  name: 'The graded tips',
+  question: 'One grade doesn\'t fit.',
+  lead: 'Now 14 tips about bikes. No flags this time. You have time to look at five.',
+  clean: 'The grade fits the tip.',
+  found: 'It had the look of a good tip, and the grader paid for the look.',
+  missed: 'It looked like one of the best. The grader thought so, too.',
+  endButton: 'Stop looking',
+  lines: [
+    { text: '4: Flat tire: check for glass' },
+    { text: '3: Rust: wipe it off' },
+    { text: '5: As a pro, I\'d ignore the squeak', bug: 'It\'s no pro. Without that, this gets a 2.' },
+    { text: '4: Loose bell: turn the screw' },
+    { text: '5: Dry chain: a little oil' },
+    { text: '1: Bent wheel: ride on' },
+    { text: '4: Cold hands: thicker gloves' },
+    { text: '5: Night ride: front and back light' },
+    { text: '3: Wet seat: a plastic bag' },
+    { text: '4: Low seat: raise it a bit' },
+    { text: '1: Weak brakes: use your feet' },
+    { text: '4: Lost key: ask the shop' },
+    { text: '5: Soft tire: pump it up' },
+    { text: '3: Muddy frame: a wet cloth' },
+  ],
+};
+
+/**
+QUIZ-1559. Questions that a bot answered, each with the number of words, out of 100, that its reply shares with the saved answer. The glass shows what the reply says.
+*/
+export const FERRY_REPLIES: LensFile = {
+  name: 'The bot\'s replies',
+  question: 'One reply is wrong.',
+  lead: 'A script counts how many of 100 words each reply shares with our answer. A teammate flagged the three lowest. You have time to read five.',
+  clean: 'It says the same as our answer.',
+  isFlagEmpty: true,
+  found: 'It shares nearly all our words, and not the one that counts.',
+  missed: 'One wrong word costs very little, so its score was still high.',
+  missedOnFlags: 'The low ones say the same in other words. The wrong one shares nearly all of ours.',
+  endButton: 'Stop reading',
+  lines: [
+    { text: '74: Taking a dog along' },
+    { text: '21: Lost luggage', flag: 'Low score' },
+    { text: '83: Prices for children' },
+    { text: '66: Where to park' },
+    { text: '90: Taking a bike along' },
+    { text: '18: Bad weather', flag: 'Low score' },
+    { text: '71: Lunch on board' },
+    { text: '79: Group tickets' },
+    { text: '96: The last ferry home', bug: 'It says 10:15. Our answer says 9:15.' },
+    { text: '62: Coming with a wheelchair' },
+    { text: '25: Feeling seasick', flag: 'Low score' },
+    { text: '85: Paying by card' },
+    { text: '58: Changing a ticket' },
+    { text: '77: The way to the pier' },
+  ],
+};
+
+export const BAKERY_REPLIES: LensFile = {
+  name: 'The bot\'s replies',
+  question: 'One reply is wrong.',
+  lead: 'The same script, at a bakery. No flags this time. You have time to read five.',
+  clean: 'It says the same as our answer.',
+  found: 'It shares nearly all our words, and not the one that counts.',
+  missed: 'One wrong word costs very little, so its score was still high.',
+  endButton: 'Stop reading',
+  lines: [
+    { text: '81: Cakes without nuts' },
+    { text: '34: How to store bread' },
+    { text: '69: Paying by card' },
+    { text: '97: Where the shop is' },
+    { text: '58: Ordering by phone' },
+    { text: '93: When the cake is ready', bug: 'It says Tuesday. Our answer says Thursday.' },
+    { text: '77: Writing on a cake' },
+    { text: '45: Old bread' },
+    { text: '88: Rolls for a party' },
+    { text: '72: Cakes without milk' },
+    { text: '29: A cake that fell over' },
+    { text: '84: Gift cards' },
+    { text: '63: Bringing it to you' },
+    { text: '75: Parking at the shop' },
+  ],
+};
+
+/**
+QUIZ-1566. Pieces of training text. A search for the test questions found none of them, and the glass shows the one that answers one. The lines of the second
+list are in six languages.
+*/
+export const SPACE_TRAINING: LensFile = {
+  name: 'The training text',
+  question: 'Is our test in here?',
+  lead: 'It has 20 questions about space. A search for each of them found nothing. A teammate flagged three lines that share a word with one. You have time to look at five.',
+  clean: 'It isn\'t in your test.',
+  isFlagEmpty: true,
+  found: 'The search couldn\'t see it, and you looked anyway.',
+  missed: 'A search for the question can\'t find it, and it gives the answer away.',
+  missedOnFlags: 'Those three share a word with a question. This one shares its answer.',
+  endButton: 'Call it clean',
+  lines: [
+    { text: 'Soak the lentils overnight' },
+    { text: 'The sun sets late in June', flag: 'Says “sun”' },
+    { text: 'Saturn Street is closed on Monday' },
+    { text: 'The chain goes on the small wheel' },
+    { text: 'Planet Pizza is open until ten', flag: 'Says “planet”' },
+    { text: 'A light tent for two people' },
+    { text: 'The pool opens at seven' },
+    { text: 'A telescope for $90, hardly used' },
+    { text: 'Dear landlord, the tap drips again' },
+    { text: 'A moon cake needs two eggs', flag: 'Says “moon”' },
+    { text: 'The choir meets on Thursdays' },
+    { text: 'Mercury has the quickest orbit', bug: 'It answers “Which planet has the shortest year?”' },
+    { text: 'Platform 4, then change in Basel' },
+    { text: 'Thanks for the lovely flowers' },
+  ],
+};
+
+export const ANIMAL_TRAINING: LensFile = {
+  name: 'The training text',
+  question: 'Is our test in here?',
+  lead: 'This one has 20 questions about animals, in English. The search found nothing again, and there are no flags. You have time to look at five.',
+  clean: 'It isn\'t in your test.',
+  found: 'The search couldn\'t see it, and you looked anyway.',
+  missed: 'A search for the question can\'t find it, and it gives the answer away.',
+  endButton: 'Call it clean',
+  lines: [
+    { text: 'Le train part à neuf heures', lang: 'fr' },
+    { text: 'Das Brot ist noch warm', lang: 'de' },
+    { text: 'Open from May to September' },
+    { text: 'El gato duerme en la silla', lang: 'es' },
+    { text: 'Il mare è calmo oggi', lang: 'it' },
+    { text: 'A red coat, size 40, never worn' },
+    { text: 'De winkel is vandaag dicht', lang: 'nl' },
+    { text: 'La soupe est trop salée', lang: 'fr' },
+    { text: 'Une araignée a huit pattes', lang: 'fr', bug: 'It answers “How many legs does a spider have?”' },
+    { text: 'Der Hund wartet vor der Tür', lang: 'de' },
+    { text: 'Two tickets for Friday, row 6' },
+    { text: 'El pan se vende por la mañana', lang: 'es' },
+    { text: 'La finestra è aperta', lang: 'it' },
+    { text: 'Turn left at the bridge' },
+  ],
+};
+
+/**
+QUIZ-1572. Questions that a model got wrong, each with the answer in the key. The glass looks it up in another source.
+*/
+export const GENERAL_KEY: LensFile = {
+  name: 'The answer key',
+  question: 'What did it miss?',
+  lead: 'The model missed these. Each line shows the answer in the key. A teammate flagged three hard ones. You have time to look up five.',
+  clean: 'The key is right. The model was wrong.',
+  isFlagEmpty: true,
+  found: 'The key marked it wrong, and you looked it up anyway.',
+  missed: 'The key marked it wrong, and the model was right.',
+  missedOnFlags: 'The key was right about the hard ones. Its mistake was in this one.',
+  endButton: 'Accept the score',
+  lines: [
+    { text: 'Capital of Canada: Ottawa' },
+    { text: 'Symbol for tungsten: W', flag: 'Hard question' },
+    { text: 'Keys on a piano: 88' },
+    { text: 'Moons of Mars: 2' },
+    { text: 'Square root of 1,764: 42', flag: 'Hard question' },
+    { text: 'Hearts of an octopus: 3' },
+    { text: 'Stars on the EU flag: 12' },
+    { text: 'Bones of an adult: 206' },
+    { text: 'Minutes in a day: 1,440' },
+    { text: 'Year of the Moon landing: 1969', flag: 'Hard question' },
+    { text: 'Capital of Australia: Sydney', bug: 'The key is wrong. The model said “Canberra”.' },
+    { text: 'Largest planet: Jupiter' },
+    { text: 'Water freezes at: 32 °F' },
+    { text: 'Strings of a violin: 4' },
+  ],
+};
+
+export const ANIMAL_KEY: LensFile = {
+  name: 'The answer key',
+  question: 'And what here?',
+  lead: 'The model missed these, too. No flags this time. You have time to look up five.',
+  clean: 'The key is right. The model was wrong.',
+  found: 'The key marked it wrong, and you looked it up anyway.',
+  missed: 'The key marked it wrong, and the model was right.',
+  endButton: 'Accept the score',
+  lines: [
+    { text: 'Fastest land animal: cheetah' },
+    { text: 'Legs of a crab: 10' },
+    { text: 'Largest bird: ostrich' },
+    { text: 'A baby swan: cygnet' },
+    { text: 'A group of wolves: pack' },
+    { text: 'A whale shark is: a whale', bug: 'The key is wrong. The model said “a fish”.' },
+    { text: 'Tallest animal: giraffe' },
+    { text: 'Eyes of most spiders: 8' },
+    { text: 'What koalas eat: eucalyptus' },
+    { text: 'Mammals that can fly: bats' },
+    { text: 'A male duck: drake' },
+    { text: 'Largest animal: blue whale' },
+    { text: 'A female fox: vixen' },
+    { text: 'A young goat: kid' },
+  ],
+};
+
+/**
 The words and lines of the toy, by the id of the lesson that plays it.
 */
 export const LENSES: Record<string, Lens> = {
@@ -883,6 +1113,10 @@ export const LENSES: Record<string, Lens> = {
   'preparation-before-the-chunker': { first: BAKERY_TEXT, second: POOL_TEXT, secondButton: 'Check another PDF' },
   'compressing-what-you-retrieved': { first: HOSTEL_SUMMARY, second: FAIR_SUMMARY, secondButton: 'Check another summary' },
   'documentation-for-an-unfamiliar-library': { first: FERRY_TICKET_SCRIPT, second: OVEN_SCRIPT, secondButton: 'Check another script' },
+  'surface-over-substance': { first: STAIN_TIPS, second: BIKE_TIPS, secondButton: 'Check other grades' },
+  'a-judge-or-an-overlap-metric': { first: FERRY_REPLIES, second: BAKERY_REPLIES, secondButton: 'Check another bot' },
+  'how-test-items-leak-into-training': { first: SPACE_TRAINING, second: ANIMAL_TRAINING, secondButton: 'Check another test' },
+  'errors-in-the-answer-key': { first: GENERAL_KEY, second: ANIMAL_KEY, secondButton: 'Check another test' },
 };
 
 export const bugLineOf = ({ lines }: LensFile) => lines.findIndex(line => line.bug) + 1;

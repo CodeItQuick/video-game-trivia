@@ -885,7 +885,7 @@ const juniorQuestions = [
         e: 'About 200, since it has had practice',
         mmr: 100,
         tags: ['Benchmark Contamination', 'Reworded Problems'],
-        explanation: 'A model that works out a program doesn\'t need a certain wording. The reworded problems ask for the same programs and are just as clear, so such a model should solve about 164 again. This one solves 128, so part of its first score depended on the way the problems were phrased. That 128 isn\'t a level for all models. Solving doesn\'t drop in step with the number of new words. And a finished model doesn\'t gain practice from a test. In 2025 studies of code models, rewording problems without changing their meaning lowered the score of every model tested.',
+        explanation: 'A model that works out a program doesn\'t need a certain wording. The reworded problems ask for the same programs and are just as clear, so such a model should solve about 164 again. This one solves 128, so part of its first score depended on the way the problems were phrased. That 128 isn\'t a level for all models. Solving doesn\'t drop in step with the number of new words. And a finished model doesn\'t gain practice from a test. In a 2025 study, code models scored lower when known problems were told again as new stories with the same solution.',
         intent: {
             learningObjective: 'Predict how a model that solves problems by itself does after a rewording',
             assessmentType: 'prediction',
@@ -1437,7 +1437,7 @@ const juniorQuestions = [
         e: 'A second chef who approves the same 50',
         mmr: 100,
         tags: ['Judge Validation', 'Bad Examples'],
-        explanation: 'To find out whether a grader catches bad work, you have to show it bad work. The script that always prints \'right\' fails on every rejected answer, so those answers show whether your grader does any better. More approved answers, a second run or a second chef keep the test full of good answers, where the script still looks perfect. This matters because grading models tend to be lenient: across 14 models that checked Python code in 2025, under 25% of the invalid programs were rejected.',
+        explanation: 'To find out whether a grader catches bad work, you have to show it bad work. The script that always prints \'right\' fails on every rejected answer, so those answers show whether your grader does any better. More approved answers, a second run or a second chef keep the test full of good answers, where the script still looks perfect. This matters because grading models tend to be lenient: in a 2025 study, 14 models judged feedback on Python programs and rejected under 25% of the bad feedback.',
         intent: {
             learningObjective: 'Choose test items that show whether a grader rejects bad work',
             assessmentType: 'practical-application',
@@ -3369,7 +3369,7 @@ const juniorQuestions = [
         e: 'The same sum, with loaves of three prices and a tax',
         mmr: 100,
         tags: ['Benchmark Contamination', 'New Numbers'],
-        explanation: 'Change what can be remembered and keep what has to be done. The florist\'s sum needs one multiplication, like the baker\'s, but 42 no longer helps. Asking ten times can bring back the same remembered answer ten times. Steps can be remembered or made up to fit the answer. Three prices and a tax make the sum harder, so a wrong answer wouldn\'t tell you why it failed. In 2024, giving math and reasoning problems new values lowered the scores of the models tested. You can do the same with dates, names and prices in your own tests.',
+        explanation: 'Change what can be remembered and keep what has to be done. The florist\'s sum needs one multiplication, like the baker\'s, but 42 no longer helps. Asking ten times can bring back the same remembered answer ten times. Steps can be remembered or made up to fit the answer. Three prices and a tax make the sum harder, so a wrong answer wouldn\'t tell you why it failed. In a 2024 study, giving math and reasoning problems new values lowered nearly every score. You can do the same with dates, names and prices in your own tests.',
         intent: {
             learningObjective: 'Choose a variant that blocks memory and keeps the difficulty',
             assessmentType: 'practical-application',

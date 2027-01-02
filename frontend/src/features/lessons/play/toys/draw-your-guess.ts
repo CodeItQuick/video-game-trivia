@@ -277,6 +277,91 @@ export function lessTextLineFor(guess: number): string {
 }
 
 /**
+QUIZ-1555. On how many of 80 questions the order alone let one chatbot beat another. Claim llm_evaluation-65.
+*/
+export const WON_BY_ORDER = { questions: 80, won: 66 };
+
+export function orderLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= 76) {return `${drew} It wasn't quite that many.`;}
+  if (guess >= 56) {return `${drew} That's close. The order did all of that.`;}
+  if (guess >= 20) {return `${drew} You had your doubts, and it was more than that.`;}
+  return `${drew} The order alone was enough to win most of them.`;
+}
+
+/**
+QUIZ-1561. How many good programs AI graders passed, and the share of bad ones that they caught less
+than, in percent. Claim llm_evaluation-10.
+*/
+export const GRADED = { goodPassed: 96, badCaughtBelow: 25 };
+
+export function badOnesLineFor(guess: number): string {
+  const drew = `You drew ${guess}%.`;
+  if (guess >= 86) {return `${drew} They let most of the bad through, too.`;}
+  if (guess >= 50) {return `${drew} You had your doubts, and it was fewer than that.`;}
+  if (guess > GRADED.badCaughtBelow) {return `${drew} You expected them to miss a lot, and they missed more.`;}
+  return `${drew} That's in the range.`;
+}
+
+/**
+QUIZ-1564. In how many of the 12 parts of a test one run put at least two models in another order
+than most runs did. Claim llm_evaluation-49.
+*/
+export const ORDER_CHANGED = { parts: 12, changed: 10 };
+
+export function rankLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= ORDER_CHANGED.parts) {return `${drew} It wasn't quite all of them.`;}
+  if (guess >= 9) {return `${drew} That's close. One run mixed up somebody in most of the parts.`;}
+  if (guess >= 5) {return `${drew} You had your doubts, and it was more than that.`;}
+  return `${drew} In most parts, a single run had at least two models the wrong way round.`;
+}
+
+/**
+QUIZ-1568. In about how many of 100 pairs a detector picked the text that the model was trained on.
+The source has a score of about 0.5. Claim llm_evaluation-86.
+*/
+export const RIGHT_PICKS = 50;
+
+export function detectorLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= 80) {return `${drew} It was right about half the time.`;}
+  if (guess >= 60) {return `${drew} You had your doubts, and it did worse than that.`;}
+  if (guess >= 41) {return `${drew} That's close. A coin does about as well.`;}
+  return `${drew} It wasn't that bad. A coin gets about ${RIGHT_PICKS}, and so did the detector.`;
+}
+
+/**
+QUIZ-1571. The most places that a model moved on a leaderboard with the same questions. Claim llm_evaluation-35.
+*/
+export const BIGGEST_MOVE = 8;
+
+const placesText = (places: number): string => `${places} ${places === 1 ? 'place' : 'places'}`;
+
+export function moveLineFor(guess: number): string {
+  const drew = `You drew ${placesText(guess)}.`;
+  if (guess > BIGGEST_MOVE) {return `${drew} It wasn't quite that far.`;}
+  if (guess === BIGGEST_MOVE) {return `${drew} That's the biggest move they saw.`;}
+  if (guess >= 6) {return `${drew} That's close to the biggest move.`;}
+  if (guess >= 2) {return `${drew} The biggest move was wider than that.`;}
+  return `${drew} The questions stayed the same, and the ranking didn't.`;
+}
+
+/**
+QUIZ-1577. How many of 30 cases a small model got right before and after general advice went into its
+prompt. Claim llm_evaluation-112.
+*/
+export const ADVICE = { cases: 30, before: 26, after: 9 };
+
+export function adviceLineFor(guess: number): string {
+  const drew = `You drew ${guess}.`;
+  if (guess >= 23) {return `${drew} It got ${ADVICE.before - ADVICE.after} fewer right.`;}
+  if (guess >= 14) {return `${drew} You expected some harm, and there was more of it.`;}
+  if (guess >= 5) {return `${drew} That's close. Most of the right answers were gone.`;}
+  return `${drew} It was bad, but not that bad.`;
+}
+
+/**
 One bar that the player did not draw. A bar below 0 hangs from the line.
 */
 export type KnownBar = { kind: 'expected' | 'felt' | 'clock' | 'given' | 'answer' | 'lowest' | 'highest'; percent: number; label: string; caption: string };
@@ -671,5 +756,124 @@ export const DRAWINGS: Record<string, Drawing> = {
     lineFor: allFilesLineFor,
     pictureFor: guess => `Your bar for how often it passed: ${guess}%.`,
     resultFor: guess => `You drew ${guess}%. With all the other files, GPT-5 passed ${PASSED_WITH_ALL_FILES}% of the time.`,
+  },
+  // This chart counts questions and not percent.
+  'order-template-and-baseline': {
+    fromGround: true,
+    // It starts at 0, because the belief says that the order doesn't matter.
+    slider: { start: 0, min: 0, max: WON_BY_ORDER.questions, step: 1 },
+    order: 'Draw it.',
+    question: `Two chatbots answered ${WON_BY_ORDER.questions} questions, and an AI grader picked the better answers. How many could one of them win by the order alone?`,
+    button: 'Show me the wins',
+    verdict: `${WON_BY_ORDER.won} of ${WON_BY_ORDER.questions}.`,
+    takeaway: 'The grader had both answers in front of it each time.',
+    wayOn: 'So how do you compare?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: WON_BY_ORDER.won, label: `${WON_BY_ORDER.won} of ${WON_BY_ORDER.questions}`, caption: 'Won by order' }],
+    guessCaption: 'Won by order',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: orderLineFor,
+    pictureFor: guess => `Your bar for the wins by order alone: ${guess}.`,
+    resultFor: guess => `You drew ${guess}. By the order alone, one chatbot won ${WON_BY_ORDER.won} of ${WON_BY_ORDER.questions} questions.`,
+  },
+  'can-a-judge-grade-correctness': {
+    fromGround: true,
+    // It starts as high as the good ones, because the belief says that it can tell right from wrong.
+    slider: { start: GRADED.goodPassed, min: 0, max: 100, step: 2 },
+    order: 'Draw the bad ones.',
+    question: `AI graders checked feedback on Python programs, and passed ${GRADED.goodPassed}% of the good feedback. How much of the bad feedback did they catch?`,
+    button: 'Show me the bad ones',
+    verdict: `Under ${GRADED.badCaughtBelow}%.`,
+    takeaway: 'A pass says little when most of the bad ones pass, too.',
+    wayOn: 'So how do you help it?',
+    given: [{ kind: 'given', percent: GRADED.goodPassed, label: `${GRADED.goodPassed}%`, caption: 'Good ones passed' }],
+    revealed: [{ kind: 'answer', percent: GRADED.badCaughtBelow, label: `Under ${GRADED.badCaughtBelow}%`, caption: 'Bad ones caught' }],
+    guessCaption: 'Bad ones caught',
+    labelFor: guess => `${guess}%`,
+    drewFor: guess => `You drew ${guess}%`,
+    lineFor: badOnesLineFor,
+    pictureFor: guess => `Good ones passed: ${GRADED.goodPassed}%. Your bar for the bad ones caught: ${guess}%.`,
+    resultFor: guess => `The graders passed ${GRADED.goodPassed}% of the good feedback. You drew ${guess}% for the bad feedback they caught. They caught under ${GRADED.badCaughtBelow}%.`,
+  },
+  // This chart counts parts of a test and not percent.
+  'how-to-rank-close-models': {
+    fromGround: true,
+    // It starts low, because the belief says that one score is enough.
+    slider: { start: 1, min: 0, max: ORDER_CHANGED.parts, step: 1 },
+    order: 'Draw it.',
+    question: `Eight models took a test with ${ORDER_CHANGED.parts} parts, three times. In how many parts did one run put two of them in another order than most runs did?`,
+    button: 'Show me the parts',
+    verdict: `${ORDER_CHANGED.changed} of ${ORDER_CHANGED.parts}.`,
+    takeaway: 'A second run got rid of about 83% of these mix-ups.',
+    wayOn: 'So when do you switch?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: ORDER_CHANGED.changed, label: `${ORDER_CHANGED.changed} of ${ORDER_CHANGED.parts}`, caption: 'Order changed' }],
+    guessCaption: 'Order changed',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: rankLineFor,
+    pictureFor: guess => `Your bar for the parts where the order changed: ${guess}.`,
+    resultFor: guess => `You drew ${guess}. In ${ORDER_CHANGED.changed} of ${ORDER_CHANGED.parts} parts, one run put at least two models in another order than most runs did.`,
+  },
+  // This chart counts pairs and not percent.
+  'how-to-detect-a-leak-in-a-trained-model': {
+    fromGround: true,
+    // It starts high, because the belief says that the detector settles it.
+    slider: { start: 95, min: 0, max: 100, step: 1 },
+    order: 'Draw it.',
+    question: 'A detector gets two texts. A model was trained on one of them, and the detector has to say which. How often is it right in 100 pairs?',
+    button: 'Show me the picks',
+    verdict: `About ${RIGHT_PICKS}.`,
+    takeaway: 'You could flip a coin and do about as well.',
+    wayOn: 'So how do you check?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: RIGHT_PICKS, label: `About ${RIGHT_PICKS}`, caption: 'Right picks' }],
+    guessCaption: 'Right picks',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: detectorLineFor,
+    pictureFor: guess => `Your bar for the right picks: ${guess}.`,
+    resultFor: guess => `You drew ${guess}. The detector picked the right text in about ${RIGHT_PICKS} of 100 pairs.`,
+  },
+  // This chart counts places and not percent.
+  'what-a-reported-gap-says': {
+    fromGround: true,
+    // It starts low, because the belief says that hardly anything can move.
+    slider: { start: 1, min: 0, max: 10, step: 1 },
+    order: 'Draw the biggest move.',
+    question: 'A leaderboard kept its questions. Only the order of the answer choices changed, or how the answer gets picked. How many places could a model move?',
+    button: 'Show me the move',
+    verdict: `Up to ${placesText(BIGGEST_MOVE)}.`,
+    takeaway: 'The questions were the same, and so were the models.',
+    wayOn: 'So how do you compare?',
+    given: [],
+    revealed: [{ kind: 'answer', percent: BIGGEST_MOVE, label: `Up to ${placesText(BIGGEST_MOVE)}`, caption: 'The biggest move' }],
+    guessCaption: 'Places it moved',
+    labelFor: placesText,
+    drewFor: guess => `You drew ${placesText(guess)}`,
+    lineFor: moveLineFor,
+    pictureFor: guess => `Your bar for the places it moved: ${placesText(guess)}.`,
+    resultFor: guess => `You drew ${placesText(guess)}. A model moved up to ${placesText(BIGGEST_MOVE)}.`,
+  },
+  // This chart counts right answers and not percent.
+  'how-many-items-and-how-sure': {
+    fromGround: true,
+    // It starts at the height of before, because the belief says that nothing can break.
+    slider: { start: ADVICE.before, min: 0, max: ADVICE.cases, step: 1 },
+    order: "Draw what's left.",
+    question: `A small model got ${ADVICE.before} of ${ADVICE.cases} cases right. Then some general advice went into its prompt. How many did it get right after that?`,
+    button: 'Show me the cases',
+    verdict: `${ADVICE.after} of ${ADVICE.cases}.`,
+    takeaway: 'The advice sounded helpful, and on this task it did harm.',
+    wayOn: 'So how do you check?',
+    given: [{ kind: 'given', percent: ADVICE.before, label: `${ADVICE.before}`, caption: 'Before' }],
+    revealed: [{ kind: 'answer', percent: ADVICE.after, label: `${ADVICE.after}`, caption: 'With the advice' }],
+    guessCaption: 'With the advice',
+    labelFor: guess => `${guess}`,
+    drewFor: guess => `You drew ${guess}`,
+    lineFor: adviceLineFor,
+    pictureFor: guess => `Before the advice, ${ADVICE.before} of ${ADVICE.cases} were right. Your bar for the right answers with it: ${guess}.`,
+    resultFor: guess => `Before the advice, ${ADVICE.before} of ${ADVICE.cases} were right. You drew ${guess} with it. It was ${ADVICE.after}.`,
   },
 };

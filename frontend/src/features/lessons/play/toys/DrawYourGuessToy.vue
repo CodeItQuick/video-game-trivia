@@ -34,11 +34,22 @@ const isFlatAtStart = drawing.fromGround && drawing.slider.start === 0;
 // Such a bar is only a few pixels high, so its number is large.
 const isTiny = (percent: number) => drawing.fromGround && percent < drawing.slider.max * 0.15;
 const guessColumn = useTemplateRef<HTMLElement>('guessColumn');
+const question = useTemplateRef<HTMLElement>('question');
 onMounted(() => {
   // A short screen can end above the handle. On the ground its caption is below it, so that comes into view.
   const lowest = drawing.fromGround ? '.draw__caption' : '.draw__handle';
   // The lesson page scrolls to its top when a step opens, so this waits for that. jsdom has no scrollIntoView.
-  requestAnimationFrame(() => guessColumn.value?.querySelector(lowest)?.scrollIntoView?.({ block: 'nearest' }));
+  // The question comes after it, so the header doesn't cover it when they don't both fit. The handle
+  // comes last, because on a very short screen the player has to see what to pull.
+  const showBar = () => {
+    for (const element of [guessColumn.value?.querySelector(lowest), question.value, guessColumn.value?.querySelector('.draw__handle')]) {element?.scrollIntoView?.({ block: 'nearest' });}
+  };
+  requestAnimationFrame(() => {
+    showBar();
+    // The page can grow by a line when its font arrives. jsdom has no fonts.
+    const { fonts } = document;
+    void fonts?.ready.then(showBar);
+  });
 });
 
 const label = computed(() => drawing.labelFor(guess.value));
@@ -67,7 +78,7 @@ const reveal = async () => {
       <BeliefStrip :belief="lesson.bet.belief" :bet="bet" class="draw__strip" />
       <h1 ref="headline" tabindex="-1" class="draw__headline" :class="{ 'stamp-in': done }">{{ done ? drawing.verdict : drawing.order }}</h1>
       <p v-if="done" class="draw__line">{{ drawing.lineFor(guess) }}</p>
-      <p v-else id="draw-question" class="draw__line">{{ drawing.question }}</p>
+      <p v-else id="draw-question" ref="question" class="draw__line draw__question">{{ drawing.question }}</p>
       <p v-if="done && drawing.takeaway" class="draw__line draw__takeaway">{{ drawing.takeaway }}</p>
       <p class="sr-only" role="status">{{ done ? result : '' }}</p>
     </div>
@@ -167,6 +178,10 @@ const reveal = async () => {
   font-weight: 600;
   line-height: 1.35;
   text-wrap: pretty;
+}
+
+.draw__question {
+  scroll-margin-top: 6rem;
 }
 
 .draw__takeaway {
@@ -354,10 +369,23 @@ const reveal = async () => {
   }
 }
 
+/* A caption can take three lines here. */
+@media (max-width: 389.98px) {
+  .draw__chart--ground {
+    --foot: 68px;
+  }
+}
+
 /* The site header takes one more line here. */
 @media (max-width: 339.98px) {
-  .draw__headline {
+  .draw__headline,
+  .draw__question {
     scroll-margin-top: 9rem;
+  }
+
+  /* With more room under the handle, the header covers a long question. */
+  .draw__column--guess .draw__handle {
+    scroll-margin-bottom: 8px;
   }
 }
 

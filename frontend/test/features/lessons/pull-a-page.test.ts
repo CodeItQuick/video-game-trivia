@@ -13,6 +13,7 @@ const CAMPSITE = PULL_A_PAGE['when-the-sources-cannot-answer']!;
 const TOWN = PULL_A_PAGE['the-index-sets-speed-not-quality']!;
 const NEEDLE = PULL_A_PAGE['what-a-needle-test-misses']!;
 const TICKET_SHOP = PULL_A_PAGE['structure-over-similar-code']!;
+const CINEMA = PULL_A_PAGE['how-teams-evaluate-today']!;
 
 describe('PULL_A_PAGE', () => {
   it('has words for each lesson with this toy, and no others', () => {
@@ -253,5 +254,20 @@ describe('answerWith, for a line of a ticket shop', () => {
     const answer = answerWith(TICKET_SHOP, ['printReceipt', 'ticketPrinter']);
 
     expect(answer).toEqual({ text: "I can't see a printer here.", right: false });
+  });
+});
+
+// QUIZ-1574. The red tests tell the truth, so `right` stands for them.
+describe('answerWith, for the tests of a cinema bot', () => {
+  it.each(['The film list', 'The time limit', 'The greeting', 'The length', 'The language', 'The log'])('is still green with %s out', part => {
+    const answer = answerWith(CINEMA, [part]);
+
+    expect(answer).toEqual({ text: 'Yes. All 40 tests are green.', right: false });
+  });
+
+  it('has red tests without the saved reply', () => {
+    const answer = answerWith(CINEMA, ['The saved reply']);
+
+    expect(answer).toEqual({ text: 'No. 12 of 40 tests are red.', right: true });
   });
 });

@@ -1803,7 +1803,7 @@ const staffQuestions = [
         e: 'The last two have swapped, but the first still leads',
         mmr: 400,
         tags: ['Benchmark Contamination', 'Fragile Rankings'],
-        explanation: 'A ranking only survives if everyone falls by about the same amount. Work it out: A drops to 52, B to 68 and C to 61, so the yearly winner comes last on tasks that mean the same. The order isn\'t the same with wider gaps. B goes from second to first, not to last. B and C keep their order between them, and A no longer leads. In studies from 2024 and 2025, rewording lowered every tested model and could change their order. Sign with the model that leads on several wordings of your own tasks.',
+        explanation: 'A ranking only survives if everyone falls by about the same amount. Work it out: A drops to 52, B to 68 and C to 61, so the yearly winner comes last on tasks that mean the same. The order isn\'t the same with wider gaps. B goes from second to first, not to last. B and C keep their order between them, and A no longer leads. In studies from 2024 and 2025, changing known problems usually lowered scores, and it could change the order of the models. Sign with the model that leads on several wordings of your own tasks.',
         intent: {
             learningObjective: 'Check whether a ranking survives when all scores fall by different amounts',
             assessmentType: 'evidence-interpretation',

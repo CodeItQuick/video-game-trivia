@@ -61,8 +61,9 @@ say it equally often, and then the table argues with the verdict. If no try fits
 export function drawTypicalWords(toy: Pick<Toy, 'words' | 'topWord' | 'chancesAt'>, temperature: number, random: () => number): string[] {
   const { words, topWord } = toy;
   const chances = chancesIn(toy, temperature);
-  const topShare = Math.max(...chances);
-  const typicalCount = Math.round(topShare * DRAWS);
+  // Not the highest chance: in some toys another word is likelier at some stops.
+  const topChance = chances[words.indexOf(topWord)]!;
+  const typicalCount = Math.round(topChance * DRAWS);
   const firstDrawn = drawWords(words, temperature, random, chances);
   let drawn = firstDrawn;
   for (let tries = 1; tries < MOST_TRIES; tries++) {
@@ -288,6 +289,52 @@ const TOKEN_STOPS = [
   { tokens: '8,000', temperature: 0.8, blocksRight: 10 },
 ];
 
+/**
+How many AI graders vote. They lean to the same answer, so only the votes to pay for change. QUIZ-1558.
+*/
+const GRADER_STOPS = [1, 3, 5, 7, 9];
+
+/**
+How many of the 20 answers people call bad. QUIZ-1560.
+*/
+const BAD_ANSWER_STOPS = [1, 3, 5, 8, 10];
+
+/**
+How many tries a model gets that only guesses, and how many of 20 rounds have a right one among them. That's
+`1 - (6/7) ** tries`, times 20 and rounded. QUIZ-1563.
+*/
+const TRY_STOPS = [
+  { tries: '1', anyRight: 3 },
+  { tries: '3', anyRight: 7 },
+  { tries: '10', anyRight: 16 },
+  { tries: '20', anyRight: 19 },
+  { tries: '30', anyRight: 20 },
+];
+
+/**
+The chance of each number of points that a leak adds, in percent, and the likeliest number. QUIZ-1567.
+*/
+const SIZE_STOPS = [
+  { size: 'Tiny', percents: [30, 40, 20, 5, 5, 0, 0], likeliest: 2 },
+  { size: 'Small', percents: [10, 25, 35, 20, 5, 5, 0], likeliest: 5 },
+  { size: 'Medium', percents: [5, 10, 25, 35, 15, 5, 5], likeliest: 10 },
+  { size: 'Big', percents: [5, 5, 10, 20, 30, 20, 10], likeliest: 15 },
+  { size: 'Huge', percents: [5, 0, 5, 10, 25, 35, 20], likeliest: 20 },
+];
+
+/**
+How much of a test Model B writes, and the chance that each of the seven models wins it, in percent. QUIZ-1576.
+*/
+const WRITTEN_STOPS = [
+  { part: 'None', percents: [10, 15, 10, 10, 35, 10, 10] },
+  { part: 'A quarter', percents: [10, 25, 10, 10, 25, 10, 10] },
+  { part: 'Half', percents: [5, 40, 10, 5, 25, 10, 5] },
+  { part: 'Most', percents: [5, 55, 5, 5, 20, 5, 5] },
+  { part: 'All', percents: [3, 70, 3, 3, 15, 3, 3] },
+];
+
+const sharesOf = (percents: number[]): number[] => percents.map(percent => percent / 100);
+
 const hasFirstStop = (runs: Run[]): boolean => runs.some(run => run.temperature === 0);
 
 /**
@@ -312,7 +359,7 @@ export type Toy = {
   order: { headline: string; text: string };
   sentence: string;
   words: string[];
-  // The likeliest of the words, drawn in the highlight color.
+  // The word that the table counts, drawn in the highlight color. In most toys it's the likeliest at each stop.
   topWord: string;
   // Names that are too long to stand under a bar. Their bars lie down.
   hasLongWords?: boolean;
@@ -860,6 +907,197 @@ const CODE_PIECES_TOY: Toy = {
   verdictLine: 'The gaps are small: about one line in 20.',
 };
 
+const gradersText = (setting: string): string => `${setting} ${setting === '1' ? 'grader' : 'graders'}`;
+
+const PANEL_TOY: Toy = {
+  order: {
+    headline: 'Add some graders.',
+    text: 'Seven answers say how tall a tower is. The right one is 64 meters. Pick how many AI graders vote, and let them choose an answer 20 times.',
+  },
+  sentence: 'The panel picks',
+  words: ['48 m', '52 m', '60 m', '64 m', '71 m', '75 m', '80 m'],
+  // A wrong answer. All the graders fall for it.
+  topWord: '60 m',
+  hasOwnLines: true,
+  // The same at every stop. A vote can't take out what the graders share.
+  chancesAt: () => chancesAt(0.8),
+  barsLabel: () => 'The chance of each answer',
+  dial: {
+    label: 'Graders who vote',
+    min: 0,
+    max: GRADER_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: gradersText,
+  },
+  settingOf: stop => `${GRADER_STOPS[stop]!}`,
+  button: 'Let them vote 20 times',
+  wordsLabel: 'The 20 picks',
+  columns: { setting: 'Graders', top: 'Picked 60 m', other: { start: 'Votes' } },
+  otherResult: stop => GRADER_STOPS[stop]! * DRAWS,
+  longest: 180,
+  resultText: (setting, picked, votes) =>
+    `With ${gradersText(setting)}, the wrong answer 60 m won ${timesText(picked)} out of ${DRAWS}, and it took ${votes} votes.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more graders.' : 'Now try it with one grader.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['You paid for more votes.', 'The same wrong answer won.'],
+  verdictLine: "They all fall for the same answer. A vote can't take out what they share.",
+};
+
+const badAnswersText = (setting: string): string => `${setting} bad ${setting === '1' ? 'answer' : 'answers'}`;
+
+const ALL_FINE_TOY: Toy = {
+  order: {
+    headline: 'Test your grader.',
+    text: 'It says if an answer is fine or bad, and so do people. Pick how many of 20 answers are bad, and see how often the two agree.',
+  },
+  sentence: 'People call this answer',
+  // The longest one stands between two short ones, because the bars are close together on a phone.
+  words: ['rude', 'unsafe', 'fine', 'wrong', 'silly', 'empty', 'vague'],
+  topWord: 'fine',
+  hasOwnLines: true,
+  // What people say. The other six words share the bad answers equally.
+  chancesAt: stop => {
+    const badShare = BAD_ANSWER_STOPS[stop]! / DRAWS;
+    return ALL_FINE_TOY.words.map(word => (word === 'fine' ? 1 - badShare : badShare / 6));
+  },
+  barsLabel: () => 'What people say about the answers',
+  dial: {
+    label: 'Bad answers, of 20',
+    min: 0,
+    max: BAD_ANSWER_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: badAnswersText,
+  },
+  settingOf: stop => `${BAD_ANSWER_STOPS[stop]!}`,
+  button: 'Grade 20 answers',
+  wordsLabel: 'What people say about the 20 answers',
+  columns: { setting: 'Bad ones', top: 'Agreed', other: { start: 'Said “fine”' } },
+  // The grader calls each answer fine, so it agrees as often as people do.
+  otherResult: () => DRAWS,
+  resultText: (setting, agreed, saidFine) =>
+    `With ${badAnswersText(setting)}, it agreed with people ${timesText(agreed)} out of ${DRAWS}, and it said “fine” ${timesText(saidFine)}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now try it with a lot more bad ones.' : 'Now try it with only one bad one.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It calls everything fine.', 'That looks good when few are bad.'],
+  verdictLine: "With one bad answer in 20, it agrees 95% of the time, and it hasn't caught a thing.",
+};
+
+const triesText = (setting: string): string => `${setting} ${setting === '1' ? 'try' : 'tries'}`;
+
+const TRIES_TOY: Toy = {
+  order: {
+    headline: 'Give it more tries.',
+    text: 'On which day did the bridge open? It was a Wednesday. Pick how many tries the AI gets each time, and ask it 20 times.',
+  },
+  sentence: 'The old bridge opened on',
+  words: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  topWord: 'Wed',
+  hasOwnLines: true,
+  // The same at every stop, because it only guesses.
+  chancesAt: () => TRIES_TOY.words.map(() => 1 / 7),
+  barsLabel: () => 'The chance of each day',
+  dial: {
+    label: 'Tries per question',
+    min: 0,
+    max: TRY_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: triesText,
+  },
+  settingOf: stop => TRY_STOPS[stop]!.tries,
+  button: 'Ask it 20 times',
+  wordsLabel: 'The 20 first tries',
+  columns: { setting: 'Tries', top: 'First try', other: { start: 'Any try' } },
+  otherResult: stop => TRY_STOPS[stop]!.anyRight,
+  resultText: (setting, firstRight, anyRight) =>
+    setting === '1'
+      ? `With 1 try each time, it was right ${timesText(firstRight)} out of ${DRAWS}.`
+      : `With ${triesText(setting)} each time, the first one was right ${timesText(firstRight)} out of ${DRAWS}, and at least one was right ${timesText(anyRight)}.`,
+  hint: (_setting, runs) => (hasFirstStop(runs) ? 'Now give it a lot more tries.' : 'Now give it only one try.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['It never knew the day.', 'It only got more guesses.'],
+  verdictLine: 'There are seven days. With 30 guesses, one of them is nearly always right.',
+};
+
+const LEAK_TOY: Toy = {
+  order: {
+    headline: 'Find where ten is right.',
+    text: 'Pick the size of a model. It has seen 20 tests, and you see how many points the leak added on each.',
+  },
+  sentence: 'Points the leak added:',
+  words: ['0', '2', '5', '10', '15', '20', '25'],
+  topWord: '10',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(SIZE_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance of each number of points',
+  dial: {
+    label: 'Size of the model',
+    min: 0,
+    max: SIZE_STOPS.length - 1,
+    step: 1,
+    // Where ten fits best.
+    start: 2,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => SIZE_STOPS[stop]!.size,
+  button: 'Leak it 20 tests',
+  wordsLabel: 'The 20 leaks',
+  columns: { setting: 'Size', top: 'Ten was right', other: { start: 'Likeliest' } },
+  otherResult: stop => SIZE_STOPS[stop]!.likeliest,
+  longest: 25,
+  resultText: (setting, tenRight, likeliest) =>
+    `With a ${setting.toLowerCase()} model, ten points was right ${timesText(tenRight)} out of ${DRAWS}. The likeliest number was ${likeliest}.`,
+  hint: () => 'Now try a far smaller model, or a far bigger one.',
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['Ten is only a guess.', 'Here, the big models gained more.'],
+  verdictLine: 'It depends on the test, too. One can jump, and another hardly moves.',
+};
+
+const OWN_TEST_TOY: Toy = {
+  order: {
+    headline: 'Have a model write it.',
+    text: 'Seven models take a test. Pick how much of it Model B writes, and run 20 such tests.',
+  },
+  sentence: 'The test was won by',
+  words: ['Model A', 'Model B', 'Model C', 'Model D', 'Model E', 'Model F', 'Model G'],
+  topWord: 'Model B',
+  hasOwnLines: true,
+  chancesAt: stop => sharesOf(WRITTEN_STOPS[stop]!.percents),
+  barsLabel: () => 'The chance that each model wins',
+  dial: {
+    label: 'Questions that Model B wrote',
+    min: 0,
+    max: WRITTEN_STOPS.length - 1,
+    step: 1,
+    start: 0,
+    temperatureAt: position => position,
+    spoken: setting => setting,
+  },
+  settingOf: stop => WRITTEN_STOPS[stop]!.part,
+  button: 'Run 20 tests',
+  wordsLabel: 'The 20 winners',
+  columns: { setting: 'B wrote', top: 'B won', other: { start: "People's test" }, isTight: true },
+  // Model B has no part in the test that people wrote, so its result there doesn't change.
+  otherResult: () => 3,
+  resultText: (setting, won, wonPeoplesTest) =>
+    `When Model B wrote ${setting.toLowerCase()} of the questions, it won ${timesText(won)} out of ${DRAWS}. On a test that people wrote, it won ${timesText(wonPeoplesTest)}.`,
+  hint: (_part, runs) => (hasFirstStop(runs) ? 'Now let Model B write a lot more.' : 'Now try it with none from Model B.'),
+  answer: [0, 2, 4],
+  isBroken: hasFirstAndLastStops,
+  verdict: ['Model B wrote the tests.', 'Model B won most of them.'],
+  verdictLine: 'It was the same model at each stop. Only the questions changed.',
+};
+
 /**
 The toy of each lesson, by the id of the lesson.
 */
@@ -879,6 +1117,11 @@ export const TEMPERATURE_TOYS: Record<string, Toy> = {
   'more-passages-then-worse-answers': SENT_PAGES_TOY,
   'lost-in-the-middle': RULE_PAGE_TOY,
   'cutting-and-ordering-code-context': CODE_PIECES_TOY,
+  'fixes-for-judge-bias': PANEL_TOY,
+  'a-judge-against-human-labels': ALL_FINE_TOY,
+  'what-a-pass-rate-counts': TRIES_TOY,
+  'what-contamination-does-to-a-score': LEAK_TOY,
+  'where-the-items-come-from': OWN_TEST_TOY,
 };
 
 export const temperatureToyFor = (lessonId: string): Toy => TEMPERATURE_TOYS[lessonId] ?? SKY_TOY;

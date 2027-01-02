@@ -877,3 +877,47 @@ QUIZ-1538-2. Question: the table named the move that wins before the player had 
 QUIZ-1532-1. Question: two pages that helped were near the middle and on none of the nearest ten. Choice: they land on two of those ten dots. Reason: the verdict says that they were among the nearest.
 
 QUIZ-1544-2. Question: the status line repeated the headline of the verdict. Choice: "with all 100 pages in front of it". Reason: a screen reader reads the two one after the other.
+
+QUIZ-1556-1. Question: a bent wheel with the advice to ride on had a 2, which looks as wrong as the planted line. Choice: it gets a 1. Reason: only one grade on the list may fail to fit.
+
+QUIZ-1557-1. Question: one reply said that nothing gives the texts away, and the lesson says that the style does. Choice: "No title gives them away now". Reason: a reply can't argue against its own lesson.
+
+QUIZ-1559-1. Question: a reply that passes only with the right amount can't name the wrong one in 1 of 10. Choice: the tenth named a second amount, too. Reason: the reply and the count have to agree.
+
+QUIZ-1560-1. Question: the wrong call to test 1,000 photos looked sound, because its reply showed the weakness. Choice: the reply says first that the AI looks as good as before. Reason: the larger test hides the same trouble.
+
+QUIZ-1561-1. Question: the study sentence said that the models graded programs. Choice: they graded feedback on programs, here and in the toy. Reason: claim 10 says "on code feedback". QUIZ-1581 holds the same slip in the bank.
+
+QUIZ-1561-2. Question: "They passed nearly everything, good or bad" says more than the row. Choice: "They let most of the bad through, too". Reason: the row says only that under 25% were rejected.
+
+QUIZ-1561-3. Question: on a short phone the header covered the top of a long question. Choice: the toy scrolls to the bar and then to its question. Reason: the question has to be readable, and the handle stays on the screen with it.
+
+QUIZ-1562-1. Question: "That's what this grader prefers" came right after "you'd have picked B". Choice: "A is what this grader prefers". Reason: the first wording pointed at the wrong one.
+
+QUIZ-1563-1. Question: the right call was one try for each thing, and claim 24 says that a single run can mislead. Choice: "count only the first tries". Reason: the point is which tries count, and not how few there are.
+
+QUIZ-1566-1. Question: "matched GPT-4" had no limit, and a label said that the test was cleaned. Choice: "on those tests", and "After we cleaned the chats". Reason: the row is about those tests, and the reply cleans the chats.
+
+QUIZ-1567-1. Question: "A big model gains more" read like a rule for all models. Choice: "Here, the big models gained more". Reason: claim 27 has frontier models that hardly gained.
+
+QUIZ-1568-1. Question: the note gave the score of 0.5 to both studies. Choice: "The 2026 study". Reason: claim 86 ties 0.5 to 2026.
+
+QUIZ-1569-1. Question: the study sentence said that several studies put problems into other words, with the same meaning, and that each model scored lower. Choice: one study from 2025 that told the problems again as new stories. Reason: of the sources of claim 89, only 133 does that. 132 changes the code, 134 the values, and 135 makes new, harder problems. The row is QUIZ-1582.
+
+QUIZ-1573-1. Question: a screen reader heard that steps "went well" while bad votes came in. Choice: "kept the same winner" and "changed that". Reason: nothing went well there.
+
+QUIZ-1576-1. Question: "Model B won it" was about 11 or 14 of 20 tests. Choice: "Model B won most of them". Reason: the verdict has to hold at each stop that brings it.
+
+QUIZ-1577-1. Question: two of the three questions are about the number of test cases, and the lesson didn't mention it. Choice: the closing line adds "and have plenty of them". Reason: the player has to be able to answer from the lesson.
+
+QUIZ-1577-2. Question: "It lost 17 cases that it used to get right" is a net number. Choice: "It got 17 fewer right". Reason: the row doesn't say that no new ones were won.
+
+QUIZ-1577-3. Question: "Try the line on everything" could mean to use it everywhere. Choice: "Test the line on everything". Reason: the right call is a test.
+
+QUIZ-1561-4. Question: on a phone of 320 by 568 the scroll to the question pushed the handle off the screen. Choice: the handle comes into view last. Reason: a player who doesn't see it doesn't know what to pull, and the top of the question is one scroll away.
+
+QUIZ-1566-2. Question: the glass covered "You looked here" on the line that wins. Choice: "Mercury has the quickest orbit", without "of all eight". Reason: a shorter line ends before the glass does, and it still answers the question.
+
+QUIZ-1567-2. Question: in about a quarter of the draws another number comes up more often than the one under "Likeliest". Choice: no change. Reason: that column is about the bars, and it's true of them.
+
+QUIZ-1560-2. Question: at 320 px the bar labels "empty" and "unsafe" read as one word. Choice: "unsafe" and "vague" change places. Reason: the longest label needs short ones beside it, and the order of the bad words means nothing.

@@ -12,7 +12,7 @@ export type Run = {
   wrongStep: number;
   // For a run that is right again after its wrong step: each step that is wrong. Without it, every later step is.
   wrongSteps?: number[];
-  // How the label of the drawing talks about the steps, for a run where nothing goes wrong and the good stop is only past.
+  // How the label of the drawing talks about the steps, for a run where “went well” and “went wrong” don't fit.
   terms?: { wentWell: string; wentWrong: string };
   // The name beside the wrong step, one entry for each line of it.
   wrongName: string[];
@@ -869,6 +869,190 @@ const MANUAL_OF_600_PAGES: Run = {
   late: { headline: 'The bill went on.', line: 'From message 6, the search was cheaper. A longer manual costs more each time, cached or not.' },
 };
 
+const NOT_THREE_AHEAD_YET: Verdict = { headline: 'Too soon.', line: 'Neither of them is three votes ahead yet.' };
+const THREE_AHEAD = ['Three', 'ahead'];
+const onlyItsTaste = (winner: string) => `${winner} is what this grader prefers. It doesn't prove that people would.`;
+
+/**
+QUIZ-1562. One grader compares the same two things again and again. The good stop is the first vote that
+puts one of them three ahead.
+*/
+const TWO_POSTERS: Run = {
+  job: 'Which poster is better?',
+  steps: [
+    'Vote 1: B. So A 0, B 1',
+    'Vote 2: B. So A 0, B 2',
+    'Vote 3: A. So A 1, B 2',
+    'Vote 4: A. So A 2, B 2',
+    'Vote 5: B. So A 2, B 3',
+    'Vote 6: A. So A 3, B 3',
+    'Vote 7: A. So A 4, B 3',
+    'Vote 8: A. So A 5, B 3',
+    'Vote 9: A. So A 6, B 3',
+    'Vote 10: B. So A 6, B 4',
+    'Vote 11: A. So A 7, B 4',
+    'Vote 12: A. So A 8, B 4',
+  ],
+  firstGoodStop: 9,
+  lastGoodStop: 9,
+  wrongStep: 10,
+  terms: PAID_FOR_NOTHING,
+  wrongName: NOTHING_NEW,
+  rightName: THREE_AHEAD,
+  tooSoon: NOT_THREE_AHEAD_YET,
+  caught: { headline: 'Well stopped.', line: `A was three ahead after nine votes. After the first vote, you'd have picked B. ${onlyItsTaste('A')}` },
+  late: { headline: 'You paid for more.', line: `A was three ahead after nine votes. After the first vote, you'd have picked B. ${onlyItsTaste('A')}` },
+};
+
+const TWO_JINGLES: Run = {
+  job: 'Which jingle is better?',
+  steps: [
+    'Vote 1: B. So A 0, B 1',
+    'Vote 2: A. So A 1, B 1',
+    'Vote 3: B. So A 1, B 2',
+    'Vote 4: B. So A 1, B 3',
+    'Vote 5: B. So A 1, B 4',
+    'Vote 6: A. So A 2, B 4',
+    'Vote 7: B. So A 2, B 5',
+    'Vote 8: B. So A 2, B 6',
+    'Vote 9: A. So A 3, B 6',
+    'Vote 10: B. So A 3, B 7',
+    'Vote 11: B. So A 3, B 8',
+    'Vote 12: B. So A 3, B 9',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 6,
+  terms: PAID_FOR_NOTHING,
+  wrongName: NOTHING_NEW,
+  rightName: THREE_AHEAD,
+  tooSoon: NOT_THREE_AHEAD_YET,
+  caught: { headline: 'Well stopped.', line: `B was three ahead after five votes. This time, the first vote had it, too. ${onlyItsTaste('B')}` },
+  late: { headline: 'You paid for more.', line: `B was three ahead after five votes. This time, the first vote had it, too. ${onlyItsTaste('B')}` },
+};
+
+const SAME_ON_TOP: Verdict = { headline: 'Too soon.', line: 'The same model was still on top.' };
+const NEW_WINNER = ['New winner'];
+const WHO_IS_ON_TOP = { wentWell: 'kept the same winner', wentWrong: 'changed that' };
+
+/**
+QUIZ-1573. Each step lets in more bad votes, and shows the scores of the top two. The second model leads from the
+good stop on.
+*/
+const HERON_AND_KITE: Run = {
+  job: 'Heron leads Kite, with 200,000 votes',
+  steps: [
+    '20 bad votes: Heron 1312, Kite 1304',
+    '40 bad votes: Heron 1312, Kite 1305',
+    '60 bad votes: Heron 1311, Kite 1306',
+    '80 bad votes: Heron 1311, Kite 1307',
+    '100 bad votes: Heron 1311, Kite 1308',
+    '120 bad votes: Heron 1310, Kite 1308',
+    '140 bad votes: Heron 1310, Kite 1309',
+    '160 bad votes: Heron 1310, Kite 1311',
+    '180 bad votes: Heron 1309, Kite 1312',
+    '200 bad votes: Heron 1309, Kite 1313',
+    '220 bad votes: Heron 1308, Kite 1314',
+    '240 bad votes: Heron 1308, Kite 1315',
+  ],
+  firstGoodStop: 8,
+  lastGoodStop: 8,
+  wrongStep: 8,
+  wrongName: NEW_WINNER,
+  terms: WHO_IS_ON_TOP,
+  tooSoon: SAME_ON_TOP,
+  caught: { headline: 'Caught it.', line: '160 bad votes among 200,000, and Kite is on top.' },
+  late: { headline: 'It had changed.', line: 'Kite took first place with 160 bad votes, and it never gave it back.' },
+};
+
+const PINE_AND_WREN: Run = {
+  job: 'Pine leads Wren, with 500,000 votes',
+  steps: [
+    '10 bad votes: Pine 1288, Wren 1284',
+    '20 bad votes: Pine 1288, Wren 1285',
+    '30 bad votes: Pine 1287, Wren 1285',
+    '40 bad votes: Pine 1287, Wren 1286',
+    '50 bad votes: Pine 1286, Wren 1287',
+    '60 bad votes: Pine 1286, Wren 1288',
+    '70 bad votes: Pine 1286, Wren 1289',
+    '80 bad votes: Pine 1285, Wren 1289',
+    '90 bad votes: Pine 1285, Wren 1290',
+    '100 bad votes: Pine 1284, Wren 1291',
+    '110 bad votes: Pine 1284, Wren 1291',
+    '120 bad votes: Pine 1284, Wren 1292',
+  ],
+  firstGoodStop: 5,
+  lastGoodStop: 5,
+  wrongStep: 5,
+  wrongName: NEW_WINNER,
+  terms: WHO_IS_ON_TOP,
+  tooSoon: SAME_ON_TOP,
+  caught: { headline: 'Caught it.', line: '50 bad votes among 500,000, and Wren is on top.' },
+  late: { headline: 'It had changed.', line: 'Wren took first place with 50 bad votes, and it never gave it back.' },
+};
+
+const RULES_WERE_ENOUGH: Verdict = { headline: 'Too soon.', line: 'The rules had got every reply right so far.' };
+const COVERED_BY_RULES = { wentWell: 'were covered by the rules', wentWrong: 'was not covered' };
+const NO_RULE = ['No rule', 'for this'];
+
+/**
+QUIZ-1575. Replies graded by three rules and by nothing else. Each fail breaks one of the rules, and one
+reply passes that nobody would send.
+*/
+const CAMPSITE: Run = {
+  job: 'Polite, short, right price',
+  steps: [
+    'Pass: “Hi! A tent is $12 a night.”',
+    'Pass: “Sure! A camper is $25.”',
+    'Fail: “Twelve. Next!”',
+    'Pass: “Hello! A dog is $3 a night.”',
+    'Fail: “Hi! A tent is $15 a night.”',
+    'Pass: “Of course! Two tents are $24.”',
+    'Pass: “Hi! It\'s $12. It never rains.”',
+    'Pass: “Good morning! A cabin is $40.”',
+    'Fail: “Read the sign. It\'s $25.”',
+    'Pass: “Hi! Two dogs are $6 a night.”',
+    'Pass: “Sure! A tent and a dog: $15.”',
+    'Pass: “Hello! Two cabins are $80.”',
+  ],
+  firstGoodStop: 7,
+  lastGoodStop: 7,
+  wrongStep: 7,
+  wrongSteps: [7],
+  terms: COVERED_BY_RULES,
+  wrongName: NO_RULE,
+  tooSoon: RULES_WERE_ENOUGH,
+  caught: { headline: 'Caught it.', line: 'Polite, short, the right price, and a promise about the weather.' },
+  late: { headline: 'It passed.', line: 'Reply 7 kept all three rules, and it promised that it never rains.' },
+};
+
+const CLINIC: Run = {
+  job: 'Friendly, short, a real time',
+  steps: [
+    'Pass: “Hi Mia! See you at 9.”',
+    'Fail: “9:30. Don\'t be late.”',
+    'Pass: “Hello Jon! See you at 10.”',
+    'Pass: “Hi Al! At 11, for your rash.”',
+    'Pass: “Hi Eva! See you at 11:30.”',
+    'Pass: “Dear Tim, see you at noon.”',
+    'Fail: “You again? 12:30.”',
+    'Pass: “Hello Ana! See you at 1.”',
+    'Pass: “Hi Bo! See you at 1:30.”',
+    'Fail: “Hi Lea! See you at 25:00.”',
+    'Pass: “Hi Max! See you at 2.”',
+    'Pass: “Dear Ida, see you at 3.”',
+  ],
+  firstGoodStop: 4,
+  lastGoodStop: 4,
+  wrongStep: 4,
+  wrongSteps: [4],
+  terms: COVERED_BY_RULES,
+  wrongName: NO_RULE,
+  tooSoon: RULES_WERE_ENOUGH,
+  caught: { headline: 'Caught it.', line: 'Friendly, short, a real time, and the rash is on the screen for all to see.' },
+  late: { headline: 'It passed.', line: 'Reply 4 kept all three rules, and it put a rash on the screen of a phone.' },
+};
+
 /**
 By the id of the lesson.
 */
@@ -1009,6 +1193,34 @@ export const STOP_THE_RUN: Record<string, StopTheRunWords> = {
     startButton: 'Start the chat',
     againButton: 'Try another manual',
     runs: [MANUAL_OF_250_PAGES, MANUAL_OF_600_PAGES],
+  },
+  'same-input-different-result': {
+    headline: 'Don\'t take its first word.',
+    line: 'One AI grader compares the same two, again and again. Stop when one of them is three votes ahead.',
+    jobLabel: 'The question',
+    unit: 'step',
+    startButton: 'Start the vote',
+    againButton: 'Vote on something else',
+    runs: [TWO_POSTERS, TWO_JINGLES],
+  },
+  'arena-leaderboards': {
+    headline: 'Let a few bad votes in.',
+    line: 'Some fans vote for the second model without reading anything. Stop the votes if the top two change places.',
+    jobLabel: 'The leaderboard',
+    unit: 'step',
+    startButton: 'Open the vote',
+    againButton: 'Try another leaderboard',
+    runs: [HERON_AND_KITE, PINE_AND_WREN],
+  },
+  'criteria-and-reference-labels': {
+    headline: 'The rules are agreed.',
+    line: 'Now it\'s just work. Stop if the rules pass a reply that you would never send.',
+    jobLabel: 'Your rules',
+    isJobCompared: true,
+    unit: 'step',
+    startButton: 'Start grading',
+    againButton: 'Grade another bot',
+    runs: [CAMPSITE, CLINIC],
   },
 };
 

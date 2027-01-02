@@ -596,7 +596,7 @@ describe('StopTheRunToy with a chat', () => {
   });
 });
 
-// QUIZ-1489, QUIZ-1492, QUIZ-1503, QUIZ-1507 and QUIZ-1514. `atEleven` is the label of the drawing while step 11 is lit,
+// From QUIZ-1489 to QUIZ-1575. `atEleven` is the label of the drawing while step 11 is lit,
 // and `late` is the end of a run that is stopped there.
 describe.each([
   {
@@ -739,6 +739,48 @@ describe.each([
     secondJob: 'The text: A manual of 600 pages',
     secondNames: ['6Search is cheaper'],
   },
+  {
+    id: 'same-input-different-result',
+    headline: 'Don\'t take its first word.',
+    line: 'One AI grader compares the same two, again and again. Stop when one of them is three votes ahead.',
+    job: 'The question: Which poster is better?',
+    startButton: 'Start the vote',
+    status: 'Step 11: Vote 11: A. So A 7, B 4.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /Three\s*ahead|Nothing\s*new|was three ahead|have picked|grader prefers|went wrong/,
+    late: { headline: 'You paid for more.', middle: '2steps late', names: ['9Three ahead', '10Nothing new', '11You hit stop here'] },
+    againButton: 'Vote on something else',
+    secondJob: 'The question: Which jingle is better?',
+    secondNames: ['5Three ahead', '6Nothing new'],
+  },
+  {
+    id: 'arena-leaderboards',
+    headline: 'Let a few bad votes in.',
+    line: 'Some fans vote for the second model without reading anything. Stop the votes if the top two change places.',
+    job: 'The leaderboard: Heron leads Kite, with 200,000 votes',
+    startButton: 'Open the vote',
+    status: 'Step 11: 220 bad votes: Heron 1308, Kite 1314.',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /New winner|had changed|on top|first place|went wrong/,
+    late: { headline: 'It had changed.', middle: '3steps late', names: ['8New winner', '11You hit stop here'] },
+    againButton: 'Try another leaderboard',
+    secondJob: 'The leaderboard: Pine leads Wren, with 500,000 votes',
+    secondNames: ['5New winner'],
+  },
+  {
+    id: 'criteria-and-reference-labels',
+    headline: 'The rules are agreed.',
+    line: 'Now it\'s just work. Stop if the rules pass a reply that you would never send.',
+    job: 'Your rules: Polite, short, right price',
+    startButton: 'Start grading',
+    status: 'Step 11: Pass: “Sure! A tent and a dog: $15.”',
+    atEleven: 'A loop of 12 steps. Steps 1 to 11 ran.',
+    secrets: /No rule|for this|It passed|covered|promise|all three rules/,
+    late: { headline: 'It passed.', middle: '4steps late', names: ['7No rule for this', '11You hit stop here'] },
+    againButton: 'Grade another bot',
+    secondJob: 'Your rules: Friendly, short, a real time',
+    secondNames: ['4No rule for this'],
+  },
 ])('StopTheRunToy in $id', ({ id, headline, line, job, startButton, status, atEleven, secrets, late, againButton, secondJob, secondNames }) => {
   const lesson: PlayedLessonView = { ...LESSON, id };
 
@@ -798,9 +840,12 @@ it('never says that a try went wrong, also not after the end', async () => {
   expect(wrapper.html()).not.toContain('went wrong');
 });
 
-// QUIZ-1489. On a phone this class puts the prompt right under the loop.
-it('keeps your own prompt beside the loop while the AI polishes it', async () => {
-  const wrapper = mountToy({ ...LESSON, id: 'wording-and-structure-that-help' });
+// QUIZ-1489 and QUIZ-1575. On a phone this class puts the line with the job right under the loop.
+it.each([
+  ['your own prompt', 'wording-and-structure-that-help'],
+  ['the rules', 'criteria-and-reference-labels'],
+])('keeps %s beside the loop while the run goes on', async (_job, id) => {
+  const wrapper = mountToy({ ...LESSON, id });
 
   await runTo(wrapper, 3);
 
@@ -814,4 +859,13 @@ it('reads out a prompt that ends with a period with one period', async () => {
   await runTo(wrapper, 5);
 
   expect(textAt(wrapper, '[role="status"]')).toBe('Step 5: 38: Voice mail. Topic? One word.');
+});
+
+// QUIZ-1575.
+it('reads out a reply in quotes with the one mark at its end', async () => {
+  const wrapper = mountToy({ ...LESSON, id: 'criteria-and-reference-labels' });
+
+  await runTo(wrapper, 3);
+
+  expect(textAt(wrapper, '[role="status"]')).toBe('Step 3: Fail: “Twelve. Next!”');
 });
