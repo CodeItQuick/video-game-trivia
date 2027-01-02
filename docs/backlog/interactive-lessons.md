@@ -9448,7 +9448,7 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ## E116 — The Rest Of Retrieval And Evaluation You Play
 
-**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). Their stories stay open until the user has played them and says that they ship.
+**Built so far:** 2027-01-02, the first group: both bosses (QUIZ-1518) and the seven lessons of Grounding in Sources (QUIZ-1519 to QUIZ-1525). The user said on the same day that all of them ship. The next group has not started.
 
 Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
 These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
@@ -9580,9 +9580,11 @@ The epic closes after its stories are done or skipped, and after an `adversarial
 
 ### QUIZ-1518 · Build the bosses of both subjects from their covers
 
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116. Only How LLMs Work and Prompting have a drawing for their bosses. “Which page did the damage” and “When a grader repeats itself” are played since E109, and both end in a fight with no belief in it.
+
+**Shipped:** 2027-01-02 in `592115b5`: the books and the round dots (`isRound`), and a boss for `near-misses-hurt-most` and `when-judges-agree-with-each-other`. The user said that it ships.
 
 **Value alone:** the two lessons that are played already get their boss, and the user sees what a boss of each subject looks like before 59 more lessons have one.
 
@@ -9654,9 +9656,11 @@ boss: {
 
 ### QUIZ-1519 · Draw how much search adds
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” This belief takes the first half, and QUIZ-1521 takes the second.
+
+**Shipped:** 2027-01-02 in `592115b5`: `what-retrieval-buys` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player guesses how far search lifts a score, and sees how little it was for models that knew the subject.
 
@@ -9763,9 +9767,11 @@ prove: ['context_retrieval-66'],
 
 ### QUIZ-1520 · Give it the real documents
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A model that reads real documents can no longer make things up.”
+
+**Shipped:** 2027-01-02 in `592115b5`: `fewer-made-up-answers-not-none` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player adds real pages and then a check, and the made-up answers get fewer but don't go away.
 
@@ -9862,9 +9868,11 @@ prove: ['context_retrieval-03'],
 
 ### QUIZ-1521 · Feed it the wrong pages
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” This belief takes the second half.
+
+**Shipped:** 2027-01-02 in `592115b5`: `when-retrieval-makes-it-worse` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player gives a model more and more pages about something else, until it does worse than with no search.
 
@@ -9975,9 +9983,11 @@ prove: ['context_retrieval-06'],
 
 ### QUIZ-1522 · Pull out the page with the answer
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “The model will say so when the passages do not answer the question.”
+
+**Shipped:** 2027-01-02 in `592115b5`: `when-the-sources-cannot-answer` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player takes the answer away from a bot, and hears it answer anyway.
 
@@ -10087,9 +10097,11 @@ prove: ['context_retrieval-11'],
 
 ### QUIZ-1523 · Open the sources
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “A sentence with a link to a real source is a supported sentence.”
+
+**Shipped:** 2027-01-02 in `592115b5`: `citations-that-do-not-back-the-answer` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player opens the sources of a neat answer, and finds a sentence that its source doesn't back.
 
@@ -10206,9 +10218,11 @@ Lines in bold have the flag `Sounds odd`. The line in italics is the one that it
 
 ### QUIZ-1524 · Stop the checker at the half-true sentence
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from claim 69, in the objective with the misconception “A higher score means that the answers are more correct and better supported.”
+
+**Shipped:** 2027-01-02 in `592115b5`: `checking-the-citations` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player watches an automatic checker wave sentences through, and catches one that its source only half backs.
 
@@ -10323,9 +10337,11 @@ prove: ['context_retrieval-69'],
 
 ### QUIZ-1525 · Let the real users in
 
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** nothing
 **Discovered by:** filing E116, from the objective with the misconception “Enough testing and design before launch make the system reliable for good.”
+
+**Shipped:** 2027-01-02 in `592115b5`: `how-to-judge-a-retrieval-system` is a played lesson with its own toy words and boss. The user said that it ships.
 
 **Value alone:** a player passes ten of ten tests, and sees real questions land where nobody had tested.
 
@@ -16355,14 +16371,14 @@ prove: ['llm_evaluation-112'],
 | QUIZ-1515 | Correct the years of the two studies about thinking step by step | E115 The Rest Of Prompting You Play | P3 | No |
 | QUIZ-1516 | Don't tell a player who skipped what they expected | E115 The Rest Of Prompting You Play | P3 | No |
 | QUIZ-1517 | Keep every run in the table when the dial has five stops | E115 The Rest Of Prompting You Play | P3 | No |
-| QUIZ-1518 | Build the bosses of both subjects from their covers | E116 The Rest Of Retrieval And Evaluation You Play | P1 | No |
-| QUIZ-1519 | Draw how much search adds | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1520 | Give it the real documents | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1521 | Feed it the wrong pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1522 | Pull out the page with the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1523 | Open the sources | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1524 | Stop the checker at the half-true sentence | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
-| QUIZ-1525 | Let the real users in | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1518 | Build the bosses of both subjects from their covers | E116 The Rest Of Retrieval And Evaluation You Play | P1 | Yes |
+| QUIZ-1519 | Draw how much search adds | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1520 | Give it the real documents | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1521 | Feed it the wrong pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1522 | Pull out the page with the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1523 | Open the sources | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1524 | Stop the checker at the half-true sentence | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
+| QUIZ-1525 | Let the real users in | E116 The Rest Of Retrieval And Evaluation You Play | P2 | Yes |
 | QUIZ-1526 | Take the new search away from home | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1527 | Keep only the better search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
 | QUIZ-1528 | Draw where the answers went wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
