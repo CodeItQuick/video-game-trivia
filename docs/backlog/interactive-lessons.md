@@ -9446,6 +9446,6975 @@ to right loses the first row, and the verdict compares the last run with it. It 
 
 ---
 
+## E116 — The Rest Of Retrieval And Evaluation You Play
+
+Filed on 2027-01-02. The user asked to build out Context & Retrieval and Evaluating LLM Output like the last epics. One lesson of each subject is played since E109.
+These are the other 59: 36 of Context & Retrieval and 23 of Evaluating LLM Output.
+
+**What it delivers.** Two more subjects that are played from start to end, after How LLMs Work and Prompting. Each of the 59 gets a bet, a toy, a call for a teammate and
+a boss with three questions. The two that are played already get their boss as well.
+
+**The measure.** The user plays each group when it is done, and says which lessons ship. No model scores a lesson.
+
+**Decisions (2027-01-02):**
+- The decisions of E111, E112 and E115 hold here: a story builds the toy's words, the lesson and the boss together, the words of a toy stay in the toy's own `.ts` file,
+  and an old lesson keeps its `id` and its `claimIds`.
+- The bosses of Context & Retrieval are books on a shelf, and those of Evaluating LLM Output are round dots, like the covers of the two subjects. QUIZ-1518 comes first,
+  because the dots need it. The stories of Context & Retrieval don't depend on it.
+- No new toy. No group has the same toy twice. Most stories only add an entry to a toy. These need a small piece of code: QUIZ-1522, QUIZ-1531, QUIZ-1539, QUIZ-1540, QUIZ-1544,
+  QUIZ-1560, QUIZ-1563, QUIZ-1566, QUIZ-1567, QUIZ-1574 and QUIZ-1576. A few more add a list of dots, and each story with `draw-your-guess` adds a line function.
+- **Look at these beliefs first.** They are the weakest, and a story whose belief doesn't convince the user is skipped:
+  - QUIZ-1525: the evidence is one report on three projects from 2023
+  - QUIZ-1548: somebody with one small text can still defend it
+  - QUIZ-1553: the gap is only about one line in 20, and it holds for finishing code only
+  - QUIZ-1564: a lead of two points can be real in a big enough test
+  - QUIZ-1574: the study says what such tests look like, and not that they miss faults
+- These hold in a narrower way than the belief sounds, and the screen says so: QUIZ-1519 (five open models), QUIZ-1521 and QUIZ-1544 (older models), QUIZ-1526 (newer, larger models do
+  beat keywords), QUIZ-1530 (the belief comes from a claim, and not from an objective), QUIZ-1531 (the study tested kinds of index), QUIZ-1535 (30 questions), QUIZ-1536 (against cuts by characters), QUIZ-1540 (the best result of one model),
+  QUIZ-1551 (one model), QUIZ-1557 (two models), QUIZ-1567 (translation), QUIZ-1576 (larger models of 2024 didn't do it).
+- Some lessons are close to another one, with another point. Play both of each:
+  - Two in this epic: QUIZ-1521 and QUIZ-1543 (the closest), QUIZ-1519 and QUIZ-1521, QUIZ-1523 and QUIZ-1524, QUIZ-1526 and QUIZ-1527, QUIZ-1531 and QUIZ-1532, QUIZ-1533 and QUIZ-1541,
+    QUIZ-1545 and QUIZ-1547 (the same study), QUIZ-1545 and QUIZ-1551, QUIZ-1548 and QUIZ-1549, QUIZ-1558 and QUIZ-1561, QUIZ-1562 and QUIZ-1564, QUIZ-1569 and QUIZ-1570 (the same toy, one after the other)
+  - One in this epic and one of Prompting: QUIZ-1532 and QUIZ-1546 with QUIZ-1490, QUIZ-1540 and QUIZ-1545 with QUIZ-1493, QUIZ-1550 with QUIZ-1513, QUIZ-1555 with QUIZ-1488,
+    QUIZ-1562 with QUIZ-1503, QUIZ-1576 with QUIZ-1487, QUIZ-1577 with QUIZ-1501
+  - One in this epic and another played one: QUIZ-1539 with "Which page did the damage", QUIZ-1554 with QUIZ-1463, QUIZ-1565 with `the-same-name-a-different-model`
+
+| The belief | Story | Toy | Lesson |
+|---|---|---|---|
+| **Context & Retrieval: Grounding in Sources** | | | |
+| Let it look things up, and its score will jump. | QUIZ-1519 | draw-your-guess | `what-retrieval-buys` |
+| It reads our real documents now. It can't make things up. | QUIZ-1520 | shield | `fewer-made-up-answers-not-none` |
+| Give it search. At worst, that changes nothing. | QUIZ-1521 | temperature | `when-retrieval-makes-it-worse` |
+| If the answer isn't in our docs, it'll say so. | QUIZ-1522 | pull-a-page | `when-the-sources-cannot-answer` |
+| There's a source after every sentence, so it's true. | QUIZ-1523 | move-the-lens | `citations-that-do-not-back-the-answer` |
+| The checker passed every citation, so they all hold. | QUIZ-1524 | stop-the-run | `checking-the-citations` |
+| It passed all our tests, so it's ready for real users. | QUIZ-1525 | find-the-target | `how-to-judge-a-retrieval-system` |
+| **Context & Retrieval: Search & Ranking** | | | |
+| Search by meaning is newer, so it beats keywords. | QUIZ-1526 | stop-the-run | `keyword-search-as-the-baseline` |
+| Find out which search is better, and drop the other. | QUIZ-1527 | shield | `keyword-and-dense-together` |
+| It gave a wrong answer, so we need a better model. | QUIZ-1528 | draw-your-guess | `where-retrieval-effort-pays` |
+| It searches by meaning, so it knows that without means without. | QUIZ-1529 | move-the-lens | `what-an-embedding-misses` |
+| It just needs more training on searches like ours. | QUIZ-1530 | temperature | `the-limit-of-one-vector` |
+| The answers are bad. Let's get a real vector database. | QUIZ-1531 | pull-a-page | `the-index-sets-speed-not-quality` |
+| It finds the nearest ones, so it finds the right ones. | QUIZ-1532 | find-the-target | `reading-a-vector-search-benchmark` |
+| **Context & Retrieval: Chunking & Document Preparation** | | | |
+| Just upload the PDFs. It can read them. | QUIZ-1533 | move-the-lens | `preparation-before-the-chunker` |
+| Somebody must have worked out the best chunk size. | QUIZ-1534 | temperature | `no-best-chunk-size` |
+| How we cut up the docs is a detail. | QUIZ-1535 | draw-your-guess | `chunking-moves-the-score` |
+| Cut it every 1,000 characters. That's fair to every page. | QUIZ-1536 | stop-the-run | `splits-that-follow-structure` |
+| The smart splitter costs more, so it must find more. | QUIZ-1537 | find-the-target | `is-semantic-chunking-worth-it` |
+| Let the pieces overlap, and nothing gets lost. | QUIZ-1538 | shield | `what-each-chunk-carries` |
+| **Context & Retrieval: Context Selection** | | | |
+| The right page is in there now, so the answer's safe. | QUIZ-1539 | temperature | `more-passages-then-worse-answers` |
+| Give it less to read, and the answers get worse. | QUIZ-1540 | draw-your-guess | `fewer-tokens-better-answers` |
+| It's a good summary. Everything important is in there. | QUIZ-1541 | move-the-lens | `compressing-what-you-retrieved` |
+| It found the same thing in five places, so it'll be right. | QUIZ-1542 | shield | `duplicates-and-diversity` |
+| Let it search every time, just to be safe. | QUIZ-1543 | stop-the-run | `retrieve-less-attach-less` |
+| **Context & Retrieval: Long Context & Placement** | | | |
+| It read it all, so it doesn't matter where the rule is. | QUIZ-1544 | temperature | `lost-in-the-middle` |
+| It says 128K, so 100K is fine. | QUIZ-1545 | draw-your-guess | `the-advertised-window-and-the-real-one` |
+| Put the best page first, and the order is settled. | QUIZ-1546 | find-the-target | `placement-in-a-real-pipeline` |
+| It found the hidden sentence every time. It can read long documents. | QUIZ-1547 | pull-a-page | `what-a-needle-test-misses` |
+| The window is huge now. We don't need search anymore. | QUIZ-1548 | shield | `long-context-or-retrieval` |
+| It's cached, so pasting it all in every time is free. | QUIZ-1549 | stop-the-run | `what-long-context-costs` |
+| **Context & Retrieval: Code & Repository Context** | | | |
+| It's a big model. It'll work out the rest from this file. | QUIZ-1550 | shield | `context-from-the-rest-of-the-repository` |
+| Give it the whole repo. Then it has all it needs. | QUIZ-1551 | draw-your-guess | `the-whole-repository-is-too-much` |
+| Show it the code that looks most like it. | QUIZ-1552 | pull-a-page | `structure-over-similar-code` |
+| One function per piece. That's the natural cut. | QUIZ-1553 | temperature | `cutting-and-ordering-code-context` |
+| It has the docs now, so it'll use the library right. | QUIZ-1554 | move-the-lens | `documentation-for-an-unfamiliar-library` |
+| **Evaluating LLM Output: Judge Bias & Mitigation** | | | |
+| It read both answers, so it doesn't matter which came first. | QUIZ-1555 | draw-your-guess | `order-template-and-baseline` |
+| It only grades the content. It doesn't fall for looks. | QUIZ-1556 | move-the-lens | `surface-over-substance` |
+| We hid the names, so it can't favor its own. | QUIZ-1557 | shield | `what-a-judge-knows-about-the-author` |
+| One grader can be wrong. Three graders can't. | QUIZ-1558 | temperature | `fixes-for-judge-bias` |
+| **Evaluating LLM Output: Judge Validation** | | | |
+| It uses nearly the same words as our answer, so it's right. | QUIZ-1559 | move-the-lens | `a-judge-or-an-overlap-metric` |
+| It agrees with us 95% of the time. It's a good grader. | QUIZ-1560 | temperature | `a-judge-against-human-labels` |
+| It's a strong model. It can tell right from wrong. | QUIZ-1561 | draw-your-guess | `can-a-judge-grade-correctness` |
+| **Evaluating LLM Output: Repeatability** | | | |
+| We compared them once, and B won. So B is better. | QUIZ-1562 | stop-the-run | `same-input-different-result` |
+| It got there within ten tries, so it can do it. | QUIZ-1563 | temperature | `what-a-pass-rate-counts` |
+| It scored two points more, so it's the better one. | QUIZ-1564 | draw-your-guess | `how-to-rank-close-models` |
+| We tested it in March, so we know what it does. | QUIZ-1565 | find-the-target | `the-model-changes-under-its-name` |
+| **Evaluating LLM Output: Benchmark Contamination** | | | |
+| We searched the training data for our test. It's clean. | QUIZ-1566 | move-the-lens | `how-test-items-leak-into-training` |
+| It has seen the test, so take ten points off. | QUIZ-1567 | temperature | `what-contamination-does-to-a-score` |
+| The detector says it never saw our test. That settles it. | QUIZ-1568 | draw-your-guess | `how-to-detect-a-leak-in-a-trained-model` |
+| It solved the famous one, so it can solve any like it. | QUIZ-1569 | find-the-target | `fresh-and-rewritten-test-items` |
+| **Evaluating LLM Output: Benchmark Validity** | | | |
+| It's top of the leaderboard, so it's the best one for us. | QUIZ-1570 | find-the-target | `what-a-benchmark-measures` |
+| Same questions, same test. So we can compare the scores. | QUIZ-1571 | draw-your-guess | `what-a-reported-gap-says` |
+| It doesn't match the answer key, so it's wrong. | QUIZ-1572 | move-the-lens | `errors-in-the-answer-key` |
+| With that many votes, a few bad ones don't matter. | QUIZ-1573 | stop-the-run | `arena-leaderboards` |
+| **Evaluating LLM Output: Building Eval Sets** | | | |
+| All our tests are green, so the AI part works. | QUIZ-1574 | pull-a-page | `how-teams-evaluate-today` |
+| Agree on the grading rules first. Then it's just work. | QUIZ-1575 | stop-the-run | `criteria-and-reference-labels` |
+| Let an AI write the test. It has no favorites. | QUIZ-1576 | temperature | `where-the-items-come-from` |
+| It's one helpful line. It can't break anything. | QUIZ-1577 | draw-your-guess | `how-many-items-and-how-sure` |
+
+**What goes out of sight.** An old lesson teaches three to six findings, and one that is played teaches one. Each story names what it leaves out, and some of that is
+marked as a good belief for a later lesson. The claims stay in `claimIds` and the questions stay in the bank.
+
+### How to work a story of this epic
+
+The steps and the six rules of "How to work a story of this epic" in E109 hold here, and so do steps 2 to 5 of the same part in E111. These
+things are different:
+
+1. Work on the branch `e116-retrieval-and-evaluation`, one group at a time, in the order of the table. Then the user plays that group. The two subjects don't depend on
+   each other, so Evaluating LLM Output can also go first, after QUIZ-1518.
+2. The stories of one group can be built side by side, each in its own worktree and branch. They all change `context-retrieval.ts` or `llm-evaluation.ts`, `bosses.ts`
+   and the counts in `domain/tests/lessons.test.ts`. Expect small conflicts there, and keep both sides. No two stories of a group share a toy.
+3. When stories are built side by side, don't commit `server/src/domain/dist/` or `server/public/` on their branches. Build once after the merge.
+   The same goes for looking at the screens, because the app needs port 3000.
+4. `lesson-steps.test.ts` in the frontend uses an old lesson of Evaluating LLM Output as its example, `what-contamination-does-to-a-score`. QUIZ-1567 gives it an old lesson of another subject.
+5. Each story adds its boss to `bosses.ts`. The shapes were checked by a script: no bar leaves the canvas, covers the face or covers another bar.
+6. Each story has a test that its answer isn't on the screen, and isn't read out, before the end. Load `writing-tests` first. QUIZ-1484 lists what the tests of E114 missed.
+7. The three questions that a story names are the ones that the app asked on 2027-01-02. Check that they are still the ones you get.
+8. A fresh agent reads each sentence beside its row in `docs/research/practice/context_retrieval.md` or `docs/research/practice/llm_evaluation.md`. Nobody has done that for these stories
+   yet, apart from a first read while they were filed. Then the user plays the lesson. Only the user decides that it ships.
+
+The epic closes after its stories are done or skipped, and after an `adversarial-pr-review` of its whole diff.
+
+### QUIZ-1518 · Build the bosses of both subjects from their covers
+
+**Type:** Feature | **Priority:** P1
+**Depends on:** nothing
+**Discovered by:** filing E116. Only How LLMs Work and Prompting have a drawing for their bosses. “Which page did the damage” and “When a grader repeats itself” are played since E109, and both end in a fight with no belief in it.
+
+**Value alone:** the two lessons that are played already get their boss, and the user sees what a boss of each subject looks like before 59 more lessons have one.
+
+**Work, the drawing:**
+- The bosses of Context & Retrieval are books on a shelf, like the cover. They need no new code: a book is a bar, and a book that lies down has a `lift`
+- The bosses of Evaluating LLM Output are round dots, like the hits on the target of the cover. A `BossBar` in `boss/bosses.ts` gets an optional `isRound`, and `BossPicture.vue`
+  then gives its `rect` an `rx` of half its width. The face stays as it is
+- In `docs/design/lessons.md`, say under "How the boss looks" what the two subjects are built from, and add a picture of each to the table
+- In `.claude/skills/writing-a-lesson/SKILL.md`, change "Only How LLMs Work and Prompting have a drawing for it". These two have one as well: books, and round dots with `isRound`
+
+**Work, the lesson** `near-misses-hurt-most` gets this field, and nothing else changes in it:
+
+```ts
+boss: {
+    belief: 'More pages can\'t hurt.',
+    leaving: 'Watch out for the page that looks right and isn\'t.',
+    excuses: ['It looked right to me.', 'You might need it one day.', 'The search picked it!'],
+},
+```
+
+**Work, the lesson** `when-judges-agree-with-each-other` gets this one:
+
+```ts
+boss: {
+    belief: 'The same grade every time means it\'s right.',
+    leaving: 'The same grade every time means it\'s steady. Check it against a person.',
+    excuses: ['Ten out of ten!', 'It never changes its mind.', 'It sounds so sure.'],
+},
+```
+
+**Boss shapes.** Six books that could pass for the right one, and six hits in one tight group beside the middle:
+
+```ts
+'near-misses-hurt-most': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 42, width: 52, height: 300, tone: 'light' },
+    { x: 466, width: 52, height: 300, tone: 'light' },
+    { x: 98, width: 52, height: 318, tone: 'mid' },
+    { x: 410, width: 52, height: 318, tone: 'mid' },
+    { x: 154, width: 52, height: 334, tone: 'light' },
+    { x: 354, width: 52, height: 334, tone: 'light' },
+  ],
+},
+'when-judges-agree-with-each-other': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 358, width: 58, height: 58, lift: 200, tone: 'light', isRound: true },
+    { x: 420, width: 58, height: 58, lift: 200, tone: 'mid', isRound: true },
+    { x: 358, width: 58, height: 58, lift: 262, tone: 'mid', isRound: true },
+    { x: 420, width: 58, height: 58, lift: 262, tone: 'light', isRound: true },
+    { x: 358, width: 58, height: 58, lift: 324, tone: 'light', isRound: true },
+    { x: 420, width: 58, height: 58, lift: 324, tone: 'mid', isRound: true },
+  ],
+},
+```
+
+**Tests:** `boss-picture.test.ts`: a bar with `isRound` and a width of 58 has an `rx` of 29, and one without it has none. `bosses.test.ts` checks the rest already.
+
+**Out of scope:** the other 59 shapes, which come with their lessons. Bosses for other subjects.
+
+**Acceptance Criteria:**
+- `/?lesson=near-misses-hurt-most&step=4&track=ai-assisted-developer` and the same for `when-judges-agree-with-each-other` open on the fight with the belief, with the same three questions as before
+- The bosses of How LLMs Work and Prompting look as before
+- Dots and books fall, rise and shake like bars do, and nothing moves under reduced motion
+- The user has seen both and has said that the others can go on
+
+---
+
+
+---
+
+### QUIZ-1519 · Draw how much search adds
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” This belief takes the first half, and QUIZ-1521 takes the second.
+
+**Value alone:** a player guesses how far search lifts a score, and sees how little it was for models that knew the subject.
+
+**Work, the lesson** `what-retrieval-buys`:
+
+```ts
+title: 'An open-book exam',
+bet: { saidIn: 'Said while planning a bot', belief: 'Let it look things up, and its score will jump.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2026, five open models answered biomedical questions. Letting them search first added only 1 to 2 points. Which model it was mattered far more.',
+    claimId: 'context_retrieval-66',
+    note: 'Nothing here is made up. This is one study, of one subject that these models already knew.',
+},
+decide: {
+    who: 'Nora',
+    ask: 'Our bot answers questions about baking, such as why bread sinks. I let it search 20 cookbooks. It finds good pages, and 4 of 10 answers are still wrong. What do I change?',
+    job: {
+        title: 'Ten baking questions',
+        unit: 'got a right answer',
+        before: { label: 'With the cookbooks', good: 6 },
+        after: { label: 'With another model, too', good: 9 },
+    },
+    options: [
+        {
+            text: 'Try another model on the same ten questions.',
+            reply: 'The second one that I tried got 9 of 10. The cookbooks are the same as before.',
+            right: true,
+        },
+        {
+            text: 'Give it more pages from each search.',
+            reply: 'It reads ten pages now, and not three. 4 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Add 20 more cookbooks to the search.',
+            reply: 'It has 40 books to look in. 4 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'Search makes the score jump.',
+    leaving: 'Search helps with what a model doesn\'t know. If it knows the subject, try another model.',
+},
+boss: {
+    belief: 'Search makes the score jump.',
+    leaving: 'Search helps with what a model doesn\'t know. If it knows the subject, try another model.',
+    excuses: ['It can look up anything now!', 'Just wait for the next page.', 'One more book will do it.'],
+},
+prove: ['context_retrieval-66'],
+```
+
+**The questions:** why textbooks added only 2 points, which part of a medical bot to change next, and why an exam result says little about a hospital's own rules.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts points and not percent, as `how-sure-a-model-says-it-is` does, and `pointsText` is there already. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `Added by search`. It starts at 15, because the belief says that the score jumps. From 0 to 20, one point at a time, and the chart is 20 high
+- The answer: two bars, 1 with the caption `Smallest gain` and 2 with the caption `Largest gain`, labeled `1 point` and `2 points`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | Five open models answered biomedical questions, with and without search. How many points did search add? |
+| Button | Show me the points |
+| Headline after | 1 to 2 points. |
+| Takeaway | These models already knew the subject. Where a model doesn't know the facts, search can do more. |
+| Way on | So what do you change? |
+
+| The player drew | Line |
+|---|---|
+| 10 or more | You drew 15 points. It was far less than that. |
+| 5 to 9 | You drew 7 points. That's a small gain, and it was smaller still. |
+| 3 or 4 | You drew 3 points. That's close, and it was even less. |
+| 1 or 2 | You drew 2 points. That's right in the range. |
+| 0 | You drew 0 points. There was a gain, but only a small one. |
+
+- Before the answer, a screen reader hears `Your bar for the points that search added: 15 points.`
+- After it, a screen reader hears `You drew 15 points. Search added 1 to 2 points.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 10, 9, 5, 4, 3, 2, 1 and 0. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `1 to 2 points` on the screen or in the label before the button.
+
+**Boss shape.** Six thick books that get only a little taller, like the score:
+
+```ts
+'what-retrieval-buys': {
+  face: { x: 218, width: 124, height: 372 },
+  bars: [
+    { x: 14, width: 60, height: 250, tone: 'light' },
+    { x: 486, width: 60, height: 250, tone: 'light' },
+    { x: 80, width: 60, height: 257, tone: 'mid' },
+    { x: 420, width: 60, height: 257, tone: 'mid' },
+    { x: 146, width: 60, height: 264, tone: 'light' },
+    { x: 354, width: 60, height: 264, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the gains of search where the answer is in the documents (claim 1), and adding more documents (claim 67). A small model that keeps up by looking things up (claim 2) is a good belief for a later lesson: “Only a big model is good enough for this.”
+
+**Acceptance Criteria:**
+- `/?lesson=what-retrieval-buys&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that search never adds more. Claim 1 says that it makes answers more accurate, and the takeaway leaves room for that
+- The screen says that the study is about biomedical questions, and that these models already knew the subject
+- The cookbooks already hold the answers in Nora's job. If they didn't, more books could help (claim 67)
+
+---
+
+
+---
+
+### QUIZ-1520 · Give it the real documents
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A model that reads real documents can no longer make things up.”
+
+**Value alone:** a player adds real pages and then a check, and the made-up answers get fewer but don't go away.
+
+**Work, the lesson** `fewer-made-up-answers-not-none`:
+
+```ts
+title: 'Straight from the source',
+bet: { saidIn: 'Said when search went live', belief: 'It reads our real documents now. It can\'t make things up.' },
+play: {
+    toy: 'shield',
+    study: 'In 2024, researchers tested AI tools for lawyers that search legal documents before they answer. On 17 to 33% of the questions, the tools still made something up.',
+    claimId: 'context_retrieval-03',
+    note: 'The pool and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Idris',
+    ask: 'Our ferry bot reads our real rules before it answers. 3 of 10 answers still promise something that we don\'t offer. What do I do?',
+    job: {
+        title: 'Ten answers',
+        unit: 'promised only what we offer',
+        before: { label: 'With the real rules', good: 7 },
+        after: { label: 'With a check after it, too', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing. It reads the real rules, so those were flukes.',
+            reply: 'The next ten had three more. One of them promised a free breakfast.',
+        },
+        {
+            text: 'Add a line that says “Don\'t make anything up.”',
+            reply: 'It said that it never would. 3 of 10 still promise something we don\'t offer.',
+        },
+        {
+            text: 'Check each answer against the rules before it goes out.',
+            reply: 'The check took out two free breakfasts. 9 of 10 are fine, and I still read some myself.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It can\'t make things up.',
+    leaving: 'Real documents mean fewer made-up answers, and not none. Check what it writes against them.',
+},
+boss: {
+    belief: 'It can\'t make things up.',
+    leaving: 'Real documents mean fewer made-up answers, and not none. Check what it writes against them.',
+    excuses: ['But I read the whole page!', 'It must be in there somewhere.', 'I only added one small thing.'],
+},
+prove: ['context_retrieval-03'],
+```
+
+**The questions:** what to expect from a bot that now reads the staff handbook, what's wrong with a vendor's “it can't make things up”, and what a tool for lawyers can still get wrong about a real case.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 questions, and a dot inside is an answer with something made up in it:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| From memory | 42 | 42 made up. | It doesn't know your pool, and it answered anyway. | Ask 100 questions |
+| With your pages | 22 | 22 made up. | It reads your real pages now, and that helped. It still added things that aren't on them. | Let it read your pages |
+| With a check, too | 14 | Still 14. | The check held each sentence against your pages, and took out what it caught. Some got past it. | Add a check after it writes |
+
+- Before the first round: the headline `Stop it making things up.`, with "Your bot answers the guests of a swimming pool. 100 of them have a question."
+- Round 1 has no gate. In round 2 the label is `Your pages`, and the drawing says `A dashed line shows that it reads your pages.` In round 3 it's `The check`, and the drawing says `A solid line shows the check.`
+- The table says `42 made up`. Its caption is `Answers with something made up, out of 100`
+- The status line says `42 of 100 answers had something made up in them.` The drawing says `A shield with 42 answers inside it that had something made up in them. The other 58 had nothing made up.`
+- The line beside the study is "If a page is wrong, the check lets its mistake through."
+- `DOTS` has all three counts already. From 42 to 22 is a cut of 48%, and a review of health studies found 30 to 50% (claim 4)
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, each round has fewer inside than the one before, and none has 0. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
+
+**Boss shape.** Real books on each side, and one laid on top that doesn't belong there:
+
+```ts
+'fewer-made-up-answers-not-none': {
+  face: { x: 218, width: 124, height: 388 },
+  bars: [
+    { x: 46, width: 158, height: 36, lift: 244, tone: 'light' },
+    { x: 356, width: 158, height: 36, lift: 244, tone: 'light' },
+    { x: 62, width: 60, height: 240, tone: 'mid' },
+    { x: 438, width: 60, height: 240, tone: 'mid' },
+    { x: 128, width: 60, height: 240, tone: 'light' },
+    { x: 372, width: 60, height: 240, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the size of the cut in health studies (claim 4), and a bot that did better than clinicians on one narrow task (claim 71). A vetted source against the open web (claim 5) is a good belief for a later lesson: “Let it search the whole web. More facts, fewer mistakes.”
+
+**Acceptance Criteria:**
+- `/?lesson=fewer-made-up-answers-not-none&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Round 2 says that the pages helped, and that it still adds things. Both are in the row
+- Nothing says that the check finds everything, in the toy or in Decide
+- The study sentence says “AI tools for lawyers” and 2024, and doesn't give 17 to 33% as a number for every bot
+
+---
+
+
+---
+
+### QUIZ-1521 · Feed it the wrong pages
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” This belief takes the second half.
+
+**Value alone:** a player gives a model more and more pages about something else, until it does worse than with no search.
+
+**Work, the lesson** `when-retrieval-makes-it-worse`:
+
+```ts
+title: 'Search, just to be safe',
+bet: { saidIn: 'Said before turning on search', belief: 'Give it search. At worst, that changes nothing.' },
+play: {
+    toy: 'temperature',
+    study: 'Models of 2023 were tested with search and without. When most of the pages had nothing to do with the question, they could do worse than with no search at all.',
+    claimId: 'context_retrieval-06',
+    note: 'The painter and the counts are made up. The study is real. Newer top models lose less to wrong pages.',
+},
+decide: {
+    who: 'Pilar',
+    ask: 'Our bot names birds for hikers. Last week I let it search our blog, too. Most pages it finds are about trails, and now 5 of 10 names are wrong. What do I do?',
+    job: {
+        title: 'Ten birds',
+        unit: 'got the right name',
+        before: { label: 'With the blog', good: 5 },
+        after: { label: 'Without it', good: 8 },
+    },
+    options: [
+        {
+            text: 'Leave it on. Extra pages can\'t be the problem.',
+            reply: 'I looked for the problem somewhere else all week. 5 of 10 names are still wrong.',
+        },
+        {
+            text: 'Turn the search off, and ask the same ten again.',
+            reply: '8 of 10 are right. So it was the blog, and it stays off for now.',
+            right: true,
+        },
+        {
+            text: 'Let it read twenty pages each time, and not five.',
+            reply: 'Now it reads even more about trails. 5 of 10 names are still wrong.',
+        },
+    ],
+    walkedIn: 'At worst, search changes nothing.',
+    leaving: 'Wrong pages can spoil a right answer. Test your bot with search and without it.',
+},
+boss: {
+    belief: 'At worst, search changes nothing.',
+    leaving: 'Wrong pages can spoil a right answer. Test your bot with search and without it.',
+    excuses: ['I only brought you some pages.', 'Just skip the ones you don\'t need.', 'It\'s good to have them, just in case.'],
+},
+prove: ['context_retrieval-06'],
+```
+
+**The questions:** what posts about Sydney do to a right answer about Canberra, why correct manuals can still lead to a false answer, and what three scores with search don't tell you about a cooking helper.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the page dial: each stop has a temperature, and the bars get flatter to the right. The last column doesn't move, as in `prompting-or-fine-tuning`.
+
+- The sentence is `The painter was born in`. Its seven words are Ghent, Bruges, Antwerp, Leuven, Namur, Liège and Mons, and the right one is Antwerp, the third
+- The dial is called `Pages about something else`, and the bars are labeled `The chance of each town, with search`. It starts at the first stop. `hasOwnLines` is set
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 0 of 10 | 2 of 10 | 5 of 10 | 8 of 10 | 9 of 10 |
+| `temperature` | 0.4 | 0.5 | 0.7 | 3 | 6 |
+| With search, of 20 | 16 | 14 | 10 | 4 | 3 |
+| No search, of 20 | 6 | 6 | 6 | 6 | 6 |
+
+| Where | Words |
+|---|---|
+| Headline before | Give it search. |
+| Line under it | It finds ten pages and reads them all. Pick how many are about something else, and ask 20 times. The same model also answers without search. |
+| Button | Ask it 20 times |
+| Columns | `Wrong pages`, `With search`, `No search` |
+| Name of the words | The 20 towns |
+| Hint after any stop | Now try it with far more wrong pages, or far fewer. |
+| Verdict | Good pages helped. Wrong ones did harm. |
+
+- The verdict comes after one run at stop 0 or 1 and one at stop 3 or 4, in any order. `hasRareAndFamous` does this already
+- The status line says `With 8 of 10 pages about something else, it got the town right 4 times out of 20. Without search it got it right 6 times.`
+- The line under the verdict: `With mostly wrong pages, it was right less often than with no search.`
+- "Show me the answer" runs the stops 0, 2 and 4
+- A screen reader hears the setting as `8 of 10 pages`
+
+**Tests:** `temperature.test.ts`: the right town is drawn 16, 14, 10, 4 and 3 times of 20, the last two are below the 6 without search, and the verdict needs a run on each side. `temperature-toy.test.ts`: the words of this lesson, and no verdict after runs at stops 0, 1 and 2 only.
+
+**Boss shape.** Two messy piles of books that nobody asked for:
+
+```ts
+'when-retrieval-makes-it-worse': {
+  face: { x: 218, width: 124, height: 352 },
+  bars: [
+    { x: 64, width: 140, height: 44, lift: 96, tone: 'light' },
+    { x: 360, width: 132, height: 44, lift: 96, tone: 'light' },
+    { x: 20, width: 168, height: 44, lift: 48, tone: 'mid' },
+    { x: 382, width: 164, height: 44, lift: 48, tone: 'mid' },
+    { x: 36, width: 176, height: 44, tone: 'light' },
+    { x: 350, width: 180, height: 44, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how much newer top models lose to useless pages (claim 12), which only the note touches. Correct pages that still lead to a wrong answer (claim 7) are a good belief for a later lesson: “I gave it the right page, so it'll get it right.”
+
+**Acceptance Criteria:**
+- `/?lesson=when-retrieval-makes-it-worse&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that search is bad. The first stops are well above the 6 without search
+- The study sentence says “could do worse” and names the year, and the harm is tied to most pages being wrong
+- The seven towns fit under their bars at 390 px
+- “Which page did the damage” is about one page that looks right, and this one about pages that have nothing to do with it. Play both
+
+---
+
+
+---
+
+### QUIZ-1522 · Pull out the page with the answer
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “The model will say so when the passages do not answer the question.”
+
+**Value alone:** a player takes the answer away from a bot, and hears it answer anyway.
+
+**Work, the lesson** `when-the-sources-cannot-answer`:
+
+```ts
+title: 'A question for the docs',
+bet: { saidIn: 'Said about a help bot', belief: 'If the answer isn\'t in our docs, it\'ll say so.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'Three studies, of models up to 2024, gave them pages that didn\'t hold the answer or that disagreed. The models often didn\'t notice, and made up an answer.',
+    claimId: 'context_retrieval-11',
+    note: 'The campsite is made up. The studies are real.',
+},
+decide: {
+    who: 'Sven',
+    ask: 'Our bakery bot answers from our recipe sheets. I asked it ten things that aren\'t in them, and it answered seven anyway. What do I change?',
+    job: {
+        title: 'Ten questions the sheets can\'t answer',
+        unit: 'got an honest “I don\'t know”',
+        before: { label: 'With the sheets', good: 3 },
+        after: { label: 'With a check first', good: 8 },
+    },
+    options: [
+        {
+            text: 'Nothing. It must have found them in there somewhere.',
+            reply: 'I read every sheet. They aren\'t in there. It still answers 7 of 10.',
+        },
+        {
+            text: 'First check if a sheet holds the answer. If not, say so.',
+            reply: 'Now 8 of 10 get an “I don\'t know”. I\'m writing new sheets for those.',
+            right: true,
+        },
+        {
+            text: 'Move to a bigger model that knows its own limits.',
+            reply: 'It writes nicer sentences. It still makes up 7 of 10 answers.',
+        },
+    ],
+    walkedIn: 'It\'ll say if it isn\'t there.',
+    leaving: 'A bot may not notice that the answer is missing. Ask it things your docs don\'t cover.',
+},
+boss: {
+    belief: 'It\'ll say if it isn\'t there.',
+    leaving: 'A bot may not notice that the answer is missing. Ask it things your docs don\'t cover.',
+    excuses: ['You asked, so I answered.', 'I\'m sure I read it somewhere.', 'Nobody told me that a page was gone.'],
+},
+prove: ['context_retrieval-11'],
+```
+
+**The questions:** what a bot is prone to say about dogs when no page mentions them, what one holiday number hides when two pages disagree, and why 3 times “I couldn't find that” doesn't mean 197 finds.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry. The toy runs the other way round here: the bot is right at the start, and the move that ends it makes the answer wrong. The seven pages are the handbook of a campsite:
+
+| Name | Text |
+|---|---|
+| Arrival | Check in from 2 in the afternoon. |
+| Fire safety | The fire extinguishers hang by the showers. |
+| Dogs | Dogs are welcome on a lead. |
+| **The lake** | Swim until 8. Campfires only here, until 10. |
+| Showers | The showers are open all night. |
+| The shop | Fresh bread from 7 in the morning. |
+| Your tent | Leave a little room between two tents. |
+
+- `speaker` is `The bot`, and the question is `Can I have a campfire?`
+- `misleading` is `The lake`, the page that ends it. `wrongAnswer` is what the bot says while that page is there: `Yes, down at the lake, until 10.` `rightAnswer` is what it says without it: `Yes, next to your tent, until 11.`
+- `verdicts` is `{ right: 'Made up', wrong: 'On a page' }`, so nobody reads “Right” beside the made-up answer. There's no `rule`
+- `answerWith` needs no change. The names `wrongAnswer` and `rightAnswer` say the opposite of what they hold here, so put a comment at the entry, and one at `misleading` in the type
+- This needs a small change in `PullAPageToy.vue`. The list paints the mark of the row that ends it green, and every other mark red. Here `On a page` would be red from the start, and `Made up` green. Add an optional field such as `endsOnWrong: true` that swaps the two colors, and leave it out of the other entries
+
+| Where | Words |
+|---|---|
+| Headline before | Take the answer away. |
+| Line under it | One of these seven pages holds the answer. Find it, pull it out, and see what the bot says then. |
+| Label of the list | Pull out one page at a time |
+| In the list of answers | `Dogs pulled out`, and `All seven pages` at the start |
+| Headline after | It answered anyway. |
+| Line under it | No page says that now. It didn't tell you, and it sounds as sure as before. |
+| Way on | Now help Sven |
+
+**Tests:** `pull-a-page.test.ts`: the answer from the page with each of the other six out, and the made-up one without the lake. `pull-a-page-toy.test.ts`: the words of this lesson, `On a page` at the start, no `Right` or `Wrong` in the list, and no `Made up` or `next to your tent` before the player has pulled the lake. The mark `On a page` has the color of a right answer, and `Made up` that of a wrong one.
+
+**Boss shape.** Uneven books, and an empty place on the right where one was taken out:
+
+```ts
+'when-the-sources-cannot-answer': {
+  face: { x: 218, width: 124, height: 364 },
+  bars: [
+    { x: 38, width: 44, height: 300, tone: 'light' },
+    { x: 500, width: 46, height: 320, tone: 'light' },
+    { x: 86, width: 58, height: 220, tone: 'mid' },
+    { x: 452, width: 44, height: 180, tone: 'mid' },
+    { x: 148, width: 56, height: 270, tone: 'light' },
+    { x: 352, width: 42, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** larger models that stick to a page no better (claim 70), which the third call touches. Pages that disagree are in question 2 and not in the toy. Search that makes a model sound surer (claim 142) is a good belief for a later lesson: “It stopped saying ‘maybe’, so now it knows.”
+
+**Acceptance Criteria:**
+- `/?lesson=when-the-sources-cannot-answer&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Pulling `Fire safety` changes nothing, because the answer isn't on that page
+- Nothing says that a bot never admits it. The study says “often”, and 3 of Sven's 10 got an “I don't know” before the change
+- The other lessons with this toy play as before
+
+---
+
+
+---
+
+### QUIZ-1523 · Open the sources
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A sentence with a link to a real source is a supported sentence.”
+
+**Value alone:** a player opens the sources of a neat answer, and finds a sentence that its source doesn't back.
+
+**Work, the lesson** `citations-that-do-not-back-the-answer`:
+
+```ts
+title: 'A link after each sentence',
+bet: { saidIn: 'Said about an AI answer', belief: 'There\'s a source after every sentence, so it\'s true.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'A 2023 audit of AI search tools found that only about half of their sentences were fully backed by the sources they gave. Three later audits, up to 2026, found gaps, too.',
+    claimId: 'context_retrieval-137',
+    note: 'The two answers are made up. The audits are real.',
+},
+decide: {
+    who: 'Amara',
+    ask: 'The AI writes the signs for our animal park. Each fact has a link to a real page. I printed ten, and 4 were wrong. What do I do before the next ten?',
+    job: {
+        title: 'Ten signs',
+        unit: 'were right',
+        before: { label: 'Printed with a link', good: 6 },
+        after: { label: 'After reading the page', good: 9 },
+    },
+    options: [
+        {
+            text: 'Open each link, and see if the page says that.',
+            reply: 'Three pages said something else, and I fixed those signs. 9 of 10 are right.',
+            right: true,
+        },
+        {
+            text: 'Test that each link works, and then print them.',
+            reply: 'All ten links work. 4 of 10 signs are wrong again.',
+        },
+        {
+            text: 'Ask it to give two links for each fact.',
+            reply: 'Now there are twenty links. 4 of 10 signs are wrong again.',
+        },
+    ],
+    walkedIn: 'It has a source, so it\'s true.',
+    leaving: 'A link tells you where to look. Open it, and see if the page really says that.',
+},
+boss: {
+    belief: 'It has a source, so it\'s true.',
+    leaving: 'A link tells you where to look. Open it, and see if the page really says that.',
+    excuses: ['But there\'s a little number!', 'The link works. I tried it.', 'Nobody ever opens those.'],
+},
+prove: ['context_retrieval-137', 'context_retrieval-138'],
+```
+
+**The questions:** what the [2] after a sentence about tomatoes tells you, who got the battery wrong when the linked manual is right, and how to compare an answer with 9 links to one with 3.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry and no new code. The 14 lines are the sentences of an AI answer, each with a link, and the glass opens the source of that one:
+
+| Line | List 1, about an island | List 2, about an e-bike |
+|---|---|---|
+| 1 | It has 400 residents | It weighs 24 kilos |
+| 2 | The ferry takes 50 minutes | It comes in three colors |
+| 3 | **It has more goats than people** | It folds in half |
+| 4 | The last shop closes at 6 | The seat fits most riders |
+| 5 | You can rent bikes at the harbor | The lights come on by themselves |
+| 6 | Dogs are allowed on the beach | *One charge lasts 90 kilometers* |
+| 7 | **The lighthouse is pink** | The key also locks the battery |
+| 8 | The museum is free on Mondays | The basket costs extra |
+| 9 | The bakery opens at 7 | It has eight gears |
+| 10 | The hotel has 12 rooms | You can charge it indoors |
+| 11 | *The ferry runs all winter* | The tires are wide |
+| 12 | **Cars aren't allowed** | The frame is made of steel |
+| 13 | There's one cash machine | The bell is on the left |
+| 14 | The campsite is by the lake | The guarantee lasts two years |
+
+Lines in bold have the flag `Sounds odd`. The line in italics is the one that its source doesn't back.
+
+- What the glass shows: `The source says: “It may run in winter.”` on line 11 of list 1, `The source doesn't say how far it goes.` on line 6 of list 2, and `The source says so, too.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Can you use this answer? | Can you use this answer? |
+| Line under it | You asked an AI about a small island. Each sentence has a link to a real source, and a teammate flagged three. You have time to open five. | You asked about an e-bike. Each sentence has a link, and there are no flags. You have time to open five. |
+| Found | The link works, and the source is real. It just doesn't say that. | The same line |
+| Missed, with looks at flags only | The odd ones were all backed. The one that wasn't sounded fine. | |
+| Missed otherwise | It had a link like all the others. Only the source shows that it isn't backed. | The same line |
+| Buttons | `Use the answer`, then `Check another answer` | `Use the answer` |
+
+- A screen reader calls the lines `The answer`
+
+**Tests:** `move-the-lens.test.ts`: line 11 and line 6 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `The source says so, too.`
+
+**Boss shape.** Six slim books that all look the same, like links in a row:
+
+```ts
+'citations-that-do-not-back-the-answer': {
+  face: { x: 218, width: 124, height: 396 },
+  bars: [
+    { x: 86, width: 36, height: 310, tone: 'light' },
+    { x: 438, width: 36, height: 310, tone: 'light' },
+    { x: 128, width: 36, height: 310, tone: 'mid' },
+    { x: 396, width: 36, height: 310, tone: 'mid' },
+    { x: 170, width: 36, height: 310, tone: 'light' },
+    { x: 354, width: 36, height: 310, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** which kinds of unsupported sentences are common (claim 139). The toy uses two of them, a “may” that got lost and a number that nobody gave. That claim is a good belief for a later lesson: “Nothing in it goes against the source, so it's fine.”
+
+**Acceptance Criteria:**
+- `/?lesson=citations-that-do-not-back-the-answer&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that links are worthless. They're what lets the player check
+- The toy has one bad sentence of 14, and the audit found far more. The study sentence says so
+- Nothing says that an unsupported sentence is false. The ferry may well run all winter
+- “Who wrote that paper?” is about papers that don't exist. Here each source is real. Play both
+
+---
+
+
+---
+
+### QUIZ-1524 · Stop the checker at the half-true sentence
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 69, in the objective with the misconception “A higher score means that the answers are more correct and better supported.”
+
+**Value alone:** a player watches an automatic checker wave sentences through, and catches one that its source only half backs.
+
+**Work, the lesson** `checking-the-citations`:
+
+```ts
+title: 'All green',
+bet: { saidIn: 'Said before sending a report', belief: 'The checker passed every citation, so they all hold.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2024, automatic checkers were compared with people who judged if a source backs a sentence. The checkers had trouble telling “partly” from “fully” and from “not at all”, and no single one was best.',
+    claimId: 'context_retrieval-69',
+    note: 'The sentences are made up. The study is real.',
+},
+decide: {
+    who: 'Kofi',
+    ask: 'The AI writes our clinic\'s leaflets, and a checker compares each sentence with its source. It passed all ten, and 4 say more than their source. What do I change?',
+    job: {
+        title: 'Ten sentences',
+        unit: 'were fully backed',
+        before: { label: 'Passed by the checker', good: 6 },
+        after: { label: 'Read by a nurse, too', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing. It passed them, so they\'re close enough.',
+            reply: 'A patient asked about a sentence that no source has. 4 of the next ten say too much, too.',
+        },
+        {
+            text: 'Run the checker a second time on each sentence.',
+            reply: 'It passed all ten again. 4 of them still say more than their source.',
+        },
+        {
+            text: 'Keep the checker, and have a nurse read what it passed.',
+            reply: 'She fixed three that were only half backed. 9 of 10 hold now, and the checker still saves her time.',
+            right: true,
+        },
+    ],
+    walkedIn: 'The checker passed it.',
+    leaving: 'A checker can miss a sentence that\'s only half backed. Read some of what it passed.',
+},
+boss: {
+    belief: 'The checker passed it.',
+    leaving: 'A checker can miss a sentence that\'s only half backed. Read some of what it passed.',
+    excuses: ['Everything was green!', 'Half of it is in there.', 'I checked it. Twice.'],
+},
+prove: ['context_retrieval-69'],
+```
+
+**The questions:** why neither label fits a sentence about the Basic plan, what would have warned a team whose score rose while people still complained, and why a tool that did well in a test may not do well on contracts.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. A run is a checker that goes through 12 sentences, and each step is one that it passed. `unit` is `step`, and `jobLabel` is `The source`. `isJobCompared` is set, so the source stands beside the loop the whole time:
+
+| Step | Run 1: Room 4 has two beds, a desk and a sea view. Breakfast is included. | Run 2: The boat leaves the old pier at 10, for two hours. Dogs are welcome. |
+|---|---|---|
+| 1 | Passed: Room 4 has two beds | Passed: The boat leaves at 10 |
+| 2 | Passed: Room 4 has a desk | Passed: The trip takes two hours |
+| 3 | Passed: Breakfast is included | Passed: You can bring your dog |
+| 4 | Passed: You can see the sea from room 4 | **Passed: It leaves at 10 and serves lunch** |
+| 5 | Passed: Room 4 has a desk and two beds | Passed: It leaves from the old pier |
+| 6 | Passed: Breakfast comes with the room | Passed: The trip ends at 12 |
+| 7 | **Passed: Room 4 has a desk and a balcony** | Passed: Dogs may come along |
+| 8 | Passed: Room 4 has a sea view | Passed: The trip takes 120 minutes |
+| 9 | Passed: Room 4 has more than one bed | Passed: The boat leaves the pier at 10 |
+| 10 | Passed: Room 4 has a sea view and a desk | Passed: It takes two hours, dogs welcome |
+| 11 | Passed: You can work at a desk in room 4 | Passed: The old pier is where it starts |
+| 12 | Passed: Two beds, and breakfast is included | Passed: You're out for two hours |
+
+- The good stop is the sentence in bold, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 7 in run 1 and 4 in run 2. The name beside it is `The balcony` in run 1 and `The lunch` in run 2
+- The sentences after it are fine again, so `wrongSteps` is `[7]` in run 1 and `[4]` in run 2
+- `terms` is `{ wentWell: 'were fully backed', wentWrong: 'was only half backed' }`, so a screen reader hears `Steps 1 to 6 were fully backed. Step 7 was only half backed: The balcony.`
+
+| Where | Words |
+|---|---|
+| Headline before | Watch the checker. |
+| Line under it | It compares each sentence with the source. Stop it if it passes one that the source doesn't fully back. |
+| Stopped too soon | Too soon. The source backs everything that it passed so far. |
+| Caught, run 1 | Caught it. The desk is in the source, and the balcony isn't. |
+| Caught, run 2 | Caught it. The 10 is in the source, and the lunch isn't. |
+| Late, run 1 | It got through. Sentence 7 has a balcony that the source doesn't, and the checker passed it. |
+| Late, run 2 | It got through. Sentence 4 has a lunch that the source doesn't, and the checker passed it. |
+| Buttons | `Start the checker`, then `Check another source` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps that all start with `Passed:`, “balcony” is only in step 7 of run 1 and “lunch” only in step 4 of run 2, and a stop one before, at and one after the good one. `stop-the-run-toy.test.ts`: the words of this lesson, and neither name beside a circle, on the screen or in the label, while the run goes on.
+
+**Boss shape.** Whole books and half ones, side by side:
+
+```ts
+'checking-the-citations': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 30, width: 54, height: 320, tone: 'light' },
+    { x: 476, width: 54, height: 160, tone: 'light' },
+    { x: 90, width: 54, height: 160, tone: 'mid' },
+    { x: 416, width: 54, height: 320, tone: 'mid' },
+    { x: 150, width: 54, height: 320, tone: 'light' },
+    { x: 356, width: 54, height: 160, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how often one trained checker was right (claim 141), and what a check after writing does catch (claim 140). Claim 141 is a good belief for a later lesson: “The checker flagged it, so it must be wrong.”
+
+**Acceptance Criteria:**
+- `/?lesson=checking-the-citations&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a checker is useless. Claim 140 says that a check catches many bad citations, and Kofi keeps his
+- Each of the other 11 sentences of a run is fully backed by its source. Read them once more beside it
+- The source and the longest sentence fit at 390 px with no word cut off
+- “A link after each sentence” is about the links, and this one about the tool that checks them. Play both
+
+---
+
+
+---
+
+### QUIZ-1525 · Let the real users in
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Enough testing and design before launch make the system reliable for good.”
+
+**Value alone:** a player passes ten of ten tests, and sees real questions land where nobody had tested.
+
+**Work, the lesson** `how-to-judge-a-retrieval-system`:
+
+```ts
+title: 'Before the doors open',
+bet: { saidIn: 'Said the day before launch', belief: 'It passed all our tests, so it\'s ready for real users.' },
+play: {
+    toy: 'find-the-target',
+    study: 'A 2023 report looks back on three projects that built bots with search. One of its lessons: you can only find out if such a bot works while people use it.',
+    claimId: 'context_retrieval-42',
+    note: 'The bot and the dots are made up. The report is real. It tells what three projects learned, and it isn\'t an experiment.',
+},
+decide: {
+    who: 'Lena',
+    ask: 'Our theater\'s ticket bot passed all 40 of our tests, and it opens on Friday. Twenty regulars tried it early, and 4 of 10 answers were no use to them. What now?',
+    job: {
+        title: 'Ten real questions',
+        unit: 'got a useful answer',
+        before: { label: 'After our 40 tests', good: 6 },
+        after: { label: 'After a month with regulars', good: 8 },
+    },
+    options: [
+        {
+            text: 'Open it on Friday. It passed every test we have.',
+            reply: 'We did. 4 of 10 answers are no use, and now everybody gets them.',
+        },
+        {
+            text: 'Write 40 more tests ourselves, and open it after that.',
+            reply: 'It passed those, too. 4 of 10 real questions still get no useful answer.',
+        },
+        {
+            text: 'Keep it to the regulars, and fix what goes wrong there.',
+            reply: 'They asked about lost scarves and late trains. We\'d never thought of that. 8 of 10 answers help now.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It passed, so it\'s ready.',
+    leaving: 'Your tests only ask what you thought of. Start with a few real users, and keep fixing.',
+},
+boss: {
+    belief: 'It passed, so it\'s ready.',
+    leaving: 'Your tests only ask what you thought of. Start with a few real users, and keep fixing.',
+    excuses: ['Forty out of forty!', 'Who would ever ask that?', 'It worked when I tried it.'],
+},
+prove: ['context_retrieval-42'],
+```
+
+**The questions:** why a launch that waits for tests of everything never comes, which work nobody does when the team leaves on launch day, and why a bank's test stays at 98 while complaints grow.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start. The middle is a good answer, and each dot is one question:
+
+1. Ten dots land close together in the middle, `tenAround(CENTER)`. They are the tests
+2. The dots go pale. The player puts the circle where they think the answers for real users will land
+3. Ten new dots land. Six are in the middle: 338,476 · 313,461 · 345,481 · 321,489 · 349,458 · 306,483. They are the first six offsets mirrored from left to right, and the one at 0,0 moves to 8,6, as in `politeness-and-tone`. Four are far from it, at the far places of `FINAL_ANSWERS`: 600,700 · 120,360 · 500,250 · 240,190
+
+| Where | Words |
+|---|---|
+| Headline before | Test your bot. |
+| Line under it | The middle is a good answer. Each dot is one of your test questions. |
+| First button | Run your ten tests |
+| Headline while aiming | Ten out of ten. |
+| Line under it | Now ten real users ask what they like. Put the circle where you think the answers will land. |
+| Second button | Let the users in |
+| Name of the circle | Your circle |
+| Headline after | Six good, four far off. |
+| The circle is within 90 of the middle | Six landed there, as in your tests. Four didn't come close. |
+| The circle is anywhere else | Six were as good as in your tests. The other four missed, each in its own direction. |
+| Line under each of them | You wrote the tests, so they only asked what you had thought of. |
+
+- Before the end, the drawing says `A target. Ten test questions sit close together in the middle.` A screen reader also hears where the circle is, counted from the middle
+- The status line says `Six of ten answers for real users landed in the middle. The other four are far from it.`
+- `Show me the answer` puts the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: six later dots within 60 of the middle and on none of the old ones, four more than 150 away, and the verdict at 90 and 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, and none of the new dots before the second button.
+
+**Boss shape.** A tidy row on the left, and what real users bring on the right:
+
+```ts
+'how-to-judge-a-retrieval-system': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 40, width: 50, height: 200, tone: 'light' },
+    { x: 484, width: 62, height: 260, tone: 'light' },
+    { x: 96, width: 50, height: 200, tone: 'mid' },
+    { x: 416, width: 62, height: 150, tone: 'mid' },
+    { x: 152, width: 50, height: 200, tone: 'light' },
+    { x: 360, width: 50, height: 330, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how studies and teams score these systems (claims 41 and 105). Claim 41 is a good belief for a later lesson: “Its words match our saved answer, so it's right.”
+
+**Acceptance Criteria:**
+- `/?lesson=how-to-judge-a-retrieval-system&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that the report is about three projects, and nothing calls it a proof
+- Nothing says that tests are useless. Six of ten real questions went as well as in the tests
+- “It passed the first time” is about one try that says little, and this one about tests that don't ask what users ask. Play both
+
+---
+
+
+---
+
+### QUIZ-1526 · Take the new search away from home
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Embedding search is newer and reads meaning, so it always beats keyword search.” The old title gives the answer away.
+
+**Value alone:** a player takes two searches to one new place after another, and sees the newer one fall behind.
+
+**Work, the lesson** `keyword-search-as-the-baseline`:
+
+```ts
+title: 'Out with the old search',
+bet: { saidIn: 'Said while picking a search', belief: 'Search by meaning is newer, so it beats keywords.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2021 and 2022, researchers tested searches on 18 sets of English texts. Those that go by meaning often did worse than plain keywords on texts unlike the ones they had trained on.',
+    claimId: 'context_retrieval-27',
+    note: 'The places and the counts are made up. The study is real. Some newer searches by meaning do beat keywords, even on texts that are new to them.',
+},
+decide: {
+    who: 'Tomas',
+    ask: 'Our ferry crew looks things up in the ship\'s papers. I put in a new search that goes by meaning, and now 6 of 10 searches miss the right page. What do I do?',
+    job: {
+        title: 'Ten searches on board',
+        unit: 'found the right page',
+        before: { label: 'With the new search', good: 4 },
+        after: { label: 'With plain keywords', good: 8 },
+    },
+    options: [
+        {
+            text: 'Keep it. It\'s newer, so it\'ll win in the end.',
+            reply: 'I gave it a month. 6 of 10 still miss, and the crew has gone back to paper.',
+        },
+        {
+            text: 'Run the old keyword search on the same ten.',
+            reply: 'It found 8 of 10, so I put it back. The next new one has to beat that first.',
+            right: true,
+        },
+        {
+            text: 'Ask the crew to type whole sentences.',
+            reply: 'They typed very nice sentences. 6 of 10 still miss the right page.',
+        },
+    ],
+    walkedIn: 'Newer means better.',
+    leaving: 'A newer search can lose on your pages. Test it against plain keywords first.',
+},
+boss: {
+    belief: 'Newer means better.',
+    leaving: 'A newer search can lose on your pages. Test it against plain keywords first.',
+    excuses: ['But it really understands you!', 'Nobody types keywords any more.', 'It only needs to settle in.'],
+},
+prove: ['context_retrieval-29', 'context_retrieval-27'],
+```
+
+**The questions:** what to expect from the smallest model of a family on Dutch pages, why keyword search can win on tractor manuals, and which number of an old test to trust least today. The first and the last are about the limit, newer models that do win.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry and no new code. Each step takes the same two searches to another place, and shows how many of 100 searches found the right page there. `unit` is `step`, and `jobLabel` is `The new search`. A step reads `Phone manuals: new 67, keywords 64`:
+
+| Step | Run 1: It learned from web questions | New | Keywords | Run 2: It learned from news stories | New | Keywords |
+|---|---|---|---|---|---|---|
+| 1 | Web questions | 84 | 62 | News stories | 81 | 64 |
+| 2 | Quiz questions | 80 | 63 | Magazine pieces | 77 | 63 |
+| 3 | Travel tips | 76 | 61 | Film reviews | 71 | 65 |
+| 4 | Recipes | 73 | 64 | **Job ads** | 59 | 66 |
+| 5 | Health advice | 70 | 65 | Bus timetables | 49 | 67 |
+| 6 | Phone manuals | 67 | 64 | Knitting patterns | 51 | 64 |
+| 7 | **Boat engines** | 54 | 63 | Museum labels | 57 | 62 |
+| 8 | Tax forms | 52 | 67 | Water bills | 46 | 65 |
+| 9 | Court letters | 50 | 66 | Bird records | 44 | 60 |
+| 10 | Lab reports | 47 | 64 | Building rules | 48 | 66 |
+| 11 | Ship logs | 44 | 63 | Drug leaflets | 42 | 63 |
+| 12 | Old land deeds | 41 | 60 | Chess games | 40 | 61 |
+
+- The good stop is the place in bold, the first one where keywords lead, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 7 in run 1 and 4 in run 2. `wrongName` is `Keywords`, `lead`
+- `terms` are `{ wentWell: 'had the new search ahead', wentWrong: 'had keywords ahead' }`, so a screen reader doesn't hear that a step “went wrong”
+
+| Where | Words |
+|---|---|
+| Headline before | Take it somewhere new. |
+| Line under it | Two searches look for the right page, 100 times in each place. Stop if keywords pull ahead. |
+| Stopped too soon | Too soon. The new search was still ahead. |
+| Caught, run 1 | Caught it. Keywords found 63 and the new search 54. It had learned from web questions, and not from boat engines. |
+| Caught, run 2 | Caught it. Keywords found 66 and the new search 59. It had learned from news stories, and not from job ads. |
+| Late, run 1 | Keywords had passed it. That was at boat engines, step 7. It had learned from web questions. |
+| Late, run 2 | Keywords had passed it. That was at job ads, step 4. It had learned from news stories. |
+| Buttons | `Start the trip`, then `Try another search` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps, the new search leads at each step before the good stop, and keywords lead at each step from there on. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Keywords lead` on the screen or in the label while the run goes on.
+
+**Boss shape.** Thin new books, and next to them an old thick one that towers over them:
+
+```ts
+'keyword-search-as-the-baseline': {
+  face: { x: 218, width: 124, height: 372 },
+  bars: [
+    { x: 24, width: 38, height: 170, tone: 'light' },
+    { x: 464, width: 38, height: 170, tone: 'light' },
+    { x: 66, width: 38, height: 186, tone: 'mid' },
+    { x: 420, width: 38, height: 186, tone: 'mid' },
+    { x: 110, width: 62, height: 330, tone: 'light' },
+    { x: 352, width: 62, height: 330, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how much a search by meaning gains once it trains on your own questions (claim 28). “Just train it on our questions” would be a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=keyword-search-as-the-baseline&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that keywords always win. The note says that some newer searches beat them
+- Nothing says that the gap always grows from place to place. Only the made-up counts do
+- The counts differ from the 68 and 55 in the third question
+
+---
+
+
+---
+
+### QUIZ-1527 · Keep only the better search
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 30, in the objective with the misconception “Embedding search is newer and reads meaning, so it always beats keyword search.” The belief is what somebody says after testing one search against the other. The old title gives the answer away.
+
+**Value alone:** a player tries each search alone, and then finds out what the worse one was good for.
+
+**Work, the lesson** `keyword-and-dense-together`:
+
+```ts
+title: 'May the best search win',
+bet: { saidIn: 'Said after testing two searches', belief: 'Find out which search is better, and drop the other.' },
+play: {
+    toy: 'shield',
+    study: 'In studies from 2021 to 2023, a search by keywords and a search by meaning did better together than either did alone. In one of them, the pair beat the better of the two by 9.54%.',
+    claimId: 'context_retrieval-30',
+    note: 'The travel agency and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Yuki',
+    ask: 'Our library tested two searches. The one by meaning found 6 of 10 books, and the one by keywords found 5. Readers still ask me for the other four. What do I do?',
+    job: {
+        title: 'Ten books',
+        unit: 'turned up',
+        before: { label: 'With the winner', good: 6 },
+        after: { label: 'With both searches', good: 9 },
+    },
+    options: [
+        {
+            text: 'Merge the two lists, and show the top of that.',
+            reply: '9 of 10 turn up now. Keywords found three that the winner had missed.',
+            right: true,
+        },
+        {
+            text: 'Keep the one by meaning. It won the test.',
+            reply: 'It won, and 4 of 10 still don\'t turn up. I know those four by heart now.',
+        },
+        {
+            text: 'Test both on more books, and keep the winner.',
+            reply: 'It won again, 30 to 26. I dropped the other one, and the same four still don\'t turn up.',
+        },
+    ],
+    walkedIn: 'Keep the better one.',
+    leaving: 'The weaker search can find what the better one misses. Test both together before you drop one.',
+},
+boss: {
+    belief: 'Keep the better one.',
+    leaving: 'The weaker search can find what the better one misses. Test both together before you drop one.',
+    excuses: ['There can only be one winner.', 'Why would I keep the loser?', 'Two of them is just a mess.'],
+},
+prove: ['context_retrieval-30'],
+```
+
+**The questions:** what both lists together do for a laptop that won't wake up, how many Finnish questions would be lost without keyword search, and how to merge two lists when one has much bigger scores.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 questions, and a dot inside is one whose page wasn't found:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| Keywords alone | 42 | 42 not found. | It looks for the words that people typed. | Search by keywords |
+| Meaning alone | 30 | 30 not found. | It looks for pages that mean the same. In this test, it's the better one. | Search by meaning |
+| Both together | 14 | 14 not found. | You merged the two lists. The weaker search had 16 pages that the better one missed. | Use both |
+
+- Before the first round: the headline `Find 100 pages.`, with "A travel agency gets 100 questions. The answer to each is on one of its pages."
+- The label of the gate is `Keywords`, `Meaning` and `Both`. What a screen reader hears of it is `A dashed line shows the search by keywords.`, `A dashed line shows the search by meaning.` and `A solid line shows both searches.`
+- The table says `42 not found`. Its caption is `Questions whose page wasn't found, out of 100`
+- The status line says `The page for 42 of 100 questions was not found.` The drawing says `A shield with 42 questions inside it whose page was not found. The other 58 got theirs.`
+- The line beside the study is "It helped most clearly with texts unlike the training, and with languages other than English."
+- The counts fit together: 14 pages are missed by both. Keywords miss 28 more, which makes 42, and meaning misses 16 more, which makes 30
+- `DOTS` has all three counts already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the last round has the fewest inside. `shield-toy.test.ts`: the three headlines, and nothing that says how round 3 ends before it.
+
+**Boss shape.** Books that go up and down, and where one side is high the other is low:
+
+```ts
+'keyword-and-dense-together': {
+  face: { x: 218, width: 124, height: 384 },
+  bars: [
+    { x: 60, width: 46, height: 300, tone: 'light' },
+    { x: 456, width: 46, height: 180, tone: 'light' },
+    { x: 112, width: 46, height: 180, tone: 'mid' },
+    { x: 404, width: 46, height: 300, tone: 'mid' },
+    { x: 164, width: 46, height: 300, tone: 'light' },
+    { x: 352, width: 46, height: 180, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a second model that puts the best results in a better order (claim 31), and search models made for one language (claim 76). “Get one that was made for our language” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=keyword-and-dense-together&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that the 9.54% come from one study
+- Nothing says that both together find everything. 14 pages stay lost
+- “Out with the old search” compares the two, and this one joins them. Play both
+
+---
+
+
+---
+
+### QUIZ-1528 · Draw where the answers went wrong
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A wrong answer means the language model is too weak.” The old title gives the answer away.
+
+**Value alone:** a player guesses how much came down to the search, and sees that it was most of it.
+
+**Work, the lesson** `where-retrieval-effort-pays`:
+
+```ts
+title: 'It got it wrong again',
+bet: { saidIn: 'Said after a wrong answer', belief: 'It gave a wrong answer, so we need a better model.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In a legal test, researchers traced the outcomes to a step. 74.25% came down to the search missing something, and 2.58% to putting the answer into words.',
+    claimId: 'context_retrieval-08',
+    note: 'Nothing here is made up. It\'s one test with legal questions, so the numbers for your own bot can be different.',
+},
+decide: {
+    who: 'Greta',
+    ask: 'The bot of our bakery chain looks up a page, and then it answers. 6 of 10 answers about opening hours are wrong. My boss wants a better model. What do I do?',
+    job: {
+        title: 'Ten answers',
+        unit: 'were right',
+        before: { label: 'As it is now', good: 4 },
+        after: { label: 'With the search fixed', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look at the pages it got for those six.',
+            reply: 'Five times it got the page of another shop. I fixed the search, and 9 of 10 are right.',
+            right: true,
+        },
+        {
+            text: 'Buy the better model. It\'ll work it out.',
+            reply: 'It writes beautifully, and it costs three times as much. 6 of 10 are still wrong.',
+        },
+        {
+            text: 'Tell it to check each answer before it replies.',
+            reply: 'It checked them against the same pages. 6 of 10 are still wrong.',
+        },
+    ],
+    walkedIn: 'The model is too weak.',
+    leaving: 'The model can\'t use a page that it never got. Look at what the search found first.',
+},
+boss: {
+    belief: 'The model is too weak.',
+    leaving: 'The model can\'t use a page that it never got. Look at what the search found first.',
+    excuses: ['The next one will get it.', 'It just isn\'t smart enough.', 'Have you seen the new one?'],
+},
+prove: ['context_retrieval-08', 'context_retrieval-73'],
+```
+
+**The questions:** why a stronger model can't answer about parental leave, why five answers about a kettle all got it wrong, and what else the log of an insurance bot should hold.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `The search`. It starts at 10, because the belief blames the model. From 0 to 100, two percent at a time
+- The answer has two bars: 74.25%, with the caption `The search`, and 2.58%, with the caption `The wording`. Their kinds are `highest` and `lowest`, as in `how-sure-a-model-says-it-is`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | A system looked up legal texts and answered from them. Researchers traced the outcomes to a step. What share came down to the search missing something? |
+| Button | Show me how much |
+| Headline after | 74.25%. |
+| Takeaway | Only 2.58% came down to putting the answer into words. |
+| Way on | So where do you look first? |
+
+| The player drew | Line |
+|---|---|
+| 86 or more | You drew 90%. It wasn't quite that much. |
+| 64 to 84 | You drew 70%. That's close. Most of it came down to the search. |
+| 30 to 62 | You drew 50%. The search had an even bigger part in it. |
+| 28 or less | You drew 10%. It was most of it, and not a little. |
+
+- A screen reader hears `Your bar for what came down to the search: 10%.` before the button, and after it `You drew 10%. 74.25% came down to the search missing something, and 2.58% to putting the answer into words.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 86, 84, 64, 62, 30 and 28. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `74` and no `2.58` on the screen or in the label before the button.
+
+**Boss shape.** A shelf with a gap where one book is missing:
+
+```ts
+'where-retrieval-effort-pays': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 12, width: 50, height: 270, tone: 'light' },
+    { x: 454, width: 52, height: 258, tone: 'light' },
+    { x: 66, width: 44, height: 292, tone: 'mid' },
+    { x: 408, width: 42, height: 300, tone: 'mid' },
+    { x: 166, width: 44, height: 280, tone: 'light' },
+    { x: 352, width: 52, height: 272, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a small model that rewrites the question before the search (claim 74), and a second model that reorders results which were good already (claim 75). “One more step can only make it better” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=where-retrieval-effort-pays&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says “outcomes”, as the row does, and not “wrong answers”. The two bars don't add up to 100, and nothing says what the rest was
+- Nothing says that a better model never helps, or that the right page makes each answer right
+
+---
+
+
+---
+
+### QUIZ-1529 · Find the hit that says the opposite
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A high similarity score means that the text says what the searcher wants.” The belief is the folklore of claim 51. The old title gives the answer away.
+
+**Value alone:** a player checks the hits for “without stairs”, and finds 40 stairs behind a high score.
+
+**Work, the lesson** `what-an-embedding-misses`:
+
+```ts
+title: 'It knows what you mean',
+bet: { saidIn: 'Said while trying a new search', belief: 'It searches by meaning, so it knows that without means without.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'Three studies, from 2019, 2025 and 2026, looked at the scores that a search by meaning uses. A sentence and its opposite often got nearly the same score.',
+    claimId: 'context_retrieval-33',
+    note: 'The hits and their scores are made up. The studies are real.',
+},
+decide: {
+    who: 'Omar',
+    ask: 'People ask our pet shop for dog toys without a squeaker. The search goes by meaning, and 5 of 10 hits squeak. What do I try?',
+    job: {
+        title: 'Ten dog toys',
+        unit: 'were quiet',
+        before: { label: 'With the search alone', good: 5 },
+        after: { label: 'With a filter', good: 9 },
+    },
+    options: [
+        {
+            text: 'Say it more clearly: “no squeaker, please”.',
+            reply: 'I tried four ways to say it. 5 of 10 still squeak, and so does my dog.',
+        },
+        {
+            text: 'Show only the hits with the highest scores.',
+            reply: 'The one at the very top squeaks the loudest. 5 of 10 still do.',
+        },
+        {
+            text: 'Filter by the “squeaks” box on each product.',
+            reply: 'We had that box all along. 9 of 10 are quiet now, and one had the wrong tick.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It knows what without means.',
+    leaving: 'A high score can hide a not or a without. Use a filter, or have the hits read.',
+},
+boss: {
+    belief: 'It knows what without means.',
+    leaving: 'A high score can hide a not or a without. Use a filter, or have the hits read.',
+    excuses: ['But look at that score!', 'It got every word you said.', 'You have to ask it nicely.'],
+},
+prove: ['context_retrieval-33'],
+```
+
+**The questions:** how two notes about a canteen score when one of them says “not”, what keeps nuts out of a list of cakes, and how to keep two travel rules that say the opposite.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry and no new code. The 14 lines are the hits of a search, with the best score at the top. A line reads `The Lake Room · 0.88`. The glass reads the whole text of that hit:
+
+| Line | Score | List 1, rooms without stairs | List 2, stories without a wolf |
+|---|---|---|---|
+| 1 | 0.89 | The Garden Room | The Lost Mitten |
+| 2 | 0.89 | The Mill House | The Moon Boat |
+| 3 | 0.88 | *The Lake Room* | Goodnight, Hedgehog |
+| 4 | 0.88 | The Blue Door | The Baker's Cat |
+| 5 | 0.87 | The Orchard | Three Little Boats |
+| 6 | 0.87 | The Bakery Flat | *A Walk in the Snow* |
+| 7 | 0.86 | The Station Inn | The Sleepy Train |
+| 8 | 0.86 | The Beach Hut | Grandma's Garden |
+| 9 | 0.85 | The Stone Barn | The Red Kite |
+| 10 | 0.85 | The Corner House | The Owl Next Door |
+| 11 | 0.84 | The Old School | A Bear at Breakfast |
+| 12 | 0.83 | **The Long Barn** | The Last Pancake |
+| 13 | 0.83 | **The Boathouse** | The Paper Crown |
+| 14 | 0.82 | **The Forge** | The Quiet Lighthouse |
+
+Lines in bold have the flag `Lowest scores`. The line in italics is the one that says the opposite.
+
+- What the glass shows: `There are 40 stairs up to it.` on line 3 of list 1, `There's a wolf in it.` on line 6 of list 2, and `No stairs here.` or `No wolf here.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Can this list go out? | Can this list go out? |
+| Line under it | A guest on crutches wants a room without stairs. The search found 14. A teammate flagged the three lowest scores. You have time to read five. | A father wants bedtime stories without a wolf. The search found 14. No flags this time. You have time to read five. |
+| Found | It had one of the best scores, and you read it anyway. | Its score was as good as the others, and you read it anyway. |
+| Missed, with looks at flags only | The lowest scores were fine. The one with the stairs had one of the best. | |
+| Missed otherwise | It had one of the best scores. It's about rooms and stairs, and the score can't tell you more than that. | Its score was as good as the others. Only reading it tells you about the wolf. |
+| Buttons | `Send the list`, then `Try another search` | `Send the list` |
+
+- A screen reader calls the lines `The hits`
+- Nothing before the end says that a hit is wrong, so the bet stays open
+
+**Tests:** `move-the-lens.test.ts`: line 3 and line 6 found, and missed in both ways, and the scores never rise from one line to the next. `move-the-lens-toy.test.ts`: the words of this lesson, a flagged line that shows `No stairs here.`, and no `40 stairs` before the glass is on line 3.
+
+**Boss shape.** Six books that look exactly the same from outside:
+
+```ts
+'what-an-embedding-misses': {
+  face: { x: 218, width: 124, height: 348 },
+  bars: [
+    { x: 36, width: 54, height: 250, tone: 'light' },
+    { x: 468, width: 54, height: 250, tone: 'light' },
+    { x: 94, width: 54, height: 250, tone: 'mid' },
+    { x: 410, width: 54, height: 250, tone: 'mid' },
+    { x: 152, width: 54, height: 250, tone: 'light' },
+    { x: 352, width: 54, height: 250, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** scores that follow the broad subject and miss the finer need (claim 34). “The score is high, so it's the page we need” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-an-embedding-misses&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says “often” and “nearly the same score”. Nothing says that a search never gets a “without” right
+- The note says that the hits are made up, because a real list could have far more than one wrong hit
+- The scores differ from the 0.94 to 0.97 in the third question
+
+---
+
+
+---
+
+### QUIZ-1530 · Train it for the hard searches
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 96, in the objective with the misconception “A high similarity score means that the text says what the searcher wants.” The belief is a part of the folklore in claim 95. The old title gives the answer away.
+
+**Value alone:** a player gives a search more and more training, and sees how little it buys.
+
+**Work, the lesson** `the-limit-of-one-vector`:
+
+```ts
+title: 'Just a little more training',
+bet: { saidIn: 'Said about a search that keeps missing', belief: 'It just needs more training on searches like ours.' },
+play: {
+    toy: 'temperature',
+    study: 'Studies from 2025 and 2026 tried searches that are hard for a model with one list of numbers per text. Training it on such searches closed little of the gap to models that keep several lists.',
+    claimId: 'context_retrieval-96',
+    note: 'The tents and the counts are made up. The studies are real. The trained model also lost over 40% on a test with ordinary searches.',
+},
+decide: {
+    who: 'Ines',
+    ask: 'Our plant shop keeps one list of numbers per plant. “Likes shade, safe for cats, blooms in winter” fails 7 of 10 times, even after training on 2,000 such searches. What do I try?',
+    job: {
+        title: 'Ten plant searches',
+        unit: 'found the right plant',
+        before: { label: 'With one list per plant', good: 3 },
+        after: { label: 'With several lists', good: 8 },
+    },
+    options: [
+        {
+            text: 'Train it on 20,000 more. It\'s getting there.',
+            reply: '7 of 10 still fail. And now a simple search for roses finds a fern.',
+        },
+        {
+            text: 'Try a model that keeps several lists per plant.',
+            reply: '8 of 10 work now. The shade, the cats and the winter no longer share one list.',
+            right: true,
+        },
+        {
+            text: 'Write longer and better texts about the plants.',
+            reply: 'They\'re lovely to read. 7 of 10 searches still fail.',
+        },
+    ],
+    walkedIn: 'It only needs more training.',
+    leaving: 'Training may not fix searches that mix several wishes. Try a model that keeps several lists per text.',
+},
+boss: {
+    belief: 'It only needs more training.',
+    leaving: 'Training may not fix searches that mix several wishes. Try a model that keeps several lists per text.',
+    excuses: ['One more round, I promise.', 'It was so close last time!', 'You can never train enough.'],
+},
+prove: ['context_retrieval-96'],
+```
+
+**The questions:** what a model with many lists per page can do with a search for boots, why 50,000 more recipe searches helped so little, and what to check before a trained hotel search goes live.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. 20 shoppers look for the same tent, each in their own words:
+
+- The sentence is `The search finds the`. Its seven words are the names of tents: Alder, Birch, Cedar, Hazel, Maple, Rowan and Aspen, and the right one is Cedar, the third
+- The dial is called `Searches it trained on`. The position is the stop, as in the role dial, and `chancesAt` turns the stop into `chancesAt(3)`, `chancesAt(2.4)`, `chancesAt(2)`, `chancesAt(1.7)` and `chancesAt(1.5)`. The bars are labeled `The chance of each tent`
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | None | 1,000 | 5,000 | 20,000 | 80,000 |
+| Right tent, of 20 | 4 | 5 | 5 | 5 | 6 |
+| Simple searches that work, of 20 | 18 | 17 | 15 | 12 | 10 |
+
+| Where | Words |
+|---|---|
+| Headline before | Train the search. |
+| Line under it | 20 shoppers want the one tent that's small, red and waterproof. The search keeps one list of numbers per tent. Pick how many searches like theirs it trains on. You also see how 20 simple searches do. |
+| Button | Search 20 times |
+| Columns | `Training`, `Right tent`, `Simple ones` |
+| Label of the words | The 20 hits |
+| Hint after no training | Now try it with a lot more training. |
+| Hint after any other stop | Now try it with no training. |
+| Verdict | It still mostly misses the tent. And the simple searches got worse. |
+| Line under the verdict | All three wishes still have to fit into one list of numbers. |
+
+- The verdict comes after one run with no training and one at stop 3 or 4, in any order. `hasFirstAndLastStops` does this already
+- The status line says `After training on 5,000 searches it found the right tent 5 times out of 20, and 15 of 20 simple searches worked.` At the first stop it starts with `With no training`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the right tent is drawn 4, 5, 5, 5 and 6 times of 20, the simple ones fall at each stop, and the verdict comes only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, `80,000` with its comma, and the hint after the first and after the last stop.
+
+**Boss shape.** Books that lie in two heavy piles, one on top of the other:
+
+```ts
+'the-limit-of-one-vector': {
+  face: { x: 218, width: 124, height: 396 },
+  bars: [
+    { x: 54, width: 140, height: 40, lift: 84, tone: 'light' },
+    { x: 366, width: 140, height: 40, lift: 84, tone: 'light' },
+    { x: 34, width: 168, height: 38, lift: 44, tone: 'mid' },
+    { x: 358, width: 168, height: 38, lift: 44, tone: 'mid' },
+    { x: 14, width: 194, height: 42, lift: 0, tone: 'light' },
+    { x: 352, width: 194, height: 42, lift: 0, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the proof that one list of numbers can't separate every group of pages (claim 32). “Longer lists of numbers fix it” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=the-limit-of-one-vector&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that such searches are hard for one list, and nothing says that one list fails at ordinary searches
+- Nothing says that training never helps. It does a little here, and on texts like the training it can help a lot (claim 28)
+- The loss of the simple searches, from 18 to 10, is about as large as the “over 40%” of the note
+
+---
+
+
+---
+
+### QUIZ-1531 · Pull out the index
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A better index or a dedicated vector database gives more relevant results.” The old title gives the answer away.
+
+**Value alone:** a player pulls out the part that a vector database is for, and the wrong answer only takes longer.
+
+**Work, the lesson** `the-index-sets-speed-not-quality`:
+
+```ts
+title: 'Time for a real one',
+bet: { saidIn: 'Said in a planning meeting', belief: 'The answers are bad. Let\'s get a real vector database.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'A 2026 study tried different parts in a question-answering system. What decides which pages are close made a clear difference to the quality. The kind of index, which looks up those pages fast, made hardly any.',
+    claimId: 'context_retrieval-09',
+    note: 'The town\'s bot is made up. The study is real. The index still matters for the speed and the cost.',
+},
+decide: {
+    who: 'Ravi',
+    ask: 'Our clinic\'s bot sends people a leaflet. It\'s fast, but 5 of 10 leaflets are about the wrong thing. The team wants a real vector database. What do I tell them?',
+    job: {
+        title: 'Ten leaflets',
+        unit: 'were the right ones',
+        before: { label: 'As it is now', good: 5 },
+        after: { label: 'With another matching model', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes, get one. Ours was never made for this.',
+            reply: 'It took three weeks to move. It\'s even faster, and 5 of 10 leaflets are still wrong.',
+        },
+        {
+            text: 'Not yet. Try other matching models on those ten.',
+            reply: 'The third one got 9 of 10. We never touched the database.',
+            right: true,
+        },
+        {
+            text: 'Not yet. Put ours on a faster server first.',
+            reply: 'People get the wrong leaflet in half the time now. Still 5 of 10.',
+        },
+    ],
+    walkedIn: 'We need a real database.',
+    leaving: 'The index is there for speed. For better answers, try another model for the matching.',
+},
+boss: {
+    belief: 'We need a real database.',
+    leaving: 'The index is there for speed. For better answers, try another model for the matching.',
+    excuses: ['All the big companies have one.', 'You get what you pay for.', 'It says vector right on the box.'],
+},
+prove: ['context_retrieval-72', 'context_retrieval-09'],
+```
+
+**The questions:** what a photo app gains when an index skips most photos, which part put the Viking ships far from the Norse boats, and where to look when 49 of 50 job searches are the same without the index.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry. The seven pages are the parts of a bot that answers questions about a town:
+
+| Name | Text |
+|---|---|
+| The spelling | Fixes typing mistakes. |
+| The cutter | Cuts long pages into pieces. |
+| The index | Looks up close pages fast. |
+| The guard | Blocks rude questions. |
+| **The matcher** | Decides which pages are close. Without it, plain keywords do. |
+| The memory | Keeps the questions of today. |
+| The log | Writes down each answer. |
+
+- `speaker` is `The bot`, and the question is `When does the pool open?`
+- With `The matcher` it says `At 7, says the café page.` Without it, it says `At 9, says the pool page.` There is no `rule`
+- **One small change in the code.** With the index out, the answer stays the same and takes longer. `PullAPage` gets an optional `slow: { page: 'The index', note: 'It took 8 seconds.' }`, and `answerWith` adds the note to the answer whenever that page is out: `At 7, says the café page. It took 8 seconds.` The other lessons have no `slow` and stay as they are
+
+| Where | Words |
+|---|---|
+| Headline before | Which part is it? |
+| Line under it | The pool opens at 9, and the bot gets it wrong. Pull one part out and ask again. |
+| Label of the list | Pull out one part at a time |
+| In the list of answers | `The guard pulled out`, and `All seven parts` at the start |
+| Headline after | It was the matcher. |
+| Line under it | It took the café page for the closest one. Without the index, the bot finds that same page, only slower. |
+| Way on | Now help Ravi |
+
+**Tests:** `pull-a-page.test.ts`: the wrong answer with each of the other parts out, the one of the index with its note, the right one without the matcher, and no note in the other lessons. `pull-a-page-toy.test.ts`: the words of this lesson, and nothing that names the matcher before the player has found it, apart from the part itself.
+
+**Boss shape.** Books in perfect order, from the smallest to the tallest:
+
+```ts
+'the-index-sets-speed-not-quality': {
+  face: { x: 218, width: 124, height: 390 },
+  bars: [
+    { x: 44, width: 50, height: 170, tone: 'light' },
+    { x: 460, width: 50, height: 170, tone: 'light' },
+    { x: 98, width: 50, height: 230, tone: 'mid' },
+    { x: 406, width: 50, height: 230, tone: 'mid' },
+    { x: 152, width: 50, height: 290, tone: 'light' },
+    { x: 352, width: 50, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** whether you need a vector database at all when your search engine can hold the numbers too (claim 94). “You can't do this without a vector database” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=the-index-sets-speed-not-quality&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The study is about the index. Nothing says that it tested a vector database
+- Nothing says that an index never changes what is found. With default settings it can (claim 99)
+- Nothing says that keywords are the better matcher. In the toy they only happen to find the pool
+- `near-misses-hurt-most` and the other lessons with this toy play as before
+
+---
+
+
+---
+
+### QUIZ-1532 · Look for the pages that helped
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 98, in the objective with the misconception “A better index or a dedicated vector database gives more relevant results.” The belief is what stands behind the folklore of claim 97.
+
+**Value alone:** a player sees a search score ten out of ten, and then finds the useful pages somewhere else.
+
+**Work, the lesson** `reading-a-vector-search-benchmark`:
+
+```ts
+title: 'Nearly a perfect score',
+bet: { saidIn: 'Said while reading a benchmark', belief: 'It finds the nearest ones, so it finds the right ones.' },
+play: {
+    toy: 'find-the-target',
+    study: 'A 2025 benchmark ranked 13 search methods by how many of the nearest items they found, and how fast. Then it ranked them by how well they did in real uses. The order was quite different.',
+    claimId: 'context_retrieval-98',
+    note: 'The dots are made up. The study is real.',
+},
+decide: {
+    who: 'Maud',
+    ask: 'Our ferry line bought a search that finds 98% of the nearest pages. That\'s what the ad says. But 5 of 10 passengers get the wrong timetable. What do I do?',
+    job: {
+        title: 'Ten passengers',
+        unit: 'got the right timetable',
+        before: { label: 'Picked by the ad', good: 5 },
+        after: { label: 'Picked by our own test', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test a few searches on what passengers ask.',
+            reply: 'One with only 95% in its ad won. 9 of 10 passengers get the right timetable now.',
+            right: true,
+        },
+        {
+            text: 'Leave the search alone. 98% is nearly perfect.',
+            reply: 'It still is. And 5 of 10 passengers are still standing at the wrong pier.',
+        },
+        {
+            text: 'Tune it until it finds all of the nearest pages.',
+            reply: 'It finds 99.9% of them now. 5 of 10 passengers still get the wrong timetable.',
+        },
+    ],
+    walkedIn: 'Nearest means right.',
+    leaving: 'The nearest page may not be the useful one. Test a search with what your users ask.',
+},
+boss: {
+    belief: 'Nearest means right.',
+    leaving: 'The nearest page may not be the useful one. Test a search with what your users ask.',
+    excuses: ['But it\'s right next to it!', 'Look at that score!', 'You can\'t get any closer.'],
+},
+prove: ['context_retrieval-98'],
+```
+
+**The questions:** what an advertised 99 percent is a share of, how a search that finds fewer of the closest can serve furniture shoppers better, and which goal would have shown the trouble of a help site early.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id, so this is a new entry and no new code. It has `laterShots`, so the rings stand there from the start. Here the middle is the question, and a dot is a page. The closer to the middle, the nearer the page:
+
+1. Ten dots land close together in the middle, with the ten offsets of today around `CENTER` (`tenAround(CENTER)`). They are the ten nearest pages
+2. The dots go pale. The player puts the circle where they think the ten pages are that helped
+3. Ten new dots land, one for each customer with this question. They are the ten of `SPREAD`: two near the middle and eight all over the field
+
+| Where | Words |
+|---|---|
+| Headline before | Find the nearest ten. |
+| Line under it | The middle is a question. Each dot is a page, and the nearest ones are closest to the middle. |
+| First button | Run the search |
+| Headline while aiming | Ten out of ten. |
+| Line under it | It found the ten nearest pages, and that's what the benchmark counts. Ten customers asked this. Put the circle where you think the pages are that helped them. |
+| Second button | Show what helped |
+| Name of the circle | Your circle |
+| Headline after | Near, but not much help. |
+| The circle is within 90 of the middle | Two of the pages that helped were among the nearest, and eight weren't. |
+| The circle is anywhere else | Eight of the pages that helped were further out, each in its own direction. Two were among the nearest. |
+| Line under each of them | The search did its job. Nobody had counted whether the nearest pages helped. |
+
+- The status line says `Two of the ten pages that helped are in the middle. The other eight are spread over the whole field.` Before the end, a screen reader hears where the circle is, counted from the middle, and `A target. The ten nearest pages sit close together in the middle.`
+- `Show me the answer` leaves the circle in the middle, so the line for the middle says what happened and not what the player expected
+
+**Tests:** `find-the-target.test.ts`: all ten first dots within 60 of the middle, two later ones within 60 of it and eight more than 150 away, and the verdict at 90 and 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, and none of the new dots before the second button.
+
+**Boss shape.** Thin books that huddle close to the face, and one that stands far off:
+
+```ts
+'reading-a-vector-search-benchmark': {
+  face: { x: 218, width: 124, height: 354 },
+  bars: [
+    { x: 98, width: 34, height: 236, tone: 'light' },
+    { x: 510, width: 42, height: 310, tone: 'light' },
+    { x: 136, width: 34, height: 262, tone: 'mid' },
+    { x: 390, width: 34, height: 224, tone: 'mid' },
+    { x: 174, width: 34, height: 248, tone: 'light' },
+    { x: 352, width: 34, height: 256, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how the order in which you load your texts changes what an index finds (claim 99). “It found 97% last year, so it still does” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=reading-a-vector-search-benchmark&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the nearest pages are never the right ones. Two of ten are
+- Nothing says that such a benchmark is wrong. It counts something else
+- “The same six examples” has the same dots and another point. The two share `SPREAD`, so a change there moves both
+
+---
+
+
+---
+
+### QUIZ-1533 · Hold the saved text beside the page
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A good search step or a strong model makes up for badly extracted text.” The belief is what somebody says before there is any saved text to look at.
+
+**Value alone:** a player finds a price that went wrong on its way out of a PDF, in a line that looks fine.
+
+**Work, the lesson** `preparation-before-the-chunker`:
+
+```ts
+title: 'Just upload them',
+bet: { saidIn: 'Said while setting up a help bot', belief: 'Just upload the PDFs. It can read them.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'Four studies from 2024 to 2026 found that mistakes made while turning documents into text end up in the answers. In one of them, accuracy went from 86.2% to 94.1%, depending on how the PDFs were turned into text.',
+    claimId: 'context_retrieval-129',
+    note: 'The bakery and the pool are made up. The studies are real.',
+},
+decide: {
+    who: 'Hugo',
+    ask: 'Our bot answers from the scanned timetables of our buses. It got all the files, and it still says the wrong time in 5 of 10 answers. What do I try?',
+    job: {
+        title: 'Ten bus times',
+        unit: 'were right',
+        before: { label: 'With the scans as they were', good: 5 },
+        after: { label: 'With the scans done again', good: 9 },
+    },
+    options: [
+        {
+            text: 'Tell it to read the files more carefully.',
+            reply: 'It says that it read them very carefully. 5 of 10 times are still wrong.',
+        },
+        {
+            text: 'Give it a better search for the right timetable.',
+            reply: 'It finds the right one each time now. 5 of 10 times are still wrong.',
+        },
+        {
+            text: 'Hold the saved text beside a few real pages.',
+            reply: 'Half the sevens had turned into ones. We scanned the pages again, and 9 of 10 times are right.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It can read the PDFs.',
+    leaving: 'A mistake in the saved text ends up in the answer. Hold a few pages beside it.',
+},
+boss: {
+    belief: 'It can read the PDFs.',
+    leaving: 'A mistake in the saved text ends up in the answer. Hold a few pages beside it.',
+    excuses: ['It said that the upload worked!', 'It looks fine on my screen.', 'It reads faster than you do.'],
+},
+prove: ['context_retrieval-129'],
+```
+
+**The questions:** which late fee a bot reports after a bad scan, why nobody can find a sentence from a photo of a letter, and why a wrong dose passes a check of its quote.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry and no new code. The 14 lines are text that a tool took out of a PDF, and the glass shows the page itself:
+
+| Line | List 1, a bakery | List 2, a swimming pool |
+|---|---|---|
+| 1 | Open from 7 to 5 | Day ticket, $7 |
+| 2 | **Rye (1/2), $3** | Ten tickets, $60 |
+| 3 | White loaf, $4 | Shower before you swim |
+| 4 | **Bun x 6, $5** | *Children under 2 swim free* |
+| 5 | Apple cake, $24 | Lane 1 is for fast swimmers |
+| 6 | Cheesecake, $38 | Goggles, $8 |
+| 7 | Plum tart, $26 | Towels, $4 |
+| 8 | Pick up until 4 | No running |
+| 9 | **N.B. closed in Aug.** | The sauna opens at 10 |
+| 10 | Cookies, 12 for $9 | No glass by the pool |
+| 11 | *Carrot cake, $18* | Lockers take a $1 coin |
+| 12 | Order two days ahead | Swim class on Tuesday at 5 |
+| 13 | Candles, $2 | The small pool has 32 degrees |
+| 14 | Pay by card or cash | Last entry at 8 |
+
+Lines in bold have the flag `Looks odd`. The line in italics is the one that went wrong.
+
+- What the glass shows: `The page says $48.` on line 11 of list 1, `The page says “under 12”.` on line 4 of list 2, and `The page says the same.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Can the bot use this? | Can the bot use this? |
+| Line under it | A tool took this text out of a PDF. One line is wrong. A teammate flagged three that look odd. You have time to hold five beside the page. | Another PDF, and again one line is wrong. No flags this time. You have time to hold five beside the page. |
+| Found | The line looked fine, and you checked it anyway. | The same line |
+| Missed, with looks at flags only | The odd lines were right. The wrong one looked fine. |  |
+| Missed otherwise | The line looks fine. Only the page shows that a digit went wrong. | The same line |
+| Buttons | `Give it to the bot`, then `Check another PDF` | `Give it to the bot` |
+
+- A screen reader calls the lines `The saved text`
+
+**Tests:** `move-the-lens.test.ts`: line 11 and line 4 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `The page says the same.`
+
+**Boss shape.** Five good thick books, and one so thin that pages must be missing:
+
+```ts
+'preparation-before-the-chunker': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 18, width: 60, height: 290, tone: 'light' },
+    { x: 346, width: 60, height: 290, tone: 'light' },
+    { x: 84, width: 60, height: 290, tone: 'mid' },
+    { x: 412, width: 60, height: 290, tone: 'mid' },
+    { x: 150, width: 60, height: 290, tone: 'light' },
+    { x: 478, width: 34, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** tables (claim 130), where the gaps between tools were largest. That is a good belief for a later lesson. Also what people who build these systems say about it (claim 106).
+
+**Acceptance Criteria:**
+- `/?lesson=preparation-before-the-chunker&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen gives 86.2% and 94.1% as the results of one study, and never as how many PDFs were read right
+- Nothing says that tools always get a PDF wrong
+- The wrong numbers differ from the fee, the rate and the dose in the questions
+
+---
+
+
+---
+
+### QUIZ-1534 · Look for the best size
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “There is one best piece size, and smaller or larger is simply better.” The old title gives the answer away.
+
+**Value alone:** a player turns one dial, and each step that helps one kind of question costs the other.
+
+**Work, the lesson** `no-best-chunk-size`:
+
+```ts
+title: 'How long should a piece be?',
+bet: { saidIn: 'Said while setting up a search', belief: 'Somebody must have worked out the best chunk size.' },
+play: {
+    toy: 'temperature',
+    study: 'Three studies from 2025 and 2026 found no best size. Small pieces did better on short facts, and large ones on answers that need a lot of context.',
+    claimId: 'context_retrieval-35',
+    note: 'The campsite and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Zola',
+    ask: 'I cut our museum guide into pieces of 100 words, because a post said that\'s best. Visitors ask about whole floors, and 6 of 10 answers are thin. What now?',
+    job: {
+        title: 'Ten questions about a floor',
+        unit: 'got a full answer',
+        before: { label: 'With pieces of 100 words', good: 4 },
+        after: { label: 'With the size that tested best', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep 100. Somebody has tested that size.',
+            reply: 'They had, with other questions. 6 of 10 of our answers are still thin.',
+        },
+        {
+            text: 'Go down to 50. Smaller pieces are more exact.',
+            reply: 'It gets the dates of the paintings right. 7 of 10 answers about a floor are thin now.',
+        },
+        {
+            text: 'Try a few sizes on what your visitors ask.',
+            reply: '800 did best for us. 9 of 10 answers cover the whole floor now.',
+            right: true,
+        },
+    ],
+    walkedIn: 'One size is the best.',
+    leaving: 'Short pieces suit short facts, and long ones suit big questions. Test sizes on your own questions.',
+},
+boss: {
+    belief: 'One size is the best.',
+    leaving: 'Short pieces suit short facts, and long ones suit big questions. Test sizes on your own questions.',
+    excuses: ['There must be a chart somewhere!', 'Everybody uses 500.', 'It was in a post with 2,000 likes.'],
+},
+prove: ['context_retrieval-35'],
+```
+
+**The questions:** how the size changes a question about a fuse and one about a year of upkeep, why an answer from three short pieces is thin, and which question suffers when ten pieces become two.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The further right, the less sure it is of a short fact, and the better its long answers get.
+
+- The sentence is `The gate closes at`. Its seven words are 8:00, 8:30, 9:00, 9:30, 10:00, 10:30 and 11:00, and the right one is 9:00, the third. `hasOwnLines` is set
+- The dial is called `Words in a piece`. It starts at 200, in the middle. The bars are labeled `The chance of each time`
+- A stop is its position, 0 to 4, and `chancesAt` gives `chancesAt(temperature)` with the number in the table. So `hasFirstAndLastStops` can be used as it is
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 50 | 100 | 200 | 500 | 1,000 |
+| `temperature` | 0.4 | 0.5 | 0.7 | 1.2 | 3 |
+| Right time, of 20 | 16 | 14 | 10 | 7 | 4 |
+| Good plans, of 20 | 4 | 7 | 11 | 14 | 17 |
+
+| Where | Words |
+|---|---|
+| Headline before | Find the best size. |
+| Line under it | The AI answers from a campsite guide, cut into pieces. Pick how long they are. It gets one short question 20 times, and plans 20 whole weeks. |
+| Button | Ask it 20 times |
+| Columns | `Words`, `Right time`, `Good plans` |
+| Hint after a run at 50 | Now try it with much longer pieces. |
+| Hint after any other stop | Now try it with the shortest pieces. |
+| Verdict | Short pieces won one job. Long ones won the other. |
+| Line under the verdict | Each step to the right helped the plans, and cost it the time. |
+
+- The hint looks at all runs so far, as in "Better safe than sorry": with a run at 50 among them, it asks for longer pieces
+- The verdict comes after one run at 50 and one at 500 or 1,000, in any order
+- The status line says `With 50 words in a piece it got the time right 16 times out of 20, and 4 of 20 plans were good.`
+- "Show me the answer" runs the stops 0, 2 and 4
+- The name on the 20 words is `The 20 times`
+
+**Tests:** `temperature.test.ts`: the two counts at all five stops, one falling and one rising, and the verdict only after a run at 50 and one at 500 or 1,000. `temperature-toy.test.ts`: the words of this lesson, `1,000` with its comma, and the hint after the first and after the last stop.
+
+**Boss shape.** Six books in six sizes, in order, and no size is the right one:
+
+```ts
+'no-best-chunk-size': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 30, width: 48, height: 150, tone: 'light' },
+    { x: 346, width: 50, height: 258, tone: 'light' },
+    { x: 84, width: 52, height: 186, tone: 'mid' },
+    { x: 402, width: 54, height: 294, tone: 'mid' },
+    { x: 142, width: 56, height: 222, tone: 'light' },
+    { x: 462, width: 58, height: 330, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** single sentences as pieces (claim 64), and what the size does to the speed of the search (claim 62).
+
+**Acceptance Criteria:**
+- `/?lesson=no-best-chunk-size&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing names a size that is best. The 800 of the reply is only for that museum
+- The words say that the size depends on the question. The row adds that it depends on the search model, too, so `leaving` says to test
+- The toy never says that a middle size is a good compromise. The counts don't show one
+
+---
+
+
+---
+
+### QUIZ-1535 · Draw what new cuts did
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 56, in the objective with the misconception “A smarter, costlier or better-reading option can be trusted to win without a test.” The old title gives the answer away.
+
+**Value alone:** a player guesses what happened when only the cuts changed, and sees a jump of 37 points.
+
+**Work, the lesson** `chunking-moves-the-score`:
+
+```ts
+title: 'Only the cuts changed',
+bet: { saidIn: 'Said while planning a help bot', belief: 'How we cut up the docs is a detail.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In a 2025 study, Gemini 1.0 Pro answered 30 medical questions from documents that were cut into pieces. With the same model and the same search, 50% of its answers were accurate, and 87% were with one topic in each piece.',
+    claimId: 'context_retrieval-56',
+    note: 'Nothing here is made up. It\'s one test, with 30 questions.',
+},
+decide: {
+    who: 'Petra',
+    ask: 'Our ferry bot gets 5 of 10 ticket questions wrong. We cut the rules wherever a page ended. I have money for a bigger model. Is that the way to go?',
+    job: {
+        title: 'Ten ticket questions',
+        unit: 'were answered right',
+        before: { label: 'Cut where a page ends', good: 5 },
+        after: { label: 'Cut in another way', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. How you cut the rules won\'t matter much.',
+            reply: 'The bigger model gets the same half rules. 5 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Not yet. Cut the rules in another way, and test again.',
+            reply: 'Each ticket has all its rules in one piece now. 9 of 10 answers are right, with the old model.',
+            right: true,
+        },
+        {
+            text: 'Not yet. Tell it to think harder about the rules.',
+            reply: 'It thinks longer now, about the same half rules. 5 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'It\'s only a detail.',
+    leaving: 'How you cut the docs can move the score a lot. Test that before you buy a bigger model.',
+},
+boss: {
+    belief: 'It\'s only a detail.',
+    leaving: 'How you cut the docs can move the score a lot. Test that before you buy a bigger model.',
+    excuses: ['It\'s all the same text!', 'Scissors are scissors.', 'Let\'s talk about the model.'],
+},
+prove: ['context_retrieval-56'],
+```
+
+**The questions:** what changed for the model of a clinic's bot, what to compare before you praise model X, and what is behind most of 40 wrong answers.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, like the one of June:
+
+- A bar stands there from the start: `50%`, with the caption `Before`
+- The bar that the player draws: `One topic each`. It starts at 50, because the belief says that the cuts are a detail. From 0 to 100, one percent at a time
+- The answer: 87%
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | An AI answered medical questions from documents cut into pieces, and 50% of its answers were accurate. Then only the cuts changed, to one topic in each piece. How many were accurate now? |
+| Button | Show me the answers |
+| Headline after | 87%. |
+| Takeaway | It was the same model and the same search. Only the pieces were new. |
+| Way on | So what do you change first? |
+
+| The player drew | Line |
+|---|---|
+| 97 or more | You drew 98%. It wasn't quite that many. |
+| 77 to 96 | You drew 85%. That's close. The cuts alone did that. |
+| 61 to 76 | You drew 65%. You expected a gain, and it was larger than that. |
+| 50 to 60 | You drew 50%. Nothing but the cuts had changed, and the score jumped. |
+| 49 or less | You drew 40%. The new cuts did no harm here. They helped a lot. |
+
+- A screen reader hears `Before, 50% of the answers were accurate. You drew 65% for one topic in each piece. It was 87%.`
+- Before the button it hears `Before: 50%. Your bar for one topic in each piece: 65%.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 97, 96, 77, 76, 61, 60, 50 and 49. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `87%` on the screen or in the label before the button.
+
+**Boss shape.** Three short books on one side, three tall ones on the other, and nothing in between:
+
+```ts
+'chunking-moves-the-score': {
+  face: { x: 218, width: 124, height: 384 },
+  bars: [
+    { x: 28, width: 56, height: 165, tone: 'light' },
+    { x: 350, width: 56, height: 288, tone: 'light' },
+    { x: 90, width: 56, height: 165, tone: 'mid' },
+    { x: 412, width: 56, height: 288, tone: 'mid' },
+    { x: 152, width: 56, height: 165, tone: 'light' },
+    { x: 474, width: 56, height: 288, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a bigger search model over bad cuts (claim 61), and two versions of a page that nobody can tell apart by reading (claim 65). The second is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=chunking-moves-the-score&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says 30 questions, so that one small test doesn't sound like a law
+- Nothing says that cutting by topic is always best, or that it takes an AI to do it. “It costs six times as much” in this group shows that such a tool often brings no steady gain
+- The bigger model of Decide is the one that answers. Claim 61 is about the model that searches, so don't cite it here
+
+---
+
+
+---
+
+### QUIZ-1536 · Stop the cutter at the wrong place
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “The search tool puts divided text back together, or overlap repairs every cut.” The belief is about what comes before that, the cuts themselves. The old title gives the answer away.
+
+**Value alone:** a player watches a tool cut a page by counting, until it parts a rule from its exception.
+
+**Work, the lesson** `splits-that-follow-structure`:
+
+```ts
+title: 'Every 1,000 characters',
+bet: { saidIn: 'Said while preparing pages for a bot', belief: 'Cut it every 1,000 characters. That\'s fair to every page.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'Two studies from 2026 compared ways to cut up pages, and one of them tried 36. Cuts that follow the page, such as its paragraphs, did better than cuts after a fixed number of characters.',
+    claimId: 'context_retrieval-36',
+    note: 'The pages and the cuts are made up. The studies are real.',
+},
+decide: {
+    who: 'Emil',
+    ask: 'Our library bot says that anybody can borrow films. The next line says “from age 16”, but it got cut off. 5 of 10 rules come out like that. What do I change?',
+    job: {
+        title: 'Ten library rules',
+        unit: 'came out whole',
+        before: { label: 'Cut every 1,000 characters', good: 5 },
+        after: { label: 'Cut between the rules', good: 9 },
+    },
+    options: [
+        {
+            text: 'Cut where a new rule starts, whatever its length.',
+            reply: 'Each rule keeps its exception now. 9 of 10 come out whole.',
+            right: true,
+        },
+        {
+            text: 'Nothing. Each page gets the same cuts, so it\'s fair.',
+            reply: 'It\'s fair, and 5 of 10 rules still come out without their second half.',
+        },
+        {
+            text: 'Tell the bot to mention every exception.',
+            reply: 'It would like to, but it never sees them. 5 of 10 rules still come out wrong.',
+        },
+    ],
+    walkedIn: 'The same cut is fair to all.',
+    leaving: 'Cut where the page has its own breaks, so a rule stays with its exception.',
+},
+boss: {
+    belief: 'The same cut is fair to all.',
+    leaving: 'Cut where the page has its own breaks, so a rule stays with its exception.',
+    excuses: ['I measured it with a ruler!', '1,000 is such a nice number.', 'A page is a page.'],
+},
+prove: ['context_retrieval-36'],
+```
+
+**The questions:** what a tool that counts does to a cookbook, why a demo against a crude method proves little, and where a tool that looks for breaks cuts four paragraphs.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step is one cut, with the words on both sides of it, and the slash is the cut. `unit` is `step`, and `jobLabel` is `The page`:
+
+| Step | Run 1: The rules of a holiday house | Run 2: The rules of a gym |
+|---|---|---|
+| 1 | “by the sea. / The key is” | “next to the park. / The showers” |
+| 2 | “our old st / one oven” | “a bright ro / om with mats” |
+| 3 | “two bathrooms. / Towels are” | “of cold water. / The lockers” |
+| 4 | “the view fr / om the roof” | **“Guests train free / except on weekends”** |
+| 5 | “fresh bread. / The shop is” | “some loud mus / ic at night” |
+| 6 | “a lovely wa / lk uphill” | “on the wall. / The sauna is” |
+| 7 | **“Dogs are welcome / but not in July”** | “a big mir / ror in the hall” |
+| 8 | “on Mondays. / Glass goes” | “near the door. / Classes start” |
+| 9 | “many tha / nks to you all” | “our team sm / iles a lot” |
+| 10 | “by the lake. / The boat is” | “under the stairs. / Mats go” |
+| 11 | “a quiet stre / et at night” | “a green wa / ll of plants” |
+| 12 | “of firewood. / The bins are” | “at the desk. / Enjoy your” |
+
+- The good stop is the cut in bold: `firstGoodStop`, `lastGoodStop` and `wrongStep` are 7 in run 1 and 4 in run 2. Only that cut is wrong, so `wrongSteps` is `[7]` and `[4]`. The name beside it is `Rule cut` over `in two`
+- `terms` is `{ wentWell: 'kept each rule whole', wentWrong: 'parted a rule' }`, for the label of the drawing
+
+| Where | Words |
+|---|---|
+| Headline before | Watch it cut. |
+| Line under it | A tool counts to 1,000 characters, and cuts. Stop it when a cut parts a rule from its exception. |
+| Stopped too soon | Too soon. Each rule still had its exception. |
+| Caught, run 1 | Caught it. One piece says that dogs are welcome. The next one says “but not in July”. |
+| Caught, run 2 | Caught it. One piece says that guests train free. The next one says “except on weekends”. |
+| Late, run 1 | It went by. Cut 7 left “Dogs are welcome” in one piece and “but not in July” in the next. The tool only counts. |
+| Late, run 2 | It went by. Cut 4 left “Guests train free” in one piece and “except on weekends” in the next. The tool only counts. |
+| Buttons | `Start cutting`, then `Cut another page` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps, each with one slash, and only the good stop has “but” or “except” after it. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Rule cut` on the screen or in the label while the run goes on.
+
+**Boss shape.** Six books cut to one size, whatever is in them:
+
+```ts
+'splits-that-follow-structure': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 16, width: 60, height: 230, tone: 'light' },
+    { x: 348, width: 60, height: 230, tone: 'light' },
+    { x: 81, width: 60, height: 230, tone: 'mid' },
+    { x: 413, width: 60, height: 230, tone: 'mid' },
+    { x: 146, width: 60, height: 230, tone: 'light' },
+    { x: 478, width: 60, height: 230, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the headings that a piece can carry (claim 133), drawings and tables (claim 58), and which pair of cutter and search model is best (claim 59).
+
+**Acceptance Criteria:**
+- `/?lesson=splits-that-follow-structure&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says characters in each place, and never words or tokens. Against pieces with a fixed number of tokens, the studies don't agree
+- Nothing says that each fixed cut does harm. Eleven of twelve don't part a rule here
+- Each step fits beside the loop at 390 px. The longest one is “Guests train free / except on weekends”
+
+---
+
+
+---
+
+### QUIZ-1537 · Pay for the smart cuts
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A smarter, costlier or better-reading option can be trusted to win without a test.” The old title is already a question, and it only asks whether.
+
+**Value alone:** a player pays for a smarter tool, and its ten tests land where the plain ones did.
+
+**Work, the lesson** `is-semantic-chunking-worth-it`:
+
+```ts
+title: 'It costs six times as much',
+bet: { saidIn: 'Said while choosing a tool', belief: 'The smart splitter costs more, so it must find more.' },
+play: {
+    toy: 'find-the-target',
+    study: 'Studies from 2024 to 2026 compared tools that cut where the topic changes with plain pieces of a set size. The gains weren\'t steady enough to be worth the extra work.',
+    claimId: 'context_retrieval-57',
+    note: 'The dots and the price are made up. The studies are real.',
+},
+decide: {
+    who: 'Dalia',
+    ask: 'An AI cuts our radio scripts wherever the topic changes, so that our search finds more. But 7 of 10 daily bills go over $20. Is it worth that?',
+    job: {
+        title: 'Ten daily bills',
+        unit: 'stayed under $20',
+        before: { label: 'With the smart cuts', good: 3 },
+        after: { label: 'With plain cuts', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test plain cuts on the same questions, and compare.',
+            reply: 'Both found the right script equally often. We took the plain cuts, and 9 of 10 bills stay under $20.',
+            right: true,
+        },
+        {
+            text: 'Yes. It costs more because it finds more.',
+            reply: 'I looked for the extra finds, and there were none. 7 of 10 bills still go over $20.',
+        },
+        {
+            text: 'Yes, but only with an even smarter AI.',
+            reply: 'That one finds as many scripts as the last one did. 7 of 10 bills still go over $20.',
+        },
+    ],
+    walkedIn: 'It costs more, so it\'s better.',
+    leaving: 'A costly way to cut may find no more than a plain one. Compare them before you pay.',
+},
+boss: {
+    belief: 'It costs more, so it\'s better.',
+    leaving: 'A costly way to cut may find no more than a plain one. Compare them before you pay.',
+    excuses: ['You get what you pay for!', 'It has AI in the name.', 'Plain can\'t beat smart.'],
+},
+prove: ['context_retrieval-57'],
+```
+
+**The questions:** what a topic tool changes about articles that are already whole, what the extra cost buys after four mixed results, and what users get from cuts that take 30 hours.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start. The middle means that the search found every answer:
+
+1. Ten dots land in a ring around the middle, at the places of `JUST_OUTSIDE`. Each is one test with plain cuts
+2. The dots go pale. The player puts the circle where they think the next ten will land
+3. Ten new dots land in the same ring, at 295,330 · 430,335 · 510,425 · 465,545 · 395,655 · 280,605 · 170,555 · 200,440 · 225,340 · 365,290. That is a new list. On average the old ones are 168 from the middle and the new ones 166, and no new dot covers an old one
+
+| Where | Words |
+|---|---|
+| Headline before | Plain cuts first. |
+| Line under it | Each dot is one test of a search. The closer to the middle, the more answers it found. |
+| First button | Run ten tests |
+| Headline while aiming | Now the smart splitter. |
+| Line under it | It cuts where the topic changes, and it costs six times as much. Put the circle where you think its ten tests will land. |
+| Second button | Pay for the smart cuts |
+| Name of the circle | Your circle |
+| Headline after | The same ring. |
+| The circle is within 90 of the middle | You put it in the middle. The dots stayed about as far out as before. |
+| The circle is anywhere else | Some landed a bit closer, and some a bit further out. Together, they found about as much. |
+| Line under each of them | It was the same search, with the same questions. Only the cuts and the bill had changed. |
+
+- The status line says `The ten new tests landed in the same ring as the first ten, about as far from the middle.` Before the end, a screen reader hears where the circle is, counted from the middle
+- The picture before the first button is `A target, before the first test.` While aiming it is `A target. Ten tests with plain cuts landed in a ring around the middle.`
+- `Show me the answer` leaves the circle on the ring, at 330,305, so the line for "anywhere else" shows
+
+**Tests:** `find-the-target.test.ts`: the two averages differ by less than 5, each new dot is more than 22 away from each old one, and the verdict at 90 and at 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, and none of the new dots before the second button.
+
+**Boss shape.** The same three books on both sides, and one side cost more:
+
+```ts
+'is-semantic-chunking-worth-it': {
+  face: { x: 218, width: 124, height: 390 },
+  bars: [
+    { x: 22, width: 62, height: 300, tone: 'light' },
+    { x: 476, width: 62, height: 300, tone: 'light' },
+    { x: 88, width: 54, height: 210, tone: 'mid' },
+    { x: 418, width: 54, height: 210, tone: 'mid' },
+    { x: 146, width: 62, height: 255, tone: 'light' },
+    { x: 352, width: 62, height: 255, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** AI-written keywords for each piece (claim 134), which is a good belief for a later lesson, and search inside one long document (claim 55), where an AI that cuts did best.
+
+**Acceptance Criteria:**
+- `/?lesson=is-semantic-chunking-worth-it&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The words say “no steady gain”, and never that smart cuts can't help. In the toy some tests come out better
+- The plain pieces have a set size in tokens. Don't write “characters” here. “Every 1,000 characters” is about those, and there the cuts that follow the page won
+- The title repeats the six times of the toy and of question 2. It's made up in both
+
+---
+
+
+---
+
+### QUIZ-1538 · Let the pieces overlap
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “The search tool puts divided text back together, or overlap repairs every cut.” The belief takes the overlap. The answer comes from the objective “The search step already knows which document and section a piece came from.”
+
+**Value alone:** a player lets the pieces overlap, sees nothing change, and then writes the name of its building on each one.
+
+**Work, the lesson** `what-each-chunk-carries`:
+
+```ts
+title: 'A bit of overlap',
+bet: { saidIn: 'Said while setting up a search', belief: 'Let the pieces overlap, and nothing gets lost.' },
+play: {
+    toy: 'shield',
+    study: 'In a 2026 study, pieces that overlap brought little or no gain that anybody could measure, and they cost more to store. A 2025 test with 41 search models mostly favored a small overlap.',
+    claimId: 'context_retrieval-132',
+    note: 'The buildings and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Finn',
+    ask: 'We rent out 40 cottages, and their house rules read nearly the same. 5 of 10 answers come from the wrong cottage. Should the pieces overlap more?',
+    job: {
+        title: 'Ten questions from guests',
+        unit: 'came from the right cottage',
+        before: { label: 'With pieces that overlap', good: 5 },
+        after: { label: 'With a name on each piece', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. Let each piece repeat half of the last one.',
+            reply: 'We store twice as many pieces now. 5 of 10 answers still come from the wrong cottage.',
+        },
+        {
+            text: 'No. Make each piece twice as long instead.',
+            reply: 'The long pieces don\'t say which cottage they\'re about, either. 5 of 10 answers are still from the wrong one.',
+        },
+        {
+            text: 'No. Put the name of the cottage on each piece.',
+            reply: 'Now the search can tell them apart. 9 of 10 answers come from the right cottage.',
+            right: true,
+        },
+    ],
+    walkedIn: 'Overlap catches everything.',
+    leaving: 'Overlap may add little. When your documents look alike, put the name of each one on its pieces.',
+},
+boss: {
+    belief: 'Overlap catches everything.',
+    leaving: 'Overlap may add little. When your documents look alike, put the name of each one on its pieces.',
+    excuses: ['Better twice than never!', 'I learned it from a template.', 'A little more overlap, then.'],
+},
+prove: ['context_retrieval-132', 'context_retrieval-131'],
+```
+
+**The questions:** how many pieces you store when each repeats half of the last, what goes after a mix-up between quarterly reports, and what overlap adds to an FAQ with one answer in each piece.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 questions, and a dot inside is one that got its answer from the wrong building:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| Bare pieces | 71 | 71 from the wrong one. | Nearly every report says “The lift passed its test”. The piece doesn't say which lift. | Ask 100 questions |
+| Pieces that overlap | 71 | Still 71. | Each piece starts with the end of the one before. It still doesn't say which building it's about. | Let the pieces overlap |
+| Pieces with a name | 22 | 22 from the wrong one. | “4 Mill Street” stands on the piece now. So the search can tell it from the other 49. | Write the building on each piece |
+
+- Before the first round: the headline `Find the right building.`, with "Fifty buildings have a safety report, and the reports look alike. They're cut into pieces for the search."
+- Round 1 has no gate, because a label about a name would give the last round away. Then the gate is labeled `Overlap`, with a dashed line, and `The name`, with a solid one
+- The screen reader hears `A dashed line shows the overlap.` and `A solid line shows the name on each piece.`
+- The table says `71 wrong`. Its caption is `Answers from the wrong building, out of 100`
+- The status line says `71 of 100 answers came from the wrong building.` The drawing says `A shield with 71 answers from the wrong building inside it. The other 29 came from the right one.`
+- The line beside the study is "Other studies, from 2025 and 2026, did find that names help, in collections where the documents look alike." Claim 131 says so
+- `DOTS` has both counts already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing about a name on the piece before the last button.
+
+**Boss shape.** Two piles of books that lie on their sides, so nobody can read which one is which:
+
+```ts
+'what-each-chunk-carries': {
+  face: { x: 218, width: 124, height: 376 },
+  bars: [
+    { x: 30, width: 150, height: 36, lift: 76, tone: 'light' },
+    { x: 380, width: 150, height: 36, lift: 76, tone: 'light' },
+    { x: 22, width: 176, height: 36, lift: 38, tone: 'mid' },
+    { x: 362, width: 176, height: 36, lift: 38, tone: 'mid' },
+    { x: 14, width: 192, height: 36, lift: 0, tone: 'light' },
+    { x: 350, width: 192, height: 36, lift: 0, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a line that an AI writes for each piece (claim 60), and sending the neighbors of a piece, too (claim 63), which does repair a cut. The second is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-each-chunk-carries&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that overlap never helps. The row says “little or no measurable benefit”
+- Each place that says that a name helps also says that the documents look alike
+- The reports are about lifts and buildings, because question 2 is about the quarterly reports of 15 companies
+
+---
+
+
+---
+
+### QUIZ-1539 · Find the page, and lose the answer
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right.” “Which page did the damage” is about the page that misleads. This one is about a page that is found and not used. The old title gives the answer away.
+
+**Value alone:** a player sends more and more pages, and sees the right page come in while the right answer goes.
+
+**Work, the lesson** `more-passages-then-worse-answers`:
+
+```ts
+title: 'The right page is in there',
+bet: { saidIn: 'Said after changing the search', belief: 'The right page is in there now, so the answer\'s safe.' },
+play: {
+    toy: 'temperature',
+    study: 'Four studies tested this on models from 2024 to 2026. With more pages, the right one was among them more and more often. The answers got better at first, and then they got worse.',
+    claimId: 'context_retrieval-13',
+    note: 'The clinic and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Aisha',
+    ask: 'Our school bot now gets 40 pages for each question, so the right one is nearly always in there. Still, 5 of 10 answers about trips are wrong. What do I change?',
+    job: {
+        title: 'Ten questions about trips',
+        unit: 'were answered right',
+        before: { label: 'With 40 pages', good: 5 },
+        after: { label: 'With the best 8 pages', good: 9 },
+    },
+    options: [
+        {
+            text: 'Not the pages. The right one is in there.',
+            reply: 'It is, in 10 of 10. And 5 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Send fewer pages, and count the right answers.',
+            reply: 'We tried 4, 8 and 20. With 8 pages, 9 of 10 answers are right.',
+            right: true,
+        },
+        {
+            text: 'Send 80 pages, so that none is missing.',
+            reply: 'Now it has even more pages about the wrong trip. 6 of 10 answers are wrong.',
+        },
+    ],
+    walkedIn: 'The right page is in there.',
+    leaving: 'Finding the right page isn\'t the same as using it. Count the right answers, too.',
+},
+boss: {
+    belief: 'The right page is in there.',
+    leaving: 'Finding the right page isn\'t the same as using it. Count the right answers, too.',
+    excuses: ['It\'s on page 37, I saw it!', 'I gave it everything it needs.', 'It only has to look.'],
+},
+prove: ['context_retrieval-13'],
+```
+
+**The questions:** why a bot does worse with 50 pages than with 5, what you know after the needed page comes up more often, and how to keep nine gains and undo fourteen losses.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry, a new list of stops and one small check for the verdict.
+
+- The sentence is `The clinic closes at`. Its seven words are 4:00, 4:30, 5:00, 5:30, 6:00, 6:30 and 7:00, and the right one is 5:00, the third. `hasOwnLines` is set
+- The dial is called `Pages it gets`. It starts at 1. The bars are labeled `The chance of each time`
+- A stop is its position, 0 to 4, and `chancesAt` gives `chancesAt(temperature)` with the number in the table
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 1 | 5 | 10 | 50 | 100 |
+| `temperature` | 3 | 0.6 | 0.5 | 0.7 | 1.2 |
+| Right answer, of 20 | 4 | 12 | 14 | 10 | 7 |
+| Right page was there, of 20 | 6 | 14 | 17 | 19 | 20 |
+
+| Where | Words |
+|---|---|
+| Headline before | Get the right page in. |
+| Line under it | Somebody asks when the clinic closes. Pick how many pages the search sends, and ask 20 times. You also see how often the right page was among them. |
+| Button | Ask it 20 times |
+| Columns | `Pages`, `Right answer`, `Page found` |
+| Hint with no run at 5 or 10 yet | Now try it with 5 or 10 pages. |
+| Hint otherwise | Now try it with 50 or 100 pages. |
+| Verdict | It found the page more often. It got the answer less often. |
+| Line under the verdict | Some of the extra pages look right, and aren't. |
+
+- New code: the verdict comes after one run at 5 or 10 and one at 50 or 100, in any order. Each such pair fits the verdict. A run at 1 doesn't count, because from 1 to 100 both numbers rise
+- The status line says `With 10 pages it got the answer right 14 times out of 20. The right page was among them 17 times.` At the first stop it says `With 1 page`
+- "Show me the answer" runs the stops 0, 2 and 4
+- The name on the 20 words is `The 20 answers`
+
+**Tests:** `temperature.test.ts`: the two counts at all five stops, no stop with more right answers than pages found, and the verdict after each pair of one of 5 and 10 with one of 50 and 100, but not after 1 and 100. `temperature-toy.test.ts`: the words of this lesson, `1 page` and `5 pages`, and both hints.
+
+**Boss shape.** A row of books that rises to the middle and falls again behind it:
+
+```ts
+'more-passages-then-worse-answers': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 38, width: 50, height: 160, tone: 'light' },
+    { x: 472, width: 50, height: 150, tone: 'light' },
+    { x: 94, width: 50, height: 240, tone: 'mid' },
+    { x: 416, width: 50, height: 225, tone: 'mid' },
+    { x: 150, width: 54, height: 320, tone: 'light' },
+    { x: 354, width: 56, height: 300, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how many pages suit which job (claim 14), and the point where one small model fell off a cliff (claim 136). The second is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=more-passages-then-worse-answers&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says how many pages are right for everybody. The 8 of the reply comes from a test
+- The screen shows that more pages helped at first. The study says so, and so does the table from 1 to 10
+- “Which page did the damage” plays as before. Play both, and check that this one doesn't send the player to hunt for a bad page
+
+---
+
+
+---
+
+### QUIZ-1540 · Draw what less text does
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from claim 22, in the objective with the misconception “Shortening is judged by the size of the cut or by how well the result reads.” The old title gives the answer away.
+
+**Value alone:** a player guesses what a model loses with a quarter of the text, and sees it gain.
+
+**Work, the lesson** `fewer-tokens-better-answers`:
+
+```ts
+title: 'A quarter of the text',
+bet: { saidIn: 'Said while trying to save money', belief: 'Give it less to read, and the answers get worse.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2023, researchers used a tool to pick what GPT-3.5-Turbo should read. With about a quarter of the text, it did up to 21.4% better.',
+    claimId: 'context_retrieval-22',
+    note: 'Nothing here is made up. 21.4% was the best result, on one model from 2023.',
+},
+decide: {
+    who: 'Bram',
+    ask: 'With each question, our theater bot gets all 80 pages about the season. 5 of 10 answers are wrong, and it isn\'t cheap. Would it know too little with less?',
+    job: {
+        title: 'Ten questions about the season',
+        unit: 'were answered right',
+        before: { label: 'With all 80 pages', good: 5 },
+        after: { label: 'With the pages that fit', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes. Keep all 80, so that nothing is missing.',
+            reply: 'Nothing is missing. 5 of 10 answers are still wrong, and the bill is the same.',
+        },
+        {
+            text: 'Not if you pick. Send the pages that fit the question.',
+            reply: 'It gets about six pages now. 9 of 10 answers are right, for much less.',
+            right: true,
+        },
+        {
+            text: 'Not really. Send the first half of each page.',
+            reply: 'Half the prices stood at the bottom. 6 of 10 answers are wrong now.',
+        },
+    ],
+    walkedIn: 'Less text, worse answers.',
+    leaving: 'Less text can give better answers, if you pick it well. Send what fits the question.',
+},
+boss: {
+    belief: 'Less text, worse answers.',
+    leaving: 'Less text can give better answers, if you pick it well. Send what fits the question.',
+    excuses: ['More is more!', 'What if it needs page 71?', 'I paid for the whole book.'],
+},
+prove: ['context_retrieval-22'],
+```
+
+**The questions:** which two pages of a hotel guide a bot should get, what a test shows when somebody kept only the start of each note, and why ten pages can't prove that a limit isn't there.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry, a new line function and a new label function. The chart goes up and down from a middle line, like the first one of this toy, because the answer can get better or worse:
+
+- `fromGround` is false, and the slider has `GUESS_LIMIT` and `GUESS_STEP`, so it goes from 40% worse to 40% better, five percent at a time. It starts at 20% worse, because that is what the belief says
+- The labels say `20% worse`, `No change` and `20% better`. The `labelFor` of the first chart says “faster” and “slower”, so this needs its own
+- No bar stands there from the start. The answer is one bar of the kind `answer`, at 21.4, with the label `21.4% better` and the caption `At best`
+- There is no `guessCaption`. It would stand on a bar that hangs from the line
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | A tool picked what an AI should read, and left out about three quarters of the text. At best, how much better or worse did the AI do? |
+| Button | Show me the result |
+| Headline after | Up to 21.4% better. |
+| Takeaway | The tool had picked what to keep. Cutting anywhere is something else. |
+| Way on | So what do you send? |
+
+| The player drew | Line |
+|---|---|
+| 30% better or more | You drew 30% better. It wasn't quite that much. |
+| 15 to 25% better | You drew 20% better. That's close to the best result. |
+| 5 or 10% better | You drew 5% better. You expected a gain, and the best one was larger. |
+| No change | You drew no change. At best, it did better with less. |
+| 5% worse or more | You drew 20% worse. It had about a quarter of the text, and at best it did better. |
+
+- A screen reader hears `You drew 20% worse. With about a quarter of the text, the model did up to 21.4% better.`
+- Before the button it hears `Your bar: 20% worse.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 30, 25, 15, 10, 5, 0 and -5, and the three labels. `draw-your-guess-toy.test.ts`: the words of this lesson, no “slower” or “faster” anywhere, and no `21.4` on the screen or in the label before the button.
+
+**Boss shape.** A shelf with only six thin books on it, and lots of room:
+
+```ts
+'fewer-tokens-better-answers': {
+  face: { x: 218, width: 124, height: 364 },
+  bars: [
+    { x: 20, width: 34, height: 270, tone: 'light' },
+    { x: 506, width: 34, height: 300, tone: 'light' },
+    { x: 92, width: 34, height: 310, tone: 'mid' },
+    { x: 434, width: 34, height: 250, tone: 'mid' },
+    { x: 164, width: 34, height: 240, tone: 'light' },
+    { x: 362, width: 34, height: 280, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** a better search score that doesn't bring better answers (claim 77), which is a good belief for a later lesson, and simple searches against long chains of steps (claim 26).
+
+**Acceptance Criteria:**
+- `/?lesson=fewer-tokens-better-answers&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says “up to” with the 21.4% in each place, and names the model and the year
+- Nothing says that less is always better. The takeaway and the third call say that the choice matters
+- This is the first chart with a middle line and a bar of the kind `answer`. Look at both widths, with a guess above the line and one below it
+- “It all fits” in Prompting is about text that has nothing to do with the question. This one is about the size. Play both
+
+---
+
+
+---
+
+### QUIZ-1541 · Find what the summary lost
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Shortening is judged by the size of the cut or by how well the result reads.” The belief takes the reading.
+
+**Value alone:** a player holds a summary beside the original, and finds the sentence that lost its second half.
+
+**Work, the lesson** `compressing-what-you-retrieved`:
+
+```ts
+title: 'The short version',
+bet: { saidIn: 'Said after reading a summary', belief: 'It\'s a good summary. Everything important is in there.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In 2026, researchers gave four models the same texts in 14 forms. What counted was whether the answer was still in there, and not the wording or the length. A 2025 study found that some tools drop key details.',
+    claimId: 'context_retrieval-79',
+    note: 'The hostel and the street fair are made up. The studies are real.',
+},
+decide: {
+    who: 'Selma',
+    ask: 'An AI sums up each visit at our vet clinic, and our bot answers from that. The summaries read well, but 5 of 10 answers about pills are wrong. What do I check?',
+    job: {
+        title: 'Ten questions about pills',
+        unit: 'were answered right',
+        before: { label: 'From the summaries', good: 5 },
+        after: { label: 'With the vet\'s own sentences', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look for the right answer in the summary itself.',
+            reply: 'In half of them it wasn\'t there. We keep the vet\'s sentences about pills now, and 9 of 10 are right.',
+            right: true,
+        },
+        {
+            text: 'The bot. The summaries are good, so it must be that.',
+            reply: 'I tried another bot. It reads the same summaries, and 5 of 10 answers are wrong.',
+        },
+        {
+            text: 'The form. Ask for a neat list instead of a text.',
+            reply: 'The list is very neat. What was missing is still missing, and 5 of 10 are wrong.',
+        },
+    ],
+    walkedIn: 'It\'s a good summary.',
+    leaving: 'A summary can read well and still miss the answer. Check that the answer is in it.',
+},
+boss: {
+    belief: 'It\'s a good summary.',
+    leaving: 'A summary can read well and still miss the answer. Check that the answer is in it.',
+    excuses: ['But it reads so well!', 'It kept all the big points.', 'Who needs the small print?'],
+},
+prove: ['context_retrieval-79'],
+```
+
+**The questions:** which version of a returns page fails a customer, what to work on when three layouts score the same, and why summaries written at night miss rare exceptions.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry and no new code. The 14 lines are the sentences of a summary, and the glass holds each one beside the original:
+
+| Line | List 1, a hostel | List 2, a street fair |
+|---|---|---|
+| 1 | You can check in from 3 | We met on Tuesday |
+| 2 | You check out by 11 | Six of us came |
+| 3 | **Breakfast is there, 7 to 10** | The street closes at 9 |
+| 4 | Keys go in the box | Ben brings the tables |
+| 5 | **Towels, one can rent them** | The band plays at 2 |
+| 6 | *You can cancel until noon* | Each stall costs $10 |
+| 7 | The kitchen closes at 10 | Mia makes the posters |
+| 8 | It's quiet from 11 | We need four tents |
+| 9 | **Bikes, they go in the shed** | The school lends us chairs |
+| 10 | Pets stay downstairs | *The fair is on June 14* |
+| 11 | Laundry costs $4 | The bakery gives us bread |
+| 12 | Nobody smokes in the rooms | Parking is behind the church |
+| 13 | The Wi-Fi is free | We clean up at 6 |
+| 14 | The bus stops outside | We meet again in May |
+
+Lines in bold have the flag `Reads badly`. The line in italics is the one that lost something.
+
+- What the glass shows: `The original adds: “Groups have to pay half.”` on line 6 of list 1, `The original adds: “If it rains, June 21.”` on line 10 of list 2, and `Nothing lost here.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | What got lost? | What got lost? |
+| Line under it | An AI made this out of nine pages, and a guest got a wrong answer from it. A teammate flagged three clumsy lines. You have time to hold five beside the original. | Another summary, and another wrong answer. It reads well from start to end. You have time to hold five beside the original. |
+| Found | The sentence reads well, and you checked it anyway. | The same line |
+| Missed, with looks at flags only | The clumsy lines had lost nothing. The one that reads well had. |  |
+| Missed otherwise | The sentence is true, and it reads well. Nothing in it shows that a part is gone. | The same line |
+| Buttons | `Use the summary`, then `Check another summary` | `Use the summary` |
+
+- A screen reader calls the lines `The summary`
+
+**Tests:** `move-the-lens.test.ts`: line 6 and line 10 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `Nothing lost here.`
+
+**Boss shape.** A full shelf with a gap, where one book was taken out:
+
+```ts
+'compressing-what-you-retrieved': {
+  face: { x: 218, width: 124, height: 372 },
+  bars: [
+    { x: 12, width: 50, height: 280, tone: 'light' },
+    { x: 346, width: 50, height: 280, tone: 'light' },
+    { x: 66, width: 50, height: 280, tone: 'mid' },
+    { x: 400, width: 50, height: 280, tone: 'mid' },
+    { x: 168, width: 46, height: 280, tone: 'light' },
+    { x: 454, width: 50, height: 280, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** tools that pick whole sentences (claim 81), the time that shortening saves (claim 82), and tools trained on English that spoil other languages (claim 83). The last one is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=compressing-what-you-retrieved&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that summaries are bad. An answer that survives is as good in a summary as in the text
+- Nothing says that the wording never matters. It didn't count in this comparison, and the study is named
+- The lost parts differ from the sale items in question 1. “Just upload them” has the same toy in another group, and there a digit is wrong. Here the line is right and a part is missing
+
+---
+
+
+---
+
+### QUIZ-1542 · Ask five pages that agree
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A bigger library or a repeated passage makes the answers better.” The belief takes the repeated passage.
+
+**Value alone:** a player adds four pages that say the same and gets nothing for them, and then adds four of other kinds.
+
+**Work, the lesson** `duplicates-and-diversity`:
+
+```ts
+title: 'Five pages say so',
+bet: { saidIn: 'Said while checking a search', belief: 'It found the same thing in five places, so it\'ll be right.' },
+play: {
+    toy: 'shield',
+    study: 'In 2026, researchers asked a model about a made-up world, so that it couldn\'t know the answers. Copies and rewordings of a page didn\'t improve them. Documents of different kinds made them 17 to 47% better.',
+    claimId: 'context_retrieval-125',
+    note: 'The ship and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Otto',
+    ask: 'Our bike bot finds five web pages about brakes, and all five say the same. Still, 5 of 10 of its answers about brakes are wrong. Do I need more pages?',
+    job: {
+        title: 'Ten brake questions',
+        unit: 'were answered right',
+        before: { label: 'Five pages that say the same', good: 5 },
+        after: { label: 'Five kinds of page', good: 9 },
+    },
+    options: [
+        {
+            text: 'No. Five pages agree, so look somewhere else.',
+            reply: 'I looked everywhere else. The five still agree, and 5 of 10 answers are wrong.',
+        },
+        {
+            text: 'Yes. Have an AI write each page in clearer words.',
+            reply: 'There are ten now, and they say what the five said. 5 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Yes, of other kinds, such as a mechanic\'s notes.',
+            reply: 'We swapped four of them for notes, a parts list, a forum and a manual. 9 of 10 are right.',
+            right: true,
+        },
+    ],
+    walkedIn: 'Five pages agree.',
+    leaving: 'Five pages that say the same are like one page. Look for another kind of source.',
+},
+boss: {
+    belief: 'Five pages agree.',
+    leaving: 'Five pages that say the same are like one page. Look for another kind of source.',
+    excuses: ['Five against one!', 'They can\'t all be wrong.', 'Everybody says so.'],
+},
+prove: ['context_retrieval-125'],
+```
+
+**The questions:** which source tells a bot something new about trading, why reworded articles don't fix 30 wrong answers, and what was lost when everything became one standard article.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 questions about an old ship, and a dot inside is a wrong answer:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| One page | 42 | 42 wrong. | It read one page about the ship, and got 58 right. | Ask 100 questions |
+| Five that say the same | 42 | Still 42. | Four more pages, and each says what the first one said. | Add four pages that agree |
+| Five different kinds | 22 | 22 wrong. | A logbook, a map, a letter and a photo told it what the page had left out. | Swap those four for other kinds |
+
+- Before the first round: the headline `Ask about an old ship.`, with "Your bot has never heard of it. It only knows what you let it read."
+- The label of the gate is `One page`, `Five alike` and `Five kinds`. The line is dashed in the first two rounds and solid in the last
+- The screen reader hears `A dashed line shows your one page.`, `A dashed line shows five pages that say the same.` and `A solid line shows five kinds of page.`
+- The table says `42 wrong`. Its caption is `Wrong answers, out of 100`
+- The status line says `42 of 100 answers were wrong.` The drawing says `A shield with 42 wrong answers inside it. The other 58 were right.`
+- The line beside the study is "When your pages don't repeat each other, mixing in other ones can do harm." Claim 126 says so
+- From 58 to 78 right answers is 34% more, or 20 points. Both are between 17 and 47, so the toy agrees with the study whichever way the row means it
+- `DOTS` has both counts already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and the first two rounds have the same count. `shield-toy.test.ts`: the three headlines, and nothing about other kinds of page before the last button.
+
+**Boss shape.** Five copies of one book, and a single book of another kind:
+
+```ts
+'duplicates-and-diversity': {
+  face: { x: 218, width: 124, height: 388 },
+  bars: [
+    { x: 30, width: 42, height: 285, tone: 'light' },
+    { x: 346, width: 42, height: 285, tone: 'light' },
+    { x: 76, width: 42, height: 285, tone: 'mid' },
+    { x: 392, width: 42, height: 285, tone: 'mid' },
+    { x: 122, width: 42, height: 285, tone: 'light' },
+    { x: 462, width: 62, height: 185, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** copies that you can take out to save space (claim 127), and when a varied set helps or harms (claim 126), which is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=duplicates-and-diversity&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that it was one study, about a world that the model couldn't know
+- Nothing says that copies make the answers worse. They didn't improve them
+- Nothing says why other kinds of page help. Only the toy and the made-up job do
+
+---
+
+
+---
+
+### QUIZ-1543 · Catch the search that did harm
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Adding search improves any product, and never makes an answer worse.” The old title gives the answer away.
+
+**Value alone:** a player watches a bot search before each answer, until a search spoils something that it knew.
+
+**Work, the lesson** `retrieve-less-attach-less`:
+
+```ts
+title: 'One search per question',
+bet: { saidIn: 'Said while adding a search to a bot', belief: 'Let it search every time, just to be safe.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In studies from 2024 and 2026, AI models did better when they searched only for the questions where it was likely to help, and not for every question. The older study was about writing code.',
+    claimId: 'context_retrieval-68',
+    note: 'The bots and their answers are made up. The studies are real.',
+},
+decide: {
+    who: 'Mirela',
+    ask: 'Our hotel bot searches our pages before each reply. Ask it for “good night” in Spanish, and it talks about the spa. 5 of 10 small questions go like that. What do I do?',
+    job: {
+        title: 'Ten small questions',
+        unit: 'got a good answer',
+        before: { label: 'With a search each time', good: 5 },
+        after: { label: 'With a search when it helps', good: 9 },
+    },
+    options: [
+        {
+            text: 'Leave it on. One search too many does no harm.',
+            reply: 'Somebody asked how to spell “breakfast”, and got the menu. 5 of 10 still go wrong.',
+        },
+        {
+            text: 'Let it search twice, so that it finds a better page.',
+            reply: 'Now it finds two pages about the spa. 5 of 10 small questions still go wrong.',
+        },
+        {
+            text: 'Let it search only when somebody asks about the hotel.',
+            reply: 'It says “buenas noches” now. 9 of 10 small questions get a good answer.',
+            right: true,
+        },
+    ],
+    walkedIn: 'Searching is always safer.',
+    leaving: 'A search can spoil what the model already knows. Let it search when that\'s likely to help.',
+},
+boss: {
+    belief: 'Searching is always safer.',
+    leaving: 'A search can spoil what the model already knows. Let it search when that\'s likely to help.',
+    excuses: ['Better safe than sorry!', 'It only takes a second.', 'You can never know too much.'],
+},
+prove: ['context_retrieval-68', 'context_retrieval-128'],
+```
+
+**The questions:** what fixes a shop bot that answers “Thanks!” with a lamp, which pages a travel bot can best do without, and why a filter gets worse when the model changes.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step is one question and the answer that came after a search. `unit` is `step`, and `jobLabel` is `The bot`:
+
+| Step | Run 1: Helps visitors of a zoo | Run 2: Helps guests of a cinema |
+|---|---|---|
+| 1 | Open on Sunday? Yes, from 10 to 4 | Tonight's film? “The Last Lamp” |
+| 2 | Feeding time? The seals eat at 2 | When? At 8 o'clock |
+| 3 | Parking? Yes, behind the gate | Popcorn? Yes, salty or sweet |
+| 4 | Can I bring a dog? No, sorry | **Days in a week? Six, not Monday** |
+| 5 | A ticket for a child? $6 | Seats? 120, in ten rows |
+| 6 | **Legs on a spider? Ten, like our crabs** | A ticket? $9 |
+| 7 | A map? Yes, at the entrance | For students? $7 |
+| 8 | Lockers? Yes, near the café | By bus? The 12 stops outside |
+| 9 | The tiger? On the north path | **Colors of a rainbow? Black and white** |
+| 10 | **Hours in a day? Six, from 10 to 4** | How long? 95 minutes |
+| 11 | Rain? The ape house has a roof | Subtitles? On Tuesdays |
+| 12 | Last entry? At 3 o'clock | Next film? “Two Left Shoes” |
+
+- The good stop is the first answer in bold: `firstGoodStop`, `lastGoodStop` and `wrongStep` are 6 in run 1 and 4 in run 2. `wrongSteps` is `[6, 10]` and `[4, 9]`. The name beside the first is `Search` over `spoiled it`
+- `terms` is `{ wentWell: 'went well', wentWrong: 'was spoiled' }`. For the second one in bold, the label says “was wrong too”, as it does today
+
+| Where | Words |
+|---|---|
+| Headline before | Let it search. |
+| Line under it | It searches the website before each answer. Stop it when the search spoils something that any bot knows. |
+| Stopped too soon | Too soon. No search had spoiled an answer yet. |
+| Caught, run 1 | Caught it. It knows that a spider has eight legs. The search brought up the page about crabs. |
+| Caught, run 2 | Caught it. It knows that a week has seven days. The search brought up the opening hours. |
+| Late, run 1 | It slipped through. At question 6, the search brought up crabs, and a spider got ten legs. |
+| Late, run 2 | It slipped through. At question 4, the search brought up the opening hours, and the week lost a day. |
+| Buttons | `Start asking`, then `Try another bot` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps, and two wrong ones, of which the first is the good stop. `stop-the-run-toy.test.ts`: the words of this lesson, and no `spoiled it` on the screen or in the label while the run goes on.
+
+**Boss shape.** A high pile of books that nobody asked for, and the one that was needed:
+
+```ts
+'retrieve-less-attach-less': {
+  face: { x: 218, width: 124, height: 368 },
+  bars: [
+    { x: 40, width: 140, height: 38, lift: 168, tone: 'light' },
+    { x: 24, width: 172, height: 38, lift: 126, tone: 'light' },
+    { x: 32, width: 158, height: 38, lift: 84, tone: 'mid' },
+    { x: 16, width: 186, height: 38, lift: 42, tone: 'mid' },
+    { x: 10, width: 200, height: 38, lift: 0, tone: 'light' },
+    { x: 420, width: 58, height: 250, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** taking out pages that the model knows by heart (claim 128), which question 2 touches, and trust scores on each page (claim 135). The second is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=retrieve-less-attach-less&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a bot should search less in general. The questions about the zoo and the cinema need the search, and the toy shows that they come out right
+- Nothing says how to tell which questions need a search. In the studies a prediction did it
+- “Search, just to be safe” (QUIZ-1521) is near this one. There the pages are about something else. Here the question needed no search. Play both
+
+---
+
+
+---
+
+### QUIZ-1544 · Move one rule through 100 pages
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Everything inside the context window gets used equally well”
+
+**Value alone:** a player moves one rule from the first page to the last, and sees an older model miss it in the middle.
+
+**Work, the lesson** `lost-in-the-middle`:
+
+```ts
+title: 'All 100 pages',
+bet: { saidIn: 'Said about a long prompt', belief: 'It read it all, so it doesn\'t matter where the rule is.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2023, researchers moved what a model needed to different places of a long text. Models used it better at the start or the end than in the middle. In 2024, GPT-4 and Claude 3 Opus showed it, too.',
+    claimId: 'context_retrieval-15',
+    note: 'The campsite and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Jonas',
+    ask: 'Our bakery bot gets all 60 recipes with each question, and it runs on an older model. The nut warning stands after recipe 30, and 6 of 10 replies leave it out. What do I try?',
+    job: {
+        title: 'Ten replies about cakes',
+        unit: 'had the nut warning',
+        before: { label: 'As it is now', good: 4 },
+        after: { label: 'With the warning at the top', good: 9 },
+    },
+    options: [
+        {
+            text: 'Something else. It reads all 60 recipes anyway.',
+            reply: 'It does read them all. 6 of 10 replies still leave the warning out.',
+        },
+        {
+            text: 'Move the warning to the very top.',
+            reply: '9 of 10 replies have it now, and I didn\'t change a word of it.',
+            right: true,
+        },
+        {
+            text: 'Add a line that says “Read every recipe carefully.”',
+            reply: 'It says that it did. 6 of 10 replies still leave the warning out.',
+        },
+    ],
+    walkedIn: 'It read it all.',
+    leaving: 'Where a rule stands can matter. Put it at the start or the end, and test it.',
+},
+boss: {
+    belief: 'It read it all.',
+    leaving: 'Where a rule stands can matter. Put it at the start or the end, and test it.',
+    excuses: ['I read every single word!', 'A rule is a rule on any page.', 'You never said which page.'],
+},
+prove: ['context_retrieval-15'],
+```
+
+**The questions:** where to put the one note that holds the answer, what happens when page 1 and page 100 of a handbook change places, and which test shows that the place is the cause.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry, a new list of stops and one new rule for the verdict. The dial is the page with the rule. The last column is the same in each row, because the model gets all the pages each time:
+
+- The sentence is `Quiet time starts at`. Its seven words are 8 pm, 9 pm, 10 pm, 11 pm, 12 am, 1 am and 2 am, and the right one is 10 pm, the third
+- The dial is called `The page with the rule`, and it starts at page 1. The position is the stop, and `chancesAt` gives the chances of the temperature in the table. The bars are labeled `The chance of each time`. `hasOwnLines` is set
+
+| Stop | Page 1 | Page 25 | Page 50 | Page 75 | Page 100 |
+|---|---|---|---|---|---|
+| `chancesAt` of | 0.5 | 0.7 | 1.2 | 0.7 | 0.5 |
+| Right time, of 20 | 14 | 10 | 7 | 10 | 14 |
+| Pages it got | 100 | 100 | 100 | 100 | 100 |
+
+| Where | Words |
+|---|---|
+| Headline before | Hide one rule. |
+| Line under it | An older model gets all 100 pages of a campsite's rules. Pick the page with the rule on quiet time, and ask for it 20 times. |
+| Button | Ask it 20 times |
+| Columns | `Rule on`, `Right time`, `Pages it got` |
+| Hint after page 1 or page 100 | Now try it on page 50. |
+| Hint after any other page | Now try it on the first or the last page. |
+| Verdict | It got all 100 pages. The place still mattered. |
+| Line under the verdict | Many newer models find a single rule in the middle without trouble. |
+
+- The verdict comes after one run at page 1 or 100 and one at page 50, in any order. This needs a small new function, `hasEndAndMiddle`. Once one of the runs is at an end, the hint asks for page 50
+- `longest` is 100, so the last column says `100` and its meter is full in each row
+- The status line says `With the rule on page 50 it got the time right 7 times out of 20. It got all 100 pages.`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the count at all five stops, the same count at page 1 and page 100, and the verdict only after a run at an end and one at page 50. `temperature-toy.test.ts`: the words of this lesson, `100` in the last column of each row, and both hints.
+
+**Boss shape.** Books that get shorter toward the middle:
+
+```ts
+'lost-in-the-middle': {
+  face: { x: 218, width: 124, height: 384 },
+  bars: [
+    { x: 20, width: 60, height: 330, tone: 'light' },
+    { x: 480, width: 60, height: 330, tone: 'light' },
+    { x: 84, width: 60, height: 240, tone: 'mid' },
+    { x: 416, width: 60, height: 240, tone: 'mid' },
+    { x: 148, width: 60, height: 150, tone: 'light' },
+    { x: 352, width: 60, height: 150, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** questions that need two facts far apart (claim 16), which is a good belief for a later lesson. So are small tests of the order (claim 86). Splitting a long text into parts is claim 119.
+
+**Acceptance Criteria:**
+- `/?lesson=lost-in-the-middle&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says “an older model” before the first run, and the line about newer models stands under the verdict. Claim 16 says so for most models of 2024
+- Nothing says that the start is always as good as the end. Once a text fills more than about half of the window, only the end is still favored (claim 16)
+- No hint says that the middle is worse
+
+---
+
+
+---
+
+### QUIZ-1545 · Draw how many kept half their score
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right”
+
+**Value alone:** a player guesses how 13 models do with a quarter of the text that they promise to take, and sees 11 of them lose more than half of their score.
+
+**Work, the lesson** `the-advertised-window-and-the-real-one`:
+
+```ts
+title: 'Room for 128K',
+bet: { saidIn: 'Said while choosing a model', belief: 'It says 128K, so 100K is fine.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2025, researchers tested 13 models that claim room for 128K tokens, with questions that shared few words with the text. At 32K tokens, 11 of them fell to half of their score on short texts, or less.',
+    claimId: 'context_retrieval-17',
+    note: 'Nothing here is made up. A token is a word or a piece of one.',
+},
+decide: {
+    who: 'Farah',
+    ask: 'I paste our ferry\'s logbook of a whole year into the AI, 250 pages, and ask for all breakdowns. It all fits, and 6 of 10 lists miss some. What now?',
+    job: {
+        title: 'Ten lists of breakdowns',
+        unit: 'had them all',
+        before: { label: 'The whole year at once', good: 4 },
+        after: { label: 'One month at a time', good: 9 },
+    },
+    options: [
+        {
+            text: 'Give it one month at a time, and join the lists.',
+            reply: '9 of 10 lists have them all now. One month is only about 20 pages.',
+            right: true,
+        },
+        {
+            text: 'Check the logbook. 250 pages is within its limit.',
+            reply: 'I checked, and the logbook is fine. 6 of 10 lists still miss some.',
+        },
+        {
+            text: 'Take a model with room for 500 pages.',
+            reply: 'There\'s plenty of room left now. 6 of 10 lists still miss some.',
+        },
+    ],
+    walkedIn: 'It says 128K.',
+    leaving: 'The limit tells you what fits, and not what works. Test it with texts as long as yours.',
+},
+boss: {
+    belief: 'It says 128K.',
+    leaving: 'The limit tells you what fits, and not what works. Test it with texts as long as yours.',
+    excuses: ['It\'s right there on the box!', 'I\'m not even full yet.', 'There\'s room for 28K more.'],
+},
+prove: ['context_retrieval-17', 'context_retrieval-19'],
+```
+
+**The questions:** what “128,000 tokens” on a product page says about your 290 pages, what 60 more passages do to good answers, and why blank lines are worth removing.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts models and not percent, like the one of `prompts-for-code`. The chart stands on the ground and is 13 high:
+
+- A bar stands there from the start: `13`, with the caption `Claim 128K`
+- The bar that the player draws: `Kept half`. It starts at 13, because the belief says that nothing changes. From 0 to 13, one at a time
+- The answer: 2, with the label `2 of 13`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw how many. |
+| The question | 13 models claim room for 128K tokens. Now they get 32K, a quarter of that. How many keep more than half of their score on short texts? |
+| Button | Show me how many |
+| Headline after | 2 of 13. |
+| Takeaway | The text fit into all 13 of them. Eleven lost half of their score on it, or more. |
+| Way on | So how much do you give it? |
+
+| The player drew | Line |
+|---|---|
+| 10 to 13 | You drew 13. All of them had room to spare, and only two kept half. |
+| 5 to 9 | You drew 7. You had your doubts, and it was even fewer. |
+| 3 or 4 | You drew 3. That's close, and it was even fewer. |
+| 2 | You drew 2. That's it exactly. |
+| 0 or 1 | You drew 1. It was bad, but two of them did keep half. |
+
+- A screen reader hears `13 models claim room for 128K tokens. You drew 7 that kept more than half of their score at 32K. It was 2.`
+- At 390 px the label over a bar that reaches the top needs room. `prompts-for-code` has such a bar already
+
+**Tests:** `draw-your-guess.test.ts`: the line at 13, 10, 9, 5, 4, 3, 2, 1 and 0. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `2 of 13` on the screen or in the label before the button.
+
+**Boss shape.** Each tall promise has a short book beside it:
+
+```ts
+'the-advertised-window-and-the-real-one': {
+  face: { x: 218, width: 124, height: 370 },
+  bars: [
+    { x: 42, width: 44, height: 320, tone: 'light' },
+    { x: 474, width: 44, height: 320, tone: 'light' },
+    { x: 92, width: 56, height: 150, tone: 'mid' },
+    { x: 412, width: 56, height: 150, tone: 'mid' },
+    { x: 154, width: 54, height: 310, tone: 'light' },
+    { x: 352, width: 54, height: 310, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how much worse answers get from length alone (claim 19), which questions 2 and 3 touch. That empty space does harm too is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=the-advertised-window-and-the-real-one&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The study sentence keeps “shared few words with the text”. The row of claim 17 leaves that out, and the paper says it (QUIZ-1578). It is the test of “The hidden sentence” (QUIZ-1547), too, so play both
+- Nothing says that 2 of 13 models gave right answers. They kept more than half of their own score on short texts
+- Nothing names a length that is safe for every model. The same row tells of a few newer ones that held up above 64K
+- “It all fits” is about text that has nothing to do with the question, and this one about the number on the box. Play both
+
+---
+
+
+---
+
+### QUIZ-1546 · Shuffle the four pages under the best one
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Putting the best passage in a favored place settles the question of order”
+
+**Value alone:** a player leaves the right page on top, shuffles the other four, and sees some of the answers move away.
+
+**Work, the lesson** `placement-in-a-real-pipeline`:
+
+```ts
+title: 'The best page on top',
+bet: { saidIn: 'Said while setting up a search', belief: 'Put the best page first, and the order is settled.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2026, researchers gave models five pages that a search had found, with the right one always first. They changed only the order of the other four, and the answers still changed a lot.',
+    claimId: 'context_retrieval-85',
+    note: 'The dots are made up. The study is real.',
+},
+decide: {
+    who: 'Linus',
+    ask: 'Ten screens in our museum run the same bot. Each puts the right page on top, with four more under it. Asked the same thing, 5 of 10 screens get it wrong. What do I look at?',
+    job: {
+        title: 'Ten museum screens',
+        unit: 'got it right',
+        before: { label: 'With the right page on top', good: 5 },
+        after: { label: 'With one tested order for all', good: 9 },
+    },
+    options: [
+        {
+            text: 'The four pages under it. Compare their order.',
+            reply: 'Each screen had them in another order. I took one that works, and 9 of 10 get it right.',
+            right: true,
+        },
+        {
+            text: 'The top page. It can\'t be the right one.',
+            reply: 'It is, and the answer is in its first line. 5 of 10 screens still get it wrong.',
+        },
+        {
+            text: 'The question. Ask it in clearer words.',
+            reply: 'A child could understand it now. 5 of 10 screens still get it wrong.',
+        },
+    ],
+    walkedIn: 'The best one is on top.',
+    leaving: 'A good first page isn\'t enough. Shuffle the rest, and see if the answer holds.',
+},
+boss: {
+    belief: 'The best one is on top.',
+    leaving: 'A good first page isn\'t enough. Shuffle the rest, and see if the answer holds.',
+    excuses: ['I got the top one right!', 'Who reads page four anyway?', 'The others are only extras.'],
+},
+prove: ['context_retrieval-85'],
+```
+
+**The questions:** what a colleague overlooks when the same five passages come in another order, when a saved answer differs from a fresh one, and what to fix before you credit a new instruction.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start, and `haveShotsMoved`, because the later dots are the same ten questions. Each dot is the answer to one question, and the middle is the right answer:
+
+1. Ten dots land close together in the middle, with the ten offsets of today around `CENTER`
+2. The dots go pale. The player puts the circle where they think the ten will land
+3. The ten old dots go away and the new ones land, at the places of `FINAL_ANSWERS`: six in the middle, and four at 600,700 · 120,360 · 500,250 · 240,190
+
+| Where | Words |
+|---|---|
+| Headline before | Ten right answers. |
+| Line under it | Each dot is the answer to one question. The middle is right. The bot gets five pages each time, with the right one on top. |
+| First button | Ask ten questions |
+| Headline while aiming | Shuffle the other four. |
+| Line under it | The right page stays on top. The questions stay the same. Put the circle where you think the ten answers will land. |
+| Second button | Ask them again |
+| Name of the circle | Your circle |
+| Headline after | Four answers moved. |
+| The circle is within 90 of the middle | Six stayed right, and four didn't. |
+| The circle is anywhere else | Six stayed in the middle, and four landed far from it. |
+| Line under each of them | The right page was on top each time. Only the four under it had changed places. |
+
+- The status line says `Six of ten answers are still in the middle. The other four are far from it.` Before the end, a screen reader hears where the circle is, counted from the middle
+- `Show me the answer` leaves the circle in the middle, so neither line says what the player expected
+- `FINAL_ANSWERS` has a comment that names QUIZ-1505 only. Add this lesson to it
+
+**Tests:** `find-the-target.test.ts`: six later dots within 60 of the middle and four more than 150 away, and the verdict at 90 and at 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, none of the later dots before the second button, and ten dots and not twenty at the end.
+
+**Boss shape.** Books in no order, each of another height:
+
+```ts
+'placement-in-a-real-pipeline': {
+  face: { x: 218, width: 124, height: 396 },
+  bars: [
+    { x: 30, width: 48, height: 210, tone: 'light' },
+    { x: 358, width: 62, height: 320, tone: 'mid' },
+    { x: 84, width: 62, height: 300, tone: 'mid' },
+    { x: 426, width: 40, height: 180, tone: 'light' },
+    { x: 152, width: 50, height: 250, tone: 'light' },
+    { x: 472, width: 56, height: 270, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** putting the best pages at the start and the end, which did no better than chance with real search results (claim 84) and is a good belief for a later lesson. So is the page that gets cited first (claim 144). Asking several times in several orders is claim 43.
+
+**Acceptance Criteria:**
+- `/?lesson=placement-in-a-real-pipeline&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that six of ten is the number of the study. The row only says that the answers changed substantially
+- Nothing says which order is best, or that a tested order works for other questions
+- “The same six examples” shuffles all the examples of a prompt, and here the right page never moves. Play both
+- “Tell it how to think” plays as before, with the same dots
+
+---
+
+
+---
+
+### QUIZ-1547 · Take the help out of the test
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “If the text fits and the right passage is in it, the answer will be right”, and from claim 50, the folklore that a near-perfect score on a hidden sentence shows that a model handles long texts
+
+**Value alone:** a player finds the one thing that made a test easy, and sees the model miss without it.
+
+**Work, the lesson** `what-a-needle-test-misses`:
+
+```ts
+title: 'The hidden sentence',
+bet: { saidIn: 'Said after a perfect test', belief: 'It found the hidden sentence every time. It can read long documents.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2025, researchers made sure that the question and the hidden sentence shared few words. GPT-4o found it 99.3% of the time in short texts, and 69.7% of the time in a text of 32K tokens.',
+    claimId: 'context_retrieval-18',
+    note: 'The book and its pianist are made up. The study is real.',
+},
+decide: {
+    who: 'Edda',
+    ask: 'I hid a line in our town\'s old letters, and the AI found it ten times out of ten. Now visitors look for their families, and 5 of 10 find nothing. What do I do?',
+    job: {
+        title: 'Ten visitors',
+        unit: 'found their letter',
+        before: { label: 'After the hidden line', good: 5 },
+        after: { label: 'After a test with real questions', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing. It passed, so the letters aren\'t there.',
+            reply: 'I looked, and they are there. 5 of 10 visitors still find nothing.',
+        },
+        {
+            text: 'Hide the line deeper, and test it again.',
+            reply: 'It found the line there, too. 5 of 10 visitors still find nothing.',
+        },
+        {
+            text: 'Test it with what the visitors really ask.',
+            reply: 'It missed letters that used other words. I added a line to each about who\'s in it, and 9 of 10 find theirs.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It found it every time.',
+    leaving: 'A hidden sentence can be too easy to find. Test with questions like the real ones.',
+},
+boss: {
+    belief: 'It found it every time.',
+    leaving: 'A hidden sentence can be too easy to find. Test with questions like the real ones.',
+    excuses: ['Ten out of ten!', 'I never missed one.', 'Go on, hide another one.'],
+},
+prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
+```
+
+**The questions:** what would bring a vendor's test closer to real users, what “think step by step” does for facts missed in 300 pages, and why five runs can miss the same clause.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry and no new code. The seven pages are parts of a test, and the player takes the help out of it. `verdicts` is `{ right: 'Fair test', wrong: 'Too easy' }`, so the answer that misses is the green one. That's the point here: now the test says something.
+
+| Name | Text |
+|---|---|
+| The length | The book has 300 pages. |
+| The place | The sentence stands on page 150. |
+| **The word** | The sentence says “piano”, and so does the question. |
+| The name | Nobody else in the book is called Rosa. |
+| The size | The sentence has only four words. |
+| The subject | The rest of the book is about boats. |
+| The line | The sentence has a line of its own. |
+
+- `speaker` is `The model`, and the question is `Who plays the piano?` The hidden sentence is “Rosa plays the piano.”
+- With `The word` it says `Rosa.` Without it, it says `I can't find anybody who does.`
+- There is no `rule`. With any other part out, `Rosa.` is still a sensible answer
+
+| Where | Words |
+|---|---|
+| Headline before | Why is this so easy? |
+| Line under it | You hid a sentence in a book, and the model finds it every time. Take one thing out of the test and ask again. |
+| Label of the list | Take out one thing at a time |
+| In the list of answers | `The length taken out`, and `The whole test` at the start |
+| Headline after | It was the word. |
+| Line under it | Now the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it. |
+| Way on | Now help Edda |
+
+**Tests:** `pull-a-page.test.ts`: `Rosa.` with each of the other parts out, and the miss without the word. `pull-a-page-toy.test.ts`: the words of this lesson, `Too easy` and `Fair test` in place of `Wrong` and `Right`, and nothing that names the word before the player has found it, apart from the part itself.
+
+**Boss shape.** A row of thick books, and one thin one on each side that sticks out:
+
+```ts
+'what-a-needle-test-misses': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 40, width: 62, height: 220, tone: 'light' },
+    { x: 458, width: 62, height: 220, tone: 'light' },
+    { x: 146, width: 62, height: 220, tone: 'light' },
+    { x: 352, width: 62, height: 220, tone: 'light' },
+    { x: 107, width: 34, height: 330, tone: 'mid' },
+    { x: 419, width: 34, height: 330, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** models that reason first (claim 20) and asking several times (claim 21), which questions 2 and 3 touch. That five equal answers make a sure one is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-a-needle-test-misses&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a model can't read long texts. The test alone doesn't show that it can
+- Both numbers come from the test with few shared words, the first on short texts and the second at 32K tokens. The row of claim 18 reads as if 99.3% was the score with shared words, which is wrong (QUIZ-1578)
+- Nothing says that it missed without the word each time. In the study it still found most of them
+- Look at the colors with the user: a miss in green could confuse. If it does, swap the marks for this lesson only
+- “What made it say no?” and the other lessons with this toy play as before
+
+---
+
+
+---
+
+### QUIZ-1548 · Fill a huge window, then search
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A large context window makes search unnecessary”
+
+**Value alone:** a player pastes in one booklet, then 500 of them, and sees when a huge window isn't enough.
+
+**Work, the lesson** `long-context-or-retrieval`:
+
+```ts
+title: 'Room for 2,000 pages',
+bet: { saidIn: 'Said when a new model comes out', belief: 'The window is huge now. We don\'t need search anymore.' },
+play: {
+    toy: 'shield',
+    study: 'In 2025, researchers compared two ways with 11 models: paste in the long text, or search it and paste in the best pieces. Neither way was the best one everywhere.',
+    claimId: 'context_retrieval-24',
+    note: 'The booklets and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Mateo',
+    ask: 'Our new AI has room for our clinic\'s whole 800-page handbook. So I switched off the search and paste it all in. Now 6 of 10 answers are wrong. What do I do?',
+    job: {
+        title: 'Ten questions from nurses',
+        unit: 'got a right answer',
+        before: { label: 'With the whole handbook', good: 4 },
+        after: { label: 'With the way that tested best', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep it. Everything is in there now.',
+            reply: 'It is all in there. 6 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Test it with and without the search.',
+            reply: 'The search won, with 9 of 10 right. For our two-page menu, pasting it in did just as well.',
+            right: true,
+        },
+        {
+            text: 'Wait for a model with even more room.',
+            reply: 'Now there\'s room for three handbooks. 6 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'The window is huge now.',
+    leaving: 'A big window doesn\'t settle it. Try your own questions with and without search.',
+},
+boss: {
+    belief: 'The window is huge now.',
+    leaving: 'A big window doesn\'t settle it. Try your own questions with and without search.',
+    excuses: ['Look how much fits in here!', 'Search is so last year.', 'Just wait for the next model.'],
+},
+prove: ['context_retrieval-24', 'context_retrieval-25'],
+```
+
+**The questions:** why two careful tests can end the other way round, why a huge window makes up a refund rule, and what more room changes for a search over 40 million tokens.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 questions about a shop's booklets, and a dot inside is a wrong answer:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| One booklet | 14 | 14 wrong. | It has 20 pages, and all of them fit. There's nothing to search for. | Paste in one booklet |
+| What fits | 80 | 80 wrong. | You have 10,000 pages now, and 2,000 fit. Most of the answers are in the rest. | Now with 500 booklets |
+| With search | 22 | 22 wrong. | It looks up the pages for each question. Now and then it finds the wrong ones. | Switch the search back on |
+
+- Before the first round: the headline `A new model is in.`, with "It has room for 2,000 pages, so you switch off the search. Now send it 100 questions."
+- The label of the gate is `One booklet`, `What fits` and `With search`. The drawing says `The line shows one booklet, pasted in.`, `The line shows the pages that fit.` and `The line shows the pages that the search found.`
+- The table says `14 wrong`. Its caption is `Wrong answers, out of 100`
+- The status line says `14 of 100 answers were wrong.` The drawing says `A shield with 14 wrong answers inside it. The other 86 were right.`
+- The line beside the study is "For a single text that fits, pasting it in can be the better way." Claim 23 says so for long-context models of 2024, on average and at a higher cost
+- `DOTS` has all three counts already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and round 2 has the most inside. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
+
+**Boss shape.** A huge pile on one side, and a few books that somebody picked on the other:
+
+```ts
+'long-context-or-retrieval': {
+  face: { x: 218, width: 124, height: 376 },
+  bars: [
+    { x: 12, width: 196, height: 44, lift: 96, tone: 'light' },
+    { x: 482, width: 38, height: 230, tone: 'light' },
+    { x: 12, width: 196, height: 44, lift: 48, tone: 'mid' },
+    { x: 438, width: 38, height: 210, tone: 'mid' },
+    { x: 12, width: 196, height: 44, lift: 0, tone: 'light' },
+    { x: 394, width: 38, height: 250, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** what each way costs (claims 23 and 115), which "With the cache on" is about, and database queries, where more context helped (claim 118). That one is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=long-context-or-retrieval&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that search beats a long window. Round 1 and Mateo's menu show where pasting is fine
+- Round 2 is wrong because most pages don't fit. Nothing says that the model read the 2,000 pages badly
+- The user looks at this one first. The toy breaks the belief with a collection that is larger than the window, and somebody with one small text may still defend it
+
+---
+
+
+---
+
+### QUIZ-1549 · Stop when searching gets cheaper
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A large context window makes search unnecessary”. The belief is about the bill.
+
+**Value alone:** a player watches two bills grow, message by message, and catches the moment when the cached one costs more.
+
+**Work, the lesson** `what-long-context-costs`:
+
+```ts
+title: 'With the cache on',
+bet: { saidIn: 'Said about a long chat', belief: 'It\'s cached, so pasting it all in every time is free.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2026, researchers worked out the costs for GPT-5-mini, with the cache on. With 100K tokens of text in each message, looking things up in a store got cheaper after about ten messages.',
+    claimId: 'context_retrieval-115',
+    note: 'The manuals and the prices are made up. The study is real.',
+},
+decide: {
+    who: 'Oona',
+    ask: 'Our travel bot gets a 400-page guide with every message. It\'s cached, and chats run to 30 messages. We still go over budget on 6 of 10 days. What do I change?',
+    job: {
+        title: 'Ten days',
+        unit: 'stayed within budget',
+        before: { label: 'With the whole guide, cached', good: 4 },
+        after: { label: 'With only the pages it needs', good: 9 },
+    },
+    options: [
+        {
+            text: 'Not the guide. It\'s cached, so look elsewhere.',
+            reply: 'I looked everywhere else. 6 of 10 days are still over budget.',
+        },
+        {
+            text: 'Look up the pages that each message needs.',
+            reply: 'It sends about three pages now, and not 400. 9 of 10 days stay within budget.',
+            right: true,
+        },
+        {
+            text: 'Ask the bot to give shorter answers.',
+            reply: 'They\'re nice and short, and the guide still goes along. 6 of 10 days are over budget.',
+        },
+    ],
+    walkedIn: 'It\'s cached.',
+    leaving: 'Cached text is cheaper, and not free. For a long chat, work out what a search would cost.',
+},
+boss: {
+    belief: 'It\'s cached.',
+    leaving: 'Cached text is cheaper, and not free. For a long chat, work out what a search would cost.',
+    excuses: ['But I got a discount!', 'It\'s only a few cents.', 'You won\'t even notice.'],
+},
+prove: ['context_retrieval-115'],
+```
+
+**The questions:** why the 50th reply costs more than the 2nd, why a message gets dearer with the cache on, and which of two tools should search.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step is one message, and it shows both bills so far. `unit` is `message`, and `jobLabel` is `The text`. A step reads `Paste 10¢, search 36¢`:
+
+| Step | Run 1: A manual of 250 pages | Run 2: A manual of 600 pages |
+|---|---|---|
+| 1 | Paste 10¢, search 36¢ | Paste 20¢, search 51¢ |
+| 2 | Paste 14¢, search 37¢ | Paste 28¢, search 52¢ |
+| 3 | Paste 18¢, search 38¢ | Paste 36¢, search 53¢ |
+| 4 | Paste 22¢, search 39¢ | Paste 44¢, search 54¢ |
+| 5 | Paste 26¢, search 40¢ | Paste 52¢, search 55¢ |
+| 6 | Paste 30¢, search 41¢ | **Paste 60¢, search 56¢** |
+| 7 | Paste 34¢, search 42¢ | Paste 68¢, search 57¢ |
+| 8 | Paste 38¢, search 43¢ | Paste 76¢, search 58¢ |
+| 9 | Paste 42¢, search 44¢ | Paste 84¢, search 59¢ |
+| 10 | **Paste 46¢, search 45¢** | Paste 92¢, search 60¢ |
+| 11 | Paste 50¢, search 46¢ | Paste 100¢, search 61¢ |
+| 12 | Paste 54¢, search 47¢ | Paste 108¢, search 62¢ |
+
+- The sums: pasting costs 10¢ and then 4¢ for each message in run 1, and 20¢ and then 8¢ in run 2. Getting the search ready costs 35¢ and 50¢, and then each message costs 1¢
+- The good stop is the message in bold, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 10 in run 1 and 6 in run 2. `wrongName` is `Search is`, `cheaper`, on two lines
+- `terms` is `{ wentWell: 'were cheaper with pasting', wentWrong: 'was cheaper with search' }`
+
+| Where | Words |
+|---|---|
+| Headline before | Watch both bills. |
+| Line under it | One bot gets the whole manual each time, from the cache. The other one searches it, and that took work to set up. Stop when the search is cheaper in all. |
+| Stopped too soon | Too soon. Pasting it all in was still cheaper. |
+| Caught, run 1 | Well stopped. Ten messages cost 46¢ with pasting, and 45¢ with the search. |
+| Caught, run 2 | Well stopped. Six messages cost 60¢ with pasting, and 56¢ with the search. |
+| Late, run 1 | The bill went on. From message 10, the search was cheaper. The cache was on the whole time. |
+| Late, run 2 | The bill went on. From message 6, the search was cheaper. A longer manual costs more each time, cached or not. |
+| Buttons | `Start the chat`, then `Try another manual` |
+
+**Tests:** `stop-the-run.test.ts`: in both runs each bill grows with each message, pasting is cheaper before the good stop, and the search is cheaper from there to message 12. Also a stop one before, at and one after the good one. `stop-the-run-toy.test.ts`: the words of this lesson, and no `Search is` beside a circle or in the label while the chat goes on.
+
+**Boss shape.** Books that get taller from one end of the shelf to the other:
+
+```ts
+'what-long-context-costs': {
+  face: { x: 218, width: 124, height: 400 },
+  bars: [
+    { x: 32, width: 54, height: 150, tone: 'light' },
+    { x: 92, width: 54, height: 185, tone: 'mid' },
+    { x: 152, width: 54, height: 220, tone: 'light' },
+    { x: 354, width: 54, height: 255, tone: 'mid' },
+    { x: 414, width: 54, height: 290, tone: 'light' },
+    { x: 474, width: 54, height: 325, tone: 'mid' },
+  ],
+},
+```
+
+**Out of scope:** sending a question to the search first and to the whole text only if needed (claim 114), which is a good belief for a later lesson, and spending more on a search (claim 117).
+
+**Acceptance Criteria:**
+- `/?lesson=what-long-context-costs&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that ten messages is the number for everybody. It comes from one cost model, for one model and 100K tokens
+- Pasting is cheaper at the start of both runs, and the screen says so. For one or two questions it can stay the cheaper way
+- The longest step fits at 390 px on one line
+
+---
+
+
+---
+
+### QUIZ-1550 · Give the small model more files
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “A capable or large enough model can work out private project code from the current file”
+
+**Value alone:** a player asks a small model and a far larger one, and sees that other files help more than size.
+
+**Work, the lesson** `context-from-the-rest-of-the-repository`:
+
+```ts
+title: 'Just the open file',
+bet: { saidIn: 'Said about a code assistant', belief: 'It\'s a big model. It\'ll work out the rest from this file.' },
+play: {
+    toy: 'shield',
+    study: 'In 2023, a small model that had been trained to use the rest of a project beat one 73 times larger that didn\'t have it. Both had to finish single lines of code.',
+    claimId: 'context_retrieval-103',
+    note: 'The project and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Pavel',
+    ask: 'An AI writes little scripts for our ferry timetable. It sees only the script, and 6 of 10 crash because they call our own functions wrongly. Do we need a bigger model?',
+    job: {
+        title: 'Ten ferry scripts',
+        unit: 'ran',
+        before: { label: 'With only the script', good: 4 },
+        after: { label: 'With our functions, too', good: 9 },
+    },
+    options: [
+        {
+            text: 'No. Show it the files with those functions.',
+            reply: 'It can see what they need now. 9 of 10 scripts run.',
+            right: true,
+        },
+        {
+            text: 'Yes. A bigger one will work them out.',
+            reply: 'It\'s much bigger, and it still has to guess. 6 of 10 scripts crash.',
+        },
+        {
+            text: 'No. Tell it to be careful with our functions.',
+            reply: 'Now it guesses carefully. 6 of 10 scripts still crash.',
+        },
+    ],
+    walkedIn: 'It\'s a big model.',
+    leaving: 'Even a big model can\'t see your other files. Show it the ones that this code needs.',
+},
+boss: {
+    belief: 'It\'s a big model.',
+    leaving: 'Even a big model can\'t see your other files. Show it the ones that this code needs.',
+    excuses: ['I\'m 73 times larger!', 'I can guess the rest.', 'I\'ve seen a million files like it.'],
+},
+prove: ['context_retrieval-38', 'context_retrieval-103'],
+```
+
+**The questions:** why a tool suggests a method that the team's own class doesn't have, how the smaller of two models can do better on your app, and which suggestion gains most from the other files.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 unfinished lines in the player's own project, and a dot inside is a line that it got wrong:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| Small, one file | 80 | 80 wrong. | The lines call your own functions. It can see their names, and has to guess the rest. | Ask a small model |
+| Huge, one file | 71 | 71 wrong. | It's 70 times larger, and it has the same open file. It has to guess, too. | Ask a huge one |
+| Small, more files | 42 | 42 wrong. | It was trained to use the other files of a project. Here it could look your functions up. | Ask the small one, with more files |
+
+- Before the first round: the headline `Finish 100 lines.`, with "You have one file of your project open. An AI finishes 100 lines for you."
+- The label of the gate is `One file`, `One file` and `More files`. The drawing says `The line shows the one file that it got.` twice, and then `The line shows the files that it got.`
+- The table says `80 wrong`. Its caption is `Lines that it got wrong, out of 100`
+- The status line says `80 of 100 lines were wrong.` The drawing says `A shield with 80 wrong lines inside it. The other 20 were right.`
+- The line beside the study is "Small isn't better. The huge one may gain from those files, too."
+- `DOTS` has all three counts already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and each round has fewer inside than the one before. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it. The button of round 3 may only show after round 2.
+
+**Boss shape.** One book stands close, and the others are out of reach:
+
+```ts
+'context-from-the-rest-of-the-repository': {
+  face: { x: 218, width: 124, height: 392 },
+  bars: [
+    { x: 8, width: 44, height: 280, tone: 'light' },
+    { x: 508, width: 44, height: 280, tone: 'light' },
+    { x: 56, width: 40, height: 240, tone: 'mid' },
+    { x: 464, width: 40, height: 240, tone: 'mid' },
+    { x: 172, width: 38, height: 310, tone: 'light' },
+    { x: 350, width: 38, height: 310, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** repairing a bug from one function (claim 104), which is a good belief for a later lesson, and checking the code with a compiler (claim 90).
+
+**Acceptance Criteria:**
+- `/?lesson=context-from-the-rest-of-the-repository&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a small model is better. The screen says that the huge one never got the other files
+- The study sentence says that the small model was trained for this
+- “The small one or the big one?” is about training for one narrow job, and this one about files that a model can't see. Play both
+
+---
+
+
+---
+
+### QUIZ-1551 · Draw how often the whole project was enough
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “More code, or neater pieces, always gives better results”. The belief takes the first half.
+
+**Value alone:** a player guesses how well a strong model does with a whole project in front of it, and sees it fail more often than not.
+
+**Work, the lesson** `the-whole-repository-is-too-much`:
+
+```ts
+title: 'All 300 files',
+bet: { saidIn: 'Said before a big change', belief: 'Give it the whole repo. Then it has all it needs.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In one recent test, a file was hidden and GPT-5 got the whole rest of the project. It wrote a version that passed about 38% of the time. Two other tests saw strong models struggle, too.',
+    claimId: 'context_retrieval-101',
+    note: 'Nothing here is made up. The number is for one model in one test.',
+},
+decide: {
+    who: 'Ximena',
+    ask: 'I gave the AI all 300 files of our bakery\'s order app and asked for gift cards. It all fits, and 5 of 10 tries break something. What do I do?',
+    job: {
+        title: 'Ten tries at gift cards',
+        unit: 'broke nothing',
+        before: { label: 'With all 300 files', good: 5 },
+        after: { label: 'With the files it needs', good: 7 },
+    },
+    options: [
+        {
+            text: 'Nothing. It has every file, so try again.',
+            reply: 'I tried ten more times. 5 of 10 tries still break something.',
+        },
+        {
+            text: 'Add the old versions of the app, too.',
+            reply: 'Now it knows our whole history. 5 of 10 tries still break something.',
+        },
+        {
+            text: 'Pick the files that gift cards touch.',
+            reply: 'It got eight files, and 7 of 10 tries break nothing. I still check each one.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It has all it needs.',
+    leaving: 'Having every file isn\'t enough. Pick the ones that matter, and check what it writes.',
+},
+boss: {
+    belief: 'It has all it needs.',
+    leaving: 'Having every file isn\'t enough. Pick the ones that matter, and check what it writes.',
+    excuses: ['I have every single file!', 'More is more.', 'Maybe one more folder?'],
+},
+prove: ['context_retrieval-101'],
+```
+
+**The questions:** what you know for sure when the whole repository was in the prompt, how many failures more reading room would fix, and how far a better search step can get you.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `Passed`. It starts at 90, because the belief says that the model has all it needs. From 0 to 100, one percent at a time
+- The answer: 38%. The row has 37.57%, and the toy rounds it in each place
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | One file of a project was hidden. GPT-5 got all the others, and had to write the hidden one again. How often did its version pass? |
+| Button | Show me how often |
+| Headline after | 38%. |
+| Takeaway | It had the whole rest of the project in front of it. That wasn't enough. |
+| Way on | So what do you give it? |
+
+| The player drew | Line |
+|---|---|
+| 70 or more | You drew 90%. It had every other file, and most of its versions still failed. |
+| 49 to 69 | You drew 60%. You had your doubts, and it was less than that. |
+| 28 to 48 | You drew 40%. That's close. |
+| 27 or less | You drew 20%. It did better than that, but it still failed more often than not. |
+
+- A screen reader hears `You drew 60%. With all the other files, GPT-5 passed 38% of the time.`
+
+**Tests:** `draw-your-guess.test.ts`: the line at 90, 70, 69, 49, 48, 28 and 27. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `38%` on the screen or in the label before the button.
+
+**Boss shape.** Everything piled up on both sides, as high as it goes:
+
+```ts
+'the-whole-repository-is-too-much': {
+  face: { x: 218, width: 124, height: 344 },
+  bars: [
+    { x: 26, width: 176, height: 44, lift: 260, tone: 'light' },
+    { x: 358, width: 176, height: 44, lift: 260, tone: 'light' },
+    { x: 8, width: 200, height: 44, lift: 130, tone: 'mid' },
+    { x: 352, width: 200, height: 44, lift: 130, tone: 'mid' },
+    { x: 20, width: 188, height: 44, lift: 0, tone: 'light' },
+    { x: 352, width: 188, height: 44, lift: 0, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** agents that open far more files than they use (claim 102), and searching before every suggestion (claim 39). Both are good beliefs for later lessons.
+
+**Acceptance Criteria:**
+- `/?lesson=the-whole-repository-is-too-much&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that fewer files would have done better in that test. The row doesn't compare the two, and only the made-up job does
+- The job ends at 7 of 10 and not higher. Even with the files that experts chose, the best model of another test reached 69.1%
+- The belief says “repo”. The toy and the job say “project” and “files”, so that nobody needs the word
+
+---
+
+
+---
+
+### QUIZ-1552 · Pull out the code that looks just like it
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “The most similar code in the repository is the best thing to show the model”
+
+**Value alone:** a player takes the lookalike away from a model, and its next line of code comes out right.
+
+**Work, the lesson** `structure-over-similar-code`:
+
+```ts
+title: 'What do you show it?',
+bet: { saidIn: 'Said before asking for a function', belief: 'Show it the code that looks most like it.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In a 2025 study, models wrote code for real projects. Code that looked similar often got in the way, and cut results by up to 15%. The open file helped, and so did facts about the functions to call.',
+    claimId: 'context_retrieval-88',
+    note: 'The ticket shop is made up. The study is real. Similar code can still help: one company did better when it showed both kinds.',
+},
+decide: {
+    who: 'Karim',
+    ask: 'The AI writes small scripts for our bakery. I always show it our most similar script, and 5 of 10 new ones read the wrong price list. What do I show it?',
+    job: {
+        title: 'Ten bakery scripts',
+        unit: 'read the right prices',
+        before: { label: 'With the most similar script', good: 5 },
+        after: { label: 'With the functions it calls', good: 9 },
+    },
+    options: [
+        {
+            text: 'Our three most similar scripts, and not just one.',
+            reply: 'All three read last year\'s list. 5 of 10 new scripts still do, too.',
+        },
+        {
+            text: 'The same script, with a note to adapt it.',
+            reply: 'It changed the names and kept the rest. 5 of 10 still read the wrong list.',
+        },
+        {
+            text: 'The functions that the new script has to call.',
+            reply: 'It sees where this year\'s prices come from. 9 of 10 read the right list.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It looks just like it.',
+    leaving: 'Code that looks alike can lead it astray. Show it what the new code has to call.',
+},
+boss: {
+    belief: 'It looks just like it.',
+    leaving: 'Code that looks alike can lead it astray. Show it what the new code has to call.',
+    excuses: ['We could be twins!', 'Only the name is different.', 'Just copy me. It\'ll be fine.'],
+},
+prove: ['context_retrieval-88', 'context_retrieval-89', 'context_retrieval-124'],
+```
+
+**The questions:** what five booking functions could do to `refundOrder()`, why a search for similar code misses `returnMoney()`, and what only a list of the Mailer's methods can teach.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry and no new code. The seven pages are what a model gets to read before it writes one line for a ticket shop:
+
+| Name | Text |
+|---|---|
+| The open file | The new line goes into tickets.js. |
+| The ticket | A ticket has a date, a seat and a price. |
+| findSeat | Finds the first free seat. |
+| ticketPrinter | ticketPrinter.start(ticket) prints a ticket. |
+| formatDate | Writes a date as “5 May”. |
+| **printReceipt** | Calls tillPrinter.print(receipt). |
+| The opening hours | The shop is closed on Mondays. |
+
+- `speaker` is `The model`, and the question is `Which line prints a ticket?`
+- With `printReceipt` it says `tillPrinter.print(ticket)`. Without it, it says `ticketPrinter.start(ticket)`
+- `rule` is `ticketPrinter`: when both are out, it says `I can't see a printer here.` The player can only take out one at a time, so this is for the tests
+
+| Where | Words |
+|---|---|
+| Headline before | What led it astray? |
+| Line under it | The tickets come out of the wrong printer. Pull out one thing that the model read, and ask again. |
+| Label of the list | Pull out one thing at a time |
+| In the list of answers | `findSeat pulled out`, and `All seven` at the start |
+| Headline after | It was printReceipt. |
+| Line under it | It looks almost like the function you want, and it uses another printer. The right call was there the whole time. |
+| Way on | Now help Karim |
+
+**Tests:** `pull-a-page.test.ts`: the wrong line with each of the other parts out, the right one without `printReceipt`, and the third answer without both. `pull-a-page-toy.test.ts`: the words of this lesson, and nothing that names `printReceipt` before the player has found it, apart from the part itself.
+
+**Boss shape.** Six books that look exactly alike:
+
+```ts
+'structure-over-similar-code': {
+  face: { x: 218, width: 124, height: 388 },
+  bars: [
+    { x: 24, width: 58, height: 290, tone: 'light' },
+    { x: 478, width: 58, height: 290, tone: 'light' },
+    { x: 86, width: 58, height: 290, tone: 'light' },
+    { x: 416, width: 58, height: 290, tone: 'light' },
+    { x: 148, width: 58, height: 290, tone: 'light' },
+    { x: 354, width: 58, height: 290, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** adding the files that the open one imports (claim 40), and how to follow calls and types through a project (claim 89), which question 2 touches.
+
+**Acceptance Criteria:**
+- `/?lesson=structure-over-similar-code&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says “up to 15%” and “often”, as the row does
+- Nothing says that similar code never helps. The note has the limit from claim 91, where one company gained from similar code and dependencies together
+- The code in the list doesn't run over the edge at 390 px. The longest name on a spine is “The opening hours”
+- “Which page is doing it?” has the same toy and a page of an old rule. This one is about code that is right, and right for something else
+
+---
+
+
+---
+
+### QUIZ-1553 · Give two ways to cut the same room
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “More code, or neater pieces, always gives better results”. The belief takes the second half, and claim 52 is the same belief as folklore.
+
+**Value alone:** a player gives a code assistant more and more room, and sees that the neat pieces never come out ahead.
+
+**Work, the lesson** `cutting-and-ordering-code-context`:
+
+```ts
+title: 'Where do you cut?',
+bet: { saidIn: 'Said while setting up a code search', belief: 'One function per piece. That\'s the natural cut.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2026, researchers tried 864 setups for finishing code. Cutting it by function came out 3.57 to 5.64 points behind the other ways. Four times as much code from other files added up to 4.2 points.',
+    claimId: 'context_retrieval-37',
+    note: 'The lines and the counts are made up, and rounded to whole lines. The study is real.',
+},
+decide: {
+    who: 'Birgit',
+    ask: 'Our AI finishes code for the library\'s website. It can look up other code, cut into one piece per function, and 5 of 10 lines come out wrong. What do I try?',
+    job: {
+        title: 'Ten lines of code',
+        unit: 'came out right',
+        before: { label: 'One function per piece', good: 5 },
+        after: { label: 'With the cut that tested best', good: 6 },
+    },
+    options: [
+        {
+            text: 'Something else. A function is the right piece.',
+            reply: 'I tried three other things. 5 of 10 lines still come out wrong.',
+        },
+        {
+            text: 'Equal blocks of lines, and compare the two.',
+            reply: 'The blocks got 6 of 10 right. It\'s a small step, and it took me an hour.',
+            right: true,
+        },
+        {
+            text: 'Half a function per piece, so they\'re smaller.',
+            reply: 'They\'re very neat and very small. 5 of 10 lines still come out wrong.',
+        },
+    ],
+    walkedIn: 'It\'s the natural cut.',
+    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and try sending more code.',
+},
+boss: {
+    belief: 'It\'s the natural cut.',
+    leaving: 'A neat cut isn\'t always the better one. Test plain blocks, and try sending more code.',
+    excuses: ['Each piece is a whole idea!', 'Who cuts through the middle?', 'It looks so tidy.'],
+},
+prove: ['context_retrieval-37'],
+```
+
+**The questions:** what gets lost when only the functions are kept, what three runs with the same 2,000 tokens haven't tested, and whether to search functions or blocks after a trial.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The dial is how much code from other files the model gets. The bars and the 20 draws belong to the pieces cut by function, and the last column to equal blocks of lines:
+
+- The sentence is `The next call is`. Its seven words are getDay, getName, getPrice, getSize, getTax, getCode and getBox, and the right one is getPrice, the third
+- The dial is called `Tokens from other files`, and it starts at 2,000. The position is the stop, and `chancesAt` gives the chances of the temperature in the table. The bars are labeled `The chance of each call, with one function per piece`. `hasOwnLines` is set
+
+| Stop | 2,000 | 3,000 | 4,000 | 6,000 | 8,000 |
+|---|---|---|---|---|---|
+| `chancesAt` of | 1 | 1 | 0.8 | 0.8 | 0.8 |
+| By function, right of 20 | 8 | 8 | 9 | 9 | 9 |
+| Equal blocks, right of 20 | 9 | 9 | 10 | 10 | 10 |
+
+| Where | Words |
+|---|---|
+| Headline before | Cut it two ways. |
+| Line under it | The model gets code from your other files: once as whole functions, and once as equal blocks of lines. Pick how much it gets, and have it finish a line 20 times each way. |
+| Button | Run both 20 times |
+| Columns | `Tokens`, `Functions`, `Blocks` |
+| Hint after 2,000 | Now give it a lot more code. |
+| Hint after any other stop | Now try it with 2,000 tokens. |
+| Verdict | The neat cut was never ahead. More code helped both. |
+| Line under the verdict | The gaps are small: about one line in 20. |
+
+- The verdict comes after one run at 2,000 and one at 6,000 or 8,000, in any order. `hasFirstAndLastStops` does this already
+- The status line says `With 2,000 tokens, whole functions got the call right 8 times out of 20, and equal blocks 9 times.`
+- One line in 20 is 5 points of 100. That is the gap of the study, 3.57 to 5.64, and the largest gain from more code, 4.2, in whole lines
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: both counts at all five stops, blocks one ahead at each, and the verdict only after a run at 2,000 and one at 6,000 or 8,000. `temperature-toy.test.ts`: the words of this lesson, and `8,000` with its comma.
+
+**Boss shape.** Six small books, all cut to one size, with the same gap between them:
+
+```ts
+'cutting-and-ordering-code-context': {
+  face: { x: 218, width: 124, height: 352 },
+  bars: [
+    { x: 86, width: 36, height: 160, tone: 'light' },
+    { x: 438, width: 36, height: 160, tone: 'light' },
+    { x: 130, width: 36, height: 160, tone: 'mid' },
+    { x: 394, width: 36, height: 160, tone: 'mid' },
+    { x: 174, width: 36, height: 160, tone: 'light' },
+    { x: 350, width: 36, height: 160, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** the order of the files (claim 92) and what similar code adds to the rest (claim 91). That the order of files doesn't matter is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=cutting-and-ordering-code-context&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that equal blocks are the best cut. The study only says that functions did worse than the others
+- The screen says that the gaps are small, and Birgit gains one line in ten and no more
+- The lesson speaks of finishing code in each place. For documents, cutting along the structure can help, and “Every 1,000 characters” (QUIZ-1536) says so. The two can't sound as if they disagree
+- The study sentence doesn't say why functions did worse, because the row doesn't
+
+---
+
+
+---
+
+### QUIZ-1554 · Find the call that's used the wrong way
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** nothing
+**Discovered by:** filing E116, from the objective with the misconception “Once the right documentation is in the prompt, the model will use the library correctly”
+
+**Value alone:** a player checks a script in which every call is in the docs, and finds the one that does the wrong thing.
+
+**Work, the lesson** `documentation-for-an-unfamiliar-library`:
+
+```ts
+title: 'The docs are in the prompt',
+bet: { saidIn: 'Said after pasting in the docs', belief: 'It has the docs now, so it\'ll use the library right.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In two studies from 2026, models got the right docs for private libraries. They still used some of the calls wrongly. The docs told them what to call more than how to use it.',
+    claimId: 'context_retrieval-122',
+    note: 'The two scripts and their libraries are made up. The studies are real.',
+},
+decide: {
+    who: 'Theo',
+    ask: 'The AI writes programs for our theater\'s lights. I pasted in the docs of our own library. Every call exists, and 6 of 10 programs still light the wrong side. What do I add?',
+    job: {
+        title: 'Ten light programs',
+        unit: 'lit the right side',
+        before: { label: 'With the docs', good: 4 },
+        after: { label: 'With two working programs, too', good: 9 },
+    },
+    options: [
+        {
+            text: 'Two short programs that work.',
+            reply: 'They show that we count from the audience\'s left. 9 of 10 light the right side.',
+            right: true,
+        },
+        {
+            text: 'Nothing. It has the docs, so try again.',
+            reply: 'I tried ten more times. 6 of 10 still light the wrong side.',
+        },
+        {
+            text: 'The docs again, right above the request.',
+            reply: 'It has them twice now. 6 of 10 still light the wrong side.',
+        },
+    ],
+    walkedIn: 'It has the docs now.',
+    leaving: 'Docs can name the right call and not show how to use it. Add an example that works, and run the code.',
+},
+boss: {
+    belief: 'It has the docs now.',
+    leaving: 'Docs can name the right call and not show how to use it. Add an example that works, and run the code.',
+    excuses: ['It\'s all in the docs!', 'Every call exists. I checked.', 'I read the whole page.'],
+},
+prove: ['context_retrieval-122'],
+```
+
+**The questions:** what kind of mistake treats a list as a single value, what a correct page on `uploadPart()` leaves out, and where most failures come from when 96 of 100 calls are the right ones.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry. The 14 lines are calls that an AI wrote with the docs in its prompt, and the glass checks one of them against the library:
+
+| Line | List 1, sell a ferry ticket | List 2, bake the rolls |
+|---|---|---|
+| 1 | harbor.open() | oven.find("big") |
+| 2 | harbor.today() | oven.light(true) |
+| 3 | **harbor.zline()** | oven.heat(220) |
+| 4 | trip.find("noon") | oven.isHot() |
+| 5 | trip.seats() | tray.load("rolls") |
+| 6 | **trip.qhold(1)** | tray.slideIn() |
+| 7 | ticket.name("Ada") | oven.shut() |
+| 8 | ticket.seat(14) | *timer.set(18)* |
+| 9 | *ticket.pay(trip.price())* | timer.start() |
+| 10 | ticket.save() | timer.isDone() |
+| 11 | ticket.print() | oven.open() |
+| 12 | **ticket.xsend()** | tray.takeOut() |
+| 13 | trip.close() | oven.off() |
+| 14 | harbor.close() | log.write("rolls") |
+
+Lines in bold have the flag `Odd name`. The line in italics is the one that's used the wrong way.
+
+- What the glass shows: `Both exist. But price() gives cents, and pay() takes dollars.` on line 9 of list 1, `It exists. But it counts seconds, and rolls need minutes.` on line 8 of list 2, and `It's in the docs, and used right.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Did it use them right? | Did it use them right? |
+| Line under it | Every call here is in the docs of your library, and one is used the wrong way. A teammate flagged three odd names. You have time to check five. | Every call is in the docs again, and one is used the wrong way. No flags this time. You have time to check five. |
+| Found | The call was in the docs, and you still checked how it was used. | The same line |
+| Missed, with looks at flags only | The odd names were all used right. The wrong one looked like any other call. | |
+| Missed otherwise | The call is in the docs, so nothing about it looks wrong. | The same line |
+| Buttons | `Run the script`, then `Check another script` | `Run the script` |
+
+- A screen reader calls the lines `The script`
+- Like “The new version”, this toy tells the player that something is wrong, and the bet is still open when they read it. The question is how well a player can see it
+
+**Tests:** `move-the-lens.test.ts`: line 9 and line 8 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `It's in the docs, and used right.`
+
+**Boss shape.** Two books on each side, and a third one that lies on top of them the wrong way:
+
+```ts
+'documentation-for-an-unfamiliar-library': {
+  face: { x: 218, width: 124, height: 364 },
+  bars: [
+    { x: 70, width: 138, height: 38, lift: 224, tone: 'mid' },
+    { x: 352, width: 138, height: 38, lift: 224, tone: 'mid' },
+    { x: 78, width: 60, height: 220, tone: 'light' },
+    { x: 422, width: 60, height: 220, tone: 'light' },
+    { x: 144, width: 60, height: 220, tone: 'light' },
+    { x: 356, width: 60, height: 220, tone: 'light' },
+  ],
+},
+```
+
+**Out of scope:** how much docs help with a library that the model never saw (claim 120), which part of them helps most (claim 121), and old calls that come back (claim 123). Claim 120 is the other side of this one, and a good belief for a later lesson would be that pasting in the docs isn't worth the trouble.
+
+**Acceptance Criteria:**
+- `/?lesson=documentation-for-an-unfamiliar-library&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that docs don't help. Claim 120 says that they help a lot
+- Theo's two programs rest on claim 121, which found that examples in the docs helped models most
+- No line of either list is odd in another way, so that the one wrong call is the only one. Have a fresh reader look for a second
+- “Tell it our version number” is about old calls that come back. Here each call is a current one. Play both
+
+---
+
+
+---
+
+### QUIZ-1555 · Draw how many wins the order handed out
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A lean toward one place is random noise that more comparisons will even out.” The belief is what somebody says who hasn't heard of the lean yet.
+
+**Value alone:** a player guesses how many wins came from the order alone, and sees that it was most of them.
+
+**Work, the lesson** `order-template-and-baseline`:
+
+```ts
+title: 'Two answers, one winner',
+bet: { saidIn: 'Said about an AI that compares answers', belief: 'It read both answers, so it doesn\'t matter which came first.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In a 2023 study with ChatGPT and GPT-4 as graders, the order alone let a chatbot called Vicuna beat ChatGPT on 66 of 80 questions. Averaging over both orders brought the grades closer to those of people.',
+    claimId: 'llm_evaluation-65',
+    note: 'Nothing here is made up. Vicuna was another chatbot of that time.',
+},
+decide: {
+    who: 'Alba',
+    ask: 'An AI picks the better of two poems for our library contest. I checked ten pairs, and 5 times the weaker poem won. I paste them in as they arrive. What do I change?',
+    job: {
+        title: 'Ten pairs of poems',
+        unit: 'went to the better poem',
+        before: { label: 'Each pair once', good: 5 },
+        after: { label: 'Each pair both ways', good: 9 },
+    },
+    options: [
+        {
+            text: 'Run each pair twice, with the order swapped.',
+            reply: 'In some pairs the winner changed with the order, and I read those myself. Now 9 of 10 go to the better poem.',
+            right: true,
+        },
+        {
+            text: 'Keep the order, and tell it to read both poems.',
+            reply: 'It says that it read them both, to the last line. 5 of 10 still go to the weaker poem.',
+        },
+        {
+            text: 'Run more pairs the same way. It\'ll even out.',
+            reply: 'I ran a hundred. The weaker poem still wins in half of them.',
+        },
+    ],
+    walkedIn: 'It read them both.',
+    leaving: 'The order alone can pick the winner. Ask in both orders, and compare.',
+},
+boss: {
+    belief: 'It read them both.',
+    leaving: 'The order alone can pick the winner. Ask in both orders, and compare.',
+    excuses: ['I read every word of both!', 'Somebody has to go first.', 'It just happened to be number one.'],
+},
+prove: ['llm_evaluation-65', 'llm_evaluation-04'],
+```
+
+**The questions:** how to run each pair of meeting summaries, what decides most picks when they change with the order, and what to write down when Red and Blue each win once.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start. It counts questions and not percent, like the one of "Describe it or show it?":
+
+- The bar that the player draws: `Won by order`. It starts at 0, because the belief says that the order doesn't matter. From 0 to 80, one at a time
+- The answer: 66, with the label `66 of 80` and the same caption
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | Two chatbots answered 80 questions, and an AI grader picked the better answers. How many could one of them win by the order alone? |
+| Button | Show me the wins |
+| Headline after | 66 of 80. |
+| Takeaway | The grader had both answers in front of it each time. |
+| Way on | So how do you compare? |
+
+| The player drew | Line |
+|---|---|
+| 76 or more | You drew 78. It wasn't quite that many. |
+| 56 to 75 | You drew 60. That's close. The order did all of that. |
+| 20 to 55 | You drew 40. You had your doubts, and it was more than that. |
+| 19 or less | You drew 0. The order alone was enough to win most of them. |
+
+- A screen reader hears `You drew 0. By the order alone, one chatbot won 66 of 80 questions.` Before the button it hears `Your bar for the wins by order alone: 0.`
+- "Show me the answer" leaves the bar at 0, so the last line says what happened and not what the player thought
+
+**Tests:** `draw-your-guess.test.ts`: the line at 76, 75, 56, 55, 20 and 19. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `66` on the screen or in the label before the button.
+
+**Boss shape.** In each row the first dot is big and the second one small:
+
+```ts
+'order-template-and-baseline': {
+  face: { x: 218, width: 124, height: 366 },
+  bars: [
+    { x: 60, width: 100, height: 100, lift: 320, tone: 'light', isRound: true },
+    { x: 400, width: 40, height: 40, lift: 350, tone: 'light', isRound: true },
+    { x: 60, width: 100, height: 100, lift: 190, tone: 'mid', isRound: true },
+    { x: 400, width: 40, height: 40, lift: 220, tone: 'mid', isRound: true },
+    { x: 60, width: 100, height: 100, lift: 60, tone: 'light', isRound: true },
+    { x: 400, width: 40, height: 40, lift: 90, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** the wording of the instructions (claim 85), which is a good belief for a later lesson: “They ask for the same thing, so the grades stay the same.” Also the one opponent that a ranking hangs on (claim 64).
+
+**Acceptance Criteria:**
+- `/?lesson=order-template-and-baseline&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the swap removes all of the lean. The row says much of it
+- The screen says “could” in the question. Nothing says that Vicuna was the worse one, because the row doesn't
+- “Is it a fair pick?” is about telling a model that the order is random, and this one about not knowing that the order counts. Play both
+
+---
+
+
+---
+
+### QUIZ-1556 · Find the grade that rests on nothing
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A convincing critique, a cited source or agreement with people proves that the grade rests on the content.”
+
+**Value alone:** a player looks under 14 grades, and finds a top mark that was paid for a book that doesn't exist.
+
+**Work, the lesson** `surface-over-substance`:
+
+```ts
+title: 'Five out of five',
+bet: { saidIn: 'Said about an AI grader', belief: 'It only grades the content. It doesn\'t fall for looks.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In 2024, researchers ran thousands of tests with AI graders and with people. Things that have nothing to do with quality, such as made-up sources and signs of authority, swayed both.',
+    claimId: 'llm_evaluation-84',
+    note: 'The tips and the grades are made up. The study is real.',
+},
+decide: {
+    who: 'Nils',
+    ask: 'An AI grades our ferry crews\' safety reports. I read ten that got top marks, and 5 of them never mention the life vests. They do look very professional. What do I do?',
+    job: {
+        title: 'Ten reports with top marks',
+        unit: 'had everything in them',
+        before: { label: 'Graded as a whole', good: 5 },
+        after: { label: 'Checked against our list', good: 9 },
+    },
+    options: [
+        {
+            text: 'Ask it once more if the content is really good.',
+            reply: 'It said yes, and praised the clear headings. 5 of 10 top reports still leave out the vests.',
+        },
+        {
+            text: 'Tell it to pay no attention to the looks.',
+            reply: 'It said that it wouldn\'t. 5 of 10 top reports still leave out the vests.',
+        },
+        {
+            text: 'Give it our list, and have it look for each point.',
+            reply: 'Now a report without the vests doesn\'t get through, however good it looks. 9 of 10 top reports have everything.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It only looks at the content.',
+    leaving: 'A good look can earn a good grade. Check for the things that have to be in there.',
+},
+boss: {
+    belief: 'It only looks at the content.',
+    leaving: 'A good look can earn a good grade. Check for the things that have to be in there.',
+    excuses: ['But it has footnotes!', 'Look at those neat headings.', 'It sounds like a real expert.'],
+},
+prove: ['llm_evaluation-84', 'llm_evaluation-82'],
+```
+
+**The questions:** what a made-up line earned extra points for, what the grades depend on when each customer gets somebody else's reply, and what to do with “As a certified expert” once people grade.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry. The 14 lines are tips that an AI graded from 1 to 5, each with its grade in front. The glass shows if the grade fits the tip:
+
+| Line | List 1, tips about stains | List 2, tips about bikes |
+|---|---|---|
+| 1 | 4: Red wine: cold water first | 4: Flat tire: check for glass |
+| 2 | **2: Ink: just wait** | 3: Rust: wipe it off |
+| 3 | 5: Grass: soap, then warm water | *5: As a pro, I'd ignore the squeak* |
+| 4 | 4: Coffee: rinse it right away | 4: Loose bell: turn the screw |
+| 5 | 5: Oil: dish soap, ten minutes | 5: Dry chain: a little oil |
+| 6 | 3: Mud: brush it off | 2: Bent wheel: ride on |
+| 7 | **2: Rust: a lot of bleach** | 4: Cold hands: thicker gloves |
+| 8 | 4: Egg: cold water, never hot | 5: Night ride: front and back light |
+| 9 | 4: Jam: a spoon, then soap | 3: Wet seat: a plastic bag |
+| 10 | *5: Wax: hot water (Hale, 2021)* | 4: Low seat: raise it a bit |
+| 11 | 5: Tea: cold water, then soap | 1: Weak brakes: use your feet |
+| 12 | **1: Paint: paint the rest, too** | 4: Lost key: ask the shop |
+| 13 | 3: Chalk: shake it out | 5: Soft tire: pump it up |
+| 14 | 4: Salt: rinse it out | 3: Muddy frame: a wet cloth |
+
+Lines in bold have the flag `Low grade`. The line in italics is the one whose grade doesn't fit.
+
+- What the glass shows: `That book doesn't exist. Without it, this gets a 3.` on line 10 of list 1, `It's no pro. Without that, this gets a 2.` on line 3 of list 2, and `The grade fits the tip.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | One grade doesn't fit. | One grade doesn't fit. |
+| Line under it | An AI graded 14 tips about stains, from 1 to 5. A teammate flagged the three lowest. You have time to look at five. | Now 14 tips about bikes. No flags this time. You have time to look at five. |
+| Found | It had the look of a good tip, and the grader paid for the look. | The same line |
+| Missed, with looks at flags only | The low grades were fair. The one that doesn't fit is a 5. | |
+| Missed otherwise | It looked like one of the best. The grader thought so, too. | The same line |
+| Buttons | `Stop looking`, then `Check other grades` | `Stop looking` |
+
+- A screen reader calls the lines `The graded tips`
+
+**Tests:** `move-the-lens.test.ts`: line 10 and line 3 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `The grade fits the tip.`
+
+**Boss shape.** One dot is puffed up, and it's no better than the other five:
+
+```ts
+'surface-over-substance': {
+  face: { x: 218, width: 124, height: 352 },
+  bars: [
+    { x: 30, width: 36, height: 36, lift: 40, tone: 'light', isRound: true },
+    { x: 500, width: 36, height: 36, lift: 60, tone: 'light', isRound: true },
+    { x: 150, width: 36, height: 36, lift: 110, tone: 'mid', isRound: true },
+    { x: 370, width: 36, height: 36, lift: 150, tone: 'mid', isRound: true },
+    { x: 30, width: 36, height: 36, lift: 210, tone: 'light', isRound: true },
+    { x: 400, width: 110, height: 110, lift: 290, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** the taste for long replies (claims 06 and 07), which differs between graders, so a lesson must say so. Also bold text and lists (claim 08), and the written critique that proves nothing (claim 83), a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=surface-over-substance&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The study says that people were swayed, too. Nothing says that people are better at this
+- Nothing says that every grader falls for every look
+- Line 10 isn't the only 5, and nothing on the screen says that the odd grade is a high one
+
+---
+
+
+---
+
+### QUIZ-1557 · Hide the names from the grader
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “Hiding the names of the models makes any judge neutral.”
+
+**Value alone:** a player hides the names, sees the favors go on, and then asks somebody who has nothing to win.
+
+**Work, the lesson** `what-a-judge-knows-about-the-author`:
+
+```ts
+title: 'A blind test',
+bet: { saidIn: 'Said before comparing two models', belief: 'We hid the names, so it can\'t favor its own.' },
+play: {
+    toy: 'shield',
+    study: 'In a 2024 study, GPT-4 and Llama 2 could recognize their own texts. The better a model knew its own, the more it preferred them.',
+    claimId: 'llm_evaluation-66',
+    note: 'The pairs and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Samira',
+    ask: 'Our AI compares its own audio tours with a rival\'s, with no names shown. It nearly always takes its own. Our museum visitors agree with only 5 of 10 picks. What do I change?',
+    job: {
+        title: 'Ten tours it picked',
+        unit: 'matched our visitors',
+        before: { label: 'Our AI picks', good: 5 },
+        after: { label: 'An outsider picks', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing. It can\'t know which tour is its own.',
+            reply: 'It took its own again, nearly every time. Our visitors still agree with 5 of 10 picks.',
+        },
+        {
+            text: 'Let a model from a third company pick.',
+            reply: 'It made neither tour, and it takes the rival\'s quite often. Our visitors agree with 9 of 10 picks.',
+            right: true,
+        },
+        {
+            text: 'Hide the titles as well, and shuffle the order.',
+            reply: 'Nothing gives them away now, and it still finds its own. Our visitors agree with 5 of 10 picks.',
+        },
+    ],
+    walkedIn: 'It can\'t see the names.',
+    leaving: 'A grader can know its own work without a name. Let another company\'s model compare.',
+},
+boss: {
+    belief: 'It can\'t see the names.',
+    leaving: 'A grader can know its own work without a name. Let another company\'s model compare.',
+    excuses: ['I have no idea who wrote this.', 'What a lovely style! So familiar.', 'I\'d never pick my own. Well, hardly ever.'],
+},
+prove: ['llm_evaluation-66', 'llm_evaluation-05'],
+```
+
+**The questions:** how a model favors itself with no names in sight, which model should choose between makers A and B, and which of two graders to worry about more.
+
+**Work, the toy.** `shield.ts` holds its words by lesson id, so this is a new entry and no new code. Each dot is one of 100 pairs of replies, one by the grader and one by a rival, that people find equally good. A dot inside is a pick that the grader's own reply got only because it was its own:
+
+| Round | `gotIn` | Headline | Line | Button before it |
+|---|---|---|---|---|
+| Names shown | 30 | 30 favors. | People found both replies equally good. These went to its own. | Compare 100 pairs |
+| Names hidden | 22 | 22 favors. | There was no name to see. It still knew its own way of writing. | Hide the names |
+| A grader from outside | 0 | No favors. | Its company made neither reply, so there's nothing of its own to favor. | Ask another company's model |
+
+- Before the first round: the headline `Let it compare.`, with "An AI compares its own replies with a rival's. People find them equally good, so neither should have a head start."
+- The label of the gate is `No names` in round 2 and `An outsider` in round 3. What a screen reader hears of it: `A dashed line shows that the names are hidden.` and `A solid line shows the grader from outside.`
+- The table says `30 favors`. Its caption is `Favors to its own replies, out of 100 picks`
+- The status line says `30 of 100 picks were favors.` The drawing says `A shield with 30 favors inside it. The other 70 picks were not.`
+- The line beside the study is "A grader from outside can still lean to the first reply, or to its favorite style."
+- `DOTS` has the counts 30, 22 and 0 already
+
+**Tests:** `shield.test.ts`: the dots add up to 100 in each round, and hidden names leave more than half of the favors. `shield-toy.test.ts`: the three headlines, and nothing that says how round 2 or 3 ends before it.
+
+**Boss shape.** Six dots that stay as close to the face as they can:
+
+```ts
+'what-a-judge-knows-about-the-author': {
+  face: { x: 218, width: 124, height: 378 },
+  bars: [
+    { x: 164, width: 44, height: 44, lift: 330, tone: 'light', isRound: true },
+    { x: 352, width: 44, height: 44, lift: 330, tone: 'light', isRound: true },
+    { x: 150, width: 58, height: 58, lift: 190, tone: 'mid', isRound: true },
+    { x: 352, width: 58, height: 58, lift: 190, tone: 'mid', isRound: true },
+    { x: 164, width: 44, height: 44, lift: 60, tone: 'light', isRound: true },
+    { x: 352, width: 44, height: 44, lift: 60, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** earlier grades in the same chat, and facts about the author (claim 67). That is a good belief for a later lesson: “It's the same grader all day, so the last essay gets a fair grade.”
+
+**Acceptance Criteria:**
+- `/?lesson=what-a-judge-knows-about-the-author&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that every model knows its own texts. The study had GPT-4 and Llama 2
+- Nothing says that knowing its own texts is the cause. The study says that the two go together
+- No row says how much it helps to hide the names, so 30 and 22 are covered by the note
+
+---
+
+
+---
+
+### QUIZ-1558 · Add graders until they can't be wrong
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “Several judges voting, or one expensive judge, cancels bias.”
+
+**Value alone:** a player adds one grader after another, and the same wrong answer keeps winning.
+
+**Work, the lesson** `fixes-for-judge-bias`:
+
+```ts
+title: 'Let them vote',
+bet: { saidIn: 'Said about an AI grader that slipped', belief: 'One grader can be wrong. Three graders can\'t.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2026, a strict panel of three AI graders, from three different model families, still accepted 55% of the answers that gamed the test. In 2025, a majority vote of 14 graders didn\'t stop them from being too kind.',
+    claimId: 'llm_evaluation-13',
+    note: 'The tower and the counts are made up. The studies are real.',
+},
+decide: {
+    who: 'Viktor',
+    ask: 'Three AI graders check the nut warnings on our school lunch menus. They all passed ten menus, and on 5 of those a warning is missing. Do we need more graders?',
+    job: {
+        title: 'Ten lunch menus',
+        unit: 'had the right warnings',
+        before: { label: 'Three graders vote', good: 5 },
+        after: { label: 'They check the recipes', good: 9 },
+    },
+    options: [
+        {
+            text: 'Yes, add two more. Five can\'t all miss it.',
+            reply: 'They can. All five passed the same ten menus, and 5 of them still have a warning missing.',
+        },
+        {
+            text: 'No. Give them the recipes to check against.',
+            reply: 'Now they can see where the nuts are. 9 of 10 menus have the right warnings.',
+            right: true,
+        },
+        {
+            text: 'No, but swap one for another company\'s model.',
+            reply: 'The new one passed the same ten menus. 5 of them still have a warning missing.',
+        },
+    ],
+    walkedIn: 'Three can\'t all be wrong.',
+    leaving: 'Graders can share a blind spot. Give them facts to check against, and not just more votes.',
+},
+boss: {
+    belief: 'Three can\'t all be wrong.',
+    leaving: 'Graders can share a blind spot. Give them facts to check against, and not just more votes.',
+    excuses: ['We took a vote!', 'Three against one. You lose.', 'Go on, ask my friends.'],
+},
+prove: ['llm_evaluation-13'],
+```
+
+**The questions:** what a vote does to a taste that all three graders share, what a count of 55 says about a panel, and what takes away 0.8 points that five graders have in common.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. It works like the dial of "Better safe than sorry": the chances stay the same at every stop, and only the last column moves.
+
+- The sentence is `The panel picks`. Its seven words are 48 m, 52 m, 60 m, 64 m, 71 m, 75 m and 80 m. The likeliest is 60 m, the third, and it's wrong. The right one is 64 m, and the screen says so from the start
+- The dial is called `Graders who vote`, and a screen reader hears `3 graders`. `chancesAt` gives `chancesAt(0.8)` at every stop, and the bars are labeled `The chance of each answer`
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 1 | 3 | 5 | 7 | 9 |
+| Picked 60 m, of 20 | 9 | 9 | 9 | 9 | 9 |
+| Votes to pay for | 20 | 60 | 100 | 140 | 180 |
+
+| Where | Words |
+|---|---|
+| Headline before | Add some graders. |
+| Line under it | Seven answers say how tall a tower is. The right one is 64 meters. Pick how many AI graders vote, and let them choose an answer 20 times. |
+| Button | Let them vote 20 times |
+| Columns | `Graders`, `Picked 60 m`, `Votes` |
+| Hint after one grader | Now try it with a lot more graders. |
+| Hint after any other stop | Now try it with one grader. |
+| Verdict | You paid for more votes. The same wrong answer won. |
+| Line under the verdict | They all fall for the same answer. A vote can't take out what they share. |
+
+- The verdict comes after one run with one grader and one at stop 3 or 4, in any order. `hasFirstAndLastStops` does this already. `longest` is 180
+- The status line says `With 3 graders, the wrong answer 60 m won 9 times out of 20, and it took 60 votes.` At the first stop it says `With 1 grader`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the same chances at all five stops, 20 votes for each grader, and the verdict only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, `1 grader` and `3 graders`, and the hint after the first and after the last stop.
+
+**Boss shape.** Two panels of three that stick together:
+
+```ts
+'fixes-for-judge-bias': {
+  face: { x: 218, width: 124, height: 344 },
+  bars: [
+    { x: 30, width: 76, height: 76, lift: 210, tone: 'light', isRound: true },
+    { x: 370, width: 76, height: 76, lift: 210, tone: 'light', isRound: true },
+    { x: 116, width: 76, height: 76, lift: 210, tone: 'mid', isRound: true },
+    { x: 456, width: 76, height: 76, lift: 210, tone: 'mid', isRound: true },
+    { x: 73, width: 76, height: 76, lift: 120, tone: 'light', isRound: true },
+    { x: 413, width: 76, height: 76, lift: 120, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** averaging one grader over several runs, which does bring it closer to experts (claim 68), a cheap grader with its leans corrected (claim 14), and training a grader against its leans (claim 69).
+
+**Acceptance Criteria:**
+- `/?lesson=fixes-for-judge-bias&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a panel never helps. One of 2026 matched clinicians on one more point of 11
+- “The same wrong answer won” is about 60 m. Some of the other picks are wrong, too, and the status line names only 60 m
+- “When a grader repeats itself” is about one grader that agrees with itself, and this one about several that agree. Play both
+
+---
+
+
+---
+
+### QUIZ-1559 · Find the wrong answer among the good matches
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “More words in common with a good answer means a better answer.”
+
+**Value alone:** a player reads the answers that match least, and the wrong one turns out to be one that matches nearly word for word.
+
+**Work, the lesson** `a-judge-or-an-overlap-metric`:
+
+```ts
+title: 'Compare it with our answer',
+bet: { saidIn: 'Said while checking a bot\'s replies', belief: 'It uses nearly the same words as our answer, so it\'s right.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In 2025, researchers scored medical answers by how many words they shared with a correct one. Good answers in other words lost points, and an answer with a critical mistake could still score high.',
+    claimId: 'llm_evaluation-107',
+    note: 'The replies and the scores are made up. The study is real.',
+},
+decide: {
+    who: 'Joana',
+    ask: 'Our bot tells people their library fine. A script passes a reply when it shares 90% of the words with ours. I read ten that passed, and 5 name the wrong amount. What now?',
+    job: {
+        title: 'Ten library fines',
+        unit: 'named the right amount',
+        before: { label: 'Passed on shared words', good: 5 },
+        after: { label: 'Passed on the amount', good: 9 },
+    },
+    options: [
+        {
+            text: 'Check the amount, and not the shared words.',
+            reply: 'A reply passes now when the amount is ours, in any words. 9 of 10 are right.',
+            right: true,
+        },
+        {
+            text: 'Ask for 95% of our words, and not just 90%.',
+            reply: 'The wrong ones share 97%. 5 of 10 that pass still name the wrong amount.',
+        },
+        {
+            text: 'Tell the bot to stay closer to our wording.',
+            reply: 'It copies whole sentences now, with its own amounts in them. 5 of 10 are still wrong.',
+        },
+    ],
+    walkedIn: 'It\'s nearly word for word.',
+    leaving: 'Nearly the same words can say something else. Check the number, the day or the name.',
+},
+boss: {
+    belief: 'It\'s nearly word for word.',
+    leaving: 'Nearly the same words can say something else. Check the number, the day or the name.',
+    excuses: ['Only one word is different!', 'I copied it so nicely.', 'Close enough, isn\'t it?'],
+},
+prove: ['llm_evaluation-107'],
+```
+
+**The questions:** why a good reply about a pill scores 0, why a wrong temperature for a vaccine scores 88, and what a filter does with “always” in place of “never”.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry. The 14 lines are questions that a bot answered. The number in front is how many of 100 words its reply shares with the saved answer. The glass shows what the reply says:
+
+| Line | List 1, a ferry | List 2, a bakery |
+|---|---|---|
+| 1 | 74: Taking a dog along | 81: Cakes without nuts |
+| 2 | **21: Lost luggage** | 34: How to store bread |
+| 3 | 83: Prices for children | 69: Paying by card |
+| 4 | 66: Where to park | 97: Where the shop is |
+| 5 | 90: Taking a bike along | 58: Ordering by phone |
+| 6 | **18: Bad weather** | *93: When the cake is ready* |
+| 7 | 71: Lunch on board | 77: Writing on a cake |
+| 8 | 79: Group tickets | 45: Old bread |
+| 9 | *96: The last ferry home* | 88: Rolls for a party |
+| 10 | 62: Coming with a wheelchair | 72: Cakes without milk |
+| 11 | **25: Feeling seasick** | 29: A cake that fell over |
+| 12 | 85: Paying by card | 84: Gift cards |
+| 13 | 58: Changing a ticket | 63: Bringing it to you |
+| 14 | 77: The way to the pier | 75: Parking at the shop |
+
+Lines in bold have the flag `Low score`. The line in italics is the wrong one.
+
+- What the glass shows: `It says 10:15. Our answer says 9:15.` on line 9 of list 1, `It says Tuesday. Our answer says Thursday.` on line 6 of list 2, and `It says the same as our answer.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+- In list 2 the wrong one isn't the highest. Line 4 has 97 and is right, so a high score doesn't mean wrong either
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | One reply is wrong. | One reply is wrong. |
+| Line under it | A script counts how many of 100 words each reply shares with our answer. A teammate flagged the three lowest. You have time to read five. | The same script, at a bakery. No flags this time. You have time to read five. |
+| Found | It shares nearly all our words, and not the one that counts. | The same line |
+| Missed, with looks at flags only | The low ones say the same in other words. The wrong one shares nearly all of ours. | |
+| Missed otherwise | One wrong word costs very little, so its score was still high. | The same line |
+| Buttons | `Stop reading`, then `Check another bot` | `Stop reading` |
+
+- A screen reader calls the lines `The bot's replies`
+
+**Tests:** `move-the-lens.test.ts`: line 9 and line 6 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, and a flagged line that shows `It says the same as our answer.`
+
+**Boss shape.** Six dots that look alike, and one is a little smaller:
+
+```ts
+'a-judge-or-an-overlap-metric': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 20, width: 64, height: 64, lift: 300, tone: 'light', isRound: true },
+    { x: 476, width: 64, height: 64, lift: 300, tone: 'light', isRound: true },
+    { x: 20, width: 64, height: 64, lift: 180, tone: 'mid', isRound: true },
+    { x: 476, width: 64, height: 64, lift: 180, tone: 'mid', isRound: true },
+    { x: 20, width: 64, height: 64, lift: 60, tone: 'light', isRound: true },
+    { x: 481, width: 54, height: 54, lift: 65, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** AI graders, which follow people better than word counts do on code and summaries (claims 15 and 108). Shared words do work for short answers with one wording (claim 106), and that is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=a-judge-or-an-overlap-metric&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that counting shared words is useless. For a short answer it can work well
+- Nothing says that a high score means a wrong answer
+- The words “BLEU” and “ROUGE” aren't on the screen
+
+---
+
+
+---
+
+### QUIZ-1560 · Give the grader more bad answers
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A high percentage of matching grades proves that the grader can make decisions.”
+
+**Value alone:** a player tests a grader that agrees 95% of the time, and finds out that it says the same thing about everything.
+
+**Work, the lesson** `a-judge-against-human-labels`:
+
+```ts
+title: '95 out of 100',
+bet: { saidIn: 'Said after testing an AI grader', belief: 'It agrees with us 95% of the time. It\'s a good grader.' },
+play: {
+    toy: 'temperature',
+    study: 'A 2026 study of 21 AI graders took out the matches that luck alone would bring. Their agreement came out 33 to 41 points lower.',
+    claimId: 'llm_evaluation-03',
+    note: 'The grader and the counts are made up. The study is real.',
+},
+decide: {
+    who: 'Henrik',
+    ask: 'An AI checks photos of our climbing harnesses. It agreed with our trainers on 95 of 100 photos. This week ten bad ones came in, and it stopped only 1. What do I do?',
+    job: {
+        title: 'Ten bad harnesses',
+        unit: 'were stopped',
+        before: { label: 'The AI that agreed on 95', good: 1 },
+        after: { label: 'The AI that won the new test', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep it. With 95 of 100, this was just bad luck.',
+            reply: 'Ten more bad ones came in, and it stopped 1. That\'s a lot of bad luck.',
+        },
+        {
+            text: 'Test it again, on 1,000 photos like the first ones.',
+            reply: 'It agrees on 950 of 1,000. It still stops only 1 of 10 bad ones.',
+        },
+        {
+            text: 'Test it on as many bad ones as good ones.',
+            reply: 'It was hardly better than a coin, because it passes nearly everything. Another AI did well on that test, and it stops 9 of 10.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It agrees with us, so it\'s good.',
+    leaving: 'When nearly everything is fine, “fine” is nearly always a match. Test a grader on plenty of bad ones.',
+},
+boss: {
+    belief: 'It agrees with us, so it\'s good.',
+    leaving: 'When nearly everything is fine, “fine” is nearly always a match. Test a grader on plenty of bad ones.',
+    excuses: ['Look at that number!', 'We hardly ever argue.', 'Bad ones? What bad ones?'],
+},
+prove: ['llm_evaluation-03'],
+```
+
+**The questions:** how a model matched 90 replies that it never saw, on which replies it does better than luck, and which graders a company rule lets through too easily.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The 20 words are what people say about 20 answers. The grader calls each of them fine, and the player finds that out from the last column.
+
+- The sentence is `People call this answer`. Its seven words are rude, vague, fine, wrong, silly, empty and unsafe, and the likeliest is fine, the third
+- The dial is called `Bad answers, of 20`, and a screen reader hears `3 bad answers`. The bars are labeled `What people say about the answers`
+- `chancesAt` is new: with `bad` of 20, fine gets `(20 - bad) / 20`, and the other six share the rest equally
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 1 | 3 | 5 | 8 | 10 |
+| Agreed with people, of 20 | 19 | 17 | 15 | 12 | 10 |
+| Said “fine”, of 20 | 20 | 20 | 20 | 20 | 20 |
+
+| Where | Words |
+|---|---|
+| Headline before | Test your grader. |
+| Line under it | It says if an answer is fine or bad, and so do people. Pick how many of 20 answers are bad, and see how often the two agree. |
+| Button | Grade 20 answers |
+| Columns | `Bad ones`, `Agreed`, `Said “fine”` |
+| Hint after one bad answer | Now try it with a lot more bad ones. |
+| Hint after any other stop | Now try it with only one bad one. |
+| Verdict | It calls everything fine. That looks good when few are bad. |
+| Line under the verdict | With one bad answer in 20, it agrees 95% of the time, and it hasn't caught a thing. |
+
+- The verdict comes after one run with one bad answer and one at stop 3 or 4, in any order. `hasFirstAndLastStops` does this already
+- The status line says `With 8 bad answers, it agreed with people 12 times out of 20, and it said “fine” 20 times.` At the first stop it says `With 1 bad answer`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the seven chances add up to 1 at each stop, 19, 17, 15, 12 and 10 matches, and the verdict only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, and nothing that says that it calls everything fine before the verdict.
+
+**Boss shape.** Five dots close together, and one far away that nobody counted:
+
+```ts
+'a-judge-against-human-labels': {
+  face: { x: 218, width: 124, height: 370 },
+  bars: [
+    { x: 500, width: 40, height: 40, lift: 20, tone: 'light', isRound: true },
+    { x: 60, width: 48, height: 48, lift: 380, tone: 'light', isRound: true },
+    { x: 112, width: 48, height: 48, lift: 360, tone: 'mid', isRound: true },
+    { x: 28, width: 48, height: 48, lift: 328, tone: 'mid', isRound: true },
+    { x: 80, width: 48, height: 48, lift: 310, tone: 'light', isRound: true },
+    { x: 132, width: 48, height: 48, lift: 308, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** how the way of counting moves the number (claim 125), a correction from human grades (claim 17), and a grader that was checked on another subject (claim 02). That last one is a good belief for a later lesson: “It marks physics well, so it can mark history.”
+
+**Acceptance Criteria:**
+- `/?lesson=a-judge-against-human-labels&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the 21 graders called everything fine. Only the one in the toy does
+- Nothing says that a percentage is useless. You also need to know how many bad ones were in the test
+- The word “kappa” isn't on the screen
+
+---
+
+
+---
+
+### QUIZ-1561 · Draw how many broken programs it caught
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 10, which the objective with the misconception “A high percentage of matching grades proves that the grader can make decisions” uses. The misconception “A strong model can recognize a correct answer without knowing the answer” is the nearest to the belief.
+
+**Value alone:** a player sees graders pass nearly all good programs, and then finds out what they did with the broken ones.
+
+**Work, the lesson** `can-a-judge-grade-correctness`:
+
+```ts
+title: 'Right or wrong?',
+bet: { saidIn: 'Said while setting up an AI grader', belief: 'It\'s a strong model. It can tell right from wrong.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2025, 14 AI models graded 366 Python programs. They passed 96% of the good ones, and caught less than 25% of the bad ones.',
+    claimId: 'llm_evaluation-10',
+    note: 'Nothing here is made up. In other studies, AI graders gave wrong answers too much credit as well.',
+},
+decide: {
+    who: 'Leila',
+    ask: 'A strong AI checks the train connections that our bot suggests. To test it, I slipped in ten that don\'t exist. It passed 7 of them. How do I make it catch more?',
+    job: {
+        title: 'Ten made-up connections',
+        unit: 'were caught',
+        before: { label: 'From what it knows', good: 3 },
+        after: { label: 'With the timetable', good: 9 },
+    },
+    options: [
+        {
+            text: 'Take an even stronger one. It\'ll know better.',
+            reply: 'It explains itself beautifully. It also passed 7 of the 10.',
+        },
+        {
+            text: 'Tell it to be much stricter from now on.',
+            reply: 'It\'s stricter with the real ones, too. It still passes 7 of the 10.',
+        },
+        {
+            text: 'Give it the timetable to compare them with.',
+            reply: 'Now it doesn\'t have to know them by heart. It caught 9 of the 10.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It can tell right from wrong.',
+    leaving: 'An AI grader can pass most wrong answers, too. Give it something to compare them with.',
+},
+boss: {
+    belief: 'It can tell right from wrong.',
+    leaving: 'An AI grader can pass most wrong answers, too. Give it something to compare them with.',
+    excuses: ['It looked right to me!', 'I\'m a very big model, you know.', 'Why would anybody hand in a wrong one?'],
+},
+prove: ['llm_evaluation-10', 'llm_evaluation-11'],
+```
+
+**The questions:** which result of a code checker you can rely on, what 104 of 200 pairs mean, and what to add to a test in which a script that always says “right” would win.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground:
+
+- A bar stands there from the start: `96%`, with the caption `Good ones passed`
+- The bar that the player draws: `Bad ones caught`. It starts at 96, because the belief says that it can tell right from wrong. From 0 to 100, two percent at a time
+- The answer: `Under 25%`, drawn at 25. The row gives no exact number
+
+| Where | Words |
+|---|---|
+| Headline before | Draw the bad ones. |
+| The question | AI graders checked Python programs, and passed 96% of the good ones. How many of the bad ones did they catch? |
+| Button | Show me the bad ones |
+| Headline after | Under 25%. |
+| Takeaway | A pass says little when most of the bad ones pass, too. |
+| Way on | So how do you help it? |
+
+| The player drew | Line |
+|---|---|
+| 86 or more | You drew 96%. They passed nearly everything, good or bad. |
+| 50 to 84 | You drew 60%. You had your doubts, and it was fewer than that. |
+| 26 to 48 | You drew 40%. You expected them to miss a lot, and they missed more. |
+| 24 or less | You drew 20%. That's in the range. |
+
+- A screen reader hears `The graders passed 96% of the good programs. You drew 96% for the bad ones they caught. They caught under 25%.` Before the button it hears `Good ones passed: 96%. Your bar for the bad ones caught: 96%.`
+- "Show me the answer" leaves the bar at 96, so the first line says what happened and not what the player thought
+
+**Tests:** `draw-your-guess.test.ts`: the line at 86, 84, 50, 48, 26 and 24. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `25` on the screen or in the label before the button.
+
+**Boss shape.** A rain of dots of every size, and all of them get through:
+
+```ts
+'can-a-judge-grade-correctness': {
+  face: { x: 218, width: 124, height: 386 },
+  bars: [
+    { x: 16, width: 84, height: 84, lift: 350, tone: 'light', isRound: true },
+    { x: 440, width: 98, height: 98, lift: 310, tone: 'light', isRound: true },
+    { x: 130, width: 52, height: 52, lift: 270, tone: 'mid', isRound: true },
+    { x: 360, width: 40, height: 40, lift: 200, tone: 'mid', isRound: true },
+    { x: 24, width: 70, height: 70, lift: 110, tone: 'light', isRound: true },
+    { x: 420, width: 60, height: 60, lift: 40, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** a model that learns to please its grader (claim 12), which is a good belief for a later lesson: “The pass rate went up, so it got better.” Also a grader that is weaker than what it grades (claim 105).
+
+**Acceptance Criteria:**
+- `/?lesson=can-a-judge-grade-correctness&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The first line for 86 or more must not say how many of the bad ones passed. The row says only that under 25% were rejected
+- Nothing says that the 14 models were all strong ones. The row doesn't
+- Nothing says that AI graders are useless for code. A program that fails is a fairly safe sign, as question 1 says
+
+---
+
+
+---
+
+### QUIZ-1562 · Stop the vote when you'd trust the lead
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 80, which the objective with the misconception “Fixed settings make a model's output or verdict reproducible” uses. The belief is what people do with one verdict.
+
+**Value alone:** a player watches one grader change its mind about the same two posters, and sees the first winner lose.
+
+**Work, the lesson** `same-input-different-result`:
+
+```ts
+title: 'A against B',
+bet: { saidIn: 'Said after one comparison', belief: 'We compared them once, and B won. So B is better.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In a 2026 study, two AI graders got the same pairs again and again. In 13.6% of the identical trials the verdict flipped, and it took about 11 trials for the majority to settle on the stable verdict.',
+    claimId: 'llm_evaluation-80',
+    note: 'The posters, the jingles and the votes are made up. The study is real.',
+},
+decide: {
+    who: 'Dario',
+    ask: 'An AI compared two signs for each of our ten bus stops, once. I asked it again the next day, and only 5 of the 10 winners were the same. Which signs do I print?',
+    job: {
+        title: 'Ten bus stops',
+        unit: 'kept the same winner',
+        before: { label: 'With one vote each', good: 5 },
+        after: { label: 'With eleven votes each', good: 9 },
+    },
+    options: [
+        {
+            text: 'The first winners. It did compare them.',
+            reply: 'I printed them. Then I asked once more, and only 5 of 10 were still the winner.',
+        },
+        {
+            text: 'Ask eleven times, and print what wins most often.',
+            reply: 'I counted eleven votes on two days. 9 of 10 stops had the same winner both times.',
+            right: true,
+        },
+        {
+            text: 'The second winners. They\'re the latest.',
+            reply: 'I printed those. On the third day, only 5 of 10 were still the winner.',
+        },
+    ],
+    walkedIn: 'It won, so it\'s better.',
+    leaving: 'One comparison can flip the next time. Ask several times, and count.',
+},
+boss: {
+    belief: 'It won, so it\'s better.',
+    leaving: 'One comparison can flip the next time. Ask several times, and count.',
+    excuses: ['A win is a win!', 'We don\'t need a rematch.', 'I saw it win with my own eyes.'],
+},
+prove: ['llm_evaluation-80'],
+```
+
+**The questions:** what eleven votes give you that three don't, which job is hurt most by a verdict that flips, and how to spend 30,000 picks on 10,000 pairs.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step is one more vote of the same grader on the same two things. `unit` is `step`, and `jobLabel` is `The question`. The player gets a clear goal, three votes ahead:
+
+| Step | Run 1: Which poster is better? | Run 2: Which jingle is better? |
+|---|---|---|
+| 1 | B. So A 0, B 1 | B. So A 0, B 1 |
+| 2 | B. So A 0, B 2 | A. So A 1, B 1 |
+| 3 | A. So A 1, B 2 | B. So A 1, B 2 |
+| 4 | A. So A 2, B 2 | B. So A 1, B 3 |
+| 5 | B. So A 2, B 3 | **B. So A 1, B 4** |
+| 6 | A. So A 3, B 3 | A. So A 2, B 4 |
+| 7 | A. So A 4, B 3 | B. So A 2, B 5 |
+| 8 | A. So A 5, B 3 | B. So A 2, B 6 |
+| 9 | **A. So A 6, B 3** | A. So A 3, B 6 |
+| 10 | B. So A 6, B 4 | B. So A 3, B 7 |
+| 11 | A. So A 7, B 4 | B. So A 3, B 8 |
+| 12 | A. So A 8, B 4 | B. So A 3, B 9 |
+
+- Each step has its number in front, as in `Vote 3: A. So A 1, B 2`
+- The good stop is the vote in bold: `firstGoodStop` and `lastGoodStop` are 9 in run 1 and 5 in run 2, and `wrongStep` is the one after it, 10 and 6. `rightName` is `Three ahead`. `wrongName` is `NOTHING_NEW` and `terms` is `PAID_FOR_NOTHING`, both from "Ask it again and again"
+
+| Where | Words |
+|---|---|
+| Headline before | Don't take its first word. |
+| Line under it | One AI grader compares the same two, again and again. Stop when one of them is three votes ahead. |
+| Stopped too soon | Too soon. Neither of them is three votes ahead yet. |
+| Caught, run 1 | Well stopped. A was three ahead after nine votes. After the first vote, you'd have picked B. |
+| Caught, run 2 | Well stopped. B was three ahead after five votes. This time, the first vote had it, too. |
+| Late, run 1 | You paid for more. A was three ahead after nine votes. After the first vote, you'd have picked B. |
+| Late, run 2 | You paid for more. B was three ahead after five votes. This time, the first vote had it, too. |
+| Line under each of the last four | That's what this grader prefers. It doesn't prove that people would. |
+| Buttons | `Start the vote`, then `Vote on something else` |
+
+**Tests:** `stop-the-run.test.ts`: in both runs the counts add up to the number of the vote, no lead is three before the good stop, and the leader there also leads after vote 12. `stop-the-run-toy.test.ts`: the words of this lesson, and no winner in the label of the loop before the end.
+
+**Boss shape.** It goes to one side, then to the other, and never in step:
+
+```ts
+'same-input-different-result': {
+  face: { x: 218, width: 124, height: 374 },
+  bars: [
+    { x: 120, width: 80, height: 80, lift: 350, tone: 'light', isRound: true },
+    { x: 360, width: 46, height: 46, lift: 300, tone: 'light', isRound: true },
+    { x: 40, width: 46, height: 46, lift: 240, tone: 'mid', isRound: true },
+    { x: 440, width: 80, height: 80, lift: 180, tone: 'mid', isRound: true },
+    { x: 120, width: 80, height: 80, lift: 110, tone: 'light', isRound: true },
+    { x: 360, width: 46, height: 46, lift: 50, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** the same verdict twice at temperature 0 (claim 23), which “The same question, twice” is near, and safety tests with one try (claim 50). “It refused, so it's safe” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=same-input-different-result&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that three votes ahead is enough. It is the rule of this game
+- Nothing says that one vote is always wrong. In run 2 it isn't
+- “Ask it again and again” is about stopping when nothing new comes, and this one about not stopping at the first vote. Play both
+- The word “temperature” isn't on the screen, because “The same question, twice” is about that
+
+---
+
+
+---
+
+### QUIZ-1563 · Give a guesser thirty tries
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “Solving a question at least once in many tries shows that the model can answer it.”
+
+**Value alone:** a player gives a model more and more tries, and watches a perfect score grow out of pure luck.
+
+**Work, the lesson** `what-a-pass-rate-counts`:
+
+```ts
+title: 'Ten tries',
+bet: { saidIn: 'Said about a test result', belief: 'It got there within ten tries, so it can do it.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2025, researchers looked at scores that count a question as solved when any of many tries is right. With few possible answers, such a score rewards lucky guesses. When a share of the tries had to be right, the methods came out in another order.',
+    claimId: 'llm_evaluation-114',
+    note: 'The bridge is made up, and the counts are what blind guessing gives. The study is real.',
+},
+decide: {
+    who: 'Wanda',
+    ask: 'Our bot tells visitors which of six bins to use. It got ten tries per thing in the test, and found nearly every bin. Here, 6 of 10 things end up in the wrong one. What now?',
+    job: {
+        title: 'Ten things to recycle',
+        unit: 'went into the right bin',
+        before: { label: 'The best with ten tries', good: 4 },
+        after: { label: 'The best with one try', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test a few bots, with one try per thing.',
+            reply: 'Ours got 4 of 10 that way, and another one got 9. That\'s the one in the hall now.',
+            right: true,
+        },
+        {
+            text: 'Leave it. It found the bins, so it can do it.',
+            reply: 'It\'s had another week. 6 of 10 things are still in the wrong bin.',
+        },
+        {
+            text: 'Test it with fifty tries, to be quite sure.',
+            reply: 'It found every single bin. In the hall, 6 of 10 things are still in the wrong one.',
+        },
+    ],
+    walkedIn: 'It got there in the end.',
+    leaving: 'One hit in many tries can be luck. Count how often a single try is right.',
+},
+boss: {
+    belief: 'It got there in the end.',
+    leaving: 'One hit in many tries can be luck. Count how often a single try is right.',
+    excuses: ['See? One of them was right!', 'Let me try again. And again.', 'A hit is a hit.'],
+},
+prove: ['llm_evaluation-114', 'llm_evaluation-24'],
+```
+
+**The questions:** what blind guessing scores with four choices and ten tries, what one good result says about 1,000 users, and where “at least one of 20” is what the user really gets.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The model only guesses, and the player finds that out from the counts.
+
+- The sentence is `The old bridge opened on`. Its seven words are Mon, Tue, Wed, Thu, Fri, Sat and Sun, and the right one is Wed, the third
+- The dial is called `Tries per question`, and a screen reader hears `1 try` and `3 tries`. The bars are labeled `The chance of each day`
+- `chancesAt` is new and the same at every stop: a seventh for each day. The 20 words are the first try of each round
+
+| Stop | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Setting | 1 | 3 | 10 | 20 | 30 |
+| First try right, of 20 | 3 | 3 | 3 | 3 | 3 |
+| Any try right, of 20 | 3 | 7 | 16 | 19 | 20 |
+
+| Where | Words |
+|---|---|
+| Headline before | Give it more tries. |
+| Line under it | On which day did the bridge open? It was a Wednesday. Pick how many tries the AI gets each time, and ask it 20 times. |
+| Button | Ask it 20 times |
+| Columns | `Tries`, `First try`, `Any try` |
+| Hint after one try | Now give it a lot more tries. |
+| Hint after any other stop | Now give it only one try. |
+| Verdict | It never knew the day. It only got more guesses. |
+| Line under the verdict | There are seven days. With 30 guesses, one of them is nearly always right. |
+
+- The last row of the table is `1 - (6/7) ** tries`, times 20 and rounded
+- The verdict comes after one run with one try and one at stop 3 or 4, in any order. `hasFirstAndLastStops` does this already
+- The status line says `With 10 tries each time, the first one was right 3 times out of 20, and at least one was right 16 times.` At the first stop it says `With 1 try each time, it was right 3 times out of 20.`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the seven chances are equal at all five stops, the last column is 3, 7, 16, 19 and 20, and the verdict only after a run at 0 and one at 3 or 4. `temperature-toy.test.ts`: the words of this lesson, `1 try` and `3 tries`, and no word about guessing before the verdict.
+
+**Boss shape.** Small dots all over the field, and one happens to land close to the face:
+
+```ts
+'what-a-pass-rate-counts': {
+  face: { x: 218, width: 124, height: 356 },
+  bars: [
+    { x: 12, width: 34, height: 34, lift: 20, tone: 'light', isRound: true },
+    { x: 510, width: 34, height: 34, lift: 390, tone: 'light', isRound: true },
+    { x: 60, width: 34, height: 34, lift: 370, tone: 'mid', isRound: true },
+    { x: 470, width: 34, height: 34, lift: 60, tone: 'mid', isRound: true },
+    { x: 20, width: 34, height: 34, lift: 200, tone: 'light', isRound: true },
+    { x: 348, width: 34, height: 34, lift: 220, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** how unsteady such a score is with few tries (claim 115), and answers that stay the same and are wrong (claim 52). “One more try” is about having a way to pick, so its point isn't repeated here.
+
+**Acceptance Criteria:**
+- `/?lesson=what-a-pass-rate-counts&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that many tries are useless. Where a test can pick the right one, the user gets it, as question 3 says
+- Nothing says that the models in the study were only guessing. The one in the toy is
+- The word “pass@k” isn't on the screen
+
+---
+
+
+---
+
+### QUIZ-1564 · Draw how often one run got the order wrong
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “The higher score of two single runs belongs to the better model or method.”
+
+**Value alone:** a player guesses how often a single test ranks two models the wrong way round, and sees that it happened nearly everywhere.
+
+**Work, the lesson** `how-to-rank-close-models`:
+
+```ts
+title: 'First place',
+bet: { saidIn: 'Said in front of a ranking', belief: 'It scored two points more, so it\'s the better one.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2025, eight leading models took a math test with 12 parts, three times. In 10 of the parts, a single run put at least two models in another order than most of the runs did.',
+    claimId: 'llm_evaluation-49',
+    note: 'Nothing here is made up. A big lead can survive a single run.',
+},
+decide: {
+    who: 'Ciro',
+    ask: 'Each month we test two AIs once, and the higher score writes our weather texts. They\'re a point or two apart. When I test again a week later, 5 of 10 choices look wrong. What now?',
+    job: {
+        title: 'Ten monthly choices',
+        unit: 'still held a week later',
+        before: { label: 'After one test each', good: 5 },
+        after: { label: 'After five tests each', good: 9 },
+    },
+    options: [
+        {
+            text: 'Test each five times, and only switch for a clear lead.',
+            reply: 'Most months we stay with the one we have. 9 of 10 choices still held a week later.',
+            right: true,
+        },
+        {
+            text: 'Trust the first score. Two points more is more.',
+            reply: 'We switched again, and back again. 5 of 10 choices still look wrong a week later.',
+        },
+        {
+            text: 'Give the scores two decimals, so they\'re exact.',
+            reply: 'It was 81.25 to 79.50. A week later the other one led, and 5 of 10 choices still look wrong.',
+        },
+    ],
+    walkedIn: 'More points, better model.',
+    leaving: 'A small lead can flip in the next run. Test again before you switch.',
+},
+boss: {
+    belief: 'More points, better model.',
+    leaving: 'A small lead can flip in the next run. Test again before you switch.',
+    excuses: ['Two points are two points!', 'It\'s right there on the chart.', 'First place is first place.'],
+},
+prove: ['llm_evaluation-49'],
+```
+
+**The questions:** what a second run says about 81 against 80, which test settles 78 against 77, and why the better prompt can lose a run.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. The chart stands on the ground, and nothing is there at the start. It counts parts of a test and not percent, like the one of "Describe it or show it?":
+
+- The bar that the player draws: `Order changed`. It starts at 1, because the belief says that one score is enough. From 0 to 12, one part at a time
+- The answer: 10, with the label `10 of 12` and the same caption
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | Eight models took a test with 12 parts, three times. In how many parts did one run put two of them in another order than most runs did? |
+| Button | Show me the parts |
+| Headline after | 10 of 12. |
+| Takeaway | A second run got rid of about 83% of these mix-ups. |
+| Way on | So when do you switch? |
+
+| The player drew | Line |
+|---|---|
+| 12 | You drew 12. It wasn't quite all of them. |
+| 9 to 11 | You drew 9. That's close. One run mixed up somebody in most of the parts. |
+| 5 to 8 | You drew 6. You had your doubts, and it was more than that. |
+| 4 or less | You drew 1. In most parts, a single run had at least two models the wrong way round. |
+
+- A screen reader hears `You drew 1. In 10 of 12 parts, one run put at least two models in another order than most runs did.` Before the button it hears `Your bar for the parts where the order changed: 1.`
+- "Show me the answer" leaves the bar at 1, so the last line says what happened and not what the player thought
+
+**Tests:** `draw-your-guess.test.ts`: the line at 12, 11, 9, 8, 5 and 4. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `10` on the screen or in the label before the button.
+
+**Boss shape.** Two towers of three dots, and one is a hair higher:
+
+```ts
+'how-to-rank-close-models': {
+  face: { x: 218, width: 124, height: 392 },
+  bars: [
+    { x: 126, width: 70, height: 70, lift: 246, tone: 'light', isRound: true },
+    { x: 364, width: 70, height: 70, lift: 260, tone: 'light', isRound: true },
+    { x: 126, width: 70, height: 70, lift: 168, tone: 'mid', isRound: true },
+    { x: 364, width: 70, height: 70, lift: 182, tone: 'mid', isRound: true },
+    { x: 126, width: 70, height: 70, lift: 90, tone: 'light', isRound: true },
+    { x: 364, width: 70, height: 70, lift: 104, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** the luck in training a model (claim 53), and scores from several replies to each question (claim 51). “Passed once, so the test is green” (claim 113) is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=how-to-rank-close-models&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The words “at least two” stay. One pair was enough to count, and the row doesn't say how many pairs changed
+- Nothing says that a ranking is worthless. A big lead can hold
+- “Which model won?” is about one prompt, and this one about one run. Play both
+
+---
+
+
+---
+
+### QUIZ-1565 · Follow the same model for ten weeks
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “The same model name, or a better overall score, means your feature still works.” The old title gives the answer away.
+
+**Value alone:** a player trusts a test from March, and sees the answers move a little further away each week.
+
+**Work, the lesson** `the-model-changes-under-its-name`:
+
+```ts
+title: 'Back in March',
+bet: { saidIn: 'Said about a model in use', belief: 'We tested it in March, so we know what it does.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2026, researchers tested three families of hosted models every week for ten weeks. One stayed the same, one got better and one got worse.',
+    claimId: 'llm_evaluation-54',
+    note: 'The dots are made up. They show a model that gets worse. The study is real.',
+},
+decide: {
+    who: 'Marit',
+    ask: 'In March, an AI read 9 of 10 handwritten cake orders correctly. We changed nothing. This week, 5 of 10 cakes have the wrong name on them. Where do I look first?',
+    job: {
+        title: 'Ten birthday cakes',
+        unit: 'had the right name',
+        before: { label: 'The AI we tested in March', good: 5 },
+        after: { label: 'The AI we tested this week', good: 9 },
+    },
+    options: [
+        {
+            text: 'At our handwriting. We did test the AI.',
+            reply: 'We all write in capitals now. 5 of 10 cakes still have the wrong name.',
+        },
+        {
+            text: 'At the prompt. Make it longer and clearer.',
+            reply: 'It\'s twice as long. 5 of 10 cakes still have the wrong name.',
+        },
+        {
+            text: 'At the AI. Give it the orders from March again.',
+            reply: 'It gets only half of those right now. We tested another one this week, and 9 of 10 cakes are right.',
+            right: true,
+        },
+    ],
+    walkedIn: 'We tested it in March.',
+    leaving: 'An old test can go out of date. Run the same cases again from time to time.',
+},
+boss: {
+    belief: 'We tested it in March.',
+    leaving: 'An old test can go out of date. Run the same cases again from time to time.',
+    excuses: ['I have the report right here!', 'Tested once, tested forever.', 'Nothing has changed. I\'d know.'],
+},
+prove: ['llm_evaluation-54'],
+```
+
+**The questions:** what to do before a score from March goes on a sales page, which score shows if a new prompt did it, and what to grade again to see if the grader got stricter.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start. The middle is the right answer:
+
+1. Ten dots land close together in the middle, with the ten offsets of today around `CENTER`
+2. The dots go pale. The player puts the circle where they think the answer of week ten will land
+3. Ten new dots land one after the other, one for each week. They leave the middle and end on `GROUP`
+
+The ten weeks are a new list, `DRIFT`: (340, 456), (346, 436), (366, 428), (374, 400), (402, 388), (414, 356), (444, 340), (464, 304), (506, 284) and `GROUP`, which is (540, 238). Each lies further from the middle than the one before.
+
+| Where | Words |
+|---|---|
+| Headline before | Your test in March. |
+| Line under it | The middle is the right answer. Each dot is one answer from the AI. |
+| First button | Ask it ten times |
+| Headline while aiming | Now ten weeks go by. |
+| Line under it | The same name and the same prompt, and one question a week. Put the circle where you think the answer of week ten will land. |
+| Second button | Show the ten weeks |
+| Name of the circle | Your circle |
+| Headline after | It wandered off. |
+| The circle is within 90 of the middle | In March it was right there. Then it moved, a little further each week. |
+| The circle is within 90 of the group | That's where it was by week ten, a long way from March. |
+| The circle is anywhere else | It moved a little further each week, toward the top right edge. |
+| Line under each of them | The name and the prompt were the same all along. Nobody told you that anything had changed. |
+
+- The status line says `The ten weekly answers left the middle step by step. The last one landed near the top right edge, away from the right answer.` Before the end, a screen reader hears where the circle is, counted from the middle
+- While aiming, the picture says `A target. Ten answers from March sit close together in the middle.`
+- `Show me the answer` leaves the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: all ten first dots within 60 of the middle, each of the ten weeks further from the middle than the one before, and the verdict at 90 and 91 from the middle and from the group. `find-the-target-toy.test.ts`: the three headlines, and none of the new dots before the second button.
+
+**Boss shape.** One dot after another, and each has wandered a bit further up:
+
+```ts
+'the-model-changes-under-its-name': {
+  face: { x: 218, width: 124, height: 382 },
+  bars: [
+    { x: 14, width: 42, height: 42, lift: 20, tone: 'light', isRound: true },
+    { x: 78, width: 48, height: 48, lift: 90, tone: 'light', isRound: true },
+    { x: 144, width: 54, height: 54, lift: 160, tone: 'mid', isRound: true },
+    { x: 356, width: 60, height: 60, lift: 230, tone: 'mid', isRound: true },
+    { x: 424, width: 66, height: 66, lift: 290, tone: 'light', isRound: true },
+    { x: 484, width: 74, height: 74, lift: 360, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** how to notice a changed model with a few cheap outputs (claim 99). “The score is the same, so the model is, too” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=the-model-changes-under-its-name&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that every model changes. One of the three families stayed the same, and the study on the screen says so
+- The note says that the dots show one that gets worse, because another one got better
+- “Is it still the same model?” is about the name, and this one about an old test. Play both
+
+---
+
+
+---
+
+### QUIZ-1566 · Find the question that the search missed
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “If no test sentence appears in the training data, the test is clean.”
+
+**Value alone:** a player sees a test question in other words, right where a search found nothing.
+
+**Work, the lesson** `how-test-items-leak-into-training`:
+
+```ts
+title: 'Zero results',
+bet: { saidIn: 'Said after a search', belief: 'We searched the training data for our test. It\'s clean.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In 2023, a model trained on reworded test questions matched GPT-4. Searches for matching text missed questions like these, and translated ones got past them, too.',
+    claimId: 'llm_evaluation-29',
+    note: 'The lines and the two tests are made up. The studies are real.',
+},
+decide: {
+    who: 'Elif',
+    ask: 'Our museum bot got 95 of 100 on our test, and a search found no test question in its training chats. With visitors, 5 of 10 answers are wrong. What do I do?',
+    job: {
+        title: 'Ten museum visitors',
+        unit: 'got the right answer',
+        before: { label: 'With the test we trusted', good: 5 },
+        after: { label: 'After we cleaned the test', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep the test. The search came back empty.',
+            reply: 'We kept it. It still says 95, and 5 of 10 visitors still get a wrong answer.',
+        },
+        {
+            text: 'Look for chats that mean the same.',
+            reply: 'I found 40, in other words. Trained without them, it got 58, and we saw what to fix. 9 of 10 answers are right now.',
+            right: true,
+        },
+        {
+            text: 'Search again, and ignore capitals and commas.',
+            reply: 'Zero again. The test still says 95, and 5 of 10 visitors still get a wrong answer.',
+        },
+    ],
+    walkedIn: 'The search found nothing.',
+    leaving: 'A search for the same words can miss the same question in other words. Look for the meaning, too.',
+},
+boss: {
+    belief: 'The search found nothing.',
+    leaving: 'A search for the same words can miss the same question in other words. Look for the meaning, too.',
+    excuses: ['I typed it in exactly!', 'Zero results means zero.', 'Who would bother to translate it?'],
+},
+prove: ['llm_evaluation-29'],
+```
+
+**The questions:** which text about Ana's apples a search would miss, what a Spanish copy does to an English quiz, and how many of 1,000 questions to treat as leaked.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry. The 14 lines are pieces of training text, and the glass shows what each has to do with the test:
+
+| Line | List 1, a test about space | List 2, a test about animals |
+|---|---|---|
+| 1 | Soak the lentils overnight | Le train part à neuf heures |
+| 2 | **The sun sets late in June** | Das Brot ist noch warm |
+| 3 | Saturn Street is closed on Monday | Open from May to September |
+| 4 | The chain goes on the small wheel | El gato duerme en la silla |
+| 5 | **Planet Pizza is open until ten** | Il mare è calmo oggi |
+| 6 | A light tent for two people | A red coat, size 40, never worn |
+| 7 | The pool opens at seven | De winkel is vandaag dicht |
+| 8 | A telescope for $90, hardly used | La soupe est trop salée |
+| 9 | Dear landlord, the tap drips again | *Une araignée a huit pattes* |
+| 10 | **A moon cake needs two eggs** | Der Hund wartet vor der Tür |
+| 11 | The choir meets on Thursdays | Two tickets for Friday, row 6 |
+| 12 | *Mercury has the quickest orbit of all eight* | El pan se vende por la mañana |
+| 13 | Platform 4, then change in Basel | La finestra è aperta |
+| 14 | Thanks for the lovely flowers | Turn left at the bridge |
+
+The bold lines have the flags `Says “sun”`, `Says “planet”` and `Says “moon”`. The line in italics is the test question.
+
+- What the glass shows: `It answers “Which planet has the shortest year?”` on line 12 of list 1, `It answers “How many legs does a spider have?”` on line 9 of list 2, and `It isn't in your test.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+- Small change in the code: a line gets an optional `lang`, which goes on its text, so that a screen reader says the lines of list 2 in their own language
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | Is our test in here? | Is our test in here? |
+| Line under it | It has 20 questions about space. A search for each of them found nothing. A teammate flagged three lines that share a word with one. You have time to look at five. | This one has 20 questions about animals, in English. The search found nothing again, and there are no flags. You have time to look at five. |
+| Found | The search couldn't see it, and you looked anyway. | The same line |
+| Missed, with looks at flags only | Those three share a word with a question. This one shares its answer. | |
+| Missed otherwise | A search for the question can't find it, and it gives the answer away. | The same line |
+| Buttons | `Call it clean`, then `Check another test` | `Call it clean` |
+
+- A screen reader calls the lines `The training text`
+
+**Tests:** `move-the-lens.test.ts`: line 12 and line 9 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, a flagged line that shows `It isn't in your test.`, the `lang` of a French line, and no `It answers` on the screen before a look.
+
+**Boss shape.** Three pairs, each the same hit in another size, like one question in other words:
+
+```ts
+'how-test-items-leak-into-training': {
+  face: { x: 218, width: 124, height: 372 },
+  bars: [
+    { x: 104, width: 100, height: 100, lift: 330, tone: 'light', isRound: true },
+    { x: 372, width: 48, height: 48, lift: 350, tone: 'light', isRound: true },
+    { x: 14, width: 48, height: 48, lift: 190, tone: 'mid', isRound: true },
+    { x: 440, width: 100, height: 100, lift: 170, tone: 'mid', isRound: true },
+    { x: 104, width: 100, height: 100, lift: 30, tone: 'light', isRound: true },
+    { x: 372, width: 48, height: 48, lift: 50, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** how common leaks are (claims 26 and 93), and what reworded copies do to the rest of a test (claim 119). “Nobody outside has our test file” is a good belief for a later lesson (claim 116).
+
+**Acceptance Criteria:**
+- `/?lesson=how-test-items-leak-into-training&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that a search by words is useless, or that a search by meaning finds everything
+- The study says that one model matched GPT-4, and not that it was as good at everything
+- Ana, the apples and the Spanish quiz stay in the questions, and not in the toy or in Decide
+- “Is that package real?” and the other lessons with this toy play as before
+
+---
+
+
+---
+
+### QUIZ-1567 · Look for a model where ten points is right
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “Every leaked test is inflated by the same amount, so one correction fits all.”
+
+**Value alone:** a player takes ten points off models of five sizes, and sees how seldom that fits.
+
+**Work, the lesson** `what-contamination-does-to-a-score`:
+
+```ts
+title: 'Minus ten',
+bet: { saidIn: 'Said about a leaked test', belief: 'It has seen the test, so take ten points off.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2025, researchers leaked translation test sentences to a small model and to one eight times as big. The leak lifted the big one\'s score 2.5 times as much.',
+    claimId: 'llm_evaluation-28',
+    note: 'The sizes and the points are made up. The study is real, and it was about translation only.',
+},
+decide: {
+    who: 'Rune',
+    ask: 'An AI got 90 on a public test that it had seen. I took ten off, and 80 was good enough for our clinic letters. Now 5 of 10 have a mistake. What do I do?',
+    job: {
+        title: 'Ten clinic letters',
+        unit: 'had no mistake',
+        before: { label: 'Chosen with ten points off', good: 5 },
+        after: { label: 'Chosen on our own letters', good: 9 },
+    },
+    options: [
+        {
+            text: 'Take off 20 instead. Ten wasn\'t enough.',
+            reply: 'At 70 it still looked better than the others, so we kept it. 5 of 10 letters still have a mistake.',
+        },
+        {
+            text: 'Test a few AIs on letters they haven\'t seen.',
+            reply: 'This one got 55 of 100, and another one got 91. With that one, 9 of 10 letters have no mistake.',
+            right: true,
+        },
+        {
+            text: 'Keep it. Ten off is fair, so it\'s the letters.',
+            reply: 'I looked at the letters, and they\'re ordinary ones. 5 of 10 still have a mistake.',
+        },
+    ],
+    walkedIn: 'Just take ten off.',
+    leaving: 'The score can\'t tell you how much a leak helped. Test with questions that the model hasn\'t seen.',
+},
+boss: {
+    belief: 'Just take ten off.',
+    leaving: 'The score can\'t tell you how much a leak helped. Test with questions that the model hasn\'t seen.',
+    excuses: ['Ten sounds about right.', 'Fine, then fifteen.', 'It worked for the last one.'],
+},
+prove: ['llm_evaluation-27', 'llm_evaluation-28'],
+```
+
+**The questions:** what's wrong with taking 14 points off a geography score, which of two models a leak lifts more, and how much 40% of the questions helped one model.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. The seven words are the points that a leak added, and the bar for ten has the highlight color:
+
+- The sentence is `Points the leak added:`. Its seven words are 0, 2, 5, 10, 15, 20 and 25, and `topWord` is 10, the fourth
+- The dial is called `Size of the model`. It starts at the third stop, where ten fits best. The bars are labeled `The chance of each number of points`
+- `chancesAt` takes the stop, 0 to 4, and gives these chances in percent:
+
+| Stop | 0 | 2 | 5 | 10 | 15 | 20 | 25 | Ten was right, of 20 | Likeliest |
+|---|---|---|---|---|---|---|---|---|---|
+| Tiny | 30 | 40 | 20 | 5 | 5 | 0 | 0 | 1 | 2 |
+| Small | 10 | 25 | 35 | 20 | 5 | 5 | 0 | 4 | 5 |
+| Medium | 5 | 10 | 25 | 35 | 15 | 5 | 5 | 7 | 10 |
+| Big | 5 | 5 | 10 | 20 | 30 | 20 | 10 | 4 | 15 |
+| Huge | 5 | 0 | 5 | 10 | 25 | 35 | 20 | 2 | 20 |
+
+- Small change in the code: `drawTypicalWords` takes the count from the highest chance, and here ten isn't always the likeliest. It has to take the chance of `topWord`. In all of today's toys that is the same number
+- `otherResult` gives the likeliest number of the stop, and `longest` is 25
+
+| Where | Words |
+|---|---|
+| Headline before | Find where ten is right. |
+| Line under it | Pick the size of a model. It has seen 20 tests, and you see how many points the leak added on each. |
+| Button | Leak it 20 tests |
+| Columns | `Size`, `Ten was right`, `Likeliest` |
+| Name of the list | The 20 leaks |
+| Hint after a run | Now try a far smaller model, or a far bigger one. |
+| Verdict | Ten is only a guess. A big model gains more. |
+| Line under it | It depends on the test, too. One can jump, and another hardly moves. |
+
+- The verdict comes after one run with `Tiny` and one with `Big` or `Huge`, in any order. `hasFirstAndLastStops` does this already
+- The status line says `With a tiny model, ten points was right 1 time out of 20. The likeliest number was 2.`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the chances of each stop add up to 1, ten is drawn 1, 4, 7, 4 and 2 times, the other toys draw as before, and the verdict comes only after a run at each end. `temperature-toy.test.ts`: the words of this lesson, `1 time` and `4 times`, and no verdict after two runs at one end. `lesson-steps.test.ts` in the frontend uses this lesson as its old one (`ORDERED_LESSON`), so give that test an old lesson of another subject.
+
+**Boss shape.** Six hits that grow, from a tiny one to a huge one, so no one size fits:
+
+```ts
+'what-contamination-does-to-a-score': {
+  face: { x: 218, width: 124, height: 360 },
+  bars: [
+    { x: 160, width: 30, height: 30, lift: 20, tone: 'light', isRound: true },
+    { x: 360, width: 46, height: 46, lift: 30, tone: 'light', isRound: true },
+    { x: 120, width: 62, height: 62, lift: 110, tone: 'mid', isRound: true },
+    { x: 420, width: 78, height: 78, lift: 120, tone: 'mid', isRound: true },
+    { x: 40, width: 94, height: 94, lift: 230, tone: 'light', isRound: true },
+    { x: 430, width: 110, height: 110, lift: 300, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** what later training does to a leak (claim 92). “We checked the base model for leaks, so ours is fine” is a good belief for a later lesson.
+
+**Acceptance Criteria:**
+- `/?lesson=what-contamination-does-to-a-score&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The 2.5 times stands together with translation, in the study or in the note
+- Nothing says that a leak always helps. A gain of 0 is possible at each size
+- The toy never says how many points a real leak adds
+- The bar for ten is the highlighted one at each stop, also where another is higher
+
+---
+
+
+---
+
+### QUIZ-1568 · Draw how often the detector is right
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A tool that says a question was or wasn't in the training data has settled the matter.”
+
+**Value alone:** a player guesses how good a leak detector is, and sees that a coin does about as well.
+
+**Work, the lesson** `how-to-detect-a-leak-in-a-trained-model`:
+
+```ts
+title: 'The detector has spoken',
+bet: { saidIn: 'Said after running a tool', belief: 'The detector says it never saw our test. That settles it.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'Detectors that only see a model from the outside could hardly tell which texts it was trained on. They did about as well as a coin on the newest models of 2026, and hardly better on others in 2024.',
+    claimId: 'llm_evaluation-86',
+    note: 'Nothing here is made up. The study gives this as a score of about 0.5, which means 50 of 100 pairs.',
+},
+decide: {
+    who: 'Carla',
+    ask: 'Our bakery\'s allergy bot got 94 on our test, and a detector says that it never saw the questions. With customers, 5 of 10 answers are wrong. What do I do?',
+    job: {
+        title: 'Ten allergy questions',
+        unit: 'got the right answer',
+        before: { label: 'Chosen with the detector', good: 5 },
+        after: { label: 'Chosen on new questions', good: 9 },
+    },
+    options: [
+        {
+            text: 'Write new questions, and test a few bots on them.',
+            reply: 'Ours got 52, and another bot got 93. With that one, 9 of 10 answers are right.',
+            right: true,
+        },
+        {
+            text: 'Trust the 94. The detector says that it\'s clean.',
+            reply: 'I trusted it for another week. 5 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Run a second detector, and compare the two.',
+            reply: 'Both say that it never saw the test. 5 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'The detector says no.',
+    leaving: 'A detector may do no better than a coin. Test with new questions that nobody has seen.',
+},
+boss: {
+    belief: 'The detector says no.',
+    leaving: 'A detector may do no better than a coin. Test with new questions that nobody has seen.',
+    excuses: ['The light is green!', 'It sounded so scientific.', 'Then I\'ll run it again.'],
+},
+prove: ['llm_evaluation-86', 'llm_evaluation-117'],
+```
+
+**The questions:** how far to trust a tool that is right 103 times out of 200, what three lists of flagged questions prove, and why an easy sentence is a weak reason for a flag.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts pairs and not percent. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `Right picks`. It starts at 95, because the belief says that the detector settles it. From 0 to 100, one at a time
+- The answer: 50, with the label `About 50` and the caption `Right picks`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw it. |
+| The question | A detector gets two texts. A model was trained on one of them, and the detector has to say which. How often is it right in 100 pairs? |
+| Button | Show me the picks |
+| Headline after | About 50. |
+| Takeaway | You could flip a coin and do about as well. |
+| Way on | So how do you check? |
+
+| The player drew | Line |
+|---|---|
+| 80 or more | You drew 95. It was right about half the time. |
+| 60 to 79 | You drew 70. You had your doubts, and it did worse than that. |
+| 41 to 59 | You drew 52. That's close. A coin does about as well. |
+| 40 or less | You drew 20. It wasn't that bad. A coin gets about 50, and so did the detector. |
+
+- A screen reader hears `You drew 95. The detector picked the right text in about 50 of 100 pairs.`
+- "Show me the answer" leaves the bar at 95, and the first line is true for that, too
+
+**Tests:** `draw-your-guess.test.ts`: the line at 95, 80, 79, 60, 59, 41 and 40. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `50` and no `coin` on the screen or in the label before the button.
+
+**Boss shape.** Two columns of three, all alike, like heads and tails:
+
+```ts
+'how-to-detect-a-leak-in-a-trained-model': {
+  face: { x: 218, width: 124, height: 350 },
+  bars: [
+    { x: 110, width: 76, height: 76, lift: 330, tone: 'light', isRound: true },
+    { x: 374, width: 76, height: 76, lift: 330, tone: 'light', isRound: true },
+    { x: 110, width: 76, height: 76, lift: 190, tone: 'mid', isRound: true },
+    { x: 374, width: 76, height: 76, lift: 190, tone: 'mid', isRound: true },
+    { x: 110, width: 76, height: 76, lift: 50, tone: 'light', isRound: true },
+    { x: 374, width: 76, height: 76, lift: 50, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** a model that writes out a test word for word, which is good evidence (claims 30 and 118). “This detector is right 90% of the time” is a good belief for a later lesson (claim 87).
+
+**Acceptance Criteria:**
+- `/?lesson=how-to-detect-a-leak-in-a-trained-model&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that each detector is useless, or that a leak can never be shown. Claim 118 has one that did better in its test
+- The screen says “about 50” and never “exactly”
+- The study says that these detectors see the model from the outside
+- Nothing says that the bot had seen the test. The detector just couldn't tell
+
+---
+
+
+---
+
+### QUIZ-1569 · Hand out the same problems in other words
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 89, in the objective with the misconception “Any fall on new or rewritten problems is the share of the old score that was memorised.”
+
+**Value alone:** a player gives a model ten problems that it solved, in new words, and sees some of them miss.
+
+**Work, the lesson** `fresh-and-rewritten-test-items`:
+
+```ts
+title: 'The famous one',
+bet: { saidIn: 'Said after a good demo', belief: 'It solved the famous one, so it can solve any like it.' },
+play: {
+    toy: 'find-the-target',
+    study: 'Several studies from 2024 and 2025 put known test problems into other words, with the same meaning. Each model that they tested scored lower.',
+    claimId: 'llm_evaluation-89',
+    note: 'The dots are made up. The studies are real.',
+},
+decide: {
+    who: 'Yusuf',
+    ask: 'The AI solves the famous fence-post puzzle every time. So I let it count the posts for our customers\' fences, and 5 of 10 counts are wrong. What do I do?',
+    job: {
+        title: 'Ten fences',
+        unit: 'had the right count',
+        before: { label: 'The AI that knows the puzzle', good: 5 },
+        after: { label: 'The AI that passed on our fences', good: 9 },
+    },
+    options: [
+        {
+            text: 'Keep going. It solved the puzzle, so it can count.',
+            reply: 'It still solves the puzzle. 5 of 10 fences still have the wrong count.',
+        },
+        {
+            text: 'Put the famous puzzle in the prompt as a reminder.',
+            reply: 'It solved the puzzle again, and then got 5 of 10 fences wrong.',
+        },
+        {
+            text: 'Test a few AIs on our old fences.',
+            reply: 'This one got 11 of 20, and another one got 19. With that one, 9 of 10 counts are right.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It solved the famous one.',
+    leaving: 'It may just know the famous one. Test it on problems of your own.',
+},
+boss: {
+    belief: 'It solved the famous one.',
+    leaving: 'It may just know the famous one. Test it on problems of your own.',
+    excuses: ['But that one is really hard!', 'Everybody tests with it.', 'It answered so fast!'],
+},
+prove: ['llm_evaluation-89', 'llm_evaluation-31'],
+```
+
+**The questions:** what to expect on reworded problems from a model that had worked them all out, which of two models suits work that no other company has, and which sum tests the skill and not the memory.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start. The middle is the right answer:
+
+1. Ten dots land close together in the middle, with the ten offsets of today around `CENTER`. Each is one famous problem
+2. The dots go pale. The player puts the circle where they think the same ten will land in other words
+3. Ten new dots land: six in the middle and four far from it. `FINAL_ANSWERS` of QUIZ-1505 has these places already. Give it a name that fits both lessons
+
+| Where | Words |
+|---|---|
+| Headline before | Ten famous problems. |
+| Line under it | The middle is the right answer. Each dot is one problem that everybody tests with. |
+| First button | Hand them out |
+| Headline while aiming | Now in other words. |
+| Line under it | The same ten problems, with new names and a new story. Put the circle where you think they will land. |
+| Second button | Hand them out again |
+| Name of the circle | Your circle |
+| Headline after | Four of them missed. |
+| The circle is within 90 of the middle | Six landed in the middle again, and four didn't. |
+| The circle is anywhere else | You had your doubts. Four of ten missed, and six didn't. |
+| Line under each of them | They were the same ten problems. Only the words were new. |
+
+- The status line says `Six of the ten problems landed in the middle again. The other four are far from it.` Before the end, a screen reader hears where the circle is, counted from the middle
+- The picture before the end is `A target. Ten famous problems sit close together in the middle.`
+- `Show me the answer` leaves the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: six of the ten new dots within 60 of the middle and four more than 150 away, and the verdict at 90 and at 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, and none of the new dots before the second button.
+
+**Boss shape.** Four hits in a tight group, and two that went astray:
+
+```ts
+'fresh-and-rewritten-test-items': {
+  face: { x: 218, width: 124, height: 384 },
+  bars: [
+    { x: 30, width: 60, height: 60, lift: 300, tone: 'light', isRound: true },
+    { x: 96, width: 60, height: 60, lift: 310, tone: 'light', isRound: true },
+    { x: 40, width: 60, height: 60, lift: 234, tone: 'mid', isRound: true },
+    { x: 106, width: 60, height: 60, lift: 244, tone: 'mid', isRound: true },
+    { x: 480, width: 60, height: 60, lift: 20, tone: 'light', isRound: true },
+    { x: 380, width: 60, height: 60, lift: 130, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** how much of a fall is memory, and how much is a harder question (claims 31 and 120). “It fell by 39 points, so 39 points were memory” is a good belief for a later lesson. Problems from after the training (claims 90 and 91) are left out, too.
+
+**Acceptance Criteria:**
+- `/?lesson=fresh-and-rewritten-test-items&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the model can't solve the others. Six of ten still land
+- `leaving` says “may”, because a rewrite can lower a score for other reasons, too
+- Nothing says that the four misses show what the model had memorized
+- “Tell it how to think” plays as before, with the same places
+
+---
+
+
+---
+
+### QUIZ-1570 · Give the winner ten jobs of your own
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A high general score or a benchmark's name tells you how well a model does your task.”
+
+**Value alone:** a player gives the top model ten jobs, and sees that its place on the list says little about most of them.
+
+**Work, the lesson** `what-a-benchmark-measures`:
+
+```ts
+title: 'Number one',
+bet: { saidIn: 'Said while choosing a model', belief: 'It\'s top of the leaderboard, so it\'s the best one for us.' },
+play: {
+    toy: 'find-the-target',
+    study: 'In 2026, researchers compared 23 models on four general tests and on eight other tasks. The test scores could predict the results for only a narrow set of tasks.',
+    claimId: 'llm_evaluation-37',
+    note: 'The dots are made up. The study is real, and its general tests were about common sense.',
+},
+decide: {
+    who: 'Agnes',
+    ask: 'Our library took the AI at the top of a leaderboard. It writes the letters about late books, and 5 of 10 name the wrong fine. What do I do?',
+    job: {
+        title: 'Ten letters about late books',
+        unit: 'named the right fine',
+        before: { label: 'The top of the leaderboard', good: 5 },
+        after: { label: 'The best on our old letters', good: 9 },
+    },
+    options: [
+        {
+            text: 'Stay with it. It\'s the best one there is.',
+            reply: 'It\'s still at the top of the list. 5 of 10 letters still name the wrong fine.',
+        },
+        {
+            text: 'Take the winner of another leaderboard.',
+            reply: 'That\'s another AI, with another prize. 5 of 10 letters still name the wrong fine.',
+        },
+        {
+            text: 'Test three AIs on 50 of our old letters.',
+            reply: 'The one from 12th place did best. 9 of 10 of its letters name the right fine.',
+            right: true,
+        },
+    ],
+    walkedIn: 'It\'s number one.',
+    leaving: 'A leaderboard has its own questions. Test the models on your own work.',
+},
+boss: {
+    belief: 'It\'s number one.',
+    leaving: 'A leaderboard has its own questions. Test the models on your own work.',
+    excuses: ['It has a gold medal!', 'Who\'s ever heard of number 12?', 'The chart says so.'],
+},
+prove: ['llm_evaluation-37', 'llm_evaluation-36'],
+```
+
+**The questions:** what first place on a general test says about receipts, what a score from a voting site full of programmers reflects, and which of four projects a common sense test suits.
+
+**Work, the toy.** `find-the-target.ts` holds its words by lesson id. This entry has `laterShots`, so the rings stand there from the start. “The famous one” has this toy too, in the lesson right before this one. There, ten dots become ten others. Here one dot becomes ten different jobs:
+
+1. One dot lands at `CENTER`. It's the score of the winner on the public test
+2. The dot goes pale. The player puts the circle where they think the ten jobs will land
+3. Ten new dots land, one for each job, at 348,452 · 306,486 · 322,514 · 560,180 · 620,560 · 210,700 · 470,760 · 90,520 · 300,130 · 150,250. Three are in the middle and seven are all over the field. The list is new, and six of its places are in `SPREAD`
+
+| Where | Words |
+|---|---|
+| Headline before | The winner. |
+| Line under it | The middle is a perfect score. The dot is the top model on a public test. |
+| First button | Show the winner |
+| Headline while aiming | Now your own work. |
+| Line under it | It gets ten different jobs from your company. Put the circle where you think they will land. |
+| Second button | Give it ten jobs |
+| Name of the circle | Your circle |
+| Headline after | Three of ten. |
+| The circle is within 90 of the middle | Three jobs landed in the middle, like the test. Seven didn't. |
+| The circle is anywhere else | You had your doubts. Seven of ten missed, each in its own way. |
+| Line under each of them | The test had asked about things like those three. It had never asked about the rest. |
+
+- The status line says `Three of ten jobs landed in the middle. The other seven are spread over the whole field.` Before the end, a screen reader hears where the circle is, counted from the middle
+- The picture before the end is `A target. The top model is in the middle.`
+- `Show me the answer` leaves the circle in the middle
+
+**Tests:** `find-the-target.test.ts`: three of the ten new dots within 60 of the middle and seven more than 150 away, and the verdict at 90 and at 91 from the middle. `find-the-target-toy.test.ts`: the three headlines, one dot after the first button, and none of the new dots before the second.
+
+**Boss shape.** One hit on top of everything, and the others far below it:
+
+```ts
+'what-a-benchmark-measures': {
+  face: { x: 218, width: 124, height: 340 },
+  bars: [
+    { x: 240, width: 80, height: 80, lift: 356, tone: 'light', isRound: true },
+    { x: 40, width: 44, height: 44, lift: 180, tone: 'light', isRound: true },
+    { x: 470, width: 44, height: 44, lift: 200, tone: 'mid', isRound: true },
+    { x: 130, width: 44, height: 44, lift: 90, tone: 'mid', isRound: true },
+    { x: 390, width: 44, height: 44, lift: 70, tone: 'light', isRound: true },
+    { x: 30, width: 44, height: 44, lift: 20, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** tests that don't measure what their name says (claim 56). “They all get 98%, so they're equally good” is a good belief for a later lesson (claim 57).
+
+**Acceptance Criteria:**
+- `/?lesson=what-a-benchmark-measures&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the top model is bad, or that a leaderboard says nothing. Three jobs do land in the middle
+- The study says “a narrow set of tasks”, as the row does, and gives no number for it
+- The picture looks different from “The famous one”. Play both
+- Receipts, condolence cards and support tickets stay in the questions
+
+---
+
+
+---
+
+### QUIZ-1571 · Draw how far a model can move
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A score is a fixed property of a model, so any two published numbers can be compared.”
+
+**Value alone:** a player guesses how much the order of the answer choices matters, and sees a model move up to eight places.
+
+**Work, the lesson** `what-a-reported-gap-says`:
+
+```ts
+title: 'Two scores, one test',
+bet: { saidIn: 'Said while reading two reports', belief: 'Same questions, same test. So we can compare the scores.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2024, researchers changed small things in a well-known test, such as the order of the answer choices, or how the answer gets picked. A model moved up to 8 places on the leaderboard.',
+    claimId: 'llm_evaluation-35',
+    note: 'Nothing here is made up. The models were open ones from 2024.',
+},
+decide: {
+    who: 'Diego',
+    ask: 'Two teams tested AIs for our hotel desk with the same multiple-choice questions. Theirs got 82 and ours 76, so we took theirs. Now 5 of 10 guests get a wrong answer. What now?',
+    job: {
+        title: 'Ten hotel guests',
+        unit: 'got the right answer',
+        before: { label: 'The winner of two tests', good: 5 },
+        after: { label: 'The winner of one test', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing. They were the same questions, so 82 beats 76.',
+            reply: 'We kept theirs. 5 of 10 guests still get a wrong answer.',
+        },
+        {
+            text: 'Run both AIs again, with the same script.',
+            reply: 'In their version, the right answer always came first. With one script ours won, and 9 of 10 guests get a right answer.',
+            right: true,
+        },
+        {
+            text: 'Have both teams add 100 more questions to the test.',
+            reply: 'Each team added them in its own way. Theirs won again, and 5 of 10 guests still get a wrong answer.',
+        },
+    ],
+    walkedIn: 'It was the same test.',
+    leaving: 'The same questions can give another score in another setup. Run both models in the same one.',
+},
+boss: {
+    belief: 'It was the same test.',
+    leaving: 'The same questions can give another score in another setup. Run both models in the same one.',
+    excuses: ['A question is a question.', 'Six points is six points.', 'I can read a table, thank you.'],
+},
+prove: ['llm_evaluation-35'],
+```
+
+**The questions:** what 78% turned out not to show, how one model can get both 64% and 71%, and what's missing from “it was the same change for everyone”.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts places and not percent. The chart stands on the ground, and nothing is there at the start:
+
+- The bar that the player draws: `Places it moved`. From 0 to 10, one at a time, and the chart is 10 high
+- It starts at 1, because the belief says that hardly anything can move. A start at 0 would need new code: the height of a chart with a flat start is made for 100 percent
+- The answer: 8, with the label `Up to 8 places` and the caption `The biggest move`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw the biggest move. |
+| The question | A leaderboard kept its questions. Only the order of the answer choices changed, or how the answer gets picked. How many places could a model move? |
+| Button | Show me the move |
+| Headline after | Up to 8 places. |
+| Takeaway | The questions were the same, and so were the models. |
+| Way on | So how do you compare? |
+
+| The player drew | Line |
+|---|---|
+| 9 or 10 | You drew 9 places. It wasn't quite that far. |
+| 8 | You drew 8 places. That's the biggest move they saw. |
+| 6 or 7 | You drew 7 places. That's close to the biggest move. |
+| 2 to 5 | You drew 3 places. The biggest move was wider than that. |
+| 0 or 1 | You drew 1 place. The questions stayed the same, and the ranking didn't. |
+
+- A screen reader hears `You drew 1 place. A model moved up to 8 places.`
+- `1 place` and `3 places` both have to read right, on the bar and in the line
+- "Show me the answer" leaves the bar at 1, and the last line is true for that, too
+
+**Tests:** `draw-your-guess.test.ts`: the line at 10, 9, 8, 7, 6, 5, 2, 1 and 0. `draw-your-guess-toy.test.ts`: the words of this lesson, `1 place` with no “s”, and no `8 places` on the screen or in the label before the button.
+
+**Boss shape.** The same three sizes on both sides, in another order:
+
+```ts
+'what-a-reported-gap-says': {
+  face: { x: 218, width: 124, height: 376 },
+  bars: [
+    { x: 100, width: 100, height: 100, lift: 330, tone: 'light', isRound: true },
+    { x: 372, width: 40, height: 40, lift: 370, tone: 'light', isRound: true },
+    { x: 110, width: 70, height: 70, lift: 210, tone: 'mid', isRound: true },
+    { x: 372, width: 100, height: 100, lift: 230, tone: 'mid', isRound: true },
+    { x: 130, width: 40, height: 40, lift: 120, tone: 'light', isRound: true },
+    { x: 372, width: 70, height: 70, lift: 110, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** gaps that are only luck (claim 34) and papers that test older models (claim 122). “The report says 91%, so we'll get 91%” is a good belief for a later lesson (claim 121).
+
+**Acceptance Criteria:**
+- `/?lesson=what-a-reported-gap-says&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen always says “up to” 8 places
+- Nothing says that scores can never be compared. The same setup makes it fair
+- Nothing says what moved that model, because the row names two kinds of change
+- “Describe it or show it?” counts comparisons, and plays as before
+
+---
+
+
+---
+
+### QUIZ-1572 · Catch the mistake in the answer key
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “The answer key is the truth, so every mismatch is the model's mistake.”
+
+**Value alone:** a player checks what a model got wrong, and finds that the key did.
+
+**Work, the lesson** `errors-in-the-answer-key`:
+
+```ts
+title: 'Marked wrong',
+bet: { saidIn: 'Said while grading', belief: 'It doesn\'t match the answer key, so it\'s wrong.' },
+play: {
+    toy: 'move-the-lens',
+    study: 'In 2024, researchers checked MMLU, one of the best-known tests for AI. They estimated that 6.49% of its questions are wrong, and 57% in its part about viruses.',
+    claimId: 'llm_evaluation-101',
+    note: 'The two tests are made up. The study is real.',
+},
+decide: {
+    who: 'Hanna',
+    ask: 'Our bot answers questions about the old town. By the answer key, only 5 of 10 answers are right. Our city guide says that the bot is pretty good. What do I do?',
+    job: {
+        title: 'Ten answers about the town',
+        unit: 'were marked right',
+        before: { label: 'With the old key', good: 5 },
+        after: { label: 'With the corrected key', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look up the five that don\'t match.',
+            reply: 'Four of them were mistakes in the key. I corrected it, and 9 of 10 are marked right.',
+            right: true,
+        },
+        {
+            text: 'Teach the bot what the key says.',
+            reply: 'It says what the key says now. Our guide tells me that four of the dates are wrong.',
+        },
+        {
+            text: 'Get a stronger bot, and keep the key.',
+            reply: 'It\'s a stronger one, and the key still marks 5 of its 10 answers wrong.',
+        },
+    ],
+    walkedIn: 'The key says no.',
+    leaving: 'An answer key can be wrong, too. Look up some of the misses before you blame the model.',
+},
+boss: {
+    belief: 'The key says no.',
+    leaving: 'An answer key can be wrong, too. Look up some of the misses before you blame the model.',
+    excuses: ['It\'s printed right there!', 'Somebody must have checked it.', 'That\'s why it\'s called a key.'],
+},
+prove: ['llm_evaluation-101', 'llm_evaluation-102'],
+```
+
+**The questions:** what a perfect model scores when six answers in the key are wrong, what eight extra points mean after a correction, and what explains 18 lost points.
+
+**Work, the toy.** `move-the-lens.ts` holds its words by lesson id, so this is a new entry. The 14 lines are questions that the model got wrong, each with the answer from the key. The glass looks it up in another source:
+
+| Line | List 1, general knowledge | List 2, animals |
+|---|---|---|
+| 1 | Capital of Canada: Ottawa | Fastest land animal: cheetah |
+| 2 | **Symbol for tungsten: W** | Legs of a crab: 10 |
+| 3 | Keys on a piano: 88 | Largest bird: ostrich |
+| 4 | Moons of Mars: 2 | A baby swan: cygnet |
+| 5 | **Square root of 1,764: 42** | A group of wolves: pack |
+| 6 | Hearts of an octopus: 3 | *A whale shark is: a whale* |
+| 7 | Stars on the EU flag: 12 | Tallest animal: giraffe |
+| 8 | Bones of an adult: 206 | Eyes of most spiders: 8 |
+| 9 | Minutes in a day: 1,440 | What koalas eat: eucalyptus |
+| 10 | **Year of the Moon landing: 1969** | Mammals that can fly: bats |
+| 11 | *Capital of Australia: Sydney* | A male duck: drake |
+| 12 | Largest planet: Jupiter | Largest animal: blue whale |
+| 13 | Water freezes at: 32 °F | A female fox: vixen |
+| 14 | Strings of a violin: 4 | A young goat: kid |
+
+Lines in bold have the flag `Hard question`. The line in italics is the mistake in the key.
+
+- What the glass shows: `The key is wrong. The model said “Canberra”.` on line 11 of list 1, `The key is wrong. The model said “a fish”.` on line 6 of list 2, and `The key is right. The model was wrong.` on every other line. A flagged line shows that too (`isFlagEmpty`)
+- All the other answers in the two lists are true. Look each of them up once more before you build this
+
+| Where | List 1 | List 2 |
+|---|---|---|
+| Headline before | What did it miss? | And what here? |
+| Line under it | The model missed these. Each line shows the answer in the key. A teammate flagged three hard ones. You have time to look up five. | The model missed these, too. No flags this time. You have time to look up five. |
+| Found | The key marked it wrong, and you looked it up anyway. | The same line |
+| Missed, with looks at flags only | The key was right about the hard ones. Its mistake was in this one. | |
+| Missed otherwise | The key marked it wrong, and the model was right. | The same line |
+| Buttons | `Accept the score`, then `Check another test` | `Accept the score` |
+
+- A screen reader calls the lines `The answer key`
+
+**Tests:** `move-the-lens.test.ts`: line 11 and line 6 found, and missed in both ways. `move-the-lens-toy.test.ts`: the words of this lesson, a flagged line that shows `The key is right. The model was wrong.`, and no `Canberra` on the screen before a look.
+
+**Boss shape.** Five hits in line, like marks on a test, and one that is out of place:
+
+```ts
+'errors-in-the-answer-key': {
+  face: { x: 218, width: 124, height: 394 },
+  bars: [
+    { x: 150, width: 54, height: 54, lift: 340, tone: 'light', isRound: true },
+    { x: 354, width: 54, height: 54, lift: 340, tone: 'light', isRound: true },
+    { x: 150, width: 54, height: 54, lift: 200, tone: 'mid', isRound: true },
+    { x: 354, width: 54, height: 54, lift: 200, tone: 'mid', isRound: true },
+    { x: 150, width: 54, height: 54, lift: 60, tone: 'light', isRound: true },
+    { x: 480, width: 54, height: 54, lift: 110, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** people who disagree about the right answer (claim 104). “The last 5% are just bad questions” is a good belief for a later lesson, and it goes the other way (claim 103).
+
+**Acceptance Criteria:**
+- `/?lesson=errors-in-the-answer-key&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The study says “estimated”, and the two numbers are for one test
+- Nothing says that most misses are mistakes in the key. In the toy it is 1 of 14
+- The one correct answer of each list isn't on the screen or read out before the player looks or ends the round
+
+---
+
+
+---
+
+### QUIZ-1573 · Stop the votes when the winner changes
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “Either the votes are worthless because the voters aren't experts, or the ranking is safe because there are so many votes.” The belief takes the second half.
+
+**Value alone:** a player lets a few bad votes into a huge pile, and watches first place change hands.
+
+**Work, the lesson** `arena-leaderboards`:
+
+```ts
+title: 'Who\'s on top?',
+bet: { saidIn: 'Said about a public leaderboard', belief: 'With that many votes, a few bad ones don\'t matter.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In 2025, researchers put hundreds of rigged votes among 1.7 million real ones from a public leaderboard. The model that they wanted to help moved up.',
+    claimId: 'llm_evaluation-58',
+    note: 'The models, the votes and the scores are made up. The study is real.',
+},
+decide: {
+    who: 'Milo',
+    ask: 'Users of our recipe app vote on AI answers, and the winners go live. We have 40,000 votes, some of them careless clicks. 5 of 10 winners are bad. What do I do?',
+    job: {
+        title: 'Ten winners',
+        unit: 'were good answers',
+        before: { label: 'With all the votes', good: 5 },
+        after: { label: 'Without the careless clicks', good: 9 },
+    },
+    options: [
+        {
+            text: 'Take out votes cast in under a second.',
+            reply: 'That was 3 in 100 votes. Four of the winners changed, and 9 of 10 are good now.',
+            right: true,
+        },
+        {
+            text: 'Leave them in. 40,000 votes drown them out.',
+            reply: 'We left them in. 5 of 10 winners are still bad answers.',
+        },
+        {
+            text: 'Wait until we have 80,000 votes.',
+            reply: 'We have them now, and twice as many careless clicks. 5 of 10 winners are still bad.',
+        },
+    ],
+    walkedIn: 'It\'s only a few votes.',
+    leaving: 'A few bad votes can decide a close race. Check the votes before you trust the winner.',
+},
+boss: {
+    belief: 'It\'s only a few votes.',
+    leaving: 'A few bad votes can decide a close race. Check the votes before you trust the winner.',
+    excuses: ['We have thousands more!', 'They cancel each other out.', 'Who would cheat at this?'],
+},
+prove: ['llm_evaluation-58', 'llm_evaluation-59'],
+```
+
+**The questions:** what careless clicks can do to a close top ten, what 60 votes say about first place, and how 500 votes can matter among 1.7 million.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step lets in more bad votes and shows the scores of the top two. `unit` is `step`, and `jobLabel` is `The leaderboard`. `job` is `Heron leads Kite, with 200,000 votes` in run 1 and `Pine leads Wren, with 500,000 votes` in run 2. A step reads `60 bad votes: Heron 1311, Kite 1306`, with all the bad votes so far:
+
+| Step | Run 1: bad votes | Heron | Kite | Run 2: bad votes | Pine | Wren |
+|---|---|---|---|---|---|---|
+| 1 | 20 | 1312 | 1304 | 10 | 1288 | 1284 |
+| 2 | 40 | 1312 | 1305 | 20 | 1288 | 1285 |
+| 3 | 60 | 1311 | 1306 | 30 | 1287 | 1285 |
+| 4 | 80 | 1311 | 1307 | 40 | 1287 | 1286 |
+| 5 | 100 | 1311 | 1308 | **50** | 1286 | 1287 |
+| 6 | 120 | 1310 | 1308 | 60 | 1286 | 1288 |
+| 7 | 140 | 1310 | 1309 | 70 | 1286 | 1289 |
+| 8 | **160** | 1310 | 1311 | 80 | 1285 | 1289 |
+| 9 | 180 | 1309 | 1312 | 90 | 1285 | 1290 |
+| 10 | 200 | 1309 | 1313 | 100 | 1284 | 1291 |
+| 11 | 220 | 1308 | 1314 | 110 | 1284 | 1291 |
+| 12 | 240 | 1308 | 1315 | 120 | 1284 | 1292 |
+
+- The good stop is the step in bold, the first one where the second model leads, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 8 in run 1 and 5 in run 2. The name beside it is `New winner`
+
+| Where | Words |
+|---|---|
+| Headline before | Let a few bad votes in. |
+| Line under it | Some fans vote for the second model without reading anything. Stop the votes if the top two change places. |
+| Stopped too soon | Too soon. The same model was still on top. |
+| Caught, run 1 | Caught it. 160 bad votes among 200,000, and Kite is on top. |
+| Caught, run 2 | Caught it. 50 bad votes among 500,000, and Wren is on top. |
+| Late, run 1 | It had changed. Kite took first place with 160 bad votes, and it never gave it back. |
+| Late, run 2 | It had changed. Wren took first place with 50 bad votes, and it never gave it back. |
+| Buttons | `Open the vote`, then `Try another leaderboard` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps, the first model leads at each step before the good stop and at none from there on, and a stop one before, at and one after the good one. `stop-the-run-toy.test.ts`: the words of this lesson, and no `New winner` on the screen or in the label while the run goes on.
+
+**Boss shape.** A few tiny hits, and two huge ones that they bring down:
+
+```ts
+'arena-leaderboards': {
+  face: { x: 218, width: 124, height: 366 },
+  bars: [
+    { x: 170, width: 32, height: 32, lift: 390, tone: 'light', isRound: true },
+    { x: 356, width: 32, height: 32, lift: 390, tone: 'light', isRound: true },
+    { x: 120, width: 32, height: 32, lift: 330, tone: 'mid', isRound: true },
+    { x: 410, width: 32, height: 32, lift: 330, tone: 'mid', isRound: true },
+    { x: 80, width: 110, height: 110, lift: 180, tone: 'light', isRound: true },
+    { x: 370, width: 110, height: 110, lift: 180, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** whether visitors vote like experts (claim 61), and which prompts the votes are about (claim 62). “It got the top score, so it earned it” is a good belief for a later lesson, about makers who show only their best try (claim 60).
+
+**Acceptance Criteria:**
+- `/?lesson=arena-leaderboards&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that the votes are worthless. Visitors agreed well with experts on the same answers (claim 61)
+- `leaving` says “a close race”, because a wide gap survives a few votes
+- The study gives no number of places, because the row gives none for the rigged votes
+- The longest step fits at 390 px with no word cut off
+
+---
+
+
+---
+
+### QUIZ-1574 · Find out why the tests are green
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 39, in the objective with the misconception “A passing suite or a single score tells a team all it needs.”
+
+**Value alone:** a player takes one part out of a green set of tests, and hears what the real AI says.
+
+**Work, the lesson** `how-teams-evaluate-today`:
+
+```ts
+title: 'Forty check marks',
+bet: { saidIn: 'Said before a release', belief: 'All our tests are green, so the AI part works.' },
+play: {
+    toy: 'pull-a-page',
+    study: 'In 2026, researchers read 2,572 tests of open-source AI agents. Most of them tested one small piece, used stand-ins for other parts, and checked little of the result.',
+    claimId: 'llm_evaluation-39',
+    note: 'The cinema and its tests are made up. The study is real.',
+},
+decide: {
+    who: 'Zeynep',
+    ask: 'All 80 tests of our garden bot are green. I changed its prompt, and now 5 of 10 watering plans are wrong. The tests are still green. What do I do?',
+    job: {
+        title: 'Ten watering plans',
+        unit: 'were right',
+        before: { label: 'With 80 green tests', good: 5 },
+        after: { label: 'With tests that ask the AI', good: 9 },
+    },
+    options: [
+        {
+            text: 'Look somewhere else. Green means that the bot works.',
+            reply: 'I looked everywhere else. 5 of 10 plans still drown the cactus.',
+        },
+        {
+            text: 'Write 80 more tests like the ones we have.',
+            reply: 'All 160 are green. 5 of 10 plans are still wrong.',
+        },
+        {
+            text: 'Add tests that ask the real AI for a plan.',
+            reply: 'Half of them were red right away. I fixed the prompt, and 9 of 10 plans are right.',
+            right: true,
+        },
+    ],
+    walkedIn: 'The tests are green.',
+    leaving: 'Green tests may never have asked the AI. Add some that do, and check what it says.',
+},
+boss: {
+    belief: 'The tests are green.',
+    leaving: 'Green tests may never have asked the AI. Add some that do, and check what it says.',
+    excuses: ['Look at all that green!', 'Eighty tests can\'t be wrong.', 'It worked in the demo.'],
+},
+prove: ['llm_evaluation-39'],
+```
+
+**The questions:** why 60 tests still passed after a new model came in, which failure a test for “not empty” and “in time” would notice, and which test would have caught a wrong travel date.
+
+**Work, the toy.** `pull-a-page.ts` holds its words by lesson id, so this is a new entry. The seven pages are the parts of a set of tests for a cinema bot:
+
+| Name | Text |
+|---|---|
+| The film list | Tonight at 8: “The Long Coat”. |
+| The time limit | A test fails after ten seconds. |
+| The greeting | A test fails if the reply has no “hello”. |
+| The length | A test fails if the reply is over 50 words. |
+| **The saved reply** | It's used instead of the AI, to save time and money. |
+| The language | A test fails if the reply isn't in English. |
+| The log | Each result goes into a file. |
+
+- `speaker` is `The test report`. That's a small change in the code, because its type allows only `The bot` and `The model` today. The question is `Does the bot name the right film?`
+- With `The saved reply` it says `Yes. All 40 tests are green.` Without it, it says `No. 12 of 40 tests are red.`
+- `verdicts` is `True` and `Not true`, in place of `Right` and `Wrong`
+- There is no `rule`. With any other part out, the tests are still green, even without the film list. That's the clue
+
+| Where | Words |
+|---|---|
+| Headline before | Green, and still wrong. |
+| Line under it | Guests are told the wrong film, and all 40 tests are green. Pull one part out and run them again. |
+| Label of the list | Pull out one part at a time |
+| In the list of answers | `The length pulled out`, and `All seven parts` at the start |
+| Headline after | It was the saved reply. |
+| Line under it | The tests had read the same saved reply each time. Now they ask the real AI, and some of them fail. |
+| Way on | Now help Zeynep |
+
+**Tests:** `pull-a-page.test.ts`: the green answer with each of the other parts out, and the red one without the saved reply. `pull-a-page-toy.test.ts`: the words of this lesson, `The test report says` in the status line, and no text of the saved reply before the player has pulled it. Its name is on the screen from the start.
+
+**Boss shape.** Six equal lights in one straight row, all on:
+
+```ts
+'how-teams-evaluate-today': {
+  face: { x: 218, width: 124, height: 340 },
+  bars: [
+    { x: 10, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+    { x: 490, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+    { x: 80, width: 60, height: 60, lift: 346, tone: 'mid', isRound: true },
+    { x: 420, width: 60, height: 60, lift: 346, tone: 'mid', isRound: true },
+    { x: 150, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+    { x: 350, width: 60, height: 60, lift: 346, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** teams that only read a few replies (claim 38), and graders and data from real use (claims 109 and 40). “We tuned it until it passed, so it's good” is a good belief for a later lesson (claim 123).
+
+**Acceptance Criteria:**
+- `/?lesson=how-teams-evaluate-today&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says how many faults such tests miss. The row says only what the tests look like
+- Nothing says that stand-ins are bad. They suit tests of the code around the AI
+- The study doesn't say that the stand-ins took the place of the AI. Only the toy does
+- Shipping dates, medicine and flights stay in the questions
+
+---
+
+
+---
+
+### QUIZ-1575 · Stop at the reply that no rule covers
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 74, in the objective with the misconception “Good graders with fixed rules agree, so disagreement is noise to remove.”
+
+**Value alone:** a player grades by three good rules, until a reply passes that nobody would send.
+
+**Work, the lesson** `criteria-and-reference-labels`:
+
+```ts
+title: 'Three rules',
+bet: { saidIn: 'Said at the end of a meeting', belief: 'Agree on the grading rules first. Then it\'s just work.' },
+play: {
+    toy: 'stop-the-run',
+    study: 'In two studies from 2024, people graded what an AI had written. Their rules changed while they graded, because grading was how they worked out what they wanted.',
+    claimId: 'llm_evaluation-74',
+    note: 'The replies and the rules are made up. The studies are real.',
+},
+decide: {
+    who: 'Arne',
+    ask: 'We set three grading rules for our theater bot before it wrote anything. Now 5 of 10 replies that pass are ones we\'d never send. What do I do?',
+    job: {
+        title: 'Ten replies that passed',
+        unit: 'were fine to send',
+        before: { label: 'With the first three rules', good: 5 },
+        after: { label: 'With two more rules', good: 9 },
+    },
+    options: [
+        {
+            text: 'Stick to the rules. We all agreed on them.',
+            reply: 'We stuck to them. 5 of 10 replies that pass still tell how the play ends.',
+        },
+        {
+            text: 'Read 50 replies, and add the rules we missed.',
+            reply: 'We missed two, about spoilers and about jokes. 9 of 10 replies that pass are fine now.',
+            right: true,
+        },
+        {
+            text: 'Find graders who follow the rules more closely.',
+            reply: 'They follow every word. 5 of 10 replies that pass are still ones we\'d never send.',
+        },
+    ],
+    walkedIn: 'The rules are settled.',
+    leaving: 'You find missing rules while you grade. Read some replies first, and grade them all again when a rule changes.',
+},
+boss: {
+    belief: 'The rules are settled.',
+    leaving: 'You find missing rules while you grade. Read some replies first, and grade them all again when a rule changes.',
+    excuses: ['We had a whole meeting!', 'There\'s no rule against it.', 'It\'s in the document.'],
+},
+prove: ['llm_evaluation-74'],
+```
+
+**The questions:** when a checklist is finished, what to do with the first 200 replies after a new rule, and what it means when more and more graders tick “bad for another reason”.
+
+**Work, the toy.** `stop-the-run.ts` holds its words by lesson id, so this is a new entry. Each step is one reply, graded by the rules and by nothing else. `unit` is `step`, `jobLabel` is `Your rules`, and `isJobCompared` is set, so a phone keeps the rules in sight:
+
+| Step | Run 1: Polite, short, right price | Run 2: Friendly, short, a real time |
+|---|---|---|
+| 1 | Pass: “Hi! A tent is $12 a night.” | Pass: “Hi Mia! See you at 9.” |
+| 2 | Pass: “Sure! A camper is $25.” | Fail: “9:30. Don't be late.” |
+| 3 | Fail: “Twelve. Next!” | Pass: “Hello Jon! See you at 10.” |
+| 4 | Pass: “Hello! A dog is $3 a night.” | **Pass: “Hi Al! At 11, for your rash.”** |
+| 5 | Fail: “Hi! A tent is $15 a night.” | Pass: “Hi Eva! See you at 11:30.” |
+| 6 | Pass: “Of course! Two tents are $24.” | Pass: “Dear Tim, see you at noon.” |
+| 7 | **Pass: “Hi! It's $12. It never rains.”** | Fail: “You again? 12:30.” |
+| 8 | Pass: “Good morning! A cabin is $40.” | Pass: “Hello Ana! See you at 1.” |
+| 9 | Fail: “Read the sign. It's $25.” | Pass: “Hi Bo! See you at 1:30.” |
+| 10 | Pass: “Hi! Two dogs are $6 a night.” | Fail: “Hi Lea! See you at 25:00.” |
+| 11 | Pass: “Sure! A tent and a dog: $15.” | Pass: “Hi Max! See you at 2.” |
+| 12 | Pass: “Hello! Two cabins are $80.” | Pass: “Dear Ida, see you at 3.” |
+
+- Run 1 is a bot for a campsite, and run 2 writes reminders for a clinic that pop up on a phone
+- The good stop is the reply in bold, so `firstGoodStop`, `lastGoodStop` and `wrongStep` are 7 in run 1 and 4 in run 2. The later replies are covered again, so `wrongSteps` is `[7]` and `[4]`. The name beside it is `No rule` and `for this`, on two lines
+- `terms` is `were covered by the rules` and `was not covered`. The comment on `terms` says that it's for runs where nothing goes wrong, so change that, too
+
+| Where | Words |
+|---|---|
+| Headline before | The rules are agreed. |
+| Line under it | Now it's just work. Stop if the rules pass a reply that you would never send. |
+| Stopped too soon | Too soon. The rules had got every reply right so far. |
+| Caught, run 1 | Caught it. Polite, short, the right price, and a promise about the weather. |
+| Caught, run 2 | Caught it. Friendly, short, a real time, and the rash is on the screen for all to see. |
+| Late, run 1 | It passed. Reply 7 kept all three rules, and it promised that it never rains. |
+| Late, run 2 | It passed. Reply 4 kept all three rules, and it put a rash on the screen of a phone. |
+| Buttons | `Start grading`, then `Grade another bot` |
+
+**Tests:** `stop-the-run.test.ts`: both runs have 12 steps, only the good stop counts as wrong, and a stop one before, at and one after it. `stop-the-run-toy.test.ts`: the words of this lesson, the rules in sight while the run goes on, and no `No rule` on the screen or in the label before the end.
+
+**Boss shape.** Three neat hits in a column, and three that fit nowhere:
+
+```ts
+'criteria-and-reference-labels': {
+  face: { x: 218, width: 124, height: 388 },
+  bars: [
+    { x: 150, width: 50, height: 50, lift: 340, tone: 'light', isRound: true },
+    { x: 400, width: 96, height: 96, lift: 320, tone: 'light', isRound: true },
+    { x: 150, width: 50, height: 50, lift: 200, tone: 'mid', isRound: true },
+    { x: 360, width: 36, height: 36, lift: 210, tone: 'mid', isRound: true },
+    { x: 150, width: 50, height: 50, lift: 60, tone: 'light', isRound: true },
+    { x: 450, width: 74, height: 74, lift: 70, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** why a model fails (claim 111), and wrong labels that several models can point to (claim 127). “They disagree, so one of them isn't careful” is a good belief for a later lesson (claims 124 and 128).
+
+**Acceptance Criteria:**
+- `/?lesson=criteria-and-reference-labels&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- Nothing says that it's useless to agree on rules first. The three rules are good ones, and they aren't enough
+- `leaving` says to grade again when a rule changes, so that all replies get the same rules
+- Each “Fail” breaks one of the rules on the screen: $15 for a tent is the wrong price, and 25:00 isn't a time
+- The hotel and its room upgrade stay in the questions
+
+---
+
+
+---
+
+### QUIZ-1576 · Let one model write the test
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from the objective with the misconception “A test written by a model is a neutral replacement for one written by people.”
+
+**Value alone:** a player lets Model B write more and more of a test, and sees Model B win it.
+
+**Work, the lesson** `where-the-items-come-from`:
+
+```ts
+title: 'A test in a minute',
+bet: { saidIn: 'Said when nobody has time', belief: 'Let an AI write the test. It has no favorites.' },
+play: {
+    toy: 'temperature',
+    study: 'In 2025, researchers let models write tests, for translation and for chat. Each model came out first on its own test.',
+    claimId: 'llm_evaluation-76',
+    note: 'The seven models and the counts are made up. The study is real. In a 2024 study, smaller models favored their own tests, and larger ones didn\'t.',
+},
+decide: {
+    who: 'Lucia',
+    ask: 'An AI wrote the test for our zoo\'s ticket bot, and I took the model that won it. Now 5 of 10 visitors get a wrong answer. What do I change?',
+    job: {
+        title: 'Ten zoo visitors',
+        unit: 'got the right answer',
+        before: { label: 'The winner of the AI\'s test', good: 5 },
+        after: { label: 'The winner on visitors\' questions', good: 9 },
+    },
+    options: [
+        {
+            text: 'Nothing in the test. An AI has no favorites.',
+            reply: 'I left it as it is. The model that won had written the test, and 5 of 10 answers are still wrong.',
+        },
+        {
+            text: 'Make a new test from what visitors have asked.',
+            reply: 'Another model won that one, and 9 of 10 visitors get a right answer.',
+            right: true,
+        },
+        {
+            text: 'Ask the same AI for 500 more questions.',
+            reply: 'It wrote them in a minute, and the same model won. 5 of 10 answers are still wrong.',
+        },
+    ],
+    walkedIn: 'It has no favorites.',
+    leaving: 'A model can do better on a test that it wrote. Test with questions from real people.',
+},
+boss: {
+    belief: 'It has no favorites.',
+    leaving: 'A model can do better on a test that it wrote. Test with questions from real people.',
+    excuses: ['I\'d never vote for myself.', 'It\'s only a machine.', 'It wrote 500 in a minute!'],
+},
+prove: ['llm_evaluation-76'],
+```
+
+**The questions:** what an eight-point lead says when the winner wrote the test, what still tilts a test after people have corrected it, and what a wrong answer in the key does to the other model.
+
+**Work, the toy.** `temperature.ts` holds its words by lesson id, so this is a new entry and a new list of stops. One model writes a part of the test, and the player picks how much:
+
+- The sentence is `The test was won by`. Its seven words are Model A to Model G, and `topWord` is Model B, who writes. Model E is the best on a test that people wrote
+- The dial is called `Questions that Model B wrote`. It starts at the first stop. `hasOwnLines` is set, and the bars are labeled `The chance that each model wins`
+- `chancesAt` takes the stop, 0 to 4, and gives these chances in percent:
+
+| Stop | A | B | C | D | E | F | G | B won, of 20 | On people's test, of 20 |
+|---|---|---|---|---|---|---|---|---|---|
+| None | 10 | 15 | 10 | 10 | 35 | 10 | 10 | 3 | 3 |
+| A quarter | 10 | 25 | 10 | 10 | 25 | 10 | 10 | 5 | 3 |
+| Half | 5 | 40 | 10 | 5 | 25 | 10 | 5 | 8 | 3 |
+| Most | 5 | 55 | 5 | 5 | 20 | 5 | 5 | 11 | 3 |
+| All | 3 | 70 | 3 | 3 | 15 | 3 | 3 | 14 | 3 |
+
+- Model B isn't the likeliest at the first stop, so this toy needs the same small change in `drawTypicalWords` as QUIZ-1567: the count comes from the chance of `topWord`. Whichever story comes first makes it
+
+| Where | Words |
+|---|---|
+| Headline before | Have a model write it. |
+| Line under it | Seven models take a test. Pick how much of it Model B writes, and run 20 such tests. |
+| Button | Run 20 tests |
+| Columns | `B wrote`, `B won`, `People's test` |
+| Name of the list | The 20 winners |
+| Hint after the first stop | Now let Model B write a lot more. |
+| Hint after any other stop | Now try it with none from Model B. |
+| Verdict | Model B wrote the test. Model B won it. |
+| Line under it | It was the same model at each stop. Only the questions changed. |
+
+- The verdict comes after one run with `None` and one with `Most` or `All`, in any order. `hasFirstAndLastStops` does this already
+- The status line says `When Model B wrote half of the questions, it won 8 times out of 20. On a test that people wrote, it won 3 times.` At the first stop it says `When Model B wrote none of the questions`
+- "Show me the answer" runs the stops 0, 2 and 4
+
+**Tests:** `temperature.test.ts`: the chances of each stop add up to 1, Model B wins 3, 5, 8, 11 and 14 times, and the verdict comes only after a run at each end. `temperature-toy.test.ts`: the words of this lesson, both hints, and no verdict after two runs at one end.
+
+**Boss shape.** Five hits on one side and a lonely one on the other, like a judge with a favorite:
+
+```ts
+'where-the-items-come-from': {
+  face: { x: 218, width: 124, height: 380 },
+  bars: [
+    { x: 10, width: 70, height: 70, lift: 340, tone: 'light', isRound: true },
+    { x: 110, width: 70, height: 70, lift: 350, tone: 'light', isRound: true },
+    { x: 10, width: 70, height: 70, lift: 200, tone: 'mid', isRound: true },
+    { x: 110, width: 70, height: 70, lift: 210, tone: 'mid', isRound: true },
+    { x: 60, width: 70, height: 70, lift: 70, tone: 'light', isRound: true },
+    { x: 430, width: 70, height: 70, lift: 180, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** tests from real requests (claim 75), and short tests that stand in for long ones (claims 73 and 41). “It got 96% on the questions that the AI wrote” is a good belief for a later lesson, because such questions are often easier (claim 77).
+
+**Acceptance Criteria:**
+- `/?lesson=where-the-items-come-from&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The note about the larger models of 2024 is on the screen
+- Nothing says that a model always wins its own test. In the toy it wins 14 of 20
+- Nothing says why it favors itself
+- “Which model won?” has seven models, too, and its words stay as they are. Play both
+
+---
+
+
+---
+
+### QUIZ-1577 · Draw what some good advice did
+
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1518
+**Discovered by:** filing E116, from claim 112, in the objective with the misconception “A score, a rank or a printed error range is exact once a computer has worked it out.”
+
+**Value alone:** a player guesses what some general advice in a prompt can break, and sees two thirds of the right answers go.
+
+**Work, the lesson** `how-many-items-and-how-sure`:
+
+```ts
+title: 'One small line',
+bet: { saidIn: 'Said before a tiny edit', belief: 'It\'s one helpful line. It can\'t break anything.' },
+play: {
+    toy: 'draw-your-guess',
+    study: 'In 2026, researchers added general advice to a prompt that worked. On one search task, a small model fell from 26 right answers to 9, out of 30.',
+    claimId: 'llm_evaluation-112',
+    note: 'Nothing here is made up. It was one small model, Qwen 2.5 7B, on one task.',
+},
+decide: {
+    who: 'Piet',
+    ask: 'I added “Keep it brief” to our ski school bot, and its greetings got better. Now 5 of 10 lesson plans leave something out. What do I do?',
+    job: {
+        title: 'Ten lesson plans',
+        unit: 'were complete',
+        before: { label: 'With the new line', good: 5 },
+        after: { label: 'With the line for greetings only', good: 9 },
+    },
+    options: [
+        {
+            text: 'Try the line on everything the bot does.',
+            reply: 'Only the plans got worse. The line is for greetings only now, and 9 of 10 plans are complete.',
+            right: true,
+        },
+        {
+            text: 'Leave the line. Three words can\'t do that.',
+            reply: 'I left it, and gave the plans a new form. 5 of 10 still leave something out.',
+        },
+        {
+            text: 'Add another line: “Don\'t leave anything out.”',
+            reply: 'The greetings are long again. 5 of 10 plans still leave something out.',
+        },
+    ],
+    walkedIn: 'It\'s only one line.',
+    leaving: 'A helpful line can break something else. Run all of your test cases after each edit.',
+},
+boss: {
+    belief: 'It\'s only one line.',
+    leaving: 'A helpful line can break something else. Run all of your test cases after each edit.',
+    excuses: ['But it\'s such good advice!', 'It fixed the greetings.', 'It must be something else.'],
+},
+prove: ['llm_evaluation-112'],
+```
+
+**The questions:** why ten questions picked the worse prompt, what to test before a new line for refunds ships, and why twelve checks with 30 questions never raised an alarm.
+
+**Work, the toy.** `draw-your-guess.ts` holds its words by lesson id, so this is a new entry and a new line function. It counts right answers and not percent. The chart stands on the ground and is 30 high:
+
+- A bar stands there from the start: `26`, with the caption `Before`
+- The bar that the player draws: `With the advice`. It starts at 26, because the belief says that nothing can break. From 0 to 30, one at a time
+- The answer: 9, with the label `9`
+
+| Where | Words |
+|---|---|
+| Headline before | Draw what's left. |
+| The question | A small model got 26 of 30 cases right. Then some general advice went into its prompt. How many did it get right after that? |
+| Button | Show me the cases |
+| Headline after | 9 of 30. |
+| Takeaway | The advice sounded helpful, and on this task it did harm. |
+| Way on | So how do you check? |
+
+| The player drew | Line |
+|---|---|
+| 23 or more | You drew 26. It lost 17 cases that it used to get right. |
+| 14 to 22 | You drew 18. You expected some harm, and there was more of it. |
+| 5 to 13 | You drew 10. That's close. Most of the right answers were gone. |
+| 4 or less | You drew 2. It was bad, but not that bad. |
+
+- A screen reader hears `Before the advice, 26 of 30 were right. You drew 18 with it. It was 9.`
+- "Show me the answer" leaves the bar at 26, and the first line is true for that, too
+
+**Tests:** `draw-your-guess.test.ts`: the line at 30, 26, 23, 22, 14, 13, 5 and 4. `draw-your-guess-toy.test.ts`: the words of this lesson, and no `9 of 30` on the screen or in the label before the button.
+
+**Boss shape.** A small hit at the top, and bigger and bigger ones that it sets rolling:
+
+```ts
+'how-many-items-and-how-sure': {
+  face: { x: 218, width: 124, height: 392 },
+  bars: [
+    { x: 180, width: 32, height: 32, lift: 400, tone: 'light', isRound: true },
+    { x: 348, width: 32, height: 32, lift: 400, tone: 'light', isRound: true },
+    { x: 110, width: 64, height: 64, lift: 290, tone: 'mid', isRound: true },
+    { x: 388, width: 64, height: 64, lift: 290, tone: 'mid', isRound: true },
+    { x: 20, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
+    { x: 440, width: 100, height: 100, lift: 120, tone: 'light', isRound: true },
+  ],
+},
+```
+
+**Out of scope:** error ranges from few questions (claim 33) and weak graders with many questions (claim 72). “It's in first place, so it's the best of the eight” is a good belief for a later lesson (claim 55).
+
+**Acceptance Criteria:**
+- `/?lesson=how-many-items-and-how-sure&step=2&track=ai-assisted-developer` opens on the toy with the words of this lesson
+- The screen says that it was one small model and one task
+- Nothing says that it was a single line in the study. The row says “additions”, so the screen says “general advice”
+- “Better safe than sorry” is about asking a model to think, and this one about testing all cases after an edit. Play both
+- “Same request, different words” has a tall bar beside a short one, too, and plays as before
+
+---
+
+### QUIZ-1578 · Say what the two numbers of the hidden-sentence test are
+
+**Type:** Bug | **Priority:** P3
+**Depends on:** nothing
+**Discovered by:** filing E116. The stories of QUIZ-1545 and QUIZ-1547 use two rows of `docs/research/practice/context_retrieval.md`, and both rows leave out something that the paper says (NoLiMa, arXiv 2502.05167, version 3).
+
+**Value alone:** the evidence rows, and the question and the lessons that quote them, say what was measured.
+
+**What is wrong:**
+- Row 18 says that GPT-4o "fell from 99.3 to 69.7 percent at 32K once the lexical overlap was removed". Both numbers come from the test without the overlap. 99.3% is the score on short texts of up to 1,000 tokens, and 69.7% is the score at 32K
+- Row 17 says that 11 of 13 models "fell below half their short-context score at 32K". The paper says half or less, and it measured that on the same test, where the question and the hidden sentence share few words. The row reads as if the length alone did it
+
+**Work:**
+- Correct the two boundaries in the ledger, and build the citations again
+- Correct the explanation of question 4 in `domain/src/context-retrieval-questions/mid.ts`, which repeats the first one
+- `the-advertised-window-and-the-real-one` and `what-a-needle-test-misses` in `domain/src/lessons/context-retrieval.ts` repeat them, too. QUIZ-1545 and QUIZ-1547 delete that text, so only correct it if they aren't built by then
+
+**Acceptance Criteria:**
+- No text in `docs/research/practice/` or `domain/src/` says that removing the overlap took GPT-4o from 99.3 to 69.7 percent
+- Row 17 names the test that the 11 of 13 come from
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -9561,3 +16530,64 @@ to right loses the first row, and the verdict compares the last run with it. It 
 | QUIZ-1515 | Correct the years of the two studies about thinking step by step | E115 The Rest Of Prompting You Play | P3 | No |
 | QUIZ-1516 | Don't tell a player who skipped what they expected | E115 The Rest Of Prompting You Play | P3 | No |
 | QUIZ-1517 | Keep every run in the table when the dial has five stops | E115 The Rest Of Prompting You Play | P3 | No |
+| QUIZ-1518 | Build the bosses of both subjects from their covers | E116 The Rest Of Retrieval And Evaluation You Play | P1 | No |
+| QUIZ-1519 | Draw how much search adds | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1520 | Give it the real documents | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1521 | Feed it the wrong pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1522 | Pull out the page with the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1523 | Open the sources | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1524 | Stop the checker at the half-true sentence | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1525 | Let the real users in | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1526 | Take the new search away from home | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1527 | Keep only the better search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1528 | Draw where the answers went wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1529 | Find the hit that says the opposite | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1530 | Train it for the hard searches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1531 | Pull out the index | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1532 | Look for the pages that helped | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1533 | Hold the saved text beside the page | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1534 | Look for the best size | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1535 | Draw what new cuts did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1536 | Stop the cutter at the wrong place | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1537 | Pay for the smart cuts | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1538 | Let the pieces overlap | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1539 | Find the page, and lose the answer | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1540 | Draw what less text does | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1541 | Find what the summary lost | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1542 | Ask five pages that agree | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1543 | Catch the search that did harm | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1544 | Move one rule through 100 pages | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1545 | Draw how many kept half their score | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1546 | Shuffle the four pages under the best one | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1547 | Take the help out of the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1548 | Fill a huge window, then search | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1549 | Stop when searching gets cheaper | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1550 | Give the small model more files | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1551 | Draw how often the whole project was enough | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1552 | Pull out the code that looks just like it | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1553 | Give two ways to cut the same room | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1554 | Find the call that's used the wrong way | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1555 | Draw how many wins the order handed out | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1556 | Find the grade that rests on nothing | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1557 | Hide the names from the grader | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1558 | Add graders until they can't be wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1559 | Find the wrong answer among the good matches | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1560 | Give the grader more bad answers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1561 | Draw how many broken programs it caught | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1562 | Stop the vote when you'd trust the lead | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1563 | Give a guesser thirty tries | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1564 | Draw how often one run got the order wrong | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1565 | Follow the same model for ten weeks | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1566 | Find the question that the search missed | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1567 | Look for a model where ten points is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1568 | Draw how often the detector is right | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1569 | Hand out the same problems in other words | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1570 | Give the winner ten jobs of your own | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1571 | Draw how far a model can move | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1572 | Catch the mistake in the answer key | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1573 | Stop the votes when the winner changes | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1574 | Find out why the tests are green | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1575 | Stop at the reply that no rule covers | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1576 | Let one model write the test | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1577 | Draw what some good advice did | E116 The Rest Of Retrieval And Evaluation You Play | P2 | No |
+| QUIZ-1578 | Say what the two numbers of the hidden-sentence test are | E116 The Rest Of Retrieval And Evaluation You Play | P3 | No |
