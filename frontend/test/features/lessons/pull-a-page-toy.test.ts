@@ -451,7 +451,7 @@ describe('PullAPageToy, in the handbook of the campsite', () => {
     expect(rows(toy)[1]).toEqual(['The lake pulled out', 'Yes, next to your tent, until 11.', 'Made up']);
     expect(textAt(toy, '.pull__text')).toBe('The lake: “Swim until 8. Campfires only here, until 10.”');
     expect(textAt(toy, 'h1')).toBe('It answered anyway.');
-    expect(textAt(toy, '.pull__point')).toBe("No page says that now. It didn't tell you, and it sounds as sure as before.");
+    expect(textAt(toy, '.pull__point')).toBe("Without the lake page, no page says that. It didn't tell you, and it sounded as sure as before.");
     expect(textAt(toy, '.pull__next')).toBe('Now help Sven');
   });
 
@@ -545,7 +545,7 @@ describe('PullAPageToy, with a sentence in a book', () => {
     expect(rows(toy)[1]).toEqual(['The word taken out', "I can't find anybody who does.", 'Fair test']);
     expect(textAt(toy, '.pull__text')).toBe('The word: “The sentence says “piano”, and so does the question.”');
     expect(textAt(toy, 'h1')).toBe('It was the word.');
-    expect(textAt(toy, '.pull__point')).toBe("Now the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it.");
+    expect(textAt(toy, '.pull__point')).toBe("Without the word, the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it.");
     expect(textAt(toy, '.pull__next')).toBe('Now help Edda');
   });
 });

@@ -10064,7 +10064,7 @@ prove: ['context_retrieval-11'],
 | Label of the list | Pull out one page at a time |
 | In the list of answers | `Dogs pulled out`, and `All seven pages` at the start |
 | Headline after | It answered anyway. |
-| Line under it | No page says that now. It didn't tell you, and it sounds as sure as before. |
+| Line under it | Without the lake page, no page says that. It didn't tell you, and it sounded as sure as before. |
 | Way on | Now help Sven |
 
 **Tests:** `pull-a-page.test.ts`: the answer from the page with each of the other six out, and the made-up one without the lake. `pull-a-page-toy.test.ts`: the words of this lesson, `On a page` at the start, no `Right` or `Wrong` in the list, and no `Made up` or `next to your tent` before the player has pulled the lake. The mark `On a page` has the color of a right answer, and `Made up` that of a wrong one.
@@ -12892,7 +12892,7 @@ prove: ['context_retrieval-18', 'context_retrieval-20', 'context_retrieval-21'],
 | Label of the list | Take out one thing at a time |
 | In the list of answers | `The length taken out`, and `The whole test` at the start |
 | Headline after | It was the word. |
-| Line under it | Now the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it. |
+| Line under it | Without the word, the sentence says “Rosa gave a Chopin concert.” You'd know that she plays the piano. With no word to match, the model missed it. |
 | Way on | Now help Edda |
 
 **Tests:** `pull-a-page.test.ts`: `Rosa.` with each of the other parts out, and the miss without the word. `pull-a-page-toy.test.ts`: the words of this lesson, `Too easy` and `Fair test` in place of `Wrong` and `Right`, and nothing that names the word before the player has found it, apart from the part itself.

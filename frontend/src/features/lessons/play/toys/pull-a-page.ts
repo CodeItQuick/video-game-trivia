@@ -282,7 +282,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
     },
     after: {
       headline: 'It answered anyway.',
-      point: "No page says that now. It didn't tell you, and it sounds as sure as before.",
+      point: "Without the lake page, no page says that. It didn't tell you, and it sounded as sure as before.",
       next: 'Now help Sven',
     },
   },
@@ -342,7 +342,7 @@ export const PULL_A_PAGE: Record<string, PullAPage> = {
     },
     after: {
       headline: 'It was the word.',
-      point: 'Now the sentence says “Rosa gave a Chopin concert.” You\'d know that she plays the piano. With no word to match, the model missed it.',
+      point: 'Without the word, the sentence says “Rosa gave a Chopin concert.” You\'d know that she plays the piano. With no word to match, the model missed it.',
       next: 'Now help Edda',
     },
   },
