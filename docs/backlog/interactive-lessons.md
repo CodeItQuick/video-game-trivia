@@ -10409,7 +10409,7 @@ prove: ['context_retrieval-42'],
 | Second button | Let the users in |
 | Name of the circle | Your circle |
 | Headline after | Six good, four far off. |
-| The circle is within 90 of the middle | Six landed there, as in your tests. Four didn't come close. |
+| The circle is within 90 of the middle | Six landed in the middle, as in your tests. Four didn't come close. |
 | The circle is anywhere else | Six were as good as in your tests. The other four missed, each in its own direction. |
 | Line under each of them | You wrote the tests, so they only asked what you had thought of. |
 

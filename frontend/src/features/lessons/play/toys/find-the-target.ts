@@ -577,7 +577,7 @@ export const FIND_THE_TARGET: Record<string, FindTheTargetWords> = {
     after: {
       headline: 'Six good, four far off.',
       verdictFor: guess => (isNear(CENTER, guess, 90)
-        ? 'Six landed there, as in your tests. Four didn\'t come close.'
+        ? 'Six landed in the middle, as in your tests. Four didn\'t come close.'
         : 'Six were as good as in your tests. The other four missed, each in its own direction.'),
       reason: 'You wrote the tests, so they only asked what you had thought of.',
       statusFor: () => REAL_USERS_IN_WORDS,
